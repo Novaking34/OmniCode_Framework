@@ -73,6 +73,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_027_clarification_last_unbiased_pros_cons_and_option4_hal_bus.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -239,7 +240,9 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/tools/cpi-si/tests/unit/substrate/tail_test.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/tools/cpi-si/tests/unit/substrate/types_test.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.adocweave.toml
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.devcontainer/devcontainer.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.env.example
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.github/workflows/bridge-links-check.yml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitignore
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitmodules
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.markdownlint.json
@@ -924,6 +927,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_027_clarification_last_unbiased_pros_cons_and_option4_hal_bus.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -1172,7 +1176,9 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/bedrock.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/capabilities/bus.h
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/capabilities/capabilities.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/capabilities/envelope.h
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/capabilities/probe.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/capabilities/types.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/chassis/cells.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/chassis/chassis.h

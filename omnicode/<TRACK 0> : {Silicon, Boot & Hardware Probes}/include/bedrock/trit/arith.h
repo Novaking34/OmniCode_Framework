@@ -758,6 +758,32 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail16_sub(    
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] D16_SBD ||
   return omni_dual_rail16_add(a, omni_dual_rail16_negate(b), policy, out, out_carry);                              // ==| || [B.3.2] D16_SFW ||
 }                                                                                                                    // | || [B.3.2] END_16S ||
+/** @brief Checked 16-trit DualRail16 div/mod trapping b==0 (0xF8) & 11=NULL poison (0xF3). */                       // | || [B.3.2] DOC_16D ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail16_div_mod(                                     // | || [B.3.2] FN_16D  ||
+    omnicode_dual_rail16_t a, omnicode_dual_rail16_t b,                                                              // | || [B.3.2] D16_D1P ||
+    omnicode_dual_rail16_t *out_q, omnicode_dual_rail16_t *out_r                                                     // | || [B.3.2] D16_D2P ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] D16_DBD ||
+  int32_t va = 0;                                                                                                    // | || [B.3.2] D16_DVA ||
+  int32_t vb = 0;                                                                                                    // | || [B.3.2] D16_DVB ||
+  enum omnicode_trit_status st = OMNI_TRIT_OK;                                                                       // | || [B.3.2] D16_DST ||
+  if ((omni_dual_rail16_decode_i32(a, &va) != OMNI_TRIT_OK)                                                          // | || [B.3.2] D16_DD1 ||
+      || (omni_dual_rail16_decode_i32(b, &vb) != OMNI_TRIT_OK)) {                                                    // | || [B.3.2] D16_DD2 ||
+    if (out_q != OMNI_NULL) { *out_q = omni_dual_rail16_null(); }                                                    // | || [B.3.2] D16_DNQ ||
+    if (out_r != OMNI_NULL) { *out_r = omni_dual_rail16_null(); }                                                    // | || [B.3.2] D16_DNR ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.2] D16_DRN ||
+  }                                                                                                                  // | || [B.3.2] D16_EDN ||
+  if (vb == 0) {                                                                                                     // | || [B.3.2] D16_DZ0 ||
+    if (out_q != OMNI_NULL) { *out_q = omni_dual_rail16_null(); }                                                    // | || [B.3.2] D16_DZQ ||
+    if (out_r != OMNI_NULL) { *out_r = omni_dual_rail16_null(); }                                                    // | || [B.3.2] D16_DZR ||
+    return OMNI_TRIT_ERR_DIV_ZERO;                                                                                   // | || [B.3.2] D16_DRZ ||
+  }                                                                                                                  // | || [B.3.2] D16_EDZ ||
+  if ((out_q == OMNI_NULL) && (out_r == OMNI_NULL)) { return OMNI_TRIT_ERR_NULL; }                                   // | || [B.3.2] D16_DNL ||
+  if (out_q != OMNI_NULL) { st = omni_dual_rail16_encode_i32(va / vb, out_q); }                                      // | || [B.3.2] D16_DEQ ||
+  if ((st == OMNI_TRIT_OK) && (out_r != OMNI_NULL)) {                                                                // | || [B.3.2] D16_DE1 ||
+    st = omni_dual_rail16_encode_i32(va % vb, out_r);                                                                // | || [B.3.2] D16_DER ||
+  }                                                                                                                  // | || [B.3.2] D16_DE2 ||
+  return st;                                                                                                       // ==| || [B.3.2] D16_DOK ||
+}                                                                                                                    // | || [B.3.2] END_16D ||
 /** @brief Add two 27-trit architectural Word27 values (-3.81T..+3.81T) under an explicit wall. */                   // | || [B.3.2] DOC_27A ||
 OMNI_NODISCARD static inline enum omnicode_trit_status omni_word27_add(                                              // | || [B.3.2] FN_27A  ||
     omnicode_dual_rail32_t a, omnicode_dual_rail32_t b, enum omnicode_wall_policy policy,                            // | || [B.3.2] W27_A1  ||
@@ -786,6 +812,30 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_word27_sub(         
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] W2S_BDY ||
   return omni_word27_add(a, omni_dual_rail32_negate(b), policy, out, out_carry);                                   // ==| || [B.3.2] W2S_FWD ||
 }                                                                                                                    // | || [B.3.2] END_27S ||
+/** @brief Checked 27-trit Word27 div/mod trapping b==0 (0xF8 / 0x028F) & 11=NULL (0xF3). */                         // | || [B.3.2] DOC_27D ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_word27_div_mod(                                          // | || [B.3.2] FN_27D  ||
+    omnicode_dual_rail32_t a, omnicode_dual_rail32_t b,                                                              // | || [B.3.2] W2D_A1  ||
+    omnicode_dual_rail32_t *out_q, omnicode_dual_rail32_t *out_r                                                     // | || [B.3.2] W2D_A2  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] W2D_BDY ||
+  int64_t va = 0;                                                                                                    // | || [B.3.2] W2D_VA  ||
+  int64_t vb = 0;                                                                                                    // | || [B.3.2] W2D_VB  ||
+  enum omnicode_trit_status st = OMNI_TRIT_OK;                                                                       // | || [B.3.2] W2D_ST  ||
+  if ((omni_word27_decode_i64(a, &va) != OMNI_TRIT_OK)                                                               // | || [B.3.2] W2D_D1  ||
+      || (omni_word27_decode_i64(b, &vb) != OMNI_TRIT_OK)) {                                                         // | || [B.3.2] W2D_D2  ||
+    if (out_q != OMNI_NULL) { *out_q = omni_dual_rail32_null(); }                                                    // | || [B.3.2] W2D_NQ  ||
+    if (out_r != OMNI_NULL) { *out_r = omni_dual_rail32_null(); }                                                    // | || [B.3.2] W2D_NR  ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.2] W2D_RN  ||
+  }                                                                                                                  // | || [B.3.2] W2D_EDN ||
+  if (vb == 0) {                                                                                                     // | || [B.3.2] W2D_Z0  ||
+    if (out_q != OMNI_NULL) { *out_q = omni_dual_rail32_null(); }                                                    // | || [B.3.2] W2D_ZQ  ||
+    if (out_r != OMNI_NULL) { *out_r = omni_dual_rail32_null(); }                                                    // | || [B.3.2] W2D_ZR  ||
+    return OMNI_TRIT_ERR_DIV_ZERO;                                                                                   // | || [B.3.2] W2D_RZ  ||
+  }                                                                                                                  // | || [B.3.2] W2D_EDZ ||
+  if ((out_q == OMNI_NULL) && (out_r == OMNI_NULL)) { return OMNI_TRIT_ERR_NULL; }                                   // | || [B.3.2] W2D_NL  ||
+  if (out_q != OMNI_NULL) { st = omni_word27_encode_i64(va / vb, out_q); }                                           // | || [B.3.2] W2D_EQ  ||
+  if ((st == OMNI_TRIT_OK) && (out_r != OMNI_NULL)) { st = omni_word27_encode_i64(va % vb, out_r); }                 // | || [B.3.2] W2D_ER  ||
+  return st;                                                                                                       // ==| || [B.3.2] W2D_OK  ||
+}                                                                                                                    // | || [B.3.2] END_27D ||
 /** @brief Direct 32-trit bitplane add under all 4 walls (TRAP/HOLD/WRAP/CARRY; zero int64 UB). */                   // | || [B.3.2] DOC_32A ||
 OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail32_add(                                         // | || [B.3.2] FN_32A  ||
     omnicode_dual_rail32_t a, omnicode_dual_rail32_t b, enum omnicode_wall_policy policy,                            // | || [B.3.2] D32_A1  ||
@@ -1043,7 +1093,7 @@ omni_trit_arith_protocol_status(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXC
 // || | - [A.1]   [VERIFY]   Always Pass  : 9 static ABI/pod/baton pins + pure O(1) omni_trit_arith_sec1_always_pass(). | || [A.0] STEP_1    ||
 // || | - [A.2]   [VALIDATE] Never Fail   : 1x sec2_core_() proving NULL poison, invalid wall, trap & sink-guard walls. | || [A.0] STEP_2    ||
 // || | - [A.3]   [TRIAD]    Live Gates   : OMNI_TRIPWIRE, policy triad_gate_core_ & preserved status triad_gate().     | || [A.0] STEP_3    ||
-// || | - [A.4]   [EMERGE]   1-Layer Up   : 16-state SWAR/De Morgan, INT64 wall & Word27 edge_probe + DAR (EC_59..60).  | || [A.0] STEP_4    ||
+// || | - [A.4]   [EMERGE]   1-Layer Up   : 16-state SWAR/De Morgan, INT64 wall & Word27 edge + DAR (0x028D..0x0293).   | || [A.0] STEP_4    ||
 // || | - [A.5]   [PROOF]    Proof Sheet  : Twin-rail transducers, pure macro_from_ground, upstreams & audit_verdict(). | || [A.0] STEP_5    ||
 // || | - [A.6]   [WHY]      WHY/Contract : Z=-1 dual WHY & @audit_contract (subsystems=4, static_asserts=10).          | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1207,7 +1257,15 @@ OMNI_NODISCARD static inline bool omni_trit_arith_sec2_core_(void) OMNI_NOEXCEPT
       && (omni_word27_encode_i64(OMNI_WORD27_SIGNED_MAX, &w27_hi) == OMNI_TRIT_OK)                                   // | || [A.2.1] WL_10   ||
       && (omni_word27_add(w27_hi, w27_hi, OMNI_WALL_TRAP, &w27_out, &wcry)                                           // | || [A.2.1] WL_11A  ||
           == OMNI_TRIT_ERR_OVERFLOW)                                                                                 // | || [A.2.1] WL_11B  ||
-      && omni_dual_rail32_has_null(w27_out);                                                                         // | || [A.2.1] WL_12   ||
+      && omni_dual_rail32_has_null(w27_out)                                                                          // | || [A.2.1] WL_12   ||
+      && (omni_word27_div_mod(w27_hi, omni_dual_rail32_make(0U, 0U), &w27_out, OMNI_NULL)                            // | || [A.2.1] WL_13A  ||
+          == OMNI_TRIT_ERR_DIV_ZERO)                                                                                 // | || [A.2.1] WL_13B  ||
+      && omni_dual_rail32_has_null(w27_out)                                                                          // | || [A.2.1] WL_13C  ||
+      && (omni_word27_div_mod(omni_dual_rail32_null(), w27_hi, &w27_out, OMNI_NULL)                                  // | || [A.2.1] WL_14A  ||
+          == OMNI_TRIT_ERR_NULL)                                                                                     // | || [A.2.1] WL_14   ||
+      && (omni_dual_rail16_div_mod(                                                                                  // | || [A.2.1] WL_15A  ||
+              omni_dual_rail16_make(1U, 0U), omni_dual_rail16_make(0U, 0U), OMNI_NULL, OMNI_NULL)                    // | || [A.2.1] WL_15B  ||
+          == OMNI_TRIT_ERR_DIV_ZERO);                                                                                // | || [A.2.1] WL_15C  ||
   cfg_ok = (omni_trit_arith_validate_cfg((const omnicode_trit_arith_cfg_t *)OMNI_NULL)                               // | || [A.2.1] CF_N1   ||
           == OMNI_TRIT_ARITH_ROLLBACK)                                                                               // | || [A.2.1] CF_N2   ||
       && (omni_trit_arith_resolve_cfg(&stale, &canary, &src) == OMNI_TRIT_ARITH_ROLLBACK)                            // | || [A.2.1] CF_ST   ||
@@ -1291,7 +1349,7 @@ omni_trit_arith_triad_gate(enum omnicode_trit_status st) OMNI_NOEXCEPT {        
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up SWAR, INT64 Wall & Word27 Emergence + DAR_MAP | Z=0 EMERGENCE ]--------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Verifies 16-state De Morgan & SWAR parity, INT64_MAX/MIN walls, DualRail2..16/Word27 & DAR_MAP.     | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Proves 64-lane SWAR equals scalar T4 on all 16 pairs and wall wrap never hits signed-overflow UB.   | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs exhaustive 4x4 SWAR/INT64/Word27 edge_probe(); A.4.2 maps DAR pointers to EC_59..EC_60.  | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs exhaustive 4x4 SWAR/INT64/Word27 edge_probe(); A.4.2 maps DAR to trit.toml 0x028D..93.   | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (SWAR/INT64/W27 ok) | 0=AWAIT (hold) | -1=ROLLBACK (0xF9 diff) | NULL=HALT (0xF3 trip)  | || [A.4] T4_COND   ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9/0xF4 RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
 // || | ---[ A.4.1: Exhaustive 16-Pair SWAR/De Morgan, INT64 Wall & Multi-Rung Emergence Probe ]----------------------- | || [A.4.1] PROBE   ||
@@ -1624,7 +1682,7 @@ omni_trit_arith_audit_verdict(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXCEP
 // ||   : For Everyday Builders: Confirms every ternary gate, fast 64-lane word op, adder & overflow wall passes full   : || [A.6] HUMAN     ||
 // ||   :   boundary and NULL-poison checks cleanly before registers or higher tracks rely on them.                     : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Live Leaf 2 [TRIT] 4x4 bench pinning 9 static asserts, 1 OMNI_TRIPWIRE, : || [A.6] ENGINE    ||
-// ||   :   1x sec2 core, 16-state SWAR & INT64 wall proofs, Macro CPI- over Leaf 1 (0x03) & DAR_MAP (EC_59..EC_60).    : || [A.6] ENGINE+   ||
+// ||   :   1x sec2 core, 16-state SWAR & INT64 wall proofs, Macro CPI- over Leaf 1 (0x03) & DAR (0x028D..0x0293).      : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=trit | subsystems=4 | archetype=c_header_abi                          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||
@@ -1820,6 +1878,7 @@ OMNI_NODISCARD static inline bool omni_trit_arith_is_ready(void) OMNI_NOEXCEPT {
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 // ||   : Commit Law: Commits baton 0x07 strictly on pass_on (+1:PROCEED) or rest (0:AWAIT); locks 0 on -1/NULL.        : || [C.4] LAW_1     ||
+// ||   :   Note: Policy/execute sinks stay zero-mutated on fault; ALU bitplane ops propagate 11=NULL lane poison.      : || [C.4] LAW_2     ||
 // ||   : @closing_contract class=c_header | archetype=c_header_closing | role=atomic_trit_leaf_2 | seal_macro=true     : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ guard_close=true | extern_c_close=true | readiness_probe=true | t4_state=+1:PROCEED        : || [C.4] CONTRACT+ ||
 // ||   : @closing_contract+ t4_positions=4 | double_rail=true | triple_rail=true | proof_bound=true                    : || [C.4] CONTR_3   ||

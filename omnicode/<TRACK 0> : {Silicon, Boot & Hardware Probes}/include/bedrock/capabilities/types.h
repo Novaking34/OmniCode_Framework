@@ -427,6 +427,10 @@ typedef enum omnicode_cap_feature_bit {                                         
 } omnicode_cap_feature_bit_t;                                                                                        // | || [O.3.2] END_FTR ||
 /** @brief Void 16-bit revision poison sentinel (0xFFFF) tripping NULL:HALT (0xF3). */                               // | || [O.3.2] DOC_V16 ||
 #define OMNI_CAP_TYPES_VOID_U16 ((uint16_t)OMNI_U_CONST(0xFFFF))                                                     // | || [PIN] VOID_U16  ||
+/** @brief Void 32-bit table revision poison sentinel (0xFFFFFFFF) tripping NULL:HALT (0xF3). */                     // | || [O.3.2] DOC_V32 ||
+#define OMNI_CAP_TYPES_VOID_U32 ((uint32_t)OMNI_U_CONST(0xFFFFFFFF))                                                 // | || [PIN] VOID_U32  ||
+/** @brief Void 8-bit poison sentinel (0xFF) tripping NULL:HALT (0xF3). */                                           // | || [O.3.2] DOC_V8  ||
+#define OMNI_CAP_TYPES_VOID_U8 ((uint8_t)OMNI_U_CONST(0xFF))                                                         // | || [PIN] VOID_U8   ||
 /** @brief Stale Rev 4 version probe verifying -1:ROLLBACK on revision skew. */                                      // | || [O.3.2] DOC_ST4 ||
 #define OMNI_CAP_TYPES_STALE_REV4 ((uint16_t)OMNI_U_CONST(4))                                                        // | || [PIN] STALE_R4  ||
 /** @brief Disarmed RSV_LOCK mode mask (0x07) proving fail-closed NULL:HALT (-2). */                                 // | || [O.3.2] DOC_NRL ||
@@ -505,7 +509,12 @@ typedef enum omnicode_cap_feature_bit {                                         
 /** @brief Optional W^X bit 32 requirement in CapSet builds (default 0, [0..1]). */                                  // | || [O.4.2] DOC_WXB ||
 #define OMNI_CAP_TYPES_REQUIRE_WX_BIT OMNI_U_CONST(0)                                                                // | || [DFLT] WXB=0    ||
 #endif /* OMNI_CAP_TYPES_REQUIRE_WX_BIT */                                                                           // | || [O.4.2] END_WXB ||
-#ifndef OMNI_CAP_PROBE_REQUIRE_OS_VEC_SAVE                                                                           // | || [O.4.2] IF_OSS  ||
+#ifdef OMNI_CAP_PROBE_REQUIRE_OS_VEC_SAVE                                                                            // | || [O.4.2] IF_OSS  ||
+/** @brief Internal provenance flag (1) recording explicit -D OMNI_CAP_PROBE_REQUIRE_OS_VEC_SAVE. */                 // | || [O.4.2] DOC_OSI ||
+#define OMNI_CAP_PROBE_OS_VEC_SAVE_INJECTED_ 1                                                                       // | || [O.4.2] OSI_ON  ||
+#else                                                                                                                // | || [O.4.2] EL_OSS  ||
+/** @brief Internal provenance flag (0) when OMNI_CAP_PROBE_REQUIRE_OS_VEC_SAVE uses fallback. */                    // | || [O.4.2] DOC_OSO ||
+#define OMNI_CAP_PROBE_OS_VEC_SAVE_INJECTED_ 0                                                                       // | || [O.4.2] OSI_OFF ||
 /** @brief Gate wide SIMD bits 2|4|5 off unless bit 6 OS_SAVE_OK is set (default 1, [0..1]). */                      // | || [O.4.2] DOC_OSS ||
 #define OMNI_CAP_PROBE_REQUIRE_OS_VEC_SAVE OMNI_U_CONST(1)                                                           // | || [DFLT] OSS=1    ||
 #endif /* OMNI_CAP_PROBE_REQUIRE_OS_VEC_SAVE */                                                                      // | || [O.4.2] END_OSS ||
@@ -993,10 +1002,11 @@ OMNI_NODISCARD static inline enum omnicode_cap_types_status omni_cap_domain_tabl
   out_tbl->domain_count = (uint8_t)OMNI_CAP_DOMAIN_COUNT;                                                            // | || [B.3.1] DTF_CNT ||
   out_tbl->source = (uint8_t)OMNI_CAP_TYPES_SRC_FALLBACK;                                                            // | || [B.3.1] DTF_SRC ||
   for (dom = (uint8_t)0U; dom < (uint8_t)OMNI_CAP_DOMAIN_COUNT; ++dom) {                                             // | || [B.3.1] DTF_LP  ||
-    out_tbl->domains[dom].mask64 = omni_cap_domain_mask64(dom);                                                      // | || [B.3.1] DTF_MK  ||
-    out_tbl->domains[dom].domain_id = dom;                                                                           // | || [B.3.1] DTF_ID  ||
-    out_tbl->domains[dom].shift = omni_cap_domain_shift(dom);                                                        // | || [B.3.1] DTF_SH  ||
-    out_tbl->domains[dom].bit_count = (uint8_t)OMNI_CAP_BITS_PER_DOMAIN;                                             // | || [B.3.1] DTF_BC  ||
+    const size_t di = omni_index_nospec((size_t)dom, (size_t)OMNI_CAP_DOMAIN_COUNT);                                 // | || [B.3.1] DTF_DI  ||
+    out_tbl->domains[di].mask64 = omni_cap_domain_mask64(dom);                                                       // | || [B.3.1] DTF_MK  ||
+    out_tbl->domains[di].domain_id = dom;                                                                            // | || [B.3.1] DTF_ID  ||
+    out_tbl->domains[di].shift = omni_cap_domain_shift(dom);                                                         // | || [B.3.1] DTF_SH  ||
+    out_tbl->domains[di].bit_count = (uint8_t)OMNI_CAP_BITS_PER_DOMAIN;                                              // | || [B.3.1] DTF_BC  ||
   }                                                                                                                  // | || [B.3.1] DTF_ELP ||
   if (out_src != OMNI_NULL) {                                                                                        // | || [B.3.1] DTF_OS1 ||
     *out_src = OMNI_CAP_TYPES_SRC_FALLBACK;                                                                          // | || [B.3.1] DTF_OS2 ||
@@ -1017,7 +1027,8 @@ OMNI_NODISCARD static inline bool omni_cap_domain_table_is_valid(               
     return false;                                                                                                    // | || [B.3.1] DTV_RF1 ||
   }                                                                                                                  // | || [B.3.1] DTV_EH  ||
   for (dom = (uint8_t)0U; dom < (uint8_t)OMNI_CAP_DOMAIN_COUNT; ++dom) {                                             // | || [B.3.1] DTV_LP  ||
-    const omnicode_cap_domain_spec_t *sp = &tbl->domains[dom];                                                       // | || [B.3.1] DTV_SP  ||
+    const size_t di = omni_index_nospec((size_t)dom, (size_t)OMNI_CAP_DOMAIN_COUNT);                                 // | || [B.3.1] DTV_DI  ||
+    const omnicode_cap_domain_spec_t *sp = &tbl->domains[di];                                                        // | || [B.3.1] DTV_SP  ||
     if ((sp->domain_id != dom) || (sp->shift != omni_cap_domain_shift(dom))                                          // | || [B.3.1] DTV_C1  ||
         || (sp->bit_count != (uint8_t)OMNI_CAP_BITS_PER_DOMAIN)                                                      // | || [B.3.1] DTV_C2  ||
         || (sp->mask64 != omni_cap_domain_mask64(dom))) {                                                            // | || [B.3.1] DTV_C3  ||
@@ -1032,6 +1043,36 @@ OMNI_NODISCARD static inline bool omni_cap_domain_table_is_valid(               
   }                                                                                                                  // | || [B.3.1] DTV_ELP ||
   return cover == OMNI_CAP_VALID_MASK48;                                                                           // ==| || [B.3.1] DTV_RET ||
 }                                                                                                                    // | || [B.3.1] END_DTV ||
+/** @brief Evaluate hydrated 104B domain table & compose 2-bit provenance (tbl|cfg). */                              // | || [B.3.1] DOC_DEF ||
+OMNI_NODISCARD static inline enum omnicode_cap_types_status omni_cap_domain_table_eval_from(                         // | || [B.3.1] FN_DEF1 ||
+    const omnicode_cap_domain_table_t *tbl,                                                                          // | || [B.3.1] FN_DEF2 ||
+    const omnicode_cap_types_cfg_t *cfg,                                                                             // | || [B.3.1] FN_DEF3 ||
+    omnicode_cap_types_source_t caller_src,                                                                          // | || [B.3.1] FN_DEF4 ||
+    omnicode_cap_types_source_t *OMNI_RESTRICT out_combined_src                                                      // | || [B.3.1] FN_DEF5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_DEF6 ||
+  omnicode_cap_types_cfg_t res_cfg = OMNI_CAP_TYPES_DEFAULT_CFG;                                                     // | || [B.3.1] DEF_CFG ||
+  omnicode_cap_types_source_t chk_src = OMNI_CAP_TYPES_SRC_FALLBACK;                                                 // | || [B.3.1] DEF_SRC ||
+  const enum omnicode_cap_types_status cfg_st =                                                                      // | || [B.3.1] DEF_CS1 ||
+      omni_cap_types_resolve_cfg_from(cfg, caller_src, &res_cfg, &chk_src);                                          // | || [B.3.1] DEF_CS2 ||
+  const bool tbl_void = (tbl != OMNI_NULL)                                                                           // | || [B.3.1] DEF_V1  ||
+      && ((tbl->interface_rev == (uint32_t)0U) || (tbl->interface_rev == OMNI_CAP_TYPES_VOID_U32)                    // | || [B.3.1] DEF_V2  ||
+          || (tbl->domain_count == (uint8_t)0U) || (tbl->domain_count == OMNI_CAP_TYPES_VOID_U8));                   // | || [B.3.1] DEF_V3  ||
+  omnicode_cap_types_source_t tbl_src;                                                                               // | || [B.3.1] DEF_TSR ||
+  omnicode_cap_types_source_t comb_src;                                                                              // | || [B.3.1] DEF_CSR ||
+  enum omnicode_cap_types_status st;                                                                                 // | || [B.3.1] DEF_ST  ||
+  OMNI_TRIPWIRE_GATE((cfg_st != OMNI_CAP_TYPES_HALT) && !tbl_void, OMNI_CAP_TYPES_HALT);                             // | || [B.3.1] DEF_HLT ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.3.1] DEF_R1  ||
+      (cfg_st < OMNI_CAP_TYPES_AWAIT) || !omni_cap_domain_table_is_valid(tbl),                                       // | || [B.3.1] DEF_R2  ||
+      OMNI_CAP_TYPES_ROLLBACK);                                                                                      // | || [B.3.1] DEF_R3  ||
+  tbl_src = (omnicode_cap_types_source_t)tbl->source;                                                                // | || [B.3.1] DEF_GTS ||
+  comb_src = (omnicode_cap_types_source_t)((unsigned int)tbl_src | (unsigned int)chk_src);                           // | || [B.3.1] DEF_OR  ||
+  st = cfg_st;                                                                                                       // | || [B.3.1] DEF_ST0 ||
+  if (omni_cap_types_source_is_fallback(tbl_src) || omni_cap_types_source_has_config(comb_src)) {                    // | || [B.3.1] DEF_AW1 ||
+    st = omni_cap_types_t4_meet(st, OMNI_CAP_TYPES_AWAIT);                                                           // | || [B.3.1] DEF_AW2 ||
+  }                                                                                                                  // | || [B.3.1] DEF_EAW ||
+  if (out_combined_src != OMNI_NULL) { *out_combined_src = comb_src; }                                               // | || [B.3.1] DEF_WSR ||
+  return st;                                                                                                       // ==| || [B.3.1] DEF_RET ||
+}                                                                                                                    // | || [B.3.1] END_DEF ||
 /** @brief Evaluate non-mutating Leaf 0 protocol status for caller or default policy card. */                        // | || [B.3.1] DOC_PST ||
 OMNI_NODISCARD static inline enum omnicode_cap_types_status                                                          // | || [B.3.1] RET_PST ||
 omni_cap_types_protocol_status(const omnicode_cap_types_cfg_t *probe_cfg) OMNI_NOEXCEPT {                            // | || [B.3.1] FN_PST  ||
@@ -1060,7 +1101,7 @@ omni_cap_types_protocol_status(const omnicode_cap_types_cfg_t *probe_cfg) OMNI_N
 // || | - [A.1]    [VERIFY]   Always Pass  : 10 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over Floors 0/1/2A.   | || [A.0] STEP_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail   : Non-destructive fault inversion, CapSet, OS_SAVE_OK & Null-Sink dominance. | || [A.0] STEP_2    ||
 // || | - [A.3]    [TRIAD]    Live Gate    : 1 OMNI_TRIPWIRE + 1x triad_gate_core_ + cfg & mask48 triad gates.          | || [A.0] STEP_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over all 48 bits, W^X hold, t4_meet & DAR_MAP (EC_71..EC_72). | || [A.0] STEP_4    ||
+// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 48b, W^X hold, t4_meet & DAR_MAP (0x0401..0x0407).       | || [A.0] STEP_4    ||
 // || | - [A.5]    [PROOF]    Proof Sheet  : Pure macro_from_ground(), live macro_clarity(), audit_verdict & VALID/SND. | || [A.0] STEP_5    ||
 // || | - [A.6]    [WHY]      WHY/Contract : Z=-1 dual WHY & 22-key @audit_contract (domain=capabilities, asserts=11).  | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1370,7 +1411,7 @@ OMNI_NODISCARD static inline int omni_cap_types_triad_gate(uint64_t mask48) OMNI
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence Sweep & DAR Map | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Sweeps all 48 bit indices (0..47), 6 domains, W^X policy hold, t4_meet & DAR error cards.           | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 0 feeds envelope/bus/probe/capabilities cleanly without 2x self-audit overhead.       | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes.toml EC_71..EC_72.        | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes/capabilities 0x0401..07.  | || [A.4] DOC_HOW   ||
 // || | T4_COND: +1:PROCEED 48 bits & gates ok | 0:AWAIT W^X/narrow hold | -1:ROLLBACK dirty | NULL:HALT drift.         | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: One-Layer-Up 48-Bit Manifold, W^X Policy Hold & Core Gate Emergence Probe ]------------------------ | || [A.4.1] PROBE   ||
 /** @brief Section 4 1-layer-up emergence sweep across all 48 bits, 6 domains, W^X & core gates. */                  // | || [A.4.1] DOC_EP  ||
@@ -1540,7 +1581,7 @@ omni_cap_types_audit_verdict(const omnicode_cap_types_cfg_t *cfg) OMNI_NOEXCEPT 
 // ||   : For Everyday Builders: Sweeps all 48 hardware capability bits, six 8-bit domains, OS vector-save gating,      : || [A.6] HUMAN     ||
 // ||   :   and 24B CapSet coherence so no dirty upper bit or unsafe wide SIMD claim ever slips into runtime probes.    : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Live Leaf 0 [CAPABILITIES] 4x4 state-machine bench pinning 10 static    : || [A.6] ENGINE    ||
-// ||   :   asserts, 1 OMNI_TRIPWIRE, 1x sec2 core, Macro CPI- clarity & DAR_MAP error pointers (EC_71..EC_72).         : || [A.6] ENGINE+   ||
+// ||   :   asserts, 1 OMNI_TRIPWIRE, 1x sec2 core, Macro CPI- clarity & DAR_MAP pointers (0x0401..0x0407).             : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=capabilities | subsystems=3 | archetype=c_header_abi                  : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=11 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||

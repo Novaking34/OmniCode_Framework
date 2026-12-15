@@ -1070,7 +1070,7 @@ omni_reg_types_protocol_status(const omnicode_reg_types_cfg_t *probe_cfg) OMNI_N
 // || | - [A.1]    [VERIFY]   Always Pass  : 10 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over 0xFF/0x01/0x07.  | || [A.0] STEP_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail   : Non-destructive fault inversion, Option 4, priv/subword & Null-Sink guard. | || [A.0] STEP_2    ||
 // || | - [A.3]    [TRIAD]    Live Gate    : 1 OMNI_TRIPWIRE + 1x triad_gate_core_ + legacy slot triad_gate().          | || [A.0] STEP_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4..128b lanes, t4_meet & DAR_MAP (EC_63..EC_64).         | || [A.0] STEP_4    ||
+// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4..128b lanes, t4_meet & DAR_MAP (0x0301..0x0306).       | || [A.0] STEP_4    ||
 // || | - [A.5]    [PROOF]    Proof Sheet  : Pure macro_from_ground(), live macro_clarity(), audit_verdict & VALID/SND. | || [A.0] STEP_5    ||
 // || | - [A.6]    [WHY]      WHY/Contract : Z=-1 dual WHY & 22-key @audit_contract (domain=registers, asserts=11).     | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1389,7 +1389,7 @@ OMNI_NODISCARD static inline int omni_reg_types_triad_gate(int8_t index) OMNI_NO
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence Sweep & DAR Map | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Sweeps 4..128b lane classification, sub-word 4/8/16/32/64b writes, popcount & DAR error cards.      | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 0 feeds bank.h, table.h, registers.h & readers/ cleanly without 2x self-audit cost.   | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes.toml EC_63..EC_64.        | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps sections to error_codes/registers.toml 0x0301..0x0306. | || [A.4] DOC_HOW   ||
 // || | T4_COND: +1:PROCEED 6 lanes & gates ok | 0:AWAIT subword off | -1:ROLLBACK bad lane | NULL:HALT emergence drift.| || [A.4] T4_COND   ||
 // || | ---[ A.4.1: One-Layer-Up 4..128b Lane Manifold, Sub-Word & Policy Gate Emergence Probe ]----------------------- | || [A.4.1] PROBE   ||
 /** @brief Section 4 1-layer-up emergence sweep across 4..128b lanes, Zero-Upper & core gates. */                    // | || [A.4.1] DOC_EP  ||
@@ -1480,7 +1480,7 @@ omni_reg_types_edge_probe(void) OMNI_NOEXCEPT {                                 
   OMNI_TRIPWIRE_GATE(lane_ok && alg_ok && gate_ok, OMNI_REG_TYPES_HALT);                                             // | || [A.4.1] EP_TRP  ||
   return OMNI_REG_TYPES_PROCEED;                                                                                   // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: DAR Fault-Localization Map (include/error_codes.toml EC_63..EC_64) ]------------------------------- | || [A.4.2] DAR_MAP ||
+// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/registers.toml 0x0301..0x0306) ]-----------------  | || [A.4.2] DAR_MAP ||
 // || | DAR_MAP 1: sec=A.1 | target=types.h:O.3..O.4  | res=R20 | code=T0.F3.TYPES.ERR_DISARMED_Z0_LOCK | 0xF3          | || [A.4.2] DAR_VFY ||
 // || | DAR_MAP 2: sec=A.2 | target=types.h:B.1..B.2  | res=R10 | code=T0.F3.TYPES.ERR_VOID_INTERFACE_REV | 0xFF        | || [A.4.2] DAR_VAL ||
 // || | DAR_MAP 3: sec=A.3 | target=types.h:resolve   | res=R15 | code=T0.F3.TYPES.ERR_SLOT_PLANE_LANE_OOB | 0xF9       | || [A.4.2] DAR_ASR ||
@@ -1570,7 +1570,7 @@ omni_reg_types_audit_verdict(const omnicode_reg_types_cfg_t *cfg) OMNI_NOEXCEPT 
 // ||   : For Everyday Builders: Sweeps all 27 register pockets, 54 Pronoun + Alias names, Option 4 rights vs bus,      : || [A.6] HUMAN     ||
 // ||   :   and Zero-Upper sub-word writes so no mislabeled slot or dirty cap leaks into RAM bank storage.              : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Live Leaf 0 [REGISTERS] 4x4 state-machine bench pinning 10 static       : || [A.6] ENGINE    ||
-// ||   :   asserts, 1 OMNI_TRIPWIRE, 1x sec2 core, Macro CPI- clarity & DAR_MAP error pointers (EC_63..EC_64).         : || [A.6] ENGINE+   ||
+// ||   :   asserts, 1 OMNI_TRIPWIRE, 1x sec2 core, Macro CPI- clarity & DAR_MAP pointers (0x0301..0x0306).             : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=registers | subsystems=3 | archetype=c_header_abi                     : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=11 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||

@@ -55,6 +55,8 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Unified Track 0 Freestanding Header Umbrella | Z=0 FIREWALL ]------------------------------------------+ || [O.2] Z=0 BOX   ||
+#define OMNI_BEDROCK_NEED_ALL 1                                                                                      // | || [O.2] NEED_ALL  ||
+#include "bedrock/bedrock.h"                                                                                         // | || [O.2] INC_BDRK  ||
 #include "bedrock/readers/readers.h"                                                                                 // | || [O.2] INC_READ  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
@@ -575,6 +577,20 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
         { "data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet",                                // | || [B.2] GFR_E7A   ||
           "omnicode.track0.data.abi.error_codes.readers" }                                                           // | || [B.2] GFR_E7B   ||
     };                                                                                                               // | || [B.2] GFR_ETE   ||
+    static const c_fallback_pair_t k_extra[5] = {                                                                    // | || [B.2] GFR_XT    ||
+        { "data/abi/prelude/prelude.toml", "data/abi/prelude/prelude.tablet",                                        // | || [B.2] GFR_X0A   ||
+          "omnicode.track0.data.abi.prelude" },                                                                      // | || [B.2] GFR_X0B   ||
+        { "data/abi/chassis/chassis.toml", "data/abi/chassis/chassis.tablet",                                        // | || [B.2] GFR_X1A   ||
+          "omnicode.track0.data.abi.chassis" },                                                                      // | || [B.2] GFR_X1B   ||
+        { "data/abi/scan/scan.toml", "data/abi/scan/scan.tablet",                                                    // | || [B.2] GFR_X2A   ||
+          "omnicode.track0.data.abi.scan" },                                                                         // | || [B.2] GFR_X2B   ||
+        { "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                    // | || [B.2] GFR_X3A   ||
+          "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                  // | || [B.2] GFR_X3B   ||
+          "omnicode.track0.data.profiles.elasticity_tiers" },                                                        // | || [B.2] GFR_X3C   ||
+        { "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                          // | || [B.2] GFR_X4A   ||
+          "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                        // | || [B.2] GFR_X4B   ||
+          "omnicode.track0.data.profiles.host_inspiron_16_5640" }                                                    // | || [B.2] GFR_X4C   ||
+    };                                                                                                               // | || [B.2] GFR_XTE   ||
     omnicode_generic_doc_t trap_doc;                                                                                 // | || [B.2] GFR_TD    ||
     size_t ei = 0U;                                                                                                  // | || [B.2] GFR_EI    ||
     static const char k_shb[] = "#!/bin/sh\n";                                                                       // | || [B.2] GFR_SHB   ||
@@ -612,6 +628,12 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
             return 1;                                                                                                // | || [B.2] GFR_ECR   ||
         }                                                                                                            // | || [B.2] GFR_ECE   ||
     }                                                                                                                // | || [B.2] GFR_ELPE  ||
+    for (ei = 0U; ei < 5U; ++ei) {                                                                                   // | || [B.2] GFR_XLP   ||
+        if (check_fallback_pair(                                                                                     // | || [B.2] GFR_XC1   ||
+                base, k_extra[ei].tm, k_extra[ei].tb, k_extra[ei].id, false, verbose) != 0) {                        // | || [B.2] GFR_XC2   ||
+            return 1;                                                                                                // | || [B.2] GFR_XCR   ||
+        }                                                                                                            // | || [B.2] GFR_XCE   ||
+    }                                                                                                                // | || [B.2] GFR_XLPE  ||
     if (omni_parse_any_document(k_shb, sizeof(k_shb) - 1U, &trap_doc) !=                                             // | || [B.2] GFR_SH1   ||
             OMNI_SCAN_ERR_WX_HALT ||                                                                                 // | || [B.2] GFR_SH2   ||
         omni_parse_any_document(k_wall, sizeof(k_wall) - 1U, &trap_doc) !=                                           // | || [B.2] GFR_WL1   ||
@@ -660,8 +682,11 @@ OMNI_STATIC_ASSERT(                                                             
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Pure In-Memory C/C++ Parity Self-Audit Probe | Z=0 AUDIT ]---------------------------------------------+ || [A.2] Z=0 BOX   ||
 static int c_parity_self_audit(void) {                                                                               // | || [A.2] FN_SA     ||
-    if (!omni_scan_self_audit() || !omni_sentinels_self_audit() ||                                                   // | || [A.2] SA_SUB1   ||
-        !omni_readers_self_audit() || !omni_registers_self_audit()) {                                                // | || [A.2] SA_SUB2   ||
+    if (!omni_prelude_self_audit() || !omni_chassis_self_audit() ||                                                  // | || [A.2] SA_SUB0   ||
+        !omni_scan_self_audit() || !omni_sentinels_self_audit() ||                                                   // | || [A.2] SA_SUB1   ||
+        !omni_trit_self_audit() || !omni_registers_self_audit() ||                                                   // | || [A.2] SA_SUB2   ||
+        !omni_capabilities_self_audit() || !omni_readers_self_audit() ||                                             // | || [A.2] SA_SUB3   ||
+        !OMNI_BEDROCK_PREFLIGHT_OK()) {                                                                              // | || [A.2] SA_SUB4   ||
         return 1;                                                                                                    // | || [A.2] SA_SUBR   ||
     }                                                                                                                // | || [A.2] SA_SUBE   ||
     if (omni_silicon_regbank_stride(32U) != 224U ||                                                                  // | || [A.2] SA_S1     ||

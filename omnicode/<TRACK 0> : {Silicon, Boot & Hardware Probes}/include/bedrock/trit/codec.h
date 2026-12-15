@@ -1078,7 +1078,7 @@ omni_trit_codec_protocol_status(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXC
 // || | - [A.1]   [VERIFY]   Always Pass  : 9 static ABI/pod/baton pins + pure O(1) omni_trit_codec_sec1_always_pass(). | || [A.0] STEP_1    ||
 // || | - [A.2]   [VALIDATE] Never Fail   : 1x sec2_core_() proving trap/overflow/dirty-pad/poison/null-sink rejection. | || [A.0] STEP_2    ||
 // || | - [A.3]   [TRIAD]    Live Gates   : OMNI_TRIPWIRE, policy triad_gate_core_ & preserved byte triad_gate().       | || [A.0] STEP_3    ||
-// || | - [A.4]   [EMERGE]   1-Layer Up   : 8-pack/DualRail2..64/pow3 edge_probe(), 4-Signal Quad & DAR_MAP (EC_57..58).| || [A.0] STEP_4    ||
+// || | - [A.4]   [EMERGE]   1-Layer Up   : 8-pack/DualRail2..64/pow3 edge_probe(), Quad & DAR_MAP (0x0287..0x028C).    | || [A.0] STEP_4    ||
 // || | - [A.5]   [PROOF]    Proof Sheet  : Twin-rail transducers, pure macro_from_ground, upstreams & audit_verdict(). | || [A.0] STEP_5    ||
 // || | - [A.6]   [WHY]      WHY/Contract : Z=-1 dual WHY & @audit_contract (subsystems=4, static_asserts=10).          | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1323,7 +1323,7 @@ OMNI_NODISCARD static inline int omni_trit_codec_triad_gate(uint8_t byte_val) OM
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence Sweep, Signals & DAR Map | Z=0 EMERGENCE ]-------------------+ || [A.4] EMERGE    ||
-// || | DOC: WHAT - Sweeps all 8 pack/unpack modes, 6 DualRail lane readers, radix edges, t4_meet & DAR_MAP EC_57..58.  | || [A.4] DOC_WHAT  ||
+// || | DOC: WHAT - Sweeps 8 pack/unpack modes, 6 DualRail readers, radix edges, t4_meet & DAR (0x0287..0x028C).        | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 1 feeds arith.h, trit.h & registers/ cleanly without 2x self-audit cost.              | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 binds 4-Signal Quad & DAR_MAP rows to error_codes.toml.     | || [A.4] DOC_HOW   ||
 // || | T4_COND: +1:PROCEED 8 packs & 6 rails ok | 0:AWAIT reserved | -1:ROLLBACK edge skew | NULL:HALT emergence err.  | || [A.4] T4_COND   ||
@@ -1525,7 +1525,7 @@ omni_trit_codec_audit_verdict(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXCEP
 // ||   : For Everyday Builders: Confirms every packed byte layout, 3^0..3^26 lookup & dual-rail word codec passes      : || [A.6] HUMAN     ||
 // ||   :   round-trip and trap checks before arithmetic or register layers rely on them.                               : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Live Leaf 1 [TRIT] 4x4 bench pinning 9 static asserts, 1 OMNI_TRIPWIRE, : || [A.6] ENGINE    ||
-// ||   :   1x sec2 core, Macro CPI- clarity over Leaf 0 (0x01) & DAR_MAP pointers (EC_57..EC_58).                      : || [A.6] ENGINE+   ||
+// ||   :   1x sec2 core, Macro CPI- clarity over Leaf 0 (0x01) & DAR_MAP pointers (trit.toml 0x0287..0x028C).          : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=trit | subsystems=4 | archetype=c_header_abi                          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||
@@ -1726,6 +1726,7 @@ OMNI_NODISCARD static inline bool omni_trit_codec_is_ready(void) OMNI_NOEXCEPT {
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 // ||   : Commit Law: Commits caller sinks and passes baton 0x03 strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
 // ||   :   Refuses -1:ROLLBACK and locks NULL:HALT (-2) with baton 0x00 and zero mutation of caller output memory.     : || [C.4] LAW_2     ||
+// ||   :   Note: Policy/execute sinks stay zero-mutated on fault; lane-level decode ops propagate 11=NULL poison.      : || [C.4] LAW_3     ||
 // ||   : @closing_contract class=c_header | archetype=operational | role=header_abi | seal_macro=true                  : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ readiness_probe=true | module_id=true | guard_close=true | extern_c_close=true             : || [C.4] CONTRACT+ ||
 // ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                 : || [C.4] CONTR_3   ||

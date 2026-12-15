@@ -835,11 +835,34 @@ c_sentinels_sec4_emergence(void) OMNI_NOEXCEPT {                                
     }                                                                                                                // | || [B.4.1] S4_EP3  ||
     bad_tbl = fb_tbl;                                                                                                // | || [B.4.1] S4_BT1  ||
     bad_tbl.entries[OMNI_SENTINEL_NULL_SLOT_IDX].recoverable = true;                                                 // | || [B.4.1] S4_BT2  ||
-    if (omni_table_eval_table_from(                                                                                  // | || [B.4.1] S4_BT3  ||
-            &bad_tbl, (omnicode_table_source_t)bad_raw, &t_fb, OMNI_TABLE_SRC_DATA, &t_src)                          // | || [B.4.1] S4_BT4  ||
-        != OMNI_TABLE_HALT) {                                                                                        // | || [B.4.1] S4_BT5  ||
-      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.4.1] S4_RP4  ||
-    }                                                                                                                // | || [B.4.1] S4_EP4  ||
+    {                                                                                                                // | || [B.4.1] S4_NS0  ||
+      omnicode_table_cfg_t t_psn = t_fb;                                                                             // | || [B.4.1] S4_TPS  ||
+      t_psn.interface_rev = 0U;                                                                                      // | || [B.4.1] S4_TPZ  ||
+      if ((omni_table_eval_table_from(                                                                               // | || [B.4.1] S4_BT3  ||
+               &bad_tbl, (omnicode_table_source_t)bad_raw, &t_fb, OMNI_TABLE_SRC_DATA, &t_src)                       // | || [B.4.1] S4_BT4  ||
+           != OMNI_TABLE_HALT)                                                                                       // | || [B.4.1] S4_BT5  ||
+          || (omni_dispatch_band_spec_at(0U, (omnicode_sentinel_band_spec_t *)OMNI_NULL)                             // | || [B.4.1] S4_NS1A ||
+              != OMNI_DISPATCH_ROLLBACK)                                                                             // | || [B.4.1] S4_NS1  ||
+          || (omni_dispatch_band_spec_at(                                                                            // | || [B.4.1] S4_NS2A ||
+                  (uint8_t)OMNI_DISPATCH_VOID_U8, (omnicode_sentinel_band_spec_t *)OMNI_NULL)                        // | || [B.4.1] S4_NS2B ||
+              != OMNI_DISPATCH_HALT)                                                                                 // | || [B.4.1] S4_NS2  ||
+          || (omni_dispatch_band_from_room(1U, (uint8_t *)OMNI_NULL) != OMNI_DISPATCH_ROLLBACK)                      // | || [B.4.1] S4_NS3  ||
+          || (omni_dispatch_band_from_room((uint8_t)OMNI_DISPATCH_VOID_U8, (uint8_t *)OMNI_NULL)                     // | || [B.4.1] S4_NS4A ||
+              != OMNI_DISPATCH_HALT)                                                                                 // | || [B.4.1] S4_NS4  ||
+          || (omni_sentinel_table_zero_with_cfg((omnicode_sentinel_table_t *)OMNI_NULL, &t_fb)                       // | || [B.4.1] S4_NS5A ||
+              != OMNI_TABLE_ROLLBACK)                                                                                // | || [B.4.1] S4_NS5  ||
+          || (omni_sentinel_table_zero_with_cfg((omnicode_sentinel_table_t *)OMNI_NULL, &t_psn)                      // | || [B.4.1] S4_NS6A ||
+              != OMNI_TABLE_HALT)                                                                                    // | || [B.4.1] S4_NS6  ||
+          || (omni_codes_protocol_status(&c_fb) != OMNI_CODES_PROCEED)                                               // | || [B.4.1] S4_CP1  ||
+          || (omni_dispatch_protocol_status(&d_fb) != OMNI_DISPATCH_PROCEED)                                         // | || [B.4.1] S4_DP1  ||
+          || (omni_table_protocol_status(&t_fb) != OMNI_TABLE_PROCEED)                                               // | || [B.4.1] S4_TP1  ||
+          || (omni_sentinels_protocol_status(&h_fb) != OMNI_SENTINELS_HUB_PROCEED)                                   // | || [B.4.1] S4_HP1  ||
+          || (omni_sentinels_protocol_status((const omnicode_sentinels_cfg_t *)OMNI_NULL)                            // | || [B.4.1] S4_HP2A ||
+              != OMNI_SENTINELS_HUB_AWAIT)                                                                           // | || [B.4.1] S4_HP2B ||
+          || (omni_sentinels_hub_sec1_always_pass(true) != OMNI_SENTINELS_HUB_PROCEED)) {                            // | || [B.4.1] S4_HS1T ||
+        return OMNI_CSNT_ROLLBACK;                                                                                   // | || [B.4.1] S4_RP4  ||
+      }                                                                                                              // | || [B.4.1] S4_EP4  ||
+    }                                                                                                                // | || [B.4.1] S4_NSE  ||
   }                                                                                                                  // | || [B.4.1] S4_PBE  ||
   return OMNI_CSNT_PROCEED;                                                                                        // ==| || [B.4.1] S4_OK   ||
 }                                                                                                                    // | || [B.4.1] END_S4  ||
@@ -973,8 +996,8 @@ c_sentinels_triad_gate(void) OMNI_NOEXCEPT {                                    
   OMNI_TRIPWIRE_GATE(OMNI_SENTINELS_ACTIVE_MASK == OMNI_SENTINELS_MASK_ALL, OMNI_CSNT_HALT);                         // | || [A.3.1] TG_WIRE ||
   v = c_sentinels_self_audit();                                                                                      // | || [A.3.1] TG_RUN  ||
   OMNI_THROW_IF(v != OMNI_CSNT_PROCEED, OMNI_CSNT_ROLLBACK);                                                         // | || [A.3.1] TG_THRW ||
-  OMNI_CLEAR_IF(OMNI_SENTINELS_SEALED == 1U, OMNI_CSNT_PROCEED);                                                     // | || [A.3.1] TG_CLR  ||
-  return OMNI_CATCH_OR(OMNI_SENTINELS_SEALED == 1U, OMNI_CSNT_PROCEED, OMNI_CSNT_AWAIT);                           // ==| || [A.3.1] TG_CTCH ||
+  OMNI_CLEAR_IF((OMNI_SENTINELS_SEALED == 1U) && omni_sentinels_is_ready(), OMNI_CSNT_PROCEED);                      // | || [A.3.1] TG_CLR  ||
+  return OMNI_CATCH_OR(OMNI_SENTINELS_SEALED == 1U, OMNI_CSNT_AWAIT, OMNI_CSNT_ROLLBACK);                          // ==| || [A.3.1] TG_CTCH ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Boundary Edge Probe, Signals & DAR_MAP | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
@@ -1004,11 +1027,11 @@ c_sentinels_edge_probe(void) OMNI_NOEXCEPT {                                    
   return OMNI_CSNT_PROCEED;                                                                                        // ==| || [A.4.1] EG_OK   ||
 }                                                                                                                    // | || [A.4.1] END_EG  ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.1] SIG_QUD ||
-// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F2A) ]------------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=c_sentinels:O.2..O.3 | res=R20 | code=T0.F2A.CODES.ERR_VOID_OR_NULL_UNLOCK (0xF3)   | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=c_sentinels:B.1..B.2 | res=R10 | code=T0.F2A.DISPATCH.ERR_VOID_OR_NULL_BAND_UNLOCK  | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=sentinels:hub+dag | res=R15 | code=T0.F2A.SENTINELS.ERR_INCOHERENT_STAGE_MASK(0xF4) | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=sentinels+readers | res=R5  | code=T0.F2A.SENTINELS.ERR_SEAL_BREACH_OR_VOID_HUB     | || [A.4.2] DAR_EMR ||
+// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (data/abi/error_codes/sentinels.toml 0x0201..0x0218) ]-----  | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=c_sentinels:O.2..O.3 | res=R20 | code=T0.F2A.CODES.ERR_VOID_OR_NULL_BYTE | 0xF3     | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=c_sentinels:B.1..B.2 | res=R10 | code=T0.F2A.DISPATCH.ERR_DISARMED_BAND_LOCK |0xF3  | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=sentinels:hub+dag | res=R15 | code=T0.F2A.SENTINELS.ERR_INCOHERENT_MASK | 0xF9      | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=sentinels+readers | res=R5  | code=T0.F2A.SENTINELS.ERR_FLOOR2A_SEAL | 0xF3         | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes Floor 2A driver verification into one VALID + SOUND Proof Sheet for Block 5 main().     | || [A.5] DOC_WHAT  ||

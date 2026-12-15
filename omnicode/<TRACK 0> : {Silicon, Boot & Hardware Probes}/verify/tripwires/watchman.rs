@@ -21,7 +21,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-14                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-15                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -30,7 +30,7 @@
 // || | @role          Classify Diff-to-Ring Scope (All 9 Floor Hubs = Ring 2), Reconcile Policy & Guard Axioms         | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Live-Policy CPI-SI Watchman Binary)               | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 Edition (std hosted binary over omnicode_track0)                           | || [M.5] CHASSIS   ||
-// || | @scale         O(F) over touched Track 0 git paths + O(H) 38-header wiring caps + O(1) policy hash              | || [M.5] SCALE     ||
+// || | @scale         O(F) over touched Track 0 git paths + O(H) 40-header wiring caps + O(1) policy hash              | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
 // || | @tags          domain:verify class:rust_bin wx_safe:false watchman:rings live_policy:true                       | || [M.5] TAGS      ||
 // || | @seams         in: verify/registry.toml, include/error_codes.toml, git | out: target/tripwires_state.toml       | || [M.6] SEAMS     ||
@@ -52,7 +52,7 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Watches changed files and updates its own rules cleanly whenever policy shifts so    : || [Z:-1] HUMAN    ||
 // ||   :     neither stale rules nor over/under-active test suites sneak past.                                         : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Reads [watchman_policy] from verify/registry.toml & 38 header caps    : || [Z:-1] ENGINE   ||
+// ||   :   For Systems Programmers & Architects: Reads [watchman_policy] from verify/registry.toml & 40 header caps    : || [Z:-1] ENGINE   ||
 // ||   :     from include/error_codes.toml, reconciles FNV-1a policy hashes in ../target/, & enforces axiom touches.   : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.9] GATE      ||
@@ -258,6 +258,8 @@ pub fn normalize_track_path(rel_path: &str) -> &str {                           
             p = rest;                                                                                                // | || [B.1] NRM_P2    ||
         } else if let Some(rest) = p.strip_prefix("../") {                                                           // | || [B.1] NRM_S3    ||
             p = rest;                                                                                                // | || [B.1] NRM_P3    ||
+        } else if let Some(rest) = p.strip_prefix("omnicode/") {                                                     // | || [B.1] NRM_S4    ||
+            p = rest;                                                                                                // | || [B.1] NRM_P4    ||
         } else {                                                                                                     // | || [B.1] NRM_EL    ||
             break;                                                                                                   // | || [B.1] NRM_BK    ||
         }                                                                                                            // | || [B.1] NRM_EIF   ||
@@ -297,6 +299,7 @@ pub fn classify_path_ring(rel_path: &str) -> u8 {                               
         || p == "cargo.slate"                                                                                        // | || [B.1] CPR_N2    ||
         || p == "CMakeLists.txt"                                                                                     // | || [B.1] CPR_N3    ||
         || p == "cmake.slate"                                                                                        // | || [B.1] CPR_N4    ||
+        || p == "Makefile"                                                                                           // | || [B.1] CPR_N4M   ||
         || p.starts_with("cmake/")                                                                                   // | || [B.1] CPR_N5    ||
         || p == "include/bedrock/prelude.h"                                                                          // | || [B.1] CPR_N6A   ||
         || p == "include/bedrock/chassis/chassis.h"                                                                  // | || [B.1] CPR_N6B   ||
@@ -552,7 +555,7 @@ fn format_watchman_card(                                                        
 }                                                                                                                    // | || [B.1] FN_CRDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Live Registry Policy, Wiring Caps, Target Ledger & CLI | Z=0 COGS ]-------------------------+ || [B.2] Z=0 BOX   ||
-// || | DOC: WHAT - Loads [watchman_policy] & 38 [[header_wiring]] caps, rejects [stale_policy] & drives CLI verbs.     | || [B.2] DOC_WHAT  ||
+// || | DOC: WHAT - Loads [watchman_policy] & 40 [[header_wiring]] caps, rejects [stale_policy] & drives CLI verbs.     | || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps live policy ownership inside verify/registry.toml while persisting colon-free state safely.   | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - B.2.1 parses registry/error register & rewrites 143-col policy lines; B.2.2 handles ledger & CLI.   | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Streaming TOML Loaders, Legacy [stale_policy] Rejector & 143-Col Rewriter ]-----------------------  | || [B.2.1] LEDGER  ||
@@ -867,7 +870,10 @@ fn write_stale_ledger(path: &Path, pol: &WatchmanPolicy, led: StaleLedger) -> Re
 // || | ---[ B.2.2: Read-Only Git Porcelain Observer & Live-Policy Watchman CLI Driver ]------------------------------- | || [B.2.2] DRIVER  ||
 fn collect_git_touched_paths(track_root: &Path) -> Vec<String> {                                                     // | || [B.2] FN_GIT    ||
     let out = Command::new("git")                                                                                    // | || [B.2] GIT_CMD   ||
-        .args(["-C", &track_root.to_string_lossy(), "status", "--porcelain", "--", "."])                             // | || [B.2] GIT_ARG   ||
+        .args([                                                                                                      // | || [B.2] GIT_ARG0  ||
+            "-C", &track_root.to_string_lossy(), "status", "--porcelain", "--",                                      // | || [B.2] GIT_ARG1  ||
+            ".", "../cmake", "../Makefile", "../../Makefile",                                                        // | || [B.2] GIT_ARG2  ||
+        ])                                                                                                           // | || [B.2] GIT_ARG3  ||
         .output();                                                                                                   // | || [B.2] GIT_RUN   ||
     let Ok(out) = out else { return Default::default(); };                                                           // | || [B.2] GIT_OK    ||
     if !out.status.success() { return Default::default(); }                                                          // | || [B.2] GIT_ST    ||
@@ -999,7 +1005,7 @@ fn run_watchman(track_root: &Path, args: &[String]) -> ExitCode {               
 // ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.3] WHY       ||
 // ||   : For Everyday Builders: Gives Silas an honest outside mirror that updates live when policy rules change.       : || [B.3] HUMAN     ||
 // ||   : For Systems Programmers & Architects: Pure Diff-to-Ring math (all 9 Floor C hubs -> Ring 2), FNV-1a policy    : || [B.3] ENGINE    ||
-// ||   :   reconciliation, 38-header skip caps & colon-free ../target/tripwires_state.toml with 0 external crates.     : || [B.3] ENGINE+   ||
+// ||   :   reconciliation, 40-header skip caps & colon-free ../target/tripwires_state.toml with 0 external crates.     : || [B.3] ENGINE+   ||
 // ||   : @body_contract class=rust_bin | archetype=operational | subsystems=2 | zero_unsafe=true | no_leak=true        : || [B.3] CONTRACT  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -1053,6 +1059,17 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
     if classify_path_ring("../cmake/registry.toml") != RING_ZERO_EXEC {                                              // | || [A.2] SA_R0C    ||
         return Err("watchman self-audit: ../cmake/registry.toml must be Ring 0");                                    // | || [A.2] SA_R0CE   ||
     }                                                                                                                // | || [A.2] SA_R0CX   ||
+    if classify_path_ring("omnicode/cmake/registry.toml") != RING_ZERO_EXEC {                                        // | || [A.2] SA_R0O    ||
+        return Err("watchman self-audit: omnicode/cmake/registry.toml must be Ring 0");                              // | || [A.2] SA_R0OE   ||
+    }                                                                                                                // | || [A.2] SA_R0OX   ||
+    if classify_path_ring("omnicode/cmake/track_0/asm_probes.cmake") != RING_MINOR {                                 // | || [A.2] SA_R2CM   ||
+        return Err("watchman self-audit: omnicode/cmake/*.cmake must be Ring 2");                                    // | || [A.2] SA_R2CME  ||
+    }                                                                                                                // | || [A.2] SA_R2CMX  ||
+    if classify_path_ring("omnicode/Makefile") != RING_MINOR                                                         // | || [A.2] SA_R2MK1  ||
+        || classify_path_ring("../../Makefile") != RING_MINOR                                                        // | || [A.2] SA_R2MK2  ||
+    {                                                                                                                // | || [A.2] SA_R2MK3  ||
+        return Err("watchman self-audit: Makefile twins must be Ring 2");                                            // | || [A.2] SA_R2MKE  ||
+    }                                                                                                                // | || [A.2] SA_R2MKX  ||
     if classify_path_ring("include/bedrock/prelude/trit_lift.h") != RING_MICRO {                                     // | || [A.2] SA_R1     ||
         return Err("watchman self-audit: trit_lift.h must be Ring 1");                                               // | || [A.2] SA_R1E    ||
     }                                                                                                                // | || [A.2] SA_R1X    ||
@@ -1118,7 +1135,11 @@ mod tests {                                                                     
     fn test_watchman_sec1_always_pass_ring_classification() {                                                        // | || [A.3] T1_FN     ||
         assert_eq!(classify_path_ring("include/error_codes.toml"), RING_ZERO_EXEC);                                  // | || [A.3] T1_A1     ||
         assert_eq!(classify_path_ring("../cmake/registry.toml"), RING_ZERO_EXEC);                                    // | || [A.3] T1_A1M1   ||
+        assert_eq!(classify_path_ring("omnicode/cmake/registry.toml"), RING_ZERO_EXEC);                              // | || [A.3] T1_A1M1B  ||
         assert_eq!(classify_path_ring("../cmake/track0.cmake"), RING_MINOR);                                         // | || [A.3] T1_A1M2   ||
+        assert_eq!(classify_path_ring("omnicode/cmake/track_0/asm_probes.cmake"), RING_MINOR);                       // | || [A.3] T1_A1M2B  ||
+        assert_eq!(classify_path_ring("omnicode/Makefile"), RING_MINOR);                                             // | || [A.3] T1_A1M3   ||
+        assert_eq!(classify_path_ring("../../Makefile"), RING_MINOR);                                                // | || [A.3] T1_A1M4   ||
         assert_eq!(classify_path_ring("include/bedrock/prelude/trit_lift.h"), RING_MICRO);                           // | || [A.3] T1_A1B    ||
         assert_eq!(classify_path_ring("include/bedrock/chassis/probe.h"), RING_MICRO);                               // | || [A.3] T1_A1C    ||
         assert_eq!(classify_path_ring("verify/tripwires/watchman.rs"), RING_MICRO);                                  // | || [A.3] T1_A2     ||
@@ -1137,7 +1158,7 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("boot/uefi/main.rs"), RING_MACRO);                                             // | || [A.3] T1_A5     ||
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));                                                        // | || [A.3] T1_L1     ||
         let (pol, wiring, reg_ok) = load_live_policy_and_wiring(&root).expect("live policy");                        // | || [A.3] T1_L2     ||
-        assert!(reg_ok && wiring.len() == 38 && pol.macro_max_skips == 0);                                           // | || [A.3] T1_L3     ||
+        assert!(reg_ok && wiring.len() == 40 && pol.macro_max_skips == 0);                                           // | || [A.3] T1_L3     ||
         assert_eq!(compute_policy_hash(&pol, &wiring), compute_policy_hash(&pol, &wiring));                          // | || [A.3] T1_L4     ||
         let led = StaleLedger::default();                                                                            // | || [A.3] T1_A6A    ||
         let clear = evaluate_tripwire(RING_MINOR, Some(RING_MINOR), &pol, led, false);                               // | || [A.3] T1_A6     ||
@@ -1325,7 +1346,7 @@ pub const WATCHMAN_MODULE_ID: &str = "omnicode.track0.verify.watchman";         
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
 // ||   : WHY Everyday Builders: Runs the outside observer check and clearly prints whether the ring fits what changed. : || [C.5] HUMAN     ||
 // ||   : WHY Systems Programmers & Consumers: Exposes is_watchman_ready(), watchman_status(), WATCHMAN_MODULE_ID &     : || [C.5] ENGINE    ||
-// ||   :   main() -> ExitCode(0..4) enforcing 9-hub Ring 2 escalation, FNV-1a policy sync & 38-header skip caps.       : || [C.5] ENGINE+   ||
+// ||   :   main() -> ExitCode(0..4) enforcing 9-hub Ring 2 escalation, FNV-1a policy sync & 40-header skip caps.       : || [C.5] ENGINE+   ||
 // ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; proposed ring matches touched paths & stale under cap -> 0.  : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; over-active immune (2) or stale expiry (4) pauses run.   : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; under-active immune ring requests wider check -> exit 3.    : || [C.5] WIT_RBK   ||

@@ -203,12 +203,23 @@ enum omnicode_trit_hub_axioms {                                                 
 /** @brief Root bedrock config latch mirrored from Floor 2C Hub O.4.1 intake seam. */                                // | || [O.4.1] DOC_BDK ||
 #define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_TRIT_HAS_GEN_CONFIG                                                         // | || [O.4.1] BDK_GEN ||
 #endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if !defined(OMNI_TRIT_DEF_MASK) && defined(OMNI_TRIT_DEF_MASK_HEX)                                                  // | || [O.4.1] BR_DMK  ||
+/** @brief Bridge generated/CLI OMNI_TRIT_DEF_MASK_HEX to Hub target leaf mask. */                                   // | || [O.4.1] DOC_BDM ||
+#define OMNI_TRIT_DEF_MASK OMNI_TRIT_DEF_MASK_HEX                                                                    // | || [O.4.1] SET_BDM ||
+#endif                                                                                                               // | || [O.4.1] END_BDM ||
+#if !defined(OMNI_TRIT_REQUIRE_ALL_DEFAULT) && defined(OMNI_TRIT_REQUIRE_ALL)                                        // | || [O.4.1] BR_REQ  ||
+/** @brief Bridge generated/CLI OMNI_TRIT_REQUIRE_ALL into _DEFAULT closure latch. */                                // | || [O.4.1] DOC_BRQ ||
+#define OMNI_TRIT_REQUIRE_ALL_DEFAULT OMNI_TRIT_REQUIRE_ALL                                                          // | || [O.4.1] SET_BRQ ||
+#endif                                                                                                               // | || [O.4.1] END_BRQ ||
 #if (OMNI_TRIT_HAS_GEN_CONFIG > 0) || defined(OMNI_TRIT_DEF_MASK)                                                    // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or -D DEF_MASK override applied. */                      // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TRIT_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_TRIT_STAGE_EXPLICIT_DEFAULT) || defined(OMNI_TRIT_REQUIRE_ALL_DEFAULT)                            // | || [O.4.1] CHK_IN2 ||
 /** @brief Compile-time provenance: 1 when -D STAGE_EXPLICIT or REQUIRE_ALL override applied. */                     // | || [O.4.1] DOC_IN2 ||
 #define OMNI_TRIT_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON2 ||
+#elif defined(OMNI_TRIT_REQUIRE_ALL)                                                                                 // | || [O.4.1] CHK_IN3 ||
+/** @brief Compile-time provenance: 1 when -D REQUIRE_ALL short-form override applied. */                            // | || [O.4.1] DOC_IN3 ||
+#define OMNI_TRIT_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON3 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
 /** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 Hub fallback policy applies. */                        // | || [O.4.1] DOC_IN0 ||
 #define OMNI_TRIT_CFG_INJECTED 0                                                                                     // | || [O.4.1] INJ_OFF ||
@@ -891,19 +902,7 @@ omni_trit_hub_t4_meet(                                                          
     enum omnicode_trit_hub_status a,                                                                                 // | || [A.2.2] FN_MT2  ||
     enum omnicode_trit_hub_status b                                                                                  // | || [A.2.2] FN_MT3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_MT4  ||
-  if ((a == OMNI_TRIT_HUB_HALT) || (b == OMNI_TRIT_HUB_HALT)) {                                                      // | || [A.2.2] MT_H1   ||
-    return OMNI_TRIT_HUB_HALT;                                                                                       // | || [A.2.2] MT_H2   ||
-  }                                                                                                                  // | || [A.2.2] MT_EH   ||
-  if ((a == OMNI_TRIT_HUB_ROLLBACK) || (b == OMNI_TRIT_HUB_ROLLBACK)) {                                              // | || [A.2.2] MT_R1   ||
-    return OMNI_TRIT_HUB_ROLLBACK;                                                                                   // | || [A.2.2] MT_R2   ||
-  }                                                                                                                  // | || [A.2.2] MT_ER   ||
-  if ((a == OMNI_TRIT_HUB_AWAIT) || (b == OMNI_TRIT_HUB_AWAIT)) {                                                    // | || [A.2.2] MT_A1   ||
-    return OMNI_TRIT_HUB_AWAIT;                                                                                      // | || [A.2.2] MT_A2   ||
-  }                                                                                                                  // | || [A.2.2] MT_EA   ||
-  if ((a == OMNI_TRIT_HUB_PROCEED) && (b == OMNI_TRIT_HUB_PROCEED)) {                                                // | || [A.2.2] MT_P1   ||
-    return OMNI_TRIT_HUB_PROCEED;                                                                                    // | || [A.2.2] MT_P2   ||
-  }                                                                                                                  // | || [A.2.2] MT_EP   ||
-  return OMNI_TRIT_HUB_HALT;                                                                                       // ==| || [A.2.2] MT_DEF  ||
+  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [A.2.2] MT_MIN  ||
 }                                                                                                                    // | || [A.2.2] END_MT  ||
 /** @brief Validate 8B Hub card (NULL->-1, void/0xFFFF->-2, bad rev/mask/flag->-1, ok->+1/0). */                     // | || [A.2.2] DOC_VL  ||
 OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_VL  ||
@@ -933,7 +932,7 @@ omni_trit_validate_cfg(const omnicode_trit_cfg_t *cfg) OMNI_NOEXCEPT {          
       && (cfg->stage_explicit == (uint8_t)OMNI_TRIT_FLAG_OFF)                                                        // | || [A.2.2] VL_FA2  ||
       && (cfg->require_all == (uint8_t)OMNI_TRIT_FLAG_ON);                                                           // | || [A.2.2] VL_FA3  ||
   OMNI_CLEAR_IF(full_auto, OMNI_TRIT_HUB_PROCEED);                                                                   // | || [A.2.2] VL_CLR  ||
-  return OMNI_CATCH_OR(full_auto, OMNI_TRIT_HUB_PROCEED, OMNI_TRIT_HUB_AWAIT);                                     // ==| || [A.2.2] VL_RET  ||
+  return OMNI_TRIT_HUB_AWAIT;                                                                                      // ==| || [A.2.2] VL_RET  ||
 }                                                                                                                    // | || [A.2.2] END_VL  ||
 /** @brief Resolve Hub policy card with explicit 2-bit provenance & config AWAIT hold. */                            // | || [A.2.2] DOC_RSF ||
 OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_RSF ||
@@ -970,6 +969,13 @@ omni_trit_resolve_cfg(                                                          
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_RS5  ||
   return omni_trit_resolve_cfg_from(cfg, OMNI_TRIT_SRC_DATA, out_cfg, out_src);                                    // ==| || [A.2.2] RS_DL   ||
 }                                                                                                                    // | || [A.2.2] END_RS  ||
+/** @brief Evaluate pure Floor 2C Hub protocol status (+1/0/-1/-2) over optional policy card. */                     // | || [A.2.2] DOC_PRO ||
+OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_PRO ||
+omni_trit_protocol_status(const omnicode_trit_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.2.2] FN_PRO  ||
+  omnicode_trit_cfg_t res;                                                                                           // | || [A.2.2] PRO_CF  ||
+  omnicode_trit_hub_source_t src = OMNI_TRIT_SRC_FALLBACK;                                                           // | || [A.2.2] PRO_SR  ||
+  return omni_trit_resolve_cfg(cfg, &res, &src);                                                                   // ==| || [A.2.2] PRO_RET ||
+}                                                                                                                    // | || [A.2.2] END_PRO ||
 /** @brief Sweep all 8 Floor 2C masks, verify 4 coherent states, fault traps & canary safety. */                     // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_S2  ||
 omni_trit_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                                  // | || [A.2.2] FN_S2   ||
@@ -1128,8 +1134,7 @@ omni_trit_hub_triad_gate_core_(                                                 
     *out_src = src;                                                                                                  // | || [A.3.2] W_SRC2  ||
   }                                                                                                                  // | || [A.3.2] W_SRC3  ||
   OMNI_CLEAR_IF(st == OMNI_TRIT_HUB_PROCEED, OMNI_TRIT_HUB_PROCEED);                                                 // | || [A.3.2] CLR_RET ||
-  return OMNI_CATCH_OR(st == OMNI_TRIT_HUB_PROCEED,                                                                  // | || [A.3.2] CAT_R1  ||
-      OMNI_TRIT_HUB_PROCEED, OMNI_TRIT_HUB_AWAIT);                                                                 // ==| || [A.3.2] CAT_R2  ||
+  return OMNI_TRIT_HUB_AWAIT;                                                                                      // ==| || [A.3.2] CAT_R2  ||
 }                                                                                                                    // | || [A.3.2] END_HTC ||
 /**
  * @brief Run live Floor 2C Hub provenance assertions through the 4-Signal Quad interlock gate.

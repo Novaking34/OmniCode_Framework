@@ -33,7 +33,7 @@
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Bedrock Floor 4A (Hardware Capabilities & Operating Envelope ABI, Limb 0x40)     | || [M.4] SYSTEM    ||
 # || | @role          Authoritative Pure-Data SSOT for 6 Feature-Mask Domains, 4 Thermal Envelopes & Floor 4A Leaves    | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (Staged Leg 0 Pass 2 Data Contract; 1:1 Paired With capabilities.tablet)          | || [M.4] MATURITY  ||
+# || | @maturity      Option A Active (Floor 4A 5/5 Active Data Contract; 1:1 Paired With capabilities.tablet)          | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Vault                      | || [M.5] PROFILE   ||
 # || | @scale         6 domains (48 ISA bits in @-8, 48..63==0) + 4 envs + 64B @-7 bus + 5 Fl 4A hdrs                   | || [M.5] SCALE     ||
@@ -58,7 +58,7 @@
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Lists what hardware abilities a machine can safely report (vector math, bit ops,      : || [M.8] HUMAN     ||
-# ||   :     crypto, atomics, memory guards, boot I/O) and the 4 safe power/heat levels before Floor 4A code is built.  : || [M.8] HUMAN+    ||
+# ||   :     crypto, atomics, memory guards, boot I/O) and the 4 safe power/heat levels enforced by Floor 4A.           : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Canonical Rank-0 ABI for Floor 4A (`include/bedrock/capabilities/`,    : || [M.8] ENGINE    ||
 # ||   :     limb `0x40`, mask `0x0F`, CSR `@-8 whose/rights` 48b + `@-7 them/bus` 64B) paired 1:1 with stone twin.     : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
@@ -93,7 +93,7 @@ rank = 0                                                                        
 version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
 coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
-status = "active_partial_3_of_5_leaves"                                                                               # | || [O.1] STATUS    ||
+status = "active_standard"                                                                                            # | || [O.1] STATUS    ||
 passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
 tablet_pair = "capabilities.tablet"                                                                                   # | || [O.1] PAIR      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -107,7 +107,7 @@ tablet_pair = "capabilities.tablet"                                             
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Floor 4A Capabilities Axioms ([capabilities_axioms]) | Z=0 BOUNDS ]-------------------------------------+ || [REQ] O.3 AXIOMS||
 # || | DOC: WHAT - Pins limb `0x40`, sub-hub mask `0x0F`, upstream masks, 6 domains, 48 bits, 4 envs, traps & PODs.     | || [O.3] DOC_WHAT  ||
-# || | DOC: WHY  - Eliminates magic numbers before Pass 2 `capabilities/{types,envelope,bus,probe,capabilities}.h` land.| || [O.3] DOC_WHY   ||
+# || | DOC: WHY  - Eliminates magic numbers across Floor 4A `capabilities/{types,envelope,bus,probe,capabilities}.h`.   | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Flat scalar values and hex pins so C/Rust codegen & verification suites consume them verbatim.       | || [O.3] DOC_HOW   ||
 [capabilities_axioms]                                                                                                 # | || [O.3] AXIOMS    ||
 interface_rev = 5                                                                                                     # | || [O.3] REV       ||
@@ -125,6 +125,11 @@ leaf_upstream_sentinels_hex = "0x01"                                            
 upstream_registers_mask_hex = "0x07"                                                                                  # | || [O.3] UP_REG    ||
 csr_rights_slot_signed = -8                                                                                           # | || [O.3] CSR_RGT   ||
 csr_bus_slot_signed = -7                                                                                              # | || [O.3] CSR_BUS   ||
+csr_vector_slot_signed = -11                                                                                          # | || [O.3] CSR_VEC   ||
+csr_surface_slot_signed = -12                                                                                         # | || [O.3] CSR_SRF   ||
+csr_power_slot_signed = -13                                                                                           # | || [O.3] CSR_PWR   ||
+csr_bind_core_mask_hex = "0x03"                                                                                       # | || [O.3] CSR_CORE  ||
+csr_bind_full_mask_hex = "0x1F"                                                                                       # | || [O.3] CSR_FULL  ||
 feature_domain_count = 6                                                                                              # | || [O.3] DOM_CNT   ||
 feature_bit_count = 48                                                                                                # | || [O.3] BIT_CNT   ||
 envelope_tier_count = 4                                                                                               # | || [O.3] ENV_CNT   ||
@@ -172,6 +177,16 @@ pacer_default_max_substeps = 3                                                  
 bus_cfg_pod_bytes = 12                                                                                                # | || [O.3] POD_BCF   ||
 bus_surface_row_pod_bytes = 16                                                                                        # | || [O.3] POD_SRW   ||
 bus_table_pod_bytes = 120                                                                                             # | || [O.3] POD_BTB   ||
+isa_profile_count = 7                                                                                                 # | || [O.3] ISA_CNT   ||
+body_capabilities_pod_bytes = 128                                                                                     # | || [O.3] POD_BODY  ||
+body_capabilities_align_bytes = 8                                                                                     # | || [O.3] BODY_ALN  ||
+probe_cfg_pod_bytes = 12                                                                                              # | || [O.3] POD_PCF   ||
+isa_profile_row_pod_bytes = 16                                                                                        # | || [O.3] POD_IRW   ||
+probe_table_pod_bytes = 120                                                                                           # | || [O.3] POD_PTB   ||
+handoff_cap_export_bytes = 8                                                                                          # | || [O.3] HND_BYT   ||
+handoff_cap_offset_bytes = 24                                                                                         # | || [O.3] HND_OFF   ||
+probe_upstream_chassis_bit_hex = "0x08"                                                                               # | || [O.3] UP_PRB_C  ||
+probe_upstream_reg_bank_mask_hex = "0x03"                                                                             # | || [O.3] UP_PRB_R  ||
 result_card_pod_bytes = 20                                                                                            # | || [O.3] POD_CRD   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Floor 4A Sub-Hub Leaf Bits ([capabilities_bits]) | Z=0 LEAF BITS ]--------------------------------------+ || [O.4] BITS      ||
@@ -205,8 +220,9 @@ mask_all = 15                                                                   
 # || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] Z=0 BOX   ||
 # || | - [B.1] [Square]   Capability Domains  : 6 8-bit bands (`0..47`) + 48 canonical cross-ISA bit flags across ISAs. | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> Operating Envelopes : 4 bounded power/thermal tiers (`0..2` + `255` fail-closed fault tier).  | || [B.0] COG_2     ||
-# || | - [B.3] {Circle}   Floor 4A Leaf Map   : 5 Floor 4A headers (`types+env+bus` active + 2 staged `0:AWAIT` stubs). | || [B.0] COG_3     ||
-# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `domains=6`, `no_leak`).   | || [B.0] COG_4     ||
+# || | - [B.3] {Circle}   Floor 4A Leaf Map   : 5 active Floor 4A headers (`types+env+bus+probe` + `capabilities.h`).   | || [B.0] COG_3     ||
+# || | - [B.4] [Square]   ISA & Body Layout   : 7 `OMNI_ARCH_*` baseline profiles + `128B` `BodyCapabilities` offsets.  | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `domains=6`, `no_leak`).   | || [B.0] COG_5     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Six 8-Bit Hardware Capability Domains ([[capability_domains]]) | Z=0 DOMAINS ]-----------------+ || [B.1] DOMAINS   ||
 # || | DOC: WHAT - Partitions bits `0..47` of the 64-bit capability mask into 6 orthogonal 8-bit hardware domains.      | || [B.1] DOC_WHAT  ||
@@ -335,9 +351,9 @@ shed_mask_hex = "0x0000FFFFFFFFFFFF"                                            
 policy = "Fail-closed thermal breach; sheds burst lanes and raises 0xF3/0xFF (0xFD step-down)."                       # | || [B.2.2] EF_POL  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # || +---[ B.3: {Circle} Floor 4A Capabilities Leaf Topology ([[capabilities_leaves]]) | Z=0 LEAF MAP ]-----------------+ || [B.3] LEAVES    ||
-# || | DOC: WHAT - Tracks Floor 4A's 4 leaves (`0x01..0x08`) and sub-hub (`0x0F`, Limb `0x40`), `types+env+bus` live.   | || [B.3] DOC_WHAT  ||
+# || | DOC: WHAT - Tracks Floor 4A's 4 leaves (`0x01..0x08`) and sub-hub (`0x0F`, Limb `0x40`), all 5/5 active.         | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Pass 2 Floor 4A header topology explicit and verifiable across leaves and hub (`5/16` states). | || [B.3] DOC_WHY   ||
-# || | DOC: HOW  - Leaf entries (`B.3.1`) paired with Floor 4A sub-hub (`B.3.2`); 3 leaves active, 2 siblings 0:AWAIT.  | || [B.3] DOC_HOW   ||
+# || | DOC: HOW  - Leaf entries (`B.3.1`) paired with Floor 4A sub-hub (`B.3.2`); all 5 Floor 4A headers active.        | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Floor 4A Leaves (`0x01..0x08`: `types`, `envelope`, `bus`, `probe`) ]------------------------------- | || [B.3.1] STG_LF  ||
 [[capabilities_leaves]]                                                                                               # | || [B.3.1] LF_0    ||
 index = 0                                                                                                             # | || [B.3.1] L0_IDX  ||
@@ -365,22 +381,103 @@ index = 3                                                                       
 name = "probe"                                                                                                        # | || [B.3.1] L3_NAME ||
 mask_hex = "0x08"                                                                                                     # | || [B.3.1] L3_MASK ||
 header = "include/bedrock/capabilities/probe.h"                                                                       # | || [B.3.1] L3_HDR  ||
-status = "staged_0_await"                                                                                             # | || [B.3.1] L3_ST   ||
-# || | ---[ B.3.2: Staged Floor 4A Sub-Hub (`0x0F`, Limb `0x40`) ]----------------------------------------------------- | || [B.3.2] STG_HUB ||
+status = "active_standard"                                                                                            # | || [B.3.1] L3_ST   ||
+# || | ---[ B.3.2: Active Floor 4A Sub-Hub (`0x0F`, Limb `0x40`) ]----------------------------------------------------- | || [B.3.2] STG_HUB ||
 [[capabilities_leaves]]                                                                                               # | || [B.3.2] LF_4    ||
 index = 4                                                                                                             # | || [B.3.2] L4_IDX  ||
 name = "capabilities"                                                                                                 # | || [B.3.2] L4_NAME ||
 mask_hex = "0x0F"                                                                                                     # | || [B.3.2] L4_MASK ||
 header = "include/bedrock/capabilities/capabilities.h"                                                                # | || [B.3.2] L4_HDR  ||
-status = "staged_0_await"                                                                                             # | || [B.3.2] L4_ST   ||
+status = "active_standard"                                                                                            # | || [B.3.2] L4_ST   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Maps every silicon feature band, thermal tier, and Floor 4A header in plain sight.      : || [B.4] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Locks 6 domains (48 bits), 4 envs & 5 headers 1:1 with stone twin while  : || [B.4] ENGINE    ||
-# ||   :   promoting `types/envelope/bus` (`0x01..0x04 -> 0x07`) ahead of `probe/hub` (`Floor 4A < 5`).                 : || [B.4] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | domains=6 | envelopes=4 | leaves=5 | no_leak=true   : || [B.4] CONTRACT  ||
-# ||   : Floor 4A capability domains, operating envelopes, and staged leaf roster sealed cleanly; yielding to Block 4.  : || [B.4] HANDOFF   ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# || +---[ B.4: [Square] Multi-ISA Baselines & 128B BodyCapabilities Layout | Z=0 PROBE ABI ]---------------------------+ || [B.4] PROBE_ABI ||
+# || | DOC: WHAT - Pins 7 `OMNI_ARCH_*` baseline rows (`0..6`) and exact `128B` `omnicode_body_capabilities_t` offsets. | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps compile-time ISA synthesis, CSR binds (`@-8/-7/-11/-12/-13`) & Floor 4B handoff zero-magic.    | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `capabilities.tablet` ROOM 3.4 1:1 for `probe.h` & Floor 5 reader hydration (`120B` table).  | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Seven ISA Baseline Profiles ([[isa_capability_baselines]]) ]---------------------------------------- | || [B.4.1] ISA_TBL ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_0  ||
+arch_id = 0                                                                                                           # | || [B.4.1] A0_ID   ||
+name = "OMNI_ARCH_UNKNOWN"                                                                                            # | || [B.4.1] A0_NAME ||
+ptr_bits = 32                                                                                                         # | || [B.4.1] A0_PTR  ||
+min_simd_bytes = 8                                                                                                    # | || [B.4.1] A0_SIMD ||
+default_tier = 0                                                                                                      # | || [B.4.1] A0_TIER ||
+os_vec_save_default = 0                                                                                               # | || [B.4.1] A0_OSV  ||
+default_cacheline_bytes = 32                                                                                          # | || [B.4.1] A0_CL   ||
+baseline_mask48_hex = "0x0000010140000000"                                                                            # | || [B.4.1] A0_MSK  ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_1  ||
+arch_id = 1                                                                                                           # | || [B.4.1] A1_ID   ||
+name = "OMNI_ARCH_X86_64"                                                                                             # | || [B.4.1] A1_NAME ||
+ptr_bits = 64                                                                                                         # | || [B.4.1] A1_PTR  ||
+min_simd_bytes = 16                                                                                                   # | || [B.4.1] A1_SIMD ||
+default_tier = 1                                                                                                      # | || [B.4.1] A1_TIER ||
+os_vec_save_default = 1                                                                                               # | || [B.4.1] A1_OSV  ||
+default_cacheline_bytes = 64                                                                                          # | || [B.4.1] A1_CL   ||
+baseline_mask48_hex = "0x0000030171001141"                                                                            # | || [B.4.1] A1_MSK  ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_2  ||
+arch_id = 2                                                                                                           # | || [B.4.1] A2_ID   ||
+name = "OMNI_ARCH_AARCH64"                                                                                            # | || [B.4.1] A2_NAME ||
+ptr_bits = 64                                                                                                         # | || [B.4.1] A2_PTR  ||
+min_simd_bytes = 16                                                                                                   # | || [B.4.1] A2_SIMD ||
+default_tier = 1                                                                                                      # | || [B.4.1] A2_TIER ||
+os_vec_save_default = 1                                                                                               # | || [B.4.1] A2_OSV  ||
+default_cacheline_bytes = 64                                                                                          # | || [B.4.1] A2_CL   ||
+baseline_mask48_hex = "0x0000030159001141"                                                                            # | || [B.4.1] A2_MSK  ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_3  ||
+arch_id = 3                                                                                                           # | || [B.4.1] A3_ID   ||
+name = "OMNI_ARCH_RISCV64"                                                                                            # | || [B.4.1] A3_NAME ||
+ptr_bits = 64                                                                                                         # | || [B.4.1] A3_PTR  ||
+min_simd_bytes = 8                                                                                                    # | || [B.4.1] A3_SIMD ||
+default_tier = 1                                                                                                      # | || [B.4.1] A3_TIER ||
+os_vec_save_default = 0                                                                                               # | || [B.4.1] A3_OSV  ||
+default_cacheline_bytes = 64                                                                                          # | || [B.4.1] A3_CL   ||
+baseline_mask48_hex = "0x000001014D000100"                                                                            # | || [B.4.1] A3_MSK  ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_4  ||
+arch_id = 4                                                                                                           # | || [B.4.1] A4_ID   ||
+name = "OMNI_ARCH_X86_32"                                                                                             # | || [B.4.1] A4_NAME ||
+ptr_bits = 32                                                                                                         # | || [B.4.1] A4_PTR  ||
+min_simd_bytes = 8                                                                                                    # | || [B.4.1] A4_SIMD ||
+default_tier = 0                                                                                                      # | || [B.4.1] A4_TIER ||
+os_vec_save_default = 0                                                                                               # | || [B.4.1] A4_OSV  ||
+default_cacheline_bytes = 64                                                                                          # | || [B.4.1] A4_CL   ||
+baseline_mask48_hex = "0x0000010171001100"                                                                            # | || [B.4.1] A4_MSK  ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_5  ||
+arch_id = 5                                                                                                           # | || [B.4.1] A5_ID   ||
+name = "OMNI_ARCH_ARM32"                                                                                              # | || [B.4.1] A5_NAME ||
+ptr_bits = 32                                                                                                         # | || [B.4.1] A5_PTR  ||
+min_simd_bytes = 8                                                                                                    # | || [B.4.1] A5_SIMD ||
+default_tier = 0                                                                                                      # | || [B.4.1] A5_TIER ||
+os_vec_save_default = 0                                                                                               # | || [B.4.1] A5_OSV  ||
+default_cacheline_bytes = 32                                                                                          # | || [B.4.1] A5_CL   ||
+baseline_mask48_hex = "0x0000010159001100"                                                                            # | || [B.4.1] A5_MSK  ||
+[[isa_capability_baselines]]                                                                                          # | || [B.4.1] ARCH_6  ||
+arch_id = 6                                                                                                           # | || [B.4.1] A6_ID   ||
+name = "OMNI_ARCH_RISCV32"                                                                                            # | || [B.4.1] A6_NAME ||
+ptr_bits = 32                                                                                                         # | || [B.4.1] A6_PTR  ||
+min_simd_bytes = 8                                                                                                    # | || [B.4.1] A6_SIMD ||
+default_tier = 0                                                                                                      # | || [B.4.1] A6_TIER ||
+os_vec_save_default = 0                                                                                               # | || [B.4.1] A6_OSV  ||
+default_cacheline_bytes = 32                                                                                          # | || [B.4.1] A6_CL   ||
+baseline_mask48_hex = "0x000001014D000100"                                                                            # | || [B.4.1] A6_MSK  ||
+# || | ---[ B.4.2: 128B BodyCapabilities POD Layout ([body_capabilities_layout]) ]------------------------------------- | || [B.4.2] LAYOUT  ||
+[body_capabilities_layout]                                                                                            # | || [B.4.2] LY_TB   ||
+total_bytes = 128                                                                                                     # | || [B.4.2] LY_TOT  ||
+align_bytes = 8                                                                                                       # | || [B.4.2] LY_ALN  ||
+off_bus = 0                                                                                                           # | || [B.4.2] LY_BUS  ||
+off_caps = 64                                                                                                         # | || [B.4.2] LY_CAP  ||
+off_handoff_cap_word64 = 88                                                                                           # | || [B.4.2] LY_HND  ||
+off_chassis = 96                                                                                                      # | || [B.4.2] LY_CHS  ||
+off_envelope = 108                                                                                                    # | || [B.4.2] LY_ENV  ||
+off_interface_rev = 116                                                                                               # | || [B.4.2] LY_REV  ||
+off_tail_flags = 118                                                                                                  # | || [B.4.2] LY_FLG  ||
+off_reserved_pad = 124                                                                                                # | || [B.4.2] LY_PAD  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Maps every silicon feature band, thermal tier, ISA floor & Floor 4A header in view.     : || [B.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Locks 6 domains (48 bits), 4 envs, 7 ISA rows & 5 headers 1:1 with stone : || [B.5] ENGINE    ||
+# ||   :   while promoting all 5 Floor 4A headers (`types..probe + capabilities.h`, `0x00..0x0F`, `5/16` DAG states).   : || [B.5] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | domains=6 | envelopes=4 | leaves=5 | no_leak=true   : || [B.5] CONTRACT  ||
+# ||   : Floor 4A capability domains, operating envelopes, ISA baselines & leaf roster sealed cleanly; yielding to B4.  : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
@@ -397,7 +494,7 @@ status = "staged_0_await"                                                       
 # || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Capabilities Structural Calipers) | Z=0 ALWAYS_PASS ]-----------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Locks 6 domains, 48 bits, 4 envelopes, 5 header entries (3 active + 2 0B), limb `0x40` & hub `0x0F`. | || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Locks 6 domains, 48 bits, 4 envelopes, 5 active Floor 4A headers (5/5), limb `0x40` & hub `0x0F`.    | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken bit-band or envelope math.          | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.invariants]` binds exact machine-checked counts cross-verified against `capabilities.tablet`.| || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
@@ -406,11 +503,11 @@ expected_domains = 6                                                            
 expected_feature_bits = 48                                                                                            # | || [A.1.1] BITS48  ||
 expected_envelopes = 4                                                                                                # | || [A.1.1] ENVS    ||
 expected_header_entries = 5                                                                                           # | || [A.1.1] HDRS    ||
-active_header_entries = 3                                                                                             # | || [A.1.1] ACT_HDR ||
+active_header_entries = 5                                                                                             # | || [A.1.1] ACT_HDR ||
 bedrock_limb_bit_hex = "0x40"                                                                                         # | || [A.1.1] LIMB    ||
 sub_hub_mask_hex = "0x0F"                                                                                             # | || [A.1.1] HUB_MSK ||
 reserved_upper_bits_zero = true                                                                                       # | || [A.1.1] RSV_ZR  ||
-staged_placeholders_zero_bytes = true                                                                                 # | || [A.1.1] P2_0B   ||
+staged_header_entries = 0                                                                                             # | || [A.1.1] P2_0B   ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR_RQ ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
@@ -449,7 +546,7 @@ halting_gate = "NULL:TRIPWIRE if reserved bits 48..63 unlock or thermal fault 0x
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> 6 domains (48 bits), 4 envelopes & 5 Floor 4A headers match tablet 1:1"                     # | || [A.4.2] SIG_P1  ||
-catch_0 = "0:CATCH -> Floor 4A types+env+bus (0x07) active while 2 siblings rest at 0B"                               # | || [A.4.2] SIG_0   ||
+catch_0 = "0:CATCH -> Floor 4A all 5 headers (0x0F) active while bedrock.h Pass-2 mounts await"                       # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> domain mask overlap, bit >= 48, or tier skew routed via [audit.dar]"                        # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing capabilities.tablet, corrupt seal, or W^X breach -> Op"                     # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
@@ -515,7 +612,7 @@ baton_consumers = [                                                             
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> 6 domains (48 bits), 4 envelopes & 5 Floor 4A headers match stone"                      # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> types/envelope/bus active (0x07) while probe/capabilities rest at 0B"                           # | || [C.2.1] POS_2   ||
+await_0 = "0:AWAIT -> Floor 4A 5/5 headers active (0x0F) while bedrock.h Pass-2 mount awaits"                         # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes bit-band or tier skew"                       # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 4A ABI"                    # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||

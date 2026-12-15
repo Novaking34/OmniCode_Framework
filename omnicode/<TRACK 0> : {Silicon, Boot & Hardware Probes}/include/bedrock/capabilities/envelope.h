@@ -1156,7 +1156,7 @@ omni_cap_envelope_init_from_table(                                              
   }                                                                                                                  // | || [B.3.2] IF_ERB  ||
   row_idx = (tier_code == (uint8_t)OMNI_CAP_ENV_THERMAL_FAULT_NULL)                                                  // | || [B.3.2] IF_IX1  ||
       ? (uint8_t)3U : tier_code;                                                                                     // | || [B.3.2] IF_IX2  ||
-  rw = &tbl->rows[row_idx];                                                                                          // | || [B.3.2] IF_GRW  ||
+  rw = &tbl->rows[omni_index_nospec((size_t)row_idx, (size_t)OMNI_CAP_ENVELOPE_COUNT)];                              // | || [B.3.2] IF_GRW  ||
   tbl_src = (omnicode_cap_envelope_source_t)tbl->source;                                                             // | || [B.3.2] IF_GTS  ||
   comb_src = (omnicode_cap_envelope_source_t)((unsigned)tbl_src | (unsigned)res_src);                                // | || [B.3.2] IF_OR   ||
   out_env->tier_code = rw->tier_code;                                                                                // | || [B.3.2] IF_W1   ||
@@ -1210,7 +1210,7 @@ omni_cap_envelope_protocol_status(const omnicode_cap_envelope_cfg_t *probe_cfg) 
 // || | - [A.1]    [VERIFY]   Always Pass  : 10 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over Leaf 0 & 0/1/2A. | || [A.0] STEP_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail   : Non-destructive fault inversion, reserves, thermal breach & CapSet shed.   | || [A.0] STEP_2    ||
 // || | - [A.3]    [TRIAD]    Live Gate    : 1 OMNI_TRIPWIRE + 1x triad_gate_core_ + cfg & headroom_pct triad gates.    | || [A.0] STEP_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4 tiers, clock/audio/CL/shed & DAR_MAP (EC_73..EC_74).   | || [A.0] STEP_4    ||
+// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4 tiers, clock/audio/CL/shed & DAR (0x0408..0x040E).     | || [A.0] STEP_4    ||
 // || | - [A.5]    [PROOF]    Proof Sheet  : Pure macro_from_ground(), live O(frontier) macro_clarity & audit_verdict.  | || [A.0] STEP_5    ||
 // || | - [A.6]    [WHY]      WHY/Contract : Z=-1 dual WHY & 22-key @audit_contract (domain=capabilities, asserts=11).  | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1599,7 +1599,7 @@ OMNI_NODISCARD static inline int omni_cap_envelope_triad_gate(uint8_t headroom_p
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence Sweep & DAR Map | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Sweeps all 4 envelopes (0/1/2/255), clock/audio/CL/shed tables, init_tier, t4_meet & DAR cards.     | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 1 feeds bus/probe/capabilities cleanly without redundant 2x self-audit overhead.      | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes.toml EC_73..EC_74.        | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes/capabilities 0x0408..0E.  | || [A.4] DOC_HOW   ||
 // || | T4_COND: +1:PROCEED 4 tiers & gates ok | 0:AWAIT down-tier/narrow | -1:ROLLBACK skew | NULL:HALT drift.         | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: One-Layer-Up 4-Envelope Profile Sweep, Tier Materializer & Core Gate Probe ]----------------------- | || [A.4.1] PROBE   ||
 /** @brief Section 4 1-layer-up emergence sweep across all 4 envelopes, elasticity & core gates. */                  // | || [A.4.1] DOC_EP  ||
@@ -1804,7 +1804,7 @@ omni_cap_envelope_audit_verdict(const omnicode_cap_envelope_cfg_t *cfg) OMNI_NOE
 // ||   : For Everyday Builders: Verifies every thermal gear, RAM/VRAM reserve cushion, and vector shedding mask on the : || [A.6] HUMAN     ||
 // ||   :   stack so overheating or memory pressure trims workload bursts cleanly instead of locking up the computer.   : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Live Leaf 1 [CAPABILITIES] 4x4 state-machine bench pinning 10 static    : || [A.6] ENGINE    ||
-// ||   :   asserts, 1 OMNI_TRIPWIRE, 1x sec2 core, O(frontier) Leaf 0 check & DAR_MAP error pointers (EC_73..EC_74).   : || [A.6] ENGINE+   ||
+// ||   :   asserts, 1 OMNI_TRIPWIRE, 1x sec2 core, O(frontier) Leaf 0 check & DAR_MAP pointers (0x0408..0x040E).       : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=capabilities | subsystems=3 | archetype=c_header_abi                  : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=11 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||

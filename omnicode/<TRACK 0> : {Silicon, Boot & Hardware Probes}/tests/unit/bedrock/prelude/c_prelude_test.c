@@ -815,7 +815,21 @@ static int omni_cpre_section4_provenance_bitmask(void) OMNI_NOEXCEPT {          
         || (s_o != OMNI_ORDER_SRC_CONFIG_DATA)                                                                       // | || [B.3] PRV_M12   ||
         || (omni_bits_resolve_cfg_from(&bit_fb, OMNI_BITS_SRC_CONFIG_DATA, &o_b, &s_b)                               // | || [B.3] PRV_M13   ||
             != OMNI_BITS_AWAIT)                                                                                      // | || [B.3] PRV_M14   ||
-        || (s_b != OMNI_BITS_SRC_CONFIG_DATA)) {                                                                     // | || [B.3] PRV_M15   ||
+        || (s_b != OMNI_BITS_SRC_CONFIG_DATA)                                                                        // | || [B.3] PRV_M15   ||
+        || (OMNI_PRELUDE_TIP_MASK != (OMNI_PRELUDE_BIT_BYTES | OMNI_PRELUDE_BIT_TRIT_LIFT))                          // | || [B.3] PRV_TIP   ||
+        || (omni_prelude_protocol_status(&pre_fb) != OMNI_PRELUDE_PROCEED)                                           // | || [B.3] PRV_PS1   ||
+        || (omni_prelude_protocol_status((const omnicode_prelude_cfg_t *)OMNI_NULL)                                  // | || [B.3] PRV_PS2A  ||
+            != OMNI_PRELUDE_AWAIT)                                                                                   // | || [B.3] PRV_PS2   ||
+        || (omni_prelude_hub_sec1_always_pass(false) != OMNI_PRELUDE_PROCEED)                                        // | || [B.3] PRV_S1F   ||
+        || (omni_prelude_hub_sec1_always_pass(true) != OMNI_PRELUDE_PROCEED)                                         // | || [B.3] PRV_S1T   ||
+        || (omni_dialect_protocol_status(&dia_fb) < OMNI_DIALECT_AWAIT)                                              // | || [B.3] PRV_PD0   ||
+        || (omni_attrs_protocol_status(&atr_fb) != OMNI_ATTRS_PROCEED)                                               // | || [B.3] PRV_PD1   ||
+        || (omni_triad_protocol_status(&trd_fb) != OMNI_TRIAD_PROCEED)                                               // | || [B.3] PRV_PD2   ||
+        || (omni_width_protocol_status(&wid_fb) != OMNI_WIDTH_PROCEED)                                               // | || [B.3] PRV_PD3   ||
+        || (omni_order_protocol_status(&ord_fb) != OMNI_ORDER_PROCEED)                                               // | || [B.3] PRV_PD4   ||
+        || (omni_bits_protocol_status(&bit_fb) != OMNI_BITS_PROCEED)                                                 // | || [B.3] PRV_PD5   ||
+        || (omni_bytes_protocol_status(&byt_fb) != OMNI_BYTES_PROCEED)                                               // | || [B.3] PRV_PD6   ||
+        || (omni_trit_lift_protocol_status(&tlf_fb) != OMNI_TRIT_LIFT_PROCEED)) {                                    // | || [B.3] PRV_PD7   ||
       return 1;                                                                                                      // | || [B.3] PRV_E6    ||
     }                                                                                                                // | || [B.3] PRV_C6    ||
   }                                                                                                                  // | || [B.3] PRV_BE    ||
@@ -933,7 +947,8 @@ static int omni_c_prelude_triad_gate(void) OMNI_NOEXCEPT {                      
   OMNI_TRIPWIRE_GATE(sa == OMNI_C_PRELUDE_T4_PROCEED, OMNI_C_PRELUDE_T4_HALT);                                       // | || [A.3] GATE_WIRE ||
   OMNI_THROW_IF(orch != 1, OMNI_C_PRELUDE_T4_ROLLBACK);                                                              // | || [A.3] THROW_IF  ||
   OMNI_CLEAR_IF(ep, OMNI_C_PRELUDE_T4_PROCEED);                                                                      // | || [A.3] CLEAR_IF  ||
-  return OMNI_CATCH_OR(ep, OMNI_C_PRELUDE_T4_PROCEED, OMNI_C_PRELUDE_T4_AWAIT);                                      // | || [A.3] CATCH_OR  ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.3] CATCH_1   ||
+      omni_prelude_edge_probe(), OMNI_C_PRELUDE_T4_AWAIT, OMNI_C_PRELUDE_T4_ROLLBACK);                               // | || [A.3] CATCH_OR  ||
 }                                                                                                                    // | || [A.3] END_TG    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR_MAP | Z=0 EMERGENCE ]-------------------------+ || [A.4] EMERGE    ||
@@ -943,11 +958,11 @@ static int omni_c_prelude_triad_gate(void) OMNI_NOEXCEPT {                      
 // || | T4_COND A.4: +1=PROCEED (Floor 0->1 clean) | 0=AWAIT (hold) | -1=ROLLBACK (0xF4) | NULL=HALT (0xF3 seal breach) | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: 4-Signal Quad Mapping (0xF6 CLEAR / 0xF5 CATCH / 0xF4 THROW / 0xF3 TRIPWIRE) ]--------------------- | || [A.4.1] SIGNALS ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF4/0xF9 RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
-// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F0.PRELUDE) ]------------------ | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=c_prelude_test:O.1 | res=R20 | code=T0.F0.PRELUDE.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_VFY   ||
-// || | DAR_MAP 2: sec=A.2 | target=c_prelude_test:B.3 | res=R10 | code=T0.F0.PRELUDE.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_VAL   ||
-// || | DAR_MAP 3: sec=A.3 | target=prelude.h:dag_gate | res=R15 | code=T0.F0.PRELUDE.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4] DAR_ASR   ||
-// || | DAR_MAP 4: sec=A.4 | target=floor1_chassis     | res=R5  | code=T0.F0.PRELUDE.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4] DAR_EMR   ||
+// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (data/abi/error_codes/prelude.toml 0x0033..0x0038) ]-------  | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=c_prelude_test:O.1 | res=R20 | code=T0.F0.PRELUDE.ERR_TWIN_WING_SEAL | 0xF3         | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=c_prelude_test:B.3 | res=R10 | code=T0.F0.PRELUDE.ERR_VOID_HUB_CFG | 0xFF           | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 3: sec=A.3 | target=prelude.h:dag_gate | res=R15 | code=T0.F0.PRELUDE.ERR_INCOHERENT_MASK | 0xF9        | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 4: sec=A.4 | target=floor1_chassis     | res=R5  | code=T0.F0.PRELUDE.ERR_NULL_HUB_SINK | 0xF4          | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes A.1..A.4 driver verification into a single VALID + SOUND Proof Sheet for Block 5.       | || [A.5] DOC_WHAT  ||

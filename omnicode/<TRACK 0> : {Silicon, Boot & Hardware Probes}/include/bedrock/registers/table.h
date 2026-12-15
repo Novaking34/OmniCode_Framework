@@ -183,7 +183,7 @@ enum omnicode_reg_table_axioms {                                                
 #define OMNI_REG_TABLE_PROBE_BAD_REV ((uint32_t)OMNI_U_CONST(99))                                                    // | || [PIN] BAD_REV99 ||
 /** @brief Unknown high-bit mode mask probe (0x7F) proving -1:ROLLBACK on stray bits. */                             // | || [O.3.2] DOC_BMD ||
 #define OMNI_REG_TABLE_PROBE_BAD_MODE ((uint8_t)OMNI_U_CONST(0x7F))                                                  // | || [PIN] BAD_MD7F  ||
-/** @brief Disarmed Z0_LOCK mode mask probe (0x07) proving fail-closed -2:HALT (EC_67). */                           // | || [O.3.2] DOC_DSM ||
+/** @brief Disarmed Z0_LOCK mode mask probe (0x07) proving fail-closed -2:HALT (0x0310). */                          // | || [O.3.2] DOC_DSM ||
 #define OMNI_REG_TABLE_PROBE_DISARM_MODE ((uint8_t)OMNI_U_CONST(0x07))                                               // | || [PIN] DISARM_07 ||
 /** @brief Narrowed Z0-only mode mask probe (0x08) yielding clean 0:AWAIT hold. */                                   // | || [O.3.2] DOC_PRT ||
 #define OMNI_REG_TABLE_PROBE_PARTIAL_MODE ((uint8_t)OMNI_U_CONST(0x08))                                              // | || [PIN] PART_08   ||
@@ -445,7 +445,8 @@ static inline void omni_set_reg_entry(                                          
     const char *arm64,                                                                                               // | || [B.1.1] ST_ARM  ||
     const char *riscv64                                                                                              // | || [B.1.1] ST_RV   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.1] ST_OPN  ||
-  if ((dst == OMNI_NULL) || (tribble == OMNI_NULL)) {                                                                // | || [B.1.1] ST_NUL  ||
+  if ((dst == OMNI_NULL) || (tribble == OMNI_NULL) || (tribble[0] == '\0') || (tribble[1] == '\0')                   // | || [B.1.1] ST_NUL  ||
+      || (tribble[2] == '\0') || (tribble[3] != '\0') || !omni_tribble_is_valid(tribble)) {                          // | || [B.1.1] ST_TRI  ||
     return;                                                                                                          // | || [B.1.1] ST_RET  ||
   }                                                                                                                  // | || [B.1.1] ST_ENL  ||
   omni_zero_bytes(dst, sizeof(*dst));                                                                                // | || [B.1.1] SET_ZRO ||
@@ -613,8 +614,9 @@ OMNI_NODISCARD static inline const omnicode_reg_spec_t *omni_reg_lookup_by_index
 // || | DOC: HOW  - B.2.1 runs t4_meet/validate/resolve; B.2.2 locks omni_reg_spec_lengths_ok_ across all 7 buffers.    | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Monotone T4 Meet, Policy Defaults, 8B Validator & Null-Sink-Dominant Resolver ]-------------------- | || [B.2.1] POLICY  ||
 /** @brief Combine two Leaf 2 T4 statuses via monotone meet-semilattice (-2 < -1 < 0 < +1). */                       // | || [B.2.1] DOC_MT  ||
-OMNI_NODISCARD static inline int omni_reg_table_t4_meet(int a, int b) OMNI_NOEXCEPT {                                // | || [B.2.1] FN_MT   ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.2.1] MT_RET  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_t4_meet(                                  // | || [B.2.1] FN_MT1  ||
+    enum omnicode_reg_table_status a, enum omnicode_reg_table_status b) OMNI_NOEXCEPT {                              // | || [B.2.1] FN_MT2  ||
+  return OMNI_CATCH_OR((int)a < (int)b, a, b);                                                                     // ==| || [B.2.1] MT_RET  ||
 }                                                                                                                    // | || [B.2.1] END_MT  ||
 /** @brief Return active compiled Leaf 2 policy POD from O.4.2 valves cleanly. */                                    // | || [B.2.1] DOC_DCF ||
 OMNI_NODISCARD static inline omnicode_reg_table_cfg_t                                                                // | || [B.2.1] RET_DCF ||
@@ -629,7 +631,7 @@ omni_reg_table_fallback_cfg(void) OMNI_NOEXCEPT {                               
   return cfg;                                                                                                      // ==| || [B.2.1] FCF_RET ||
 }                                                                                                                    // | || [B.2.1] END_FCF ||
 /** @brief Validate 8B Leaf 2 policy POD: +1 PROCEED, 0 AWAIT, -1 ROLLBACK, -2 HALT (Z0/void). */                    // | || [B.2.1] DOC_VAL ||
-OMNI_NODISCARD static inline int omni_reg_table_validate_cfg(                                                        // | || [B.2.1] FN_VAL1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_validate_cfg(                             // | || [B.2.1] FN_VAL1 ||
     const omnicode_reg_table_cfg_t *cfg                                                                              // | || [B.2.1] FN_VAL2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_VAL3 ||
   unsigned int mmask;                                                                                                // | || [B.2.1] VL_MM   ||
@@ -637,7 +639,7 @@ OMNI_NODISCARD static inline int omni_reg_table_validate_cfg(                   
   bool z0_disarmed;                                                                                                  // | || [B.2.1] VL_Z0B  ||
   bool full_strict;                                                                                                  // | || [B.2.1] VL_FS   ||
   if (cfg == OMNI_NULL) {                                                                                            // | || [B.2.1] VL_NUL  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.2.1] VL_RNL  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.2.1] VL_RNL  ||
   }                                                                                                                  // | || [B.2.1] VL_ENL  ||
   mmask = (unsigned int)cfg->mode_mask;                                                                              // | || [B.2.1] VL_GM   ||
   void_hit = (cfg->version_tag == 0U) || (cfg->version_tag == OMNI_REG_TABLE_VOID_REV32)                             // | || [B.2.1] VL_VH1  ||
@@ -646,92 +648,96 @@ OMNI_NODISCARD static inline int omni_reg_table_validate_cfg(                   
       || (cfg->strict_seed_parity == OMNI_REG_TABLE_VOID_U8)                                                         // | || [B.2.1] VL_VH4  ||
       || (cfg->scrub_on_zero == OMNI_REG_TABLE_VOID_U8);                                                             // | || [B.2.1] VL_VH5  ||
   z0_disarmed = ((mmask & (unsigned int)OMNI_REG_TABLE_MODE_Z0_LOCK) == 0U);                                         // | || [B.2.1] VL_Z0L  ||
-  OMNI_TRIPWIRE_GATE(!void_hit && !z0_disarmed, (int)OMNI_REG_TABLE_STATUS_HALT);                                    // | || [B.2.1] VL_RHL  ||
+  OMNI_TRIPWIRE_GATE(!void_hit && !z0_disarmed, OMNI_REG_TABLE_STATUS_HALT);                                         // | || [B.2.1] VL_RHL  ||
   if ((cfg->version_tag != (uint32_t)OMNI_REG_TABLE_INTERFACE_REV)                                                   // | || [B.2.1] VL_REV  ||
       || ((mmask & (~(unsigned int)OMNI_REG_TABLE_MODE_ALL)) != 0U)                                                  // | || [B.2.1] VL_HIM  ||
       || (cfg->require_alias_parity > (uint8_t)1U) || (cfg->strict_seed_parity > (uint8_t)1U)                        // | || [B.2.1] VL_FL1  ||
       || (cfg->scrub_on_zero > (uint8_t)1U)) {                                                                       // | || [B.2.1] VL_FL2  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.2.1] VL_RFL  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.2.1] VL_RFL  ||
   }                                                                                                                  // | || [B.2.1] VL_EFL  ||
   full_strict = (mmask == (unsigned int)OMNI_REG_TABLE_MODE_ALL)                                                     // | || [B.2.1] VL_FS1  ||
       && (cfg->require_alias_parity == (uint8_t)1U) && (cfg->strict_seed_parity == (uint8_t)1U)                      // | || [B.2.1] VL_FS2  ||
       && (cfg->scrub_on_zero == (uint8_t)1U);                                                                        // | || [B.2.1] VL_FS3  ||
   return OMNI_CATCH_OR(                                                                                              // | || [B.2.1] VL_OK1  ||
-      full_strict,                                                                                                   // | || [B.2.1] VL_OK2  ||
-      (int)OMNI_REG_TABLE_STATUS_PROCEED, (int)OMNI_REG_TABLE_STATUS_AWAIT);                                       // ==| || [B.2.1] VL_OK3  ||
+      full_strict, OMNI_REG_TABLE_STATUS_PROCEED, OMNI_REG_TABLE_STATUS_AWAIT);                                    // ==| || [B.2.1] VL_OK3  ||
 }                                                                                                                    // | || [B.2.1] END_VAL ||
-/** @brief Return true iff 2-bit provenance byte lies inside [0..3]. */                                              // | || [B.2.1] DOC_SV  ||
-OMNI_NODISCARD static inline bool omni_reg_table_source_is_valid(uint8_t src) OMNI_NOEXCEPT {                        // | || [B.2.1] FN_SV   ||
-  return src <= (uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA;                                                           // ==| || [B.2.1] SV_RET  ||
+/** @brief Return true iff 2-bit provenance tag lies inside [0..3]. */                                               // | || [B.2.1] DOC_SV  ||
+OMNI_NODISCARD static inline bool omni_reg_table_source_is_valid(                                                    // | || [B.2.1] FN_SV1  ||
+    omnicode_reg_table_source_t src) OMNI_NOEXCEPT {                                                                 // | || [B.2.1] FN_SV2  ||
+  const int raw = (int)src;                                                                                          // | || [B.2.1] SV_RAW  ||
+  return (raw >= (int)OMNI_REG_TABLE_SRC_FALLBACK) && (raw <= (int)OMNI_REG_TABLE_SRC_CONFIG_DATA);                // ==| || [B.2.1] SV_RET  ||
 }                                                                                                                    // | || [B.2.1] END_SV  ||
 /** @brief Return true iff 2-bit provenance represents pure O.4.2 fallback (0). */                                   // | || [B.2.1] DOC_SF  ||
-OMNI_NODISCARD static inline bool omni_reg_table_source_is_fallback(uint8_t src) OMNI_NOEXCEPT {                     // | || [B.2.1] FN_SF   ||
-  return src == (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                              // ==| || [B.2.1] SF_RET  ||
+OMNI_NODISCARD static inline bool omni_reg_table_source_is_fallback(                                                 // | || [B.2.1] FN_SF1  ||
+    omnicode_reg_table_source_t src) OMNI_NOEXCEPT {                                                                 // | || [B.2.1] FN_SF2  ||
+  return src == OMNI_REG_TABLE_SRC_FALLBACK;                                                                       // ==| || [B.2.1] SF_RET  ||
 }                                                                                                                    // | || [B.2.1] END_SF  ||
 /** @brief Return true iff 2-bit provenance has the CONFIG bit (bit 0) active. */                                    // | || [B.2.1] DOC_SC  ||
-OMNI_NODISCARD static inline bool omni_reg_table_source_has_config(uint8_t src) OMNI_NOEXCEPT {                      // | || [B.2.1] FN_SC   ||
+OMNI_NODISCARD static inline bool omni_reg_table_source_has_config(                                                  // | || [B.2.1] FN_SC1  ||
+    omnicode_reg_table_source_t src) OMNI_NOEXCEPT {                                                                 // | || [B.2.1] FN_SC2  ||
   return omni_reg_table_source_is_valid(src)                                                                         // | || [B.2.1] SC_C1   ||
-      && ((src & (uint8_t)OMNI_REG_TABLE_SRC_CONFIG) != (uint8_t)0U);                                              // ==| || [B.2.1] SC_RET  ||
+      && (((unsigned int)src & (unsigned int)OMNI_REG_TABLE_SRC_CONFIG) != 0U);                                    // ==| || [B.2.1] SC_RET  ||
 }                                                                                                                    // | || [B.2.1] END_SC  ||
 /** @brief Return true iff 2-bit provenance has the DATA/CALLER bit (bit 1) active. */                               // | || [B.2.1] DOC_SD  ||
-OMNI_NODISCARD static inline bool omni_reg_table_source_has_data(uint8_t src) OMNI_NOEXCEPT {                        // | || [B.2.1] FN_SD   ||
+OMNI_NODISCARD static inline bool omni_reg_table_source_has_data(                                                    // | || [B.2.1] FN_SD1  ||
+    omnicode_reg_table_source_t src) OMNI_NOEXCEPT {                                                                 // | || [B.2.1] FN_SD2  ||
   return omni_reg_table_source_is_valid(src)                                                                         // | || [B.2.1] SD_C1   ||
-      && ((src & (uint8_t)OMNI_REG_TABLE_SRC_CALLER) != (uint8_t)0U);                                              // ==| || [B.2.1] SD_RET  ||
+      && (((unsigned int)src & (unsigned int)OMNI_REG_TABLE_SRC_CALLER) != 0U);                                    // ==| || [B.2.1] SD_RET  ||
 }                                                                                                                    // | || [B.2.1] END_SD  ||
 /** @brief Null-Sink-Dominant atomic Leaf 2 policy resolver accepting 2-bit caller provenance. */                    // | || [B.2.1] DOC_RF  ||
-OMNI_NODISCARD static inline int omni_reg_table_resolve_cfg_from(                                                    // | || [B.2.1] FN_RF1  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_resolve_cfg_from(                         // | || [B.2.1] FN_RF1  ||
     const omnicode_reg_table_cfg_t *caller_cfg,                                                                      // | || [B.2.1] FN_RF2  ||
-    uint8_t caller_src,                                                                                              // | || [B.2.1] FN_RFS  ||
+    omnicode_reg_table_source_t caller_src,                                                                          // | || [B.2.1] FN_RFS  ||
     omnicode_reg_table_cfg_t *OMNI_RESTRICT out_effective,                                                           // | || [B.2.1] FN_RF3  ||
-    uint8_t *OMNI_RESTRICT out_source                                                                                // | || [B.2.1] FN_RF4  ||
+    omnicode_reg_table_source_t *OMNI_RESTRICT out_source                                                            // | || [B.2.1] FN_RF4  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_RF5  ||
   omnicode_reg_table_cfg_t cand;                                                                                     // | || [B.2.1] RS_CND  ||
-  uint8_t src;                                                                                                       // | || [B.2.1] RS_SRC  ||
-  int st;                                                                                                            // | || [B.2.1] RS_ST   ||
+  omnicode_reg_table_source_t src;                                                                                   // | || [B.2.1] RS_SRC  ||
+  enum omnicode_reg_table_status st;                                                                                 // | || [B.2.1] RS_ST   ||
   OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.2.1] RS_DOM1 ||
       (caller_cfg == OMNI_NULL)                                                                                      // | || [B.2.1] RS_DOM2 ||
-          || (omni_reg_table_validate_cfg(caller_cfg) != (int)OMNI_REG_TABLE_STATUS_HALT),                           // | || [B.2.1] RS_DOM3 ||
-      (int)OMNI_REG_TABLE_STATUS_HALT);                                                                              // | || [B.2.1] RS_DOM4 ||
+          || (omni_reg_table_validate_cfg(caller_cfg) != OMNI_REG_TABLE_STATUS_HALT),                                // | || [B.2.1] RS_DOM3 ||
+      OMNI_REG_TABLE_STATUS_HALT);                                                                                   // | || [B.2.1] RS_DOM4 ||
   if ((out_effective == OMNI_NULL) || !omni_reg_table_source_is_valid(caller_src)) {                                 // | || [B.2.1] RS_NUL  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.2.1] RS_RNL  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.2.1] RS_RNL  ||
   }                                                                                                                  // | || [B.2.1] RS_ENL  ||
   if (caller_cfg == OMNI_NULL) {                                                                                     // | || [B.2.1] RS_DEF  ||
     cand = omni_reg_table_default_cfg();                                                                             // | || [B.2.1] RS_DCF  ||
     src = (OMNI_REG_TABLE_CFG_INJECTED > 0)                                                                          // | || [B.2.1] RS_DS1  ||
-        ? (uint8_t)OMNI_REG_TABLE_SRC_CONFIG : (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                 // | || [B.2.1] RS_DS2  ||
+        ? OMNI_REG_TABLE_SRC_CONFIG : OMNI_REG_TABLE_SRC_FALLBACK;                                                   // | || [B.2.1] RS_DS2  ||
     st = omni_reg_table_validate_cfg(&cand);                                                                         // | || [B.2.1] RS_DVL  ||
-    if (st < (int)OMNI_REG_TABLE_STATUS_AWAIT) {                                                                     // | || [B.2.1] RS_DER  ||
+    if (st < OMNI_REG_TABLE_STATUS_AWAIT) {                                                                          // | || [B.2.1] RS_DER  ||
       return st;                                                                                                     // | || [B.2.1] RS_DRT  ||
     }                                                                                                                // | || [B.2.1] RS_EER  ||
     *out_effective = cand;                                                                                           // | || [B.2.1] RS_DW   ||
     if (out_source != OMNI_NULL) {                                                                                   // | || [B.2.1] RS_DSW  ||
       *out_source = src;                                                                                             // | || [B.2.1] RS_DSX  ||
     }                                                                                                                // | || [B.2.1] RS_EDS  ||
-    return (int)OMNI_REG_TABLE_STATUS_AWAIT;                                                                         // | || [B.2.1] RS_DAW  ||
+    return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // | || [B.2.1] RS_DAW  ||
   }                                                                                                                  // | || [B.2.1] RS_EDF  ||
   st = omni_reg_table_validate_cfg(caller_cfg);                                                                      // | || [B.2.1] RS_CVL  ||
-  if (st < (int)OMNI_REG_TABLE_STATUS_AWAIT) {                                                                       // | || [B.2.1] RS_CER  ||
+  if (st < OMNI_REG_TABLE_STATUS_AWAIT) {                                                                            // | || [B.2.1] RS_CER  ||
     return st;                                                                                                       // | || [B.2.1] RS_CRT  ||
   }                                                                                                                  // | || [B.2.1] RS_ECE  ||
-  src = OMNI_CATCH_OR(caller_src == (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK,                                            // | || [B.2.1] RS_ES1  ||
-      (uint8_t)OMNI_REG_TABLE_SRC_CALLER, caller_src);                                                               // | || [B.2.1] RS_ES2  ||
+  src = OMNI_CATCH_OR(caller_src == OMNI_REG_TABLE_SRC_FALLBACK,                                                     // | || [B.2.1] RS_ES1  ||
+      OMNI_REG_TABLE_SRC_CALLER, caller_src);                                                                        // | || [B.2.1] RS_ES2  ||
   *out_effective = *caller_cfg;                                                                                      // | || [B.2.1] RS_CW   ||
   if (out_source != OMNI_NULL) {                                                                                     // | || [B.2.1] RS_CSW  ||
     *out_source = src;                                                                                               // | || [B.2.1] RS_CSX  ||
   }                                                                                                                  // | || [B.2.1] RS_ECS  ||
   if (omni_reg_table_source_has_config(src)) {                                                                       // | || [B.2.1] RS_CIF  ||
-    return omni_reg_table_t4_meet(st, (int)OMNI_REG_TABLE_STATUS_AWAIT);                                             // | || [B.2.1] RS_CAW  ||
+    return omni_reg_table_t4_meet(st, OMNI_REG_TABLE_STATUS_AWAIT);                                                  // | || [B.2.1] RS_CAW  ||
   }                                                                                                                  // | || [B.2.1] RS_CEN  ||
   return st;                                                                                                       // ==| || [B.2.1] RS_RET  ||
 }                                                                                                                    // | || [B.2.1] END_RF  ||
 /** @brief Null-Sink-Dominant atomic Leaf 2 policy resolver (HALT dominates NULL sink). */                           // | || [B.2.1] DOC_RES ||
-OMNI_NODISCARD static inline int omni_reg_table_resolve_cfg(                                                         // | || [B.2.1] FN_RES1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_resolve_cfg(                              // | || [B.2.1] FN_RES1 ||
     const omnicode_reg_table_cfg_t *caller_cfg,                                                                      // | || [B.2.1] FN_RES2 ||
     omnicode_reg_table_cfg_t *OMNI_RESTRICT out_effective,                                                           // | || [B.2.1] FN_RES3 ||
-    uint8_t *OMNI_RESTRICT out_source                                                                                // | || [B.2.1] FN_RES4 ||
+    omnicode_reg_table_source_t *OMNI_RESTRICT out_source                                                            // | || [B.2.1] FN_RES4 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_RES5 ||
   return omni_reg_table_resolve_cfg_from(                                                                            // | || [B.2.1] RS_DL1  ||
-      caller_cfg, (uint8_t)OMNI_REG_TABLE_SRC_CALLER, out_effective, out_source);                                  // ==| || [B.2.1] RS_DL2  ||
+      caller_cfg, OMNI_REG_TABLE_SRC_CALLER, out_effective, out_source);                                           // ==| || [B.2.1] RS_DL2  ||
 }                                                                                                                    // | || [B.2.1] END_RES ||
 // || | ---[ B.2.2: Fixed-Capacity RegSpec Length & NUL-Termination Bounds Guard ]------------------------------------- | || [B.2.2] BOUNDS  ||
 /** @brief Verify all 7 RegSpec string lengths fit strictly < cap & end in NUL. */                                   // | || [B.2.2] DOC_LOK ||
@@ -777,11 +783,11 @@ OMNI_NODISCARD static inline bool omni_reg_spec_lengths_ok_(                    
 // || | DOC: HOW  - B.3.1 runs omni_reg_table_eval & is_valid; B.3.2 exposes hardened lookup, equal & protocol_status.  | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Policy-Steered 27-Slot RegisterTable Evaluator & Preserved Boolean Verifier ]---------------------- | || [B.3.1] EVAL    ||
 /** @brief Evaluate a 27-slot RegisterTable under optional Leaf 2 policy (+1/0/-1/-2). */                            // | || [B.3.1] DOC_EVL ||
-OMNI_NODISCARD static inline int omni_reg_table_eval(                                                                // | || [B.3.1] FN_EVL1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_eval(                                     // | || [B.3.1] FN_EVL1 ||
     const omnicode_reg_table_t *t, const omnicode_reg_table_cfg_t *cfg                                               // | || [B.3.1] FN_EVL2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_EVL3 ||
   omnicode_reg_table_cfg_t eff = omni_reg_table_default_cfg();                                                       // | || [B.3.1] EV_EFF  ||
-  int cfg_st;                                                                                                        // | || [B.3.1] EV_CST  ||
+  enum omnicode_reg_table_status cfg_st;                                                                             // | || [B.3.1] EV_CST  ||
   size_t i;                                                                                                          // | || [B.3.1] EV_I    ||
   size_t j;                                                                                                          // | || [B.3.1] EV_J    ||
   int8_t k;                                                                                                          // | || [B.3.1] EV_K    ||
@@ -789,27 +795,27 @@ OMNI_NODISCARD static inline int omni_reg_table_eval(                           
     eff = *cfg;                                                                                                      // | || [B.3.1] EV_CCP  ||
   }                                                                                                                  // | || [B.3.1] EV_CEN  ||
   cfg_st = omni_reg_table_validate_cfg(&eff);                                                                        // | || [B.3.1] EV_CVL  ||
-  if (cfg_st < (int)OMNI_REG_TABLE_STATUS_AWAIT) {                                                                   // | || [B.3.1] EV_CER  ||
+  if (cfg_st < OMNI_REG_TABLE_STATUS_AWAIT) {                                                                        // | || [B.3.1] EV_CER  ||
     return cfg_st;                                                                                                   // | || [B.3.1] EV_CRT  ||
   }                                                                                                                  // | || [B.3.1] EV_ECE  ||
   if (t == OMNI_NULL) {                                                                                              // | || [B.3.1] EV_NUL  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.3.1] EV_RNL  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.3.1] EV_RNL  ||
   }                                                                                                                  // | || [B.3.1] EV_ENL  ||
   if ((t->slots_total == 0U) && (t->stored_slots == 0U) && (t->regbank_size_bytes == 0U)) {                          // | || [B.3.1] EV_ZRO  ||
-    return (int)OMNI_REG_TABLE_STATUS_AWAIT;                                                                         // | || [B.3.1] EV_AWT  ||
+    return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // | || [B.3.1] EV_AWT  ||
   }                                                                                                                  // | || [B.3.1] EV_EZR  ||
   if ((t->address_min != (int8_t)OMNI_REG_ADDR_MIN) || (t->address_max != (int8_t)OMNI_REG_ADDR_MAX)                 // | || [B.3.1] EV_HD1  ||
       || (t->slots_total != (uint8_t)OMNI_REG_SLOTS_TOTAL)                                                           // | || [B.3.1] EV_HD2  ||
       || (t->stored_slots != (uint8_t)OMNI_REG_STORED_SLOTS)                                                         // | || [B.3.1] EV_HD3  ||
       || (t->word_bytes != (uint8_t)OMNI_REG_WORD_BYTES)                                                             // | || [B.3.1] EV_HD4  ||
       || (t->regbank_size_bytes != (uint16_t)OMNI_REGBANK_SIZE_BYTES)) {                                             // | || [B.3.1] EV_HD5  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.3.1] EV_RHD  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.3.1] EV_RHD  ||
   }                                                                                                                  // | || [B.3.1] EV_EHD  ||
   for (i = 0U; i < (size_t)OMNI_REG_PLANE_COUNT; ++i) {                                                              // | || [B.3.1] EV_PLP  ||
     const omnicode_plane_spec_t *p = &t->planes[i];                                                                  // | || [B.3.1] EV_PP   ||
     if ((p->plane != (uint8_t)i) || (p->polarity != omni_reg_plane_polarity((uint8_t)i))                             // | || [B.3.1] EV_PC1  ||
         || (p->index_min > p->index_max)) {                                                                          // | || [B.3.1] EV_PC2  ||
-      return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                    // | || [B.3.1] EV_RPL  ||
+      return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                         // | || [B.3.1] EV_RPL  ||
     }                                                                                                                // | || [B.3.1] EV_EPC  ||
   }                                                                                                                  // | || [B.3.1] EV_EPLP ||
   if (eff.strict_seed_parity != 0U) {                                                                                // | || [B.3.1] EV_SSP  ||
@@ -821,19 +827,19 @@ OMNI_NODISCARD static inline int omni_reg_table_eval(                           
         || (t->planes[OMNI_PLANE_CSR_NEGATIVE].index_max != (int8_t)OMNI_REG_CSR_INDEX_MAX)                          // | || [B.3.1] EV_S2B  ||
         || (t->planes[OMNI_PLANE_EXT_RESERVED].index_min != (int8_t)OMNI_REG_EXT_INDEX_MIN)                          // | || [B.3.1] EV_S3A  ||
         || (t->planes[OMNI_PLANE_EXT_RESERVED].index_max != (int8_t)OMNI_REG_EXT_INDEX_MAX)) {                       // | || [B.3.1] EV_S3B  ||
-      return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                    // | || [B.3.1] EV_RSS  ||
+      return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                         // | || [B.3.1] EV_RSS  ||
     }                                                                                                                // | || [B.3.1] EV_ESS  ||
   }                                                                                                                  // | || [B.3.1] EV_ESSP ||
   if ((t->entries[0].index != (int8_t)OMNI_REG_ZERO_SINK_INDEX)                                                      // | || [B.3.1] EV_Z0A  ||
       || (t->entries[0].plane != (uint8_t)OMNI_PLANE_CENTER_EQUILIBRIUM)                                             // | || [B.3.1] EV_Z0B  ||
       || (t->entries[0].storage_offset_bytes != (int16_t)OMNI_REG_OFFSET_UNBACKED)                                   // | || [B.3.1] EV_Z0C  ||
       || !omni_reg_bytes_eq(t->entries[0].tribble, "000", (size_t)OMNI_REG_TRIBBLE_LEN)) {                           // | || [B.3.1] EV_Z0D  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.3.1] EV_RZ0  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.3.1] EV_RZ0  ||
   }                                                                                                                  // | || [B.3.1] EV_EZ0  ||
   if ((eff.strict_seed_parity != 0U)                                                                                 // | || [B.3.1] EV_ZC1  ||
       && ((t->entries[0].code_len != (uint8_t)OMNI_REG_TABLE_Z0_CODE_LEN)                                            // | || [B.3.1] EV_ZC2  ||
           || !omni_reg_bytes_eq(t->entries[0].code, "Z0", (size_t)OMNI_REG_TABLE_Z0_CODE_LEN))) {                    // | || [B.3.1] EV_ZC3  ||
-    return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                      // | || [B.3.1] EV_RZC  ||
+    return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.3.1] EV_RZC  ||
   }                                                                                                                  // | || [B.3.1] EV_EZC  ||
   for (k = (int8_t)1; k <= (int8_t)OMNI_REG_SYMMETRY_PAIRS; ++k) {                                                   // | || [B.3.1] EV_KLP  ||
     const omnicode_reg_spec_t *pos = &t->entries[(size_t)k];                                                         // | || [B.3.1] EV_POS  ||
@@ -845,7 +851,7 @@ OMNI_NODISCARD static inline int omni_reg_table_eval(                           
     if ((pos->index != k) || (neg->index != (int8_t)(-k))                                                            // | || [B.3.1] EV_KC1  ||
         || (pos->storage_offset_bytes != omni_reg_storage_offset(k))                                                 // | || [B.3.1] EV_KC2  ||
         || (neg->storage_offset_bytes != omni_reg_storage_offset((int8_t)(-k)))) {                                   // | || [B.3.1] EV_KC3  ||
-      return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                    // | || [B.3.1] EV_RK1  ||
+      return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                         // | || [B.3.1] EV_RK1  ||
     }                                                                                                                // | || [B.3.1] EV_EK1  ||
     if (((unsigned int)eff.mode_mask & (unsigned int)OMNI_REG_TABLE_MODE_SYMMETRY) != 0U) {                          // | || [B.3.1] EV_SYM  ||
       omni_tribble_negate(pos->tribble, flip);                                                                       // | || [B.3.1] EV_NG1  ||
@@ -854,29 +860,29 @@ OMNI_NODISCARD static inline int omni_reg_table_eval(                           
           || !omni_reg_bytes_eq(back, pos->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)                                    // | || [B.3.1] EV_TC2  ||
           || !omni_tribble_decode_index(pos->tribble, &dec_p) || (dec_p != k)                                        // | || [B.3.1] EV_TC3  ||
           || !omni_tribble_decode_index(neg->tribble, &dec_n) || (dec_n != (int8_t)(-k))) {                          // | || [B.3.1] EV_TC4  ||
-        return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                  // | || [B.3.1] EV_RK2  ||
+        return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                       // | || [B.3.1] EV_RK2  ||
       }                                                                                                              // | || [B.3.1] EV_ETC  ||
     }                                                                                                                // | || [B.3.1] EV_ESYM ||
   }                                                                                                                  // | || [B.3.1] EV_EKLP ||
-  for (i = 0U; i < (size_t)OMNI_REG_SLOTS_TOTAL; ++i) {                                                              // | || [B.3.1] EV_ULP1 ||
-    const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.1] EV_EP   ||
+  for (i = 0U; i < (size_t)OMNI_REG_SLOTS_TOTAL; ++i) {                                                              // | || [B.3.1] EV_LP0  ||
+    const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.1] EV_EP0  ||
     if ((e->plane != omni_reg_plane_for_index(e->index)) || !omni_reg_spec_lengths_ok_(e)) {                         // | || [B.3.1] EV_EC1  ||
-      return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                    // | || [B.3.1] EV_RE1  ||
+      return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                         // | || [B.3.1] EV_RE1  ||
     }                                                                                                                // | || [B.3.1] EV_EEC  ||
     if ((eff.require_alias_parity != 0U)                                                                             // | || [B.3.1] EV_SA1  ||
         && (e->name_len == e->alias_len)                                                                             // | || [B.3.1] EV_SA2  ||
         && omni_reg_bytes_eq(e->name, e->alias, (size_t)e->name_len)) {                                              // | || [B.3.1] EV_SA3  ||
-      return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                    // | || [B.3.1] EV_RSA  ||
+      return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                         // | || [B.3.1] EV_RSA  ||
     }                                                                                                                // | || [B.3.1] EV_ESA  ||
+  }                                                                                                                  // | || [B.3.1] EV_EL0  ||
+  for (i = 0U; i < (size_t)OMNI_REG_SLOTS_TOTAL; ++i) {                                                              // | || [B.3.1] EV_ULP1 ||
+    const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.1] EV_EP   ||
     for (j = i + 1U; j < (size_t)OMNI_REG_SLOTS_TOTAL; ++j) {                                                        // | || [B.3.1] EV_ULP2 ||
       const omnicode_reg_spec_t *o = &t->entries[j];                                                                 // | || [B.3.1] EV_OP   ||
-      if (!omni_reg_spec_lengths_ok_(o)) {                                                                           // | || [B.3.1] EV_OLK  ||
-        return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                  // | || [B.3.1] EV_ROL  ||
-      }                                                                                                              // | || [B.3.1] EV_EOL  ||
       if (((e->code_len == o->code_len) && omni_reg_bytes_eq(e->code, o->code, (size_t)e->code_len))                 // | || [B.3.1] EV_UQ1  ||
           || ((e->name_len == o->name_len)                                                                           // | || [B.3.1] EV_UQ2A ||
               && omni_reg_bytes_eq(e->name, o->name, (size_t)e->name_len))) {                                        // | || [B.3.1] EV_UQ2B ||
-        return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                  // | || [B.3.1] EV_RUQ1 ||
+        return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                       // | || [B.3.1] EV_RUQ1 ||
       }                                                                                                              // | || [B.3.1] EV_EUQ1 ||
       if ((eff.require_alias_parity != 0U)                                                                           // | || [B.3.1] EV_AL1  ||
           && (((unsigned int)eff.mode_mask & (unsigned int)OMNI_REG_TABLE_MODE_TOKENS) != 0U)) {                     // | || [B.3.1] EV_AL2  ||
@@ -886,7 +892,7 @@ OMNI_NODISCARD static inline int omni_reg_table_eval(                           
                 && omni_reg_bytes_eq(e->name, o->alias, (size_t)e->name_len))                                        // | || [B.3.1] EV_UQ4B ||
             || ((e->alias_len == o->name_len)                                                                        // | || [B.3.1] EV_UQ5A ||
                 && omni_reg_bytes_eq(e->alias, o->name, (size_t)e->alias_len))) {                                    // | || [B.3.1] EV_UQ5B ||
-          return (int)OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                // | || [B.3.1] EV_RUQ2 ||
+          return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                     // | || [B.3.1] EV_RUQ2 ||
         }                                                                                                            // | || [B.3.1] EV_EUQ2 ||
       }                                                                                                              // | || [B.3.1] EV_EAL  ||
     }                                                                                                                // | || [B.3.1] EV_EU2  ||
@@ -898,48 +904,48 @@ OMNI_NODISCARD static inline bool omni_reg_table_is_valid(                      
     const omnicode_reg_table_t *t                                                                                    // | || [B.3.1] FN_VLD2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_VLD3 ||
   return omni_reg_table_eval(t, (const omnicode_reg_table_cfg_t *)OMNI_NULL)                                         // | || [B.3.1] VL_C1   ||
-      == (int)OMNI_REG_TABLE_STATUS_PROCEED;                                                                       // ==| || [B.3.1] VL_C2   ||
+      == OMNI_REG_TABLE_STATUS_PROCEED;                                                                            // ==| || [B.3.1] VL_C2   ||
 }                                                                                                                    // | || [B.3.1] END_VLD ||
 /** @brief Hydrate canonical 27-slot fallback RegisterTable & stamp SRC_FALLBACK (0:AWAIT). */                       // | || [B.3.1] DOC_TFB ||
-OMNI_NODISCARD static inline int omni_reg_table_fallback(                                                            // | || [B.3.1] FN_TFB1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_fallback(                                 // | || [B.3.1] FN_TFB1 ||
     omnicode_reg_table_t *OMNI_RESTRICT out_tbl,                                                                     // | || [B.3.1] FN_TFB2 ||
-    uint8_t *OMNI_RESTRICT out_src                                                                                   // | || [B.3.1] FN_TFB3 ||
+    omnicode_reg_table_source_t *OMNI_RESTRICT out_src                                                               // | || [B.3.1] FN_TFB3 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_TFB4 ||
-  OMNI_THROW_IF(out_tbl == OMNI_NULL, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                                          // | || [B.3.1] TFB_NUL ||
+  OMNI_THROW_IF(out_tbl == OMNI_NULL, OMNI_REG_TABLE_STATUS_ROLLBACK);                                               // | || [B.3.1] TFB_NUL ||
   omni_reg_table_canonical(out_tbl);                                                                                 // | || [B.3.1] TFB_CAN ||
-  if (out_src != OMNI_NULL) { *out_src = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK; }                                     // | || [B.3.1] TFB_SRC ||
-  return (int)OMNI_REG_TABLE_STATUS_AWAIT;                                                                         // ==| || [B.3.1] TFB_RET ||
+  if (out_src != OMNI_NULL) { *out_src = OMNI_REG_TABLE_SRC_FALLBACK; }                                              // | || [B.3.1] TFB_SRC ||
+  return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // ==| || [B.3.1] TFB_RET ||
 }                                                                                                                    // | || [B.3.1] END_TFB ||
 /** @brief Evaluate reader-hydrated RegisterTable & compose 2-bit table|cfg provenance. */                           // | || [B.3.1] DOC_EVF ||
-OMNI_NODISCARD static inline int omni_reg_table_eval_from(                                                           // | || [B.3.1] FN_EVF1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_eval_from(                                // | || [B.3.1] FN_EVF1 ||
     const omnicode_reg_table_t *tbl,                                                                                 // | || [B.3.1] FN_EVF2 ||
-    uint8_t tbl_src,                                                                                                 // | || [B.3.1] FN_EVF3 ||
+    omnicode_reg_table_source_t tbl_src,                                                                             // | || [B.3.1] FN_EVF3 ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [B.3.1] FN_EVF4 ||
-    uint8_t cfg_src,                                                                                                 // | || [B.3.1] FN_EVF5 ||
-    uint8_t *OMNI_RESTRICT out_combined_src                                                                          // | || [B.3.1] FN_EVF6 ||
+    omnicode_reg_table_source_t cfg_src,                                                                             // | || [B.3.1] FN_EVF5 ||
+    omnicode_reg_table_source_t *OMNI_RESTRICT out_combined_src                                                      // | || [B.3.1] FN_EVF6 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_EVF7 ||
   omnicode_reg_table_cfg_t res_cfg;                                                                                  // | || [B.3.1] EVF_RCF ||
-  uint8_t res_csrc = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                           // | || [B.3.1] EVF_RCS ||
-  uint8_t comb_src;                                                                                                  // | || [B.3.1] EVF_CS  ||
-  int cfg_st;                                                                                                        // | || [B.3.1] EVF_CST ||
-  int tbl_st;                                                                                                        // | || [B.3.1] EVF_TST ||
-  int comb_st;                                                                                                       // | || [B.3.1] EVF_MST ||
+  omnicode_reg_table_source_t res_csrc = OMNI_REG_TABLE_SRC_FALLBACK;                                                // | || [B.3.1] EVF_RCS ||
+  omnicode_reg_table_source_t comb_src;                                                                              // | || [B.3.1] EVF_CS  ||
+  enum omnicode_reg_table_status cfg_st;                                                                             // | || [B.3.1] EVF_CST ||
+  enum omnicode_reg_table_status tbl_st;                                                                             // | || [B.3.1] EVF_TST ||
+  enum omnicode_reg_table_status comb_st;                                                                            // | || [B.3.1] EVF_MST ||
   OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.3.1] EVF_H1  ||
-      (cfg == OMNI_NULL) || (omni_reg_table_validate_cfg(cfg) != (int)OMNI_REG_TABLE_STATUS_HALT),                   // | || [B.3.1] EVF_H2  ||
-      (int)OMNI_REG_TABLE_STATUS_HALT);                                                                              // | || [B.3.1] EVF_H3  ||
+      (cfg == OMNI_NULL) || (omni_reg_table_validate_cfg(cfg) != OMNI_REG_TABLE_STATUS_HALT),                        // | || [B.3.1] EVF_H2  ||
+      OMNI_REG_TABLE_STATUS_HALT);                                                                                   // | || [B.3.1] EVF_H3  ||
   OMNI_THROW_IF(                                                                                                     // | || [B.3.1] EVF_R1  ||
       !omni_reg_table_source_is_valid(tbl_src) || !omni_reg_table_source_is_valid(cfg_src),                          // | || [B.3.1] EVF_R2  ||
-      (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                                                                          // | || [B.3.1] EVF_R3  ||
+      OMNI_REG_TABLE_STATUS_ROLLBACK);                                                                               // | || [B.3.1] EVF_R3  ||
   cfg_st = omni_reg_table_resolve_cfg_from(cfg, cfg_src, &res_cfg, &res_csrc);                                       // | || [B.3.1] EVF_RES ||
-  OMNI_TRIPWIRE_GATE(cfg_st != (int)OMNI_REG_TABLE_STATUS_HALT, (int)OMNI_REG_TABLE_STATUS_HALT);                    // | || [B.3.1] EVF_CH  ||
-  OMNI_THROW_IF(cfg_st < (int)OMNI_REG_TABLE_STATUS_AWAIT, cfg_st);                                                  // | || [B.3.1] EVF_CR  ||
+  OMNI_TRIPWIRE_GATE(cfg_st != OMNI_REG_TABLE_STATUS_HALT, OMNI_REG_TABLE_STATUS_HALT);                              // | || [B.3.1] EVF_CH  ||
+  OMNI_THROW_IF(cfg_st < OMNI_REG_TABLE_STATUS_AWAIT, cfg_st);                                                       // | || [B.3.1] EVF_CR  ||
   tbl_st = omni_reg_table_eval(tbl, &res_cfg);                                                                       // | || [B.3.1] EVF_EV  ||
-  OMNI_TRIPWIRE_GATE(tbl_st != (int)OMNI_REG_TABLE_STATUS_HALT, (int)OMNI_REG_TABLE_STATUS_HALT);                    // | || [B.3.1] EVF_TH  ||
-  OMNI_THROW_IF(tbl_st < (int)OMNI_REG_TABLE_STATUS_AWAIT, tbl_st);                                                  // | || [B.3.1] EVF_TR  ||
-  comb_src = (uint8_t)(tbl_src | res_csrc);                                                                          // | || [B.3.1] EVF_OR  ||
+  OMNI_TRIPWIRE_GATE(tbl_st != OMNI_REG_TABLE_STATUS_HALT, OMNI_REG_TABLE_STATUS_HALT);                              // | || [B.3.1] EVF_TH  ||
+  OMNI_THROW_IF(tbl_st < OMNI_REG_TABLE_STATUS_AWAIT, tbl_st);                                                       // | || [B.3.1] EVF_TR  ||
+  comb_src = (omnicode_reg_table_source_t)((unsigned int)tbl_src | (unsigned int)res_csrc);                          // | || [B.3.1] EVF_OR  ||
   comb_st = omni_reg_table_t4_meet(cfg_st, tbl_st);                                                                  // | || [B.3.1] EVF_MT  ||
   if (omni_reg_table_source_is_fallback(tbl_src) || omni_reg_table_source_has_config(comb_src)) {                    // | || [B.3.1] EVF_AW1 ||
-    comb_st = omni_reg_table_t4_meet(comb_st, (int)OMNI_REG_TABLE_STATUS_AWAIT);                                     // | || [B.3.1] EVF_AW2 ||
+    comb_st = omni_reg_table_t4_meet(comb_st, OMNI_REG_TABLE_STATUS_AWAIT);                                          // | || [B.3.1] EVF_AW2 ||
   }                                                                                                                  // | || [B.3.1] EVF_AW3 ||
   if (out_combined_src != OMNI_NULL) { *out_combined_src = comb_src; }                                               // | || [B.3.1] EVF_WSR ||
   return comb_st;                                                                                                  // ==| || [B.3.1] EVF_RET ||
@@ -1028,11 +1034,11 @@ OMNI_NODISCARD static inline bool omni_reg_tables_equal(                        
   return true;                                                                                                     // ==| || [B.3.2] TEQ_OK  ||
 }                                                                                                                    // | || [B.3.2] END_TEQ ||
 /** @brief Evaluate non-mutating Leaf 2 RegisterTable protocol status for caller or default cfg. */                  // | || [B.3.2] DOC_PST ||
-OMNI_NODISCARD static inline int omni_reg_table_protocol_status(                                                     // | || [B.3.2] FN_PST1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_protocol_status(                          // | || [B.3.2] FN_PST1 ||
     const omnicode_reg_table_cfg_t *probe_cfg                                                                        // | || [B.3.2] FN_PST2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_PST3 ||
   omnicode_reg_table_cfg_t resolved = OMNI_REG_TABLE_DEFAULT_CFG;                                                    // | || [B.3.2] PST_CFG ||
-  uint8_t src = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                                // | || [B.3.2] PST_SRC ||
+  omnicode_reg_table_source_t src = OMNI_REG_TABLE_SRC_FALLBACK;                                                     // | || [B.3.2] PST_SRC ||
   return omni_reg_table_resolve_cfg(probe_cfg, &resolved, &src);                                                   // ==| || [B.3.2] PST_RET ||
 }                                                                                                                    // | || [B.3.2] END_PST ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -1056,7 +1062,7 @@ OMNI_NODISCARD static inline int omni_reg_table_protocol_status(                
 // || | - [A.1]    [VERIFY]   Always Pass  : 11 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over Leaf 1 (0x03).   | || [A.0] STEP_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail   : Adversarial cfg, Null-Sink, dup-"000", OOB len, alias dup & self_audit().  | || [A.0] STEP_2    ||
 // || | - [A.3]    [ASSERT]   Live Gate    : 1 OMNI_TRIPWIRE + 1x triad_gate_core_ + cfg & preserved table triad_gate.  | || [A.0] STEP_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() sweeping all 54 tokens & 27 indices + DAR_MAP (EC_67..EC_68). | || [A.0] STEP_4    ||
+// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() sweeping 54 tokens & 27 indices + DAR_MAP (0x030F..0x0315).   | || [A.0] STEP_4    ||
 // || | - [A.5]    [PROOF]    Proof Sheet  : Twin-Rail transducers, Frontier-Tip 0x03 upstream check & VALID/SOUND.     | || [A.0] STEP_5    ||
 // || | - [A.6]    [WHY]      WHY/Contract : Z=-1 dual WHY & 22-key @audit_contract (domain=registers, asserts=12).     | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1144,7 +1150,7 @@ OMNI_STATIC_ASSERT(                                                             
     reg_table_twin_rail_lattice_pin,                                                                                 // | || [A.1.1] SA11_NM ||
     "Leaf 2 Twin-Rail -SI/CPI- lattices & source tags must stay strictly monotone");                                 // | || [A.1.1] SA11_MS ||
 /** @brief O(1) Section 1 Always-Pass geometry, upstream seal & injected-config posture check. */                    // | || [A.1.1] DOC_S1  ||
-OMNI_NODISCARD static inline int omni_reg_table_sec1_always_pass(                                                    // | || [A.1.1] FN_S1A  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_sec1_always_pass(                         // | || [A.1.1] FN_S1A  ||
     bool allow_injected_proceed                                                                                      // | || [A.1.1] FN_S1B  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.1.1] FN_S1C  ||
   const omnicode_reg_table_cfg_t def_c = OMNI_REG_TABLE_DEFAULT_CFG;                                                 // | || [A.1.1] S1_DEF  ||
@@ -1159,12 +1165,12 @@ OMNI_NODISCARD static inline int omni_reg_table_sec1_always_pass(               
       && (sizeof(omnicode_reg_table_t) == (size_t)OMNI_REG_TABLE_BYTES)                                              // | || [A.1.1] S1_PD3  ||
       && (sizeof(omnicode_reg_table_cfg_t) == (size_t)OMNI_REG_TABLE_CFG_BYTES)                                      // | || [A.1.1] S1_PD4  ||
       && (sizeof(omnicode_reg_table_flight_card_t) == (size_t)OMNI_REG_TABLE_FLIGHT_CARD_BYTES);                     // | || [A.1.1] S1_PD5  ||
-  const bool def_ok = (omni_reg_table_validate_cfg(&def_c) >= (int)OMNI_REG_TABLE_STATUS_AWAIT);                     // | || [A.1.1] S1_DOK  ||
-  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && def_ok, (int)OMNI_REG_TABLE_STATUS_HALT);                                    // | || [A.1.1] S1_TRP  ||
+  const bool def_ok = (omni_reg_table_validate_cfg(&def_c) >= OMNI_REG_TABLE_STATUS_AWAIT);                          // | || [A.1.1] S1_DOK  ||
+  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && def_ok, OMNI_REG_TABLE_STATUS_HALT);                                         // | || [A.1.1] S1_TRP  ||
   if (!allow_injected_proceed && (OMNI_REG_TABLE_CFG_INJECTED > 0)) {                                                // | || [A.1.1] S1_INJ  ||
-    return (int)OMNI_REG_TABLE_STATUS_AWAIT;                                                                         // | || [A.1.1] S1_AWT  ||
+    return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // | || [A.1.1] S1_AWT  ||
   }                                                                                                                  // | || [A.1.1] S1_EIN  ||
-  return (int)OMNI_REG_TABLE_STATUS_PROCEED;                                                                       // ==| || [A.1.1] S1_RET  ||
+  return OMNI_REG_TABLE_STATUS_PROCEED;                                                                            // ==| || [A.1.1] S1_RET  ||
 }                                                                                                                    // | || [A.1.1] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion, 3^3 Bijection & OOB Guard) | Z=0 NEVER_FAIL ]------+ || [A.2] VALIDATE  ||
@@ -1174,7 +1180,8 @@ OMNI_NODISCARD static inline int omni_reg_table_sec1_always_pass(               
 // || | T4_COND A.2: +1=PROCEED (all inversion & tamper checks pass) | 0=AWAIT (N/A) | -1=RBK (N/A) | NULL=HALT (-2)    | || [A.2] T4_COND   ||
 // || | ---[ A.2.1: Non-Destructive Adversarial Inversion, Bounds Guard & Preserved Self-Audit ]----------------------- | || [A.2.1] FAULTS  ||
 /** @brief Sec 2 Never-Fail probe proving cfg inversion, Null-Sink, dup-"000" & OOB guard. */                        // | || [A.2.1] DOC_S2  ||
-OMNI_NODISCARD static inline int omni_reg_table_sec2_never_fail(void) OMNI_NOEXCEPT {                                // | || [A.2.1] FN_S2   ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status                                                          // | || [A.2.1] RET_S2  ||
+omni_reg_table_sec2_never_fail(void) OMNI_NOEXCEPT {                                                                 // | || [A.2.1] FN_S2   ||
   const omnicode_reg_table_cfg_t nom = OMNI_REG_TABLE_FALLBACK_CFG;                                                  // | || [A.2.1] S2_NOM  ||
   omnicode_reg_table_cfg_t v_psn = nom;                                                                              // | || [A.2.1] S2_VPS  ||
   omnicode_reg_table_cfg_t v_ff = nom;                                                                               // | || [A.2.1] S2_VFF  ||
@@ -1184,7 +1191,7 @@ OMNI_NODISCARD static inline int omni_reg_table_sec2_never_fail(void) OMNI_NOEXC
   omnicode_reg_table_cfg_t b_flg = nom;                                                                              // | || [A.2.1] S2_BFL  ||
   omnicode_reg_table_cfg_t p_mod = nom;                                                                              // | || [A.2.1] S2_PMD  ||
   omnicode_reg_table_cfg_t cny_c = nom;                                                                              // | || [A.2.1] S2_CNY  ||
-  uint8_t src = OMNI_REG_TABLE_CANARY_STATUS;                                                                        // | || [A.2.1] S2_SRC  ||
+  omnicode_reg_table_source_t src = OMNI_REG_TABLE_SRC_CONFIG_DATA;                                                  // | || [A.2.1] S2_SRC  ||
   omnicode_reg_table_t a;                                                                                            // | || [A.2.1] S2_A    ||
   omnicode_reg_table_t b;                                                                                            // | || [A.2.1] S2_B    ||
   bool cfg_ok;                                                                                                       // | || [A.2.1] S2_COK  ||
@@ -1199,31 +1206,31 @@ OMNI_NODISCARD static inline int omni_reg_table_sec2_never_fail(void) OMNI_NOEXC
   p_mod.mode_mask = OMNI_REG_TABLE_PROBE_PARTIAL_MODE;                                                               // | || [A.2.1] MK_PMD  ||
   cny_c.version_tag = OMNI_REG_TABLE_CANARY_TAG;                                                                     // | || [A.2.1] MK_CNY  ||
   cfg_ok = (omni_reg_table_validate_cfg((const omnicode_reg_table_cfg_t *)OMNI_NULL)                                 // | || [A.2.1] C_NL1   ||
-                == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                                              // | || [A.2.1] C_NL2   ||
-      && (omni_reg_table_validate_cfg(&nom) == (int)OMNI_REG_TABLE_STATUS_PROCEED)                                   // | || [A.2.1] C_NOM   ||
-      && (omni_reg_table_validate_cfg(&v_psn) == (int)OMNI_REG_TABLE_STATUS_HALT)                                    // | || [A.2.1] C_VPS   ||
-      && (omni_reg_table_validate_cfg(&v_ff) == (int)OMNI_REG_TABLE_STATUS_HALT)                                     // | || [A.2.1] C_VFF   ||
-      && (omni_reg_table_validate_cfg(&b_rev) == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                // | || [A.2.1] C_BRV   ||
-      && (omni_reg_table_validate_cfg(&z_psn) == (int)OMNI_REG_TABLE_STATUS_HALT)                                    // | || [A.2.1] C_ZPS   ||
-      && (omni_reg_table_validate_cfg(&b_mod) == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                // | || [A.2.1] C_BMD   ||
-      && (omni_reg_table_validate_cfg(&b_flg) == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                // | || [A.2.1] C_BFL   ||
-      && (omni_reg_table_validate_cfg(&p_mod) == (int)OMNI_REG_TABLE_STATUS_AWAIT)                                   // | || [A.2.1] C_PMD   ||
+                == OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                   // | || [A.2.1] C_NL2   ||
+      && (omni_reg_table_validate_cfg(&nom) == OMNI_REG_TABLE_STATUS_PROCEED)                                        // | || [A.2.1] C_NOM   ||
+      && (omni_reg_table_validate_cfg(&v_psn) == OMNI_REG_TABLE_STATUS_HALT)                                         // | || [A.2.1] C_VPS   ||
+      && (omni_reg_table_validate_cfg(&v_ff) == OMNI_REG_TABLE_STATUS_HALT)                                          // | || [A.2.1] C_VFF   ||
+      && (omni_reg_table_validate_cfg(&b_rev) == OMNI_REG_TABLE_STATUS_ROLLBACK)                                     // | || [A.2.1] C_BRV   ||
+      && (omni_reg_table_validate_cfg(&z_psn) == OMNI_REG_TABLE_STATUS_HALT)                                         // | || [A.2.1] C_ZPS   ||
+      && (omni_reg_table_validate_cfg(&b_mod) == OMNI_REG_TABLE_STATUS_ROLLBACK)                                     // | || [A.2.1] C_BMD   ||
+      && (omni_reg_table_validate_cfg(&b_flg) == OMNI_REG_TABLE_STATUS_ROLLBACK)                                     // | || [A.2.1] C_BFL   ||
+      && (omni_reg_table_validate_cfg(&p_mod) == OMNI_REG_TABLE_STATUS_AWAIT)                                        // | || [A.2.1] C_PMD   ||
       && (omni_reg_table_resolve_cfg(&z_psn, (omnicode_reg_table_cfg_t *)OMNI_NULL, &src)                            // | || [A.2.1] C_NSD1  ||
-          == (int)OMNI_REG_TABLE_STATUS_HALT)                                                                        // | || [A.2.1] C_NSD2  ||
+          == OMNI_REG_TABLE_STATUS_HALT)                                                                             // | || [A.2.1] C_NSD2  ||
       && (omni_reg_table_resolve_cfg(&nom, (omnicode_reg_table_cfg_t *)OMNI_NULL, &src)                              // | || [A.2.1] C_NSD3  ||
-          == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                    // | || [A.2.1] C_NSD4  ||
-      && (src == OMNI_REG_TABLE_CANARY_STATUS)                                                                       // | || [A.2.1] C_NSD5  ||
-      && (omni_reg_table_resolve_cfg(&b_mod, &cny_c, &src) == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                   // | || [A.2.1] C_CN1   ||
+          == OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                         // | || [A.2.1] C_NSD4  ||
+      && (src == OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                                     // | || [A.2.1] C_NSD5  ||
+      && (omni_reg_table_resolve_cfg(&b_mod, &cny_c, &src) == OMNI_REG_TABLE_STATUS_ROLLBACK)                        // | || [A.2.1] C_CN1   ||
       && (cny_c.version_tag == OMNI_REG_TABLE_CANARY_TAG)                                                            // | || [A.2.1] C_CN2   ||
       && (omni_reg_table_resolve_cfg((const omnicode_reg_table_cfg_t *)OMNI_NULL, &cny_c, &src)                      // | || [A.2.1] C_DEF1  ||
-          == (int)OMNI_REG_TABLE_STATUS_AWAIT);                                                                      // | || [A.2.1] C_DEF2  ||
+          == OMNI_REG_TABLE_STATUS_AWAIT);                                                                           // | || [A.2.1] C_DEF2  ||
   omni_reg_table_canonical(&a);                                                                                      // | || [A.2.1] T_CAN1  ||
   omni_reg_table_zero(&b);                                                                                           // | || [A.2.1] T_ZRO1  ||
   tbl_ok = omni_reg_table_is_valid(&a)                                                                               // | || [A.2.1] T_VA    ||
       && !omni_reg_table_is_valid((const omnicode_reg_table_t *)OMNI_NULL)                                           // | || [A.2.1] T_VNL   ||
       && !omni_reg_table_is_valid(&b)                                                                                // | || [A.2.1] T_VZR   ||
       && (omni_reg_table_eval(&b, (const omnicode_reg_table_cfg_t *)OMNI_NULL)                                       // | || [A.2.1] T_EZ1   ||
-          == (int)OMNI_REG_TABLE_STATUS_AWAIT)                                                                       // | || [A.2.1] T_EZ2   ||
+          == OMNI_REG_TABLE_STATUS_AWAIT)                                                                            // | || [A.2.1] T_EZ2   ||
       && !omni_reg_tables_equal(&a, &b)                                                                              // | || [A.2.1] T_NEQ   ||
       && !omni_reg_tables_equal(&a, (const omnicode_reg_table_t *)OMNI_NULL);                                        // | || [A.2.1] T_ENL   ||
   omni_reg_table_canonical(&b);                                                                                      // | || [A.2.1] T_CAN2  ||
@@ -1252,15 +1259,15 @@ OMNI_NODISCARD static inline int omni_reg_table_sec2_never_fail(void) OMNI_NOEXC
           (size_t)OMNI_REG_LABEL_CAP, b.entries[1].name);                                                            // | || [A.2.1] A_DUP3  ||
   adv_ok = adv_ok && !omni_reg_table_is_valid(&b);                                                                   // | || [A.2.1] A_DUPC  ||
   omni_reg_table_scrub(&b);                                                                                          // | || [A.2.1] A_SCR   ||
-  adv_ok = adv_ok && (omni_reg_table_eval(&b, &nom) == (int)OMNI_REG_TABLE_STATUS_AWAIT)                             // | || [A.2.1] A_SC1   ||
+  adv_ok = adv_ok && (omni_reg_table_eval(&b, &nom) == OMNI_REG_TABLE_STATUS_AWAIT)                                  // | || [A.2.1] A_SC1   ||
       && (b.entries[0].storage_offset_bytes == (int16_t)OMNI_REG_OFFSET_UNBACKED);                                   // | || [A.2.1] A_SC2   ||
-  OMNI_TRIPWIRE_GATE(cfg_ok && tbl_ok && adv_ok, (int)OMNI_REG_TABLE_STATUS_HALT);                                   // | || [A.2.1] S2_TRP  ||
-  return (int)OMNI_REG_TABLE_STATUS_PROCEED;                                                                       // ==| || [A.2.1] S2_RET  ||
+  OMNI_TRIPWIRE_GATE(cfg_ok && tbl_ok && adv_ok, OMNI_REG_TABLE_STATUS_HALT);                                        // | || [A.2.1] S2_TRP  ||
+  return OMNI_REG_TABLE_STATUS_PROCEED;                                                                            // ==| || [A.2.1] S2_RET  ||
 }                                                                                                                    // | || [A.2.1] END_S2  ||
 /** @brief Preserved Leaf 2 RegisterTable self-audit uniting Sec 1 pins & Sec 2 tamper checks. */                    // | || [A.2.1] DOC_SA  ||
 OMNI_NODISCARD static inline bool omni_reg_table_self_audit(void) OMNI_NOEXCEPT {                                    // | || [A.2.1] FN_SA   ||
-  return (omni_reg_table_sec1_always_pass(true) == (int)OMNI_REG_TABLE_STATUS_PROCEED)                               // | || [A.2.1] SA_1    ||
-      && (omni_reg_table_sec2_never_fail() == (int)OMNI_REG_TABLE_STATUS_PROCEED);                                 // ==| || [A.2.1] SA_2    ||
+  return (omni_reg_table_sec1_always_pass(true) == OMNI_REG_TABLE_STATUS_PROCEED)                                    // | || [A.2.1] SA_1    ||
+      && (omni_reg_table_sec2_never_fail() == OMNI_REG_TABLE_STATUS_PROCEED);                                      // ==| || [A.2.1] SA_2    ||
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [ASSERT] Section 3 - Live 4-Signal Quad Triad Gates & Compile Tripwire | AUDIT --> CLOSING ]-----------+ || [A.3] ASSERT    ||
@@ -1278,60 +1285,59 @@ OMNI_TRIPWIRE(                                                                  
     "Tripwire: Floor 3 registers/table.h must preserve 4 planes, 27 slots, 3264B & Rev 5"                            // | || [A.3.1] WIRE_C  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_E  ||
 /** @brief Internal 1x-eval Leaf 2 triad gate resolving optional policy POD under pre-checked s2. */                 // | || [A.3.1] DOC_TGC ||
-OMNI_NODISCARD static inline int omni_reg_table_triad_gate_core_(                                                    // | || [A.3.1] FN_TGC1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_triad_gate_core_(                         // | || [A.3.1] FN_TGC1 ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [A.3.1] FN_TGC2 ||
-    uint8_t caller_src,                                                                                              // | || [A.3.1] FN_TGCS ||
+    omnicode_reg_table_source_t caller_src,                                                                          // | || [A.3.1] FN_TGCS ||
     bool sec2_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_reg_table_cfg_t *OMNI_RESTRICT out_eff,                                                                 // | || [A.3.1] FN_TGC4 ||
-    uint8_t *OMNI_RESTRICT out_src                                                                                   // | || [A.3.1] FN_TGC5 ||
+    omnicode_reg_table_source_t *OMNI_RESTRICT out_src                                                               // | || [A.3.1] FN_TGC5 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] FN_TGC6 ||
   omnicode_reg_table_cfg_t local_cfg = OMNI_REG_TABLE_DEFAULT_CFG;                                                   // | || [A.3.1] TGC_LCF ||
-  uint8_t local_src = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                          // | || [A.3.1] TGC_LSR ||
-  int res_st;                                                                                                        // | || [A.3.1] TGC_ST  ||
-  OMNI_TRIPWIRE_GATE(sec2_ok, (int)OMNI_REG_TABLE_STATUS_HALT);                                                      // | || [A.3.1] TGC_S2  ||
+  omnicode_reg_table_source_t local_src = OMNI_REG_TABLE_SRC_FALLBACK;                                               // | || [A.3.1] TGC_LSR ||
+  enum omnicode_reg_table_status res_st;                                                                             // | || [A.3.1] TGC_ST  ||
+  OMNI_TRIPWIRE_GATE(sec2_ok, OMNI_REG_TABLE_STATUS_HALT);                                                           // | || [A.3.1] TGC_S2  ||
   res_st = omni_reg_table_resolve_cfg_from(cfg, caller_src, &local_cfg, &local_src);                                 // | || [A.3.1] TGC_RES ||
-  OMNI_TRIPWIRE_GATE(res_st != (int)OMNI_REG_TABLE_STATUS_HALT, (int)OMNI_REG_TABLE_STATUS_HALT);                    // | || [A.3.1] TGC_HLT ||
-  OMNI_THROW_IF(res_st == (int)OMNI_REG_TABLE_STATUS_ROLLBACK, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                 // | || [A.3.1] TGC_RBK ||
+  OMNI_TRIPWIRE_GATE(res_st != OMNI_REG_TABLE_STATUS_HALT, OMNI_REG_TABLE_STATUS_HALT);                              // | || [A.3.1] TGC_HLT ||
+  OMNI_THROW_IF(res_st == OMNI_REG_TABLE_STATUS_ROLLBACK, OMNI_REG_TABLE_STATUS_ROLLBACK);                           // | || [A.3.1] TGC_RBK ||
   if (out_eff != OMNI_NULL) { *out_eff = local_cfg; }                                                                // | || [A.3.1] TGC_WCF ||
   if (out_src != OMNI_NULL) { *out_src = local_src; }                                                                // | || [A.3.1] TGC_WSR ||
-  OMNI_CLEAR_IF(res_st == (int)OMNI_REG_TABLE_STATUS_PROCEED, (int)OMNI_REG_TABLE_STATUS_PROCEED);                   // | || [A.3.1] TGC_CLR ||
-  return OMNI_CATCH_OR(                                                                                              // | || [A.3.1] TGC_RT1 ||
-      res_st == (int)OMNI_REG_TABLE_STATUS_PROCEED,                                                                  // | || [A.3.1] TGC_RT2 ||
-      (int)OMNI_REG_TABLE_STATUS_PROCEED, (int)OMNI_REG_TABLE_STATUS_AWAIT);                                       // ==| || [A.3.1] TGC_RT3 ||
+  OMNI_CLEAR_IF(res_st == OMNI_REG_TABLE_STATUS_PROCEED, OMNI_REG_TABLE_STATUS_PROCEED);                             // | || [A.3.1] TGC_CLR ||
+  return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // ==| || [A.3.1] TGC_RT3 ||
 }                                                                                                                    // | || [A.3.1] END_TGC ||
 /** @brief Evaluate optional Leaf 2 table policy POD through 4-Signal Quad (+1/0/-1/-2). */                          // | || [A.3.1] DOC_CTG ||
-OMNI_NODISCARD static inline int omni_reg_table_cfg_triad_gate(                                                      // | || [A.3.1] FN_CTG1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_cfg_triad_gate(                           // | || [A.3.1] FN_CTG1 ||
     const omnicode_reg_table_cfg_t *cfg                                                                              // | || [A.3.1] FN_CTG2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] FN_CTG3 ||
   return omni_reg_table_triad_gate_core_(                                                                            // | || [A.3.1] CTG_1   ||
-      cfg, (uint8_t)OMNI_REG_TABLE_SRC_CALLER,                                                                       // | || [A.3.1] CTG_1S  ||
-      omni_reg_table_sec2_never_fail() == (int)OMNI_REG_TABLE_STATUS_PROCEED,                                        // | || [A.3.1] CTG_2   ||
-      (omnicode_reg_table_cfg_t *)OMNI_NULL, (uint8_t *)OMNI_NULL);                                                // ==| || [A.3.1] CTG_3   ||
+      cfg, OMNI_REG_TABLE_SRC_CALLER,                                                                                // | || [A.3.1] CTG_1S  ||
+      omni_reg_table_sec2_never_fail() == OMNI_REG_TABLE_STATUS_PROCEED,                                             // | || [A.3.1] CTG_2   ||
+      (omnicode_reg_table_cfg_t *)OMNI_NULL, (omnicode_reg_table_source_t *)OMNI_NULL);                            // ==| || [A.3.1] CTG_3   ||
 }                                                                                                                    // | || [A.3.1] END_CTG ||
 /** @brief Preserved table probe: +1 valid, 0 zeroed AWAIT, -1 corrupt/NULL, -2 audit fault. */                      // | || [A.3.1] DOC_TG  ||
-OMNI_NODISCARD static inline int omni_reg_table_triad_gate(                                                          // | || [A.3.1] FN_TG1  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_triad_gate(                               // | || [A.3.1] FN_TG1  ||
     const omnicode_reg_table_t *t                                                                                    // | || [A.3.1] FN_TG2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] FN_TG3  ||
-  int ev_st;                                                                                                         // | || [A.3.1] TG_ST   ||
-  OMNI_TRIPWIRE_GATE(omni_reg_table_self_audit(), (int)OMNI_REG_TABLE_STATUS_HALT);                                  // | || [A.3.1] TG_WIRE ||
-  OMNI_THROW_IF(t == OMNI_NULL, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                                                // | || [A.3.1] TG_NULL ||
+  enum omnicode_reg_table_status ev_st;                                                                              // | || [A.3.1] TG_ST   ||
+  OMNI_TRIPWIRE_GATE(omni_reg_table_self_audit(), OMNI_REG_TABLE_STATUS_HALT);                                       // | || [A.3.1] TG_WIRE ||
+  OMNI_THROW_IF(t == OMNI_NULL, OMNI_REG_TABLE_STATUS_ROLLBACK);                                                     // | || [A.3.1] TG_NULL ||
   if (t->slots_total == 0U) {                                                                                        // | || [A.3.1] TG_Z0   ||
-    return (int)OMNI_REG_TABLE_STATUS_AWAIT;                                                                         // | || [A.3.1] TG_RZ0  ||
+    return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // | || [A.3.1] TG_RZ0  ||
   }                                                                                                                  // | || [A.3.1] TG_EZ0  ||
   ev_st = omni_reg_table_eval(t, (const omnicode_reg_table_cfg_t *)OMNI_NULL);                                       // | || [A.3.1] TG_EV   ||
   return OMNI_CATCH_OR(                                                                                              // | || [A.3.1] TG_RT1  ||
-      ev_st == (int)OMNI_REG_TABLE_STATUS_PROCEED,                                                                   // | || [A.3.1] TG_RT2  ||
-      (int)OMNI_REG_TABLE_STATUS_PROCEED, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                                    // ==| || [A.3.1] TG_RT3  ||
+      ev_st == OMNI_REG_TABLE_STATUS_PROCEED, OMNI_REG_TABLE_STATUS_PROCEED,                                         // | || [A.3.1] TG_RT2  ||
+      OMNI_REG_TABLE_STATUS_ROLLBACK);                                                                             // ==| || [A.3.1] TG_RT3  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, 54-Token Sweep & DAR_MAP | Z=0 EMERGENCE ]------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Sweeps all 54 Pronoun+Alias tokens, 27 signed indices, Option 4 offsets, 4-state gate & DAR_MAP.    | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 2 feeds registers.h, readers/ & Rust table.rs cleanly on 1 stack table (~3.2 KB).     | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - Runs stack-only omni_reg_table_edge_probe() & links EC_67..EC_68 across A.1..A.4 cleanly.           | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - Runs stack-only omni_reg_table_edge_probe() & links registers.toml 0x030F..0x0315 across A.1..A.4.  | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (54 tokens & 27 indices ok) | 0=AWAIT (partial) | -1=RBK (0xF9) | NULL=HALT (0xF3)      | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: One-Layer-Up 54-Token / 27-Index Sweep, Option 4 Offsets & 4-State Gate Probe ]-------------------- | || [A.4.1] EDGE    ||
 /** @brief Section 4 emergence probe sweeping all 54 tokens, 27 indices, Option 4 & 4-state gate. */                 // | || [A.4.1] DOC_EP  ||
-OMNI_NODISCARD static inline int omni_reg_table_edge_probe(void) OMNI_NOEXCEPT {                                     // | || [A.4.1] FN_EP   ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status                                                          // | || [A.4.1] RET_EP  ||
+omni_reg_table_edge_probe(void) OMNI_NOEXCEPT {                                                                      // | || [A.4.1] FN_EP   ||
   const omnicode_reg_table_cfg_t flb_c = OMNI_REG_TABLE_FALLBACK_CFG;                                                // | || [A.4.1] EP_FLB  ||
   const omnicode_reg_table_cfg_t def_c = OMNI_REG_TABLE_DEFAULT_CFG;                                                 // | || [A.4.1] EP_DEF  ||
   omnicode_reg_table_cfg_t prt_c = flb_c;                                                                            // | || [A.4.1] EP_PRT  ||
@@ -1367,26 +1373,30 @@ OMNI_NODISCARD static inline int omni_reg_table_edge_probe(void) OMNI_NOEXCEPT {
           == OMNI_NULL)                                                                                              // | || [A.4.1] EP_O6B  ||
       && (omni_reg_lookup_by_index(&a, OMNI_REG_TYPES_OOB_POS14) == OMNI_NULL)                                       // | || [A.4.1] EP_O7   ||
       && (omni_reg_lookup_by_index(&a, OMNI_REG_TYPES_OOB_NEG14) == OMNI_NULL)                                       // | || [A.4.1] EP_O8   ||
-      && (omni_reg_table_protocol_status(&def_c) >= (int)OMNI_REG_TABLE_STATUS_AWAIT)                                // | || [A.4.1] EP_O9   ||
+      && (omni_reg_table_protocol_status(&def_c) >= OMNI_REG_TABLE_STATUS_AWAIT)                                     // | || [A.4.1] EP_O9   ||
       && (omni_reg_table_protocol_status((const omnicode_reg_table_cfg_t *)OMNI_NULL)                                // | || [A.4.1] EP_O10A ||
-          == (int)OMNI_REG_TABLE_STATUS_AWAIT);                                                                      // | || [A.4.1] EP_O10B ||
+          == OMNI_REG_TABLE_STATUS_AWAIT);                                                                           // | || [A.4.1] EP_O10B ||
   {                                                                                                                  // | || [A.4.1] GT_BLK  ||
     omnicode_reg_table_cfg_t *const n_cfg = (omnicode_reg_table_cfg_t *)OMNI_NULL;                                   // | || [A.4.1] N_CFG   ||
-    uint8_t *const n_src = (uint8_t *)OMNI_NULL;                                                                     // | || [A.4.1] N_SRC   ||
-    const uint8_t d_src = (uint8_t)OMNI_REG_TABLE_SRC_CALLER;                                                        // | || [A.4.1] D_SRC   ||
-    const int s_nom = omni_reg_table_triad_gate_core_(&flb_c, d_src, true, n_cfg, n_src);                            // | || [A.4.1] GT_NM   ||
-    const int s_prt = omni_reg_table_triad_gate_core_(&prt_c, d_src, true, n_cfg, n_src);                            // | || [A.4.1] GT_PR   ||
-    const int s_bad = omni_reg_table_triad_gate_core_(&bad_c, d_src, true, n_cfg, n_src);                            // | || [A.4.1] GT_BD   ||
-    const int s_psn = omni_reg_table_triad_gate_core_(&psn_c, d_src, true, n_cfg, n_src);                            // | || [A.4.1] GT_PS   ||
-    gate_ok = (s_nom == (int)OMNI_REG_TABLE_STATUS_PROCEED)                                                          // | || [A.4.1] GT_OK1  ||
-        && (s_prt == (int)OMNI_REG_TABLE_STATUS_AWAIT)                                                               // | || [A.4.1] GT_OK2  ||
-        && (s_bad == (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                                            // | || [A.4.1] GT_OK3  ||
-        && (s_psn == (int)OMNI_REG_TABLE_STATUS_HALT);                                                               // | || [A.4.1] GT_OK4  ||
+    omnicode_reg_table_source_t *const n_src = (omnicode_reg_table_source_t *)OMNI_NULL;                             // | || [A.4.1] N_SRC   ||
+    const omnicode_reg_table_source_t d_src = OMNI_REG_TABLE_SRC_CALLER;                                             // | || [A.4.1] D_SRC   ||
+    const enum omnicode_reg_table_status s_nom =                                                                     // | || [A.4.1] GT_NM0  ||
+        omni_reg_table_triad_gate_core_(&flb_c, d_src, true, n_cfg, n_src);                                          // | || [A.4.1] GT_NM   ||
+    const enum omnicode_reg_table_status s_prt =                                                                     // | || [A.4.1] GT_PR0  ||
+        omni_reg_table_triad_gate_core_(&prt_c, d_src, true, n_cfg, n_src);                                          // | || [A.4.1] GT_PR   ||
+    const enum omnicode_reg_table_status s_bad =                                                                     // | || [A.4.1] GT_BD0  ||
+        omni_reg_table_triad_gate_core_(&bad_c, d_src, true, n_cfg, n_src);                                          // | || [A.4.1] GT_BD   ||
+    const enum omnicode_reg_table_status s_psn =                                                                     // | || [A.4.1] GT_PS0  ||
+        omni_reg_table_triad_gate_core_(&psn_c, d_src, true, n_cfg, n_src);                                          // | || [A.4.1] GT_PS   ||
+    gate_ok = (s_nom == OMNI_REG_TABLE_STATUS_PROCEED)                                                               // | || [A.4.1] GT_OK1  ||
+        && (s_prt == OMNI_REG_TABLE_STATUS_AWAIT)                                                                    // | || [A.4.1] GT_OK2  ||
+        && (s_bad == OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                 // | || [A.4.1] GT_OK3  ||
+        && (s_psn == OMNI_REG_TABLE_STATUS_HALT);                                                                    // | || [A.4.1] GT_OK4  ||
   }                                                                                                                  // | || [A.4.1] GT_END  ||
-  OMNI_TRIPWIRE_GATE(sweep_ok && opt4_ok && gate_ok, (int)OMNI_REG_TABLE_STATUS_HALT);                               // | || [A.4.1] EP_TRP  ||
-  return (int)OMNI_REG_TABLE_STATUS_PROCEED;                                                                       // ==| || [A.4.1] EP_RET  ||
+  OMNI_TRIPWIRE_GATE(sweep_ok && opt4_ok && gate_ok, OMNI_REG_TABLE_STATUS_HALT);                                    // | || [A.4.1] EP_TRP  ||
+  return OMNI_REG_TABLE_STATUS_PROCEED;                                                                            // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: 4-Signal Quad & DAR Fault-Localization Map (data/abi/error_codes/registers.toml 0x030B..0x030F) ]-- | || [A.4.2] DAR_MAP ||
+// || | ---[ A.4.2: 4-Signal Quad & DAR Fault-Localization Map (data/abi/error_codes/registers.toml 0x030F..0x0315) ]-- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 RBK) | NULL:TRIPWIRE (0xF3 HALT)       | || [A.4.2] SIG_QUD ||
 // || | DAR_MAP 1: sec=A.1 | target=table.h:O.3..O.4 | res=R20 | code=T0.F3.TABLE.ERR_DISARMED_Z0_LOCK | 0xF3           | || [A.4.2] DAR_VFY ||
 // || | DAR_MAP 2: sec=A.2 | target=table.h:B.1..B.2 | res=R10 | code=T0.F3.TABLE.ERR_SLOT_OR_LABEL_OOB | 0xF9          | || [A.4.2] DAR_VAL ||
@@ -1399,28 +1409,31 @@ OMNI_NODISCARD static inline int omni_reg_table_edge_probe(void) OMNI_NOEXCEPT {
 // || | DOC: HOW  - A.5.1 exposes si<->cpi transducers, macro_from_ground, upstreams_ready_ & audit_verdict cleanly.    | || [A.5] DOC_HOW   ||
 // || | ---[ A.5.1: Twin-Rail Transducers, Frontier-Tip 0x03 Gate & Composite Four-Section T4 Arbiter ]---------------- | || [A.5.1] ARBITER ||
 /** @brief Translate a -SI RegisterTable control state into its CPI- clarity signal. */                              // | || [A.5.1] DOC_S2C ||
-OMNI_NODISCARD static inline int omni_reg_table_si_to_cpi(int st) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_S2C  ||
-  OMNI_CLEAR_IF(st == (int)OMNI_REG_TABLE_STATUS_PROCEED, (int)OMNI_REG_TABLE_CPI_CLEAR);                            // | || [A.5.1] S2C_CLR ||
-  if (st == (int)OMNI_REG_TABLE_STATUS_AWAIT) {                                                                      // | || [A.5.1] S2C_A   ||
-    return (int)OMNI_REG_TABLE_CPI_CATCH;                                                                            // | || [A.5.1] S2C_CAT ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_cpi_signal omni_reg_table_si_to_cpi(                            // | || [A.5.1] FN_S2C1 ||
+    enum omnicode_reg_table_status st) OMNI_NOEXCEPT {                                                               // | || [A.5.1] FN_S2C2 ||
+  OMNI_CLEAR_IF(st == OMNI_REG_TABLE_STATUS_PROCEED, OMNI_REG_TABLE_CPI_CLEAR);                                      // | || [A.5.1] S2C_CLR ||
+  if (st == OMNI_REG_TABLE_STATUS_AWAIT) {                                                                           // | || [A.5.1] S2C_A   ||
+    return OMNI_REG_TABLE_CPI_CATCH;                                                                                 // | || [A.5.1] S2C_CAT ||
   }                                                                                                                  // | || [A.5.1] S2C_EA  ||
-  OMNI_THROW_IF(st == (int)OMNI_REG_TABLE_STATUS_ROLLBACK, (int)OMNI_REG_TABLE_CPI_THROW);                           // | || [A.5.1] S2C_THW ||
-  return (int)OMNI_REG_TABLE_CPI_TRIPWIRE;                                                                         // ==| || [A.5.1] S2C_TRP ||
+  OMNI_THROW_IF(st == OMNI_REG_TABLE_STATUS_ROLLBACK, OMNI_REG_TABLE_CPI_THROW);                                     // | || [A.5.1] S2C_THW ||
+  return OMNI_REG_TABLE_CPI_TRIPWIRE;                                                                              // ==| || [A.5.1] S2C_TRP ||
 }                                                                                                                    // | || [A.5.1] END_S2C ||
 /** @brief Translate a CPI- clarity signal into its monotone -SI RegisterTable control value. */                     // | || [A.5.1] DOC_C2S ||
-OMNI_NODISCARD static inline int omni_reg_table_cpi_to_si(int sig) OMNI_NOEXCEPT {                                   // | || [A.5.1] FN_C2S  ||
-  OMNI_CLEAR_IF(sig == (int)OMNI_REG_TABLE_CPI_CLEAR, (int)OMNI_REG_TABLE_STATUS_PROCEED);                           // | || [A.5.1] C2S_PRD ||
-  if (sig == (int)OMNI_REG_TABLE_CPI_CATCH) {                                                                        // | || [A.5.1] C2S_K   ||
-    return (int)OMNI_REG_TABLE_STATUS_AWAIT;                                                                         // | || [A.5.1] C2S_AWT ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_cpi_to_si(                                // | || [A.5.1] FN_C2S1 ||
+    enum omnicode_reg_table_cpi_signal sig) OMNI_NOEXCEPT {                                                          // | || [A.5.1] FN_C2S2 ||
+  OMNI_CLEAR_IF(sig == OMNI_REG_TABLE_CPI_CLEAR, OMNI_REG_TABLE_STATUS_PROCEED);                                     // | || [A.5.1] C2S_PRD ||
+  if (sig == OMNI_REG_TABLE_CPI_CATCH) {                                                                             // | || [A.5.1] C2S_K   ||
+    return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // | || [A.5.1] C2S_AWT ||
   }                                                                                                                  // | || [A.5.1] C2S_EK  ||
-  OMNI_THROW_IF(sig == (int)OMNI_REG_TABLE_CPI_THROW, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                          // | || [A.5.1] C2S_RBK ||
-  return (int)OMNI_REG_TABLE_STATUS_HALT;                                                                          // ==| || [A.5.1] C2S_HLT ||
+  OMNI_THROW_IF(sig == OMNI_REG_TABLE_CPI_THROW, OMNI_REG_TABLE_STATUS_ROLLBACK);                                    // | || [A.5.1] C2S_RBK ||
+  return OMNI_REG_TABLE_STATUS_HALT;                                                                               // ==| || [A.5.1] C2S_HLT ||
 }                                                                                                                    // | || [A.5.1] END_C2S ||
 /** @brief Project precomputed ground meet (s1 & s2 & s4) onto Macro CPI- clarity rail cleanly. */                   // | || [A.5.1] DOC_MFG ||
-OMNI_NODISCARD static inline int omni_reg_table_macro_from_ground(int s_ground) OMNI_NOEXCEPT {                      // | || [A.5.1] FN_MFG  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_cpi_signal omni_reg_table_macro_from_ground(                    // | || [A.5.1] FN_MFG1 ||
+    enum omnicode_reg_table_status s_ground) OMNI_NOEXCEPT {                                                         // | || [A.5.1] FN_MFG2 ||
   const bool injected = (OMNI_REG_TABLE_CFG_INJECTED > 0);                                                           // | || [A.5.1] MFG_INJ ||
-  if ((s_ground == (int)OMNI_REG_TABLE_STATUS_PROCEED) && injected) {                                                // | || [A.5.1] MFG_IF  ||
-    return (int)OMNI_REG_TABLE_CPI_CATCH;                                                                            // | || [A.5.1] MFG_CAT ||
+  if ((s_ground == OMNI_REG_TABLE_STATUS_PROCEED) && injected) {                                                     // | || [A.5.1] MFG_IF  ||
+    return OMNI_REG_TABLE_CPI_CATCH;                                                                                 // | || [A.5.1] MFG_CAT ||
   }                                                                                                                  // | || [A.5.1] MFG_EIF ||
   return omni_reg_table_si_to_cpi(s_ground);                                                                       // ==| || [A.5.1] MFG_RET ||
 }                                                                                                                    // | || [A.5.1] END_MFG ||
@@ -1435,13 +1448,14 @@ OMNI_NODISCARD static inline bool omni_reg_table_upstreams_ready_(void) OMNI_NOE
       && omni_reg_bank_is_ready();                                                                                 // ==| || [A.5.1] UPR_7   ||
 }                                                                                                                    // | || [A.5.1] END_UPR ||
 /** @brief Evaluate Macro CPI- perceptual clarity across Leaf 1 frontier & sections 1, 2 & 4. */                     // | || [A.5.1] DOC_MC  ||
-OMNI_NODISCARD static inline int omni_reg_table_macro_clarity(void) OMNI_NOEXCEPT {                                  // | || [A.5.1] FN_MC   ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_cpi_signal                                                      // | || [A.5.1] RET_MC  ||
+omni_reg_table_macro_clarity(void) OMNI_NOEXCEPT {                                                                   // | || [A.5.1] FN_MC   ||
   const bool up_ok = omni_reg_table_upstreams_ready_();                                                              // | || [A.5.1] MC_UP   ||
-  int s1;                                                                                                            // | || [A.5.1] MC_S1   ||
-  int s2;                                                                                                            // | || [A.5.1] MC_S2   ||
-  int s4;                                                                                                            // | || [A.5.1] MC_S4   ||
+  enum omnicode_reg_table_status s1;                                                                                 // | || [A.5.1] MC_S1   ||
+  enum omnicode_reg_table_status s2;                                                                                 // | || [A.5.1] MC_S2   ||
+  enum omnicode_reg_table_status s4;                                                                                 // | || [A.5.1] MC_S4   ||
   if (!up_ok) {                                                                                                      // | || [A.5.1] MC_UIF  ||
-    return (int)OMNI_REG_TABLE_CPI_TRIPWIRE;                                                                         // | || [A.5.1] MC_UTRP ||
+    return OMNI_REG_TABLE_CPI_TRIPWIRE;                                                                              // | || [A.5.1] MC_UTRP ||
   }                                                                                                                  // | || [A.5.1] MC_UEN  ||
   s1 = omni_reg_table_sec1_always_pass(true);                                                                        // | || [A.5.1] MC_R1   ||
   s2 = omni_reg_table_sec2_never_fail();                                                                             // | || [A.5.1] MC_R2   ||
@@ -1450,21 +1464,21 @@ OMNI_NODISCARD static inline int omni_reg_table_macro_clarity(void) OMNI_NOEXCEP
       omni_reg_table_t4_meet(s1, omni_reg_table_t4_meet(s2, s4)));                                                 // ==| || [A.5.1] MC_RT2  ||
 }                                                                                                                    // | || [A.5.1] END_MC  ||
 /** @brief Synthesize Macro CPI- ground clarity with Micro -SI triad gate into final T4 verdict. */                  // | || [A.5.1] DOC_AV  ||
-OMNI_NODISCARD static inline int omni_reg_table_audit_verdict(                                                       // | || [A.5.1] FN_AV1  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_audit_verdict(                            // | || [A.5.1] FN_AV1  ||
     const omnicode_reg_table_cfg_t *cfg                                                                              // | || [A.5.1] FN_AV2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.5.1] FN_AV3  ||
   const bool up_ok = omni_reg_table_upstreams_ready_();                                                              // | || [A.5.1] AV_UP   ||
-  int s1;                                                                                                            // | || [A.5.1] AV_S1   ||
-  int s2;                                                                                                            // | || [A.5.1] AV_S2   ||
-  int s3;                                                                                                            // | || [A.5.1] AV_S3   ||
-  int s4;                                                                                                            // | || [A.5.1] AV_S4   ||
-  int macro_cpi;                                                                                                     // | || [A.5.1] AV_MC   ||
-  OMNI_TRIPWIRE_GATE(up_ok, (int)OMNI_REG_TABLE_STATUS_HALT);                                                        // | || [A.5.1] AV_UHL  ||
+  enum omnicode_reg_table_status s1;                                                                                 // | || [A.5.1] AV_S1   ||
+  enum omnicode_reg_table_status s2;                                                                                 // | || [A.5.1] AV_S2   ||
+  enum omnicode_reg_table_status s3;                                                                                 // | || [A.5.1] AV_S3   ||
+  enum omnicode_reg_table_status s4;                                                                                 // | || [A.5.1] AV_S4   ||
+  enum omnicode_reg_table_cpi_signal macro_cpi;                                                                      // | || [A.5.1] AV_MC   ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_REG_TABLE_STATUS_HALT);                                                             // | || [A.5.1] AV_UHL  ||
   s1 = omni_reg_table_sec1_always_pass(true);                                                                        // | || [A.5.1] AV_R1   ||
   s2 = omni_reg_table_sec2_never_fail();                                                                             // | || [A.5.1] AV_R2   ||
   s3 = omni_reg_table_triad_gate_core_(                                                                              // | || [A.5.1] AV_R3A  ||
-      cfg, (uint8_t)OMNI_REG_TABLE_SRC_CALLER, s2 == (int)OMNI_REG_TABLE_STATUS_PROCEED,                             // | || [A.5.1] AV_R3B  ||
-      (omnicode_reg_table_cfg_t *)OMNI_NULL, (uint8_t *)OMNI_NULL);                                                  // | || [A.5.1] AV_R3C  ||
+      cfg, OMNI_REG_TABLE_SRC_CALLER, s2 == OMNI_REG_TABLE_STATUS_PROCEED,                                           // | || [A.5.1] AV_R3B  ||
+      (omnicode_reg_table_cfg_t *)OMNI_NULL, (omnicode_reg_table_source_t *)OMNI_NULL);                              // | || [A.5.1] AV_R3C  ||
   s4 = omni_reg_table_edge_probe();                                                                                  // | || [A.5.1] AV_R4   ||
   macro_cpi = omni_reg_table_macro_from_ground(                                                                      // | || [A.5.1] AV_M1   ||
       omni_reg_table_t4_meet(s1, omni_reg_table_t4_meet(s2, s4)));                                                   // | || [A.5.1] AV_M2   ||
@@ -1479,7 +1493,7 @@ OMNI_NODISCARD static inline int omni_reg_table_audit_verdict(                  
 // ||   : For Everyday Builders: Proves every one of the 27 register rows and 54 Pronoun + Alias tokens resolves        : || [A.6] HUMAN     ||
 // ||   :   cleanly, catches fake tribbles or corrupted lengths safely, and checks Leaf 1 before signing off.           : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Freestanding Leaf 2 DAR cell locking 11 static pins, 1 tripwire,        : || [A.6] ENGINE    ||
-// ||   :   1x triad_gate_core_, Frontier-Tip bank readiness (0x03), Twin-Rail arbiter & DAR_MAP (EC_67..EC_68).        : || [A.6] ENGINE+   ||
+// ||   :   1x triad_gate_core_, Frontier-Tip bank readiness (0x03), Twin-Rail arbiter & DAR_MAP (0x030F..0x0315).      : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=registers | subsystems=3 | archetype=c_header_abi                     : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=12 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | signal_quad=true | t4_tripwires=true | t4_conditions=true                : || [A.6] CONTR_3   ||
@@ -1508,43 +1522,43 @@ OMNI_NODISCARD static inline int omni_reg_table_audit_verdict(                  
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
 /** @brief Single-pass Leaf 2 Flight Card synthesizer enforcing HALT-over-Null-Sink Dominance. */                    // | || [C.1.1] DOC_FCR ||
-OMNI_NODISCARD static inline int omni_reg_table_flight_card_resolved_(                                               // | || [C.1.1] FN_FCR1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_flight_card_resolved_(                    // | || [C.1.1] FN_FCR1 ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FCR2 ||
-    uint8_t caller_src,                                                                                              // | || [C.1.1] FN_FCRS ||
+    omnicode_reg_table_source_t caller_src,                                                                          // | || [C.1.1] FN_FCRS ||
     omnicode_reg_table_flight_card_t *OMNI_RESTRICT out_card,                                                        // | || [C.1.1] FN_FCR3 ||
     omnicode_reg_table_cfg_t *OMNI_RESTRICT out_res,                                                                 // | || [C.1.1] FN_FCR4 ||
-    uint8_t *OMNI_RESTRICT out_src                                                                                   // | || [C.1.1] FN_FCR5 ||
+    omnicode_reg_table_source_t *OMNI_RESTRICT out_src                                                               // | || [C.1.1] FN_FCR5 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_reg_table_cfg_t res_cfg = OMNI_REG_TABLE_DEFAULT_CFG;                                                     // | || [C.1.1] RES_CF  ||
-  uint8_t res_src = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                            // | || [C.1.1] RES_SR  ||
+  omnicode_reg_table_source_t res_src = OMNI_REG_TABLE_SRC_FALLBACK;                                                 // | || [C.1.1] RES_SR  ||
   const bool up_ok = omni_reg_table_upstreams_ready_();                                                              // | || [C.1.1] UP_OK   ||
-  int s1;                                                                                                            // | || [C.1.1] VAR_S1  ||
-  int s2;                                                                                                            // | || [C.1.1] VAR_S2  ||
-  int s3;                                                                                                            // | || [C.1.1] VAR_S3  ||
-  int s4;                                                                                                            // | || [C.1.1] VAR_S4  ||
-  int macro_cpi;                                                                                                     // | || [C.1.1] VAR_MC  ||
-  int macro_st;                                                                                                      // | || [C.1.1] VAR_MS  ||
-  int final_st;                                                                                                      // | || [C.1.1] VAR_FN  ||
+  enum omnicode_reg_table_status s1;                                                                                 // | || [C.1.1] VAR_S1  ||
+  enum omnicode_reg_table_status s2;                                                                                 // | || [C.1.1] VAR_S2  ||
+  enum omnicode_reg_table_status s3;                                                                                 // | || [C.1.1] VAR_S3  ||
+  enum omnicode_reg_table_status s4;                                                                                 // | || [C.1.1] VAR_S4  ||
+  enum omnicode_reg_table_cpi_signal macro_cpi;                                                                      // | || [C.1.1] VAR_MC  ||
+  enum omnicode_reg_table_status macro_st;                                                                           // | || [C.1.1] VAR_MS  ||
+  enum omnicode_reg_table_status final_st;                                                                           // | || [C.1.1] VAR_FN  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
   uint8_t slots_v = 0U;                                                                                              // | || [C.1.1] VAR_SV  ||
   uint8_t tokens_v = 0U;                                                                                             // | || [C.1.1] VAR_TV  ||
-  s1 = OMNI_CATCH_OR(up_ok, omni_reg_table_sec1_always_pass(true), (int)OMNI_REG_TABLE_STATUS_HALT);                 // | || [C.1.1] RUN_S1  ||
+  s1 = OMNI_CATCH_OR(up_ok, omni_reg_table_sec1_always_pass(true), OMNI_REG_TABLE_STATUS_HALT);                      // | || [C.1.1] RUN_S1  ||
   s2 = omni_reg_table_sec2_never_fail();                                                                             // | || [C.1.1] RUN_S2  ||
   s3 = omni_reg_table_triad_gate_core_(                                                                              // | || [C.1.1] RUN_S3A ||
-      cfg, caller_src, s2 == (int)OMNI_REG_TABLE_STATUS_PROCEED, &res_cfg, &res_src);                                // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, s2 == OMNI_REG_TABLE_STATUS_PROCEED, &res_cfg, &res_src);                                     // | || [C.1.1] RUN_S3B ||
   s4 = omni_reg_table_edge_probe();                                                                                  // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
       omni_reg_table_macro_from_ground(                                                                              // | || [C.1.1] RUN_MC3 ||
           omni_reg_table_t4_meet(s1, omni_reg_table_t4_meet(s2, s4))),                                               // | || [C.1.1] RUN_MC4 ||
-      (int)OMNI_REG_TABLE_CPI_TRIPWIRE);                                                                             // | || [C.1.1] RUN_MC5 ||
+      OMNI_REG_TABLE_CPI_TRIPWIRE);                                                                                  // | || [C.1.1] RUN_MC5 ||
   macro_st = omni_reg_table_cpi_to_si(macro_cpi);                                                                    // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(                                                                                          // | || [C.1.1] TWIN_M1 ||
-      up_ok, omni_reg_table_t4_meet(macro_st, s3), (int)OMNI_REG_TABLE_STATUS_HALT);                                 // | || [C.1.1] TWIN_M2 ||
+      up_ok, omni_reg_table_t4_meet(macro_st, s3), OMNI_REG_TABLE_STATUS_HALT);                                      // | || [C.1.1] TWIN_M2 ||
   if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
-    return omni_reg_table_t4_meet(final_st, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                                    // | || [C.1.1] NUL_RB  ||
+    return omni_reg_table_t4_meet(final_st, OMNI_REG_TABLE_STATUS_ROLLBACK);                                         // | || [C.1.1] NUL_RB  ||
   }                                                                                                                  // | || [C.1.1] NUL_EN  ||
-  if (up_ok && (final_st >= (int)OMNI_REG_TABLE_STATUS_AWAIT)) {                                                     // | || [C.1.1] OK_IF   ||
+  if (up_ok && (final_st >= OMNI_REG_TABLE_STATUS_AWAIT)) {                                                          // | || [C.1.1] OK_IF   ||
     baton_mask = (uint8_t)OMNI_REG_TABLE_CUMULATIVE_MASK;                                                            // | || [C.1.1] SET_BT  ||
     slots_v = (uint8_t)OMNI_REG_SLOTS_TOTAL;                                                                         // | || [C.1.1] SET_SV  ||
     tokens_v = (uint8_t)OMNI_REG_TOKEN_ROSTER_COUNT;                                                                 // | || [C.1.1] SET_TV  ||
@@ -1563,7 +1577,7 @@ OMNI_NODISCARD static inline int omni_reg_table_flight_card_resolved_(          
   out_card->s2_t4 = (uint8_t)s2;                                                                                     // | || [C.1.1] ST_S2   ||
   out_card->s3_t4 = (uint8_t)s3;                                                                                     // | || [C.1.1] ST_S3   ||
   out_card->s4_t4 = (uint8_t)s4;                                                                                     // | || [C.1.1] ST_S4   ||
-  out_card->config_source = res_src;                                                                                 // | || [C.1.1] ST_SRC  ||
+  out_card->config_source = (uint8_t)res_src;                                                                        // | || [C.1.1] ST_SRC  ||
   out_card->active_mode_mask = res_cfg.mode_mask;                                                                    // | || [C.1.1] ST_MOD  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   out_card->upstream_mask = (uint8_t)OMNI_CATCH_OR(up_ok, OMNI_REG_BANK_BATON_MASK, 0U);                             // | || [C.1.1] ST_UPM  ||
@@ -1572,40 +1586,41 @@ OMNI_NODISCARD static inline int omni_reg_table_flight_card_resolved_(          
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
 /** @brief Populate Leaf 2 20B Flight Card with explicit 2-bit caller provenance. */                                 // | || [C.1.1] DOC_FCF ||
-OMNI_NODISCARD static inline int omni_reg_table_flight_card_from(                                                    // | || [C.1.1] FN_FCF1 ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_flight_card_from(                         // | || [C.1.1] FN_FCF1 ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FCF2 ||
-    uint8_t caller_src,                                                                                              // | || [C.1.1] FN_FCFS ||
+    omnicode_reg_table_source_t caller_src,                                                                          // | || [C.1.1] FN_FCFS ||
     omnicode_reg_table_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_FCF3 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF4 ||
   return omni_reg_table_flight_card_resolved_(                                                                       // | || [C.1.1] FCF_DL1 ||
-      cfg, caller_src, out_card, (omnicode_reg_table_cfg_t *)OMNI_NULL, (uint8_t *)OMNI_NULL);                     // ==| || [C.1.1] FCF_DL2 ||
+      cfg, caller_src, out_card, (omnicode_reg_table_cfg_t *)OMNI_NULL,                                              // | || [C.1.1] FCF_DL2 ||
+      (omnicode_reg_table_source_t *)OMNI_NULL);                                                                   // ==| || [C.1.1] FCF_DL3 ||
 }                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 2 20B Flight Card (HALT dominates NULL out_card via t4_meet). */                            // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline int omni_reg_table_flight_card(                                                         // | || [C.1.1] FN_FC1  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_flight_card(                              // | || [C.1.1] FN_FC1  ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FC2  ||
     omnicode_reg_table_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_reg_table_flight_card_from(cfg, (uint8_t)OMNI_REG_TABLE_SRC_CALLER, out_card);                       // ==| || [C.1.1] FC_DL   ||
+  return omni_reg_table_flight_card_from(cfg, OMNI_REG_TABLE_SRC_CALLER, out_card);                                // ==| || [C.1.1] FC_DL   ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect gate with explicit 2-bit caller provenance & HALT-over-NULL. */                           // | || [C.1.1] DOC_EXF ||
-OMNI_NODISCARD static inline int omni_reg_table_execute_from(                                                        // | || [C.1.1] FN_EF1  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_execute_from(                             // | || [C.1.1] FN_EF1  ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [C.1.1] FN_EF2  ||
-    uint8_t caller_src,                                                                                              // | || [C.1.1] FN_EFS  ||
+    omnicode_reg_table_source_t caller_src,                                                                          // | || [C.1.1] FN_EFS  ||
     omnicode_reg_table_t *OMNI_RESTRICT out_table,                                                                   // | || [C.1.1] FN_EF3  ||
     omnicode_reg_table_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_EF4  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF5  ||
   omnicode_reg_table_flight_card_t card;                                                                             // | || [C.1.1] EX_CRD  ||
   omnicode_reg_table_cfg_t res_cfg = OMNI_REG_TABLE_DEFAULT_CFG;                                                     // | || [C.1.1] EX_RCF  ||
-  uint8_t res_src = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                            // | || [C.1.1] EX_RSR  ||
-  const int card_st =                                                                                                // | || [C.1.1] EX_BLD1 ||
+  omnicode_reg_table_source_t res_src = OMNI_REG_TABLE_SRC_FALLBACK;                                                 // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_reg_table_status card_st =                                                                     // | || [C.1.1] EX_BLD1 ||
       omni_reg_table_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                              // | || [C.1.1] EX_BLD2 ||
-  int final_st;                                                                                                      // | || [C.1.1] EX_FST  ||
-  int eval_st;                                                                                                       // | || [C.1.1] EX_EST  ||
+  enum omnicode_reg_table_status final_st;                                                                           // | || [C.1.1] EX_FST  ||
+  enum omnicode_reg_table_status eval_st;                                                                            // | || [C.1.1] EX_EST  ||
   if (out_table == OMNI_NULL) {                                                                                      // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int16_t)OMNI_REG_TABLE_STATUS_HALT);                                    // | || [C.1.1] EX_WHL  ||
-    final_st = omni_reg_table_t4_meet(card_st, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                                 // | || [C.1.1] EX_NRB  ||
+    final_st = omni_reg_table_t4_meet(card_st, OMNI_REG_TABLE_STATUS_ROLLBACK);                                      // | || [C.1.1] EX_NRB  ||
     card.micro_si = (int16_t)OMNI_CATCH_OR(                                                                          // | || [C.1.1] EX_NM1  ||
-        was_halt, (int)OMNI_REG_TABLE_STATUS_HALT, (int)OMNI_REG_TABLE_STATUS_ROLLBACK);                             // | || [C.1.1] EX_NM2  ||
+        was_halt, OMNI_REG_TABLE_STATUS_HALT, OMNI_REG_TABLE_STATUS_ROLLBACK);                                       // | || [C.1.1] EX_NM2  ||
     card.final_t4 = (int16_t)final_st;                                                                               // | || [C.1.1] EX_NFN  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
     card.slots_verified = 0U;                                                                                        // | || [C.1.1] EX_NSV  ||
@@ -1615,7 +1630,7 @@ OMNI_NODISCARD static inline int omni_reg_table_execute_from(                   
     }                                                                                                                // | || [C.1.1] EX_NWE  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
-  if (card_st < (int)OMNI_REG_TABLE_STATUS_AWAIT) {                                                                  // | || [C.1.1] EX_RF1  ||
+  if (card_st < OMNI_REG_TABLE_STATUS_AWAIT) {                                                                       // | || [C.1.1] EX_RF1  ||
     if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RW1  ||
       *out_card = card;                                                                                              // | || [C.1.1] EX_RW2  ||
     }                                                                                                                // | || [C.1.1] EX_RWE  ||
@@ -1623,7 +1638,7 @@ OMNI_NODISCARD static inline int omni_reg_table_execute_from(                   
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
   omni_reg_table_canonical(out_table);                                                                               // | || [C.1.1] EX_HYD  ||
   eval_st = omni_reg_table_eval(out_table, &res_cfg);                                                                // | || [C.1.1] EX_EVL  ||
-  if (eval_st < (int)OMNI_REG_TABLE_STATUS_AWAIT) {                                                                  // | || [C.1.1] EX_EVF  ||
+  if (eval_st < OMNI_REG_TABLE_STATUS_AWAIT) {                                                                       // | || [C.1.1] EX_EVF  ||
     omni_reg_table_scrub(out_table);                                                                                 // | || [C.1.1] EX_SCR  ||
     card.final_t4 = (int16_t)eval_st;                                                                                // | || [C.1.1] EX_EFN  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_EBT  ||
@@ -1640,20 +1655,20 @@ OMNI_NODISCARD static inline int omni_reg_table_execute_from(                   
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EXF ||
 /** @brief Sandwich-Effect gate: audits via Block 4, honors HALT-over-NULL & commits table. */                       // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline int omni_reg_table_execute(                                                             // | || [C.1.1] FN_EX1  ||
+OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_execute(                                  // | || [C.1.1] FN_EX1  ||
     const omnicode_reg_table_cfg_t *cfg,                                                                             // | || [C.1.1] FN_EX2  ||
     omnicode_reg_table_t *OMNI_RESTRICT out_table,                                                                   // | || [C.1.1] FN_EX3  ||
     omnicode_reg_table_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_EX4  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX5  ||
   return omni_reg_table_execute_from(                                                                                // | || [C.1.1] EX_DL1  ||
-      cfg, (uint8_t)OMNI_REG_TABLE_SRC_CALLER, out_table, out_card);                                               // ==| || [C.1.1] EX_DL2  ||
+      cfg, OMNI_REG_TABLE_SRC_CALLER, out_table, out_card);                                                        // ==| || [C.1.1] EX_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 2 Flight Card commits baton 0x07 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_reg_table_is_ready(void) OMNI_NOEXCEPT {                                      // | || [C.1.1] FN_RDY  ||
   const omnicode_reg_table_cfg_t act_cfg = OMNI_REG_TABLE_DEFAULT_CFG;                                               // | || [C.1.1] RDY_CF  ||
   omnicode_reg_table_flight_card_t card;                                                                             // | || [C.1.1] RDY_CD  ||
-  const int st = omni_reg_table_flight_card(&act_cfg, &card);                                                        // | || [C.1.1] RDY_GO  ||
-  return (st >= (int)OMNI_REG_TABLE_STATUS_AWAIT)                                                                    // | || [C.1.1] RDY_OK1 ||
+  const enum omnicode_reg_table_status st = omni_reg_table_flight_card(&act_cfg, &card);                             // | || [C.1.1] RDY_GO  ||
+  return (st >= OMNI_REG_TABLE_STATUS_AWAIT)                                                                         // | || [C.1.1] RDY_OK1 ||
       && (card.final_t4 >= (int16_t)OMNI_REG_TABLE_STATUS_AWAIT)                                                     // | || [C.1.1] RDY_OK2 ||
       && (card.macro_cpi >= (int16_t)OMNI_REG_TABLE_CPI_CATCH)                                                       // | || [C.1.1] RDY_OK3 ||
       && (card.baton_mask == (uint8_t)OMNI_REG_TABLE_CUMULATIVE_MASK)                                                // | || [C.1.1] RDY_OK4 ||

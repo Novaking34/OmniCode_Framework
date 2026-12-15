@@ -17,28 +17,28 @@
 # || | @group         workspace.makefile.hub                                                                            | || [M.2] GROUP     ||
 # || | @layer         Workspace Command Base - Thin GNU Make Conductor Over Track 7 0-Dep Go `omni`                     | || [M.2] LAYER     ||
 # || | @archetype     build_manifest | gnu_makefile                                                                     | || [M.2] KIND      ||
-# || | @ontology      ACTIVE command_hub [ gnu_makefile ] | 41 Canonical Verbs | Option A 143+1 LF = 144 B              | || [M.2] ONTOLOGY  ||
+# || | @ontology      ACTIVE command_hub [ gnu_makefile ] | 43 Canonical Verbs | Option A 143+1 LF = 144 B              | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-12                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-15                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Workspace Command Base (`make` -> `target/release/omni`)                                 | || [M.4] SYSTEM    ||
-# || | @role          Expose 41 Concise Make Verbs Over 0-Dep Go `omni` Covering 39 Hdrs, 146 Valves & 57 CTest Probes  | || [M.4] ROLE      ||
+# || | @role          Expose 43 Concise Make Verbs Over 0-Dep Go `omni` Covering 41 Hdrs, 152 Valves & 57 CTest Probes  | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Zero-Tab `.RECIPEPREFIX := >`; Pending Template Auditor)       | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       gnu-make >=4.0 | zero-deps | zero-python | zero-tab `.RECIPEPREFIX := >` | colon-free-alias-safe  | || [M.5] PROFILE   ||
-# || | @scale         O(1) target dispatch across 41 phony verbs; atomic Go rebuild only when `omni` sources change     | || [M.5] SCALE     ||
+# || | @scale         O(1) target dispatch across 43 phony verbs; atomic Go rebuild only when `omni` sources change     | || [M.5] SCALE     ||
 # || | @wx_safe       false                                                                                             | || [M.5] WX_SAFE   ||
 # || | @format        gnu_makefile | workspace_command_hub                                                              | || [EXT] FORMAT    ||
 # || | @generator     GNU Make 4.4+ delegating to `target/release/omni` & `CARGO_TARGET_DIR=omnicode/target`            | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=help+status | IDEAL=41_VERBS+57_CTEST+T0_T7_GATES | MAX=FULL_BIG_HOUSE_CONDUCTOR  | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:gnu_makefile track:workspace targets:41 zero_tab:true zero_backslash:true      | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=help+status | IDEAL=43_VERBS+57_CTEST+T0_T7_GATES | MAX=FULL_BIG_HOUSE_CONDUCTOR  | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:gnu_makefile track:workspace targets:43 zero_tab:true zero_backslash:true      | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: ../Makefile / terminal | out: target/release/omni -> T0/T7 | pairs: ../Makefile               | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active Make/bash lane).    | || [M.6] INVAR 1   ||
@@ -59,13 +59,13 @@
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Run `make` (or `make help`) for every safe workbench command at a glance -- building, : || [M.8] HUMAN     ||
 # ||   :     testing, formatting, sealing, and syncing BIOS mirrors without memorizing long CMake, Cargo, or Go flags.  : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Routes 41 `.PHONY` verbs through 0-dep Go `target/release/omni` using  : || [M.8] ENGINE    ||
+# ||   :   For Systems Programmers & Architects: Routes 43 `.PHONY` verbs through 0-dep Go `target/release/omni` using  : || [M.8] ENGINE    ||
 # ||   :     `$(eval .RECIPEPREFIX := >)` + `.ONESHELL:` so zero tabs, zero `\` continuations, and zero trailing-space  : || [M.8] ENGINE+   ||
 # ||   :     variable bugs ever enter Option A `143`-col frames ahead of future Makefile template auditor onboarding.   : || [M.8] ENGINE2   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
-# ||   : @metadata_contract archetype=gnu_makefile | targets=41 | zero_tab=true | zero_backslash=true | seal=0:AWAIT    : || [M.9] CONTRACT  ||
-# ||   : Identity, 41-verb command hub contract, Option A 143-col geometry & Scripture triad locked; yielding to B2.    : || [M.9] HANDOFF   ||
+# ||   : @metadata_contract archetype=gnu_makefile | targets=43 | zero_tab=true | zero_backslash=true | seal=0:AWAIT    : || [M.9] CONTRACT  ||
+# ||   : Identity, 43-verb command hub contract, Option A 143-col geometry & Scripture triad locked; yielding to B2.    : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
@@ -76,7 +76,7 @@
 # || | - [O.1] Shell+Prefix : Locks `/bin/bash`, `-eu -o pipefail -c`, `.ONESHELL:`, `.RECIPEPREFIX := >` & `help` goal.| || [O.0] ITEM_1    ||
 # || | - [O.2] Firewall     : Pins zero-Python, zero-Fetch, zero-tab & zero-backslash-continuation workspace policy.    | || [O.0] ITEM_2    ||
 # || | - [O.3] Paths+FLR    : Binds `OMNI`, `T0_DIR`, `T0_CARGO`, `T7_DIR`, `T7_OMNI_DIR`, `HUB_MK`, `ROOT_MK` & `FLR`. | || [O.0] ITEM_3    ||
-# || | - [O.4] Phony Roster : Declares all 41 canonical `.PHONY` verbs across 7 single-line declarations (zero `\`).    | || [O.0] ITEM_4    ||
+# || | - [O.4] Phony Roster : Declares all 43 canonical `.PHONY` verbs across 8 single-line declarations (zero `\`).    | || [O.0] ITEM_4    ||
 # || | - [O.5] Projection   : Everyday Builder + Systems Architect intake lens for the Option A Makefile command hub.   | || [O.0] ITEM_5    ||
 # || | - [O.6] Intake Gate  : Exports `@intake_posture` contract and hands baton cleanly into Block 3 Body.             | || [O.0] ITEM_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -98,7 +98,7 @@ $(eval OMNI_MK_PYTHON_ALLOWED := false)                                         
 $(eval OMNI_MK_ALLOW_FETCH := false)                                                                                  # | || [O.2] NO_FETCH  ||
 $(eval OMNI_MK_VAULT_COLS := 143)                                                                                     # | || [O.2] VAULT_143 ||
 $(eval OMNI_MK_ACTIVE_MAX := 100)                                                                                     # | || [O.2] ACT_100   ||
-$(eval OMNI_MK_EXPECTED_TARGETS := 41)                                                                                # | || [O.2] EXP_41    ||
+$(eval OMNI_MK_EXPECTED_TARGETS := 43)                                                                                # | || [O.2] EXP_43    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Canonical Workspace Paths, Makefile Twins & Default Floor | Z=0 PATHS ]---------------------------------+ || [O.3] PATHS     ||
 # || | DOC: WHAT - Binds `OMNI`, Track 0/7 colon-bearing paths, paired Makefile paths & `FLR ?= floor4_capabilities`.   | || [O.3] DOC_WHAT  ||
@@ -110,11 +110,12 @@ $(eval T0_CARGO := $$(T0_DIR)/Cargo.toml)                                       
 $(eval T7_DIR := $$(CURDIR)/<TRACK 7> : {Toolchain, Validation, Ops & Publishing})                                    # | || [O.3] T7_DIR    ||
 $(eval T7_OMNI_DIR := $$(T7_DIR)/infra/omni)                                                                          # | || [O.3] T7_OMNI   ||
 $(eval HUB_MK := $$(CURDIR)/Makefile)                                                                                 # | || [O.3] HUB_MK    ||
-$(eval ROOT_MK := $$(abspath $$(CURDIR)/../Makefile))                                                                 # | || [O.3] ROOT_MK   ||
+$(eval REPO_ROOT := $$(abspath $$(CURDIR)/..))                                                                        # | || [O.3] REPO_RT   ||
+$(eval ROOT_MK := $$(REPO_ROOT)/Makefile)                                                                             # | || [O.3] ROOT_MK   ||
 $(eval FLR ?= floor4_capabilities)                                                                                    # | || [O.3] FLR_DEF   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-# || +---[ O.4: Complete 41-Verb `.PHONY` Roster (7 Flat Declarations, Zero `\`) | Z=0 PHONY ]--------------------------+ || [O.4] PHONY     ||
-# || | DOC: WHAT - Registers all 41 workbench targets as `.PHONY` across 7 clean flat single-line declarations.         | || [O.4] DOC_WHAT  ||
+# || +---[ O.4: Complete 43-Verb `.PHONY` Roster (8 Flat Declarations, Zero `\`) | Z=0 PHONY ]--------------------------+ || [O.4] PHONY     ||
+# || | DOC: WHAT - Registers all 43 workbench targets as `.PHONY` across 8 clean flat single-line declarations.         | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Prevents filename collisions while avoiding backslash continuations cleanly in Option A formatting.  | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Splits cumulative `.PHONY:` declarations by functional target group (status, build, cmake, audit).   | || [O.4] DOC_HOW   ||
 .PHONY: help omni-bin status env alias                                                                                # | || [O.4] PHONY_1   ||
@@ -123,21 +124,22 @@ $(eval FLR ?= floor4_capabilities)                                              
 .PHONY: cmake-audit cmake-gcc cmake-clang cmake-release cmake-reconfig                                                # | || [O.4] PHONY_4   ||
 .PHONY: rust-test bare-metal clippy playtest watchman watchman-sync                                                   # | || [O.4] PHONY_5   ||
 .PHONY: fmt fmt-write seal track track-t0 track-t7 track-fast                                                         # | || [O.4] PHONY_6   ||
-.PHONY: gate gate-t0 gate-t7 bios-audit bios-sync makefile-audit makefile-ready                                       # | || [O.4] PHONY_7   ||
+.PHONY: gate gate-t0 gate-t7 bios-audit bios-sync links-sync links-check                                              # | || [O.4] PHONY_7   ||
+.PHONY: makefile-audit makefile-ready                                                                                 # | || [O.4] PHONY_8   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Sets safe bash strict mode, remembers `FLR=floor4_capabilities` as the active default   : || [O.5] HUMAN     ||
-# ||   :   floor, and locks all 41 short commands so typing `make <verb>` always runs cleanly from root or `omnicode/`. : || [O.5] HUMAN+    ||
+# ||   :   floor, and locks all 43 short commands so typing `make <verb>` always runs cleanly from root or `omnicode/`. : || [O.5] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Establishes zero-tab `.RECIPEPREFIX := >`, `.ONESHELL:`, `$(eval ...)`   : || [O.5] ENGINE    ||
 # ||   :   padding immunity, and flat `.PHONY:` groups ahead of Block 3 command dispatch and Block 4 live self-audit.   : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture targets=41 | zero_tab=true | zero_backslash=true | oneshell=true | zero_python=true            : || [O.6] POSTURE   ||
-# ||   : Shell discipline, path bindings & 41 `.PHONY` verbs locked; yielding cleanly from Block 2 into Block 3 Body.   : || [O.6] HANDOFF   ||
+# ||   : @intake_posture targets=43 | zero_tab=true | zero_backslash=true | oneshell=true | zero_python=true            : || [O.6] POSTURE   ||
+# ||   : Shell discipline, path bindings & 43 `.PHONY` verbs locked; yielding cleanly from Block 2 into Block 3 Body.   : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 41 Canonical Workspace Command Verbs          | [Z:+1] BODY || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 43 Canonical Workspace Command Verbs          | [Z:+1] BODY || [Z:+1] BODY     ||
 # || Level 2 Cogs: [B.0] Org | B.1 Help+Omni | B.2 Status/Build/Test | B.3 CMake/CTest | B.4 Rust/Gates | B.5 Dual WHY    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Order & Command Base Map (class=gnu_makefile | B.1..B.4 -> B.5) | Z=0 NAVIGATION ]-------------+ || [B.0] ORG CHART ||
@@ -145,12 +147,12 @@ $(eval FLR ?= floor4_capabilities)                                              
 # || |   [O.6] -> [B.1] help + omni-bin -> [B.2] status/build/test -> [B.3] CMake/CTest -> [B.4] Rust/Audit -> [B.5]    | || [B.0] PIPELINE  ||
 # || | - [B.1] [Square]   Help & Go Guard   : `help` menu & atomic 0-dep Go `omni-bin` freshness guard.                 | || [B.0] ITEM_1    ||
 # || | - [B.2] <Triangle> Status/Build/Test : `status`, `env`, `alias`, `build*`, and `test*` wrappers.                 | || [B.0] ITEM_2    ||
-# || | - [B.3] <Triangle> CMake & CTest     : 5 labeled `ctest*` targets & 5 `cmake-*` presets (57 probes / 146 valves).| || [B.0] ITEM_3    ||
+# || | - [B.3] <Triangle> CMake & CTest     : 5 labeled `ctest*` targets & 5 `cmake-*` presets (57 probes / 152 valves).| || [B.0] ITEM_3    ||
 # || | - [B.4] {Circle}   Rust, Gates & BIOS: `rust-test`, `bare-metal`, `clippy`, `playtest`, `watchman*`, `fmt..bios`.| || [B.0] ITEM_4    ||
 # || | - [B.5] {Circle}   Dual WHY & Gate   : Exports `@body_contract` yielding cleanly to Block 4 (`makefile-audit`).  | || [B.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Help Menu & Atomic 0-Dep Go `omni-bin` Freshness Guard | Z=0 HELP_OMNI ]-----------------------+ || [B.1] HELP_OMNI ||
-# || | DOC: WHAT - Displays all 41 workbench verbs (`help`) and atomically refreshes `target/release/omni` (`omni-bin`).| || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Displays all 43 workbench verbs (`help`) and atomically refreshes `target/release/omni` (`omni-bin`).| || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps operator onboarding instant and guarantees `omni` never runs stale after Go or preset edits.   | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Runs single-shell `.ONESHELL` bash recipes with zero tabs and zero backslash continuations.          | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Default Help Menu (`help`) ]------------------------------------------------------------------------ | || [B.1.1] HELP    ||
@@ -162,11 +164,11 @@ help:                                                                           
 > printf "  env             Print resolved paths & toolchain binaries\n"                                              # | || [B.1.1] HLP_05  ||
 > printf "  alias           Sync colon-free target/.aliases/ symlinks\n"                                              # | || [B.1.1] HLP_06  ||
 > printf "  omni-bin        Build/refresh target/release/omni if sources changed\n\n"                                 # | || [B.1.1] HLP_07  ||
-> printf "CMake House & CTest (Track 0, 39 Hdrs, 146 Valves, 57 Probes):\n"                                           # | || [B.1.1] HLP_08  ||
+> printf "CMake House & CTest (Track 0, 41 Hdrs, 152 Valves, 57 Probes):\n"                                           # | || [B.1.1] HLP_08  ||
 > printf "  ctest           Build (cached) & run all 57 Track 0 CTest probes\n"                                       # | || [B.1.1] HLP_09  ||
 > printf "  ctest-verify    Run 38 verification probes (C99..C23 + ASM + C11 cfg)\n"                                  # | || [B.1.1] HLP_10  ||
 > printf "  ctest-validate  Run 19 validation probes (C++20/23 + C++20 cfg)\n"                                        # | || [B.1.1] HLP_11  ||
-> printf "  ctest-config    Run 2 generated-config seam probes (146 TOML valves)\n"                                   # | || [B.1.1] HLP_12  ||
+> printf "  ctest-config    Run 2 generated-config seam probes (152 TOML valves)\n"                                   # | || [B.1.1] HLP_12  ||
 > printf "  ctest-floor     Run probes for one floor (FLR=$(FLR))\n"                                                  # | || [B.1.1] HLP_13  ||
 > printf "  cmake-audit     Audit 7-Floor CMake House, registry.toml & cmake.slate\n"                                 # | || [B.1.1] HLP_14  ||
 > printf "  cmake-gcc       Configure/build/test Track 0 GCC Debug preset\n"                                          # | || [B.1.1] HLP_15  ||
@@ -189,6 +191,8 @@ help:                                                                           
 > printf "  gate            Full build+test+lint+track+fmt+seal (gate-t0, gate-t7)\n"                                 # | || [B.1.1] HLP_32  ||
 > printf "  bios-audit      Audit CPI-SI Portable Cognitive BIOS\n"                                                   # | || [B.1.1] HLP_33  ||
 > printf "  bios-sync       Audit & sync omnicode/.agents/ -> ../![.agents]/\n"                                       # | || [B.1.1] HLP_34  ||
+> printf "  links-sync      Regenerate static .links/ GitHub atlas via Go\n"                                          # | || [B.1.1] HLP_34B ||
+> printf "  links-check     Verify .links/ GitHub atlas drift == 0 via Go\n"                                          # | || [B.1.1] HLP_34C ||
 > printf "  makefile-audit  Run Block 4 Option A 143-col audit on both Makefiles\n"                                   # | || [B.1.1] HLP_35  ||
 > printf "  makefile-ready  Emit Block 5 Makefile closing readiness proof card\n"                                     # | || [B.1.1] HLP_36  ||
 # || | ---[ B.1.2: Atomic 0-Dep Go `omni` Freshness Guard (`omni-bin`) ]----------------------------------------------- | || [B.1.2] OMNI    ||
@@ -237,7 +241,7 @@ test-t7: omni-bin                                                               
 # || | DOC: WHAT - Exposes 5 labeled `ctest*` lanes and 5 isolated `cmake-*` presets (`audit`, `gcc`, `clang`, `rel`).  | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps `target/cmake_track0` warm and idempotent while letting builders test one floor (`FLR=...`).   | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Delegates directly to `"$(OMNI)" ctest` and `"$(OMNI)" cmake` with `FLR` forwarded safely.           | || [B.3] DOC_HOW   ||
-# || | ---[ B.3.1: Labeled CTest Probe Matrix Lanes (57 Probes / 146 Valves) ]----------------------------------------- | || [B.3.1] CTEST   ||
+# || | ---[ B.3.1: Labeled CTest Probe Matrix Lanes (57 Probes / 152 Valves) ]----------------------------------------- | || [B.3.1] CTEST   ||
 ctest: omni-bin                                                                                                       # | || [B.3.1] CT_ALL  ||
 > @"$(OMNI)" ctest                                                                                                    # | || [B.3.1] CTA_CMD ||
 ctest-verify: omni-bin                                                                                                # | || [B.3.1] CT_VFY  ||
@@ -304,13 +308,17 @@ bios-audit: omni-bin                                                            
 > @"$(OMNI)" bios audit                                                                                               # | || [B.4.2] BIA_CMD ||
 bios-sync: omni-bin                                                                                                   # | || [B.4.2] BIO_SYN ||
 > @"$(OMNI)" bios sync                                                                                                # | || [B.4.2] BIS_CMD ||
+links-sync:                                                                                                           # | || [B.4.2] LNK_SYN ||
+> @(cd "$(REPO_ROOT)" && go run scripts/sync_links.go)                                                                # | || [B.4.2] LKS_CMD ||
+links-check:                                                                                                          # | || [B.4.2] LNK_CHK ||
+> @(cd "$(REPO_ROOT)" && go run scripts/sync_links.go --check)                                                        # | || [B.4.2] LKC_CMD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 # ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Every daily command lives in four short groups (`help..alias`, `build..test`, `ctest..  : || [B.5] HUMAN     ||
-# ||   :   cmake-*`, and `rust-test..bios-sync`) with zero raw CMake paths or fragile shell scripts to remember.        : || [B.5] HUMAN+    ||
+# ||   :   cmake-*`, and `rust-test..links-check`) with zero raw CMake paths or fragile shell scripts to remember.      : || [B.5] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Preserves 1:1 verb parity with `target/release/omni`, enforces out-of-   : || [B.5] ENGINE    ||
 # ||   :   tree `CARGO_TARGET_DIR`, avoids colon-bearing Make prereq tokens, and uses zero tabs / zero `\` splits.      : || [B.5] ENGINE+   ||
-# ||   : @body_contract class=gnu_makefile | verbs_body=39 | total_targets=41 | zero_tab=true | zero_backslash=true     : || [B.5] CONTRACT  ||
+# ||   : @body_contract class=gnu_makefile | verbs_body=41 | total_targets=43 | zero_tab=true | zero_backslash=true     : || [B.5] CONTRACT  ||
 # ||   : @body_contract+ oneshell=true | zero_python=true | out_of_source_only=true | no_leak=true                      : || [B.5] CONTRACT+ ||
 # ||   : Body command groups sealed cleanly; yielding baton to Block 4 Audit Airlock (`makefile-audit`).                : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
@@ -320,19 +328,19 @@ bios-sync: omni-bin                                                             
 # || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY              || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: QA INDEX & Makefile Verification Bench (class=gnu_makefile | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-----+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY]     : Confirms both Makefiles exist, zero `<TRACK 0>/target` leak & `omni` path resolves.       | || [A.0] ITEM_1    ||
-# || | - [A.2] [VALIDATE]   : Rejects `\t` tabs, `\` line continuations, non-ASCII bytes, or `!= 143` cols (`-1`).      | || [A.0] ITEM_2    ||
-# || | - [A.3] [ASSERT]     : Live `makefile-audit` target checking Option A `143`-col borders, `<=100` lane & B1..B5.  | || [A.0] ITEM_3    ||
+# || | - [A.1] [VERIFY]     : Confirms Makefiles exist, zero T0/T7 `target/` leak & Git tracks both twins cleanly.      | || [A.0] ITEM_1    ||
+# || | - [A.2] [VALIDATE]   : Rejects `\t` tabs, `\` continuations, non-ASCII, col != 143 & tag/target skew (`-1`).     | || [A.0] ITEM_2    ||
+# || | - [A.3] [ASSERT]     : Live `makefile-audit` target checking 143-col borders, B1..B5 order, tags & 43/43 parity. | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Documents 1-layer-up `make` -> `omni` -> Track 0/7 gates & `DAR_MAP 1..4` recovery steps. | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Static + live Proof Sheet (`VALID + SOUND -> +1:PROCEED`) ahead of Block 5 Closing.       | || [A.0] ITEM_5    ||
 # || | - [A.6] [WHY]        : Dual-Audience audit contract bridging Option A hygiene until formal Makefile auditor.     | || [A.0] ITEM_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Existence & Zero Source-Tree Leakage) | Z=0 ALWAYS_PASS ]-------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Verifies `omnicode/Makefile` + `../Makefile` presence and guarantees `<TRACK 0>/target` stays absent.| || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Verifies both Makefiles exist, Git tracks them & zero `<TRACK 0>`/`<TRACK 7>` `target/` leaks exist. | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Ensures builds never pollute Track source folders and both Makefile twins stay in lockstep.          | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Executed first inside `makefile-audit` (`A.3.1`) before per-line Option A geometry scanning.         | || [A.1] DOC_HOW   ||
-# || | VERIFY_1 : test -f "$(HUB_MK)" && test -f "$(ROOT_MK)" (both hub & root forwarder Makefiles present on disk)     | || [A.1] VFY_1     ||
-# || | VERIFY_2 : test ! -e "$(T0_DIR)/target" (Track 0 source folder strictly free of Cargo/CMake output leakage)      | || [A.1] VFY_2     ||
+# || | VERIFY_1 : test -f "$(HUB_MK)" && test -f "$(ROOT_MK)" && ! git -C "$(REPO_ROOT)" check-ignore -q Makefile       | || [A.1] VFY_1     ||
+# || | VERIFY_2 : test ! -e "$(T0_DIR)/target" && test ! -e "$(T7_DIR)/target" (Track source trees stay 100% clean)     | || [A.1] VFY_2     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Zero-Tab, Zero-Backslash & Pure-ASCII Laws) | Z=0 NEVER_FAIL ]-------+ || [A.2] VALIDATE  ||
 # || | DOC: WHAT - Forbids literal tabs, `\` line continuations, non-ASCII bytes, and active lines exceeding 100 cols.  | || [A.2] DOC_WHAT  ||
@@ -351,32 +359,67 @@ makefile-audit:                                                                 
 > if [ -e "$(T0_DIR)/target" ]; then                                                                                  # | || [A.3.1] AUD_02  ||
 >     printf "[ERR ] source-tree leak: %s/target exists\n" "$(T0_DIR)"; err=$$((err + 1))                             # | || [A.3.1] AUD_03  ||
 > fi                                                                                                                  # | || [A.3.1] AUD_04  ||
-> prog='BEGIN { e=0; b1=0; b2=0; b3=0; b4=0; b5=0 }'                                                                  # | || [A.3.1] AUD_05  ||
+> if [ -e "$(T7_DIR)/target" ]; then                                                                                  # | || [A.3.1] AUD_04A ||
+>     printf "[ERR ] source-tree leak: %s/target exists\n" "$(T7_DIR)"; err=$$((err + 1))                             # | || [A.3.1] AUD_04B ||
+> fi                                                                                                                  # | || [A.3.1] AUD_04C ||
+> for mk in Makefile omnicode/Makefile; do                                                                            # | || [A.3.1] AUD_04D ||
+>     if git -C "$(REPO_ROOT)" check-ignore -q "$$mk"; then                                                           # | || [A.3.1] AUD_04E ||
+>         printf "[ERR ] %s ignored by git\n" "$$mk"; err=$$((err + 1))                                               # | || [A.3.1] AUD_04F ||
+>     fi                                                                                                              # | || [A.3.1] AUD_04G ||
+> done                                                                                                                # | || [A.3.1] AUD_04H ||
+> prog='BEGIN { e=0; ord=0; t1=0; t2=0; t3=0; t4=0; t5=0; t6=0; t7=0; t8=0; t9=0; t0=0 }'                             # | || [A.3.1] AUD_05  ||
 > prog+=' { if (length($$0) == 0) next }'                                                                             # | || [A.3.1] AUD_06  ||
 > prog+=' /\t/ { printf "[ERR ] %s:%d: literal tab found\n", FILENAME, NR; e++ }'                                     # | || [A.3.1] AUD_07  ||
 > prog+=' /[^ -~]/ { printf "[ERR ] %s:%d: non-ASCII byte found\n", FILENAME, NR; e++ }'                              # | || [A.3.1] AUD_08  ||
-> prog+=' length($$0) != 143 {'                                                                                       # | || [A.3.1] AUD_09  ||
-> prog+=' printf "[ERR ] %s:%d: len=%d != 143\n", FILENAME, NR, length($$0); e++ }'                                   # | || [A.3.1] AUD_10  ||
+> prog+=' length($$0) != vcols {'                                                                                     # | || [A.3.1] AUD_09  ||
+> prog+=' printf "[ERR ] %s:%d: len=%d != %d\n", FILENAME, NR, length($$0), vcols; e++ }'                             # | || [A.3.1] AUD_10  ||
 > prog+=' { is_b = (index($$0, "# +===") == 1);'                                                                      # | || [A.3.1] AUD_11  ||
-> prog+=' ok_b = is_b ? (substr($$0,123,1)=="+" && substr($$0,143,1)=="+")'                                           # | || [A.3.1] AUD_12  ||
-> prog+=' : (substr($$0,123,2)=="||" && substr($$0,142,2)=="||");'                                                    # | || [A.3.1] AUD_13  ||
+> prog+=' ok_b = is_b ? (substr($$0,123,1)=="+" && substr($$0,vcols,1)=="+")'                                         # | || [A.3.1] AUD_12  ||
+> prog+=' : (substr($$0,123,2)=="||" && substr($$0,vcols-1,2)=="||");'                                                # | || [A.3.1] AUD_13  ||
 > prog+=' if (!ok_b) { printf "[ERR ] %s:%d: pillar border drift\n", FILENAME, NR; e++ } }'                           # | || [A.3.1] AUD_14  ||
 > prog+=' substr($$0,1,1) != "#" { c = substr($$0,1,118); sub(/[ ]+$$/, "", c);'                                      # | || [A.3.1] AUD_15  ||
-> prog+=' if (length(c) > 100) {'                                                                                     # | || [A.3.1] AUD_16A ||
-> prog+=' printf "[ERR ] %s:%d: act=%d>100\n", FILENAME, NR, length(c); e++ }'                                        # | || [A.3.1] AUD_16B ||
+> prog+=' if (length(c) > amax) {'                                                                                    # | || [A.3.1] AUD_16A ||
+> prog+=' printf "[ERR ] %s:%d: act=%d>%d\n", FILENAME, NR, length(c), amax; e++ }'                                   # | || [A.3.1] AUD_16B ||
 > prog+=' if (c ~ /\\$$/) { printf "[ERR ] %s:%d: backslash continuation\n", FILENAME, NR; e++ } }'                   # | || [A.3.1] AUD_17  ||
-> prog+=' index($$0, "# || BLOCK 1:") == 1 { b1=1 } index($$0, "# || BLOCK 2:") == 1 { b2=1 }'                        # | || [A.3.1] AUD_18  ||
-> prog+=' index($$0, "# || BLOCK 3:") == 1 { b3=1 } index($$0, "# || BLOCK 4:") == 1 { b4=1 }'                        # | || [A.3.1] AUD_19  ||
-> prog+=' index($$0, "# || BLOCK 5:") == 1 { b5=1 }'                                                                  # | || [A.3.1] AUD_20  ||
-> prog+=' END { if (!(b1 && b2 && b3 && b4 && b5)) {'                                                                 # | || [A.3.1] AUD_21  ||
-> prog+=' printf "[ERR ] %s: missing BLOCK 1..5 header\n", FILENAME; e++ }'                                           # | || [A.3.1] AUD_22  ||
+> prog+=' index($$0, "# || BLOCK 1:") == 1 { if (ord != 0) e++; ord=1 }'                                              # | || [A.3.1] AUD_18A ||
+> prog+=' index($$0, "# || BLOCK 2:") == 1 { if (ord != 1) e++; ord=2 }'                                              # | || [A.3.1] AUD_18B ||
+> prog+=' index($$0, "# || BLOCK 3:") == 1 { if (ord != 2) e++; ord=3 }'                                              # | || [A.3.1] AUD_19A ||
+> prog+=' index($$0, "# || BLOCK 4:") == 1 { if (ord != 3) e++; ord=4 }'                                              # | || [A.3.1] AUD_19B ||
+> prog+=' index($$0, "# || BLOCK 5:") == 1 { if (ord != 4) e++; ord=5 }'                                              # | || [A.3.1] AUD_20  ||
+> prog+=' index($$0, "@metadata_contract") > 0 { t1=1 } index($$0, "@intake_posture") > 0 { t2=1 }'                   # | || [A.3.1] AUD_20A ||
+> prog+=' index($$0, "@body_contract") > 0 { t3=1 } index($$0, "DAR_MAP 1:") > 0 { t4=1 }'                            # | || [A.3.1] AUD_20B ||
+> prog+=' index($$0, "DAR_MAP 4:") > 0 { t5=1 } index($$0, "PROOF_SHEET:") > 0 { t6=1 }'                              # | || [A.3.1] AUD_20C ||
+> prog+=' index($$0, "@audit_contract") > 0 { t7=1 } index($$0, "PROOF_CARD") > 0 { t8=1 }'                           # | || [A.3.1] AUD_20D ||
+> prog+=' index($$0, "@closing_contract") > 0 { t9=1 }'                                                               # | || [A.3.1] AUD_20E ||
+> prog+=' index($$0, "@scripture_third_key") > 0 { t0=1 }'                                                            # | || [A.3.1] AUD_20F ||
+> prog+=' END { if (ord != 5) {'                                                                                      # | || [A.3.1] AUD_21  ||
+> prog+=' printf "[ERR ] %s: BLOCK 1..5 sequence invalid (%d)\n", FILENAME, ord; e++ }'                               # | || [A.3.1] AUD_22  ||
+> prog+=' if (!(t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t0)) {'                                         # | || [A.3.1] AUD_22A ||
+> prog+=' printf "[ERR ] %s: missing required 5-Block contract/seal tag\n", FILENAME; e++ }'                          # | || [A.3.1] AUD_22B ||
 > prog+=' st = (e > 0 ? "FAIL" : "OK  ");'                                                                            # | || [A.3.1] AUD_23A ||
 > prog+=' printf "[%s] %s lines=%d errors=%d\n", st, FILENAME, NR, e; exit (e > 0 ? 1 : 0) }'                         # | || [A.3.1] AUD_23B ||
+> aw_args=( -v "vcols=$(OMNI_MK_VAULT_COLS)" -v "amax=$(OMNI_MK_ACTIVE_MAX)" )                                        # | || [A.3.1] AUD_23C ||
 > for f in "$(HUB_MK)" "$(ROOT_MK)"; do                                                                               # | || [A.3.1] AUD_24  ||
 >     checked=$$((checked + 1))                                                                                       # | || [A.3.1] AUD_25  ||
 >     if [ ! -f "$$f" ]; then printf "[ERR ] missing %s\n" "$$f"; err=$$((err + 1)); continue; fi                     # | || [A.3.1] AUD_26  ||
->     LC_ALL=C awk "$$prog" "$$f" || err=$$((err + 1))                                                                # | || [A.3.1] AUD_27  ||
+>     LC_ALL=C awk "$${aw_args[@]}" "$$prog" "$$f" || err=$$((err + 1))                                               # | || [A.3.1] AUD_27  ||
 > done                                                                                                                # | || [A.3.1] AUD_28  ||
+> ph_aw='/^\.PHONY:/ { sub(/#.*$$/,""); sub(/^\.PHONY:[ ]*/,""); for(i=1;i<=NF;i++) print $$i }'                      # | || [A.3.1] AUD_28A ||
+> rc_aw='/^[a-z0-9-]+:/ { sub(/:.*$$/,""); print $$0 }'                                                               # | || [A.3.1] AUD_28B ||
+> rt_aw='/OMNI_TARGETS [:+]=/ { sub(/#.*$$/,""); sub(/^.*OMNI_TARGETS [:+]= /,"");'                                   # | || [A.3.1] AUD_28C ||
+> rt_aw+=' sub(/\)[ ]*$$/,""); for(i=1;i<=NF;i++) print $$i }'                                                        # | || [A.3.1] AUD_28D ||
+> s_ph="$$(LC_ALL=C awk "$$ph_aw" "$(HUB_MK)" | LC_ALL=C sort -u)"                                                    # | || [A.3.1] AUD_28E ||
+> s_rc="$$(LC_ALL=C awk "$$rc_aw" "$(HUB_MK)" | LC_ALL=C sort -u)"                                                    # | || [A.3.1] AUD_28F ||
+> s_rt="$$(LC_ALL=C awk "$$rt_aw" "$(ROOT_MK)" | LC_ALL=C sort -u)"                                                   # | || [A.3.1] AUD_28G ||
+> n_ph="$$(printf "%s\n" "$$s_ph" | wc -l)"; n_rc="$$(printf "%s\n" "$$s_rc" | wc -l)"                                # | || [A.3.1] AUD_28H ||
+> n_rt="$$(printf "%s\n" "$$s_rt" | wc -l)"; exp="$(OMNI_MK_EXPECTED_TARGETS)"                                        # | || [A.3.1] AUD_28I ||
+> if [ "$$n_ph" -ne "$$exp" ] || [ "$$n_rc" -ne "$$exp" ] || [ "$$n_rt" -ne "$$exp" ]; then                           # | || [A.3.1] AUD_28J ||
+>     printf "[ERR ] target count ph=%s rc=%s rt=%s exp=%s\n" "$$n_ph" "$$n_rc" "$$n_rt" "$$exp"                      # | || [A.3.1] AUD_28K ||
+>     err=$$((err + 1))                                                                                               # | || [A.3.1] AUD_28L ||
+> elif [ "$$s_ph" != "$$s_rc" ] || [ "$$s_ph" != "$$s_rt" ]; then                                                     # | || [A.3.1] AUD_28M ||
+>     printf "[ERR ] target set mismatch across .PHONY, recipes & root OMNI_TARGETS\n"                                # | || [A.3.1] AUD_28N ||
+>     err=$$((err + 1))                                                                                               # | || [A.3.1] AUD_28O ||
+> fi                                                                                                                  # | || [A.3.1] AUD_28P ||
 > if [ "$$err" -ne 0 ]; then                                                                                          # | || [A.3.1] AUD_29  ||
 >     printf "[omni-make:audit] checked=%d errors=%d VERDICT: -1:ROLLBACK\n" "$$checked" "$$err"                      # | || [A.3.1] AUD_30A ||
 >     exit 1                                                                                                          # | || [A.3.1] AUD_30B ||
@@ -425,15 +468,16 @@ makefile-audit:                                                                 
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] [EXEC] Live Makefile Readiness & Closing Probe (`makefile-ready`) | Z=0 EXEC ]-------------------+ || [C.1] EXEC      ||
 # || | DOC: WHAT - Runs live `makefile-ready` probe verifying firewall booleans and printing the closing Proof banner.  | || [C.1] DOC_WHAT  ||
-# || | DOC: WHY  - Lets operators and CI verify shell, zero-tab prefix, default `FLR` & 41-target posture in 1 command. | || [C.1] DOC_WHY   ||
+# || | DOC: WHY  - Lets operators and CI verify shell, zero-tab prefix, default `FLR` & 43-target posture in 1 command. | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Checks `OMNI_MK_PYTHON_ALLOWED`/`ALLOW_FETCH` == `false` and prints `[omni-make:ready] +1:PROCEED`.  | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Live Closing Readiness Probe (`makefile-ready`) ]--------------------------------------------------- | || [C.1.1] READY   ||
-makefile-ready:                                                                                                       # | || [C.1.1] RDY_TGT ||
+makefile-ready: makefile-audit                                                                                        # | || [C.1.1] RDY_TGT ||
 > @if [ "$(OMNI_MK_PYTHON_ALLOWED)" != "false" ] || [ "$(OMNI_MK_ALLOW_FETCH)" != "false" ]; then                     # | || [C.1.1] RDY_01  ||
 >     printf "[omni-make:ready] -1:ROLLBACK firewall mutated\n"; exit 1                                               # | || [C.1.1] RDY_02  ||
 > fi                                                                                                                  # | || [C.1.1] RDY_03  ||
 > printf "[omni-make:ready] +1:PROCEED status=WORKSPACE_MAKEFILE_SEALED\n"                                            # | || [C.1.1] RDY_04  ||
-> printf "  targets=%s vault=%s active_max=%s\n" "$(OMNI_MK_EXPECTED_TARGETS)" "143" "100"                            # | || [C.1.1] RDY_05  ||
+> vt="$(OMNI_MK_VAULT_COLS)"; am="$(OMNI_MK_ACTIVE_MAX)"                                                              # | || [C.1.1] RDY_05A ||
+> printf "  targets=%s vault=%s active_max=%s\n" "$(OMNI_MK_EXPECTED_TARGETS)" "$$vt" "$$am"                          # | || [C.1.1] RDY_05  ||
 > printf "  prefix=%s shell=%s flr=%s\n" "$(.RECIPEPREFIX)" "$(SHELL)" "$(FLR)"                                       # | || [C.1.1] RDY_06  ||
 > printf "  omni=%s\n" "$(OMNI)"                                                                                      # | || [C.1.1] RDY_07  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
@@ -442,7 +486,7 @@ makefile-ready:                                                                 
 # || | DOC: WHY  - Separates pending formal template seal (`0:AWAIT`) cleanly from Option A drift (`-1`) or leak.       | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Binds `OMNI_MK_POS_*` variables via `$(eval ...)` so trailing `# | ||` pillars never add spaces.     | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Quad-State Makefile Exit Positions ]---------------------------------------------------------------- | || [C.2.1] EXITS   ||
-$(eval OMNI_MK_POS_PROCEED := +1:PROCEED -> 41 verbs, 143-col Option A, 0 tabs/bslash)                                # | || [C.2.1] POS_1   ||
+$(eval OMNI_MK_POS_PROCEED := +1:PROCEED -> 43 verbs, 143-col Option A, 0 tabs/bslash)                                # | || [C.2.1] POS_1   ||
 $(eval OMNI_MK_POS_AWAIT := 0:AWAIT -> formal Makefile template auditor awaits wave)                                  # | || [C.2.1] POS_2   ||
 $(eval OMNI_MK_POS_ROLLBACK := -1:ROLLBACK -> makefile-audit catches col/tab/bslash)                                  # | || [C.2.1] POS_3   ||
 $(eval OMNI_MK_POS_HALT := NULL:HALT -> colon prereq leak or src-tree write locks)                                    # | || [C.2.1] POS_4   ||
@@ -457,16 +501,16 @@ $(eval OMNI_MK_POS_HALT := NULL:HALT -> colon prereq leak or src-tree write lock
 # || | CLEAN_RULE  : Every target delegates to `target/release/omni` or `CARGO_TARGET_DIR`; zero writes inside Tracks.  | || [C.3.1] CLEAN   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-# ||   : Commit Law: Releases 41-verb command hub ONLY on `+1:PROCEED` (`makefile-audit` green) or calm `0:AWAIT`.      : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=gnu_makefile | role=workspace_hub | targets=41 | t4_state=+1:PROCEED                   : || [C.4] CONTRACT  ||
+# ||   : Commit Law: Releases 43-verb command hub ONLY on `+1:PROCEED` (`makefile-audit` green) or calm `0:AWAIT`.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=gnu_makefile | role=workspace_hub | targets=43 | t4_state=+1:PROCEED                   : || [C.4] CONTRACT  ||
 # ||   : @closing_contract+ t4_positions=4 | zero_tab=true | zero_backslash=true | proof_bound=true                     : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ witness_states=4 | third_key=true | seal_status=0:AWAIT | no_leak=true                      : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Confirms 41 safe commands, `makefile-audit` & `makefile-ready`, and Numbers 8:4 key.    : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms 43 safe commands, `makefile-audit` & `makefile-ready`, and Numbers 8:4 key.    : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Aligns `omnicode/Makefile` 1:1 with Option A 143-col header geometry so   : || [C.5] ENGINE    ||
 # ||   :   future `omnicheck` Makefile template auditing validates on day one without rewriting a single recipe.        : || [C.5] ENGINE+   ||
-# ||   : - witness_proceed  (+1:PROCEED)  : All 41 verbs, `makefile-audit` (0 errors) & Go `omni` dispatch verified.    : || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : All 43 verbs, `makefile-audit` (0 errors) & Go `omni` dispatch verified.    : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Formal ALGO-02 V2 Makefile seal waits cleanly for future template auditor.  : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Live `makefile-audit` catches tab, backslash, non-ASCII, or col drift.      : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Colon-path prereq corruption or source-tree target leak locks workbench.    : || [C.5] WIT_NULL  ||

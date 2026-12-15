@@ -572,30 +572,20 @@ omni_silicon_classify_simd(uint16_t simd_bytes) OMNI_NOEXCEPT {                 
  */                                                                                                                  // | || [B.1.2] DOC_SB  ||
 OMNI_NODISCARD static inline uint16_t                                                                                // | || [B.1.2] RET_SB  ||
 omni_silicon_slab_bytes(uint16_t line_bytes) OMNI_NOEXCEPT {                                                         // | || [B.1.2] FN_SB   ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [B.1.2] SB_IF32 ||
-    return (uint16_t)OMNI_VAULT_SLAB_BYTES_MIN;                                                                      // | || [B.1.2] SB_288  ||
-  }                                                                                                                  // | || [B.1.2] SB_E32  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES) {                                                                // | || [B.1.2] SB_IF64 ||
-    return (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL;                                                                    // | || [B.1.2] SB_576  ||
-  }                                                                                                                  // | || [B.1.2] SB_E64  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX) {                                                            // | || [B.1.2] SB_I128 ||
-    return (uint16_t)OMNI_VAULT_SLAB_BYTES_MAX;                                                                      // | || [B.1.2] SB_1152 ||
-  }                                                                                                                  // | || [B.1.2] SB_E128 ||
-  return (uint16_t)OMNI_U_CONST(0);                                                                                // ==| || [B.1.2] SB_NULL ||
+  static const uint16_t k_slab_bytes[3] = {(uint16_t)OMNI_VAULT_SLAB_BYTES_MIN,                                      // | || [B.1.2] SB_LT0  ||
+      (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL, (uint16_t)OMNI_VAULT_SLAB_BYTES_MAX};                                   // | || [B.1.2] SB_LT1  ||
+  const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] SB_CL   ||
+  if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint16_t)OMNI_U_CONST(0); }                                           // | || [B.1.2] SB_NULL ||
+  return k_slab_bytes[omni_index_nospec((size_t)tier, (size_t)OMNI_TIER_MAX + 1U)];                                // ==| || [B.1.2] SB_RET  ||
 }                                                                                                                    // | || [B.1.2] END_SB  ||
 /** @brief Return Option A 144B Vault record count per 9-line slab ({2, 4, 8}) or 0 on invalid. */                   // | || [B.1.2] DOC_SR  ||
 OMNI_NODISCARD static inline uint8_t                                                                                 // | || [B.1.2] RET_SR  ||
 omni_silicon_slab_records(uint16_t line_bytes) OMNI_NOEXCEPT {                                                       // | || [B.1.2] FN_SR   ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [B.1.2] SR_IF32 ||
-    return (uint8_t)OMNI_VAULT_SLAB_RECORDS_MIN;                                                                     // | || [B.1.2] SR_2    ||
-  }                                                                                                                  // | || [B.1.2] SR_E32  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES) {                                                                // | || [B.1.2] SR_IF64 ||
-    return (uint8_t)OMNI_VAULT_SLAB_RECORDS_IDEAL;                                                                   // | || [B.1.2] SR_4    ||
-  }                                                                                                                  // | || [B.1.2] SR_E64  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX) {                                                            // | || [B.1.2] SR_I128 ||
-    return (uint8_t)OMNI_VAULT_SLAB_RECORDS_MAX;                                                                     // | || [B.1.2] SR_8    ||
-  }                                                                                                                  // | || [B.1.2] SR_E128 ||
-  return (uint8_t)OMNI_U_CONST(0);                                                                                 // ==| || [B.1.2] SR_NULL ||
+  static const uint8_t k_slab_recs[3] = {(uint8_t)OMNI_VAULT_SLAB_RECORDS_MIN,                                       // | || [B.1.2] SR_LT0  ||
+      (uint8_t)OMNI_VAULT_SLAB_RECORDS_IDEAL, (uint8_t)OMNI_VAULT_SLAB_RECORDS_MAX};                                 // | || [B.1.2] SR_LT1  ||
+  const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] SR_CL   ||
+  if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint8_t)OMNI_U_CONST(0); }                                            // | || [B.1.2] SR_NULL ||
+  return k_slab_recs[omni_index_nospec((size_t)tier, (size_t)OMNI_TIER_MAX + 1U)];                                 // ==| || [B.1.2] SR_RET  ||
 }                                                                                                                    // | || [B.1.2] END_SR  ||
 /**
  * @brief Return cache-aligned stride in bytes for 208 B RegBank (224 at 32B, 256 at 64/128B).
@@ -606,28 +596,20 @@ omni_silicon_slab_records(uint16_t line_bytes) OMNI_NOEXCEPT {                  
  */                                                                                                                  // | || [B.1.2] DOC_RB  ||
 OMNI_NODISCARD static inline uint16_t                                                                                // | || [B.1.2] RET_RB  ||
 omni_silicon_regbank_stride(uint16_t line_bytes) OMNI_NOEXCEPT {                                                     // | || [B.1.2] FN_RB   ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [B.1.2] RB_IF32 ||
-    return (uint16_t)OMNI_REGBANK_STRIDE_BYTES_MIN;                                                                  // | || [B.1.2] RB_224  ||
-  }                                                                                                                  // | || [B.1.2] RB_E32  ||
-  if ((line_bytes == (uint16_t)OMNI_CACHELINE_BYTES)                                                                 // | || [B.1.2] RB_IF64 ||
-      || (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX)) {                                                       // | || [B.1.2] RB_I128 ||
-    return (uint16_t)OMNI_REGBANK_STRIDE_BYTES;                                                                      // | || [B.1.2] RB_256B ||
-  }                                                                                                                  // | || [B.1.2] RB_E128 ||
-  return (uint16_t)OMNI_U_CONST(0);                                                                                // ==| || [B.1.2] RB_NULL ||
+  static const uint16_t k_strides[3] = {(uint16_t)OMNI_REGBANK_STRIDE_BYTES_MIN,                                     // | || [B.1.2] RB_LT0  ||
+      (uint16_t)OMNI_REGBANK_STRIDE_BYTES, (uint16_t)OMNI_REGBANK_STRIDE_BYTES};                                     // | || [B.1.2] RB_LT1  ||
+  const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] RB_CL   ||
+  if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint16_t)OMNI_U_CONST(0); }                                           // | || [B.1.2] RB_NULL ||
+  return k_strides[omni_index_nospec((size_t)tier, (size_t)OMNI_TIER_MAX + 1U)];                                   // ==| || [B.1.2] RB_RET  ||
 }                                                                                                                    // | || [B.1.2] END_RB  ||
 /** @brief Return physical 6T CMOS SRAM transistors per cache line ({1536,3072,6144}) or 0. */                       // | || [B.1.2] DOC_6T  ||
 OMNI_NODISCARD static inline uint16_t                                                                                // | || [B.1.2] RET_6T  ||
 omni_silicon_sram_6t_transistors(uint16_t line_bytes) OMNI_NOEXCEPT {                                                // | || [B.1.2] FN_6T   ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [B.1.2] S6_IF32 ||
-    return (uint16_t)OMNI_SRAM_6T_PER_MIN_LINE;                                                                      // | || [B.1.2] S6_1536 ||
-  }                                                                                                                  // | || [B.1.2] S6_E32  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES) {                                                                // | || [B.1.2] S6_IF64 ||
-    return (uint16_t)OMNI_SRAM_6T_PER_WORKSTATION_LINE;                                                              // | || [B.1.2] S6_3072 ||
-  }                                                                                                                  // | || [B.1.2] S6_E64  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX) {                                                            // | || [B.1.2] S6_I128 ||
-    return (uint16_t)OMNI_SRAM_6T_PER_MAX_LINE;                                                                      // | || [B.1.2] S6_6144 ||
-  }                                                                                                                  // | || [B.1.2] S6_E128 ||
-  return (uint16_t)OMNI_U_CONST(0);                                                                                // ==| || [B.1.2] S6_NULL ||
+  static const uint16_t k_sram_6t[3] = {(uint16_t)OMNI_SRAM_6T_PER_MIN_LINE,                                         // | || [B.1.2] S6_LT0  ||
+      (uint16_t)OMNI_SRAM_6T_PER_WORKSTATION_LINE, (uint16_t)OMNI_SRAM_6T_PER_MAX_LINE};                             // | || [B.1.2] S6_LT1  ||
+  const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] S6_CL   ||
+  if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint16_t)OMNI_U_CONST(0); }                                           // | || [B.1.2] S6_NULL ||
+  return k_sram_6t[omni_index_nospec((size_t)tier, (size_t)OMNI_TIER_MAX + 1U)];                                   // ==| || [B.1.2] S6_RET  ||
 }                                                                                                                    // | || [B.1.2] END_6T  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Silicon-Cells Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]-------+ || [B.2] RESOLVE   ||
@@ -1177,7 +1159,7 @@ OMNI_NODISCARD static inline int omni_chassis_cells_triad_gate(uint16_t line_byt
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Cacheline/SIMD Edges & DAR_MAP | Z=0 EMERGENCE ]------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Probes off-by-one cacheline/SIMD cuts, geometry/meet laws, 4-state triad_gate & DAR_MAP pointers.   | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Uncaught 31/33/48/63/65/127/129B line or SIMD drift fractures Vault slabs & RegBank strides upward. | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs stack-only omni_cells_edge_probe(); A.4.2 binds DAR_MAP rows to include/error_codes.toml.| || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs stack-only omni_cells_edge_probe(); A.4.2 binds DAR_MAP to error_codes/chassis.toml.     | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (all CL/SIMD cuts + geometry/meet laws + 4-state gates clear) | 0=AWAIT (elastic hold)  | || [A.4] T4_COND1  ||
 // || | T4_COND A.4+ -1=ROLLBACK (edge/clamp/fracture skew) | NULL=HALT (0xFFFF poison bypassed 1-up triad_gate)        | || [A.4] T4_COND2  ||
 // || | ---[ A.4.1: Off-by-One Cacheline/SIMD Cuts, Geometry/Lattice & 1-Layer-Up Convergence Probe ]------------------ | || [A.4.1] EDGE    ||

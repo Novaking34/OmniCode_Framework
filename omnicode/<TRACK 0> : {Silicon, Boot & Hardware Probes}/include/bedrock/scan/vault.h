@@ -734,14 +734,17 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_tablet_vault_cursor_
   uint8_t tmin = 0U;                                                                                                 // | || [B.2.2] STP_TMN ||
   if ((cur == OMNI_NULL) || (inner_out == OMNI_NULL) || (gutter_out == OMNI_NULL)                                    // | || [B.2.2] STP_N1  ||
       || (is_data_row_out == OMNI_NULL)) {                                                                           // | || [B.2.2] STP_N2  ||
-    return OMNI_SCAN_ERR_PARITY;                                                                                     // | || [B.2.2] STP_RN  ||
+    return OMNI_SCAN_ERR_BOUNDS;                                                                                     // | || [B.2.2] STP_RN  ||
   }                                                                                                                  // | || [B.2.2] STP_EN  ||
-  *is_data_row_out = false;                                                                                          // | || [B.2.2] STP_INI ||
-  *inner_out = omni_slice_empty();                                                                                   // | || [B.2.2] STP_IN0 ||
-  *gutter_out = omni_slice_empty();                                                                                  // | || [B.2.2] STP_GT0 ||
   st = omni_validate_tablet_row(line, line_no, &inner, &gutter, &is_body);                                           // | || [B.2.2] STP_VRW ||
-  if ((st != OMNI_SCAN_OK) || !is_body) {                                                                            // | || [B.2.2] STP_SCK ||
-    return st;                                                                                                       // | || [B.2.2] STP_SRT ||
+  if (st != OMNI_SCAN_OK) {                                                                                          // | || [B.2.2] STP_ERW ||
+    return st;                                                                                                       // | || [B.2.2] STP_ERT ||
+  }                                                                                                                  // | || [B.2.2] STP_EER ||
+  if (!is_body) {                                                                                                    // | || [B.2.2] STP_SCK ||
+    *is_data_row_out = false;                                                                                        // | || [B.2.2] STP_INI ||
+    *inner_out = omni_slice_empty();                                                                                 // | || [B.2.2] STP_IN0 ||
+    *gutter_out = omni_slice_empty();                                                                                // | || [B.2.2] STP_GT0 ||
+    return OMNI_SCAN_OK;                                                                                             // | || [B.2.2] STP_SRT ||
   }                                                                                                                  // | || [B.2.2] STP_ESK ||
   if (omni_parse_block_marker(inner, &bno)) {                                                                        // | || [B.2.2] STP_BLK ||
     if (bno != cur->next_block) {                                                                                    // | || [B.2.2] STP_BCK ||
@@ -751,6 +754,9 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_tablet_vault_cursor_
     cur->next_block = (uint8_t)(cur->next_block + 1U);                                                               // | || [B.2.2] STP_NB  ||
     cur->rmaj = 0U;                                                                                                  // | || [B.2.2] STP_RM0 ||
     cur->rmin = 0U;                                                                                                  // | || [B.2.2] STP_RN0 ||
+    *is_data_row_out = false;                                                                                        // | || [B.2.2] STP_BI0 ||
+    *inner_out = omni_slice_empty();                                                                                 // | || [B.2.2] STP_BN0 ||
+    *gutter_out = omni_slice_empty();                                                                                // | || [B.2.2] STP_BG0 ||
     return OMNI_SCAN_OK;                                                                                             // | || [B.2.2] STP_BOK ||
   }                                                                                                                  // | || [B.2.2] STP_EBK ||
   if ((cur->cur_block == (uint8_t)OMNI_SCAN_VAULT_MIN_BLOCK)                                                         // | || [B.2.2] STP_WX1 ||
@@ -759,8 +765,17 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_tablet_vault_cursor_
     cur->wx_safe = true;                                                                                             // | || [B.2.2] STP_WXS ||
   }                                                                                                                  // | || [B.2.2] STP_EWX ||
   if (omni_parse_room_marker(inner, &tmaj, &tmin)) {                                                                 // | || [B.2.2] STP_RM  ||
+    if (!omni_validate_tablet_room_row(inner)) {                                                                     // | || [B.2.2] STP_RRW ||
+      return OMNI_SCAN_ERR_BOUNDS;                                                                                   // | || [B.2.2] STP_RBR ||
+    }                                                                                                                // | || [B.2.2] STP_ERR ||
+    if (!omni_room_matches_block(cur->cur_block, tmaj)) {                                                            // | || [B.2.2] STP_RMB ||
+      return OMNI_SCAN_ERR_PARITY;                                                                                   // | || [B.2.2] STP_RPR ||
+    }                                                                                                                // | || [B.2.2] STP_EBM ||
     cur->rmaj = tmaj;                                                                                                // | || [B.2.2] STP_RMS ||
     cur->rmin = tmin;                                                                                                // | || [B.2.2] STP_RNS ||
+    *is_data_row_out = false;                                                                                        // | || [B.2.2] STP_RI0 ||
+    *inner_out = omni_slice_empty();                                                                                 // | || [B.2.2] STP_RN1 ||
+    *gutter_out = omni_slice_empty();                                                                                // | || [B.2.2] STP_RG0 ||
     return OMNI_SCAN_OK;                                                                                             // | || [B.2.2] STP_ROK ||
   }                                                                                                                  // | || [B.2.2] STP_ERM ||
   *inner_out = inner;                                                                                                // | || [B.2.2] STP_OI  ||
@@ -839,12 +854,14 @@ omni_scan_vault_source_is_fallback(omnicode_scan_vault_source_t src) OMNI_NOEXCE
 /** @brief Return true when src carries the config-layer provenance bit (bit 0: 1 or 3). */                          // | || [B.3.2] DOC_SC  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.3.2] RET_SC  ||
 omni_scan_vault_source_has_config(omnicode_scan_vault_source_t src) OMNI_NOEXCEPT {                                  // | || [B.3.2] FN_SC   ||
-  return (((unsigned int)src & (unsigned int)OMNI_SCAN_VAULT_SRC_CONFIG) != 0U);                                   // ==| || [B.3.2] SC_RET  ||
+  return omni_scan_vault_source_is_valid(src)                                                                        // | || [B.3.2] SC_VLD  ||
+      && (((unsigned int)src & (unsigned int)OMNI_SCAN_VAULT_SRC_CONFIG) != 0U);                                   // ==| || [B.3.2] SC_RET  ||
 }                                                                                                                    // | || [B.3.2] END_SC  ||
 /** @brief Return true when src carries the data-layer provenance bit (bit 1: 2 or 3). */                            // | || [B.3.2] DOC_SD  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.3.2] RET_SD  ||
 omni_scan_vault_source_has_data(omnicode_scan_vault_source_t src) OMNI_NOEXCEPT {                                    // | || [B.3.2] FN_SD   ||
-  return (((unsigned int)src & (unsigned int)OMNI_SCAN_VAULT_SRC_DATA) != 0U);                                     // ==| || [B.3.2] SD_RET  ||
+  return omni_scan_vault_source_is_valid(src)                                                                        // | || [B.3.2] SD_VLD  ||
+      && (((unsigned int)src & (unsigned int)OMNI_SCAN_VAULT_SRC_DATA) != 0U);                                     // ==| || [B.3.2] SD_RET  ||
 }                                                                                                                    // | || [B.3.2] END_SD  ||
 /** @brief Resolve Leaf 2 policy card with explicit 2-bit provenance mask (0..3) atomically. */                      // | || [B.3.2] DOC_RF  ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_resolve_cfg_from(                       // | || [B.3.2] FN_RF1  ||
@@ -889,8 +906,13 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_res
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_eval_row(                               // | || [B.3.2] FN_EVR1 ||
     const omnicode_scan_vault_cfg_t *cfg, omni_slice_t line, size_t line_no,                                         // | || [B.3.2] FN_EVR2 ||
     omni_slice_t *inner_out, omni_slice_t *gutter_out, bool *is_body_out) OMNI_NOEXCEPT {                            // | || [B.3.2] FN_EVR3 ||
-  const enum omnicode_scan_vault_status cst = omni_scan_vault_validate_cfg(cfg);                                     // | || [B.3.2] EVR_CST ||
+  omnicode_scan_vault_cfg_t resolved;                                                                                // | || [B.3.2] EVR_RES ||
+  enum omnicode_scan_vault_status cst;                                                                               // | || [B.3.2] EVR_CST ||
   enum omnicode_scan_status rst;                                                                                     // | || [B.3.2] EVR_RST ||
+  if ((line_no == 1U) && (line.ptr != OMNI_NULL) && omni_slice_has_shebang(line)) {                                  // | || [B.3.2] EVR_WX1 ||
+    return OMNI_SCAN_VAULT_HALT;                                                                                     // | || [B.3.2] EVR_HLT ||
+  }                                                                                                                  // | || [B.3.2] EVR_EWX ||
+  cst = omni_scan_vault_resolve_cfg(cfg, &resolved, (omnicode_scan_vault_source_t *)OMNI_NULL);                      // | || [B.3.2] EVR_RCF ||
   if (cst < OMNI_SCAN_VAULT_AWAIT) {                                                                                 // | || [B.3.2] EVR_CB  ||
     return cst;                                                                                                      // | || [B.3.2] EVR_CRT ||
   }                                                                                                                  // | || [B.3.2] EVR_EC  ||
@@ -898,11 +920,8 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_eva
       || (is_body_out == OMNI_NULL)) {                                                                               // | || [B.3.2] EVR_N2  ||
     return OMNI_SCAN_VAULT_ROLLBACK;                                                                                 // | || [B.3.2] EVR_NRB ||
   }                                                                                                                  // | || [B.3.2] EVR_EN  ||
-  if ((line_no == 1U) && omni_slice_has_shebang(line)) {                                                             // | || [B.3.2] EVR_WX1 ||
-    return OMNI_SCAN_VAULT_HALT;                                                                                     // | || [B.3.2] EVR_HLT ||
-  }                                                                                                                  // | || [B.3.2] EVR_EWX ||
   if (omni_scan_types_eval_vault_cols(                                                                               // | || [B.3.2] EVR_WD1 ||
-          line.len, (cfg->allow_legacy_vault != 0U) && (cfg->strict_143 == 0U))                                      // | || [B.3.2] EVR_WD2 ||
+          line.len, (resolved.allow_legacy_vault != 0U) && (resolved.strict_143 == 0U))                              // | || [B.3.2] EVR_WD2 ||
       < OMNI_SCAN_TYPES_AWAIT) {                                                                                     // | || [B.3.2] EVR_WD3 ||
     return OMNI_SCAN_VAULT_ROLLBACK;                                                                                 // | || [B.3.2] EVR_WDB ||
   }                                                                                                                  // | || [B.3.2] EVR_EWD ||
@@ -913,7 +932,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_eva
     return omni_scan_vault_t4_meet(                                                                                  // | || [B.3.2] EVR_CK1 ||
         cst, (*is_body_out) ? OMNI_SCAN_VAULT_PROCEED : OMNI_SCAN_VAULT_AWAIT);                                      // | || [B.3.2] EVR_CK2 ||
   }                                                                                                                  // | || [B.3.2] EVR_E43 ||
-  if ((cfg->allow_legacy_vault != 0U) && (cfg->strict_143 == 0U)) {                                                  // | || [B.3.2] EVR_LEG ||
+  if ((resolved.allow_legacy_vault != 0U) && (resolved.strict_143 == 0U)) {                                          // | || [B.3.2] EVR_LEG ||
     if (line.len == (size_t)OMNI_TABLET_TRANSITIONAL_COLS) {                                                         // | || [B.3.2] EVR_140 ||
       rst = omni_collide_wide_tablet_row(line, (size_t)OMNI_TABLET_TRANSITIONAL_COLS,                                // | || [B.3.2] EVR_T1  ||
           (size_t)OMNI_TABLET_TRANSITIONAL_PILLAR_IDX, inner_out, gutter_out, is_body_out);                          // | || [B.3.2] EVR_T2  ||
@@ -954,7 +973,7 @@ omni_scan_vault_protocol_status(const omnicode_scan_vault_cfg_t *probe_cfg) OMNI
 // || | - [A.1]    [VERIFY]   : 10 OMNI_STATIC_ASSERT pins + sec1 nominal collider, TOML, room & 5-block cursor check.  | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] : sec2 fault-inversion (#! W^X, conflict, void) + 5 atomic Validate-Before-Write canaries.| || [A.0] ITEM_2    ||
 // || | - [A.3]    [TRIAD]    : OMNI_TRIPWIRE + single-pass policy gate + preserved omni_scan_vault_triad_gate(line).   | || [A.0] ITEM_3    ||
-// || | - [A.4]    [EMERGE]   : Runtime eval_row (+1/0/-1/-2) & gate edges + DAR_MAP 1..4 linking EC_49..EC_50.         | || [A.0] ITEM_4    ||
+// || | - [A.4]    [EMERGE]   : Runtime eval_row (+1/0/-1/-2) & gate edges + DAR_MAP 1..4 (scan.toml 0x024D..0x0252).   | || [A.0] ITEM_4    ||
 // || | - [A.5]    [PROOF]    : Twin-Rail CPI-<->-SI transducers, Frontier-Tip 0x03 clarity & VALID/SOUND Proof Sheet.  | || [A.0] ITEM_5    ||
 // || | - [A.6]    [WHY]      : Dual-Audience WHY & @audit_contract yielding across AUDIT --> CLOSING cleanly.          | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1325,7 +1344,7 @@ omni_scan_vault_triad_gate(omni_slice_t line) OMNI_NOEXCEPT {                   
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Edge Probes & DAR_MAP | Z=0 EMERGENCE ]---------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Probes runtime eval_row (+1/0/-1/-2), narrowed/legacy policy steps & publishes DAR_MAP 1..4.        | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Verifies downstream identity.h & readers/ seams see exact T4 boundaries without mutating sinks.     | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 exercises eval_row, triad_gate_core_ & row_gate_core_ directly; A.4.2 binds EC_49..EC_50.     | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 exercises eval_row, triad_gate_core_ & row_gate_core_; A.4.2 binds scan.toml 0x024D..0x0252.  | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (all eval_row & gate edges clear) | 0=AWAIT (N/A) | -1=ROLLBACK (edge fail) | NULL=HALT | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: Runtime eval_row, Policy-Step & Row-Gate Emergence Probe ]----------------------------------------- | || [A.4.1] EDGE    ||
 /** @brief Section 4 Emergence: probes runtime eval_row (+1/0/-1/-2) & gate edges cleanly. */                        // | || [A.4.1] DOC_EDG ||

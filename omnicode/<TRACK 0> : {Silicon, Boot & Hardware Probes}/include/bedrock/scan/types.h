@@ -697,12 +697,14 @@ omni_scan_types_source_is_fallback(omnicode_scan_types_source_t src) OMNI_NOEXCE
 /** @brief Return true when src carries the config-layer provenance bit (bit 0: 1 or 3). */                          // | || [B.2.2] DOC_SC  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_SC  ||
 omni_scan_types_source_has_config(omnicode_scan_types_source_t src) OMNI_NOEXCEPT {                                  // | || [B.2.2] FN_SC   ||
-  return (((unsigned int)src & (unsigned int)OMNI_SCAN_TYPES_SRC_CONFIG) != 0U);                                   // ==| || [B.2.2] SC_RET  ||
+  return omni_scan_types_source_is_valid(src)                                                                        // | || [B.2.2] SC_VLD  ||
+      && (((unsigned int)src & (unsigned int)OMNI_SCAN_TYPES_SRC_CONFIG) != 0U);                                   // ==| || [B.2.2] SC_RET  ||
 }                                                                                                                    // | || [B.2.2] END_SC  ||
 /** @brief Return true when src carries the data-layer provenance bit (bit 1: 2 or 3). */                            // | || [B.2.2] DOC_SD  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_SD  ||
 omni_scan_types_source_has_data(omnicode_scan_types_source_t src) OMNI_NOEXCEPT {                                    // | || [B.2.2] FN_SD   ||
-  return (((unsigned int)src & (unsigned int)OMNI_SCAN_TYPES_SRC_DATA) != 0U);                                     // ==| || [B.2.2] SD_RET  ||
+  return omni_scan_types_source_is_valid(src)                                                                        // | || [B.2.2] SD_VLD  ||
+      && (((unsigned int)src & (unsigned int)OMNI_SCAN_TYPES_SRC_DATA) != 0U);                                     // ==| || [B.2.2] SD_RET  ||
 }                                                                                                                    // | || [B.2.2] END_SD  ||
 /** @brief Resolve Leaf 0 policy card with explicit 2-bit provenance mask (0..3) atomically. */                      // | || [B.2.2] DOC_RF  ||
 OMNI_NODISCARD static inline enum omnicode_scan_types_status omni_scan_types_resolve_cfg_from(                       // | || [B.2.2] FN_RF1  ||

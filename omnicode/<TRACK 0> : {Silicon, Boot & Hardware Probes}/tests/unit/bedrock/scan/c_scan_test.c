@@ -319,6 +319,10 @@ c_scan_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
       || !is_body                                                                                                    // | || [B.1] S1_VROW2  ||
       || (omni_scan_vault_eval_row(&vcfg, sr, OMNI_CSCN_LINE_2, &inn, &gut, &is_body)                                // | || [B.1] S1_EVV1A  ||
           != OMNI_SCAN_VAULT_PROCEED)                                                                                // | || [B.1] S1_EVV1B  ||
+      || (omni_scan_vault_eval_row(                                                                                  // | || [B.1] S1_EVVN1  ||
+              (const omnicode_scan_vault_cfg_t *)OMNI_NULL, sr, OMNI_CSCN_LINE_2,                                    // | || [B.1] S1_EVVN2A ||
+              &inn, &gut, &is_body)                                                                                  // | || [B.1] S1_EVVN2  ||
+          != OMNI_SCAN_VAULT_AWAIT)                                                                                  // | || [B.1] S1_EVVN3  ||
       || (omni_scan_vault_eval_row(&lcfg, sl, OMNI_CSCN_LINE_2, &inn, &gut, &is_body)                                // | || [B.1] S1_EVV0A  ||
           != OMNI_SCAN_VAULT_AWAIT)) {                                                                               // | || [B.1] S1_EVV0B  ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.1] S1_R2     ||
@@ -329,7 +333,18 @@ c_scan_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
       || !omni_data_identities_equal(&toml_id, &tab_id)                                                              // | || [B.1] S1_PEQ    ||
       || (omni_scan_identity_eval_pair(                                                                              // | || [B.1] S1_EP1    ||
               &icfg, id_toml, sizeof(id_toml) - 1U, id_tab, tab_len, &toml_id, &tab_id)                              // | || [B.1] S1_EP2    ||
-          != OMNI_SCAN_IDENTITY_PROCEED)) {                                                                          // | || [B.1] S1_EP3    ||
+          != OMNI_SCAN_IDENTITY_PROCEED)                                                                             // | || [B.1] S1_EP3    ||
+      || (omni_scan_identity_eval_toml(                                                                              // | || [B.1] S1_EN1A   ||
+              (const omnicode_scan_identity_cfg_t *)OMNI_NULL, id_toml,                                              // | || [B.1] S1_EN1B1  ||
+              sizeof(id_toml) - 1U, &toml_id)                                                                        // | || [B.1] S1_EN1B   ||
+          != OMNI_SCAN_IDENTITY_AWAIT)                                                                               // | || [B.1] S1_EN1C   ||
+      || (omni_scan_identity_eval_tablet(                                                                            // | || [B.1] S1_EN2A   ||
+              (const omnicode_scan_identity_cfg_t *)OMNI_NULL, id_tab, tab_len, &tab_id)                             // | || [B.1] S1_EN2B   ||
+          != OMNI_SCAN_IDENTITY_AWAIT)                                                                               // | || [B.1] S1_EN2C   ||
+      || (omni_scan_identity_eval_pair(                                                                              // | || [B.1] S1_EN3A   ||
+              (const omnicode_scan_identity_cfg_t *)OMNI_NULL, id_toml,                                              // | || [B.1] S1_EN3B1  ||
+              sizeof(id_toml) - 1U, id_tab, tab_len, &toml_id, &tab_id)                                              // | || [B.1] S1_EN3B   ||
+          != OMNI_SCAN_IDENTITY_AWAIT)) {                                                                            // | || [B.1] S1_EN3C   ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.1] S1_R3     ||
   }                                                                                                                  // | || [B.1] S1_E3     ||
   return OMNI_CSCN_PROCEED;                                                                                          // | || [B.1] S1_OK     ||
@@ -823,9 +838,60 @@ c_scan_verify_provenance_bitmask_(void) OMNI_NOEXCEPT {                         
       || (h_card.source != (uint8_t)OMNI_SCAN_SRC_CONFIG_DATA)                                                       // | || [B.4] PRV_H2E   ||
       || (omni_scan_execute_from(                                                                                    // | || [B.4] PRV_H3A   ||
               &h_flb, (omnicode_scan_hub_source_t)bad_raw, &h_out, &h_src, &h_card)                                  // | || [B.4] PRV_H3B   ||
-          != OMNI_SCAN_HUB_ROLLBACK)) {                                                                              // | || [B.4] PRV_H3C   ||
+          != OMNI_SCAN_HUB_ROLLBACK)                                                                                 // | || [B.4] PRV_H3C   ||
+      || omni_scan_types_source_has_config((omnicode_scan_types_source_t)bad_raw)                                    // | || [B.4] PRV_B0C   ||
+      || omni_scan_types_source_has_data((omnicode_scan_types_source_t)bad_raw)                                      // | || [B.4] PRV_B0D   ||
+      || omni_scan_parse_source_has_config((omnicode_scan_parse_source_t)bad_raw)                                    // | || [B.4] PRV_B1C   ||
+      || omni_scan_vault_source_has_data((omnicode_scan_vault_source_t)bad_raw)                                      // | || [B.4] PRV_B2D   ||
+      || omni_scan_identity_source_has_config((omnicode_scan_identity_source_t)bad_raw)                              // | || [B.4] PRV_B3C   ||
+      || omni_scan_source_has_config((omnicode_scan_hub_source_t)bad_raw)                                            // | || [B.4] PRV_B4C   ||
+      || omni_scan_source_has_data((omnicode_scan_hub_source_t)bad_raw)                                              // | || [B.4] PRV_B4D   ||
+      || (omni_scan_types_protocol_status(&t_ok) != OMNI_SCAN_TYPES_PROCEED)                                         // | || [B.4] PRV_PT0   ||
+      || (omni_scan_parse_protocol_status(&p_ok) != OMNI_SCAN_PARSE_PROCEED)                                         // | || [B.4] PRV_PT1   ||
+      || (omni_scan_vault_protocol_status(&v_ok) != OMNI_SCAN_VAULT_PROCEED)                                         // | || [B.4] PRV_PT2   ||
+      || (omni_scan_identity_protocol_status(&i_ok) != OMNI_SCAN_IDENTITY_PROCEED)                                   // | || [B.4] PRV_PT3   ||
+      || (omni_scan_protocol_status(&h_flb) != OMNI_SCAN_HUB_PROCEED)                                                // | || [B.4] PRV_PTH1  ||
+      || (omni_scan_protocol_status((const omnicode_scan_cfg_t *)OMNI_NULL) != OMNI_SCAN_HUB_AWAIT)                  // | || [B.4] PRV_PTH2  ||
+      || (omni_scan_hub_sec1_always_pass(false) != OMNI_SCAN_HUB_PROCEED)                                            // | || [B.4] PRV_HS1F  ||
+      || (omni_scan_hub_sec1_always_pass(true) != OMNI_SCAN_HUB_PROCEED)) {                                          // | || [B.4] PRV_HS1T  ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.4] PRV_F2    ||
   }                                                                                                                  // | || [B.4] PRV_E2    ||
+  {                                                                                                                  // | || [B.4] PRV_VC0   ||
+    static const char k_shb[] = "#!/bin/sh\n";                                                                       // | || [B.4] PRV_SHB   ||
+    char bad_rm[OMNI_TABLET_VAULT_COLS];                                                                             // | || [B.4] PRV_BRM   ||
+    omni_slice_t s_shb;                                                                                              // | || [B.4] PRV_SSB   ||
+    omni_slice_t s_brm;                                                                                              // | || [B.4] PRV_SBM   ||
+    omni_slice_t c_in = OMNI_SLICE_LIT("CANARY_IN");                                                                 // | || [B.4] PRV_CIN   ||
+    omni_slice_t c_gt = OMNI_SLICE_LIT("CANARY_GT");                                                                 // | || [B.4] PRV_CGT   ||
+    bool c_bd = true;                                                                                                // | || [B.4] PRV_CBD   ||
+    omnicode_tablet_vault_cursor_t vcur;                                                                             // | || [B.4] PRV_VCR   ||
+    omni_tablet_vault_cursor_init(&vcur);                                                                            // | || [B.4] PRV_VCI   ||
+    s_shb.ptr = k_shb;                                                                                               // | || [B.4] PRV_SP1   ||
+    s_shb.len = sizeof(k_shb) - 1U;                                                                                  // | || [B.4] PRV_SP2   ||
+    c_scan_fill_body143(bad_rm);                                                                                     // | || [B.4] PRV_FB1   ||
+    bad_rm[OMNI_CSCN_WALL_L_IDX] = '|'; bad_rm[OMNI_CSCN_WALL_R_IDX] = '|';                                          // | || [B.4] PRV_FB1W  ||
+    bad_rm[5] = 'R'; bad_rm[6] = 'O'; bad_rm[7] = 'O'; bad_rm[8] = 'M'; bad_rm[9] = ' ';                             // | || [B.4] PRV_FB2   ||
+    bad_rm[10] = '4'; bad_rm[11] = '.'; bad_rm[12] = '1'; bad_rm[13] = ':';                                          // | || [B.4] PRV_FB3   ||
+    s_brm.ptr = bad_rm;                                                                                              // | || [B.4] PRV_BM1   ||
+    s_brm.len = sizeof(bad_rm);                                                                                      // | || [B.4] PRV_BM2   ||
+    vcur.cur_block = 2U;                                                                                             // | || [B.4] PRV_BK2   ||
+    if ((omni_scan_vault_eval_row(                                                                                   // | || [B.4] PRV_WX1   ||
+             (const omnicode_scan_vault_cfg_t *)OMNI_NULL, s_shb, OMNI_CSCN_LINE_1,                                  // | || [B.4] PRV_WX2   ||
+             (omni_slice_t *)OMNI_NULL, (omni_slice_t *)OMNI_NULL, (bool *)OMNI_NULL)                                // | || [B.4] PRV_WX3A  ||
+         != OMNI_SCAN_VAULT_HALT)                                                                                    // | || [B.4] PRV_WX3   ||
+        || (omni_scan_identity_eval_toml(                                                                            // | || [B.4] PRV_WX4   ||
+                (const omnicode_scan_identity_cfg_t *)OMNI_NULL, k_shb, sizeof(k_shb) - 1U,                          // | || [B.4] PRV_WX5   ||
+                (omnicode_data_identity_t *)OMNI_NULL) != OMNI_SCAN_IDENTITY_HALT)                                   // | || [B.4] PRV_WX6   ||
+        || (omni_tablet_vault_cursor_step(                                                                           // | || [B.4] PRV_CS1   ||
+                (omnicode_tablet_vault_cursor_t *)OMNI_NULL, s_brm, OMNI_CSCN_LINE_2,                                // | || [B.4] PRV_CS2A  ||
+                &c_in, &c_gt, &c_bd)                                                                                 // | || [B.4] PRV_CS2   ||
+            != OMNI_SCAN_ERR_BOUNDS)                                                                                 // | || [B.4] PRV_CS3   ||
+        || (omni_tablet_vault_cursor_step(&vcur, s_brm, OMNI_CSCN_LINE_2, &c_in, &c_gt, &c_bd)                       // | || [B.4] PRV_CS4   ||
+            != OMNI_SCAN_ERR_PARITY)                                                                                 // | || [B.4] PRV_CS5   ||
+        || (vcur.cur_block != 2U) || (vcur.rmaj != 0U) || (c_in.len != 9U) || !c_bd) {                               // | || [B.4] PRV_CS6   ||
+      return OMNI_CSCN_ROLLBACK;                                                                                     // | || [B.4] PRV_F3    ||
+    }                                                                                                                // | || [B.4] PRV_E3    ||
+  }                                                                                                                  // | || [B.4] PRV_VCE   ||
   return OMNI_CSCN_PROCEED;                                                                                          // | || [B.4] PRV_OK    ||
 }                                                                                                                    // | || [B.4] END_PRV   ||
 /** @brief Verify Leaves 0..3 + Hub readiness, self-audits, triads & Hub Flight Card bench. */                       // | || [B.4] DOC_S4    ||
@@ -1008,7 +1074,7 @@ OMNI_NODISCARD static inline int c_scan_triad_gate(enum omnicode_c_scan_verdict 
   OMNI_THROW_IF(v == OMNI_CSCN_HALT, (int)OMNI_CSCN_HALT);                                                           // | || [A.3] TG_HALT   ||
   OMNI_THROW_IF(v == OMNI_CSCN_ROLLBACK, (int)OMNI_CSCN_ROLLBACK);                                                   // | || [A.3] TG_THROW  ||
   OMNI_CLEAR_IF(v == OMNI_CSCN_PROCEED, (int)OMNI_CSCN_PROCEED);                                                     // | || [A.3] TG_CLEAR  ||
-  return OMNI_CATCH_OR(v == OMNI_CSCN_PROCEED, (int)OMNI_CSCN_PROCEED, (int)OMNI_CSCN_AWAIT);                        // | || [A.3] TG_CATCH  ||
+  return OMNI_CATCH_OR(v == OMNI_CSCN_AWAIT, (int)OMNI_CSCN_AWAIT, (int)OMNI_CSCN_ROLLBACK);                         // | || [A.3] TG_CATCH  ||
 }                                                                                                                    // | || [A.3] END_TG    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR_MAP | Z=0 EMERGENCE ]-------------------------+ || [A.4] EMERGE    ||
@@ -1018,11 +1084,11 @@ OMNI_NODISCARD static inline int c_scan_triad_gate(enum omnicode_c_scan_verdict 
 // || | T4_COND A.4: +1=PROCEED (Floor 2B->4 clean) | 0=AWAIT (hold) | -1=ROLLBACK (0xF9) | NULL=HALT (0xF3 W^X breach) | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: 4-Signal Quad Mapping (0xF6 CLEAR / 0xF5 CATCH / 0xF4 THROW / 0xF3 TRIPWIRE) ]--------------------- | || [A.4.1] SIGNALS ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9/0xFB RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
-// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F2B.*) ]----------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=scan/types.h:O.4 | res=R20 | code=T0.F2B.TYPES.ERR_VOID_OR_WX_LOCK_BREACH | 0xF3    | || [A.4] DAR_VFY   ||
-// || | DAR_MAP 2: sec=A.2 | target=scan/parse.h:B.3 | res=R10 | code=T0.F2B.PARSE.ERR_VOID_OR_ASCII_LOCK_BREACH | 0xF3 | || [A.4] DAR_VAL   ||
-// || | DAR_MAP 3: sec=A.3 | target=scan/vault.h:B.3 | res=R15 | code=T0.F2B.VAULT.ERR_STRICT_143_WALL_BOUNDS | 0xF9    | || [A.4] DAR_ASR   ||
-// || | DAR_MAP 4: sec=A.4 | target=scan/scan.h      | res=R5  | code=T0.F2B.SCAN.ERR_SEAL_BREACH_OR_VOID_HUB (0x02B9)  | || [A.4] DAR_EMR   ||
+// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (data/abi/error_codes/scan.toml 0x0241..0x025E) ]----------  | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=scan/types.h:O.4 | res=R20 | code=T0.F2B.TYPES.ERR_DISARMED_WX_LOCK | 0xF3          | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=scan/parse.h:B.3 | res=R10 | code=T0.F2B.PARSE.ERR_ASCII_LOCK_OR_SHEBANG | 0xF3     | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 3: sec=A.3 | target=scan/vault.h:B.3 | res=R15 | code=T0.F2B.VAULT.ERR_STRICT_143_BOUNDS | 0xF9         | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 4: sec=A.4 | target=scan/scan.h      | res=R5  | code=T0.F2B.SCAN.ERR_FLOOR2B_SEAL_OR_WX | 0xF3         | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes A.1..A.4 driver verification into a single VALID + SOUND Proof Sheet for Block 5.       | || [A.5] DOC_WHAT  ||

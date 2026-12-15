@@ -56,7 +56,7 @@
 // ||   : @scripture_web Exodus 16:18                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "When they measured it with an omer, he who gathered much had nothing over..."                              : || [Z:-1] LIGHT    ||
 // ||   : @principle     Exact balanced register weights fit silicon cleanly with nothing over and no lack              : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:6f47e3b4ed394685a74de720:ddaf9324aa2e7ab86b67712e96c2331e4fba2e6d4fd5b05e      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:4993084043b486d3aaee18e4:15da1f3bf3620b2f614a2d9605c9f0d4b1e389a5e5c0ad7f      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -100,7 +100,6 @@
 // || | DOC: HOW  - Includes prelude.h, codes.h & trit.h inside CORE_H once-guard so re-entrant passes never re-walk.   | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
-#include "bedrock/trit/trit.h"                                                                                       // | || [O.2] TRIT      ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Rev 5, 3-Leaf Bit Masks, 4/8 DAG & Fault-Probe Axioms | Z=0 AXIOMS ]--------------------+ || [REQ] O.3 AXIOMS||
 // || | DOC: WHAT - Locks Rev 5, flag/mask primitives, 3 leaf bits, 0x03 upstream, 4/8 DAG, 8B/20B PODs & fault tokens. | || [O.3] DOC_WHAT  ||
@@ -753,12 +752,19 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_REG_CPI_CATCH == 0) && (OMNI_REG_CPI_CLEAR == 1)                                                    // | || [A.1.1] CPI_POS ||
         && (OMNI_PRELUDE_SEALED == OMNI_U_CONST(1))                                                                  // | || [A.1.1] PRE_SL  ||
         && (OMNI_SENTINELS_CODES_SEALED == OMNI_U_CONST(1))                                                          // | || [A.1.1] CDS_SL  ||
-        && (OMNI_TRIT_SEALED == OMNI_U_CONST(1))                                                                     // | || [A.1.1] TRT_SL  ||
         && ((int)OMNI_REG_SRC_FALLBACK == 0) && ((int)OMNI_REG_SRC_CONFIG == 1)                                      // | || [A.1.1] SRC_01  ||
         && ((int)OMNI_REG_SRC_DATA == 2) && ((int)OMNI_REG_SRC_CONFIG_DATA == 3),                                    // | || [A.1.1] SRC_23  ||
-    reg_hub_cpi_seal_pin, "CPI- T4 lattice & Floor 0/2A/2C upstream seals must hold"                                 // | || [A.1.1] CPI_MSG ||
+    reg_hub_cpi_seal_pin, "CPI- T4 lattice & Floor 0/2A seals must hold"                                             // | || [A.1.1] CPI_MSG ||
 );                                                                                                                 // ==| || [A.1.1] CPI_PIN ||
 #endif /* OMNICODE_TRACK0_BEDROCK_REGISTERS_ORCH_PINS_DONE */                                                        // | || [A.1.1] END_PN  ||
+#ifdef OMNICODE_TRACK0_BEDROCK_TRIT_H                                                                                // | || [A.1.1] IF_TSL  ||
+#ifndef OMNICODE_TRACK0_BEDROCK_REGISTERS_TRIT_PIN_DONE                                                              // | || [A.1.1] ONCE_TP ||
+#define OMNICODE_TRACK0_BEDROCK_REGISTERS_TRIT_PIN_DONE 1                                                            // | || [A.1.1] SET_TP  ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] TRT_SL1 ||
+    OMNI_TRIT_SEALED == OMNI_U_CONST(1),                                                                             // | || [A.1.1] TRT_SL2 ||
+    reg_hub_trit_seal_pin, "Floor 2C trit seal must hold");                                                        // ==| || [A.1.1] TRT_SL  ||
+#endif                                                                                                               // | || [A.1.1] END_TP  ||
+#endif                                                                                                               // | || [A.1.1] E_IF_TP ||
 // || | ---[ A.1.2: Once-Guarded O(1) Three-Leaf Seal & Hub Invariant Probe (sec1_always_pass) ]----------------------- | || [A.1.2] SEC1    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_REGISTERS_TABLE_H                                                                     // | || [A.1.2] IF_TBL  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_REGISTERS_HUB_S1_DONE                                                                // | || [A.1.2] ONCE_S1 ||
@@ -826,8 +832,8 @@ omni_registers_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {
 #undef OMNI_REG_AUDIT_FLOOR2C                                                                                        // | || [A.2.1] UN_AF2  ||
 #endif                                                                                                               // | || [A.2.1] E_AF2   ||
 #if (OMNI_REG_ACTIVE_MASK == OMNI_REG_MASK_NONE)                                                                     // | || [A.2.1] TIP_AF2 ||
-/** @brief Runs Floor 2C trit.h readiness (covering Floor 0/2A) when Floor 3 is staged at 0x00. */                   // | || [A.2.1] DOC_F21 ||
-#define OMNI_REG_AUDIT_FLOOR2C() omni_trit_is_ready()                                                                // | || [A.2.1] AF2_ON  ||
+/** @brief Runs Floor 0/2A readiness when Floor 3 is staged at 0x00 (NEED_NONE firewall pure). */                    // | || [A.2.1] DOC_F21 ||
+#define OMNI_REG_AUDIT_FLOOR2C() (omni_prelude_is_ready() && omni_codes_is_ready())                                  // | || [A.2.1] AF2_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_AF2  ||
 /** @brief Floor 0/2A/2C audit transitively covered by mounted Floor 3 leaf tip (no-op true). */                     // | || [A.2.1] DOC_F20 ||
 #define OMNI_REG_AUDIT_FLOOR2C() (OMNI_REG_FLAG_ON != OMNI_REG_FLAG_OFF)                                             // | || [A.2.1] AF2_OFF ||
@@ -915,19 +921,7 @@ omni_registers_hub_t4_meet(                                                     
     enum omnicode_registers_hub_status a,                                                                            // | || [A.2.2] FN_MT2  ||
     enum omnicode_registers_hub_status b                                                                             // | || [A.2.2] FN_MT3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_MT4  ||
-  if ((a == OMNI_REG_HUB_HALT) || (b == OMNI_REG_HUB_HALT)) {                                                        // | || [A.2.2] MT_H1   ||
-    return OMNI_REG_HUB_HALT;                                                                                        // | || [A.2.2] MT_H2   ||
-  }                                                                                                                  // | || [A.2.2] MT_EH   ||
-  if ((a == OMNI_REG_HUB_ROLLBACK) || (b == OMNI_REG_HUB_ROLLBACK)) {                                                // | || [A.2.2] MT_R1   ||
-    return OMNI_REG_HUB_ROLLBACK;                                                                                    // | || [A.2.2] MT_R2   ||
-  }                                                                                                                  // | || [A.2.2] MT_ER   ||
-  if ((a == OMNI_REG_HUB_AWAIT) || (b == OMNI_REG_HUB_AWAIT)) {                                                      // | || [A.2.2] MT_A1   ||
-    return OMNI_REG_HUB_AWAIT;                                                                                       // | || [A.2.2] MT_A2   ||
-  }                                                                                                                  // | || [A.2.2] MT_EA   ||
-  if ((a == OMNI_REG_HUB_PROCEED) && (b == OMNI_REG_HUB_PROCEED)) {                                                  // | || [A.2.2] MT_P1   ||
-    return OMNI_REG_HUB_PROCEED;                                                                                     // | || [A.2.2] MT_P2   ||
-  }                                                                                                                  // | || [A.2.2] MT_EP   ||
-  return OMNI_REG_HUB_HALT;                                                                                        // ==| || [A.2.2] MT_DEF  ||
+  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [A.2.2] MT_MIN  ||
 }                                                                                                                    // | || [A.2.2] END_MT  ||
 /** @brief Validate 8B Hub card (NULL->-1, void/0xFFFF->-2, bad rev/mask/flag->-1, ok->+1/0). */                     // | || [A.2.2] DOC_VL  ||
 OMNI_NODISCARD static inline enum omnicode_registers_hub_status                                                      // | || [A.2.2] RET_VL  ||
@@ -957,7 +951,7 @@ omni_registers_validate_cfg(const omnicode_registers_cfg_t *cfg) OMNI_NOEXCEPT {
       && (cfg->stage_explicit == (uint8_t)OMNI_REG_FLAG_OFF)                                                         // | || [A.2.2] VL_FA2  ||
       && (cfg->require_all == (uint8_t)OMNI_REG_FLAG_ON);                                                            // | || [A.2.2] VL_FA3  ||
   OMNI_CLEAR_IF(full_auto, OMNI_REG_HUB_PROCEED);                                                                    // | || [A.2.2] VL_CLR  ||
-  return OMNI_CATCH_OR(full_auto, OMNI_REG_HUB_PROCEED, OMNI_REG_HUB_AWAIT);                                       // ==| || [A.2.2] VL_RET  ||
+  return OMNI_REG_HUB_AWAIT;                                                                                       // ==| || [A.2.2] VL_RET  ||
 }                                                                                                                    // | || [A.2.2] END_VL  ||
 /** @brief Atomically resolve Hub policy card with explicit 2-bit caller provenance. */                              // | || [A.2.2] DOC_RSF ||
 OMNI_NODISCARD static inline enum omnicode_registers_hub_status                                                      // | || [A.2.2] RET_RSF ||
@@ -1002,6 +996,13 @@ omni_registers_resolve_cfg(                                                     
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_RS5  ||
   return omni_registers_resolve_cfg_from(cfg, OMNI_REG_SRC_DATA, out_cfg, out_src);                                // ==| || [A.2.2] RS_DL   ||
 }                                                                                                                    // | || [A.2.2] END_RS  ||
+/** @brief Evaluate pure Floor 3 Hub protocol status (+1/0/-1/-2) over optional policy card. */                      // | || [A.2.2] DOC_PRO ||
+OMNI_NODISCARD static inline enum omnicode_registers_hub_status                                                      // | || [A.2.2] RET_PRO ||
+omni_registers_protocol_status(const omnicode_registers_cfg_t *cfg) OMNI_NOEXCEPT {                                  // | || [A.2.2] FN_PRO  ||
+  omnicode_registers_cfg_t res;                                                                                      // | || [A.2.2] PRO_CF  ||
+  omnicode_registers_hub_source_t src = OMNI_REG_SRC_FALLBACK;                                                       // | || [A.2.2] PRO_SR  ||
+  return omni_registers_resolve_cfg(cfg, &res, &src);                                                              // ==| || [A.2.2] PRO_RET ||
+}                                                                                                                    // | || [A.2.2] END_PRO ||
 /** @brief Sweep all 8 Floor 3 masks, verify 4 coherent states, fault traps & canary safety. */                      // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_registers_hub_status                                                      // | || [A.2.2] RET_S2  ||
 omni_registers_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                             // | || [A.2.2] FN_S2   ||
@@ -1160,8 +1161,7 @@ omni_registers_hub_triad_gate_core_(                                            
     *out_src = src;                                                                                                  // | || [A.3.2] W_SRC2  ||
   }                                                                                                                  // | || [A.3.2] W_SRC3  ||
   OMNI_CLEAR_IF(st == OMNI_REG_HUB_PROCEED, OMNI_REG_HUB_PROCEED);                                                   // | || [A.3.2] CLR_RET ||
-  return OMNI_CATCH_OR(st == OMNI_REG_HUB_PROCEED,                                                                   // | || [A.3.2] CAT_R1  ||
-      OMNI_REG_HUB_PROCEED, OMNI_REG_HUB_AWAIT);                                                                   // ==| || [A.3.2] CAT_R2  ||
+  return OMNI_REG_HUB_AWAIT;                                                                                       // ==| || [A.3.2] CAT_R2  ||
 }                                                                                                                    // | || [A.3.2] END_HTC ||
 /**
  * @brief Run live Floor 3 Hub provenance assertions through the 4-Signal Quad interlock gate.
@@ -1369,7 +1369,7 @@ omni_registers_hub_audit_verdict(const omnicode_registers_cfg_t *cfg) OMNI_NOEXC
 // ||   : For Systems Programmers & Architects: Re-entrant c_sub_orchestrator 4x4 bench pinning 9 static calipers,      : || [A.6] ENGINE    ||
 // ||   :   1 compile-time OMNI_TRIPWIRE, single-tip 0x04 dispatch, 8-mask sweep, 1x triad/edge cores, twin-rail & DAR. : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_sub_orchestrator | domain=registers | subsystems=3 | archetype=c_header_abi           : || [A.6] CONTRACT  ||
-// ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=11 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||
 // ||   : @audit_contract+ live_assertions=true | proof_sheet=true | dar_table=true | bounds_checked=true               : || [A.6] CONTR_4   ||
 // ||   : @audit_contract+ dar_cell=true | zero_heap=true | non_destructive=true | no_leak=true | omni_null=true        : || [A.6] CONTR_5   ||

@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-15                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -290,7 +290,7 @@ else()                                                                          
 endif()                                                                                                               # | || [A.1.1] END_S1  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Compilers & Adversarial Matrix Guard Probes) | Z=0 NEVER_FAIL ]------+ || [A.2] VALIDATE  ||
-# || | DOC: WHAT - Checks C/CXX compilers & adversarially probes `omnicode_add_track0_gen_config_probe` (`NULL`).       | || [A.2] DOC_WHAT  ||
+# || | DOC: WHAT - Checks C/CXX compilers & probes `add_track0_gen_config_probe` (`NULL`) + `add_track0_probe` (`-1`).  | || [A.2] DOC_WHAT  ||
 # || | DOC: WHY  - Exercises Floor 5 wrapper guards directly without adding fake targets to CTest metrics.              | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - Passes invalid lang (`ASM` / empty target) expecting `NULL:TRIPWIRE`, then resets `LAST_T4`.         | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Compiler ID & Live Adversarial Wrapper Probes ]----------------------------------------------------- | || [A.2.1] ADV_RUN ||
@@ -320,6 +320,17 @@ if(_pm_sec1 STREQUAL "+1:CLEAR" OR _pm_sec1 STREQUAL "0:CATCH")                 
             set(_pm_dar_restore "enforce B.2.2 non-empty target tripwire")                                            # | || [A.2.1] DR_A2   ||
             set(_pm_fault_msg "Adversarial empty gen_config target did not return NULL:TRIPWIRE")                     # | || [A.2.1] MG_A2   ||
         endif()                                                                                                       # | || [A.2.1] END_A2  ||
+        if(_pm_sec2 STREQUAL "+1:CLEAR" AND COMMAND omnicode_add_track0_probe)                                        # | || [A.2.1] ADV_3IF ||
+            cmake_language(CALL omnicode_add_track0_probe                                                             # | || [A.2.1] ADV_3A  ||
+                "_omni_pm_miss" "tests/__missing__.c" "C" "11")                                                       # | || [A.2.1] ADV_3B  ||
+            if(NOT OMNI_T0_MATRIX_LAST_T4 STREQUAL "-1:THROW")                                                        # | || [A.2.1] ADV_3C  ||
+                set(_pm_sec2 "-1:THROW")                                                                              # | || [A.2.1] S2_A3   ||
+                set(_pm_dar_sec "A.2")                                                                                # | || [A.2.1] DS_A3   ||
+                set(_pm_dar_target "track0_probe_missing_src")                                                        # | || [A.2.1] DT_A3   ||
+                set(_pm_dar_restore "preserve B.2.1 -1:THROW propagation on missing source")                          # | || [A.2.1] DR_A3   ||
+                set(_pm_fault_msg "Adversarial missing source probe did not return -1:THROW")                         # | || [A.2.1] MG_A3   ||
+            endif()                                                                                                   # | || [A.2.1] END_A3C ||
+        endif()                                                                                                       # | || [A.2.1] END_A3  ||
         set(OMNI_T0_MATRIX_LAST_T4 "+1:CLEAR")                                                                        # | || [A.2.1] CLR_T4  ||
         set(OMNI_T0_MATRIX_LAST_DAR "")                                                                               # | || [A.2.1] CLR_DAR ||
     endif()                                                                                                           # | || [A.2.1] END_ADV ||

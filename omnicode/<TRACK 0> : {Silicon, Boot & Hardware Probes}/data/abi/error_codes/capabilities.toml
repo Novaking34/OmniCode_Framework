@@ -15,7 +15,7 @@
 # || | @group         track0.data.abi.error_codes                                                                       | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 0 - Floor 4A Capabilities Rank-0 File-Derived Error Codes ABI                       | || [M.2] LAYER     ||
 # || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
-# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 3 .h Rooms -> 22 Codes              | || [M.2] ONTOLOGY  ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 5 .h Rooms -> 36 Codes              | || [M.2] ONTOLOGY  ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
@@ -26,10 +26,10 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                            | || [M.4] SYSTEM    ||
-# || | @role          Define Floor 4A Capabilities per-header error sections (3 .h -> 22 atomic codes 0x0401..0x0416)   | || [M.4] ROLE      ||
+# || | @role          Define Floor 4A Capabilities per-header error sections (5 .h -> 36 atomic codes 0x0401..0x0424)   | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of capabilities.tablet)                 | || [M.4] MATURITY  ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
-# || | @scale         3 per-.h sections (2 staged 0B (probe/hub)) -> 22 file-derived codes (0 on 0xF6 PROCEED)          | || [M.5] SCALE     ||
+# || | @scale         5 per-.h sections (0 staged 0B stubs) -> 36 file-derived codes (0 on 0xF6 PROCEED)                | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @seams         pair: ./capabilities.tablet | trunks: ../sentinels/sentinels.toml | reg: include/error_codes.toml | || [M.6] WIRING    ||
 # || | @invariants    1. Strict 1:1 per-.h section geometry ([B.1..B.N] <-> ROOM 3.1..3.N) in 143+1 LF Option A.        | || [M.6] INVAR 1   ||
@@ -42,11 +42,11 @@
 # ||   :   "and soundness of speech that can't be condemned; that he who opposes you may be ashamed, having no evil     : || [Z:-1] LIGHT    ||
 # ||   :    thing to say about us."                                                                                     : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Thermal shedding, Zero-Brick reserves, and 48-bit capability gates respond calmly by exact fault: || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:3e25237bf6f07790b78eb4a6:0da904f26e85ca2fbb3ec4dac0caca98a89b37ea2b5af825       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:fef726d509c787954f887684:41988a31d4da6e9fb79313cdb19f3d95a25d10ac789d7c58       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
-# ||   : For Everyday Builders: Exact file-derived alarms for active Floor 4A types, envelope & bus headers.            : || [M.8] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 4A shard with 3 active per-header sections + 2 staged 0B stubs.           : || [M.8] ENGINE    ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 4A capabilities headers (types..hub).         : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 4A shard with 5 active per-header sections paired 1:1 with stone twin.    : || [M.8] ENGINE    ||
 # ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -57,7 +57,7 @@
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Floor 4A Error Shard Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
 # || | - [O.1..O.2] [schema] paired 1:1 with capabilities.tablet ROOM 2.1 + [opening.policy] (c_branch_exact).          | || [O.0] ITEM_1    ||
-# || | - [O.3..O.4] [error_shard_bounds] (3 .h rooms, 22 codes, 0x0401..0x0416) + [header_code_counts].                 | || [O.0] ITEM_2    ||
+# || | - [O.3..O.4] [error_shard_bounds] (5 .h rooms, 36 codes, 0x0401..0x0424) + [header_code_counts].                 | || [O.0] ITEM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Locks shard schema id, name, layer (data/abi/error_codes), rank 0 & stone twin pair.                 | || [O.1] DOC_WHAT  ||
@@ -71,7 +71,7 @@ rank = 0                                                                        
 version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
 coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
-status = "active_floor4a_leaves0_2_staged_3_4"                                                                        # | || [O.1] STATUS    ||
+status = "active_standard"                                                                                            # | || [O.1] STATUS    ||
 tablet_pair = "capabilities.tablet"                                                                                   # | || [O.1] PAIR REF  ||
 passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -90,16 +90,16 @@ wiring_registry = "include/error_codes.toml"                                    
 trunk_source = "data/abi/sentinels/sentinels.toml"                                                                    # | || [O.2] TRK_REF   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: FLOOR 4A ERROR SHARD BOUNDS ([error_shard_bounds]) | Z=0 CHAMBER ]--------------------------------------+ || [REQ] O.3 BOUNDS||
-# || | DOC: WHAT - Pins Floor 4A subcode band (0x0401..0x0416), 3 .h rooms, 22 codes & 0 on +1:PROCEED.                 | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Pins Floor 4A subcode band (0x0401..0x0424), 5 .h rooms, 36 codes & 0 on +1:PROCEED.                 | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Ensures Rank-0 shard bounds reconcile 1:1 with include/error_codes.toml and stone twin.              | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Static [error_shard_bounds] scalars govern Block 3 rooms & Block 4 invariants.                       | || [O.3] DOC_HOW   ||
 [error_shard_bounds]                                                                                                  # | || [O.3] TABLE     ||
 floor = "Floor 4A Capabilities"                                                                                       # | || [O.3] FLOOR     ||
 subcode_min_hex = "0x0401"                                                                                            # | || [O.3] MIN_HEX   ||
-subcode_max_hex = "0x0416"                                                                                            # | || [O.3] MAX_HEX   ||
-covered_modules = 3                                                                                                   # | || [O.3] MODS      ||
-staged_pass2_stubs = 2                                                                                                # | || [O.3] STAGED    ||
-total_error_codes = 22                                                                                                # | || [O.3] CODES     ||
+subcode_max_hex = "0x0424"                                                                                            # | || [O.3] MAX_HEX   ||
+covered_modules = 5                                                                                                   # | || [O.3] MODS      ||
+staged_pass2_stubs = 0                                                                                                # | || [O.3] STAGED    ||
+total_error_codes = 36                                                                                                # | || [O.3] CODES     ||
 proceed_error_codes = 0                                                                                               # | || [O.3] PRD_ZERO  ||
 trunks_used = ["0xF3", "0xF4", "0xF5", "0xF8", "0xF9", "0xFB", "0xFD", "0xFF"]                                        # | || [O.3] TRUNKS    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -111,24 +111,28 @@ trunks_used = ["0xF3", "0xF4", "0xF5", "0xF8", "0xF9", "0xFB", "0xFD", "0xFF"]  
 types_h = 7                                                                                                           # | || [O.4] H01       ||
 envelope_h = 7                                                                                                        # | || [O.4] H02       ||
 bus_h = 8                                                                                                             # | || [O.4] H03       ||
+probe_h = 8                                                                                                           # | || [O.4] H04       ||
+capabilities_h = 6                                                                                                    # | || [O.4] H05       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-# ||   : For Everyday Builders: Exact file-derived alarms for active Floor 4A types, envelope & bus headers.            : || [O.5] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 4A shard with 3 active per-header sections + 2 staged 0B stubs.           : || [O.5] ENGINE    ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 4A capabilities headers (types..hub).         : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 4A shard with 5 active per-header sections paired 1:1 with stone twin.    : || [O.5] ENGINE    ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
-# ||   : @intake_posture+ derivation=c_branch_exact | rooms=3 | codes=22 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ derivation=c_branch_exact | rooms=5 | codes=36 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 4A 3 Per-Header Sections (22 Codes)                   || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Org | [B.1..B.3] One Chamber Per Active .h File | [B.4] WHY & Contract                          || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 4A 5 Per-Header Sections (36 Codes)                   || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1..B.5] One Chamber Per Active .h File | [B.6] WHY & Contract                          || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.3) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
-# || | - [B.1] [Square] bedrock/capabilities/types.h    :  7 codes (0x0401..0x0407) | ROOM 3.1                          | || [B.0] H01       ||
-# || | - [B.2] [Square] bedrock/capabilities/envelope.h :  7 codes (0x0408..0x040E) | ROOM 3.2                          | || [B.0] H02       ||
-# || | - [B.3] [Square] bedrock/capabilities/bus.h      :  8 codes (0x040F..0x0416) | ROOM 3.3                          | || [B.0] H03       ||
-# || | - [B.4] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
+# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.5) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
+# || | - [B.1] [Square] bedrock/capabilities/types.h        :  7 codes (0x0401..0x0407) | ROOM 3.1                      | || [B.0] H01       ||
+# || | - [B.2] [Square] bedrock/capabilities/envelope.h     :  7 codes (0x0408..0x040E) | ROOM 3.2                      | || [B.0] H02       ||
+# || | - [B.3] [Square] bedrock/capabilities/bus.h          :  8 codes (0x040F..0x0416) | ROOM 3.3                      | || [B.0] H03       ||
+# || | - [B.4] [Square] bedrock/capabilities/probe.h        :  8 codes (0x0417..0x041E) | ROOM 3.4                      | || [B.0] H04       ||
+# || | - [B.5] [Square] bedrock/capabilities/capabilities.h :  6 codes (0x041F..0x0424) | ROOM 3.5                      | || [B.0] H05       ||
+# || | - [B.6] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] bedrock/capabilities/types.h (7 Codes | 0x0401..0x0407) | Z=0 SECTION ]------------------------+ || [B.1] HEADER    ||
 # || | DOC: WHAT - Exact 7 non-PROCEED error codes derived from C branches in bedrock/capabilities/types.h.             | || [B.1] DOC_W     ||
@@ -346,11 +350,149 @@ t4_state = "0:CATCH"                                                            
 recoverable = true                                                                                                    # | || [B.3] REC       ||
 summary = "Fallback/config policy, narrow mode, or Rung<=3 clamp."                                                    # | || [B.3] SUM       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Exact file-derived alarms for active Floor 4A types, envelope & bus headers.            : || [B.4] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 4A shard with 3 active per-header sections + 2 staged 0B stubs.           : || [B.4] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | sections=3 | codes=22 | no_leak=true                : || [B.4] CONTR     ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# || +---[ B.4: [Square] bedrock/capabilities/probe.h (8 Codes | 0x0417..0x041E) | Z=0 SECTION ]------------------------+ || [B.4] HEADER    ||
+# || | DOC: WHAT - Exact 8 non-PROCEED error codes derived from C branches in bedrock/capabilities/probe.h.             | || [B.4] DOC_W     ||
+# || | DOC: WHY  - Isolates ISA synthesis, CSR @-8/-7/-11..-13 bind & handoff faults with strict T4 weight bijection.   | || [B.4] DOC_Y     ||
+# || | DOC: HOW  - Mirrors capabilities.tablet ROOM 3.4 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                    | || [B.4] DOC_H     ||
+# || | ---[ B.4.1: Atomic C-Branch Error Codes for probe.h (0x0417..0x041E) ]------------------------------------------ | || [B.4.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.4] 0417      ||
+code_id = "T0.F4A.PROBE.ERR_UPSTREAM_UNSEALED"                                                                        # | || [B.4] ID        ||
+subcode_hex = "0x0417"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.4] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.4] T4        ||
+recoverable = false                                                                                                   # | || [B.4] REC       ||
+summary = "Upstream bus/chassis/regbank unsealed or void 0/0xFFFF rev."                                               # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 0418      ||
+code_id = "T0.F4A.PROBE.ERR_RESERVED_HI16_BREACH"                                                                     # | || [B.4] ID        ||
+subcode_hex = "0x0418"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.4] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.4] T4        ||
+recoverable = false                                                                                                   # | || [B.4] REC       ||
+summary = "Upper-16 guard bits non-zero in probe mask or handoff word."                                               # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 0419      ||
+code_id = "T0.F4A.PROBE.ERR_CFG_OR_SINK_INVALID"                                                                      # | || [B.4] ID        ||
+subcode_hex = "0x0419"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "Null mandatory sink, OOB cfg field, or 32b under req_64bit."                                               # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 041A      ||
+code_id = "T0.F4A.PROBE.ERR_BODY_SYNTHESIS_INCOHERENT"                                                                # | || [B.4] ID        ||
+subcode_hex = "0x041A"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "128B BodyCapabilities cross-organ or handoff parity drift."                                                # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 041B      ||
+code_id = "T0.F4A.PROBE.ERR_CSR_BUS_PTR_MISALIGNED"                                                                   # | || [B.4] ID        ||
+subcode_hex = "0x041B"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xF8"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "CSR @-7 bus ptr null/misaligned (<8B) or guest priv reject."                                               # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 041C      ||
+code_id = "T0.F4A.PROBE.ERR_TABLE_HYDRATION_CORRUPT"                                                                  # | || [B.4] ID        ||
+subcode_hex = "0x041C"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "120B ISA profile hydration table invalid or unseeded."                                                     # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 041D      ||
+code_id = "T0.F4A.PROBE.HOLD_OS_VEC_SAVE_STEPDOWN"                                                                    # | || [B.4] ID        ||
+subcode_hex = "0x041D"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.4] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.4] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "Wide vector gated off (no OS_SAVE_OK) or fallback hold."                                                   # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 041E      ||
+code_id = "T0.F4A.PROBE.HOLD_THERMAL_ENVELOPE_STEPDOWN"                                                               # | || [B.4] ID        ||
+subcode_hex = "0x041E"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/capabilities/probe.h"                                                                               # | || [B.4] MOD       ||
+macro_sentinel = "0xFD"                                                                                               # | || [B.4] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.4] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "Thermal squeeze (<20% or tier 0) shed during synthesis."                                                   # | || [B.4] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# || +---[ B.5: [Square] bedrock/capabilities/capabilities.h (6 Codes | 0x041F..0x0424) | Z=0 SECTION ]-----------------+ || [B.5] HEADER    ||
+# || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/capabilities/capabilities.h.      | || [B.5] DOC_W     ||
+# || | DOC: WHY  - Keeps Floor 4A sub-hub isolated in its own room with strict T4 weight bijection.                     | || [B.5] DOC_Y     ||
+# || | DOC: HOW  - Mirrors capabilities.tablet ROOM 3.5 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                    | || [B.5] DOC_H     ||
+# || | ---[ B.5.1: Atomic C-Branch Error Codes for capabilities.h (0x041F..0x0424) ]----------------------------------- | || [B.5.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.5] 041F      ||
+code_id = "T0.F4A.CAPABILITIES.ERR_VOID_HUB_CFG"                                                                      # | || [B.5] ID        ||
+subcode_hex = "0x041F"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/capabilities/capabilities.h"                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.5] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.5] T4        ||
+recoverable = false                                                                                                   # | || [B.5] REC       ||
+summary = "Void 0 or 0xFFFF poisoned Floor 4A hub interface_rev."                                                     # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0420      ||
+code_id = "T0.F4A.CAPABILITIES.ERR_FLOOR4A_SEAL_BREACH"                                                               # | || [B.5] ID        ||
+subcode_hex = "0x0420"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/capabilities/capabilities.h"                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.5] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.5] T4        ||
+recoverable = false                                                                                                   # | || [B.5] REC       ||
+summary = "Floor 4A/0/1/2A frontier seal breach or leaf halt."                                                        # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0421      ||
+code_id = "T0.F4A.CAPABILITIES.ERR_STALE_HUB_REV"                                                                     # | || [B.5] ID        ||
+subcode_hex = "0x0421"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/capabilities/capabilities.h"                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Stale Floor 4A hub interface_rev != 5."                                                                    # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0422      ||
+code_id = "T0.F4A.CAPABILITIES.ERR_INCOHERENT_MASK"                                                                   # | || [B.5] ID        ||
+subcode_hex = "0x0422"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/capabilities/capabilities.h"                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Stage mask outside 5/16 linear DAG or flag > 1."                                                           # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0423      ||
+code_id = "T0.F4A.CAPABILITIES.ERR_NULL_HUB_SINK"                                                                     # | || [B.5] ID        ||
+subcode_hex = "0x0423"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/capabilities/capabilities.h"                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "OMNI_NULL hub config or flight-card sink refused."                                                         # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0424      ||
+code_id = "T0.F4A.CAPABILITIES.HOLD_PARTIAL_OR_CFG"                                                                   # | || [B.5] ID        ||
+subcode_hex = "0x0424"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/capabilities/capabilities.h"                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.5] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.5] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Partial mask < 0x0F, fallback, or config-injected rest."                                                   # | || [B.5] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
+# ||   + - [ B.6: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 4A capabilities headers (types..hub).         : || [B.6] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 4A shard with 5 active per-header sections paired 1:1 with stone twin.    : || [B.6] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | sections=5 | codes=36 | no_leak=true                : || [B.6] CONTR     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
@@ -358,7 +500,7 @@ summary = "Fallback/config policy, narrow mode, or Rung<=3 clamp."              
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | A.6        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Floor 4A Error Shard 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 BENCH ]-----------------------+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (3 rooms).     | || [A.0] MAP       ||
+# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (5 rooms).     | || [A.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------------------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Locks module count, total codes, hex band, 0 on +1:PROCEED & T4 weight bijection.                    | || [A.1] DOC_WHAT  ||
@@ -366,10 +508,10 @@ summary = "Fallback/config policy, narrow mode, or Rung<=3 clamp."              
 # || | DOC: HOW  - Machine-checked [audit.invariants] verified against Block 2, Block 3 & stone twin.                   | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1] INV_SEC   ||
-expected_modules = 3                                                                                                  # | || [A.1] MODS      ||
-expected_error_codes = 22                                                                                             # | || [A.1] CODES     ||
+expected_modules = 5                                                                                                  # | || [A.1] MODS      ||
+expected_error_codes = 36                                                                                             # | || [A.1] CODES     ||
 subcode_min_hex = "0x0401"                                                                                            # | || [A.1] MIN_HEX   ||
-subcode_max_hex = "0x0416"                                                                                            # | || [A.1] MAX_HEX   ||
+subcode_max_hex = "0x0424"                                                                                            # | || [A.1] MAX_HEX   ||
 proceed_error_codes = 0                                                                                               # | || [A.1] PRD_ZERO  ||
 strict_t4_weight_bijection = true                                                                                     # | || [A.1] T4_BIJECT ||
 per_header_rooms_1to1 = true                                                                                          # | || [A.1] ROOMS_1T1 ||
@@ -382,8 +524,8 @@ require_tablet_pair = true                                                      
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
 [audit.never_fail]                                                                                                    # | || [A.2] NF_TB     ||
 reject_weight_inversion = "returns -1:ROLLBACK if code.t4_weight != trunk.t4_weight or 0xF6 used"                     # | || [A.2] NO_INV    ||
-reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 4A subcode repeats in 0x0401..0x0416"                      # | || [A.2] NO_DUP    ||
-reject_unpaired_twin = "triggers NULL:HALT if capabilities.tablet ROOM 3.1..3.3 drifts"                               # | || [A.2] NO_DRFT   ||
+reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 4A subcode repeats in 0x0401..0x0424"                      # | || [A.2] NO_DUP    ||
+reject_unpaired_twin = "triggers NULL:HALT if capabilities.tablet ROOM 3.1..3.5 drifts"                               # | || [A.2] NO_DRFT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 # || +---[ A.3: [ASSERT] Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------------------+ || [A.3] ASSERT    ||
 # || | DOC: WHAT - Lists omnicheck TOML, tablet, V2 seal & 1:1 relational parity commands.                              | || [A.3] DOC_WHAT  ||
@@ -394,7 +536,7 @@ reject_unpaired_twin = "triggers NULL:HALT if capabilities.tablet ROOM 3.1..3.3 
 omnicheck_toml = "omnicheck toml -v data/abi/error_codes/capabilities.toml"                                           # | || [A.3] TOML      ||
 omnicheck_tablet = "omnicheck tablet -v data/abi/error_codes/capabilities.tablet"                                     # | || [A.3] TABLET    ||
 omnicheck_seal = "omnicheck seal --verify data/abi/error_codes/capabilities.*"                                        # | || [A.3] SEAL      ||
-relational_invariant = "capabilities.toml (3 .h rooms, 22 codes) == capabilities.tablet"                              # | || [A.3] REL_INV   ||
+relational_invariant = "capabilities.toml (5 .h rooms, 36 codes) == capabilities.tablet"                              # | || [A.3] REL_INV   ||
 below_clear_action = "flag Floor 4A Error Code / T4 Weight / Twin Desync (< +1:CLEAR)"                                # | || [A.3] FLAG      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------------------+ || [A.4] EMERGE    ||
@@ -405,16 +547,16 @@ below_clear_action = "flag Floor 4A Error Code / T4 Weight / Twin Desync (< +1:C
 [audit.emergence]                                                                                                     # | || [A.4] EM_TB     ||
 rung_layer = "Track 0 Rank 0 Data -> Floor 4A C headers & include/error_codes.toml"                                   # | || [A.4] RUNG      ||
 dag_direction = "forward_only_rank0_error_shard_to_rank1_register_and_headers"                                        # | || [A.4] DAG       ||
-halting_gate = "NULL:TRIPWIRE if Floor 4A count != 22, weight inverts, or seal breaks"                                # | || [A.4] HALT_GT   ||
+halting_gate = "NULL:TRIPWIRE if Floor 4A count != 36, weight inverts, or seal breaks"                                # | || [A.4] HALT_GT   ||
 [audit.signals]                                                                                                       # | || [A.4] SIG_TB    ||
-clear_pos1 = "+1:CLEAR -> 3 Floor 4A .h rooms (22 codes 0x0401..0x0416) match stone 1:1"                              # | || [A.4] SIG_P1    ||
+clear_pos1 = "+1:CLEAR -> 5 Floor 4A .h rooms (36 codes 0x0401..0x0424) match stone 1:1"                              # | || [A.4] SIG_P1    ||
 catch_0 = "0:CATCH -> Floor 4A C headers aligned while Stage 3 Rust wiring awaits promotion"                          # | || [A.4] SIG_0     ||
 throw_neg1 = "-1:THROW -> subcode gap, T4 weight skew, or room drift routed via DAR"                                  # | || [A.4] SIG_N1    ||
 tripwire_null = "NULL:TRIPWIRE -> missing capabilities.tablet, corrupt V2 seal, or W^X breach"                        # | || [A.4] SIG_NL    ||
 [audit.dar]                                                                                                           # | || [A.4] DAR_TB    ||
-check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 3-room 22-code"                          # | || [A.4] DAR_VFY   ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 5-room 36-code"                          # | || [A.4] DAR_VFY   ||
 check_validate = "sec=A.2 | target=[[error_codes]] | res=R10 | restore=enforce T4 weight"                             # | || [A.4] DAR_VAL   ||
-check_assertions = "sec=A.3 | target=capabilities.tablet | res=R15 | restore=align ROOM 3.1..3.3"                     # | || [A.4] DAR_ASR   ||
+check_assertions = "sec=A.3 | target=capabilities.tablet | res=R15 | restore=align ROOM 3.1..3.5"                     # | || [A.4] DAR_ASR   ||
 check_emergence = "sec=A.4 | target=include/error_codes.toml | res=R5 | restore=sync shard"                           # | || [A.4] DAR_EMR   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]-------------------------------------------+ || [A.5] PROOF     ||
@@ -433,7 +575,7 @@ escalations = "NONE"                                                            
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms all 22 Floor 4A file-derived alarms match stone with exact T4 weights.         : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 36 Floor 4A file-derived alarms match stone with exact T4 weights.         : || [A.6] HUMAN     ||
 # ||   : For Verifiers & Systems Architects: Non-destructive Class A toml_audit locking per-.h error shard ABI.         : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
@@ -459,7 +601,7 @@ baton_consumers = [                                                             
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
 [closing.positions]                                                                                                   # | || [C.2] POS_TB    ||
-proceed_pos1 = "+1:PROCEED -> 3 Floor 4A .h rooms (22 codes 0x0401..0x0416) match stone 1:1"                          # | || [C.2] POS_1     ||
+proceed_pos1 = "+1:PROCEED -> 5 Floor 4A .h rooms (36 codes 0x0401..0x0424) match stone 1:1"                          # | || [C.2] POS_1     ||
 await_0 = "0:AWAIT -> Floor 4A shard aligned for C headers ahead of Stage 3 Rust wiring"                              # | || [C.2] POS_2     ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes weight or room drift"                        # | || [C.2] POS_3     ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT locks Floor 4A shard"                            # | || [C.2] POS_4     ||
@@ -473,7 +615,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operat
 # || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
 [closing.seal]                                                                                                        # | || [C.3] SEAL_TB   ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PROOF     ||
-body_ref = "Block 3 B.1..B.3 (3 Floor 4A .h sections | 22 codes 0x0401..0x0416)"                                      # | || [C.3] BODY      ||
+body_ref = "Block 3 B.1..B.5 (5 Floor 4A .h sections | 36 codes 0x0401..0x0424)"                                      # | || [C.3] BODY      ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3] T4STATE   ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||

@@ -1,0 +1,26 @@
+{
+  "name": "Big House Sovereign Cloud Sandbox (CPI-SI + 4-Language Floor)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential clang cmake ninja-build ripgrep",
+  "postStartCommand": "if [ -x .agents/tools/cpi-si/runners/run.sh ]; then .agents/tools/cpi-si/runners/run.sh boot || true; fi",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "rust-lang.rust-analyzer",
+        "asciidoctor.asciidoctor-vscode"
+      ]
+    }
+  }
+}

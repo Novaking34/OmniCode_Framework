@@ -23,22 +23,22 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-12                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-15                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 3 Config-to-Header Seam)                    | || [M.4] SYSTEM    ||
-# || | @role          Parse 10-Table / 146-Valve bedrock_config.toml Into Out-of-Source bedrock_config.gen.h & Probe    | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; 10 Policy Tables / 146 Valves Staged Out-of-Source)            | || [M.4] MATURITY  ||
+# || | @role          Parse 10-Table / 152-Valve bedrock_config.toml Into Out-of-Source bedrock_config.gen.h & Probe    | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; 10 Policy Tables / 152 Valves Staged Out-of-Source)            | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       zero-deps | pure CMake >=3.20 | out-of-source generated_config | Triple-Rail T4 | wx_safe         | || [M.5] PROFILE   ||
-# || | @scale         O(L) single-pass parser over bedrock_config.toml (10 policy tables, 146 bounded compile valves)   | || [M.5] SCALE     ||
+# || | @scale         O(L) single-pass parser over bedrock_config.toml (10 policy tables, 152 bounded compile valves)   | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | track0_config_seam                                                                 | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `<TRACK 0>/CMakeLists.txt`                     | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=SRC_FALLBACK(0) | IDEAL=SRC_CONFIG(146) | MAX=C11+CXX20_DUAL_SEAM_PROBES          | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_module floor:3 rank:3 track:0 valves:146 t4:triple_rail                  | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=SRC_FALLBACK(0) | IDEAL=SRC_CONFIG(152) | MAX=C11+CXX20_DUAL_SEAM_PROBES          | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_module floor:3 rank:3 track:0 valves:152 t4:triple_rail                  | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: toolchain, probe_factory, headers, bedrock_config.toml | out: probe_matrix, CMakeLists.txt    | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
@@ -53,19 +53,19 @@
 # ||   :   "that by two immutable things, in which it is impossible for God to lie, we may have a strong encouragement, : || [Z:-1] LIGHT    ||
 # ||   :    who have fled for refuge to take hold of the hope set before us." [C123.184[+-+00]]                         : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Bounded compile-time configuration valves stay clamped strictly inside immutable bedrock axioms : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:dff95324e627a8fb8b9f2088:f142ee6b8dd36de9698b3a139f186fa62df6a366b9732ec9       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6d704a2257a2b5aca6a6a9d2:ed0b9e74e19c9078c20956b1d700cf948cfa1b21d6df3c13       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Reads Track 0's `bedrock_config.toml` dials directly inside CMake and generates the   : || [M.8] HUMAN     ||
 # ||   :     optional `bedrock_config.gen.h` header in the build folder without Python or touching source files.        : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Implements Floor 3 (`rank=3`, `deps=[0,1,2]`), emitting 146 `#ifndef`- : || [M.8] ENGINE    ||
+# ||   :   For Systems Programmers & Architects: Implements Floor 3 (`rank=3`, `deps=[0,1,2]`), emitting 152 `#ifndef`- : || [M.8] ENGINE    ||
 # ||   :     guarded macros, exposing `omnicode_track0_bedrock_gen_config` INTERFACE target, and staging polyglot C/C++ : || [M.8] ENGINE+   ||
-# ||   :     probes that verify `OMNI_BEDROCK_HAS_GEN_CONFIG == 1` and hub readiness across Floors 0..6.                : || [M.8] ENGINE2   ||
+# ||   :     probes that verify 36/36 Floor 0..4A headers, `HAS_GEN_CONFIG == 1`, and 7-hub Twin-Rail `0:CATCH`.        : || [M.8] ENGINE2   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
 # ||   : @metadata_contract archetype=cmake_module | floor=3 | rank=3 | deps=3 | seal=V2 | wx_safe=true | no_leak=true  : || [M.9] CONTRACT  ||
-# ||   : Identity, 10-table / 146-valve config seam contract, W^X passivity & V2 witness locked; yielding to Block 2.   : || [M.9] HANDOFF   ||
+# ||   : Identity, 10-table / 152-valve config seam contract, W^X passivity & V2 witness locked; yielding to Block 2.   : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
@@ -75,7 +75,7 @@
 # || +---[ O.0: Opening Index & Class B Floor 3 Config Seam Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------+ || [REQ] O.0 INDEX ||
 # || | - [O.1] Guard+Deps : Locks `include_guard(GLOBAL)` and climbs strictly from Floors 0, 1 & 2 (`0,1,2 < 3`).       | || [O.0] ITEM_1    ||
 # || | - [O.2] Firewall   : Zero-Python / Zero-Fetch lock + opt-in `OMNI_TRACK0_USE_GEN_CONFIG` (default OFF).          | || [O.0] ITEM_2    ||
-# || | - [O.3] Quotas     : Pins 10 policy tables, 146 valves & out-of-source `generated_config/bedrock` stage paths.   | || [O.0] ITEM_3    ||
+# || | - [O.3] Quotas     : Pins 10 policy tables, 152 valves & out-of-source `generated_config/bedrock` stage paths.   | || [O.0] ITEM_3    ||
 # || | - [O.4] Baton Seam : Snapshots Floors 0..2 readiness batons and `bedrock_config.toml` source path upfront.       | || [O.0] ITEM_4    ||
 # || | - [O.5] Projection : Everyday Builder + Systems Architect intake lens for Floor 3 Config Seam module.            | || [O.0] ITEM_5    ||
 # || | - [O.6] Intake Gate: Exports `@intake_posture` contract and hands baton cleanly into Block 3 Body.               | || [O.0] ITEM_6    ||
@@ -98,11 +98,11 @@ set(OMNI_T0_CFG_SEAM_ALLOW_FETCH FALSE)                                         
 option(OMNI_TRACK0_USE_GEN_CONFIG "Mount bedrock_config.gen.h onto omnicode_track0_bedrock" OFF)                      # | || [O.2] OPT_MOUNT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Canonical Policy Table Roster, Valve Quota & Stage Subdir | Z=0 QUOTAS ]--------------------------------+ || [O.3] QUOTAS    ||
-# || | DOC: WHAT - Locks 10 policy table names, 146 total valve quota & out-of-source `generated_config` staging paths. | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Locks 10 policy table names, 152 total valve quota & out-of-source `generated_config` staging paths. | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Catches any added/dropped knob in `bedrock_config.toml` before mismatched valves reach C headers.    | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Declares expected counts, policy table allowlist & `CMAKE_CURRENT_BINARY_DIR` generated root.        | || [O.3] DOC_HOW   ||
 set(OMNI_T0_CFG_EXPECTED_TABLES 10)                                                                                   # | || [O.3] EXP_TBL   ||
-set(OMNI_T0_CFG_EXPECTED_VALVES 146)                                                                                  # | || [O.3] EXP_VLV   ||
+set(OMNI_T0_CFG_EXPECTED_VALVES 152)                                                                                  # | || [O.3] EXP_VLV   ||
 set(OMNI_T0_CFG_POLICY_TABLES                                                                                         # | || [O.3] TBL_BEG   ||
     chassis_policy stack_budgets limb_routing scanner_policy prelude_policy                                           # | || [O.3] TBL_L1    ||
     sentinels_policy trit_policy registers_policy capabilities_policy landmarks_policy)                               # | || [O.3] TBL_L2    ||
@@ -128,7 +128,7 @@ set(OMNI_T0_BEDROCK_CONFIG_TOML                                                 
 # ||   :   ahead of Body parser and probe-source stager functions.                                                      : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=3 | floor=3 | rank=3 | tables=10 | valves=146 | zero_python=true | wx_safe=true           : || [O.6] POSTURE   ||
+# ||   : @intake_posture deps=3 | floor=3 | rank=3 | tables=10 | valves=152 | zero_python=true | wx_safe=true           : || [O.6] POSTURE   ||
 # ||   : Floors 0..2 batons snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                           : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -139,12 +139,12 @@ set(OMNI_T0_BEDROCK_CONFIG_TOML                                                 
 # || +---[ B.0: Internal Order & Floor 3 Config Seam Cog Map (class=cmake_module | B.1..B.2 -> B.3) | Z=0 NAVIGATION ]--+ || [B.0] ORG CHART ||
 # || | B.0 Internal Flow (Y-Space):                                                                                     | || [B.0] FLOW      ||
 # || |   [O.6] -> [B.1] omnicode_stage_track0_bedrock_config() -> [B.2] omnicode_stage_track0_gen_config_probe() -> B.3 | || [B.0] PIPELINE  ||
-# || | - [B.1] [Square] Config Seam Stager  : Parses 10 tables / 146 valves & publishes `..._bedrock_gen_config` target.| || [B.0] ITEM_1    ||
+# || | - [B.1] [Square] Config Seam Stager  : Parses 10 tables / 152 valves & publishes `..._bedrock_gen_config` target.| || [B.0] ITEM_1    ||
 # || | - [B.2] <Triangle> Seam Probe Stager : Stages polyglot C11/C++20 `track0_gen_config_probe.c` via Floor 1 writer. | || [B.0] ITEM_2    ||
 # || | - [B.3] {Circle} Dual WHY            : Locks 2 exported Floor 3 cogs & `#ifndef` precedence before Block 4.      | || [B.0] ITEM_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Pure-CMake `bedrock_config.toml` Parser & Out-of-Source Header Stager | Z=0 CFG_PARSER ]-------+ || [B.1] CFG_STG   ||
-# || | DOC: WHAT - Parses all 10 policy tables (146 valves), writes `bedrock_config.gen.h` & exports INTERFACE target.  | || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Parses all 10 policy tables (152 valves), writes `bedrock_config.gen.h` & exports INTERFACE target.  | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Translates TOML keys cleanly into exact header O.4.2 macros without colliding with hub B.1.1 flags.  | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Streams lines via `file(STRINGS)`, maps keys deterministically & writes via `omnicode_write_if_...`. | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Key-to-Macro Translator Helper (`_omnicode_t0_cfg_append_valve`) ]---------------------------------- | || [B.1.1] MAP_FN  ||
@@ -158,8 +158,21 @@ function(_omnicode_t0_cfg_append_valve key_name raw_val buf_var)                
     set(_macros "")                                                                                                   # | || [B.1.1] MAC_0   ||
     if(key_name STREQUAL "default_direct_include")                                                                    # | || [B.1.1] K_DDI   ||
         set(_macros "OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE")                                                            # | || [B.1.1] M_DDI   ||
+        set(_ddi_all 0)                                                                                               # | || [B.1.1] DDI_0   ||
+        if(_cval STREQUAL "\"ALL\"")                                                                                  # | || [B.1.1] DDI_IF  ||
+            set(_ddi_all 1)                                                                                           # | || [B.1.1] DDI_1   ||
+        endif()                                                                                                       # | || [B.1.1] DDI_END ||
+        set(_out "${${buf_var}}")                                                                                     # | || [B.1.1] DDI_LD  ||
+        string(APPEND _out "#ifndef OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE\n"                                            # | || [B.1.1] DDI_A1  ||
+            "#define OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE ${_cval}\n#endif\n"                                          # | || [B.1.1] DDI_A2  ||
+            "#ifndef OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE_ALL\n"                                                       # | || [B.1.1] DDI_A3  ||
+            "#define OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE_ALL ${_ddi_all}\n#endif\n")                                  # | || [B.1.1] DDI_A4  ||
+        set("${buf_var}" "${_out}" PARENT_SCOPE)                                                                      # | || [B.1.1] DDI_ST  ||
+        return()                                                                                                      # | || [B.1.1] DDI_RET ||
     elseif(key_name STREQUAL "stage_explicit_default")                                                                # | || [B.1.1] K_SED   ||
         set(_macros "OMNI_BEDROCK_STAGE_EXPLICIT_DEFAULT")                                                            # | || [B.1.1] M_SED   ||
+    elseif(key_name STREQUAL "omni_capabilities_require_all")                                                         # | || [B.1.1] K_CRA   ||
+        set(_macros "OMNI_CAPABILITIES_REQUIRE_ALL" "OMNI_CAPABILITIES_REQUIRE_ALL_DEFAULT")                          # | || [B.1.1] M_CRA   ||
     elseif(key_name STREQUAL "omni_registers_def_mask_hex")                                                           # | || [B.1.1] K_RDM   ||
         set(_macros "OMNI_REGISTERS_DEF_MASK_HEX" "OMNI_REG_DEF_MASK")                                                # | || [B.1.1] M_RDM   ||
     elseif(key_name STREQUAL "omni_registers_stage_explicit")                                                         # | || [B.1.1] K_RSE   ||
@@ -288,9 +301,9 @@ function(omnicode_stage_track0_bedrock_config track0_root_dir out_target_var out
 endfunction()                                                                                                         # | || [B.1.2] END_STG ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Generated-Config Polyglot Probe Source Stager | Z=0 PROBE_STG ]------------------------------+ || [B.2] PROBE_STG ||
-# || | DOC: WHAT - Stages `generated_probes/track0_gen_config_probe.c` proving `SRC_CONFIG == 1` across Floors 0..6.    | || [B.2] DOC_WHAT  ||
-# || | DOC: WHY  - Compiles & runs both C11 and C++20 against `bedrock_config.gen.h` to catch macro/clamp regressions.  | || [B.2] DOC_WHY   ||
-# || | DOC: HOW  - Emits pure freestanding C/C++ main via Floor 1 `omnicode_write_if_changed` without touching `src/`.  | || [B.2] DOC_HOW   ||
+# || | DOC: WHAT - Stages `generated_probes/track0_gen_config_probe.c` proving 36/36 Floor 0..4A headers & 7-hub T4.    | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Compiles & runs both C11 and C++20 against `bedrock_config.gen.h` to catch macro/clamp/CATCH skew.   | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Loops 36 header specs + 7 hub specs to emit freestanding C/C++ via Floor 1 writer (zero `src/` io).  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Polyglot Seam Probe Generator (`omnicode_stage_track0_gen_config_probe`) ]-------------------------- | || [B.2.1] FN_PRB  ||
 function(omnicode_stage_track0_gen_config_probe out_c_src_var)                                                        # | || [B.2.1] SIG_PRB ||
     if(NOT out_c_src_var)                                                                                             # | || [B.2.1] CHK_ARG ||
@@ -299,6 +312,26 @@ function(omnicode_stage_track0_gen_config_probe out_c_src_var)                  
         return()                                                                                                      # | || [B.2.1] RET_ARG ||
     endif()                                                                                                           # | || [B.2.1] END_ARG ||
     set(_prb_path "${OMNI_FACTORY_BINARY_STAGE}/track0_gen_config_probe.c")                                           # | || [B.2.1] PRB_PTH ||
+    set(_g_hdr_specs                                                                                                  # | || [B.2.1] H36_BEG ||
+        "DIALECT:dialect:dia" "ATTRS:attrs:atr" "TRIAD:triad:trd" "WIDTH:width:wdt"                                   # | || [B.2.1] H36_F0A ||
+        "ORDER:order:ord" "BITS:bits:bit" "BYTES:bytes:byt" "TRIT_LIFT:trit_lift:tlf"                                 # | || [B.2.1] H36_F0B ||
+        "PRELUDE:prelude:pre" "TARGET:target:tgt" "VIEW:view:vew" "CELLS:cells:cel"                                   # | || [B.2.1] H36_F1A ||
+        "PROBE:probe:prb" "CHASSIS:chassis:chs" "CODES:codes:cod" "DISPATCH:dispatch:dsp"                             # | || [B.2.1] H36_F2A ||
+        "TABLE:table:tbl" "SENTINELS:sentinels:snt" "SCAN_TYPES:scan_types:sty"                                       # | || [B.2.1] H36_F2B ||
+        "SCAN_PARSE:scan_parse:spr" "SCAN_VAULT:scan_vault:svl"                                                       # | || [B.2.1] H36_F2C ||
+        "SCAN_IDENTITY:scan_identity:sid" "SCAN:scan:scn" "TRIT_TYPES:trit_types:tty"                                 # | || [B.2.1] H36_F2D ||
+        "TRIT_CODEC:trit_codec:tcd" "TRIT_ARITH:trit_arith:tar" "TRIT:trit:trt"                                       # | || [B.2.1] H36_F2E ||
+        "REG_TYPES:reg_types:rty" "REG_BANK:reg_bank:rbk" "REG_TABLE:reg_table:rtb"                                   # | || [B.2.1] H36_F3A ||
+        "REG:registers:reg" "CAP_TYPES:cap_types:cty" "CAP_ENVELOPE:cap_envelope:cev"                                 # | || [B.2.1] H36_F4A ||
+        "CAP_BUS:cap_bus:cbs" "CAP_PROBE:cap_probe:cpb" "CAPABILITIES:capabilities:cph")                              # | || [B.2.1] H36_F4B ||
+    set(_g_hub_specs                                                                                                  # | || [B.2.1] HB7_BEG ||
+        "prelude:PRELUDE:PRELUDE:omnicode_prelude_source_t"                                                           # | || [B.2.1] HB7_0   ||
+        "chassis:CHASSIS:CHASSIS_HUB:omnicode_chassis_hub_source_t"                                                   # | || [B.2.1] HB7_1   ||
+        "sentinels:SENTINELS:SENTINELS_HUB:omnicode_sentinels_hub_source_t"                                           # | || [B.2.1] HB7_2A  ||
+        "scan:SCAN:SCAN_HUB:omnicode_scan_hub_source_t"                                                               # | || [B.2.1] HB7_2B  ||
+        "trit:TRIT:TRIT_HUB:omnicode_trit_hub_source_t"                                                               # | || [B.2.1] HB7_2C  ||
+        "registers:REG:REG_HUB:omnicode_registers_hub_source_t"                                                       # | || [B.2.1] HB7_3   ||
+        "capabilities:CAPABILITIES:CAPABILITIES_HUB:omnicode_capabilities_hub_source_t")                              # | || [B.2.1] HB7_4A  ||
     string(CONCAT _prb_txt                                                                                            # | || [B.2.1] PRB_CAT ||
         "/* AUTO-GENERATED OUT-OF-SOURCE BY cmake/track_0/config_seam.cmake */\n"                                     # | || [B.2.1] PRB_H1  ||
         "#define OMNI_BEDROCK_NEED_SENTINELS 1\n"                                                                     # | || [B.2.1] PRB_D1  ||
@@ -310,38 +343,38 @@ function(omnicode_stage_track0_gen_config_probe out_c_src_var)                  
         "#include \"bedrock/capabilities/types.h\"\n"                                                                 # | || [B.2.1] PRB_IC4 ||
         "#include \"bedrock/capabilities/envelope.h\"\n"                                                              # | || [B.2.1] PRB_I4B ||
         "#include \"bedrock/capabilities/bus.h\"\n"                                                                   # | || [B.2.1] PRB_I4C ||
+        "#include \"bedrock/capabilities/probe.h\"\n"                                                                 # | || [B.2.1] PRB_I4D ||
+        "#include \"bedrock/capabilities/capabilities.h\"\n"                                                          # | || [B.2.1] PRB_I4E ||
         "OMNI_STATIC_ASSERT(OMNI_BEDROCK_HAS_GEN_CONFIG == 1, cfg_on, \"cfg\");\n"                                    # | || [B.2.1] PRB_A01 ||
         "OMNI_STATIC_ASSERT(OMNI_BEDROCK_GEN_CONFIG_VALVES == "                                                       # | || [B.2.1] PRB_A02 ||
         "${OMNI_T0_CFG_EXPECTED_VALVES}, cfg_n, \"n\");\n"                                                            # | || [B.2.1] PRB_A2B ||
-        "OMNI_STATIC_ASSERT(OMNI_PRELUDE_CFG_INJECTED == 1, pre_cfg, \"pre\");\n"                                     # | || [B.2.1] PRB_A03 ||
-        "OMNI_STATIC_ASSERT(OMNI_CHASSIS_CFG_INJECTED == 1, chs_cfg, \"chs\");\n"                                     # | || [B.2.1] PRB_A04 ||
-        "OMNI_STATIC_ASSERT(OMNI_SENTINELS_CFG_INJECTED == 1, snt_cfg, \"snt\");\n"                                   # | || [B.2.1] PRB_A05 ||
-        "OMNI_STATIC_ASSERT(OMNI_SCAN_CFG_INJECTED == 1, scn_cfg, \"scn\");\n"                                        # | || [B.2.1] PRB_A06 ||
-        "OMNI_STATIC_ASSERT(OMNI_TRIT_CFG_INJECTED == 1, trt_cfg, \"trt\");\n"                                        # | || [B.2.1] PRB_A07 ||
+        "OMNI_STATIC_ASSERT(OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE_ALL == 1, ddi, \"d\");\n"                             # | || [B.2.1] PRB_A2C ||
         "OMNI_STATIC_ASSERT(OMNI_CHASSIS_REQUIRE_ALL_DEFAULT == 1, chs_req, \"cr\");\n"                               # | || [B.2.1] PRB_A7B ||
         "OMNI_STATIC_ASSERT(OMNI_SENTINELS_REQUIRE_ALL_DEFAULT == 1, snt_req, \"sr\");\n"                             # | || [B.2.1] PRB_A7C ||
         "OMNI_STATIC_ASSERT(OMNI_SCAN_REQUIRE_ALL_DEFAULT == 1, scn_req, \"scr\");\n"                                 # | || [B.2.1] PRB_A7D ||
         "OMNI_STATIC_ASSERT(OMNI_TRIT_REQUIRE_ALL_DEFAULT == 1, trt_req, \"tr\");\n"                                  # | || [B.2.1] PRB_A7E ||
-        "OMNI_STATIC_ASSERT(OMNI_REG_CFG_INJECTED == 1, reg_cfg, \"reg\");\n"                                         # | || [B.2.1] PRB_A08 ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_TYPES_HAS_GEN_CONFIG == 1, cap_gen, \"capg\");\n"                                # | || [B.2.1] PRB_A8B ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_TYPES_CFG_INJECTED == 1, cap_cfg, \"capc\");\n"                                  # | || [B.2.1] PRB_A8C ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_ENVELOPE_HAS_GEN_CONFIG == 1, env_g, \"eg\");\n"                                 # | || [B.2.1] PRB_A8D ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_ENVELOPE_CFG_INJECTED == 1, env_c, \"ec\");\n"                                   # | || [B.2.1] PRB_A8E ||
+        "OMNI_STATIC_ASSERT(OMNI_REG_REQUIRE_ALL_DEFAULT == 1, reg_req, \"rr\");\n"                                   # | || [B.2.1] PRB_A7F ||
+        "OMNI_STATIC_ASSERT(OMNI_CAPABILITIES_REQUIRE_ALL_DEFAULT == 1, cph_r, \"chr\");\n"                           # | || [B.2.1] PRB_A8R ||
         "OMNI_STATIC_ASSERT(OMNI_CAP_ENVELOPE_RAM_RESERVE_MIB == 3072, er, \"r\");\n"                                 # | || [B.2.1] PRB_A8F ||
         "OMNI_STATIC_ASSERT(OMNI_CAP_ENVELOPE_VRAM_RESERVE_MIB == 350, ev, \"v\");\n"                                 # | || [B.2.1] PRB_A8G ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_BUS_HAS_GEN_CONFIG == 1, bus_g, \"bg\");\n"                                      # | || [B.2.1] PRB_A8H ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_BUS_CFG_INJECTED == 1, bus_c, \"bc\");\n"                                        # | || [B.2.1] PRB_A8I ||
         "OMNI_STATIC_ASSERT(OMNI_CAP_BUS_OFFLINE_MAX_RUNG == 3, bus_r, \"br\");\n"                                    # | || [B.2.1] PRB_A8J ||
         "OMNI_STATIC_ASSERT(OMNI_CAP_BUS_PACER_MAX_DELTA_MS == 100, bus_d, \"bd\");\n"                                # | || [B.2.1] PRB_A8K ||
+        "OMNI_STATIC_ASSERT(OMNI_CAP_PROBE_DEFAULT_HEADROOM_PCT == 55, prb_h, \"ph\");\n"                             # | || [B.2.1] PRB_A8N ||
+        "OMNI_STATIC_ASSERT(OMNI_CAP_PROBE_FALLBACK_RAM_MIB == 4096, prb_r, \"pr\");\n"                               # | || [B.2.1] PRB_A8O ||
         "OMNI_STATIC_ASSERT(OMNI_REG_CAP_RIGHTS_SLOT == -8, cap8_slot, \"cap\");\n"                                   # | || [B.2.1] PRB_A09 ||
         "OMNI_STATIC_ASSERT(OMNI_REG_HAL_BUS_PTR_SLOT == -7, bus7_slot, \"bus\");\n"                                  # | || [B.2.1] PRB_A10 ||
-        "OMNI_STATIC_ASSERT(OMNI_PRELUDE_SRC_CONFIG_DATA == 3, pre_cd, \"cd\");\n"                                    # | || [B.2.1] PRB_A11 ||
         "OMNI_STATIC_ASSERT((((unsigned)OMNI_PRELUDE_SRC_CONFIG\n"                                                    # | || [B.2.1] PRB_A12 ||
         "    | (unsigned)OMNI_PRELUDE_SRC_DATA) == (unsigned)OMNI_PRELUDE_SRC_CONFIG_DATA),\n"                        # | || [B.2.1] PRB_A13 ||
-        "    pre_or, \"or\");\n"                                                                                      # | || [B.2.1] PRB_A1C ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_TYPES_SRC_CONFIG_DATA == 3, cap_cd, \"ccd\");\n"                                 # | || [B.2.1] PRB_A14 ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_ENVELOPE_SRC_CONFIG_DATA == 3, env_cd, \"ecd\");\n"                              # | || [B.2.1] PRB_A15 ||
-        "OMNI_STATIC_ASSERT(OMNI_CAP_BUS_SRC_CONFIG_DATA == 3, bus_cd, \"bcd\");\n"                                   # | || [B.2.1] PRB_A16 ||
+        "    pre_or, \"or\");\n")                                                                                     # | || [B.2.1] PRB_A1C ||
+    foreach(_hs IN LISTS _g_hdr_specs)                                                                                # | || [B.2.1] LP_H36A ||
+        string(REPLACE ":" ";" _hk "${_hs}")                                                                          # | || [B.2.1] SP_H36A ||
+        list(GET _hk 0 _hp)                                                                                           # | || [B.2.1] GP_H36A ||
+        list(GET _hk 2 _ht)                                                                                           # | || [B.2.1] GT_H36A ||
+        string(APPEND _prb_txt                                                                                        # | || [B.2.1] AP_H36A ||
+            "OMNI_STATIC_ASSERT(OMNI_${_hp}_HAS_GEN_CONFIG == 1 && OMNI_${_hp}_CFG_INJECTED == 1\n"                   # | || [B.2.1] AP_H36B ||
+            "    && OMNI_${_hp}_SRC_CONFIG_DATA == 3, g_${_ht}, \"${_ht}\");\n")                                      # | || [B.2.1] AP_H36C ||
+    endforeach()                                                                                                      # | || [B.2.1] EN_H36A ||
+    string(APPEND _prb_txt                                                                                            # | || [B.2.1] PRB_MN0 ||
         "int main(void) {\n"                                                                                          # | || [B.2.1] PRB_MN  ||
         "  omnicode_prelude_flight_card_t pcard;\n"                                                                   # | || [B.2.1] PRB_PC  ||
         "  const omnicode_prelude_cfg_t pcfg = OMNI_PRELUDE_DEFAULT_CFG;\n"                                           # | || [B.2.1] PRB_PF  ||
@@ -349,26 +382,48 @@ function(omnicode_stage_track0_gen_config_probe out_c_src_var)                  
         "  omnicode_prelude_source_t rsrc = OMNI_PRELUDE_SRC_FALLBACK;\n"                                             # | || [B.2.1] PRB_RS  ||
         "  if (omni_prelude_flight_card(&pcfg, &pcard) < OMNI_PRELUDE_AWAIT) { return 1; }\n"                         # | || [B.2.1] PRB_R01 ||
         "  if (pcard.cfg_injected != 1U) { return 2; }\n"                                                             # | || [B.2.1] PRB_R02 ||
-        "  if (!omni_prelude_is_ready()) { return 3; }\n"                                                             # | || [B.2.1] PRB_R03 ||
-        "  if (!omni_chassis_is_ready()) { return 4; }\n"                                                             # | || [B.2.1] PRB_R04 ||
-        "  if (!omni_sentinels_is_ready()) { return 5; }\n"                                                           # | || [B.2.1] PRB_R05 ||
-        "  if (!omni_scan_is_ready()) { return 6; }\n"                                                                # | || [B.2.1] PRB_R06 ||
-        "  if (!omni_trit_is_ready()) { return 7; }\n"                                                                # | || [B.2.1] PRB_R07 ||
-        "  if (!omni_registers_is_ready()) { return 8; }\n"                                                           # | || [B.2.1] PRB_R08 ||
-        "  if (!OMNI_BEDROCK_PREFLIGHT_OK()) { return 9; }\n"                                                         # | || [B.2.1] PRB_R09 ||
-        "  if (!omni_cap_types_is_ready()) { return 10; }\n"                                                          # | || [B.2.1] PRB_R10 ||
-        "  if (!omni_cap_envelope_is_ready()) { return 11; }\n"                                                       # | || [B.2.1] PRB_R11 ||
-        "  if (!omni_cap_bus_is_ready()) { return 17; }\n"                                                            # | || [B.2.1] PRB_R1B ||
-        "  if (omni_prelude_fallback_cfg().version_tag != 5U) { return 12; }\n"                                       # | || [B.2.1] PRB_R12 ||
+        "  if (!OMNI_BEDROCK_PREFLIGHT_OK()) { return 3; }\n"                                                         # | || [B.2.1] PRB_R09 ||
+        "  if (omni_prelude_fallback_cfg().version_tag != 5U) { return 4; }\n"                                        # | || [B.2.1] PRB_R12 ||
         "  if (omni_prelude_resolve_cfg_from(&pcfg, OMNI_PRELUDE_SRC_CONFIG, &rcfg, &rsrc)\n"                         # | || [B.2.1] PRB_R13 ||
-        "      != OMNI_PRELUDE_AWAIT) { return 13; }\n"                                                               # | || [B.2.1] PRB_R14 ||
-        "  if (rsrc != OMNI_PRELUDE_SRC_CONFIG) { return 14; }\n"                                                     # | || [B.2.1] PRB_R15 ||
+        "      != OMNI_PRELUDE_AWAIT) { return 5; }\n"                                                                # | || [B.2.1] PRB_R14 ||
+        "  if (rsrc != OMNI_PRELUDE_SRC_CONFIG) { return 6; }\n"                                                      # | || [B.2.1] PRB_R15 ||
         "  if (omni_prelude_resolve_cfg_from(&pcfg, OMNI_PRELUDE_SRC_CONFIG_DATA, &rcfg, &rsrc)\n"                    # | || [B.2.1] PRB_R16 ||
-        "      != OMNI_PRELUDE_AWAIT) { return 15; }\n"                                                               # | || [B.2.1] PRB_R17 ||
+        "      != OMNI_PRELUDE_AWAIT) { return 7; }\n"                                                                # | || [B.2.1] PRB_R17 ||
         "  if (!omni_prelude_source_has_config(rsrc)\n"                                                               # | || [B.2.1] PRB_R18 ||
-        "      || !omni_prelude_source_has_data(rsrc)) { return 16; }\n"                                              # | || [B.2.1] PRB_R19 ||
-        "  return 0;\n"                                                                                               # | || [B.2.1] PRB_OK  ||
-        "}\n")                                                                                                        # | || [B.2.1] PRB_END ||
+        "      || !omni_prelude_source_has_data(rsrc)) { return 8; }\n")                                              # | || [B.2.1] PRB_R19 ||
+    set(_g_rc 20)                                                                                                     # | || [B.2.1] RC_INIT ||
+    foreach(_hs IN LISTS _g_hdr_specs)                                                                                # | || [B.2.1] LP_H36R ||
+        string(REPLACE ":" ";" _hk "${_hs}")                                                                          # | || [B.2.1] SP_H36R ||
+        list(GET _hk 1 _hfn)                                                                                          # | || [B.2.1] GF_H36R ||
+        string(APPEND _prb_txt "  if (!omni_${_hfn}_is_ready()) { return ${_g_rc}; }\n")                              # | || [B.2.1] AP_H36R ||
+        math(EXPR _g_rc "${_g_rc} + 1")                                                                               # | || [B.2.1] IN_H36R ||
+    endforeach()                                                                                                      # | || [B.2.1] EN_H36R ||
+    foreach(_hb IN LISTS _g_hub_specs)                                                                                # | || [B.2.1] LP_HB7  ||
+        string(REPLACE ":" ";" _bk "${_hb}")                                                                          # | || [B.2.1] SP_HB7  ||
+        list(GET _bk 0 _hn)                                                                                           # | || [B.2.1] GN_HB7  ||
+        list(GET _bk 1 _hp)                                                                                           # | || [B.2.1] GP_HB7  ||
+        list(GET _bk 2 _hs)                                                                                           # | || [B.2.1] GS_HB7  ||
+        list(GET _bk 3 _ht)                                                                                           # | || [B.2.1] GT_HB7  ||
+        string(APPEND _prb_txt                                                                                        # | || [B.2.1] AP_HB7A ||
+            "  if (omni_${_hn}_macro_clarity() != OMNI_${_hp}_CPI_CATCH) { return ${_g_rc}; }\n")                     # | || [B.2.1] AP_HB7B ||
+        math(EXPR _g_rc "${_g_rc} + 1")                                                                               # | || [B.2.1] IN_HB7A ||
+        string(APPEND _prb_txt                                                                                        # | || [B.2.1] AP_HB7C ||
+            "  if (omni_${_hn}_hub_sec1_always_pass(false) != OMNI_${_hs}_AWAIT) {\n"                                 # | || [B.2.1] AP_HB7D ||
+            "    return ${_g_rc};\n  }\n")                                                                            # | || [B.2.1] AP_HB72 ||
+        math(EXPR _g_rc "${_g_rc} + 1")                                                                               # | || [B.2.1] IN_HB7B ||
+        string(APPEND _prb_txt                                                                                        # | || [B.2.1] AP_HB7E ||
+            "  if (omni_${_hn}_hub_sec1_always_pass(true) != OMNI_${_hs}_PROCEED) {\n"                                # | || [B.2.1] AP_HB7F ||
+            "    return ${_g_rc};\n  }\n")                                                                            # | || [B.2.1] AP_HB73 ||
+        math(EXPR _g_rc "${_g_rc} + 1")                                                                               # | || [B.2.1] IN_HB7C ||
+        string(APPEND _prb_txt                                                                                        # | || [B.2.1] AP_HB7G ||
+            "  {\n    omnicode_${_hn}_cfg_t hcfg;\n"                                                                  # | || [B.2.1] AP_HB7H ||
+            "    ${_ht} hsrc = OMNI_${_hp}_SRC_FALLBACK;\n"                                                           # | || [B.2.1] AP_HB74 ||
+            "    if (omni_${_hn}_resolve_cfg_from(OMNI_NULL,\n"                                                       # | || [B.2.1] AP_HB7I ||
+            "        OMNI_${_hp}_SRC_FALLBACK, &hcfg, &hsrc) != OMNI_${_hs}_AWAIT\n"                                  # | || [B.2.1] AP_HB75 ||
+            "        || hsrc != OMNI_${_hp}_SRC_CONFIG) { return ${_g_rc}; }\n  }\n")                                 # | || [B.2.1] AP_HB7J ||
+        math(EXPR _g_rc "${_g_rc} + 1")                                                                               # | || [B.2.1] IN_HB7D ||
+    endforeach()                                                                                                      # | || [B.2.1] EN_HB7  ||
+    string(APPEND _prb_txt "  return 0;\n}\n")                                                                        # | || [B.2.1] PRB_END ||
     omnicode_write_if_changed("${_prb_path}" "${_prb_txt}" _prb_wrote)                                                # | || [B.2.1] WR_PRB  ||
     if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                                  # | || [B.2.1] CHK_WR  ||
         set(OMNI_T0_CFG_SEAM_LAST_T4 "${OMNI_FACTORY_LAST_T4}" PARENT_SCOPE)                                          # | || [B.2.1] PRG_WT4 ||
@@ -383,10 +438,10 @@ set(OMNI_T0_CFG_SEAM_BODY_T4 "+1:CLEAR")                                        
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Generates `bedrock_config.gen.h` from TOML inside the build directory and creates a     : || [B.3] HUMAN     ||
-# ||   :   ready-made C/C++ test source proving all 146 switches compile cleanly across every bedrock floor.            : || [B.3] HUMAN+    ||
+# ||   :   ready-made C/C++ test source proving all 152 switches compile cleanly across every bedrock floor.            : || [B.3] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Keeps TOML->C translation pure-CMake, `#ifndef`-guarded, idempotent via  : || [B.3] ENGINE    ||
 # ||   :   `omnicode_write_if_changed`, and isolated on `omnicode_track0_bedrock_gen_config` ahead of Block 4 Airlock.  : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=2 | valves=146 | tables=10           : || [B.3] CONTRACT  ||
+# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=2 | valves=152 | tables=10           : || [B.3] CONTRACT  ||
 # ||   : @body_contract+ out_of_source=true | ifndef_guarded=true | t4_rails=3 | no_leak=true                           : || [B.3] CONTRACT+ ||
 # ||   : Floor 3 Config Seam parser & probe stager sealed; yielding baton to Block 4 Audit Airlock.                     : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
@@ -398,10 +453,10 @@ set(OMNI_T0_CFG_SEAM_BODY_T4 "+1:CLEAR")                                        
 # || +---[ A.0: QA INDEX & Floor 3 Config Seam Proof Bench (class=cmake_module | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-+ || [A.0] QA_INDEX  ||
 # || | - [A.1] [VERIFY]     : Verifies Floors 0..2 batons, firewall flags & `bedrock_config.toml` source existence.     | || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Adversarial probes on `omnicode_stage_track0_bedrock_config` (empty args & missing root). | || [A.0] ITEM_2    ||
-# || | - [A.3] [ASSERT]     : Counts `2/2` exported cogs, stages `bedrock_config.gen.h`, enforces 10 tables / 146 vlv.  | || [A.0] ITEM_3    ||
+# || | - [A.3] [ASSERT]     : Counts `2/2` exported cogs, stages `bedrock_config.gen.h`, enforces 10 tables / 152 vlv.  | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Confirms `omnicode_track0_bedrock_gen_config` target & records `DAR_MAP 1..4` pointers.   | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Synthesizes `SEC1..SEC4` via Floor 0 `omnicode_t4_reduce` -> `OMNI_T0_CONFIG_SEAM_*`.     | || [A.0] ITEM_5    ||
-# || | - [A.6] [WHY]        : Everyday + Verifier contract locking 146-valve config seam parity into Block 5 Closing.   | || [A.0] ITEM_6    ||
+# || | - [A.6] [WHY]        : Everyday + Verifier contract locking 152-valve config seam parity into Block 5 Closing.   | || [A.0] ITEM_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floors 0..2 Batons & Config TOML Presence) | Z=0 ALWAYS_PASS ]--------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Verifies Floors 0, 1 & 2 batons, O.2 firewall flags & `bedrock_config.toml` existence on disk.       | || [A.1] DOC_WHAT  ||
@@ -468,11 +523,11 @@ if(_cs_sec1 STREQUAL "+1:CLEAR" OR _cs_sec1 STREQUAL "0:CATCH")                 
     endif()                                                                                                           # | || [A.2.1] END_ADV ||
 endif()                                                                                                               # | || [A.2.1] END_S2  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (2/2 Cogs, 10 Tables & 146 Staged Valves) | Z=0 ASSERTIONS ]-------+ || [A.3] ASSERT    ||
-# || | DOC: WHAT - Verifies 2 exported Floor 3 cogs exist, stages `bedrock_config.gen.h`, and checks 10/146 parity.     | || [A.3] DOC_WHAT  ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (2/2 Cogs, 10 Tables & 152 Staged Valves) | Z=0 ASSERTIONS ]-------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Verifies 2 exported Floor 3 cogs exist, stages `bedrock_config.gen.h`, and checks 10/152 parity.     | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Guarantees live generated-config parity immediately when Floor 3 loads into Track 0.                 | || [A.3] DOC_WHY   ||
-# || | DOC: HOW  - Counts live `COMMAND` symbols (`2/2`), runs `B.1.2`, and checks output target + `146` valve count.   | || [A.3] DOC_HOW   ||
-# || | ---[ A.3.1: Live Exported Cog Count & 146-Valve Staging Assertion ]--------------------------------------------- | || [A.3.1] LIVE_R  ||
+# || | DOC: HOW  - Counts live `COMMAND` symbols (`2/2`), runs `B.1.2`, and checks output target + `152` valve count.   | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Exported Cog Count & 152-Valve Staging Assertion ]--------------------------------------------- | || [A.3.1] LIVE_R  ||
 set(OMNI_T0_CFG_SEAM_EXPECTED_COGS 2)                                                                                 # | || [A.3.1] EXP_N   ||
 set(_cs_observed_cogs 0)                                                                                              # | || [A.3.1] OBS_0   ||
 foreach(_cs_fn IN ITEMS omnicode_stage_track0_bedrock_config omnicode_stage_track0_gen_config_probe)                  # | || [A.3.1] LP_FN   ||
@@ -499,7 +554,7 @@ elseif(_cs_sec1 STREQUAL "+1:CLEAR" AND _cs_sec2 STREQUAL "+1:CLEAR")           
         if(NOT _cs_dar_sec)                                                                                           # | || [A.3.1] DAR_SG  ||
             set(_cs_dar_sec "A.3")                                                                                    # | || [A.3.1] DS_STG  ||
             set(_cs_dar_target "valve_quota")                                                                         # | || [A.3.1] DT_STG  ||
-            set(_cs_dar_restore "sync bedrock_config.toml (10 tables / 146 valves) with O.3")                         # | || [A.3.1] DR_STG  ||
+            set(_cs_dar_restore "sync bedrock_config.toml (10 tables / 152 valves) with O.3")                         # | || [A.3.1] DR_STG  ||
             set(_cs_fault_msg                                                                                         # | || [A.3.1] MG_SG1  ||
                 "Config valves=${OMNI_T0_CONFIG_VALVE_COUNT}/"                                                        # | || [A.3.1] MG_SG2  ||
                 "${OMNI_T0_CFG_EXPECTED_VALVES} dar=${OMNI_T0_CFG_SEAM_LAST_DAR}")                                    # | || [A.3.1] MG_SG3  ||
@@ -525,7 +580,7 @@ endif()                                                                         
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
 # || | DAR_MAP 1: sec=A.1 -> target=floor0_2+toml | fix=repair Floors 0..2 batons or restore bedrock_config.toml        | || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 -> target=cfg_guards | fix=restore B.1.2 NULL:TRIPWIRE / -1:THROW input guards                | || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 -> target=valve_quota | fix=sync bedrock_config.toml 10 policy tables / 146 valves            | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 3: sec=A.3 -> target=valve_quota | fix=sync bedrock_config.toml 10 policy tables / 152 valves            | || [A.4.2] DAR_3   ||
 # || | DAR_MAP 4: sec=A.4 -> target=gen_config_target | fix=ensure generated_config/bedrock/bedrock_config.gen.h exists | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
@@ -550,9 +605,9 @@ set(OMNI_T0_CONFIG_SEAM_FAULT_MSG "${_cs_fault_msg}")                           
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms all 146 settings were read from TOML and staged out-of-source without error.   : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 152 settings were read from TOML and staged out-of-source without error.   : || [A.6] HUMAN     ||
 # ||   : For Verifiers & Systems Architects: Non-aborting Floor 3 Airlock verifying Floors 0..2 batons, adversarial     : || [A.6] ENGINE    ||
-# ||   :   config guards, 10-table / 146-valve quota, and `omnicode_track0_bedrock_gen_config` target emergence.        : || [A.6] ENGINE+   ||
+# ||   :   config guards, 10-table / 152-valve quota, and `omnicode_track0_bedrock_gen_config` target emergence.        : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=cmake_module | floor=3 | rank=3 | verify=true | validate=true | t4_tripwires=true        : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | never_fail_asserted=true | airlock_only=true | no_leak=true              : || [A.6] CONTR_2   ||
 # ||   : Floor 3 Config Seam Airlock locked; handing verdict baton cleanly across Audit --> Closing seam.               : || [A.6] HANDOFF   ||
@@ -571,7 +626,7 @@ set(OMNI_T0_CONFIG_SEAM_FAULT_MSG "${_cs_fault_msg}")                           
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] [EXEC] Live 4-Way Floor 3 Baton Router & Triple-Rail Airlock | Z=0 EXEC ]------------------------+ || [C.1] EXEC      ||
 # || | DOC: WHAT - Routes Block 4 `OMNI_T0_CONFIG_SEAM_T4_VERDICT` across `+1`, `0`, `-1`, `NULL` Closing branches.     | || [C.1] DOC_WHAT  ||
-# || | DOC: WHY  - Exports `OMNI_T0_CONFIG_SEAM_READY` only when 10 tables / 146 valves staged cleanly out-of-source.   | || [C.1] DOC_WHY   ||
+# || | DOC: WHY  - Exports `OMNI_T0_CONFIG_SEAM_READY` only when 10 tables / 152 valves staged cleanly out-of-source.   | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Executes `if/elseif` 4-way router with Triple-Rail reverse walk + DAR output on failure.             | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Parent Baton Export & Live 4-Way Verdict Switch ]--------------------------------------------------- | || [C.1.1] BATON   ||
 if(OMNI_T0_CONFIG_SEAM_T4_VERDICT STREQUAL "+1:PROCEED")                                                              # | || [C.1.1] SW_P1   ||
@@ -612,7 +667,7 @@ endif()                                                                         
 # || | DOC: WHY  - Prevents partial or drifted valve tables from reaching C/C++ probes silently.                        | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_T0_CFG_SEAM_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body`.               | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Config Seam Exit Positions (OMNI_T0_CFG_SEAM_T4_*) ]------------------------------ | || [C.2.1] EXITS   ||
-set(OMNI_T0_CFG_SEAM_T4_PROCEED "+1:PROCEED -> 10 tables / 146 valves staged")                                        # | || [C.2.1] POS_1   ||
+set(OMNI_T0_CFG_SEAM_T4_PROCEED "+1:PROCEED -> 10 tables / 152 valves staged")                                        # | || [C.2.1] POS_1   ||
 set(OMNI_T0_CFG_SEAM_T4_AWAIT "0:AWAIT -> generated config ready on standby")                                         # | || [C.2.1] POS_2   ||
 set(OMNI_T0_CFG_SEAM_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit catches TOML drift")                                 # | || [C.2.1] POS_3   ||
 set(OMNI_T0_CFG_SEAM_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                   # | || [C.2.1] POS_4   ||
@@ -633,9 +688,9 @@ set(OMNI_T0_CFG_SEAM_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT l
 # ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true                                            : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Confirms live 4-way routing, 10 tables / 146 valves, Proof Card & Exodus 20:1 key.      : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms live 4-way routing, 10 tables / 152 valves, Proof Card & Exodus 20:1 key.      : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Hosts C.1 [EXEC] router, Triple-Rail walk, 4 T4 vars & out-of-source lock.: || [C.5] ENGINE    ||
-# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing 146-valve Floor 3 config seam baton.   : || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing 152-valve Floor 3 config seam baton.   : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Generated header waits cleanly while default target verifies fallback mode. : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints Floor 0..2 baton or valve quota drift.   : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Leaked project(), source-tree write attempt, or corrupt seal locks module.  : || [C.5] WIT_NULL  ||

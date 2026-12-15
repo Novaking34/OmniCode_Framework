@@ -894,6 +894,14 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_resolve_c
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_RES5 ||
   return omni_cap_bus_resolve_cfg_from(cfg, OMNI_CAP_BUS_SRC_DATA, out_cfg, out_src);                              // ==| || [B.2.1] RS_DL   ||
 }                                                                                                                    // | || [B.2.1] END_RES ||
+/** @brief Non-mutating protocol status preview for caller or default Leaf 2 bus policy card. */                     // | || [B.2.1] DOC_PST ||
+OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_protocol_status(                              // | || [B.2.1] FN_PST1 ||
+    const omnicode_cap_bus_cfg_t *cfg                                                                                // | || [B.2.1] FN_PST2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_PST3 ||
+  omnicode_cap_bus_cfg_t res = OMNI_CAP_BUS_DEFAULT_CFG;                                                             // | || [B.2.1] PS_CFG  ||
+  omnicode_cap_bus_source_t src = OMNI_CAP_BUS_SRC_FALLBACK;                                                         // | || [B.2.1] PS_SRC  ||
+  return omni_cap_bus_resolve_cfg(cfg, &res, &src);                                                                // ==| || [B.2.1] PS_RET  ||
+}                                                                                                                    // | || [B.2.1] END_PST ||
 // || | ---[ B.2.2: Tryte5 DAR Sentinels, Option 4 @-7 Ptr Trap (0xF8) & Offline-First FaithNet Rung Gate ]-----------  | || [B.2.2] DAR_MAP ||
 /** @brief Map Leaf 2 -SI status onto Floor 2A Tryte5 sentinel code (0xF6/0xF5/0xF9/0xF3). */                        // | || [B.2.2] DOC_FSN ||
 OMNI_NODISCARD static inline uint8_t omni_cap_bus_fault_sentinel(                                                    // | || [B.2.2] FN_FSN1 ||
@@ -1012,9 +1020,10 @@ OMNI_NODISCARD static inline bool omni_cap_bus_is_coherent(                     
     }                                                                                                                // | || [B.3.1] CH_EPP  ||
   }                                                                                                                  // | || [B.3.1] CH_EPD  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.1] CH_LP   ||
+    const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.1] CH_SI   ||
     const uint8_t exp_t = omni_cap_bus_surface_tier_for_mask(                                                        // | || [B.3.1] CH_ET1  ||
         bus->ready_mask64, sid, bus->active_tier);                                                                   // | || [B.3.1] CH_ET2  ||
-    if (bus->surface_tiers[sid] != exp_t) {                                                                          // | || [B.3.1] CH_NE   ||
+    if (bus->surface_tiers[si] != exp_t) {                                                                           // | || [B.3.1] CH_NE   ||
       return false;                                                                                                  // | || [B.3.1] CH_RNE  ||
     }                                                                                                                // | || [B.3.1] CH_ENE  ||
   }                                                                                                                  // | || [B.3.1] CH_ELP  ||
@@ -1031,24 +1040,21 @@ OMNI_NODISCARD static inline bool omni_cap_bus_ct_equal(                        
       (const uint8_t *)(const void *)a,                                                                              // | || [B.3.1] EQ_CT2A ||
       (const uint8_t *)(const void *)b, sizeof(omnicode_hal_bus_descriptor_t));                                    // ==| || [B.3.1] EQ_CT2B ||
 }                                                                                                                    // | || [B.3.1] END_CEQ ||
-/** @brief Provenance-aware 64B bus synthesizer (Validate-Before-Write, zero fault mutation). */                     // | || [B.3.1] DOC_SYF ||
-OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesize_from(                              // | || [B.3.1] FN_SYF1 ||
-    uint64_t ready_mask64,                                                                                           // | || [B.3.1] FN_SYF2 ||
-    uint64_t ext_ready_mask64,                                                                                       // | || [B.3.1] FN_SYF3 ||
-    const omnicode_cap_envelope_t *env,                                                                              // | || [B.3.1] FN_SYF4 ||
-    uint32_t usable_ram_mib,                                                                                         // | || [B.3.1] FN_SYF5 ||
-    uint32_t usable_vram_mib,                                                                                        // | || [B.3.1] FN_SYF6 ||
-    uint16_t view_cols,                                                                                              // | || [B.3.1] FN_SYF7 ||
-    uint16_t view_rows,                                                                                              // | || [B.3.1] FN_SYF8 ||
-    const omnicode_cap_bus_cfg_t *cfg,                                                                               // | || [B.3.1] FN_SYF9 ||
-    omnicode_cap_bus_source_t caller_src,                                                                            // | || [B.3.1] FN_SYFS ||
-    omnicode_hal_bus_descriptor_t *OMNI_RESTRICT out_bus,                                                            // | || [B.3.1] FN_SYFA ||
-    omnicode_cap_bus_source_t *OMNI_RESTRICT out_src                                                                 // | || [B.3.1] FN_SYFB ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_SYFC ||
-  omnicode_cap_bus_cfg_t res_cfg = OMNI_CAP_BUS_DEFAULT_CFG;                                                         // | || [B.3.1] SY_CFG  ||
-  omnicode_cap_bus_source_t res_src = OMNI_CAP_BUS_SRC_FALLBACK;                                                     // | || [B.3.1] SY_SRC  ||
-  const enum omnicode_cap_bus_status cfg_st =                                                                        // | || [B.3.1] SY_RS1  ||
-      omni_cap_bus_resolve_cfg_from(cfg, caller_src, &res_cfg, &res_src);                                            // | || [B.3.1] SY_RS2  ||
+/** @brief Single-pass internal 64B bus synthesizer sharing pre-resolved cfg & provenance. */                        // | || [B.3.1] DOC_SYR ||
+OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesize_resolved_(                         // | || [B.3.1] FN_SYR1 ||
+    uint64_t ready_mask64,                                                                                           // | || [B.3.1] FN_SYR2 ||
+    uint64_t ext_ready_mask64,                                                                                       // | || [B.3.1] FN_SYR3 ||
+    const omnicode_cap_envelope_t *env,                                                                              // | || [B.3.1] FN_SYR4 ||
+    uint32_t usable_ram_mib,                                                                                         // | || [B.3.1] FN_SYR5 ||
+    uint32_t usable_vram_mib,                                                                                        // | || [B.3.1] FN_SYR6 ||
+    uint16_t view_cols,                                                                                              // | || [B.3.1] FN_SYR7 ||
+    uint16_t view_rows,                                                                                              // | || [B.3.1] FN_SYR8 ||
+    const omnicode_cap_bus_cfg_t *res_cfg,                                                                           // | || [B.3.1] FN_SYR9 ||
+    omnicode_cap_bus_source_t res_src,                                                                               // | || [B.3.1] FN_SYRS ||
+    enum omnicode_cap_bus_status cfg_st,                                                                             // | || [B.3.1] FN_SYRT ||
+    omnicode_hal_bus_descriptor_t *OMNI_RESTRICT out_bus,                                                            // | || [B.3.1] FN_SYRA ||
+    omnicode_cap_bus_source_t *OMNI_RESTRICT out_src                                                                 // | || [B.3.1] FN_SYRB ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_SYRC ||
   omnicode_hal_bus_descriptor_t tmp;                                                                                 // | || [B.3.1] SY_TMP  ||
   enum omnicode_cap_bus_status st = cfg_st;                                                                          // | || [B.3.1] SY_ST   ||
   uint64_t clean_mask;                                                                                               // | || [B.3.1] SY_CLM  ||
@@ -1060,12 +1066,13 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesiz
   if ((env != OMNI_NULL) && (env->tier_code == (uint8_t)OMNI_CAP_ENV_THERMAL_FAULT_NULL)) {                          // | || [B.3.1] SY_TFH  ||
     return OMNI_CAP_BUS_HALT;                                                                                        // | || [B.3.1] SY_RTF  ||
   }                                                                                                                  // | || [B.3.1] SY_ETF  ||
-  if ((cfg_st == OMNI_CAP_BUS_ROLLBACK) || (env == OMNI_NULL) || (out_bus == OMNI_NULL)                              // | || [B.3.1] SY_RB1  ||
-      || !omni_cap_envelope_is_coherent(env) || !omni_cap_bus_view_is_valid(view_cols, view_rows)) {                 // | || [B.3.1] SY_RB2  ||
+  if ((cfg_st == OMNI_CAP_BUS_ROLLBACK) || (res_cfg == OMNI_NULL) || (env == OMNI_NULL)                              // | || [B.3.1] SY_RB1  ||
+      || (out_bus == OMNI_NULL) || !omni_cap_envelope_is_coherent(env)                                               // | || [B.3.1] SY_RB2A ||
+      || !omni_cap_bus_view_is_valid(view_cols, view_rows)) {                                                        // | || [B.3.1] SY_RB2B ||
     return OMNI_CAP_BUS_ROLLBACK;                                                                                    // | || [B.3.1] SY_RRB  ||
   }                                                                                                                  // | || [B.3.1] SY_ERB  ||
   if (!omni_cap_bus_mask64_is_clean(ready_mask64, ext_ready_mask64)) {                                               // | || [B.3.1] SY_UP1  ||
-    if (res_cfg.strict_reserved_zero != OMNI_CAP_BUS_ZERO_U8) {                                                      // | || [B.3.1] SY_UP2  ||
+    if (res_cfg->strict_reserved_zero != OMNI_CAP_BUS_ZERO_U8) {                                                     // | || [B.3.1] SY_UP2  ||
       return OMNI_CAP_BUS_ROLLBACK;                                                                                  // | || [B.3.1] SY_RUP  ||
     }                                                                                                                // | || [B.3.1] SY_EUP2 ||
     st = omni_cap_bus_t4_meet(st, OMNI_CAP_BUS_AWAIT);                                                               // | || [B.3.1] SY_UAW  ||
@@ -1083,7 +1090,7 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesiz
   tmp.sector_bytes = ((clean_mask & (uint64_t)OMNI_HAL_CAP_STORAGE_SECTOR_512)                                       // | || [B.3.1] SY_W08A ||
       != OMNI_CAP_BUS_ZERO_U64)                                                                                      // | || [B.3.1] SY_W08B ||
       ? (uint32_t)OMNI_HAL_SECTOR_BYTES_512 : OMNI_CAP_BUS_ZERO_U32;                                                 // | || [B.3.1] SY_W08C ||
-  tmp.max_delta_clamp_ms = res_cfg.pacer_max_delta_ms;                                                               // | || [B.3.1] SY_W09  ||
+  tmp.max_delta_clamp_ms = res_cfg->pacer_max_delta_ms;                                                              // | || [B.3.1] SY_W09  ||
   tmp.view_cols = view_cols;                                                                                         // | || [B.3.1] SY_W10  ||
   tmp.view_rows = view_rows;                                                                                         // | || [B.3.1] SY_W11  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.1] SY_LP   ||
@@ -1091,14 +1098,14 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesiz
   }                                                                                                                  // | || [B.3.1] SY_ELP  ||
   tmp.active_tier = env->tier_code;                                                                                  // | || [B.3.1] SY_W12  ||
   tmp.surface_mask = omni_cap_bus_surface_mask(clean_mask);                                                          // | || [B.3.1] SY_W13  ||
-  tmp.faithnet_max_rung = omni_cap_bus_faithnet_rung_from_mask(clean_mask, &res_cfg);                                // | || [B.3.1] SY_W14  ||
-  tmp.allow_global_egress = (res_cfg.enforce_offline_egress != OMNI_CAP_BUS_ZERO_U8)                                 // | || [B.3.1] SY_W15A ||
-      ? OMNI_CAP_BUS_ZERO_U8 : res_cfg.allow_global_egress;                                                          // | || [B.3.1] SY_W15B ||
-  tmp.max_substeps = res_cfg.pacer_max_substeps;                                                                     // | || [B.3.1] SY_W16  ||
+  tmp.faithnet_max_rung = omni_cap_bus_faithnet_rung_from_mask(clean_mask, res_cfg);                                 // | || [B.3.1] SY_W14  ||
+  tmp.allow_global_egress = (res_cfg->enforce_offline_egress != OMNI_CAP_BUS_ZERO_U8)                                // | || [B.3.1] SY_W15A ||
+      ? OMNI_CAP_BUS_ZERO_U8 : res_cfg->allow_global_egress;                                                         // | || [B.3.1] SY_W15B ||
+  tmp.max_substeps = res_cfg->pacer_max_substeps;                                                                    // | || [B.3.1] SY_W16  ||
   tmp.thermal_headroom_pct = env->thermal_headroom_pct;                                                              // | || [B.3.1] SY_W17  ||
   tmp.csr_bus_slot = (int8_t)OMNI_HAL_BUS_CSR_SLOT;                                                                  // | || [B.3.1] SY_W18  ||
   tmp.source = (uint8_t)res_src;                                                                                     // | || [B.3.1] SY_W19  ||
-  if (res_cfg.strict_ptr_align != OMNI_CAP_BUS_ZERO_U8) {                                                            // | || [B.3.1] SY_GF1  ||
+  if (res_cfg->strict_ptr_align != OMNI_CAP_BUS_ZERO_U8) {                                                           // | || [B.3.1] SY_GF1  ||
     gflags = (uint8_t)(gflags | (uint8_t)OMNI_HAL_BUS_GUARD_ALIGNED_8B);                                             // | || [B.3.1] SY_GF1W ||
   }                                                                                                                  // | || [B.3.1] SY_EGF1 ||
   if (tmp.allow_global_egress == OMNI_CAP_BUS_ZERO_U8) {                                                             // | || [B.3.1] SY_GF2  ||
@@ -1117,6 +1124,28 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesiz
     return omni_cap_bus_t4_meet(st, OMNI_CAP_BUS_AWAIT);                                                             // | || [B.3.1] SY_RDG  ||
   }                                                                                                                  // | || [B.3.1] SY_EDG  ||
   return st;                                                                                                       // ==| || [B.3.1] SY_RET  ||
+}                                                                                                                    // | || [B.3.1] END_SYR ||
+/** @brief Provenance-aware 64B bus synthesizer (Validate-Before-Write, zero fault mutation). */                     // | || [B.3.1] DOC_SYF ||
+OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesize_from(                              // | || [B.3.1] FN_SYF1 ||
+    uint64_t ready_mask64,                                                                                           // | || [B.3.1] FN_SYF2 ||
+    uint64_t ext_ready_mask64,                                                                                       // | || [B.3.1] FN_SYF3 ||
+    const omnicode_cap_envelope_t *env,                                                                              // | || [B.3.1] FN_SYF4 ||
+    uint32_t usable_ram_mib,                                                                                         // | || [B.3.1] FN_SYF5 ||
+    uint32_t usable_vram_mib,                                                                                        // | || [B.3.1] FN_SYF6 ||
+    uint16_t view_cols,                                                                                              // | || [B.3.1] FN_SYF7 ||
+    uint16_t view_rows,                                                                                              // | || [B.3.1] FN_SYF8 ||
+    const omnicode_cap_bus_cfg_t *cfg,                                                                               // | || [B.3.1] FN_SYF9 ||
+    omnicode_cap_bus_source_t caller_src,                                                                            // | || [B.3.1] FN_SYFS ||
+    omnicode_hal_bus_descriptor_t *OMNI_RESTRICT out_bus,                                                            // | || [B.3.1] FN_SYFA ||
+    omnicode_cap_bus_source_t *OMNI_RESTRICT out_src                                                                 // | || [B.3.1] FN_SYFB ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_SYFC ||
+  omnicode_cap_bus_cfg_t res_cfg = OMNI_CAP_BUS_DEFAULT_CFG;                                                         // | || [B.3.1] SY_CFG  ||
+  omnicode_cap_bus_source_t res_src = OMNI_CAP_BUS_SRC_FALLBACK;                                                     // | || [B.3.1] SY_SRC  ||
+  const enum omnicode_cap_bus_status cfg_st =                                                                        // | || [B.3.1] SY_RS1  ||
+      omni_cap_bus_resolve_cfg_from(cfg, caller_src, &res_cfg, &res_src);                                            // | || [B.3.1] SY_RS2  ||
+  return omni_cap_bus_synthesize_resolved_(                                                                          // | || [B.3.1] SY_GO1  ||
+      ready_mask64, ext_ready_mask64, env, usable_ram_mib, usable_vram_mib, view_cols, view_rows,                    // | || [B.3.1] SY_GO2  ||
+      &res_cfg, res_src, cfg_st, out_bus, out_src);                                                                // ==| || [B.3.1] SY_GO3  ||
 }                                                                                                                    // | || [B.3.1] END_SYF ||
 /** @brief Synthesize 64B HalBusDescriptor delegating with SRC_DATA provenance cleanly. */                           // | || [B.3.1] DOC_SYN ||
 OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesize(                                   // | || [B.3.1] FN_SYN1 ||
@@ -1168,12 +1197,13 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_table_fal
   out_tbl->row_count = (uint8_t)OMNI_HAL_SURFACE_COUNT;                                                              // | || [B.3.2] TB_CNT  ||
   out_tbl->source = (uint8_t)OMNI_CAP_BUS_SRC_FALLBACK;                                                              // | || [B.3.2] TB_SRC  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.2] TB_LP   ||
-    out_tbl->rows[sid].cap_mask16 = omni_cap_bus_surface_cap_mask16(sid);                                            // | || [B.3.2] TB_W1   ||
-    out_tbl->rows[sid].min_cap_bit = k_min_bits[sid];                                                                // | || [B.3.2] TB_W2   ||
-    out_tbl->rows[sid].ideal_cap_bit = k_idl_bits[sid];                                                              // | || [B.3.2] TB_W3   ||
-    out_tbl->rows[sid].surface_id = sid;                                                                             // | || [B.3.2] TB_W4   ||
-    out_tbl->rows[sid].required_min = OMNI_CAP_BUS_ONE_U8;                                                           // | || [B.3.2] TB_W5   ||
-    out_tbl->rows[sid].max_rung = k_rungs[sid];                                                                      // | || [B.3.2] TB_W6   ||
+    const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.2] TB_SI   ||
+    out_tbl->rows[si].cap_mask16 = omni_cap_bus_surface_cap_mask16(sid);                                             // | || [B.3.2] TB_W1   ||
+    out_tbl->rows[si].min_cap_bit = k_min_bits[si];                                                                  // | || [B.3.2] TB_W2   ||
+    out_tbl->rows[si].ideal_cap_bit = k_idl_bits[si];                                                                // | || [B.3.2] TB_W3   ||
+    out_tbl->rows[si].surface_id = sid;                                                                              // | || [B.3.2] TB_W4   ||
+    out_tbl->rows[si].required_min = OMNI_CAP_BUS_ONE_U8;                                                            // | || [B.3.2] TB_W5   ||
+    out_tbl->rows[si].max_rung = k_rungs[si];                                                                        // | || [B.3.2] TB_W6   ||
   }                                                                                                                  // | || [B.3.2] TB_ELP  ||
   if (out_src != OMNI_NULL) {                                                                                        // | || [B.3.2] TB_OS1  ||
     *out_src = OMNI_CAP_BUS_SRC_FALLBACK;                                                                            // | || [B.3.2] TB_OS2  ||
@@ -1198,7 +1228,8 @@ OMNI_NODISCARD static inline bool omni_cap_bus_table_is_valid(                  
     return false;                                                                                                    // | || [B.3.2] TV_RF1  ||
   }                                                                                                                  // | || [B.3.2] TV_EF1  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.2] TV_LP   ||
-    const omnicode_hal_surface_row_t *r = &tbl->rows[sid];                                                           // | || [B.3.2] TV_ROW  ||
+    const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.2] TV_SI   ||
+    const omnicode_hal_surface_row_t *r = &tbl->rows[si];                                                            // | || [B.3.2] TV_ROW  ||
     if ((r->surface_id != sid) || (r->cap_mask16 != omni_cap_bus_surface_cap_mask16(sid))                            // | || [B.3.2] TV_R1   ||
         || ((r->min_cap_bit & r->cap_mask16) == OMNI_CAP_BUS_ZERO_U16)                                               // | || [B.3.2] TV_R2   ||
         || ((r->ideal_cap_bit & r->cap_mask16) == OMNI_CAP_BUS_ZERO_U16)                                             // | || [B.3.2] TV_R3   ||
@@ -1247,7 +1278,8 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_init_from
     return OMNI_CAP_BUS_ROLLBACK;                                                                                    // | || [B.3.2] IF_RRB  ||
   }                                                                                                                  // | || [B.3.2] IF_ERB  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.2] IF_LP   ||
-    const omnicode_hal_surface_row_t *r = &tbl->rows[sid];                                                           // | || [B.3.2] IF_ROW  ||
+    const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.2] IF_SI   ||
+    const omnicode_hal_surface_row_t *r = &tbl->rows[si];                                                            // | || [B.3.2] IF_ROW  ||
     if (env->tier_code == (uint8_t)OMNI_CAP_ENV_WORKSTATION_MAX) {                                                   // | || [B.3.2] IF_T2   ||
       mask64 |= (uint64_t)r->cap_mask16;                                                                             // | || [B.3.2] IF_M2   ||
     } else if (env->tier_code == (uint8_t)OMNI_CAP_ENV_BALANCED_IDEAL) {                                             // | || [B.3.2] IF_T1   ||
@@ -1256,14 +1288,15 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_init_from
       mask64 |= (uint64_t)r->min_cap_bit;                                                                            // | || [B.3.2] IF_M0   ||
     }                                                                                                                // | || [B.3.2] IF_ET   ||
   }                                                                                                                  // | || [B.3.2] IF_ELP  ||
-  comb_src = (omnicode_cap_bus_source_t)(((unsigned)tbl->source) | ((unsigned)caller_src));                          // | || [B.3.2] IF_CMB  ||
-  st = omni_cap_bus_synthesize_from(                                                                                 // | || [B.3.2] IF_SY1  ||
-      mask64, OMNI_CAP_BUS_ZERO_U64, env, usable_ram_mib, usable_vram_mib,                                           // | || [B.3.2] IF_SY2  ||
-      view_cols, view_rows, cfg, comb_src, out_bus, out_src);                                                        // | || [B.3.2] IF_SY3  ||
-  if ((st == OMNI_CAP_BUS_PROCEED) && (tbl->source == (uint8_t)OMNI_CAP_BUS_SRC_FALLBACK)) {                         // | || [B.3.2] IF_FB   ||
-    return OMNI_CAP_BUS_AWAIT;                                                                                       // | || [B.3.2] IF_RFB  ||
+  comb_src = (omnicode_cap_bus_source_t)(((unsigned)tbl->source) | ((unsigned)chk_src));                             // | || [B.3.2] IF_CMB  ||
+  st = cfg_st;                                                                                                       // | || [B.3.2] IF_BS0  ||
+  if (omni_cap_bus_source_is_fallback((omnicode_cap_bus_source_t)tbl->source)                                        // | || [B.3.2] IF_FB1  ||
+      || omni_cap_bus_source_has_config(comb_src)) {                                                                 // | || [B.3.2] IF_FB2  ||
+    st = omni_cap_bus_t4_meet(st, OMNI_CAP_BUS_AWAIT);                                                               // | || [B.3.2] IF_RFB  ||
   }                                                                                                                  // | || [B.3.2] IF_EFB  ||
-  return st;                                                                                                       // ==| || [B.3.2] IF_RET  ||
+  return omni_cap_bus_synthesize_resolved_(                                                                          // | || [B.3.2] IF_SY1  ||
+      mask64, OMNI_CAP_BUS_ZERO_U64, env, usable_ram_mib, usable_vram_mib, view_cols, view_rows,                     // | || [B.3.2] IF_SY2  ||
+      &chk_cfg, comb_src, st, out_bus, out_src);                                                                   // ==| || [B.3.2] IF_RET  ||
 }                                                                                                                    // | || [B.3.2] END_IFT ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [B.3] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -1354,16 +1387,17 @@ OMNI_STATIC_ASSERT(                                                             
     cap_bus_twin_rail_trap_lattice_pin,                                                                              // | || [A.1.1] SA10_NM ||
     "Leaf 2 T4 lattice and Tryte5 0xF8/0xF9 traps must remain monotone");                                            // | || [A.1.1] SA10_MS ||
 // || | ---[ A.1.2: Runtime Section 1 Static Geometry, Partition & Baseline Calipers ]--------------------------------  | || [A.1.2] SEC1    ||
-/** @brief Section 1 Always-Pass caliper proving 64B/12B/16B/120B/20B, 16-bit map & baseline cfg. */                 // | || [A.1.2] DOC_S1  ||
+/** @brief Section 1 Always-Pass caliper proving 64B/12B/16B/120B/20B, 16-bit map & default cfg. */                  // | || [A.1.2] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_sec1_always_pass(                             // | || [A.1.2] FN_S1A  ||
-    bool upstream_ok                                                                                                 // | || [A.1.2] FN_S1B  ||
+    bool allow_injected_proceed                                                                                      // | || [A.1.2] FN_S1B  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.1.2] FN_S1C  ||
   const omnicode_cap_bus_cfg_t fb = omni_cap_bus_fallback_cfg();                                                     // | || [A.1.2] S1_FB   ||
+  const omnicode_cap_bus_cfg_t df = omni_cap_bus_default_cfg();                                                      // | || [A.1.2] S1_DF   ||
   const uint8_t oob_sid = omni_cap_bus_surface_for_bit((uint8_t)OMNI_HAL_CAP_BIT_COUNT);                             // | || [A.1.2] S1_OOB  ||
   const uint8_t all_sm = omni_cap_bus_surface_mask((uint64_t)OMNI_HAL_CAP_VALID_MASK16);                             // | || [A.1.2] S1_ASM  ||
+  const bool injected = (OMNI_CAP_BUS_CFG_INJECTED > 0);                                                             // | || [A.1.2] S1_INJ  ||
   uint8_t bi;                                                                                                        // | || [A.1.2] S1_BI   ||
   bool map_ok = true;                                                                                                // | || [A.1.2] S1_MP   ||
-  OMNI_TRIPWIRE_GATE(upstream_ok, OMNI_CAP_BUS_HALT);                                                                // | || [A.1.2] S1_UP   ||
   for (bi = OMNI_CAP_BUS_ZERO_U8; bi < (uint8_t)OMNI_HAL_CAP_BIT_COUNT; ++bi) {                                      // | || [A.1.2] S1_LP   ||
     const uint8_t sid = omni_cap_bus_surface_for_bit(bi);                                                            // | || [A.1.2] S1_SID  ||
     if (!omni_cap_bus_surface_is_valid(sid)) {                                                                       // | || [A.1.2] S1_BAD  ||
@@ -1373,8 +1407,12 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_sec1_alwa
   OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.2] S1_G1   ||
       map_ok && (oob_sid == OMNI_CAP_BUS_INVALID_U8)                                                                 // | || [A.1.2] S1_G2   ||
           && (all_sm == (uint8_t)OMNI_HAL_SURFACE_MASK_ALL)                                                          // | || [A.1.2] S1_G3   ||
-          && (omni_cap_bus_validate_cfg(&fb) == OMNI_CAP_BUS_PROCEED),                                               // | || [A.1.2] S1_G4   ||
+          && (omni_cap_bus_validate_cfg(&fb) == OMNI_CAP_BUS_PROCEED)                                                // | || [A.1.2] S1_G4   ||
+          && (omni_cap_bus_validate_cfg(&df) >= OMNI_CAP_BUS_AWAIT),                                                 // | || [A.1.2] S1_G4B  ||
       OMNI_CAP_BUS_HALT);                                                                                            // | || [A.1.2] S1_G5   ||
+  if (injected && !allow_injected_proceed) {                                                                         // | || [A.1.2] S1_AWT1 ||
+    return OMNI_CAP_BUS_AWAIT;                                                                                       // | || [A.1.2] S1_AWT2 ||
+  }                                                                                                                  // | || [A.1.2] S1_AWTE ||
   return OMNI_CAP_BUS_PROCEED;                                                                                     // ==| || [A.1.2] S1_RET  ||
 }                                                                                                                    // | || [A.1.2] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||

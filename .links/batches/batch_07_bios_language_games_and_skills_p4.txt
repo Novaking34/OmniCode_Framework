@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/architecture_and_verification/step_by_step_and_pacing_workflow_benchmark_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/architecture_and_verification/v0_1_2_random_check_in_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/cognitive_and_behavioral/ai_on_ai_collapse_multi_substrate_grounding_and_comment_power_report.md
@@ -42,4 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/bench-templates/report_out_draft.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/bench_guide.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/report_outs/.gitkeep
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/report_outs/2026-11-26_prelude_h_single_file_foundation_retrospective.md

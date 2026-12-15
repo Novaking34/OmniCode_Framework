@@ -664,8 +664,8 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_sentinel_table_zero
   const omnicode_table_cfg_t def_cfg = OMNI_TABLE_DEFAULT_CFG;                                                       // | || [B.2.2] ZCF_DEF ||
   const omnicode_table_cfg_t *act = (cfg != OMNI_NULL) ? cfg : &def_cfg;                                             // | || [B.2.2] ZCF_ACT ||
   const enum omnicode_table_status cfg_st = omni_table_validate_cfg(act);                                            // | || [B.2.2] ZCF_VAL ||
-  OMNI_TRIPWIRE_GATE((out != OMNI_NULL) && (cfg_st != OMNI_TABLE_HALT), OMNI_TABLE_HALT);                            // | || [B.2.2] ZCF_HLT ||
-  OMNI_THROW_IF(cfg_st == OMNI_TABLE_ROLLBACK, OMNI_TABLE_ROLLBACK);                                                 // | || [B.2.2] ZCF_RBK ||
+  OMNI_TRIPWIRE_GATE(cfg_st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                    // | || [B.2.2] ZCF_HLT ||
+  OMNI_THROW_IF((out == OMNI_NULL) || (cfg_st == OMNI_TABLE_ROLLBACK), OMNI_TABLE_ROLLBACK);                         // | || [B.2.2] ZCF_RBK ||
   if (act->scrub_on_zero != 0U) {                                                                                    // | || [B.2.2] ZCF_SC1 ||
     omni_memzero_fixed(out, sizeof(*out));                                                                           // | || [B.2.2] ZCF_SCR ||
   } else {                                                                                                           // | || [B.2.2] ZCF_EL  ||
@@ -682,33 +682,39 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_sentinel_table_zero
 /** @brief Monotone T4 meet: HALT(-2) < ROLLBACK(-1) < AWAIT(0) < PROCEED(+1). */                                    // | || [B.3.1] DOC_MT  ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_t4_meet(                                          // | || [B.3.1] FN_MT   ||
     enum omnicode_table_status a, enum omnicode_table_status b) OMNI_NOEXCEPT {                                      // | || [B.3.1] MT_P    ||
-  if ((a == OMNI_TABLE_HALT) || (b == OMNI_TABLE_HALT)) { return OMNI_TABLE_HALT; }                                  // | || [B.3.1] MT_HLT  ||
-  if ((a == OMNI_TABLE_ROLLBACK) || (b == OMNI_TABLE_ROLLBACK)) { return OMNI_TABLE_ROLLBACK; }                      // | || [B.3.1] MT_RBK  ||
-  if ((a == OMNI_TABLE_AWAIT) || (b == OMNI_TABLE_AWAIT)) { return OMNI_TABLE_AWAIT; }                               // | || [B.3.1] MT_AWT  ||
-  return OMNI_TABLE_PROCEED;                                                                                       // ==| || [B.3.1] MT_PRD  ||
+  return OMNI_CATCH_OR((int)a < (int)b, a, b);                                                                     // ==| || [B.3.1] MT_PRD  ||
 }                                                                                                                    // | || [B.3.1] END_MT  ||
+/** @brief O(1) 0xFF NULL anchor invariant check on populated SentinelTable (false = -2:HALT). */                    // | || [B.3.1] DOC_ANC ||
+OMNI_NODISCARD static inline bool omni_table_null_anchor_ok_(                                                        // | || [B.3.1] FN_ANC1 ||
+    const omnicode_sentinel_table_t *t) OMNI_NOEXCEPT {                                                              // | || [B.3.1] FN_ANC2 ||
+  const size_t null_idx = (size_t)OMNI_SENTINEL_NULL_SLOT_IDX;                                                       // | || [B.3.1] ANC_IDX ||
+  const omnicode_sentinel_spec_t *ns;                                                                                // | || [B.3.1] ANC_NS  ||
+  bool populated;                                                                                                    // | || [B.3.1] ANC_POP ||
+  if (t == OMNI_NULL) { return true; }                                                                               // | || [B.3.1] ANC_NUL ||
+  populated = (t->trits_per_tryte != 0U) || (t->radix_states != 0U)                                                  // | || [B.3.1] ANC_P1  ||
+      || (t->entries[0].byte_dec != 0U) || (t->entries[null_idx].byte_dec != 0U);                                    // | || [B.3.1] ANC_P2  ||
+  if (!populated) { return true; }                                                                                   // | || [B.3.1] ANC_EMP ||
+  ns = &t->entries[null_idx];                                                                                        // | || [B.3.1] ANC_GET ||
+  return (ns->byte_dec == (uint8_t)OMNI_SENTINEL_NULL)                                                               // | || [B.3.1] ANC_C1  ||
+      && (ns->band == (uint8_t)OMNI_BAND_NULL_ANCHOR) && !ns->recoverable                                            // | || [B.3.1] ANC_C2  ||
+      && (ns->t4_state == (uint8_t)OMNI_T4_HALT)                                                                     // | || [B.3.1] ANC_C3  ||
+      && omni_sent_matches_lit(ns->symbol, ns->symbol_len, OMNI_SENTINEL_NULL_SYMBOL_LIT)                            // | || [B.3.1] ANC_C4  ||
+      && omni_sent_matches_lit(ns->c_macro, ns->c_macro_len, OMNI_SENTINEL_NULL_MACRO_LIT);                        // ==| || [B.3.1] ANC_C5  ||
+}                                                                                                                    // | || [B.3.1] END_ANC ||
 /** @brief Core table evaluator with pre-validated cfg (0xFF HALT vs structural ROLLBACK). */                        // | || [B.3.1] DOC_EVV ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_valid_(                                // | || [B.3.1] FN_EVV  ||
     const omnicode_sentinel_table_t *t, const omnicode_table_cfg_t *cfg) OMNI_NOEXCEPT {                             // | || [B.3.1] EVV_P   ||
   const unsigned int vmask = (unsigned int)cfg->verify_mask;                                                         // | || [B.3.1] EVV_VM  ||
   const size_t null_idx = (size_t)OMNI_SENTINEL_NULL_SLOT_IDX;                                                       // | || [B.3.1] EVV_NIX ||
-  const omnicode_sentinel_spec_t *ns;                                                                                // | || [B.3.1] EVV_NS  ||
   size_t i = 0U;                                                                                                     // | || [B.3.1] EVV_I   ||
   size_t j = 0U;                                                                                                     // | || [B.3.1] EVV_J   ||
   bool populated;                                                                                                    // | || [B.3.1] EVV_POP ||
-  bool null_ok;                                                                                                      // | || [B.3.1] EVV_NOK ||
   bool full_strict;                                                                                                  // | || [B.3.1] EVV_FS  ||
   OMNI_THROW_IF(t == OMNI_NULL, OMNI_TABLE_ROLLBACK);                                                                // | || [B.3.1] EVV_NUL ||
   populated = (t->trits_per_tryte != 0U) || (t->radix_states != 0U)                                                  // | || [B.3.1] EVV_P1  ||
       || (t->entries[0].byte_dec != 0U) || (t->entries[null_idx].byte_dec != 0U);                                    // | || [B.3.1] EVV_P2  ||
   OMNI_THROW_IF(!populated, OMNI_TABLE_ROLLBACK);                                                                    // | || [B.3.1] EVV_EMP ||
-  ns = &t->entries[null_idx];                                                                                        // | || [B.3.1] EVV_NGT ||
-  null_ok = (ns->byte_dec == (uint8_t)OMNI_SENTINEL_NULL)                                                            // | || [B.3.1] EVV_NL1 ||
-      && (ns->band == (uint8_t)OMNI_BAND_NULL_ANCHOR) && !ns->recoverable                                            // | || [B.3.1] EVV_NL2 ||
-      && (ns->t4_state == (uint8_t)OMNI_T4_HALT)                                                                     // | || [B.3.1] EVV_NL3 ||
-      && omni_sent_matches_lit(ns->symbol, ns->symbol_len, OMNI_SENTINEL_NULL_SYMBOL_LIT)                            // | || [B.3.1] EVV_NL4 ||
-      && omni_sent_matches_lit(ns->c_macro, ns->c_macro_len, OMNI_SENTINEL_NULL_MACRO_LIT);                          // | || [B.3.1] EVV_NL5 ||
-  OMNI_TRIPWIRE_GATE(null_ok, OMNI_TABLE_HALT);                                                                      // | || [B.3.1] EVV_HLT ||
+  OMNI_TRIPWIRE_GATE(omni_table_null_anchor_ok_(t), OMNI_TABLE_HALT);                                                // | || [B.3.1] EVV_HLT ||
   if ((vmask & (unsigned int)OMNI_TABLE_VERIFY_BIT_HEADER) != 0U) {                                                  // | || [B.3.1] EVV_HIF ||
     const bool hdr_ok = (t->trits_per_tryte == (uint8_t)OMNI_TRYTE5_TRITS)                                           // | || [B.3.1] EVV_H1  ||
         && (t->radix_states == (uint16_t)OMNI_TRYTE5_RADIX)                                                          // | || [B.3.1] EVV_H2  ||
@@ -817,23 +823,16 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_fr
     omnicode_table_source_t cfg_src,                                                                                 // | || [B.3.1] FN_EVF5 ||
     omnicode_table_source_t *OMNI_RESTRICT out_combined_src                                                          // | || [B.3.1] FN_EVF6 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_EVF7 ||
-  const omnicode_table_cfg_t fb_cfg = OMNI_TABLE_FALLBACK_CFG;                                                       // | || [B.3.1] EVF_FB  ||
   omnicode_table_cfg_t res_cfg;                                                                                      // | || [B.3.1] EVF_RCF ||
   omnicode_table_source_t res_csrc = OMNI_TABLE_SRC_FALLBACK;                                                        // | || [B.3.1] EVF_RCS ||
   omnicode_table_source_t comb_src;                                                                                  // | || [B.3.1] EVF_CS  ||
   enum omnicode_table_status cfg_st;                                                                                 // | || [B.3.1] EVF_CST ||
   enum omnicode_table_status tbl_st;                                                                                 // | || [B.3.1] EVF_TST ||
   enum omnicode_table_status comb_st;                                                                                // | || [B.3.1] EVF_MST ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.3.1] EVF_H1  ||
-      (cfg == OMNI_NULL) || (omni_table_validate_cfg(cfg) != OMNI_TABLE_HALT), OMNI_TABLE_HALT);                     // | || [B.3.1] EVF_H2  ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.3.1] EVF_H3  ||
-      (tbl == OMNI_NULL) || (omni_table_eval_table_valid_(tbl, &fb_cfg) != OMNI_TABLE_HALT),                         // | || [B.3.1] EVF_H4  ||
-      OMNI_TABLE_HALT);                                                                                              // | || [B.3.1] EVF_H5  ||
-  OMNI_THROW_IF(                                                                                                     // | || [B.3.1] EVF_R1  ||
-      !omni_table_source_is_valid(tbl_src) || !omni_table_source_is_valid(cfg_src),                                  // | || [B.3.1] EVF_R2  ||
-      OMNI_TABLE_ROLLBACK);                                                                                          // | || [B.3.1] EVF_R3  ||
+  OMNI_TRIPWIRE_GATE(omni_table_null_anchor_ok_(tbl), OMNI_TABLE_HALT);                                              // | || [B.3.1] EVF_H3  ||
   cfg_st = omni_table_resolve_cfg_from(cfg, cfg_src, &res_cfg, &res_csrc);                                           // | || [B.3.1] EVF_RES ||
   OMNI_TRIPWIRE_GATE(cfg_st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                    // | || [B.3.1] EVF_CH  ||
+  OMNI_THROW_IF(!omni_table_source_is_valid(tbl_src), OMNI_TABLE_ROLLBACK);                                          // | || [B.3.1] EVF_R1  ||
   OMNI_THROW_IF(cfg_st < OMNI_TABLE_AWAIT, cfg_st);                                                                  // | || [B.3.1] EVF_CR  ||
   tbl_st = omni_table_eval_table_valid_(tbl, &res_cfg);                                                              // | || [B.3.1] EVF_EV  ||
   OMNI_TRIPWIRE_GATE(tbl_st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                    // | || [B.3.1] EVF_TH  ||
@@ -1055,7 +1054,7 @@ omni_table_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   hlt_b = (omni_table_resolve_cfg(&disarm_m, (omnicode_table_cfg_t *)OMNI_NULL, &tmp_src)                            // | || [A.2.1] HL_8A   ||
            == OMNI_TABLE_HALT)                                                                                       // | || [A.2.1] HL_8B   ||
       && (omni_table_resolve_cfg(&disarm_m, &guard_cfg, &guard_src) == OMNI_TABLE_HALT)                              // | || [A.2.1] HL_10   ||
-      && (omni_sentinel_table_zero_with_cfg((omnicode_sentinel_table_t *)OMNI_NULL, &seed)                           // | || [A.2.1] HL_11A  ||
+      && (omni_sentinel_table_zero_with_cfg((omnicode_sentinel_table_t *)OMNI_NULL, &disarm_m)                       // | || [A.2.1] HL_11A  ||
           == OMNI_TABLE_HALT)                                                                                        // | || [A.2.1] HL_11B  ||
       && (omni_sentinel_table_zero_with_cfg(&guard_tbl, &disarm_m) == OMNI_TABLE_HALT);                              // | || [A.2.1] HL_12   ||
   OMNI_TRIPWIRE_GATE(hlt_a && hlt_b, OMNI_TABLE_HALT);                                                               // | || [A.2.1] HL_GT   ||
@@ -1070,6 +1069,8 @@ omni_table_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   rbk_b = (omni_table_resolve_cfg(&base_cfg, (omnicode_table_cfg_t *)OMNI_NULL, &tmp_src)                            // | || [A.2.1] RB_8A   ||
            == OMNI_TABLE_ROLLBACK)                                                                                   // | || [A.2.1] RB_8B   ||
       && (omni_table_resolve_cfg(&stale_rev, &guard_cfg, &guard_src) == OMNI_TABLE_ROLLBACK)                         // | || [A.2.1] RB_8C   ||
+      && (omni_sentinel_table_zero_with_cfg((omnicode_sentinel_table_t *)OMNI_NULL, &seed)                           // | || [A.2.1] RB_9A   ||
+          == OMNI_TABLE_ROLLBACK)                                                                                    // | || [A.2.1] RB_9B   ||
       && (omni_sentinel_table_zero_with_cfg(&guard_tbl, &stale_rev) == OMNI_TABLE_ROLLBACK);                         // | || [A.2.1] RB_9    ||
   awt_ok = (omni_table_resolve_cfg(&seed, &tmp_cfg, (omnicode_table_source_t *)OMNI_NULL)                            // | || [A.2.1] AW_0A   ||
             == OMNI_TABLE_PROCEED)                                                                                   // | || [A.2.1] AW_0B   ||
@@ -1242,7 +1243,7 @@ omni_sentinels_table_triad_gate(const omnicode_sentinel_table_t *tbl) OMNI_NOEXC
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, 13-Slot/Tamper/Valve Sweep & DAR_MAP | Z=0 EMERGENCE ]------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Sweeps canonical/zeroed tables, entry_for_byte, 0xFF HALT, dup/gap/seed traps, valves & DAR_MAP.    | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Uncaught 13-slot, scrub, uniqueness or 0xFF drift breaks sentinels.h, readers/sentinels & bedrock.  | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs stack-only omni_table_edge_probe(); A.4.2 binds DAR_MAP rows to include/error_codes.toml.| || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs stack-only omni_table_edge_probe(); A.4.2 binds DAR_MAP to error_codes/sentinels.toml.   | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (canonical, scrub, 13 lookups, 0xFF HALT & valves clear) | 0=AWAIT (step-down)          | || [A.4] T4_COND1  ||
 // || | T4_COND A.4+ -1=ROLLBACK (table/scrub/uniqueness/valve skew) | NULL=HALT (0xFF tamper or poison bypassed gate)  | || [A.4] T4_COND2  ||
 // || | ---[ A.4.1: Full 13-Slot, Scrub-Zero, 0xFF HALT, Structural/Seed Drift, Valve & 1-Layer-Up Convergence Probe ]- | || [A.4.1] EDGE    ||

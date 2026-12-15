@@ -621,10 +621,29 @@ static int omni_cchs_section5_provenance_bitmask(void) OMNI_NOEXCEPT {          
     return 1;                                                                                                        // | || [B.3] S5_F3     ||
   }                                                                                                                  // | || [B.3] S5_EF3    ||
   bad_p = host_p;                                                                                                    // | || [B.3] S5_BP1    ||
+  if (!omni_chassis_probe_ct_equal(&host_p, &bad_p)                                                                  // | || [B.3] S5_CEQ1   ||
+      || omni_chassis_probe_ct_equal(&host_p, (const omnicode_chassis_probe_t *)OMNI_NULL)) {                        // | || [B.3] S5_CEQ2   ||
+    return 1;                                                                                                        // | || [B.3] S5_F4A    ||
+  }                                                                                                                  // | || [B.3] S5_ECQ    ||
+  omni_chassis_probe_clear(&bad_p);                                                                                  // | || [B.3] S5_CLR1   ||
+  if ((bad_p.ptr_bits != 0U) || omni_chassis_probe_ct_equal(&host_p, &bad_p)) {                                      // | || [B.3] S5_CLR2   ||
+    return 1;                                                                                                        // | || [B.3] S5_F4B    ||
+  }                                                                                                                  // | || [B.3] S5_ECLR   ||
+  bad_p = host_p;                                                                                                    // | || [B.3] S5_BP1B   ||
   bad_p.arch_id = 0xFFU;                                                                                             // | || [B.3] S5_BP2    ||
-  if (omni_probe_from_profile(                                                                                       // | || [B.3] S5_BH1    ||
-          &bad_p, (omnicode_probe_source_t)bad_raw, &p_fb, OMNI_PROBE_SRC_DATA,                                      // | || [B.3] S5_BH2    ||
-          (omnicode_chassis_probe_t *)OMNI_NULL, &p_src) != OMNI_CHAS_HALT) {                                        // | || [B.3] S5_BH3    ||
+  if ((omni_probe_from_profile(                                                                                      // | || [B.3] S5_BH1    ||
+           &bad_p, (omnicode_probe_source_t)bad_raw, &p_fb, OMNI_PROBE_SRC_DATA,                                     // | || [B.3] S5_BH2    ||
+           (omnicode_chassis_probe_t *)OMNI_NULL, &p_src) != OMNI_CHAS_HALT)                                         // | || [B.3] S5_BH3    ||
+      || (OMNI_CHASSIS_TIP_MASK != OMNI_CHASSIS_BIT_PROBE)                                                           // | || [B.3] S5_TIP    ||
+      || (omni_chassis_protocol_status(&h_fb) != OMNI_CHASSIS_HUB_PROCEED)                                           // | || [B.3] S5_HP1    ||
+      || (omni_chassis_protocol_status((const omnicode_chassis_cfg_t *)OMNI_NULL)                                    // | || [B.3] S5_HP2A   ||
+          != OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [B.3] S5_HP2    ||
+      || (omni_target_protocol_status(&t_fb) < OMNI_TARGET_AWAIT)                                                    // | || [B.3] S5_TP1    ||
+      || (omni_view_protocol_status(&v_fb) != OMNI_VIEW_PROCEED)                                                     // | || [B.3] S5_VP1    ||
+      || (omni_cells_protocol_status(&c_fb) != OMNI_CELLS_PROCEED)                                                   // | || [B.3] S5_CP1    ||
+      || (omni_probe_protocol_status(&p_fb) < OMNI_CHAS_AWAIT)                                                       // | || [B.3] S5_PP1    ||
+      || (omni_chassis_hub_sec1_always_pass(false) != OMNI_CHASSIS_HUB_PROCEED)                                      // | || [B.3] S5_S1F    ||
+      || (omni_chassis_hub_sec1_always_pass(true) != OMNI_CHASSIS_HUB_PROCEED)) {                                    // | || [B.3] S5_S1T    ||
     return 1;                                                                                                        // | || [B.3] S5_F4     ||
   }                                                                                                                  // | || [B.3] S5_EF4    ||
   return 0;                                                                                                          // | || [B.3] S5_OK     ||
@@ -747,8 +766,8 @@ static int omni_c_chassis_triad_gate(void) OMNI_NOEXCEPT {                      
   const bool ep = (omni_chassis_hub_edge_probe() == OMNI_CHASSIS_HUB_PROCEED);                                       // | || [A.3] TG_EP1    ||
   OMNI_TRIPWIRE_GATE(sa == OMNI_C_CHASSIS_T4_PROCEED, OMNI_C_CHASSIS_T4_HALT);                                       // | || [A.3] GATE_WIRE ||
   OMNI_THROW_IF(orch != 1, OMNI_C_CHASSIS_T4_ROLLBACK);                                                              // | || [A.3] THROW_IF  ||
-  OMNI_CLEAR_IF(ep, OMNI_C_CHASSIS_T4_PROCEED);                                                                      // | || [A.3] CLEAR_IF  ||
-  return OMNI_CATCH_OR(ep, OMNI_C_CHASSIS_T4_PROCEED, OMNI_C_CHASSIS_T4_AWAIT);                                      // | || [A.3] CATCH_OR  ||
+  OMNI_CLEAR_IF(ep && omni_chassis_is_ready(), OMNI_C_CHASSIS_T4_PROCEED);                                           // | || [A.3] CLEAR_IF  ||
+  return OMNI_CATCH_OR(ep, OMNI_C_CHASSIS_T4_AWAIT, OMNI_C_CHASSIS_T4_ROLLBACK);                                     // | || [A.3] CATCH_OR  ||
 }                                                                                                                    // | || [A.3] END_TG    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Edge Corridor, Signals & DAR_MAP | Z=0 EMERGENCE ]---------------------+ || [A.4] EMERGE    ||
@@ -768,11 +787,11 @@ static int omni_c_chassis_edge_probe(void) OMNI_NOEXCEPT {                      
   return (cl_ok && sm_ok) ? OMNI_C_CHASSIS_T4_PROCEED : OMNI_C_CHASSIS_T4_ROLLBACK;                                  // | || [A.4] EG_RET    ||
 }                                                                                                                    // | || [A.4] END_EG    ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF4/0xF9 RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
-// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F1.CHASSIS) ]------------------ | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=c_chassis_test:O.1 | res=R20 | code=T0.F1.CHASSIS.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_VFY   ||
-// || | DAR_MAP 2: sec=A.2 | target=c_chassis_test:B.3 | res=R10 | code=T0.F1.CHASSIS.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_VAL   ||
-// || | DAR_MAP 3: sec=A.3 | target=chassis.h:dag_gate | res=R15 | code=T0.F1.CHASSIS.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4] DAR_ASR   ||
-// || | DAR_MAP 4: sec=A.4 | target=bedrock+floors2..7 | res=R5  | code=T0.F1.CHASSIS.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4] DAR_EMR   ||
+// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (data/abi/error_codes/chassis.toml 0x0119..0x011E) ]-------  | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=c_chassis_test:O.1 | res=R20 | code=T0.F1.CHASSIS.ERR_FLOOR1_SEAL_BREACH | 0xF3     | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=c_chassis_test:B.3 | res=R10 | code=T0.F1.CHASSIS.ERR_VOID_HUB_CFG | 0xFF           | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 3: sec=A.3 | target=chassis.h:dag_gate | res=R15 | code=T0.F1.CHASSIS.ERR_INCOHERENT_MASK | 0xF9        | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 4: sec=A.4 | target=bedrock+floors2..7 | res=R5  | code=T0.F1.CHASSIS.ERR_NULL_HUB_SINK | 0xF4          | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes A.1..A.4 driver verification into a single VALID + SOUND Proof Sheet for Block 5.       | || [A.5] DOC_WHAT  ||

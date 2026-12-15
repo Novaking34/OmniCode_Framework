@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/boot_test.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/cli_test.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/games_test.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/hooks_test.go

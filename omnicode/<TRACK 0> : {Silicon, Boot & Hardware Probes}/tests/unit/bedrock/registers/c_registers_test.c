@@ -845,7 +845,7 @@ c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                    
   omnicode_registers_cfg_t h_out = h_fb;                                                                             // | || [B.4] PV_HO     ||
   omnicode_reg_types_source_t t_src = OMNI_REG_TYPES_SRC_FALLBACK;                                                   // | || [B.4] PV_TS     ||
   omnicode_reg_bank_source_t b_src = OMNI_REG_BANK_SRC_FALLBACK;                                                     // | || [B.4] PV_BS     ||
-  uint8_t l_src = (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK;                                                              // | || [B.4] PV_LS     ||
+  omnicode_reg_table_source_t l_src = OMNI_REG_TABLE_SRC_FALLBACK;                                                   // | || [B.4] PV_LS     ||
   omnicode_registers_hub_source_t h_src = OMNI_REG_SRC_FALLBACK;                                                     // | || [B.4] PV_HS     ||
   omnicode_reg_types_flight_card_t t_fc;                                                                             // | || [B.4] PV_TFC    ||
   omnicode_reg_bank_flight_card_t b_fc;                                                                              // | || [B.4] PV_BFC    ||
@@ -853,7 +853,7 @@ c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                    
   omnicode_registers_flight_card_t h_fc;                                                                             // | || [B.4] PV_HFC    ||
   omnicode_reg_table_t tbl;                                                                                          // | || [B.4] PV_TBL    ||
   omnicode_reg_table_cfg_t l_psn = l_fb;                                                                             // | || [B.4] PV_LPS    ||
-  uint8_t comb_src = (uint8_t)OMNI_REG_TABLE_CANARY_STATUS;                                                          // | || [B.4] PV_CMB    ||
+  omnicode_reg_table_source_t comb_src = OMNI_REG_TABLE_SRC_FALLBACK;                                                // | || [B.4] PV_CMB    ||
   l_psn.mode_mask = OMNI_REG_TABLE_PROBE_DISARM_MODE;                                                                // | || [B.4] PV_LP2    ||
   if (!omni_reg_types_source_is_fallback(OMNI_REG_TYPES_SRC_FALLBACK)                                                // | || [B.4] PV_P1     ||
       || !omni_reg_types_source_has_config(OMNI_REG_TYPES_SRC_CONFIG_DATA)                                           // | || [B.4] PV_P2     ||
@@ -863,10 +863,10 @@ c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                    
       || !omni_reg_bank_source_has_config(OMNI_REG_BANK_SRC_CONFIG_DATA)                                             // | || [B.4] PV_P6     ||
       || !omni_reg_bank_source_has_data(OMNI_REG_BANK_SRC_CONFIG_DATA)                                               // | || [B.4] PV_P7     ||
       || omni_reg_bank_source_is_valid((omnicode_reg_bank_source_t)bad_raw)                                          // | || [B.4] PV_P8     ||
-      || !omni_reg_table_source_is_fallback((uint8_t)OMNI_REG_TABLE_SRC_FALLBACK)                                    // | || [B.4] PV_P9     ||
-      || !omni_reg_table_source_has_config((uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA)                                  // | || [B.4] PV_PA     ||
-      || !omni_reg_table_source_has_data((uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA)                                    // | || [B.4] PV_PB     ||
-      || omni_reg_table_source_is_valid((uint8_t)bad_raw)                                                            // | || [B.4] PV_PC     ||
+      || !omni_reg_table_source_is_fallback(OMNI_REG_TABLE_SRC_FALLBACK)                                             // | || [B.4] PV_P9     ||
+      || !omni_reg_table_source_has_config(OMNI_REG_TABLE_SRC_CONFIG_DATA)                                           // | || [B.4] PV_PA     ||
+      || !omni_reg_table_source_has_data(OMNI_REG_TABLE_SRC_CONFIG_DATA)                                             // | || [B.4] PV_PB     ||
+      || omni_reg_table_source_is_valid((omnicode_reg_table_source_t)bad_raw)                                        // | || [B.4] PV_PC     ||
       || !omni_registers_source_is_fallback(OMNI_REG_SRC_FALLBACK)                                                   // | || [B.4] PV_PD     ||
       || !omni_registers_source_has_config(OMNI_REG_SRC_CONFIG_DATA)                                                 // | || [B.4] PV_PE     ||
       || !omni_registers_source_has_data(OMNI_REG_SRC_CONFIG_DATA)                                                   // | || [B.4] PV_PF     ||
@@ -890,15 +890,16 @@ c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                    
               &b_fb, (omnicode_reg_bank_source_t)bad_raw, &b_out, &b_src)                                            // | || [B.4] PV_B2B    ||
           != OMNI_REG_BANK_ROLLBACK)                                                                                 // | || [B.4] PV_B2C    ||
       || (omni_reg_table_resolve_cfg_from(                                                                           // | || [B.4] PV_L1A    ||
-              &l_fb, (uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA, &l_out, &l_src)                                        // | || [B.4] PV_L1B    ||
-          != (int)OMNI_REG_TABLE_STATUS_AWAIT)                                                                       // | || [B.4] PV_L1C    ||
-      || (l_src != (uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                          // | || [B.4] PV_L1D    ||
+              &l_fb, OMNI_REG_TABLE_SRC_CONFIG_DATA, &l_out, &l_src)                                                 // | || [B.4] PV_L1B    ||
+          != OMNI_REG_TABLE_STATUS_AWAIT)                                                                            // | || [B.4] PV_L1C    ||
+      || (l_src != OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                                   // | || [B.4] PV_L1D    ||
       || (omni_reg_table_execute_from(                                                                               // | || [B.4] PV_L2A    ||
-              &l_fb, (uint8_t)OMNI_REG_TABLE_SRC_CONFIG, &tbl, &l_fc)                                                // | || [B.4] PV_L2B    ||
-          != (int)OMNI_REG_TABLE_STATUS_AWAIT)                                                                       // | || [B.4] PV_L2C    ||
+              &l_fb, OMNI_REG_TABLE_SRC_CONFIG, &tbl, &l_fc)                                                         // | || [B.4] PV_L2B    ||
+          != OMNI_REG_TABLE_STATUS_AWAIT)                                                                            // | || [B.4] PV_L2C    ||
       || (l_fc.config_source != (uint8_t)OMNI_REG_TABLE_SRC_CONFIG)                                                  // | || [B.4] PV_L2D    ||
-      || (omni_reg_table_resolve_cfg_from(&l_fb, (uint8_t)bad_raw, &l_out, &l_src)                                   // | || [B.4] PV_L3A    ||
-          != (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                    // | || [B.4] PV_L3B    ||
+      || (omni_reg_table_resolve_cfg_from(                                                                           // | || [B.4] PV_L3A    ||
+              &l_fb, (omnicode_reg_table_source_t)bad_raw, &l_out, &l_src)                                           // | || [B.4] PV_L3A2   ||
+          != OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                         // | || [B.4] PV_L3B    ||
       || (omni_registers_execute_from(                                                                               // | || [B.4] PV_H2A    ||
               &h_fb, OMNI_REG_SRC_CONFIG_DATA, &h_out, &h_src, &h_fc) != OMNI_REG_HUB_AWAIT)                         // | || [B.4] PV_H2B    ||
       || (h_src != OMNI_REG_SRC_CONFIG_DATA) || (h_fc.source != (uint8_t)OMNI_REG_SRC_CONFIG_DATA)                   // | || [B.4] PV_H2C    ||
@@ -908,25 +909,56 @@ c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                    
     return OMNI_CREG_ROLLBACK;                                                                                       // | || [B.4] PV_RF     ||
   }                                                                                                                  // | || [B.4] PV_EF     ||
   if ((omni_reg_table_fallback((omnicode_reg_table_t *)OMNI_NULL, &l_src)                                            // | || [B.4] HY_N1     ||
-       != (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                       // | || [B.4] HY_N2     ||
-      || (omni_reg_table_fallback(&tbl, &l_src) != (int)OMNI_REG_TABLE_STATUS_AWAIT)                                 // | || [B.4] HY_FB1    ||
-      || (l_src != (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK)                                                             // | || [B.4] HY_FB2    ||
-      || (omni_reg_table_eval_from(&tbl, (uint8_t)OMNI_REG_TABLE_SRC_DATA, &l_fb,                                    // | || [B.4] HY_E1A    ||
-              (uint8_t)OMNI_REG_TABLE_SRC_DATA, &comb_src) != (int)OMNI_REG_TABLE_STATUS_PROCEED)                    // | || [B.4] HY_E1B    ||
-      || (comb_src != (uint8_t)OMNI_REG_TABLE_SRC_DATA)                                                              // | || [B.4] HY_E1C    ||
-      || (omni_reg_table_eval_from(&tbl, (uint8_t)OMNI_REG_TABLE_SRC_FALLBACK, &l_fb,                                // | || [B.4] HY_E2A    ||
-              (uint8_t)OMNI_REG_TABLE_SRC_DATA, &comb_src) != (int)OMNI_REG_TABLE_STATUS_AWAIT)                      // | || [B.4] HY_E2B    ||
-      || (comb_src != (uint8_t)OMNI_REG_TABLE_SRC_DATA)                                                              // | || [B.4] HY_E2C    ||
-      || (omni_reg_table_eval_from(&tbl, (uint8_t)OMNI_REG_TABLE_SRC_DATA, &l_fb,                                    // | || [B.4] HY_E3A    ||
-              (uint8_t)OMNI_REG_TABLE_SRC_CONFIG, &comb_src) != (int)OMNI_REG_TABLE_STATUS_AWAIT)                    // | || [B.4] HY_E3B    ||
-      || (comb_src != (uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                       // | || [B.4] HY_E3C    ||
-      || (omni_reg_table_eval_from(&tbl, (uint8_t)bad_raw, &l_fb, (uint8_t)OMNI_REG_TABLE_SRC_DATA,                  // | || [B.4] HY_E4A    ||
-              &comb_src) != (int)OMNI_REG_TABLE_STATUS_ROLLBACK)                                                     // | || [B.4] HY_E4B    ||
-      || (comb_src != (uint8_t)OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                       // | || [B.4] HY_E4C    ||
-      || (omni_reg_table_eval_from(&tbl, (uint8_t)bad_raw, &l_psn, (uint8_t)OMNI_REG_TABLE_SRC_DATA,                 // | || [B.4] HY_E5A    ||
-              &comb_src) != (int)OMNI_REG_TABLE_STATUS_HALT)) {                                                      // | || [B.4] HY_E5B    ||
+       != OMNI_REG_TABLE_STATUS_ROLLBACK)                                                                            // | || [B.4] HY_N2     ||
+      || (omni_reg_table_fallback(&tbl, &l_src) != OMNI_REG_TABLE_STATUS_AWAIT)                                      // | || [B.4] HY_FB1    ||
+      || (l_src != OMNI_REG_TABLE_SRC_FALLBACK)                                                                      // | || [B.4] HY_FB2    ||
+      || (omni_reg_table_eval_from(&tbl, OMNI_REG_TABLE_SRC_DATA, &l_fb,                                             // | || [B.4] HY_E1A    ||
+              OMNI_REG_TABLE_SRC_DATA, &comb_src) != OMNI_REG_TABLE_STATUS_PROCEED)                                  // | || [B.4] HY_E1B    ||
+      || (comb_src != OMNI_REG_TABLE_SRC_DATA)                                                                       // | || [B.4] HY_E1C    ||
+      || (omni_reg_table_eval_from(&tbl, OMNI_REG_TABLE_SRC_FALLBACK, &l_fb,                                         // | || [B.4] HY_E2A    ||
+              OMNI_REG_TABLE_SRC_DATA, &comb_src) != OMNI_REG_TABLE_STATUS_AWAIT)                                    // | || [B.4] HY_E2B    ||
+      || (comb_src != OMNI_REG_TABLE_SRC_DATA)                                                                       // | || [B.4] HY_E2C    ||
+      || (omni_reg_table_eval_from(&tbl, OMNI_REG_TABLE_SRC_DATA, &l_fb,                                             // | || [B.4] HY_E3A    ||
+              OMNI_REG_TABLE_SRC_CONFIG, &comb_src) != OMNI_REG_TABLE_STATUS_AWAIT)                                  // | || [B.4] HY_E3B    ||
+      || (comb_src != OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                                // | || [B.4] HY_E3C    ||
+      || (omni_reg_table_eval_from(&tbl, (omnicode_reg_table_source_t)bad_raw, &l_fb,                                // | || [B.4] HY_E4A    ||
+              OMNI_REG_TABLE_SRC_DATA, &comb_src) != OMNI_REG_TABLE_STATUS_ROLLBACK)                                 // | || [B.4] HY_E4B    ||
+      || (comb_src != OMNI_REG_TABLE_SRC_CONFIG_DATA)                                                                // | || [B.4] HY_E4C    ||
+      || (omni_reg_table_eval_from(&tbl, (omnicode_reg_table_source_t)bad_raw, &l_psn,                               // | || [B.4] HY_E5A    ||
+              OMNI_REG_TABLE_SRC_DATA, &comb_src) != OMNI_REG_TABLE_STATUS_HALT)) {                                  // | || [B.4] HY_E5B    ||
     return OMNI_CREG_ROLLBACK;                                                                                       // | || [B.4] HY_RF     ||
   }                                                                                                                  // | || [B.4] HY_EF     ||
+  {                                                                                                                  // | || [B.4] PS_BLK    ||
+    const enum omnicode_registers_hub_status exp_s1 =                                                                // | || [B.4] PS_ES1    ||
+        (OMNI_REG_CFG_INJECTED > 0) ? OMNI_REG_HUB_AWAIT : OMNI_REG_HUB_PROCEED;                                     // | || [B.4] PS_ES2    ||
+    omnicode_reg_spec_t cny_sp;                                                                                      // | || [B.4] PS_CSP    ||
+    omni_zero_bytes(&cny_sp, sizeof(cny_sp));                                                                        // | || [B.4] PS_CZR    ||
+    cny_sp.index = (int8_t)OMNI_REG_IT;                                                                              // | || [B.4] PS_CID    ||
+    omni_set_reg_entry(                                                                                              // | || [B.4] PS_T1A    ||
+        &cny_sp, (int8_t)1, "BAD", "X+1", "bad", "bad",                                                              // | || [B.4] PS_T1B1   ||
+        (uint8_t)0U, "g", (int16_t)0, "a", "b", "c");                                                                // | || [B.4] PS_T1B    ||
+    omni_set_reg_entry(                                                                                              // | || [B.4] PS_T2A    ||
+        &cny_sp, (int8_t)1, "", "X+1", "bad", "bad",                                                                 // | || [B.4] PS_T2B1   ||
+        (uint8_t)0U, "g", (int16_t)0, "a", "b", "c");                                                                // | || [B.4] PS_T2B    ||
+    omni_set_reg_entry(                                                                                              // | || [B.4] PS_T3A    ||
+        &cny_sp, (int8_t)1, "++++", "X+1", "bad", "bad",                                                             // | || [B.4] PS_T3B1   ||
+        (uint8_t)0U, "g", (int16_t)0, "a", "b", "c");                                                                // | || [B.4] PS_T3B    ||
+    omni_set_reg_entry(                                                                                              // | || [B.4] PS_T4A    ||
+        &cny_sp, (int8_t)1, (const char *)OMNI_NULL, "X+1", "bad", "bad",                                            // | || [B.4] PS_T4B    ||
+        (uint8_t)0U, "g", (int16_t)0, "a", "b", "c");                                                                // | || [B.4] PS_T4C    ||
+    if ((cny_sp.index != (int8_t)OMNI_REG_IT)                                                                        // | || [B.4] PS_CK0    ||
+        || (omni_reg_types_protocol_status(&t_fb) != OMNI_REG_TYPES_PROCEED)                                         // | || [B.4] PS_CK1    ||
+        || (omni_reg_bank_protocol_status(&b_fb) != OMNI_REG_BANK_PROCEED)                                           // | || [B.4] PS_CK2    ||
+        || (omni_reg_table_protocol_status(&l_fb) != OMNI_REG_TABLE_STATUS_PROCEED)                                  // | || [B.4] PS_CK3    ||
+        || (omni_registers_protocol_status(&h_fb) != OMNI_REG_HUB_PROCEED)                                           // | || [B.4] PS_CK4    ||
+        || (omni_registers_hub_sec1_always_pass(true) != OMNI_REG_HUB_PROCEED)                                       // | || [B.4] PS_CK5    ||
+        || (omni_registers_hub_sec1_always_pass(false) != exp_s1)                                                    // | || [B.4] PS_CK6    ||
+        || (omni_reg_table_flight_card_from(&l_fb, OMNI_REG_TABLE_SRC_CONFIG, &l_fc)                                 // | || [B.4] PS_CK7A   ||
+            != OMNI_REG_TABLE_STATUS_AWAIT)                                                                          // | || [B.4] PS_CK7B   ||
+        || (l_fc.config_source != (uint8_t)OMNI_REG_TABLE_SRC_CONFIG)) {                                             // | || [B.4] PS_CK7C   ||
+      return OMNI_CREG_ROLLBACK;                                                                                     // | || [B.4] PS_RF     ||
+    }                                                                                                                // | || [B.4] PS_EF     ||
+  }                                                                                                                  // | || [B.4] END_PS    ||
   return OMNI_CREG_PROCEED;                                                                                        // ==| || [B.4] PV_OK     ||
 }                                                                                                                    // | || [B.4] END_PRV   ||
 /** @brief Section 4: Verify 208B/256B AlignedRegBank, scrub, table.h & hub triad gates. */                          // | || [B.4] DOC_S4    ||
@@ -1159,7 +1191,7 @@ OMNI_NODISCARD static inline int c_reg_triad_gate(enum omnicode_c_reg_verdict v)
   OMNI_THROW_IF(v == OMNI_CREG_HALT, (int)OMNI_CREG_HALT);                                                           // | || [A.3] TG_HALT   ||
   OMNI_THROW_IF(v == OMNI_CREG_ROLLBACK, (int)OMNI_CREG_ROLLBACK);                                                   // | || [A.3] TG_THROW  ||
   OMNI_CLEAR_IF(v == OMNI_CREG_PROCEED, (int)OMNI_CREG_PROCEED);                                                     // | || [A.3] TG_CLEAR  ||
-  return OMNI_CATCH_OR(v == OMNI_CREG_PROCEED, (int)OMNI_CREG_PROCEED, (int)OMNI_CREG_AWAIT);                      // ==| || [A.3] TG_CATCH  ||
+  return OMNI_CATCH_OR(v == OMNI_CREG_AWAIT, (int)OMNI_CREG_AWAIT, (int)OMNI_CREG_ROLLBACK);                       // ==| || [A.3] TG_CATCH  ||
 }                                                                                                                    // | || [A.3] END_TG    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR_MAP | Z=0 EMERGENCE ]-------------------------+ || [A.4] EMERGE    ||
@@ -1169,11 +1201,11 @@ OMNI_NODISCARD static inline int c_reg_triad_gate(enum omnicode_c_reg_verdict v)
 // || | T4_COND A.4: +1=PROCEED (Floor 3 clean) | 0=AWAIT (hold) | -1=ROLLBACK (0xF9) | NULL=HALT (0xF3 Z0 lock)        | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: 4-Signal Quad Mapping (0xF6 CLEAR / 0xF5 CATCH / 0xF4 THROW / 0xF3 TRIPWIRE) ]--------------------- | || [A.4.1] SIGNALS ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 RBK) | NULL:TRIPWIRE (0xF3 HALT)       | || [A.4] SIG_QUD   ||
-// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F3.*) ]-------------------------| || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=types+bank.h:O.4 | res=R20 | code=T0.F3.TYPES.ERR_DISARMED_Z0_LOCK_OR_VOID          | || [A.4] DAR_VFY   ||
-// || | DAR_MAP 2: sec=A.2 | target=table.h:B.2      | res=R10 | code=T0.F3.TABLE.ERR_DISARMED_Z0_LOCK_OR_VOID_TABLE    | || [A.4] DAR_VAL   ||
-// || | DAR_MAP 3: sec=A.3 | target=regs.h:O.3..A.2  | res=R15 | code=T0.F3.REGISTERS.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_ASR   ||
-// || | DAR_MAP 4: sec=A.4 | target=regs.h:dag_gate  | res=R5  | code=T0.F3.REGISTERS.ERR_INCOHERENT_STAGE_MASK         | || [A.4] DAR_EMR   ||
+// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (data/abi/error_codes/registers.toml T0.F3.*) ]------------- | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=types+bank.h:O.4 | res=R20 | code=T0.F3.TYPES.ERR_DISARMED_Z0_LOCK | 0xF3           | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=table.h:B.2      | res=R10 | code=T0.F3.TABLE.ERR_DISARMED_Z0_LOCK | 0xF3           | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 3: sec=A.3 | target=regs.h:O.3..A.2  | res=R15 | code=T0.F3.REGISTERS.ERR_FLOOR3_SEAL | 0xF3            | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 4: sec=A.4 | target=regs.h:dag_gate  | res=R5  | code=T0.F3.REGISTERS.ERR_INCOHERENT_MASK | 0xF9        | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes A.1..A.4 driver verification into a single VALID + SOUND Proof Sheet for Block 5.       | || [A.5] DOC_WHAT  ||

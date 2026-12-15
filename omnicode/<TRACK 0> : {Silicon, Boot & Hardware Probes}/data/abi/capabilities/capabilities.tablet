@@ -28,11 +28,11 @@
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: FLOOR 4A CAPABILITY DOMAINS, OPERATING ENVELOPES & LEAF INVARIANTS                                       | || [ROOM 1.2] INVAR||
 || | @system         OmniCode Track 0 Bedrock Floor 4A (Hardware Capabilities & Operating Envelope ABI, Limb 0x40)      | || [M.4] SYSTEM    ||
-|| | @role           Stone Schematic Twin for 6 Feature-Mask Domains, 4 Thermal Envelopes & Floor 4A Staged Leaves      | || [M.4] ROLE      ||
+|| | @role           Stone Schematic Twin for 6 Feature-Mask Domains, 4 Thermal Envelopes & Floor 4A Active Leaves      | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of capabilities.toml)                    | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
 || | @scale          6 domains (48 ISA bits in @-8, 48..63==0) + 4 envs + 64B @-7 bus + 5 Floor 4A headers              | || [M.5] SCALE     ||
-|| | @seams          pairs: ./capabilities.toml | out: include/bedrock/capabilities/{types,envelope,bus,probe,hub}.h    | || [M.6] SEAMS     ||
+|| | @seams          pairs: ./capabilities.toml | out: include/bedrock/capabilities/{types..capabilities}.h (5/5)       | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Option 4: @-8 whose/rights owns 48b CPU rights (48..63==0); HAL bus flags live via @-7 them/bus.| || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -63,7 +63,7 @@
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | id : omnicode.track0.data.abi.capabilities | name : bedrock_hardware_capabilities_abi                              | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | status : active_partial_3_of_5_leaves | interface_rev : Rev 5  | || [O.1] LAYER/VER ||
+|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | status : active_standard | interface_rev : Rev 5               | || [O.1] LAYER/VER ||
 || | passivity : pure_data_wx_safe | toml_pair : capabilities.toml | coordinate : 13% of Cycle 0 toward 1.0.0           | || [O.1] MODE      ||
 || | python_allowed : false | allow_global_egress : false | zero_exec_lines : true | O.2 Firewall Verified              | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -71,11 +71,12 @@
 || | ROOM 2.2: LIMB 0x40 BOUNDS, UPSTREAM MASKS, TRYTE5 TRAPS & POD FOOTPRINT                                           | || [O.3] HEADER    ||
 || | interface_rev : 5 | limb_bit : 0x40 | leaf_count : 4 | sub_hub_mask : 0x0F | coherent : [0x00,0x01,0x03,0x07,0x0F] | || [O.3] LIMB_MSK  ||
 || | upstream_masks : hub=FF/0F/07/07 | types_chs=0x05 | env/bus_chs=0x04 | leaf_snt=0x01 | domains=6 (48b; 48..63=0)   | || [O.3] UP_MASKS  ||
-|| | traps : BND=249 (0xF9) | PAR=251 (0xFB) | THRM=253 (0xFD) | WX=243 (0xF3) | NULL=255 (0xFF) | @-8 rgt @-7 bus      | || [O.3] TRAPS     ||
+|| | traps : BND=249 (0xF9) | PAR=251 (0xFB) | THRM=253 (0xFD) | WX=243 (0xF3) | NULL=255 (0xFF) | @-8/-7/-11/-12/-13   | || [O.3] TRAPS     ||
 || | reserves : ram=64/3072..16384MiB | vram=350..4096MiB | thermal_ceil=100% (clamp_hi=80%) | simd=[8,16,32,64]B       | || [O.3] RESERVES  ||
 || | vec_masks : dom0=0x34 | os_gate=0x100034 | shd32=0x100030 | shd16=0x100034 | scl=0x1000FF | all=0x0000FFFFFFFFFFFF | || [O.3] VEC_MSKS  ||
-|| | pod_bytes : t_cfg=8B | set=24B | env=8B | e_cfg=12B | bus=64B/12B/16B/120B | card=20B | bits=1,2,4,8->15           | || [O.4] POD_BITS  ||
+|| | pod_bytes : t_cfg=8B | set=24B | env=8B/12B | bus=64B/12B/120B | body=128B/12B/120B | card=20B | bits=1,2,4,8->15  | || [O.4] POD_BITS  ||
 || | hal_bus : surfs=7 (0x7F) | bits=16 (0xFFFF) | ptr_aln=8B | fn_rung=3/4 | pacer=100ms/3 | mode=0x0F/08              | || [O.4] HAL_BUS   ||
+|| | probe_abi : archs=7 | body=128B (8B aln) | csr_bind=0x03/0x1F | handoff=8B@+24 | up=bus:0x07/chs:0x08/reg:0x03     | || [O.4] PROBE_ABI ||
 || | env_fields : [tier_code, thermal_headroom_pct, thermal_floor_pct, simd_max_bytes, ram_reserve_mib, vram_reserve]   | || [O.4] ENV_FLDS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
@@ -90,7 +91,8 @@
 || | ROOM 3.0: FLOOR 4A HARDWARE CAPABILITY & THERMAL ENVELOPE TOPOLOGY                                                 | || [B.0] MAP       ||
 || |  - [B.1] [Square]   Capability Domains  : 6 8-bit bands (`0..47`, 48 ISA bits), bits `48..63` reserved zero.       | || [B.0] COG_1     ||
 || |  - [B.2] <Triangle> Operating Envelopes : 4 power/thermal tiers (`0..2` active + `255` fail-closed fault lock).    | || [B.0] COG_2     ||
-|| |  - [B.3] {Circle}   Floor 4A Leaf Map   : 5 Floor 4A headers (`0x01..0x0F`: `types+env+bus` live + 2 0:AWAIT).     | || [B.0] COG_3     ||
+|| |  - [B.3] {Circle}   Floor 4A Leaf Map   : 5 Floor 4A headers (`0x01..0x0F`: `types..probe` + `capabilities.h` 5/5).| || [B.0] COG_3     ||
+|| |  - [B.4] [Square]   ISA & Body Layout   : 7 `OMNI_ARCH_*` baseline profiles + `128B` `BodyCapabilities` offsets.   | || [B.0] COG_4     ||
 || |  +--------------------------------------------------------------------------------------------------------------+  | || [VIS] PIPE_TOP  ||
 || |  | Chassis -> [types 48b] -> [envelope Clamp] -> [bus @-7 64B] -> [probe Body+Reg] -> [capabilities 0x0F Hub]   |  | || [VIS] PIPELINE  ||
 || |  +--------------------------------------------------------------------------------------------------------------+  | || [VIS] PIPE_BOT  ||
@@ -115,19 +117,31 @@
 || |    2 | ENV_WORKSTATION_MAX    |  30 |  64 | 240 | 192000 | 128 | 0x0000000000000000 | 512b wide SIMD & burst on    | || [ENV 2]         ||
 || |  255 | ENV_THERMAL_FAULT_NULL |   0 |   0 |   0 |      0 |   0 | 0x0000FFFFFFFFFFFF | Fail-closed 0xF3/0xFF lock   | || [ENV 255]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: {Circle} FLOOR 4A CAPABILITIES LEAF TOPOLOGY (`0x0F`, 3 ACTIVE + 2 STAGED) | Z=0 CHAMBER ]----------------+ || [B.3] LEAVES    ||
+|| +---[ B.3: {Circle} FLOOR 4A CAPABILITIES LEAF TOPOLOGY (`0x0F`, 5/5 ACTIVE: 4 LEAVES + 1 HUB) | Z=0 CHAMBER ]-------+ || [B.3] LEAVES    ||
 || | ROOM 3.3: FLOOR 4A HEADER LEAVES & SUB-HUB (`0x0F`, LIMB `0x40`)                                                   | || [B.3] HEADER    ||
 || | IDX | NAME         | MASK | HEADER                                        | STATUS          | ROLE                 | || [HDR]           ||
 || +-----+--------------+------+-----------------------------------------------+-----------------+----------------------+ || [DIV]           ||
 || |   0 | types        | 0x01 | include/bedrock/capabilities/types.h          | active_standard | 48b ISA & 24B CapSet | || [LF 0]          ||
 || |   1 | envelope     | 0x02 | include/bedrock/capabilities/envelope.h       | active_standard | Thermal/power clamp  | || [LF 1]          ||
 || |   2 | bus          | 0x04 | include/bedrock/capabilities/bus.h            | active_standard | @-7 64B HAL bus POD  | || [LF 2]          ||
-|| |   3 | probe        | 0x08 | include/bedrock/capabilities/probe.h          | staged_0_await  | ISA/Body/Reg binder  | || [LF 3]          ||
-|| |   4 | capabilities | 0x0F | include/bedrock/capabilities/capabilities.h   | staged_0_await  | Floor 4A 0x0F hub    | || [HUB 4]         ||
+|| |   3 | probe        | 0x08 | include/bedrock/capabilities/probe.h          | active_standard | ISA/Body/Reg binder  | || [LF 3]          ||
+|| |   4 | capabilities | 0x0F | include/bedrock/capabilities/capabilities.h   | active_standard | Floor 4A 0x0F hub    | || [HUB 4]         ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.4: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : For Everyday Builders: Shows every hardware skill band, safe heat tier, and Floor 4A header on the board.        : || [B.4] HUMAN     ||
-||   : For Systems Architects: Floor 4A catalog (`domains=6`, `envelopes=4`, `leaves=5`) paired 1:1 with .toml twin.    : || [B.4] ENGINE    ||
+|| +---[ B.4: [Square] MULTI-ISA BASELINES & 128B BODY CAPABILITIES LAYOUT (`probe.h`) | Z=0 CHAMBER ]------------------+ || [B.4] PROBE_ABI ||
+|| | ROOM 3.4: 7 OMNI_ARCH_* BASELINES & 128B omnicode_body_capabilities_t LAYOUT (8B ALIGN, ZERO PADDING)              | || [B.4] HEADER    ||
+|| | ID | ARCH_NAME         | PTR | SMD | TIER | OSV | CL  | BASELINE_MASK48    | BODY_128B OFFSETS                     | || [HDR]           ||
+|| +----+-------------------+-----+-----+------+-----+-----+--------------------+---------------------------------------+ || [DIV]           ||
+|| |  0 | OMNI_ARCH_UNKNOWN |  32 |   8 |    0 |   0 |  32 | 0x0000010140000000 | +0..63   : bus (64B HalBusDesc)       | || [ARCH 0]        ||
+|| |  1 | OMNI_ARCH_X86_64  |  64 |  16 |    1 |   1 |  64 | 0x0000030171001141 | +64..87  : caps (24B CapSet)          | || [ARCH 1]        ||
+|| |  2 | OMNI_ARCH_AARCH64 |  64 |  16 |    1 |   1 |  64 | 0x0000030159001141 | +88..95  : handoff_cap_word64 (8B)    | || [ARCH 2]        ||
+|| |  3 | OMNI_ARCH_RISCV64 |  64 |   8 |    1 |   0 |  64 | 0x000001014D000100 | +96..107 : chassis (12B Probe)        | || [ARCH 3]        ||
+|| |  4 | OMNI_ARCH_X86_32  |  32 |   8 |    0 |   0 |  64 | 0x0000010171001100 | +108..115: envelope (8B Env)          | || [ARCH 4]        ||
+|| |  5 | OMNI_ARCH_ARM32   |  32 |   8 |    0 |   0 |  32 | 0x0000010159001100 | +116..123: rev(2)+tier/isa/osv/csr/t4 | || [ARCH 5]        ||
+|| |  6 | OMNI_ARCH_RISCV32 |  32 |   8 |    0 |   0 |  32 | 0x000001014D000100 | +124..127: reserved_pad[4] (128B tot) | || [ARCH 6]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.5: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Shows every hardware skill band, safe heat tier, ISA floor & Floor 4A header on board.    : || [B.5] HUMAN     ||
+||   : For Systems Architects: Floor 4A catalog (`domains=6`, `envelopes=4`, `archs=7`, `leaves=5`) 1:1 with .toml.     : || [B.5] ENGINE    ||
 ||   : @body_contract archetype=data_contract | domains=6 | envelopes=4 | leaves=5 | no_leak=true                       : || [BODY CONTRACT] ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
@@ -141,14 +155,14 @@
 || | Index : [A.1] [VERIFY] Calipers | [A.2] [VALIDATE] [ASSERT] [EMERGE] Parity & T4 | [A.3] [PROOF] Audit Contract    | || [A.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : domains=6 | bits=48 | envs=4 | header_entries=5 (3 active) | limb=0x40 | sub_hub=0x0F   | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : domains=6 | bits=48 | envs=4 | header_entries=5 (5 active) | limb=0x40 | sub_hub=0x0F   | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | reserved_48_63_zero=true        | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : active_3_staged_2=true | up=FF/0F/07/07 | policy_in_cfg=true | zero_ext_deps=true       | || [S.3] CALIPER   ||
+|| | [S.3] Invariants  (S.3)  : active_5_staged_0=true | up=FF/0F/07/07 | policy_in_cfg=true | zero_ext_deps=true       | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
 || +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
 || | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | floor4a_below_floor5=true | T4 Catch/Throw/Trip=active  | || [S.4] PARITY    ||
 || | Verify Cmd : omnicheck tablet -v data/abi/capabilities/capabilities.tablet | seal --verify | track --no-tools      | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 6 domains ok | await : 0:AWAIT -> Pass-2 .h hold | rollback : -1:ROLLBACK | halt : NULL    | || [A.2] TRIPWIRES ||
+|| | proceed : +1:PROCEED -> 6 domains ok | await : 0:AWAIT -> bedrock Pass-2 | rollback : -1:ROLLBACK | halt : NULL    | || [A.2] TRIPWIRES ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
 ||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
@@ -161,7 +175,7 @@
 || +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
 || | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
 || | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
-|| | C.1: proceed  : +1:PROCEED -> 6 domains (48b) & 4 envs exact | await : 0:AWAIT -> 2 staged Floor 4A headers rest 0B| || [POS +1/0]      ||
+|| | C.1: proceed  : +1:PROCEED -> 6 domains (48b) & 4 envs exact | await : 0:AWAIT -> Floor 4A 5/5 waits Pass-2 mount  | || [POS +1/0]      ||
 || | C.1: rollback : -1:ROLLBACK -> bit-band or tier overlap     | halt  : NULL:HALT -> bad seal or thermal bypass lock | || [POS -1/NULL]   ||
 || | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : capabilities.toml | status : TRACK_0_DATA_CAPABILITIES_SEALED  | || [C.1] STATE     ||
 || | C.1: Baton    | downstream_consumers : [track_0:capabilities, track_0:readers, track_0:playtest, track_7:omnicheck]| || [C.1] BATON=4   ||

@@ -1091,6 +1091,35 @@ omni_trit_rung_table_validate(const omnicode_trit_rung_table_t *tbl) OMNI_NOEXCE
   }                                                                                                                  // | || [B.3.1] RTV_EAW ||
   return OMNI_TRIT_TYPES_PROCEED;                                                                                  // ==| || [B.3.1] RTV_RET ||
 }                                                                                                                    // | || [B.3.1] END_RTV ||
+/** @brief Evaluate hydrated rung table with policy cfg & compose 2-bit provenance (tbl | cfg). */                   // | || [B.3.1] DOC_REF ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_rung_table_eval_from(                         // | || [B.3.1] FN_REF1 ||
+    const omnicode_trit_rung_table_t *tbl,                                                                           // | || [B.3.1] FN_REF2 ||
+    const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [B.3.1] FN_REF3 ||
+    omnicode_trit_types_source_t caller_src,                                                                         // | || [B.3.1] FN_REF4 ||
+    omnicode_trit_types_source_t *OMNI_RESTRICT out_combined_src                                                     // | || [B.3.1] FN_REF5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_REF6 ||
+  omnicode_trit_types_cfg_t res_cfg = OMNI_TRIT_TYPES_DEFAULT_CFG;                                                   // | || [B.3.1] REF_CFG ||
+  omnicode_trit_types_source_t chk_src = OMNI_TRIT_TYPES_SRC_FALLBACK;                                               // | || [B.3.1] REF_SRC ||
+  const enum omnicode_trit_types_status cfg_st =                                                                     // | || [B.3.1] REF_CS1 ||
+      omni_trit_types_resolve_cfg_from(cfg, caller_src, &res_cfg, &chk_src);                                         // | || [B.3.1] REF_CS2 ||
+  const enum omnicode_trit_types_status tbl_st = omni_trit_rung_table_validate(tbl);                                 // | || [B.3.1] REF_TS  ||
+  omnicode_trit_types_source_t tbl_src;                                                                              // | || [B.3.1] REF_TSR ||
+  omnicode_trit_types_source_t comb_src;                                                                             // | || [B.3.1] REF_CSR ||
+  enum omnicode_trit_types_status st;                                                                                // | || [B.3.1] REF_ST  ||
+  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.3.1] REF_H1  ||
+      (cfg_st != OMNI_TRIT_TYPES_HALT) && (tbl_st != OMNI_TRIT_TYPES_HALT), OMNI_TRIT_TYPES_HALT);                   // | || [B.3.1] REF_H2  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.3.1] REF_R1  ||
+      (cfg_st < OMNI_TRIT_TYPES_AWAIT) || (tbl_st < OMNI_TRIT_TYPES_AWAIT),                                          // | || [B.3.1] REF_R2  ||
+      OMNI_TRIT_TYPES_ROLLBACK);                                                                                     // | || [B.3.1] REF_R3  ||
+  tbl_src = (omnicode_trit_types_source_t)tbl->source;                                                               // | || [B.3.1] REF_GTS ||
+  comb_src = (omnicode_trit_types_source_t)((unsigned int)tbl_src | (unsigned int)chk_src);                          // | || [B.3.1] REF_OR  ||
+  st = omni_trit_types_t4_meet(cfg_st, tbl_st);                                                                      // | || [B.3.1] REF_MT  ||
+  if (omni_trit_types_source_is_fallback(tbl_src) || omni_trit_types_source_has_config(comb_src)) {                  // | || [B.3.1] REF_AW1 ||
+    st = omni_trit_types_t4_meet(st, OMNI_TRIT_TYPES_AWAIT);                                                         // | || [B.3.1] REF_AW2 ||
+  }                                                                                                                  // | || [B.3.1] REF_EAW ||
+  if (out_combined_src != OMNI_NULL) { *out_combined_src = comb_src; }                                               // | || [B.3.1] REF_WSR ||
+  return st;                                                                                                       // ==| || [B.3.1] REF_RET ||
+}                                                                                                                    // | || [B.3.1] END_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
@@ -1112,7 +1141,7 @@ omni_trit_rung_table_validate(const omnicode_trit_rung_table_t *tbl) OMNI_NOEXCE
 // || | - [A.1]    [VERIFY]   Always Pass  : 9 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over 0xFF & 0x01.      | || [A.0] STEP_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail   : Non-destructive fault inversion, Null-Sink Dominance & DualRail2..64 checks| || [A.0] STEP_2    ||
 // || | - [A.3]    [TRIAD]    Live Gate    : 1 OMNI_TRIPWIRE + 1x triad_gate_core_ + legacy wire triad_gate().          | || [A.0] STEP_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4..128b lane ladder, t4_meet & DAR_MAP (EC_55..EC_56).   | || [A.0] STEP_4    ||
+// || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4..128b ladder, t4_meet & DAR_MAP (0x0281..0x0286).      | || [A.0] STEP_4    ||
 // || | - [A.5]    [PROOF]    Proof Sheet  : Pure macro_from_ground(), live macro_clarity(), audit_verdict & VALID/SND. | || [A.0] STEP_5    ||
 // || | - [A.6]    [WHY]      WHY/Contract : Z=-1 dual WHY & 22-key @audit_contract (domain=trit, static_asserts=10).   | || [A.0] STEP_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1389,7 +1418,7 @@ OMNI_NODISCARD static inline int omni_trit_types_triad_gate(uint8_t raw) OMNI_NO
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence Sweep & DAR Map | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Sweeps 4..128b lane classification, width.h round-trips, popcount & DAR error-card pointers.        | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 0 feeds codec.h, arith.h, trit.h & registers/ cleanly without 2x self-audit cost.     | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes.toml EC_55..EC_56.        | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs edge_probe() on stack; A.4.2 maps every section to error_codes/trit.toml 0x0281..0x0286. | || [A.4] DOC_HOW   ||
 // || | T4_COND: +1:PROCEED 6 lanes & gates ok | 0:AWAIT subword off | -1:ROLLBACK bad lane | NULL:HALT emergence drift.| || [A.4] T4_COND   ||
 // || | ---[ A.4.1: One-Layer-Up DualRail2..64 Lane Manifold & Gate Emergence Probe ]---------------------------------- | || [A.4.1] PROBE   ||
 /** @brief Section 4 1-layer-up emergence sweep across 4..128b lanes, Tryte5 traps & core gates. */                  // | || [A.4.1] DOC_EP  ||
@@ -1561,7 +1590,7 @@ omni_trit_types_audit_verdict(const omnicode_trit_types_cfg_t *cfg) OMNI_NOEXCEP
 // ||   : For Everyday Builders: Sweeps wire colors (00/01/10/11), all six word sizes (4b..128b), and fault stops so    : || [A.6] HUMAN     ||
 // ||   :   no corrupt signal sneaks past Leaf 0 into codec.h, arith.h, or register math.                               : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Live Leaf 0 [TRIT] 4x4 state-machine bench pinning 9 static asserts,    : || [A.6] ENGINE    ||
-// ||   :   1 compile-time OMNI_TRIPWIRE, 1x sec2 core, Macro CPI- clarity & DAR_MAP error pointers (EC_55..EC_56).     : || [A.6] ENGINE+   ||
+// ||   :   1 compile-time OMNI_TRIPWIRE, 1x sec2 core, Macro CPI- clarity & DAR_MAP pointers (0x0281..0x0286).         : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=trit | subsystems=3 | archetype=c_header_abi                          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||

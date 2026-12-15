@@ -634,19 +634,12 @@ OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_eval_byte_val
  */                                                                                                                  // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_codes_status                                                              // | || [B.3.1] RET_EVL ||
 omni_codes_eval_byte(uint8_t byte_val, const omnicode_codes_cfg_t *cfg) OMNI_NOEXCEPT {                              // | || [B.3.1] FN_EVL  ||
-  if (cfg != OMNI_NULL) {                                                                                            // | || [B.3.1] CFG_NN  ||
-    const enum omnicode_codes_status c_st = omni_codes_validate_cfg(cfg);                                            // | || [B.3.1] VAL_CF  ||
-    OMNI_TRIPWIRE_GATE(c_st != OMNI_CODES_HALT, OMNI_CODES_HALT);                                                    // | || [B.3.1] CF_HLT  ||
-    OMNI_THROW_IF(c_st == OMNI_CODES_ROLLBACK, OMNI_CODES_ROLLBACK);                                                 // | || [B.3.1] CF_RBK  ||
-    return omni_codes_eval_byte_valid_(byte_val, cfg);                                                               // | || [B.3.1] EV_CFG  ||
-  }                                                                                                                  // | || [B.3.1] END_NN  ||
-  {                                                                                                                  // | || [B.3.1] DEF_BLK ||
-    const omnicode_codes_cfg_t def_cfg = OMNI_CODES_DEFAULT_CFG;                                                     // | || [B.3.1] DEF_CF  ||
-    const enum omnicode_codes_status d_st = omni_codes_validate_cfg(&def_cfg);                                       // | || [B.3.1] VAL_DF  ||
-    OMNI_TRIPWIRE_GATE(d_st != OMNI_CODES_HALT, OMNI_CODES_HALT);                                                    // | || [B.3.1] DF_HLT  ||
-    OMNI_THROW_IF(d_st == OMNI_CODES_ROLLBACK, OMNI_CODES_ROLLBACK);                                                 // | || [B.3.1] DF_RBK  ||
-    return omni_codes_eval_byte_valid_(byte_val, &def_cfg);                                                        // ==| || [B.3.1] EV_DEF  ||
-  }                                                                                                                  // | || [B.3.1] END_DEF ||
+  const omnicode_codes_cfg_t def_cfg = OMNI_CODES_DEFAULT_CFG;                                                       // | || [B.3.1] DEF_CF  ||
+  const omnicode_codes_cfg_t *const act = (cfg != OMNI_NULL) ? cfg : &def_cfg;                                       // | || [B.3.1] ACT_CF  ||
+  const enum omnicode_codes_status c_st = omni_codes_validate_cfg(act);                                              // | || [B.3.1] VAL_CF  ||
+  OMNI_TRIPWIRE_GATE(c_st != OMNI_CODES_HALT, OMNI_CODES_HALT);                                                      // | || [B.3.1] CF_HLT  ||
+  OMNI_THROW_IF(c_st == OMNI_CODES_ROLLBACK, OMNI_CODES_ROLLBACK);                                                   // | || [B.3.1] CF_RBK  ||
+  return omni_codes_eval_byte_valid_(byte_val, act);                                                               // ==| || [B.3.1] EV_CFG  ||
 }                                                                                                                    // | || [B.3.1] END_EVL ||
 /** @brief Evaluate pure quad-state T4 codes status (+1/0/-1/-2) over optional policy cfg card. */                   // | || [B.3.1] DOC_PRO ||
 OMNI_NODISCARD static inline enum omnicode_codes_status                                                              // | || [B.3.1] RET_PRO ||

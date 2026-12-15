@@ -644,7 +644,6 @@ OMNI_NODISCARD static inline enum omnicode_bytes_status omni_bytes_resolve_cfg_f
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FNF_BDY ||
   const omnicode_bytes_cfg_t def_cfg = OMNI_BYTES_DEFAULT_CFG;                                                       // | || [B.2.2] DEF_CFG ||
   const bool injected = (OMNI_BYTES_CFG_INJECTED > 0);                                                               // | || [B.2.2] INJ_FLG ||
-  const unsigned int act_m = (unsigned int)OMNI_BYTES_DEF_MODE;                                                      // | || [B.2.2] ACT_M   ||
   const unsigned int full_m = (unsigned int)OMNI_BYTES_MODE_ALL;                                                     // | || [B.2.2] FULL_M  ||
   enum omnicode_bytes_status v_st;                                                                                   // | || [B.2.2] VAR_VST ||
   omnicode_bytes_source_t eff_src;                                                                                   // | || [B.2.2] EFF_SRC ||
@@ -666,7 +665,7 @@ OMNI_NODISCARD static inline enum omnicode_bytes_status omni_bytes_resolve_cfg_f
   OMNI_TRIPWIRE_GATE(v_st != OMNI_BYTES_HALT, OMNI_BYTES_HALT);                                                      // | || [B.2.2] VAL_HLT ||
   OMNI_THROW_IF(v_st != OMNI_BYTES_PROCEED, v_st);                                                                   // | || [B.2.2] VAL_THW ||
   req_m = (unsigned int)raw_cfg->mode_mask;                                                                          // | || [B.2.2] GET_RM  ||
-  OMNI_THROW_IF((req_m & (~act_m)) != 0U, OMNI_BYTES_ROLLBACK);                                                      // | || [B.2.2] OVR_M   ||
+  OMNI_THROW_IF(req_m > full_m, OMNI_BYTES_ROLLBACK);                                                                // | || [B.2.2] OVR_M   ||
   eff_src = omni_bytes_source_is_fallback(caller_src) ? OMNI_BYTES_SRC_DATA : caller_src;                            // | || [B.2.2] NRM_SRC ||
   *out_cfg = *raw_cfg;                                                                                               // | || [B.2.2] WRT_CFG ||
   if (out_src != OMNI_NULL) {                                                                                        // | || [B.2.2] SRC_IF  ||

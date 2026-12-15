@@ -526,33 +526,33 @@ OMNI_NODISCARD static inline bool omni_aligned_regbank_write(                   
   }                                                                                                                  // | || [B.1.2] AW_ENL  ||
   return omni_regbank_write(&abank->bank, index, value);                                                           // ==| || [B.1.2] AW_DLG  ||
 }                                                                                                                    // | || [B.1.2] END_AW  ||
+/** @brief Internal cacheline-tier classifier (32->0, 64->1, 128->2, else 3) for bank LUTs. */                       // | || [B.1.2] DOC_CSL ||
+OMNI_NODISCARD static inline uint8_t                                                                                 // | || [B.1.2] RET_CSL ||
+omni_regbank_cacheline_slot_(uint16_t cacheline_bytes) OMNI_NOEXCEPT {                                               // | || [B.1.2] FN_CSL  ||
+  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_MIN_BYTES) { return (uint8_t)0U; }                             // | || [B.1.2] CS_32   ||
+  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_IDEAL_BYTES) { return (uint8_t)1U; }                           // | || [B.1.2] CS_64   ||
+  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_MAX_BYTES) { return (uint8_t)2U; }                             // | || [B.1.2] CS_128  ||
+  return (uint8_t)3U;                                                                                              // ==| || [B.1.2] CS_BAD  ||
+}                                                                                                                    // | || [B.1.2] END_CSL ||
 /** @brief Return cache-aligned byte stride (224 @ 32B, 256 @ 64/128B, else 0) matching Rust. */                     // | || [B.1.2] DOC_ST  ||
 OMNI_NODISCARD static inline uint16_t omni_regbank_aligned_stride(                                                   // | || [B.1.2] FN_ST1  ||
     uint16_t cacheline_bytes                                                                                         // | || [B.1.2] FN_ST2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_ST3  ||
-  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_MIN_BYTES) {                                                   // | || [B.1.2] ST_32   ||
-    return (uint16_t)OMNI_REG_BANK_STRIDE_MIN_BYTES;                                                                 // | || [B.1.2] ST_R224 ||
-  }                                                                                                                  // | || [B.1.2] ST_E32  ||
-  if ((cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_IDEAL_BYTES)                                                  // | || [B.1.2] ST_64   ||
-      || (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_MAX_BYTES)) {                                              // | || [B.1.2] ST_128  ||
-    return (uint16_t)OMNI_REG_BANK_STRIDE_IDEAL_BYTES;                                                               // | || [B.1.2] ST_R256 ||
-  }                                                                                                                  // | || [B.1.2] ST_E64  ||
-  return (uint16_t)0U;                                                                                             // ==| || [B.1.2] ST_R0   ||
+  static const uint16_t k_strides[3] = {(uint16_t)OMNI_REG_BANK_STRIDE_MIN_BYTES,                                    // | || [B.1.2] ST_LT0  ||
+      (uint16_t)OMNI_REG_BANK_STRIDE_IDEAL_BYTES, (uint16_t)OMNI_REG_BANK_STRIDE_IDEAL_BYTES};                       // | || [B.1.2] ST_LT1  ||
+  const uint8_t slot = omni_regbank_cacheline_slot_(cacheline_bytes);                                                // | || [B.1.2] ST_SL   ||
+  if (slot >= (uint8_t)3U) { return (uint16_t)0U; }                                                                  // | || [B.1.2] ST_R0   ||
+  return k_strides[omni_index_nospec((size_t)slot, (size_t)3U)];                                                   // ==| || [B.1.2] ST_RET  ||
 }                                                                                                                    // | || [B.1.2] END_ST  ||
 /** @brief Return cacheline count spanning 208B RegBank (7 @ 32B, 4 @ 64B, 2 @ 128B, else 0). */                     // | || [B.1.2] DOC_CL  ||
 OMNI_NODISCARD static inline uint8_t omni_regbank_cacheline_count(                                                   // | || [B.1.2] FN_CL1  ||
     uint16_t cacheline_bytes                                                                                         // | || [B.1.2] FN_CL2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_CL3  ||
-  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_MIN_BYTES) {                                                   // | || [B.1.2] CL_32   ||
-    return (uint8_t)OMNI_REG_BANK_CACHELINES_MIN;                                                                    // | || [B.1.2] CL_R7   ||
-  }                                                                                                                  // | || [B.1.2] CL_E32  ||
-  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_IDEAL_BYTES) {                                                 // | || [B.1.2] CL_64   ||
-    return (uint8_t)OMNI_REG_BANK_CACHELINES_IDEAL;                                                                  // | || [B.1.2] CL_R4   ||
-  }                                                                                                                  // | || [B.1.2] CL_E64  ||
-  if (cacheline_bytes == (uint16_t)OMNI_REG_CACHELINE_MAX_BYTES) {                                                   // | || [B.1.2] CL_128  ||
-    return (uint8_t)OMNI_REG_BANK_CACHELINES_MAX;                                                                    // | || [B.1.2] CL_R2   ||
-  }                                                                                                                  // | || [B.1.2] CL_E128 ||
-  return (uint8_t)0U;                                                                                              // ==| || [B.1.2] CL_R0   ||
+  static const uint8_t k_lines[3] = {(uint8_t)OMNI_REG_BANK_CACHELINES_MIN,                                          // | || [B.1.2] CL_LT0  ||
+      (uint8_t)OMNI_REG_BANK_CACHELINES_IDEAL, (uint8_t)OMNI_REG_BANK_CACHELINES_MAX};                               // | || [B.1.2] CL_LT1  ||
+  const uint8_t slot = omni_regbank_cacheline_slot_(cacheline_bytes);                                                // | || [B.1.2] CL_SL   ||
+  if (slot >= (uint8_t)3U) { return (uint8_t)0U; }                                                                   // | || [B.1.2] CL_R0   ||
+  return k_lines[omni_index_nospec((size_t)slot, (size_t)3U)];                                                     // ==| || [B.1.2] CL_RET  ||
 }                                                                                                                    // | || [B.1.2] END_CL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Policy Validator/Resolver & Privilege / Option-4 Checked Write Gate | Z=0 POLICY ]----------+ || [B.2] POLICY    ||
@@ -631,7 +631,6 @@ OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_reg_bank_resolve
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_BODY ||
   const omnicode_reg_bank_cfg_t def_cfg = OMNI_REG_BANK_DEFAULT_CFG;                                                 // | || [B.2.1] DEF_CFG ||
   const bool injected = (OMNI_REG_BANK_CFG_INJECTED > 0);                                                            // | || [B.2.1] INJ_FLG ||
-  const unsigned int act_m = (unsigned int)OMNI_REG_BANK_DEF_MODE_MASK;                                              // | || [B.2.1] ACT_M   ||
   const unsigned int full_m = (unsigned int)OMNI_REG_BANK_MODE_ALL;                                                  // | || [B.2.1] FULL_M  ||
   enum omnicode_reg_bank_status v_st;                                                                                // | || [B.2.1] VAR_VST ||
   unsigned int req_m;                                                                                                // | || [B.2.1] VAR_RM  ||
@@ -652,7 +651,7 @@ OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_reg_bank_resolve
   OMNI_TRIPWIRE_GATE(v_st != OMNI_REG_BANK_HALT, OMNI_REG_BANK_HALT);                                                // | || [B.2.1] VAL_HLT ||
   OMNI_THROW_IF(v_st < OMNI_REG_BANK_AWAIT, v_st);                                                                   // | || [B.2.1] VAL_THW ||
   req_m = (unsigned int)raw_cfg->mode_mask;                                                                          // | || [B.2.1] GET_RM  ||
-  OMNI_THROW_IF((req_m & (~act_m)) != 0U, OMNI_REG_BANK_ROLLBACK);                                                   // | || [B.2.1] OVR_M   ||
+  OMNI_THROW_IF(req_m > full_m, OMNI_REG_BANK_ROLLBACK);                                                             // | || [B.2.1] OVR_M   ||
   {                                                                                                                  // | || [B.2.1] EFF_OPN ||
     const omnicode_reg_bank_source_t eff_src = OMNI_CATCH_OR(                                                        // | || [B.2.1] EFF_S1  ||
         caller_src == OMNI_REG_BANK_SRC_FALLBACK, OMNI_REG_BANK_SRC_DATA, caller_src);                               // | || [B.2.1] EFF_S2  ||
@@ -931,7 +930,7 @@ omni_reg_bank_protocol_status(const omnicode_reg_bank_cfg_t *raw_cfg) OMNI_NOEXC
 // || | - [A.1]    [VERIFY]   : 11 OMNI_STATIC_ASSERT pins (208B/256B, align 64, 9984 6T, 0x03 baton) + sec1_always.    | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] : sec2_never_fail() (Null-Sink, Z0, guest RO, Opt4, atomic pair128, DR32) + self_audit.   | || [A.0] ITEM_2    ||
 // || | - [A.3]    [ASSERT]   : OMNI_TRIPWIRE + 1x triad_gate_core_ + cfg_triad_gate & preserved bank_triad_gate.       | || [A.0] ITEM_3    ||
-// || | - [A.4]    [EMERGE]   : edge_probe() (strides, clean pair128/DR32, 4-state gate) + DAR_MAP 1..4 (EC_65..EC_66). | || [A.0] ITEM_4    ||
+// || | - [A.4]    [EMERGE]   : edge_probe() (strides, clean pair128/DR32, 4-state gate) + DAR_MAP (0x0307..0x030E).    | || [A.0] ITEM_4    ||
 // || | - [A.5]    [PROOF]    : Twin-Rail si<->cpi, upstreams_ready_ (types 0x01), macro_clarity, audit_verdict & Sheet.| || [A.0] ITEM_5    ||
 // || | - [A.6]    [WHY]      : Dual-Audience WHY & @audit_contract (static_asserts=12) yielding across AUDIT->CLOSING. | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -1206,7 +1205,7 @@ OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_reg_bank_triad_g
   if (out_cfg != OMNI_NULL) { *out_cfg = local_cfg; }                                                                // | || [A.3.1] TGC_WCF ||
   if (out_src != OMNI_NULL) { *out_src = local_src; }                                                                // | || [A.3.1] TGC_WSR ||
   OMNI_CLEAR_IF(res_st == OMNI_REG_BANK_PROCEED, OMNI_REG_BANK_PROCEED);                                             // | || [A.3.1] TGC_CLR ||
-  return OMNI_CATCH_OR(res_st == OMNI_REG_BANK_PROCEED, OMNI_REG_BANK_PROCEED, OMNI_REG_BANK_AWAIT);               // ==| || [A.3.1] TGC_RET ||
+  return OMNI_REG_BANK_AWAIT;                                                                                      // ==| || [A.3.1] TGC_RET ||
 }                                                                                                                    // | || [A.3.1] END_TGC ||
 /** @brief Evaluate optional Leaf 1 bank policy POD through 4-Signal Quad (+1/0/-1/-2). */                           // | || [A.3.1] DOC_CTG ||
 OMNI_NODISCARD static inline enum omnicode_reg_bank_status                                                           // | || [A.3.1] RET_CTG ||
@@ -1230,7 +1229,7 @@ OMNI_NODISCARD static inline int omni_reg_bank_triad_gate(                      
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Edge Probe & DAR_MAP | Z=0 EMERGENCE ]----------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Probes 224/256B strides, 7/4/2 cachelines, clean pair128/DualRail32 & 4-state gate + DAR_MAP 1..4.  | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms Leaf 1 storage feeds table.h, registers.h & Rust bank.rs parity with zero edge drift.      | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - Runs stack-only omni_reg_bank_edge_probe() & links EC_65..EC_66 across A.1..A.4 cleanly.            | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - Runs stack-only omni_reg_bank_edge_probe() & links registers.toml 0x0307..0x030E across A.1..A.4.   | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (edge probes clear) | 0=AWAIT (narrowed) | -1=ROLLBACK (0xF9) | NULL=HALT (0xF3)        | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: One-Layer-Up Stride, Pair128, DualRail32 & 4-State Gate Emergence Probe ]-------------------------- | || [A.4.1] EDGE    ||
 /** @brief Section 4 emergence probe checking strides, pair128, DualRail32 & 4-state triad gate. */                  // | || [A.4.1] DOC_EP  ||
@@ -1411,7 +1410,7 @@ omni_reg_bank_audit_verdict(const omnicode_reg_bank_cfg_t *cfg) OMNI_NOEXCEPT { 
 // ||   : For Everyday Builders: Verifies all 26 register pockets pack cleanly into 208B (and 256B aligned), slot 0     : || [A.6] HUMAN     ||
 // ||   :   stays clean zero, guest CSR writes bounce safely, and dirty Option 4 / DualRail words never corrupt RAM.    : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Freestanding Leaf 1 DAR cell locking 11 static pins, 1 tripwire,        : || [A.6] ENGINE    ||
-// ||   :   1x triad_gate_core_, Leaf 0 upstream readiness (0x01), Twin-Rail arbiter & DAR_MAP (EC_65..EC_66).          : || [A.6] ENGINE+   ||
+// ||   :   1x triad_gate_core_, Leaf 0 upstream readiness (0x01), Twin-Rail arbiter & DAR_MAP (0x0307..0x030E).        : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=registers | subsystems=3 | archetype=c_header_abi                     : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=12 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | signal_quad=true | t4_tripwires=true | t4_conditions=true                : || [A.6] CONTR_3   ||

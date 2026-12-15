@@ -512,9 +512,10 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_band_sp
       {(uint8_t)OMNI_BAND_NULL_ANCHOR, (uint8_t)OMNI_BAND_NULL_BYTE,                                                 // | || [B.1.2] BSP_3A  ||
        (uint8_t)OMNI_BAND_NULL_BYTE, (uint8_t)OMNI_BAND_NULL_COUNT}                                                  // | || [B.1.2] BSP_3B  ||
   };                                                                                                                 // | || [B.1.2] BSP_END ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.1.2] BSP_HL1 ||
-      (out_spec != OMNI_NULL) && (band_id != OMNI_DISPATCH_VOID_U8), OMNI_DISPATCH_HALT);                            // | || [B.1.2] BSP_HL2 ||
-  OMNI_THROW_IF(band_id >= (uint8_t)OMNI_TRYTE5_BAND_COUNT, OMNI_DISPATCH_ROLLBACK);                                 // | || [B.1.2] BSP_RBK ||
+  OMNI_TRIPWIRE_GATE(band_id != OMNI_DISPATCH_VOID_U8, OMNI_DISPATCH_HALT);                                          // | || [B.1.2] BSP_HL1 ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.1.2] BSP_RB1 ||
+      (out_spec == OMNI_NULL) || (band_id >= (uint8_t)OMNI_TRYTE5_BAND_COUNT),                                       // | || [B.1.2] BSP_RB2 ||
+      OMNI_DISPATCH_ROLLBACK);                                                                                       // | || [B.1.2] BSP_RBK ||
   *out_spec = specs[omni_index_nospec((size_t)band_id, (size_t)OMNI_TRYTE5_BAND_COUNT)];                             // | || [B.1.2] BSP_WR  ||
   return OMNI_DISPATCH_PROCEED;                                                                                    // ==| || [B.1.2] BSP_OK  ||
 }                                                                                                                    // | || [B.1.2] END_BSP ||
@@ -527,10 +528,9 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_band_sp
 OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_band_from_room(                             // | || [B.1.2] FN_RM   ||
     uint8_t room_minor, uint8_t *OMNI_RESTRICT out_band                                                              // | || [B.1.2] RM_ARG  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] RM_OPN  ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.1.2] RM_HL1  ||
-      (out_band != OMNI_NULL) && (room_minor != OMNI_DISPATCH_VOID_U8), OMNI_DISPATCH_HALT);                         // | || [B.1.2] RM_HL2  ||
+  OMNI_TRIPWIRE_GATE(room_minor != OMNI_DISPATCH_VOID_U8, OMNI_DISPATCH_HALT);                                       // | || [B.1.2] RM_HL1  ||
   OMNI_THROW_IF(                                                                                                     // | || [B.1.2] RM_RB1  ||
-      (room_minor < (uint8_t)OMNI_DISPATCH_ROOM_MINOR_MIN)                                                           // | || [B.1.2] RM_RB2  ||
+      (out_band == OMNI_NULL) || (room_minor < (uint8_t)OMNI_DISPATCH_ROOM_MINOR_MIN)                                // | || [B.1.2] RM_RB2  ||
           || (room_minor > (uint8_t)OMNI_DISPATCH_ROOM_MINOR_MAX),                                                   // | || [B.1.2] RM_RB3  ||
       OMNI_DISPATCH_ROLLBACK);                                                                                       // | || [B.1.2] RM_RB4  ||
   *out_band = (uint8_t)(room_minor - (uint8_t)OMNI_DISPATCH_ROOM_MINOR_MIN);                                         // | || [B.1.2] RM_WR   ||
@@ -745,19 +745,12 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_eval_by
  */                                                                                                                  // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_dispatch_status                                                           // | || [B.3.1] RET_EVL ||
 omni_dispatch_eval_byte(uint8_t byte_val, const omnicode_dispatch_cfg_t *cfg) OMNI_NOEXCEPT {                        // | || [B.3.1] FN_EVL  ||
-  if (cfg != OMNI_NULL) {                                                                                            // | || [B.3.1] CFG_NN  ||
-    const enum omnicode_dispatch_status c_st = omni_dispatch_validate_cfg(cfg);                                      // | || [B.3.1] VAL_CF  ||
-    OMNI_TRIPWIRE_GATE(c_st != OMNI_DISPATCH_HALT, OMNI_DISPATCH_HALT);                                              // | || [B.3.1] CF_HLT  ||
-    OMNI_THROW_IF(c_st == OMNI_DISPATCH_ROLLBACK, OMNI_DISPATCH_ROLLBACK);                                           // | || [B.3.1] CF_RBK  ||
-    return omni_dispatch_eval_byte_valid_(byte_val, cfg);                                                            // | || [B.3.1] EV_CFG  ||
-  }                                                                                                                  // | || [B.3.1] END_NN  ||
-  {                                                                                                                  // | || [B.3.1] DEF_BLK ||
-    const omnicode_dispatch_cfg_t def_cfg = OMNI_DISPATCH_DEFAULT_CFG;                                               // | || [B.3.1] DEF_CF  ||
-    const enum omnicode_dispatch_status d_st = omni_dispatch_validate_cfg(&def_cfg);                                 // | || [B.3.1] VAL_DF  ||
-    OMNI_TRIPWIRE_GATE(d_st != OMNI_DISPATCH_HALT, OMNI_DISPATCH_HALT);                                              // | || [B.3.1] DF_HLT  ||
-    OMNI_THROW_IF(d_st == OMNI_DISPATCH_ROLLBACK, OMNI_DISPATCH_ROLLBACK);                                           // | || [B.3.1] DF_RBK  ||
-    return omni_dispatch_eval_byte_valid_(byte_val, &def_cfg);                                                     // ==| || [B.3.1] EV_DEF  ||
-  }                                                                                                                  // | || [B.3.1] END_DEF ||
+  const omnicode_dispatch_cfg_t def_cfg = OMNI_DISPATCH_DEFAULT_CFG;                                                 // | || [B.3.1] DEF_CF  ||
+  const omnicode_dispatch_cfg_t *const act = (cfg != OMNI_NULL) ? cfg : &def_cfg;                                    // | || [B.3.1] ACT_CF  ||
+  const enum omnicode_dispatch_status c_st = omni_dispatch_validate_cfg(act);                                        // | || [B.3.1] VAL_CF  ||
+  OMNI_TRIPWIRE_GATE(c_st != OMNI_DISPATCH_HALT, OMNI_DISPATCH_HALT);                                                // | || [B.3.1] CF_HLT  ||
+  OMNI_THROW_IF(c_st == OMNI_DISPATCH_ROLLBACK, OMNI_DISPATCH_ROLLBACK);                                             // | || [B.3.1] CF_RBK  ||
+  return omni_dispatch_eval_byte_valid_(byte_val, act);                                                            // ==| || [B.3.1] EV_CFG  ||
 }                                                                                                                    // | || [B.3.1] END_EVL ||
 /** @brief Evaluate pure quad-state T4 dispatch status (+1/0/-1/-2) & 0xF6/0xFF anchors. */                          // | || [B.3.1] DOC_PRO ||
 OMNI_NODISCARD static inline enum omnicode_dispatch_status                                                           // | || [B.3.1] RET_PRO ||
@@ -968,9 +961,9 @@ omni_dispatch_sec2_never_fail(void) OMNI_NOEXCEPT {                             
       && (omni_dispatch_validate_cfg(&psn_cnt) == OMNI_DISPATCH_HALT)                                                // | || [A.2.1] HL_5    ||
       && (omni_dispatch_resolve_cfg(&disarm_m, OMNI_NULL, &tmp_src) == OMNI_DISPATCH_HALT)                           // | || [A.2.1] HL_6    ||
       && (omni_dispatch_resolve_cfg(&disarm_m, &guard_cfg, &guard_src) == OMNI_DISPATCH_HALT)                        // | || [A.2.1] HL_8    ||
-      && (omni_dispatch_band_spec_at(0U, OMNI_NULL) == OMNI_DISPATCH_HALT)                                           // | || [A.2.1] HL_9    ||
+      && (omni_dispatch_band_spec_at(OMNI_DISPATCH_VOID_U8, OMNI_NULL) == OMNI_DISPATCH_HALT)                        // | || [A.2.1] HL_9    ||
       && (omni_dispatch_band_spec_at(OMNI_DISPATCH_VOID_U8, &guard_spec) == OMNI_DISPATCH_HALT)                      // | || [A.2.1] HL_10   ||
-      && (omni_dispatch_band_from_room(1U, OMNI_NULL) == OMNI_DISPATCH_HALT)                                         // | || [A.2.1] HL_11   ||
+      && (omni_dispatch_band_from_room(OMNI_DISPATCH_VOID_U8, OMNI_NULL) == OMNI_DISPATCH_HALT)                      // | || [A.2.1] HL_11   ||
       && (omni_dispatch_band_from_room(OMNI_DISPATCH_VOID_U8, &guard_band) == OMNI_DISPATCH_HALT);                   // | || [A.2.1] HL_12   ||
   OMNI_TRIPWIRE_GATE(hlt_ok, OMNI_DISPATCH_HALT);                                                                    // | || [A.2.1] HL_GT   ||
   rbk_a = (omni_dispatch_validate_cfg(OMNI_NULL) == OMNI_DISPATCH_ROLLBACK)                                          // | || [A.2.1] RB_0    ||
@@ -983,7 +976,9 @@ omni_dispatch_sec2_never_fail(void) OMNI_NOEXCEPT {                             
       && (omni_dispatch_validate_cfg(&bad_pad1) == OMNI_DISPATCH_ROLLBACK);                                          // | || [A.2.1] RB_7    ||
   rbk_b = (omni_dispatch_resolve_cfg(&base_cfg, OMNI_NULL, &tmp_src) == OMNI_DISPATCH_ROLLBACK)                      // | || [A.2.1] RB_8A   ||
       && (omni_dispatch_resolve_cfg(&stale_rev, &guard_cfg, &guard_src) == OMNI_DISPATCH_ROLLBACK)                   // | || [A.2.1] RB_8B   ||
+      && (omni_dispatch_band_spec_at(0U, OMNI_NULL) == OMNI_DISPATCH_ROLLBACK)                                       // | || [A.2.1] RB_8C   ||
       && (omni_dispatch_band_spec_at(cnt4, &guard_spec) == OMNI_DISPATCH_ROLLBACK)                                   // | || [A.2.1] RB_9    ||
+      && (omni_dispatch_band_from_room(1U, OMNI_NULL) == OMNI_DISPATCH_ROLLBACK)                                     // | || [A.2.1] RB_9B   ||
       && (omni_dispatch_band_from_room(0U, &guard_band) == OMNI_DISPATCH_ROLLBACK)                                   // | || [A.2.1] RB_10   ||
       && (omni_dispatch_band_from_room(5U, &guard_band) == OMNI_DISPATCH_ROLLBACK);                                  // | || [A.2.1] RB_11   ||
   awt_ok = (omni_dispatch_resolve_cfg(&base_cfg, &tmp_cfg, OMNI_NULL) == OMNI_DISPATCH_PROCEED)                      // | || [A.2.1] AW_0    ||

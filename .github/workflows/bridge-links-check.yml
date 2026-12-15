@@ -1,0 +1,40 @@
+name: Bridge Links & Portable BIOS Drift Check
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  bridge-and-bios-check:
+    name: Verify .links/ Atlas, 0-Dep Go BIOS & Option A Makefiles
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (with mounted submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Go 1.26
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - name: Verify .links/ static GitHub atlas parity (drift=0)
+        run: go run scripts/sync_links.go --check
+
+      - name: Verify 0-dep Go cpi-si substrate tests
+        run: |
+          cd omnicode/.agents/tools/cpi-si
+          go list -m all
+          go vet ./...
+          go test -count=1 ./tests/...
+
+      - name: Run CPI-SI preflight & whole-.agents/ Rev 5 audit
+        run: |
+          omnicode/.agents/tools/cpi-si/runners/run.sh preflight
+          omnicode/.agents/tools/cpi-si/runners/run.sh audit
+
+      - name: Verify Option A 143-col Makefiles
+        run: make makefile-audit

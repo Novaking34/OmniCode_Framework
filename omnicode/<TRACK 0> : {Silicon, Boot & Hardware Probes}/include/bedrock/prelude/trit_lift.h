@@ -580,7 +580,6 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resol
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FNF_BDY ||
   const omnicode_trit_lift_cfg_t def_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                               // | || [B.2.2] DEF_CFG ||
   const bool injected = (OMNI_TRIT_LIFT_CFG_INJECTED > 0);                                                           // | || [B.2.2] INJ_FLG ||
-  const unsigned int act_m = (unsigned int)OMNI_TRIT_LIFT_DEF_MODE;                                                  // | || [B.2.2] ACT_M   ||
   const unsigned int full_m = (unsigned int)OMNI_TRIT_LIFT_MODE_ALL;                                                 // | || [B.2.2] FULL_M  ||
   enum omnicode_trit_lift_status v_st;                                                                               // | || [B.2.2] VAR_VST ||
   omnicode_trit_lift_source_t eff_src;                                                                               // | || [B.2.2] EFF_SRC ||
@@ -603,7 +602,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resol
   OMNI_TRIPWIRE_GATE(v_st != OMNI_TRIT_LIFT_HALT, OMNI_TRIT_LIFT_HALT);                                              // | || [B.2.2] VAL_HLT ||
   OMNI_THROW_IF(v_st != OMNI_TRIT_LIFT_PROCEED, v_st);                                                               // | || [B.2.2] VAL_THW ||
   req_m = (unsigned int)raw_cfg->mode_mask;                                                                          // | || [B.2.2] GET_RM  ||
-  OMNI_THROW_IF((req_m & (~act_m)) != 0U, OMNI_TRIT_LIFT_ROLLBACK);                                                  // | || [B.2.2] OVR_M   ||
+  OMNI_THROW_IF(req_m > full_m, OMNI_TRIT_LIFT_ROLLBACK);                                                            // | || [B.2.2] OVR_M   ||
   eff_src = omni_trit_lift_source_is_fallback(caller_src)                                                            // | || [B.2.2] NRM_SR1 ||
       ? OMNI_TRIT_LIFT_SRC_DATA : caller_src;                                                                        // | || [B.2.2] NRM_SR2 ||
   *out_cfg = *raw_cfg;                                                                                               // | || [B.2.2] WRT_CFG ||

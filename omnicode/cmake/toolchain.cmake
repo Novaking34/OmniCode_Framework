@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-15                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -351,7 +351,7 @@ elseif(OMNI_TOOLCHAIN_PYTHON_ALLOWED OR OMNI_TOOLCHAIN_ALLOW_FETCH OR NOT OMNI_T
 endif()                                                                                                               # | || [A.1] END_S1    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Live Adversarial Binder & Reducer Probes) | Z=0 NEVER_FAIL ]---------+ || [A.2] VALIDATE  ||
-# || | DOC: WHAT - Checks `CMAKE_C_COMPILER_ID` and executes 5 live negative domain probes against Body helpers.        | || [A.2] DOC_WHAT  ||
+# || | DOC: WHAT - Checks `CMAKE_C_COMPILER_ID` and executes 8 live negative domain probes against Body helpers.        | || [A.2] DOC_WHAT  ||
 # || | DOC: WHY  - Domain guards that silently accept bogus dialects/targets violate T4 `NULL:TRIPWIRE` soundness.      | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - Calls `omnicode_bind_polyglot_std` & `omnicode_t4_reduce` with malformed inputs and asserts rejects. | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Compiler ID & Live Adversarial Binder/Reducer Probes ]---------------------------------------------- | || [A.2.1] ADV_RUN ||
@@ -403,6 +403,33 @@ if(_tc_sec1 STREQUAL "+1:CLEAR" OR _tc_sec1 STREQUAL "0:CATCH")                 
             set(_tc_dar_restore "restore B.1.2 0:CATCH -> 0:AWAIT mapping")                                           # | || [A.2] DR_A4     ||
             set(_tc_fault_msg "Adversarial reducer 0:CATCH probe did not return 0:AWAIT")                             # | || [A.2] MSG_A4    ||
         endif()                                                                                                       # | || [A.2] END_A4    ||
+        omnicode_t4_reduce("-1:THROW" "+1:CLEAR" "+1:CLEAR" "+1:CLEAR" _tc_rv _tc_rva _tc_rsn)                        # | || [A.2.1] ADV_4B  ||
+        if(_tc_sec2 STREQUAL "+1:CLEAR" AND (NOT _tc_rv STREQUAL "-1:ROLLBACK"                                        # | || [A.2.1] ADV_4B1 ||
+            OR NOT _tc_rva STREQUAL "INVALID" OR NOT _tc_rsn STREQUAL "UNSOUND"))                                     # | || [A.2.1] ADV_4B2 ||
+            set(_tc_sec2 "-1:THROW")                                                                                  # | || [A.2.1] ADV_4BF ||
+            set(_tc_dar_sec "A.2")                                                                                    # | || [A.2.1] DS_A4B  ||
+            set(_tc_dar_target "t4_reducer_throw")                                                                    # | || [A.2.1] DT_A4B  ||
+            set(_tc_dar_restore "restore B.1.2 -1:THROW -> -1:ROLLBACK mapping")                                      # | || [A.2.1] DR_A4B  ||
+            set(_tc_fault_msg "Adversarial reducer -1:THROW probe did not return -1:ROLLBACK")                        # | || [A.2.1] MG_A4B  ||
+        endif()                                                                                                       # | || [A.2.1] END_A4B ||
+        omnicode_t4_reduce("NULL:TRIPWIRE" "-1:THROW" "0:CATCH" "+1:CLEAR" _tc_nv _tc_nva _tc_nsn)                    # | || [A.2.1] ADV_4C  ||
+        if(_tc_sec2 STREQUAL "+1:CLEAR" AND (NOT _tc_nv STREQUAL "NULL:HALT"                                          # | || [A.2.1] ADV_4C1 ||
+            OR NOT _tc_nva STREQUAL "INVALID" OR NOT _tc_nsn STREQUAL "CONFUSED"))                                    # | || [A.2.1] ADV_4C2 ||
+            set(_tc_sec2 "-1:THROW")                                                                                  # | || [A.2.1] ADV_4CF ||
+            set(_tc_dar_sec "A.2")                                                                                    # | || [A.2.1] DS_A4C  ||
+            set(_tc_dar_target "t4_reducer_null")                                                                     # | || [A.2.1] DT_A4C  ||
+            set(_tc_dar_restore "restore B.1.2 NULL:TRIPWIRE -> NULL:HALT dominance")                                 # | || [A.2.1] DR_A4C  ||
+            set(_tc_fault_msg "Adversarial reducer NULL:TRIPWIRE probe did not return NULL:HALT")                     # | || [A.2.1] MG_A4C  ||
+        endif()                                                                                                       # | || [A.2.1] END_A4C ||
+        omnicode_t4_reduce("BOGUS_TOKEN" "+1:CLEAR" "+1:CLEAR" "+1:CLEAR" _tc_bv _tc_bva _tc_bsn)                     # | || [A.2.1] ADV_4D  ||
+        if(_tc_sec2 STREQUAL "+1:CLEAR" AND (NOT _tc_bv STREQUAL "NULL:HALT"                                          # | || [A.2.1] ADV_4D1 ||
+            OR NOT _tc_bva STREQUAL "INVALID" OR NOT _tc_bsn STREQUAL "CONFUSED"))                                    # | || [A.2.1] ADV_4D2 ||
+            set(_tc_sec2 "-1:THROW")                                                                                  # | || [A.2.1] ADV_4DF ||
+            set(_tc_dar_sec "A.2")                                                                                    # | || [A.2.1] DS_A4D  ||
+            set(_tc_dar_target "t4_reducer_corrupt")                                                                  # | || [A.2.1] DT_A4D  ||
+            set(_tc_dar_restore "restore B.1.2 corrupt-token NULL:HALT domain gate")                                  # | || [A.2.1] DR_A4D  ||
+            set(_tc_fault_msg "Adversarial reducer corrupt-token probe did not return NULL:HALT")                     # | || [A.2.1] MG_A4D  ||
+        endif()                                                                                                       # | || [A.2.1] END_A4D ||
         omnicode_verify_ready_baton(TRUE "+1:PROCEED" _tc_btn_ok)                                                     # | || [A.2.1] ADV_5A  ||
         omnicode_verify_ready_baton(TRUE "-1:ROLLBACK" _tc_btn_bad)                                                   # | || [A.2.1] ADV_5B  ||
         if(_tc_sec2 STREQUAL "+1:CLEAR" AND (NOT _tc_btn_ok OR _tc_btn_bad))                                          # | || [A.2.1] ADV_5C  ||

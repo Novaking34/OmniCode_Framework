@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/voice_tone_and_cpi_si_paradox.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/language/evolution/RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/language/evolution/RFC_2026-11-23_block_cell_shapes_and_styles.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/language/evolution/RFC_2026-11-23_cursor_actor_motion_and_state_turns.md
@@ -42,4 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plans_registry.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/vision/omnicode_architecture_and_vision.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/architecture_and_verification/adoc_wireframe_alignment_and_pdf_textbook_process_report.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md

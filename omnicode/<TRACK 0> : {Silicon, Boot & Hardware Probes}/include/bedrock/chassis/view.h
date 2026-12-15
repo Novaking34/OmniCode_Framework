@@ -1108,7 +1108,7 @@ OMNI_NODISCARD static inline int omni_chassis_view_triad_gate(uint16_t term_cols
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Col/Row Edges & DAR_MAP | Z=0 EMERGENCE ]-------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Probes off-by-one col/row rungs, surface/meet laws, 4-state triad_gate & DAR_MAP error pointers.    | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Uncaught 79/99/120/142/513 col or 23/39/59/201 row drift breaks probe.h, chassis.h & UI targets.    | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 runs stack-only omni_view_edge_probe(); A.4.2 binds DAR_MAP rows to include/error_codes.toml. | || [A.4] DOC_HOW   ||
+// || | DOC: HOW  - A.4.1 runs stack-only omni_view_edge_probe(); A.4.2 binds DAR_MAP rows to error_codes/chassis.toml. | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (all col/row cuts + surface/meet laws + 4-state gates clear) | 0=AWAIT (step-down hold) | || [A.4] T4_COND1  ||
 // || | T4_COND A.4+ -1=ROLLBACK (edge/clamp/surface skew) | NULL=HALT (0xFFFF poison bypassed 1-up triad_gate)         | || [A.4] T4_COND2  ||
 // || | ---[ A.4.1: Off-by-One Column/Row Cuts, Surface Tuple, Lattice & 1-Layer-Up Convergence Probe ]---------------- | || [A.4.1] EDGE    ||

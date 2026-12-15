@@ -451,6 +451,16 @@ OMNI_NODISCARD static inline bool                                               
 omni_chassis_probe_is_valid(omnicode_chassis_probe_t probe) OMNI_NOEXCEPT {                                          // | || [B.1.1] FN_PV2  ||
   return (omni_probe_eval_descriptor(&probe) >= OMNI_CHAS_AWAIT);                                                  // ==| || [B.1.1] PV_RET  ||
 }                                                                                                                    // | || [B.1.1] END_PV  ||
+/** @brief Volatile-scrub all 12 bytes of a host probe descriptor cleanly (OMNI_NULL-safe). */                       // | || [B.1.1] DOC_CLR ||
+static inline void omni_chassis_probe_clear(omnicode_chassis_probe_t *p) OMNI_NOEXCEPT {                             // | || [B.1.1] FN_CLR  ||
+  if (p != OMNI_NULL) { omni_memzero_fixed(p, sizeof(*p)); }                                                         // | || [B.1.1] CLR_ZM  ||
+}                                                                                                                    // | || [B.1.1] END_CLR ||
+/** @brief Constant-time byte-exact equality over two 12B ChassisProbe descriptors. */                               // | || [B.1.1] DOC_EQ  ||
+OMNI_NODISCARD static inline bool omni_chassis_probe_ct_equal(                                                       // | || [B.1.1] FN_EQ1  ||
+    const omnicode_chassis_probe_t *a, const omnicode_chassis_probe_t *b) OMNI_NOEXCEPT {                            // | || [B.1.1] FN_EQ2  ||
+  if ((a == OMNI_NULL) || (b == OMNI_NULL)) { return false; }                                                        // | || [B.1.1] EQ_NUL  ||
+  return omni_ct_bytes_eq((const uint8_t *)a, (const uint8_t *)b, sizeof(*a));                                     // ==| || [B.1.1] EQ_RET  ||
+}                                                                                                                    // | || [B.1.1] END_EQ  ||
 // || | ---[ B.1.2: Upstream Floor 1 Leaves Mask (0x07) & Composite Self-Check Cohesion ]-----------------------------  | || [B.1.2] LEAVES  ||
 /** @brief Compute active upstream Floor 1 leaf seal mask (target 0x01 | view 0x02 | cells 0x04). */                 // | || [B.1.2] DOC_MSK ||
 OMNI_NODISCARD static inline uint8_t omni_probe_active_leaves_mask(void) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_MSK  ||
