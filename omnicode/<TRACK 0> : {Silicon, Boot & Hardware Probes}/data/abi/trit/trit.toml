@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || | @status        active_leg_0_pass_1                                                                               | || [M.3] STATUS    ||
@@ -144,11 +144,20 @@ trit_status_sentinels_hex = ["0x00:OK", "0xF3:NULL", "0xF8:DIV0", "0xF9:OVF", "0
 leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
 null_lock_hex = "0x08"                                                                                                # | || [O.3] LOCK_08   ||
 trit_interface_rev = 5                                                                                                # | || [O.3] REV=5     ||
-leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
-trit_mask_space = 8                                                                                                   # | || [O.3] SPACE=8   ||
-coherent_dag_states = 4                                                                                               # | || [O.3] COH_DAG=4 ||
-stage_mask_all_hex = "0x07"                                                                                           # | || [O.3] MASK=07   ||
-trit_tip_arith_bit_hex = "0x04"                                                                                       # | || [O.3] TIP_ARTH  ||
+leaf_count = 4                                                                                                        # | || [O.3] LEAVES=4  ||
+trit_mask_space = 16                                                                                                  # | || [O.3] SPACE=16  ||
+coherent_dag_states = 5                                                                                               # | || [O.3] COH_DAG=5 ||
+stage_mask_all_hex = "0x0F"                                                                                           # | || [O.3] MASK=0F   ||
+trit_tip_cube_bit_hex = "0x08"                                                                                        # | || [O.3] TIP_CUBE  ||
+faithnet_trits_per_byte = 6                                                                                           # | || [O.3] FN_6T_1B  ||
+faithnet_byte_bias = 128                                                                                              # | || [O.3] FN_BIAS   ||
+faithnet_signed_bounds = [-128, 127]                                                                                  # | || [O.3] FN_SPAN   ||
+glyph_alphabet = "-0+"                                                                                                # | || [O.3] GLYPH_3   ||
+vx02_cube_stride = 243                                                                                                # | || [O.3] VX_243    ||
+vx02_cube_count = 128                                                                                                 # | || [O.3] VX_128    ||
+vx02_anchors_per_cube = 9                                                                                             # | || [O.3] VX_ANC9   ||
+vx02_pos_per_anchor = 27                                                                                              # | || [O.3] VX_POS27  ||
+vx02_max_ordinal = 31102                                                                                              # | || [O.3] VX_31102  ||
 pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
 pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
 c_hub_cfg_struct = "omnicode_trit_cfg_t"                                                                              # | || [O.3] HUB_CFG   ||
@@ -324,7 +333,10 @@ dirty_carry_zero = "Any 11=NULL operand poisons *out NULL and zeroes *out_carry 
 multi_rung_adders = [                                                                                                 # | || Z=0 | ADD_RNGS  ||
     "DualRail2", "DualRail4", "DualRail8", "DualRail16", "Word27", "DualRail32", "DualRail64",                        # | || Z=0 | ADD_RNGS+ ||
 ]                                                                                                                     # | || Z=0 | ADD_RNGSE ||
-multi_rung_ops = "Symmetric add + sub under all 4 walls across DR{2,4,8,16,32,64} & Word27"                           # | || Z=0 | ADD_SUB7  ||
+multi_rung_ops = "Symmetric add/sub/shift/checked-mul across DR{2..64}, Tryte5 & Word27"                              # | || Z=0 | ARITH_OPS ||
+faithnet_bridge_rule = "1B <-> 6 LE balanced trits centered at +128 (v=b-128 in -128..+127)"                          # | || Z=0 | FN_BRIDGE ||
+glyph_codec_rule = "ASCII '-'=-1, '0'=0, '+'=+1 for 1/3/5-trit balanced tokens"                                       # | || Z=0 | GLYPH_3   ||
+vx02_hypercube_rule = "ord 1..31102 -> cube 0..127 + intra 0..242 (anchor 0..8, pos 0..26, xyz)"                      # | || Z=0 | VX02_CUBE ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
 # ||   + - [ B.6: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Organizes 2-bit wires, 8-bit packs & powers of 3 into 5 verified sections cleanly.      : || [B.6] HUMAN     ||
@@ -400,6 +412,7 @@ active_parity_targets = [                                                       
     "include/bedrock/trit/types.h",                                                                                   # | || [A.3.1] C_TYPES ||
     "include/bedrock/trit/codec.h",                                                                                   # | || [A.3.1] C_CODEC ||
     "include/bedrock/trit/arith.h",                                                                                   # | || [A.3.1] C_ARITH ||
+    "include/bedrock/trit/cube.h",                                                                                    # | || [A.3.1] C_CUBE  ||
     "include/bedrock/trit/trit.h",                                                                                    # | || [A.3.1] C_TRIT  ||
     "bedrock/trit/mod.rs",                                                                                            # | || [A.3.1] RS_TRIT ||
 ]                                                                                                                     # | || [A.3.1] END_ACT ||

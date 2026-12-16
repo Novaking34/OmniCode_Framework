@@ -490,7 +490,7 @@ macro_sentinel = "0xF9"                                                         
 t4_weight = -1                                                                                                        # | || [B.6] WGT       ||
 t4_state = "-1:THROW"                                                                                                 # | || [B.6] T4        ||
 recoverable = true                                                                                                    # | || [B.6] REC       ||
-summary = "Checked shift/rotate/bit-insert count >= width or wrap."                                                   # | || [B.6] SUM       ||
+summary = "Checked shift/rotate/u64 math overflow, div0, or wrap."                                                    # | || [B.6] SUM       ||
 [[error_codes]]                                                                                                       # | || [B.6] 0024      ||
 code_id = "T0.F0.BITS.ERR_NULL_OUTPUT_SINK"                                                                           # | || [B.6] ID        ||
 subcode_hex = "0x0024"                                                                                                # | || [B.6] HEX       ||
@@ -559,7 +559,7 @@ macro_sentinel = "0xF9"                                                         
 t4_weight = -1                                                                                                        # | || [B.7] WGT       ||
 t4_state = "-1:THROW"                                                                                                 # | || [B.7] T4        ||
 recoverable = true                                                                                                    # | || [B.7] REC       ||
-summary = "Span exceeds 255B/4096B ceiling or 5-bit mode_mask OOB."                                                   # | || [B.7] SUM       ||
+summary = "Span exceeds 255B/4096B/bulk ceiling or mode_mask OOB."                                                    # | || [B.7] SUM       ||
 [[error_codes]]                                                                                                       # | || [B.7] 002B      ||
 code_id = "T0.F0.BYTES.ERR_NULL_BUFFER_OR_SINK"                                                                       # | || [B.7] ID        ||
 subcode_hex = "0x002B"                                                                                                # | || [B.7] HEX       ||

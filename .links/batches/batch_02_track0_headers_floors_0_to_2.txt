@@ -14,6 +14,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/prelude/width.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/identity.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/parse.h
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/path.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/scan.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/types.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/vault.h
@@ -23,5 +24,6 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/sentinels/table.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/arith.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/codec.h
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/cube.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/trit.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/types.h

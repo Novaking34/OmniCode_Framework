@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -137,7 +137,7 @@ pod_cfg_bytes = 8                                                               
 pod_flight_card_bytes = 20                                                                                            # | || [O.3] CARD=20B  ||
 upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
 upstream_codes_bit_hex = "0x01"                                                                                       # | || [O.3] UP_COD    ||
-upstream_trit_mask_hex = "0x07"                                                                                       # | || [O.3] UP_TRI    ||
+upstream_trit_mask_hex = "0x0F"                                                                                       # | || [O.3] UP_TRI    ||
 types_baton_bit_hex = "0x01"                                                                                          # | || [O.3] BIT_TYP   ||
 bank_baton_bit_hex = "0x02"                                                                                           # | || [O.3] BIT_BNK   ||
 table_baton_bit_hex = "0x04"                                                                                          # | || [O.3] BIT_TBL   ||
@@ -185,6 +185,13 @@ offset_unbacked_code = -1                                                       
 offset_invalid_code = -2                                                                                              # | || [O.3] OFF_INV   ||
 leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
 z0_lock_hex = "0x08"                                                                                                  # | || [O.3] LOCK_08   ||
+[calling_preservation]                                                                                                # | || [O.3] CALL_PRES ||
+exec_slot_mask_all_hex = "0x1FFF"                                                                                     # | || [O.3] EX_1FFF   ||
+callee_saved_mask_hex = "0x1007"                                                                                      # | || [O.3] CL_1007   ||
+caller_saved_mask_hex = "0x0FF8"                                                                                      # | || [O.3] CR_0FF8   ||
+callee_saved_count = 4                                                                                                # | || [O.3] CL_CNT=4  ||
+caller_saved_count = 9                                                                                                # | || [O.3] CR_CNT=9  ||
+zero_page_sector_bytes = 512                                                                                          # | || [O.3] ZPG_512B  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: SYMMETRIC POLARITY PLANE TAXONOMY ([[planes]]) | Z=0 CHAMBER ]------------------------------------------+ || [O.4] PLANES    ||
 # || | DOC: WHAT - Partitions all 27 register slots across `center_equilibrium`, `exec_positive`, `csr_negative` & ext. | || [O.4] DOC_WHAT  ||
@@ -298,7 +305,6 @@ arm64 = "X19"                                                                   
 riscv64 = "s1"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 0                                                                                              # | || Z=0 | OFF=0     ||
 aside = "Points to what the tape head is reading right now (distinct from value it)."                                 # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +2   ||
 [[registers]]                                                                                                         # | || [X+2 nav]       ||
 index = 2                                                                                                             # | || Z=0 | IDX=+2    ||
 tribble = "0+-"                                                                                                       # | || Z=0 | TRI=0+-   ||
@@ -313,7 +319,6 @@ arm64 = "X29/FP"                                                                
 riscv64 = "s0/fp"                                                                                                     # | || Z=0 | RISCV     ||
 storage_offset_bytes = 8                                                                                              # | || Z=0 | OFF=8     ||
 aside = "Anchors the active scope base so local offsets resolve cleanly."                                             # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +3   ||
 [[registers]]                                                                                                         # | || [X+3 nav]       ||
 index = 3                                                                                                             # | || Z=0 | IDX=+3    ||
 tribble = "0+0"                                                                                                       # | || Z=0 | TRI=0+0   ||
@@ -328,7 +333,6 @@ arm64 = "X20"                                                                   
 riscv64 = "s2"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 16                                                                                             # | || Z=0 | OFF=16    ||
 aside = "Tracks the ribbon cursor without touching the host C/Rust call stack."                                       # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +4   ||
 [[registers]]                                                                                                         # | || [X+4 value]     ||
 index = 4                                                                                                             # | || Z=0 | IDX=+4    ||
 tribble = "0++"                                                                                                       # | || Z=0 | TRI=0++   ||
@@ -343,7 +347,6 @@ arm64 = "X0/X21"                                                                
 riscv64 = "a0/s3"                                                                                                     # | || Z=0 | RISCV     ||
 storage_offset_bytes = 24                                                                                             # | || Z=0 | OFF=24    ||
 aside = "Owns the accumulator slot; answers 'what value am I holding right now?'."                                    # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +5   ||
 [[registers]]                                                                                                         # | || [X+5 pronoun]   ||
 index = 5                                                                                                             # | || Z=0 | IDX=+5    ||
 tribble = "+--"                                                                                                       # | || Z=0 | TRI=+--   ||
@@ -358,7 +361,6 @@ arm64 = "X22"                                                                   
 riscv64 = "s4"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 32                                                                                             # | || Z=0 | OFF=32    ||
 aside = "Identifies the current actor by bounded 64-bit ID with zero heap strings."                                   # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +6   ||
 [[registers]]                                                                                                         # | || [X+6 pronoun]   ||
 index = 6                                                                                                             # | || Z=0 | IDX=+6    ||
 tribble = "+-0"                                                                                                       # | || Z=0 | TRI=+-0   ||
@@ -373,7 +375,6 @@ arm64 = "X23"                                                                   
 riscv64 = "s5"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 40                                                                                             # | || Z=0 | OFF=40    ||
 aside = "Remembers who invoked this step for accountability and clean handbacks."                                     # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +7   ||
 [[registers]]                                                                                                         # | || [X+7 pronoun]   ||
 index = 7                                                                                                             # | || Z=0 | IDX=+7    ||
 tribble = "+-+"                                                                                                       # | || Z=0 | TRI=+-+   ||
@@ -403,7 +404,6 @@ arm64 = "X25"                                                                   
 riscv64 = "s7"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 56                                                                                             # | || Z=0 | OFF=56    ||
 aside = "Mirrors the active judgment state without converting nuance into a bool."                                    # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT +9   ||
 [[registers]]                                                                                                         # | || [X+9 state]     ||
 index = 9                                                                                                             # | || Z=0 | IDX=+9    ||
 tribble = "+00"                                                                                                       # | || Z=0 | TRI=+00   ||
@@ -418,7 +418,6 @@ arm64 = "X26"                                                                   
 riscv64 = "s8"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 64                                                                                             # | || Z=0 | OFF=64    ||
 aside = "Counts deterministic steps inside a bounded frame or simulation turn."                                       # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT+10   ||
 [[registers]]                                                                                                         # | || [X+10 state]    ||
 index = 10                                                                                                            # | || Z=0 | IDX=+10   ||
 tribble = "+0+"                                                                                                       # | || Z=0 | TRI=+0+   ||
@@ -433,7 +432,6 @@ arm64 = "X27"                                                                   
 riscv64 = "s9"                                                                                                        # | || Z=0 | RISCV     ||
 storage_offset_bytes = 72                                                                                             # | || Z=0 | OFF=72    ||
 aside = "Stops runaway loops cold when turn approaches the hardware or data ceiling."                                 # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT+11   ||
 [[registers]]                                                                                                         # | || [X+11 flow]     ||
 index = 11                                                                                                            # | || Z=0 | IDX=+11   ||
 tribble = "++-"                                                                                                       # | || Z=0 | TRI=++-   ||
@@ -448,7 +446,6 @@ arm64 = "X28"                                                                   
 riscv64 = "s10"                                                                                                       # | || Z=0 | RISCV     ||
 storage_offset_bytes = 80                                                                                             # | || Z=0 | OFF=80    ||
 aside = "Binds the upstream origin in directional copy and transducer pipelines."                                     # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT+12   ||
 [[registers]]                                                                                                         # | || [X+12 flow]     ||
 index = 12                                                                                                            # | || Z=0 | IDX=+12   ||
 tribble = "++0"                                                                                                       # | || Z=0 | TRI=++0   ||
@@ -463,7 +460,6 @@ arm64 = "X9"                                                                    
 riscv64 = "s11"                                                                                                       # | || Z=0 | RISCV     ||
 storage_offset_bytes = 88                                                                                             # | || Z=0 | OFF=88    ||
 aside = "Binds the receiving vessel or peripheral destination cleanly."                                               # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT+13   ||
 [[registers]]                                                                                                         # | || [X+13 link]     ||
 index = 13                                                                                                            # | || Z=0 | IDX=+13   ||
 tribble = "+++"                                                                                                       # | || Z=0 | TRI=+++   ||
@@ -498,7 +494,6 @@ arm64 = "TTBR0_EL1"                                                             
 riscv64 = "satp"                                                                                                      # | || Z=0 | RISCV     ||
 storage_offset_bytes = 104                                                                                            # | || Z=0 | OFF=104   ||
 aside = "Points to the root address space map at bare metal or hosted arena base."                                    # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -2   ||
 [[registers]]                                                                                                         # | || [S-2 csr]       ||
 index = -2                                                                                                            # | || Z=0 | IDX=-2    ||
 tribble = "0-+"                                                                                                       # | || Z=0 | TRI=0-+   ||
@@ -513,7 +508,6 @@ arm64 = "FAR/VBAR"                                                              
 riscv64 = "stval/pmp"                                                                                                 # | || Z=0 | RISCV     ||
 storage_offset_bytes = 112                                                                                            # | || Z=0 | OFF=112   ||
 aside = "Pins domain fault address, segment, vector, or PMP partition tables."                                        # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -3   ||
 [[registers]]                                                                                                         # | || [S-3 csr]       ||
 index = -3                                                                                                            # | || Z=0 | IDX=-3    ||
 tribble = "0-0"                                                                                                       # | || Z=0 | TRI=0-0   ||
@@ -528,7 +522,6 @@ arm64 = "TPIDR_EL1"                                                             
 riscv64 = "tp/x4"                                                                                                     # | || Z=0 | RISCV     ||
 storage_offset_bytes = 120                                                                                            # | || Z=0 | OFF=120   ||
 aside = "Anchors per-core thread-local storage and active codec transducer state."                                    # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -4   ||
 [[registers]]                                                                                                         # | || [S-4 csr]       ||
 index = -4                                                                                                            # | || Z=0 | IDX=-4    ||
 tribble = "0--"                                                                                                       # | || Z=0 | TRI=0--   ||
@@ -543,7 +536,6 @@ arm64 = "NZCV/ESR"                                                              
 riscv64 = "scause"                                                                                                    # | || Z=0 | RISCV     ||
 storage_offset_bytes = 128                                                                                            # | || Z=0 | OFF=128   ||
 aside = "Captures CPU flags or trap codes verbatim before diagnostic unwinding."                                      # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -5   ||
 [[registers]]                                                                                                         # | || [S-5 csr]       ||
 index = -5                                                                                                            # | || Z=0 | IDX=-5    ||
 tribble = "-++"                                                                                                       # | || Z=0 | TRI=-++   ||
@@ -558,7 +550,6 @@ arm64 = "SCTLR_EL1"                                                             
 riscv64 = "mstatus"                                                                                                   # | || Z=0 | RISCV     ||
 storage_offset_bytes = 136                                                                                            # | || Z=0 | OFF=136   ||
 aside = "Tracks write-protection and watchdog fences shielding host hardware."                                        # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -6   ||
 [[registers]]                                                                                                         # | || [S-6 csr]       ||
 index = -6                                                                                                            # | || Z=0 | IDX=-6    ||
 tribble = "-+0"                                                                                                       # | || Z=0 | TRI=-+0   ||
@@ -573,7 +564,6 @@ arm64 = "CNTVCT_EL0"                                                            
 riscv64 = "rdcycle"                                                                                                   # | || Z=0 | RISCV     ||
 storage_offset_bytes = 144                                                                                            # | || Z=0 | OFF=144   ||
 aside = "Guarantees strictly non-decreasing hardware ticks across rollback recovery."                                 # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -7   ||
 [[registers]]                                                                                                         # | || [S-7 csr]       ||
 index = -7                                                                                                            # | || Z=0 | IDX=-7    ||
 tribble = "-+-"                                                                                                       # | || Z=0 | TRI=-+-   ||
@@ -588,7 +578,6 @@ arm64 = "hal_ptr"                                                               
 riscv64 = "hal_ptr"                                                                                                   # | || Z=0 | RISCV     ||
 storage_offset_bytes = 152                                                                                            # | || Z=0 | OFF=152   ||
 aside = "Option 4: clean pointer to zero-heap SRAM HalBusDescriptor (16..64b HAL ready)."                             # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT -8   ||
 [[registers]]                                                                                                         # | || [S-8 csr]       ||
 index = -8                                                                                                            # | || Z=0 | IDX=-8    ||
 tribble = "-0+"                                                                                                       # | || Z=0 | TRI=-0+   ||
@@ -623,7 +612,6 @@ arm64 = "ELR/tf_ptr"                                                            
 riscv64 = "sepc/tf_ptr"                                                                                               # | || Z=0 | RISCV     ||
 storage_offset_bytes = 168                                                                                            # | || Z=0 | OFF=168   ||
 aside = "Receives interrupt vector summary and trap-frame pointers across HAL handlers."                              # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT-10   ||
 [[registers]]                                                                                                         # | || [E-10 ext]      ||
 index = -10                                                                                                           # | || Z=0 | IDX=-10   ||
 tribble = "-0-"                                                                                                       # | || Z=0 | TRI=-0-   ||
@@ -638,7 +626,6 @@ arm64 = "dma_ring"                                                              
 riscv64 = "dma_ring"                                                                                                  # | || Z=0 | RISCV     ||
 storage_offset_bytes = 176                                                                                            # | || Z=0 | OFF=176   ||
 aside = "Holds bounded DMA descriptor pointers without dynamic allocation."                                           # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT-11   ||
 [[registers]]                                                                                                         # | || [E-11 ext]      ||
 index = -11                                                                                                           # | || Z=0 | IDX=-11   ||
 tribble = "--+"                                                                                                       # | || Z=0 | TRI=--+   ||
@@ -668,7 +655,6 @@ arm64 = "gpu_vram"                                                              
 riscv64 = "gpu_vram"                                                                                                  # | || Z=0 | RISCV     ||
 storage_offset_bytes = 192                                                                                            # | || Z=0 | OFF=192   ||
 aside = "Protects non-headless desktop display VRAM before AI compute claims space."                                  # | || Z=-1 | ASIDE    ||
-                                                                                                                      # | || Z=0 | SLOT-13   ||
 [[registers]]                                                                                                         # | || [E-13 ext]      ||
 index = -13                                                                                                           # | || Z=0 | IDX=-13   ||
 tribble = "---"                                                                                                       # | || Z=0 | TRI=---   ||

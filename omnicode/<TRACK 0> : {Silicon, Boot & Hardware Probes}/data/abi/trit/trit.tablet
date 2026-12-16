@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-27                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -72,8 +72,9 @@
 || | Tribble3 : 3T/5b/27 (-13..+13) | Tryte5 : 5T/8b/243 (-121..+121) + 13 ctrl                                         | || [O.3] WORDS     ||
 || | DualRail2 : 4b/1B (-4..+4) | DualRail4 : 8b/1B (-40..+40) | 6 rungs: {4..128}b <-> {2..64}t                        | || [O.3] SUBWORD   ||
 || | DualRail8 : 2B (+-3280) | DualRail16 : 4B (+-21.5M) | DualRail32 : 8B (+-9.26e14) | DualRail64 : 16B | Word27 : 27T| || [O.3] WORKBENCH ||
-|| | trit_hub : rev=5 | leaves=3 | mask=0x07/8 | dag=4 | tip=0x04 | cfg=8B | fc=20B | omnicode_trit_{cfg,flight_card}_t | || [HUB: CFG/CARD] ||
+|| | trit_hub : rev=5 | leaves=4 | mask=0x0F/16 | dag=5 | tip=0x08 | cfg=8B | fc=20B | omnicode_trit_{cfg,flight_card}_t| || [HUB: CFG/CARD] ||
 || | leaf_axioms : trib_trap=31 | pad_sh=27 | win=27 | ops=7+2=9 | status=0/F3/F8/F9/FB | mode=0x0F (null_lock=0x08)    | || [O.3] LEAF_AX   ||
+|| | bridge_cube : FaithNet 6T/1B bias=128 (-128..+127) | glyph='-0+' | VX02 1..31102 = 128x243 (9x27) {-1,0,+1}^3      | || [O.3] BRDG_CUBE ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: BIT-TRIT TOWER (PARTS 1 -> 2-3-4-5-[SKIP 6]-7-8) | Z=0 PARTITION ]----------------------------------------+ || [O.4] TOWER     ||
 || | ROOM 2.3: BINARY BIT TO BALANCED TRIT LADDER                                                                       | || [O.4] HEADER    ||
@@ -148,7 +149,8 @@
 || | - Connectives: WITH `&`, OR `|`, EITHER `|!`, NEITHER `!|`, WITHOUT `&!`, NOT_BOTH `!&`, CONSENSUS & ACCEPT.       | || [B.4] LOGIC     ||
 || | - SWAR DR8/32/64      : O(1) WITH, OR, CONSENSUS ((ap&bp)|nm,(an&bn)|nm) & ACCEPT (a|(~(ap|an)&b)|nm) + NULL trap. | || [B.4] SWAR      ||
 || | - Wall Policies: trap -> NULL fault | hold -> clamp +-max | wrap -> mod 3^k | carry -> emit carry trit out.        | || [B.5] WALLS     ||
-|| | - Wall Engine (1..64T): 1..27T UB-free val%span + direct bitplane DR32/DR64 add+sub under all 4 walls; carry=0.    | || [B.5] ENGINE    ||
+|| | - Wall Engine (1..64T): 1..27T UB-free val%span, shifts, checked mul (DR16/W27) & DR32/DR64 4-wall add/sub.        | || [B.5] ENGINE    ||
+|| | - FaithNet & VX02 Cube: 6-trit LE byte bridge (+128 bias), '-/0/+' glyphs, DR32<->i64 & VX02 243-stride cube math. | || [B.5] CUBE_FN   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
 ||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                                 : || [BODY CONTRACT] ||

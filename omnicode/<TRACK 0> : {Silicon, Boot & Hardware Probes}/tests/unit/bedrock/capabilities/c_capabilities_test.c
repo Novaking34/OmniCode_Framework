@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-12                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-14                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -722,6 +722,12 @@ c_cap_sec2_never_fail(void) OMNI_NOEXCEPT {                                     
                 (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                      // | || [B.2] BD_S1D    ||
                 &bnom, &bus_cny, &bsrc) != OMNI_CAP_BUS_ROLLBACK)                                                    // | || [B.2] BD_S1E    ||
         || (bus_cny.active_tier != OMNI_CAP_BUS_CANARY_U8)                                                           // | || [B.2] BD_S1F    ||
+        || (omni_cap_bus_synthesize(                                                                                 // | || [B.2] BD_SX1    ||
+                OMNI_CAP_BUS_PROBE_IDEAL_MASK64, OMNI_CAP_BUS_POISON_EXT_MASK64, &e_ok,                              // | || [B.2] BD_SX2    ||
+                OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                   // | || [B.2] BD_SX3    ||
+                (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                      // | || [B.2] BD_SX4    ||
+                &bnom, &bus_cny, &bsrc) != OMNI_CAP_BUS_ROLLBACK)                                                    // | || [B.2] BD_SX5    ||
+        || (bus_cny.active_tier != OMNI_CAP_BUS_CANARY_U8)                                                           // | || [B.2] BD_SX6    ||
         || (omni_cap_bus_synthesize(                                                                                 // | || [B.2] BD_S2A    ||
                 OMNI_CAP_BUS_PROBE_IDEAL_MASK64, OMNI_C_CAP_ZERO64, &e_flt,                                          // | || [B.2] BD_S2B    ||
                 OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                   // | || [B.2] BD_S2C    ||
@@ -1045,7 +1051,8 @@ c_cap_sec3_invariants(void) OMNI_NOEXCEPT {                                     
         || (omni_cap_bus_surface_for_bit(OMNI_C_CAP_OOB_BIT16) != OMNI_CAP_BUS_INVALID_U8)                           // | || [B.3] BI_H5     ||
         || !omni_cap_bus_mask64_is_clean(OMNI_CAP_BUS_PROBE_FULL_MASK64, OMNI_C_CAP_ZERO64)                          // | || [B.3] BI_H6     ||
         || omni_cap_bus_mask64_is_clean(OMNI_CAP_BUS_POISON_UPPER_MASK64, OMNI_C_CAP_ZERO64)                         // | || [B.3] BI_H7     ||
-        || omni_cap_bus_mask64_is_clean(OMNI_C_CAP_ZERO64, OMNI_C_CAP_ONE64)                                         // | || [B.3] BI_H8     ||
+        || !omni_cap_bus_mask64_is_clean(OMNI_C_CAP_ZERO64, (uint64_t)OMNI_HAL_EXT_KNOWN_MASK64)                     // | || [B.3] BI_H8A    ||
+        || omni_cap_bus_mask64_is_clean(OMNI_C_CAP_ZERO64, OMNI_CAP_BUS_POISON_EXT_MASK64)                           // | || [B.3] BI_H8B    ||
         || omni_cap_bus_rung_is_valid(OMNI_C_CAP_OOB_RUNG5)                                                          // | || [B.3] BI_H9     ||
         || (omni_cap_bus_faithnet_rung_from_mask(OMNI_C_CAP_ZERO64, &bnom)                                           // | || [B.3] BI_F0A    ||
             != (uint8_t)OMNI_FAITHNET_RUNG_NONE)                                                                     // | || [B.3] BI_F0B    ||
@@ -1582,6 +1589,9 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
     omnicode_hal_bus_descriptor_t b_min;                                                                             // | || [B.4] BE_B0     ||
     omnicode_cap_bus_source_t s_out = OMNI_CAP_BUS_SRC_FALLBACK;                                                     // | || [B.4] BE_SR     ||
     b_nw.mode_mask = OMNI_CAP_BUS_NARROWED_MODE;                                                                     // | || [B.4] BE_MKNW   ||
+    const uint64_t ext_quad = (uint64_t)OMNI_HAL_EXT_DMA | (uint64_t)OMNI_HAL_EXT_IOMMU                              // | || [B.4] BE_XQ1    ||
+        | (uint64_t)OMNI_HAL_EXT_HV_GUEST | (uint64_t)OMNI_HAL_EXT_VIRTIO;                                           // | || [B.4] BE_XQ2    ||
+    const uint64_t ext_hv = (uint64_t)OMNI_HAL_EXT_HV_GUEST | (uint64_t)OMNI_HAL_EXT_VIRTIO;                         // | || [B.4] BE_XHV    ||
     b_st.interface_rev = OMNI_CAP_BUS_STALE_REV4;                                                                    // | || [B.4] BE_MKST   ||
     b_vd.interface_rev = OMNI_CAP_BUS_VOID_U16;                                                                      // | || [B.4] BE_MKVD   ||
     if ((omni_cap_envelope_init_tier((uint8_t)OMNI_CAP_ENV_WORKSTATION_MAX, &ecfg, &e_max)                           // | || [B.4] BE_1A     ||
@@ -1589,15 +1599,18 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
         || (omni_cap_envelope_init_tier((uint8_t)OMNI_CAP_ENV_SURVIVAL_MIN, &ecfg, &e_min)                           // | || [B.4] BE_2A     ||
             != OMNI_CAP_ENVELOPE_AWAIT)                                                                              // | || [B.4] BE_2B     ||
         || (omni_cap_bus_synthesize(                                                                                 // | || [B.4] BE_3A     ||
-                OMNI_CAP_BUS_PROBE_FULL_MASK64, OMNI_C_CAP_ZERO64, &e_max,                                           // | || [B.4] BE_3B     ||
+                OMNI_CAP_BUS_PROBE_FULL_MASK64, ext_quad, &e_max,                                                    // | || [B.4] BE_3B     ||
                 OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                   // | || [B.4] BE_3C     ||
                 (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                      // | || [B.4] BE_3D     ||
                 &bnom, &b_max, &s_out) != OMNI_CAP_BUS_PROCEED)                                                      // | || [B.4] BE_3E     ||
         || (omni_cap_bus_synthesize(                                                                                 // | || [B.4] BE_4A     ||
-                OMNI_CAP_BUS_PROBE_FULL_MASK64, OMNI_C_CAP_ZERO64, &e_max,                                           // | || [B.4] BE_4B     ||
+                OMNI_CAP_BUS_PROBE_FULL_MASK64, ext_quad, &e_max,                                                    // | || [B.4] BE_4B     ||
                 OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                   // | || [B.4] BE_4C     ||
                 (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                      // | || [B.4] BE_4D     ||
                 &bnom, &b_dup, &s_out) != OMNI_CAP_BUS_PROCEED)                                                      // | || [B.4] BE_4E     ||
+        || !omni_hal_bus_has_ext_cap(&b_max, (uint64_t)(OMNI_HAL_EXT_DMA | OMNI_HAL_EXT_IOMMU))                      // | || [B.4] BE_EX1    ||
+        || !omni_hal_bus_has_ext_cap(&b_max, ext_hv)                                                                 // | || [B.4] BE_EX2    ||
+        || omni_hal_bus_has_ext_cap(&b_max, (uint64_t)OMNI_HAL_EXT_NVME_WEAR)                                        // | || [B.4] BE_EX3    ||
         || (omni_cap_bus_synthesize(                                                                                 // | || [B.4] BE_5A     ||
                 OMNI_CAP_BUS_PROBE_MIN_MASK64, OMNI_C_CAP_ZERO64, &e_min,                                            // | || [B.4] BE_5B     ||
                 (uint32_t)OMNI_CAP_ENV_RAM_HEADLESS_FLOOR_MIB, OMNI_CAP_BUS_ZERO_U32,                                // | || [B.4] BE_5C     ||
@@ -1633,6 +1646,7 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
     uint64_t hnd = OMNI_C_CAP_ZERO64;                                                                                // | || [B.4] PE_HND    ||
     uint64_t r8 = OMNI_C_CAP_ZERO64;                                                                                 // | || [B.4] PE_R8     ||
     uint64_t r7 = OMNI_C_CAP_ZERO64;                                                                                 // | || [B.4] PE_R7     ||
+    uint64_t r10 = OMNI_C_CAP_ZERO64;                                                                                // | || [B.4] PE_R10    ||
     uint64_t r11 = OMNI_C_CAP_ZERO64;                                                                                // | || [B.4] PE_R11    ||
     uint64_t r12 = OMNI_C_CAP_ZERO64;                                                                                // | || [B.4] PE_R12    ||
     uint64_t r13 = OMNI_C_CAP_ZERO64;                                                                                // | || [B.4] PE_R13    ||
@@ -1663,10 +1677,12 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
         || (body_a.csr_bind_mask != (uint8_t)OMNI_CAP_CSR_BIND_FULL)                                                 // | || [B.4] PE_M1F    ||
         || !omni_regbank_read(&rbk, (int8_t)OMNI_CAP_PROBE_CSR_RIGHTS_SLOT, &r8)                                     // | || [B.4] PE_RD8    ||
         || !omni_regbank_read(&rbk, (int8_t)OMNI_CAP_PROBE_CSR_BUS_SLOT, &r7)                                        // | || [B.4] PE_RD7    ||
+        || !omni_regbank_read(&rbk, (int8_t)OMNI_CAP_PROBE_CSR_DMA_SLOT, &r10)                                       // | || [B.4] PE_RD10   ||
         || !omni_regbank_read(&rbk, (int8_t)OMNI_CAP_PROBE_CSR_VECTOR_SLOT, &r11)                                    // | || [B.4] PE_RD11   ||
         || !omni_regbank_read(&rbk, (int8_t)OMNI_CAP_PROBE_CSR_SURFACE_SLOT, &r12)                                   // | || [B.4] PE_RD12   ||
         || !omni_regbank_read(&rbk, (int8_t)OMNI_CAP_PROBE_CSR_POWER_SLOT, &r13)                                     // | || [B.4] PE_RD13   ||
         || (r8 != OMNI_CAP_PROBE_INSPIRON_MASK48) || (r7 != OMNI_CAP_BUS_PROBE_ADDR_ALIGNED)                         // | || [B.4] PE_RV87   ||
+        || (r10 != omni_cap_probe_pack_dma_csr(&body_a))                                                             // | || [B.4] PE_RV10   ||
         || (r11 != omni_cap_probe_pack_vector_csr(&body_a))                                                          // | || [B.4] PE_RV11   ||
         || (r12 != omni_cap_probe_pack_surface_csr(&body_a))                                                         // | || [B.4] PE_RV12   ||
         || (r13 != omni_cap_probe_pack_power_csr(&body_a))                                                           // | || [B.4] PE_RV13   ||
@@ -1915,11 +1931,15 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_CAP_HANDOFF_EXPORT_BYTES == OMNI_C_CAP_EXP_HND_BYTES)                                               // | || [A.1] PIN_FB3   ||
         && (OMNI_CAP_HANDOFF_OFFSET_BYTES == OMNI_C_CAP_EXP_HND_OFFSET)                                              // | || [A.1] PIN_FB4   ||
         && (OMNI_CAP_PROBE_CSR_RIGHTS_SLOT == (-8)) && (OMNI_CAP_PROBE_CSR_BUS_SLOT == (-7))                         // | || [A.1] PIN_FB5   ||
-        && (OMNI_CAP_PROBE_CSR_VECTOR_SLOT == (-11)) && (OMNI_CAP_PROBE_CSR_SURFACE_SLOT == (-12))                   // | || [A.1] PIN_FB6   ||
-        && (OMNI_CAP_PROBE_CSR_POWER_SLOT == (-13)) && (OMNI_CAP_CSR_BIND_CORE == 0x03U)                             // | || [A.1] PIN_FB7   ||
-        && (OMNI_CAP_CSR_BIND_FULL == 0x1FU),                                                                        // | || [A.1] PIN_FB8   ||
+        && (OMNI_CAP_PROBE_CSR_DMA_SLOT == (-10)) && (OMNI_CAP_PROBE_CSR_VECTOR_SLOT == (-11))                       // | || [A.1] PIN_FB6A  ||
+        && (OMNI_CAP_PROBE_CSR_SURFACE_SLOT == (-12)) && (OMNI_CAP_PROBE_CSR_POWER_SLOT == (-13))                    // | || [A.1] PIN_FB6B  ||
+        && (OMNI_CAP_PROBE_CSR_BIND_COUNT == 6U) && (OMNI_CAP_CSR_BIND_CORE == 0x03U)                                // | || [A.1] PIN_FB7   ||
+        && (OMNI_CAP_CSR_BIND_DMA == 0x20U) && (OMNI_CAP_CSR_BIND_FULL == 0x3FU)                                     // | || [A.1] PIN_FB8   ||
+        && ((sizeof(omnicode_aligned_regbank_t) + (size_t)OMNI_CAP_HANDOFF_SECTOR_SLICE_BYTES                        // | || [A.1] PIN_FB9A  ||
+             + sizeof(omnicode_hal_bus_descriptor_t) + sizeof(omnicode_body_capabilities_t))                         // | || [A.1] PIN_FB9B  ||
+            == (size_t)OMNI_SECTOR_SIZE_BYTES),                                                                      // | || [A.1] PIN_FB9C  ||
     c_cap_probe_csrs_and_handoff_pin,                                                                                // | || [A.1] PIN_FU    ||
-    "Floor 4A Leaf 3 must lock Rev 5, 7 ISAs, 8B handoff @+24 & 5 CSR slots (-8/-7/-11/-12/-13)"                     // | || [A.1] PIN_FC    ||
+    "Floor 4A Leaf 3 locks Rev 5, 7 ISAs, 8B handoff, 6 CSRs (-8/-7/-10..-13) & 512B zero-page"                      // | || [A.1] PIN_FC    ||
 );                                                                                                                 // ==| || [A.1] PIN_FE    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_GA    ||
     (OMNI_CAP_PROBE_LEAF_BIT == 0x08U) && (OMNI_CAP_PROBE_BATON_BIT == 0x08U)                                        // | || [A.1] PIN_GB1   ||

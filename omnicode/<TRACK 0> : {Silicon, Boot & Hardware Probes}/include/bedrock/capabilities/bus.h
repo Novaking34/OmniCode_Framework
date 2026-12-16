@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-14                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-14                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -138,6 +138,26 @@ extern "C" {                                                                    
 #define OMNI_HAL_CAP_BIT_COUNT OMNI_U_CONST(16)                                                                    // ==| || [PIN] BITS=16   ||
 /** @brief Active low 16-bit HAL readiness mask (bits 0..15 valid; bits 16..63 reserved 0). */                       // | || [O.3.1] DOC_V16 ||
 #define OMNI_HAL_CAP_VALID_MASK16 OMNI_U_CONST(0xFFFF)                                                             // ==| || [PIN] MASK_FFFF ||
+/** @brief Extended HAL bit 0 (0x01): Bus-master DMA controller ready for zero-copy rings. */                        // | || [O.3.1] DOC_E00 ||
+#define OMNI_HAL_EXT_DMA OMNI_U_CONST(0x01)                                                                          // | || [PIN] EXT_DMA   ||
+/** @brief Extended HAL bit 1 (0x02): Hardware IOMMU / DMAR translation guard active. */                             // | || [O.3.1] DOC_E01 ||
+#define OMNI_HAL_EXT_IOMMU OMNI_U_CONST(0x02)                                                                        // | || [PIN] EXT_IOMMU ||
+/** @brief Extended HAL bit 2 (0x04): Battery-backed RTC wallclock epoch source readable. */                         // | || [O.3.1] DOC_E02 ||
+#define OMNI_HAL_EXT_RTC_WALLCLOCK OMNI_U_CONST(0x04)                                                                // | || [PIN] EXT_RTC   ||
+/** @brief Extended HAL bit 3 (0x08): Running cleanly as a paravirtualized hypervisor guest. */                      // | || [O.3.1] DOC_E03 ||
+#define OMNI_HAL_EXT_HV_GUEST OMNI_U_CONST(0x08)                                                                     // | || [PIN] EXT_HV    ||
+/** @brief Extended HAL bit 4 (0x10): PCIe ECAM configuration aperture discovered and mapped. */                     // | || [O.3.1] DOC_E04 ||
+#define OMNI_HAL_EXT_PCIE_ECAM OMNI_U_CONST(0x10)                                                                    // | || [PIN] EXT_PCIE  ||
+/** @brief Extended HAL bit 5 (0x20): VirtIO modern transport ring capability detected. */                           // | || [O.3.1] DOC_E05 ||
+#define OMNI_HAL_EXT_VIRTIO OMNI_U_CONST(0x20)                                                                       // | || [PIN] EXT_VIRT  ||
+/** @brief Extended HAL bit 6 (0x40): Hardware TPM 2.0 / CSPRNG attestation seed ready. */                           // | || [O.3.1] DOC_E06 ||
+#define OMNI_HAL_EXT_TPM_RNG OMNI_U_CONST(0x40)                                                                      // | || [PIN] EXT_TPM   ||
+/** @brief Extended HAL bit 7 (0x80): NVMe SMART / flash wear-level telemetry readable. */                           // | || [O.3.1] DOC_E07 ||
+#define OMNI_HAL_EXT_NVME_WEAR OMNI_U_CONST(0x80)                                                                    // | || [PIN] EXT_NVME  ||
+/** @brief Total active extended HAL capability bits in ext_ready_mask64 (8 bits). */                                // | || [O.3.1] DOC_EBC ||
+#define OMNI_HAL_EXT_BIT_COUNT OMNI_U_CONST(8)                                                                       // | || [PIN] EXT_CNT8  ||
+/** @brief Valid low 8-bit extended HAL mask (bits 0..7 active; bits 8..63 reserved 0). */                           // | || [O.3.1] DOC_EMK ||
+#define OMNI_HAL_EXT_KNOWN_MASK64 OMNI_U_CONST(0xFF)                                                               // ==| || [PIN] EXT_FF    ||
 /** @brief Surface 0 index: clock_entropy (monotonic clock, HW entropy & KVM/VT-x virt). */                          // | || [O.3.1] DOC_S0  ||
 #define OMNI_HAL_SURF_CLOCK_ENTROPY OMNI_U_CONST(0)                                                                  // | || [PIN] SURF_0    ||
 /** @brief Surface 1 index: display (linear FB, GPU accel & AI compute VRAM). */                                     // | || [O.3.1] DOC_S1  ||
@@ -212,8 +232,8 @@ extern "C" {                                                                    
 #define OMNI_FAITHNET_OFFLINE_RUNG_MIN OMNI_FAITHNET_RUNG_FLOOR                                                      // | || [PIN] OFF_MIN1  ||
 /** @brief Upper config clamp rail for tunable offline FaithNet rung ceiling (3 = LOCAL). */                         // | || [O.3.1] DOC_OH  ||
 #define OMNI_FAITHNET_OFFLINE_RUNG_MAX OMNI_FAITHNET_RUNG_LOCAL                                                      // | || [PIN] OFF_MAX3  ||
-/** @brief Canonical Track 0 / FaithNet Floppy Sector Invariant stride in bytes (512 B). */                          // | || [O.3.1] DOC_512 ||
-#define OMNI_HAL_SECTOR_BYTES_512 OMNI_U_CONST(512)                                                                // ==| || [PIN] SEC_512   ||
+/** @brief Canonical Track 0 / FaithNet Floppy Sector stride via cells.h (512 B). */                                 // | || [O.3.1] DOC_512 ||
+#define OMNI_HAL_SECTOR_BYTES_512 OMNI_SECTOR_SIZE_BYTES                                                           // ==| || [PIN] SEC_512   ||
 /** @brief Cornerstone pacer minimum legal delta clamp in milliseconds (16 ms). */                                   // | || [O.3.1] DOC_DLO ||
 #define OMNI_CAP_BUS_PACER_DELTA_MIN_MS OMNI_U_CONST(16)                                                             // | || [PIN] DLT_16    ||
 /** @brief Cornerstone pacer default spiral-of-death delta clamp in milliseconds (100 ms). */                        // | || [O.3.1] DOC_DDF ||
@@ -335,6 +355,7 @@ typedef enum omnicode_faithnet_rung {                                           
 #define OMNI_CAP_BUS_BAD_DELTA_HI ((uint16_t)OMNI_U_CONST(2000))                                                     // | || [PIN] BAD_DHI   ||
 #define OMNI_CAP_BUS_BAD_SUBSTEPS_HI ((uint8_t)OMNI_U_CONST(32))                                                     // | || [PIN] BAD_SUB   ||
 #define OMNI_CAP_BUS_POISON_UPPER_MASK64 ((uint64_t)0x00010000ULL)                                                   // | || [PIN] BAD_UP64  ||
+#define OMNI_CAP_BUS_POISON_EXT_MASK64 ((uint64_t)0x0100ULL)                                                         // | || [PIN] BAD_EX64  ||
 #define OMNI_CAP_BUS_PROBE_ADDR_ALIGNED ((uint64_t)0x00001000ULL)                                                    // | || [PIN] ADDR_OK   ||
 #define OMNI_CAP_BUS_PROBE_ADDR_MISALIGNED ((uint64_t)0x00001004ULL)                                                 // | || [PIN] ADDR_BAD  ||
 #define OMNI_CAP_BUS_PROBE_BAD_SLOT ((int8_t)(-8))                                                                   // | || [PIN] SLOT_BAD  ||
@@ -621,13 +642,22 @@ OMNI_NODISCARD static inline bool omni_cap_bus_ptr_is_aligned(uint64_t bus_addr)
   const uint64_t align_mask = (uint64_t)OMNI_HAL_BUS_PTR_ALIGN_BYTES - (uint64_t)1U;                                 // | || [B.1.1] ALN_MK  ||
   return (bus_addr != OMNI_CAP_BUS_ZERO_U64) && ((bus_addr & align_mask) == OMNI_CAP_BUS_ZERO_U64);                // ==| || [B.1.1] ALN_RET ||
 }                                                                                                                    // | || [B.1.1] END_ALN ||
-/** @brief Return true iff low mask bits 16..63 == 0 and ext_ready_mask64 == 0 (Rev 5 clean). */                     // | || [B.1.1] DOC_CLN ||
+/** @brief Return true iff low mask bits 16..63 == 0 and ext mask bits 8..63 == 0 (Rev 5 clean). */                  // | || [B.1.1] DOC_CLN ||
 OMNI_NODISCARD static inline bool omni_cap_bus_mask64_is_clean(                                                      // | || [B.1.1] FN_CLN1 ||
     uint64_t ready_mask64, uint64_t ext_ready_mask64                                                                 // | || [B.1.1] FN_CLN2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.1] FN_CLN3 ||
   return ((ready_mask64 & ~((uint64_t)OMNI_HAL_CAP_VALID_MASK16)) == OMNI_CAP_BUS_ZERO_U64)                          // | || [B.1.1] CLN_LO  ||
-      && (ext_ready_mask64 == OMNI_CAP_BUS_ZERO_U64);                                                              // ==| || [B.1.1] CLN_RET ||
+      && ((ext_ready_mask64 & ~((uint64_t)OMNI_HAL_EXT_KNOWN_MASK64)) == OMNI_CAP_BUS_ZERO_U64);                   // ==| || [B.1.1] CLN_RET ||
 }                                                                                                                    // | || [B.1.1] END_CLN ||
+/** @brief Return true iff bus is non-null and carries every requested OMNI_HAL_EXT_* flag bit. */                   // | || [B.1.1] DOC_EXT ||
+OMNI_NODISCARD static inline bool omni_hal_bus_has_ext_cap(                                                          // | || [B.1.1] FN_EXT1 ||
+    const omnicode_hal_bus_descriptor_t *bus, uint64_t ext_mask                                                      // | || [B.1.1] FN_EXT2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.1] FN_EXT3 ||
+  if ((bus == OMNI_NULL) || (ext_mask == OMNI_CAP_BUS_ZERO_U64)) {                                                   // | || [B.1.1] EX_NUL  ||
+    return false;                                                                                                    // | || [B.1.1] EX_RF   ||
+  }                                                                                                                  // | || [B.1.1] EX_ENL  ||
+  return (bus->ext_ready_mask64 & ext_mask) == ext_mask;                                                           // ==| || [B.1.1] EX_RET  ||
+}                                                                                                                    // | || [B.1.1] END_EXT ||
 /** @brief Return true iff surface_id lies within the 7 HAL peripheral surfaces [0..6]. */                           // | || [B.1.1] DOC_SV  ||
 OMNI_NODISCARD static inline bool omni_cap_bus_surface_is_valid(uint8_t surface_id) OMNI_NOEXCEPT {                  // | || [B.1.1] FN_SV   ||
   return surface_id < (uint8_t)OMNI_HAL_SURFACE_COUNT;                                                             // ==| || [B.1.1] SV_RET  ||
@@ -1080,7 +1110,7 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_synthesiz
   clean_mask = ready_mask64 & (uint64_t)OMNI_HAL_CAP_VALID_MASK16;                                                   // | || [B.3.1] SY_MK   ||
   omni_cap_bus_clear(&tmp);                                                                                          // | || [B.3.1] SY_ZRO  ||
   tmp.ready_mask64 = clean_mask;                                                                                     // | || [B.3.1] SY_W01  ||
-  tmp.ext_ready_mask64 = OMNI_CAP_BUS_ZERO_U64;                                                                      // | || [B.3.1] SY_W02  ||
+  tmp.ext_ready_mask64 = ext_ready_mask64 & (uint64_t)OMNI_HAL_EXT_KNOWN_MASK64;                                     // | || [B.3.1] SY_W02  ||
   tmp.interface_rev = (uint32_t)OMNI_CAP_BUS_INTERFACE_REV;                                                          // | || [B.3.1] SY_W03  ||
   tmp.clock_hz = omni_cap_envelope_clock_hz_for_tier(env->tier_code);                                                // | || [B.3.1] SY_W04  ||
   tmp.audio_hz = omni_cap_bus_surface_is_ready(clean_mask, (uint8_t)OMNI_HAL_SURF_AUDIO)                             // | || [B.3.1] SY_W05A ||
@@ -1368,9 +1398,13 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA8_OP  ||
     (OMNI_HAL_BUS_CSR_SLOT == (-7))                                                                                  // | || [A.1.1] SA8_C1  ||
         && (OMNI_HAL_BUS_PTR_ALIGN_BYTES == OMNI_U_CONST(8))                                                         // | || [A.1.1] SA8_C2  ||
-        && (OMNI_HAL_SECTOR_BYTES_512 == OMNI_U_CONST(512)),                                                         // | || [A.1.1] SA8_C3  ||
+        && (OMNI_HAL_SECTOR_BYTES_512 == OMNI_SECTOR_SIZE_BYTES)                                                     // | || [A.1.1] SA8_C3  ||
+        && (OMNI_HAL_EXT_BIT_COUNT == OMNI_U_CONST(8))                                                               // | || [A.1.1] SA8_C4  ||
+        && ((OMNI_HAL_EXT_DMA | OMNI_HAL_EXT_IOMMU | OMNI_HAL_EXT_RTC_WALLCLOCK                                      // | || [A.1.1] SA8_C5A ||
+             | OMNI_HAL_EXT_HV_GUEST | OMNI_HAL_EXT_PCIE_ECAM | OMNI_HAL_EXT_VIRTIO                                  // | || [A.1.1] SA8_C5B ||
+             | OMNI_HAL_EXT_TPM_RNG | OMNI_HAL_EXT_NVME_WEAR) == OMNI_HAL_EXT_KNOWN_MASK64),                         // | || [A.1.1] SA8_C5C ||
     cap_bus_option4_slot_align_512_pin,                                                                              // | || [A.1.1] SA8_NM  ||
-    "Option 4 @-7 slot, 8B alignment and 512B Floppy Sector stride must hold");                                      // | || [A.1.1] SA8_MS  ||
+    "Option 4 @-7 slot, 8B align, 512B sector & 8 ext HAL flags (0xFF) must hold");                                  // | || [A.1.1] SA8_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA9_OP  ||
     (OMNI_HAL_SURFACE_COUNT == OMNI_U_CONST(7))                                                                      // | || [A.1.1] SA9_C1  ||
         && (OMNI_HAL_SURFACE_MASK_ALL == OMNI_U_CONST(0x7F))                                                         // | || [A.1.1] SA9_C2  ||
@@ -1478,7 +1512,12 @@ omni_cap_bus_sec2_never_fail(void) OMNI_NOEXCEPT {                              
       && (omni_cap_bus_synthesize(OMNI_CAP_BUS_POISON_UPPER_MASK64, OMNI_CAP_BUS_ZERO_U64, &env_ok,                  // | || [A.2.1] R6A     ||
           OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                         // | || [A.2.1] R6B     ||
           (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                            // | || [A.2.1] R6C     ||
-          &base, &b_canary, &csrc) == OMNI_CAP_BUS_ROLLBACK);                                                        // | || [A.2.1] R6D     ||
+          &base, &b_canary, &csrc) == OMNI_CAP_BUS_ROLLBACK)                                                         // | || [A.2.1] R6D     ||
+      && (omni_cap_bus_synthesize(                                                                                   // | || [A.2.1] R7A1    ||
+          OMNI_CAP_BUS_PROBE_IDEAL_MASK64, OMNI_CAP_BUS_POISON_EXT_MASK64, &env_ok,                                  // | || [A.2.1] R7A2    ||
+          OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                         // | || [A.2.1] R7B     ||
+          (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                            // | || [A.2.1] R7C     ||
+          &base, &b_canary, &csrc) == OMNI_CAP_BUS_ROLLBACK);                                                        // | || [A.2.1] R7D     ||
   {                                                                                                                  // | || [A.2.1] PT_BLK  ||
     const int8_t slot_ok = (int8_t)OMNI_HAL_BUS_CSR_SLOT;                                                            // | || [A.2.1] PT_SL   ||
     ptr_ok = (omni_cap_bus_ptr_sentinel(OMNI_CAP_BUS_PROBE_ADDR_ALIGNED, slot_ok, &base)                             // | || [A.2.1] P1A     ||
@@ -1585,18 +1624,30 @@ omni_cap_bus_edge_probe(void) OMNI_NOEXCEPT {                                   
     env_ok = (st1 == OMNI_CAP_ENVELOPE_PROCEED) && (st0 == OMNI_CAP_ENVELOPE_AWAIT);                                 // | || [A.4.1] EV_OK   ||
   }                                                                                                                  // | || [A.4.1] EV_END  ||
   {                                                                                                                  // | || [A.4.1] SY_BLK  ||
+    omnicode_hal_bus_descriptor_t b_ext;                                                                             // | || [A.4.1] SY_BX   ||
+    const uint64_t ext_pair = (uint64_t)OMNI_HAL_EXT_DMA | (uint64_t)OMNI_HAL_EXT_IOMMU;                             // | || [A.4.1] SY_EP   ||
     const enum omnicode_cap_bus_status bs1 = omni_cap_bus_synthesize(                                                // | || [A.4.1] SY_1A   ||
         OMNI_CAP_BUS_PROBE_IDEAL_MASK64, OMNI_CAP_BUS_ZERO_U64, &e_idl,                                              // | || [A.4.1] SY_1B   ||
         OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                           // | || [A.4.1] SY_1C   ||
         (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                              // | || [A.4.1] SY_1D   ||
         &fb_cfg, &b_idl, &s_idl);                                                                                    // | || [A.4.1] SY_1E   ||
+    const enum omnicode_cap_bus_status bsx = omni_cap_bus_synthesize(                                                // | || [A.4.1] SY_XA   ||
+        OMNI_CAP_BUS_PROBE_IDEAL_MASK64, ext_pair, &e_idl,                                                           // | || [A.4.1] SY_XB   ||
+        OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                           // | || [A.4.1] SY_XC   ||
+        (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                              // | || [A.4.1] SY_XD   ||
+        &fb_cfg, &b_ext, (omnicode_cap_bus_source_t *)OMNI_NULL);                                                    // | || [A.4.1] SY_XE   ||
     const enum omnicode_cap_bus_status bs0 = omni_cap_bus_synthesize(                                                // | || [A.4.1] SY_0A   ||
         OMNI_CAP_BUS_PROBE_MIN_MASK64, OMNI_CAP_BUS_ZERO_U64, &e_min,                                                // | || [A.4.1] SY_0B   ||
         (uint32_t)OMNI_CAP_ENV_RAM_HEADLESS_FLOOR_MIB, OMNI_CAP_BUS_ZERO_U32,                                        // | || [A.4.1] SY_0C   ||
         (uint16_t)OMNI_CAP_BUS_VIEW_COLS_MIN, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_MIN,                                  // | || [A.4.1] SY_0D   ||
         &fb_cfg, &b_min, &s_min);                                                                                    // | || [A.4.1] SY_0E   ||
-    syn_ok = (bs1 == OMNI_CAP_BUS_PROCEED) && (bs0 == OMNI_CAP_BUS_AWAIT)                                            // | || [A.4.1] SY_OK1  ||
-        && omni_cap_bus_is_coherent(&b_idl) && omni_cap_bus_is_coherent(&b_min)                                      // | || [A.4.1] SY_OK2  ||
+    syn_ok = (bs1 == OMNI_CAP_BUS_PROCEED) && (bsx == OMNI_CAP_BUS_PROCEED)                                          // | || [A.4.1] SY_OK1  ||
+        && (bs0 == OMNI_CAP_BUS_AWAIT)                                                                               // | || [A.4.1] SY_OK1B ||
+        && omni_cap_bus_is_coherent(&b_idl) && omni_cap_bus_is_coherent(&b_ext)                                      // | || [A.4.1] SY_OK2  ||
+        && omni_cap_bus_is_coherent(&b_min)                                                                          // | || [A.4.1] SY_OK2B ||
+        && omni_hal_bus_has_ext_cap(&b_ext, (uint64_t)OMNI_HAL_EXT_DMA)                                              // | || [A.4.1] SY_EX1  ||
+        && omni_hal_bus_has_ext_cap(&b_ext, (uint64_t)OMNI_HAL_EXT_IOMMU)                                            // | || [A.4.1] SY_EX2  ||
+        && !omni_hal_bus_has_ext_cap(&b_ext, (uint64_t)OMNI_HAL_EXT_VIRTIO)                                          // | || [A.4.1] SY_EX3  ||
         && (b_idl.surface_mask == (uint8_t)OMNI_HAL_SURFACE_MASK_ALL)                                                // | || [A.4.1] SY_OK3  ||
         && (b_idl.faithnet_max_rung == (uint8_t)OMNI_FAITHNET_RUNG_LOCAL)                                            // | || [A.4.1] SY_OK4  ||
         && (b_idl.allow_global_egress == OMNI_CAP_BUS_ZERO_U8)                                                       // | || [A.4.1] SY_OK5  ||

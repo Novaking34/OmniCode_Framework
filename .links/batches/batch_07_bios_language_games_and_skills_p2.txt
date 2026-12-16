@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_001_fractal_machines_comments_and_anti_collapse.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_002_circadian_clock_ticks_await_and_self_healing.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_003_five_block_reference_chassis_and_t4_closing_positions.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_004_goal_orientation_circuit_triad_and_header_blocks_4_5.md
@@ -27,6 +28,8 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_032_moral_bedrock_embodiment_free_will_and_five_block_identity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -40,6 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_005_step5_toml_audit_block_4x4_signals_and_dar_localization.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_006_step6_toml_closing_block_double_rail_and_full_5_block_completion.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.json
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md

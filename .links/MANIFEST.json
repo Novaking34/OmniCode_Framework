@@ -7,11 +7,11 @@
     "FaithNet": "https://github.com/Novaking34/FaithNet@de3ab08d2e4e",
     "Tenebris-and-Lux": "https://github.com/Novaking34/Tenebris-and-Lux@2b4442aa3e13"
   },
-  "total_tracked_files": 1505,
-  "non_empty_utf8_files": 1443,
+  "total_tracked_files": 1522,
+  "non_empty_utf8_files": 1460,
   "empty_stub_files": 11,
   "binary_files": 51,
-  "clean_room_utf8_files": 605,
+  "clean_room_utf8_files": 614,
   "batch_count": 18,
   "batches": [
     {
@@ -29,8 +29,8 @@
     {
       "filename": "batch_02_track0_headers_floors_0_to_2.txt",
       "title": "Track 0 Active C/ASM Headers (Floors 0..2C)",
-      "url_count": 27,
-      "sha256": "859dfc3eece3640a4798b8adc874d5091cb48a449adbfd5dfb98a4d08bc247d5"
+      "url_count": 29,
+      "sha256": "64fd68436526d0d0e3ce1b12e7a63cfd2311115c2b0cbb43ae4d7c43807ba3d2"
     },
     {
       "filename": "batch_03_track0_headers_floors_3_to_6_and_verify.txt",
@@ -78,37 +78,37 @@
       "filename": "batch_07_bios_language_games_and_skills_p1.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 1)",
       "url_count": 45,
-      "sha256": "b7666d5b5834ccf513328c5386e7a134a3214d2445e2ad6a74fff644f1bb7398"
+      "sha256": "b29195838193226a431612764e92cd536d4f3b65e38cf663845c81eaffb340ea"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p2.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 2)",
       "url_count": 45,
-      "sha256": "82f65f9a377aaed80ae792ed39ead1e7d2d5d2f932699036647e89821094d99a"
+      "sha256": "7564657169a954e70630a4234a99c589c5e46c78b9b3782afa281adf0b849ae8"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p3.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 3)",
       "url_count": 45,
-      "sha256": "5315b8251ed8b1629e2830f3ce3d2cc5201c1444b21d936542f54c5168b4406b"
+      "sha256": "c6ae8db22af9c18b18f629bcbfcffd702245fa266940d03860258f6d19228e3c"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p4.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 4)",
       "url_count": 45,
-      "sha256": "43068d7e5acb7acb63ddf39c84620ba46a158b1ef9f12d9e09cc8847d630d1ed"
+      "sha256": "454c72443cb0bd3f37f93c65fa7c5a340b0d7493e49788866383e1efa3a533dd"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p5.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 5)",
       "url_count": 45,
-      "sha256": "6e53b2d1fcf84410e23f20d3122ff5d6935320224ad7700f67c771d08142cc18"
+      "sha256": "772ce2f9b2d44db94f56b6f56f2d30e4c6fc3a38dde7ec08c51f96f175d03f92"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p6.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 6)",
-      "url_count": 12,
-      "sha256": "15257936648ded0ed8c1d654ad77a4ead9a3e8580a2a3134c1383ea1b8c6aae2"
+      "url_count": 18,
+      "sha256": "d9b56b7520ed123e4e950b3eacfe152f1647ca581a4f592677096009a9f138c6"
     },
     {
       "filename": "batch_08_submodules_faithnet_and_tenebris_p1.txt",
@@ -126,23 +126,23 @@
   "generated_files": [
     {
       "path": ".links/01_clean_room_track0_bedrock.md",
-      "bytes": 81454,
-      "sha256": "acce0b852ab3443bad615cc2e7ffbb73a590796649706d638af57d1881427cb0"
+      "bytes": 82310,
+      "sha256": "22819244fff6f14cc082ae27128f606db7581fd8f2b0f8de3be80de2ac10d7e4"
     },
     {
       "path": ".links/02_clean_room_track7_and_build_house.md",
       "bytes": 93992,
-      "sha256": "9351fb2ad9cad390f43983744a2cf3982870f60b3a917443e8e22fc910518911"
+      "sha256": "d26e80c84762f6d77195c8d8b92b6e40339203532d903d412676eb1997a566aa"
     },
     {
       "path": ".links/03_portable_bios_and_living_language.md",
-      "bytes": 102031,
-      "sha256": "a73084c481bce1881a6541f3ec2459186edb730692e93a61c0c75c795a506d67"
+      "bytes": 105052,
+      "sha256": "bcd614ad771cd6b82ec28ef8fe16a7382b5746661bf33978011d3039abe7f6ff"
     },
     {
       "path": ".links/04_legacy_root_tracks_and_manuals.md",
-      "bytes": 309755,
-      "sha256": "6595c0238a19884f0f7d18c7728daad2a59a09f7d6ff625a653185b2e1930057"
+      "bytes": 309973,
+      "sha256": "4a9b8ee9f7e0e32787909a644aa0d5dd2442e8edb062f1fca6abc89ffcbc825a"
     },
     {
       "path": ".links/05_sovereign_submodules_faithnet_and_tenebris.md",
@@ -151,18 +151,18 @@
     },
     {
       "path": ".links/ALL_CLEANROOM_RAW_URLS.txt",
-      "bytes": 105272,
-      "sha256": "2257562ae56fcfefbc9bfcaadde62962c98d738874ed3de49ed6c1dd0c5c6804"
+      "bytes": 106769,
+      "sha256": "aeb944d65f3115c14e43b1bb038591848e013281dc23431f5f9fd546ce0d228a"
     },
     {
       "path": ".links/ALL_TRACKED_RAW_URLS.txt",
-      "bytes": 252670,
-      "sha256": "138788fce909ac94639fcef3f78cf260fb629b948fcab0f05d63708967d66fdd"
+      "bytes": 255385,
+      "sha256": "f978d5e2dd39c1bf092d92bdd27861f49976d82db380cfd2252e88b8507d0a1a"
     },
     {
       "path": ".links/README.md",
       "bytes": 20660,
-      "sha256": "8f5e8a82ab2b15e502607403964ea79716994197c2529c92292be72dfdc9a2c4"
+      "sha256": "27048b7ecdc372d0dbc7a81a3951d42ed2e185abfca51960eb495a993a8f1808"
     },
     {
       "path": ".links/batches/batch_00_golden_core_40.txt",
@@ -176,8 +176,8 @@
     },
     {
       "path": ".links/batches/batch_02_track0_headers_floors_0_to_2.txt",
-      "bytes": 5012,
-      "sha256": "859dfc3eece3640a4798b8adc874d5091cb48a449adbfd5dfb98a4d08bc247d5"
+      "bytes": 5376,
+      "sha256": "64fd68436526d0d0e3ce1b12e7a63cfd2311115c2b0cbb43ae4d7c43807ba3d2"
     },
     {
       "path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify.txt",
@@ -216,33 +216,33 @@
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p1.txt",
-      "bytes": 6862,
-      "sha256": "b7666d5b5834ccf513328c5386e7a134a3214d2445e2ad6a74fff644f1bb7398"
+      "bytes": 6788,
+      "sha256": "b29195838193226a431612764e92cd536d4f3b65e38cf663845c81eaffb340ea"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p2.txt",
-      "bytes": 8867,
-      "sha256": "82f65f9a377aaed80ae792ed39ead1e7d2d5d2f932699036647e89821094d99a"
+      "bytes": 9003,
+      "sha256": "7564657169a954e70630a4234a99c589c5e46c78b9b3782afa281adf0b849ae8"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p3.txt",
-      "bytes": 6569,
-      "sha256": "5315b8251ed8b1629e2830f3ce3d2cc5201c1444b21d936542f54c5168b4406b"
+      "bytes": 6659,
+      "sha256": "c6ae8db22af9c18b18f629bcbfcffd702245fa266940d03860258f6d19228e3c"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p4.txt",
-      "bytes": 7154,
-      "sha256": "43068d7e5acb7acb63ddf39c84620ba46a158b1ef9f12d9e09cc8847d630d1ed"
+      "bytes": 7213,
+      "sha256": "454c72443cb0bd3f37f93c65fa7c5a340b0d7493e49788866383e1efa3a533dd"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p5.txt",
-      "bytes": 5689,
-      "sha256": "6e53b2d1fcf84410e23f20d3122ff5d6935320224ad7700f67c771d08142cc18"
+      "bytes": 5728,
+      "sha256": "772ce2f9b2d44db94f56b6f56f2d30e4c6fc3a38dde7ec08c51f96f175d03f92"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p6.txt",
-      "bytes": 1628,
-      "sha256": "15257936648ded0ed8c1d654ad77a4ead9a3e8580a2a3134c1383ea1b8c6aae2"
+      "bytes": 2398,
+      "sha256": "d9b56b7520ed123e4e950b3eacfe152f1647ca581a4f592677096009a9f138c6"
     },
     {
       "path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt",

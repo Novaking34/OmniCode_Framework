@@ -14,6 +14,7 @@
 | `README.md` | 466 L / 33.0 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/README.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/README.md) |
 | `manifest.omni` | 712 L / 35.9 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/manifest.omni) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/manifest.omni) |
 | `manifest.tape` | 429 L / 21.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/manifest.tape) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/manifest.tape) |
+| `read_this.txt` | 171 L / 32.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/read_this.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/read_this.txt) |
 
 ## Legacy Stage-0/1 NotebookLM Multi-Volume PDF Manuals (`docs/notebooklm/`)
 

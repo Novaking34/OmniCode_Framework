@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-15                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -150,9 +150,9 @@ realpath_module_lookup = true                                                   
 # || | - [B.3] {Circle}   Dual WHY & Body Contract       : Y=Body contract & Block 4 handoff (BODY --> AUDIT).          | || [B.0] ITEM_3    ||
 # || |    Floor 6 (rank=6): <TRACK 0>/CMakeLists.txt           (deps=[0..5]  | project() + CTest + 6-baton + Ninja)     | || [B.0] MAP_F6    ||
 # || |    Floor 5 (rank=5): cmake/track_0/probe_matrix.cmake   (deps=[0..4]  | 57 probes: 36C+1ASM+18CXX+2GenCfg)       | || [B.0] MAP_F5    ||
-# || |    Floor 4 (rank=4): cmake/track_0/asm_probes.cmake     (deps=[0,1,2] | 57-const .S + C driver stager)           | || [B.0] MAP_F4    ||
-# || |    Floor 3 (rank=3): cmake/track_0/config_seam.cmake    (deps=[0,1,2] | 10-table/152-valve bedrock_config.gen.h) | || [B.0] MAP_F3    ||
-# || |    Floor 2 (rank=2): cmake/track_0/headers.cmake        (deps=[0]     | Include House 41/41 + 9 Pass-2 stubs)    | || [B.0] MAP_F2    ||
+# || |    Floor 4 (rank=4): cmake/track_0/asm_probes.cmake     (deps=[0,1,2] | 60-const .S + C driver stager)           | || [B.0] MAP_F4    ||
+# || |    Floor 3 (rank=3): cmake/track_0/config_seam.cmake    (deps=[0,1,2] | 10-table/159-valve bedrock_config.gen.h) | || [B.0] MAP_F3    ||
+# || |    Floor 2 (rank=2): cmake/track_0/headers.cmake        (deps=[0]     | Include House 43/43 + 9 Pass-2 stubs)    | || [B.0] MAP_F2    ||
 # || |    Floor 1 (rank=1): cmake/probe_factory.cmake          (deps=[0]     | write_if_changed + C/CXX/ASM + TIMEOUT)  | || [B.0] MAP_F1    ||
 # || |    Floor 0 (rank=0): cmake/toolchain.cmake              (deps=[]      | T4 + t4_reduce + C99..23/CXX11..23)      | || [B.0] MAP_F0    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -181,21 +181,21 @@ rank = 2                                                                        
 class = "cmake_module"                                                                                                # | || [B.1.1] F2_CLS  ||
 depends_on_floors = [0]                                                                                               # | || [B.1.1] F2_DEPS ||
 modules = ["cmake/track_0/headers.cmake"]                                                                             # | || [B.1.1] F2_MODS ||
-role = "Track 0 Floor 2: Include House 41/41 active + 9 0:AWAIT fence & INTERFACE library"                            # | || [B.1.1] F2_ROLE ||
+role = "Track 0 Floor 2: Include House 43/43 active + 9 0:AWAIT fence & INTERFACE library"                            # | || [B.1.1] F2_ROLE ||
 [[floors]]                                                                                                            # | || [B.1.1] F3_TBL  ||
 name = "floor_3_track0_config_seam"                                                                                   # | || [B.1.1] F3_NAME ||
 rank = 3                                                                                                              # | || [B.1.1] F3_RANK ||
 class = "cmake_module"                                                                                                # | || [B.1.1] F3_CLS  ||
 depends_on_floors = [0, 1, 2]                                                                                         # | || [B.1.1] F3_DEPS ||
 modules = ["cmake/track_0/config_seam.cmake"]                                                                         # | || [B.1.1] F3_MODS ||
-role = "Track 0 Floor 3: Pure-CMake 10-table/152-valve bedrock_config.gen.h & seam target"                            # | || [B.1.1] F3_ROLE ||
+role = "Track 0 Floor 3: Pure-CMake 10-table/159-valve bedrock_config.gen.h & seam target"                            # | || [B.1.1] F3_ROLE ||
 [[floors]]                                                                                                            # | || [B.1.1] F4_TBL  ||
 name = "floor_4_track0_asm_probes"                                                                                    # | || [B.1.1] F4_NAME ||
 rank = 4                                                                                                              # | || [B.1.1] F4_RANK ||
 class = "cmake_module"                                                                                                # | || [B.1.1] F4_CLS  ||
 depends_on_floors = [0, 1, 2]                                                                                         # | || [B.1.1] F4_DEPS ||
 modules = ["cmake/track_0/asm_probes.cmake"]                                                                          # | || [B.1.1] F4_MODS ||
-role = "Track 0 Floor 4: 57-const Floor 0..6 .S assembly preprocessor witness & C driver"                             # | || [B.1.1] F4_ROLE ||
+role = "Track 0 Floor 4: 60-const Floor 0..6 .S assembly preprocessor witness & C driver"                             # | || [B.1.1] F4_ROLE ||
 [[floors]]                                                                                                            # | || [B.1.1] F5_TBL  ||
 name = "floor_5_track0_probe_matrix"                                                                                  # | || [B.1.1] F5_NAME ||
 rank = 5                                                                                                              # | || [B.1.1] F5_RANK ||
@@ -263,7 +263,7 @@ exports = [                                                                     
     "omnicode_t0_verify_header_floor",                                                                                # | || [B.2.1] M2_EX2  ||
 ]                                                                                                                     # | || [B.2.1] M2_EXE  ||
 t4_rails = 3                                                                                                          # | || [B.2.1] M2_RAIL ||
-role = "7-Floor Include House 41/41 active + 9 0:AWAIT fence & omnicode_track0_bedrock"                               # | || [B.2.1] M2_ROLE ||
+role = "7-Floor Include House 43/43 active + 9 0:AWAIT fence & omnicode_track0_bedrock"                               # | || [B.2.1] M2_ROLE ||
 [[modules]]                                                                                                           # | || [B.2.1] M3_TBL  ||
 path = "cmake/track_0/config_seam.cmake"                                                                              # | || [B.2.1] M3_PATH ||
 floor = "floor_3_track0_config_seam"                                                                                  # | || [B.2.1] M3_FLR  ||
@@ -286,7 +286,7 @@ exports = [                                                                     
     "omnicode_track0_bedrock_gen_config",                                                                             # | || [B.2.1] M3_EX2  ||
 ]                                                                                                                     # | || [B.2.1] M3_EXE  ||
 t4_rails = 3                                                                                                          # | || [B.2.1] M3_RAIL ||
-role = "Pure-CMake 10-table/152-valve bedrock_config.gen.h & seam probe generator"                                    # | || [B.2.1] M3_ROLE ||
+role = "Pure-CMake 10-table/159-valve bedrock_config.gen.h & seam probe generator"                                    # | || [B.2.1] M3_ROLE ||
 [[modules]]                                                                                                           # | || [B.2.1] M4_TBL  ||
 path = "cmake/track_0/asm_probes.cmake"                                                                               # | || [B.2.1] M4_PATH ||
 floor = "floor_4_track0_asm_probes"                                                                                   # | || [B.2.1] M4_FLR  ||
@@ -309,7 +309,7 @@ exports = [                                                                     
     "OMNI_T0_ASM_OBSERVED_CONSTS",                                                                                    # | || [B.2.1] M4_EX2  ||
 ]                                                                                                                     # | || [B.2.1] M4_EXE  ||
 t4_rails = 3                                                                                                          # | || [B.2.1] M4_RAIL ||
-role = "Track 0 57-const Floor 0..6 .S assembly witness & C driver stager"                                            # | || [B.2.1] M4_ROLE ||
+role = "Track 0 60-const Floor 0..6 .S assembly witness & C driver stager"                                            # | || [B.2.1] M4_ROLE ||
 [[modules]]                                                                                                           # | || [B.2.1] M5_TBL  ||
 path = "cmake/track_0/probe_matrix.cmake"                                                                             # | || [B.2.1] M5_PATH ||
 floor = "floor_5_track0_probe_matrix"                                                                                 # | || [B.2.1] M5_FLR  ||
@@ -395,10 +395,10 @@ floor_count = 7                                                                 
 module_count = 6                                                                                                      # | || [A.1] MODULES   ||
 orchestrator_count = 1                                                                                                # | || [A.1] ORCH      ||
 registry_entries = 7                                                                                                  # | || [A.1] ENTRIES   ||
-track0_public_headers = 41                                                                                            # | || [A.1] T0_PUB    ||
-track0_asm_headers = 41                                                                                               # | || [A.1] T0_ASM    ||
-track0_config_valves = 152                                                                                            # | || [A.1] T0_VALVES ||
-track0_asm_consts = 57                                                                                                # | || [A.1] T0_ASM57  ||
+track0_public_headers = 43                                                                                            # | || [A.1] T0_PUB    ||
+track0_asm_headers = 43                                                                                               # | || [A.1] T0_ASM    ||
+track0_config_valves = 159                                                                                            # | || [A.1] T0_VALVES ||
+track0_asm_consts = 60                                                                                                # | || [A.1] T0_ASM60  ||
 track0_probe_total = 57                                                                                               # | || [A.1] T0_PROBE  ||
 option_a_vault_cols = 143                                                                                             # | || [A.1] VAULT_W   ||
 max_line_cols = 100                                                                                                   # | || [A.1] MAX_COLS  ||
@@ -449,7 +449,7 @@ rung_layer = "Workspace CMake House -> Track Ninja configure, CTest & Track 7 om
 dag_direction = "forward_only_floor0_to_floor6_strict_monotonic_rank"                                                 # | || [A.4] DAG_DIR   ||
 halting_gate = "NULL:TRIPWIRE if rank_dep >= rank_mod, module leaks project(), or CTest != 57"                        # | || [A.4] HALT_GT   ||
 [audit.signals]                                                                                                       # | || [A.4] S_TABLE   ||
-clear_pos1 = "+1:CLEAR -> all 7 floors, 6 *.cmake, 1 orch, 152 valves & 57/57 CTest green"                            # | || [A.4] SIG_P1    ||
+clear_pos1 = "+1:CLEAR -> all 7 floors, 6 *.cmake, 1 orch, 159 valves & 57/57 CTest green"                            # | || [A.4] SIG_P1    ||
 catch_0 = "0:CATCH -> BUILD_TESTING=OFF holds factory/matrix/orch calmly in 0:AWAIT (probes=0)"                       # | || [A.4] SIG_0     ||
 throw_neg1 = "-1:THROW -> missing header, baton drift, or rank skew routed via [audit.dar]"                           # | || [A.4] SIG_N1    ||
 tripwire_null = "NULL:TRIPWIRE -> module project() leak, missing guard, or invalid domain halts"                      # | || [A.4] SIG_NL    ||
@@ -531,7 +531,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks CMake House release 
 # || | DOC: HOW  - Emits `[closing.seal]` fields matched verbatim to Proof Card & Block 4 A.5 verdict.                  | || [C.3] DOC_HOW   ||
 [closing.seal]                                                                                                        # | || [C.3] TABLE     ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PS_REF    ||
-body_ref = "Block 3 B.1..B.2 (Floors 0..6 | 6 modules + 1 orch | 152 valves | 57 probes)"                             # | || [C.3] BD_REF    ||
+body_ref = "Block 3 B.1..B.2 (Floors 0..6 | 6 modules + 1 orch | 159 valves | 57 probes)"                             # | || [C.3] BD_REF    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3] STATE     ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||

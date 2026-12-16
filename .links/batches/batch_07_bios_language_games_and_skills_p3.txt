@@ -1,3 +1,7 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.json
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/voice_tone_and_cpi_si_paradox.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/language/evolution/RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/language/evolution/RFC_2026-11-23_block_cell_shapes_and_styles.md
@@ -23,6 +27,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_04_google_drive_genesis_and_master_dissertation_bridge.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_07_moral_bedrock_free_will_and_library_of_the_third.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/project_dive_note.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_harvest_registry.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_quarry_guide.md
@@ -38,8 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/architectural_vision_plan.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/phased_migration_roadmap.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/spike_and_feasibility_plan.template.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/track_or_subsystem_sprint_plan.template.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plans_charter.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plans_registry.json
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/vision/omnicode_architecture_and_vision.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/architecture_and_verification/adoc_wireframe_alignment_and_pdf_textbook_process_report.md

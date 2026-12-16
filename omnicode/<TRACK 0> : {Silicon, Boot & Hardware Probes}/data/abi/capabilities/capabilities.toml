@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-11                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -125,11 +125,13 @@ leaf_upstream_sentinels_hex = "0x01"                                            
 upstream_registers_mask_hex = "0x07"                                                                                  # | || [O.3] UP_REG    ||
 csr_rights_slot_signed = -8                                                                                           # | || [O.3] CSR_RGT   ||
 csr_bus_slot_signed = -7                                                                                              # | || [O.3] CSR_BUS   ||
+csr_dma_slot_signed = -10                                                                                             # | || [O.3] CSR_DMA   ||
 csr_vector_slot_signed = -11                                                                                          # | || [O.3] CSR_VEC   ||
 csr_surface_slot_signed = -12                                                                                         # | || [O.3] CSR_SRF   ||
 csr_power_slot_signed = -13                                                                                           # | || [O.3] CSR_PWR   ||
+csr_bind_count = 6                                                                                                    # | || [O.3] CSR_CNT   ||
 csr_bind_core_mask_hex = "0x03"                                                                                       # | || [O.3] CSR_CORE  ||
-csr_bind_full_mask_hex = "0x1F"                                                                                       # | || [O.3] CSR_FULL  ||
+csr_bind_full_mask_hex = "0x3F"                                                                                       # | || [O.3] CSR_FULL  ||
 feature_domain_count = 6                                                                                              # | || [O.3] DOM_CNT   ||
 feature_bit_count = 48                                                                                                # | || [O.3] BIT_CNT   ||
 envelope_tier_count = 4                                                                                               # | || [O.3] ENV_CNT   ||
@@ -168,6 +170,13 @@ hal_bus_pod_bytes = 64                                                          
 hal_surface_count = 7                                                                                                 # | || [O.3] HAL_SRF   ||
 hal_cap_bit_count = 16                                                                                                # | || [O.3] HAL_BIT   ||
 hal_cap_valid_mask_hex = "0x000000000000FFFF"                                                                         # | || [O.3] HAL_MSK   ||
+hal_ext_bit_count = 8                                                                                                 # | || [O.3] EXT_BITS  ||
+hal_ext_known_mask_hex = "0x00000000000000FF"                                                                         # | || [O.3] EXT_MSK   ||
+hal_ext_flags = [                                                                                                     # | || [O.3] EXT_FL0   ||
+    "DMA", "IOMMU", "RTC_WALLCLOCK", "HV_GUEST",                                                                      # | || [O.3] EXT_FL1   ||
+    "PCIE_ECAM", "VIRTIO", "TPM_RNG", "NVME_WEAR",                                                                    # | || [O.3] EXT_FL2   ||
+]                                                                                                                     # | || [O.3] EXT_FLE   ||
+zero_page_sector_bytes = 512                                                                                          # | || [O.3] ZPG_512B  ||
 hal_surface_mask_all_hex = "0x7F"                                                                                     # | || [O.3] SRF_MSK   ||
 hal_bus_ptr_align_bytes = 8                                                                                           # | || [O.3] PTR_ALN   ||
 faithnet_max_rung_offline = 3                                                                                         # | || [O.3] FN_OFF3   ||

@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -159,6 +159,19 @@ band_enum_ids = [0, 1, 2, 3]                                                    
 room_minor_range = [1, 4]                                                                                             # | || [O.3] RM_MIN_MX ||
 leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
 null_lock_bit_hex = "0x08"                                                                                            # | || [O.3] LOCK_08   ||
+[escape_frame]                                                                                                        # | || [O.3] ESC_FRM   ||
+escape_prefix_hex = "0xF7"                                                                                            # | || [O.3] ESC_PFX   ||
+header_bytes = 3                                                                                                      # | || [O.3] ESC_HDR   ||
+max_payload_bytes = 242                                                                                               # | || [O.3] ESC_MAX   ||
+frame_pod_bytes = 8                                                                                                   # | || [O.3] ESC_POD   ||
+sub_tags = [                                                                                                          # | || [O.3] ESC_TAG   ||
+    "literal_octet=1",                                                                                                # | || [O.3] ESC_T1    ||
+    "raw_span=2",                                                                                                     # | || [O.3] ESC_T2    ||
+    "vx02_rom=3",                                                                                                     # | || [O.3] ESC_T3    ||
+    "algo02_seal=4",                                                                                                  # | || [O.3] ESC_T4    ||
+    "fnp1_frame=5",                                                                                                   # | || [O.3] ESC_T5    ||
+    "resync=6",                                                                                                       # | || [O.3] ESC_T6    ||
+]                                                                                                                     # | || [O.3] ESC_END   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION ([[bands]]) | Z=0 CHAMBER ]--------------------------------------+ || [O.4] BANDS     ||
 # || | DOC: WHAT - Partitions bytes `243..255` into T4 verdicts, domain escape, hardware traps & universal NULL `0xFF`. | || [O.4] DOC_WHAT  ||

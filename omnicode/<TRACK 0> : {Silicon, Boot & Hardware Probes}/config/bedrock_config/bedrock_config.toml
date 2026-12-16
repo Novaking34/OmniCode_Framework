@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -36,7 +36,7 @@
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Paired With bedrock_config.tablet)           | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Vault                                | || [M.5] PROFILE   ||
-# || | @scale         75 clamps + 5 seam keys + 10 tables (152 valves: Floor 0..3 + Floor 4 capabilities & landmarks)   | || [M.5] SCALE     ||
+# || | @scale         82 clamps + 5 seam keys + 10 tables (159 valves: Floor 0..3 + Floor 4 capabilities & landmarks)   | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         pairs: ./bedrock_config.tablet | feeds: bedrock/bedrock_config.gen.h, include/bedrock/            | || [M.6] WIRING    ||
@@ -51,7 +51,7 @@
 # ||   : @scripture_web Proverbs 22:3                                                                                   : || [Z:-1] WEB (+1) ||
 # ||   :   "A prudent man sees danger, and hides himself; but the simple pass on, and suffer for it." [C70.12[--00-]]   : || [Z:-1] LIGHT    ||
 # ||   : @principle     Bounded compile-time valves steer chassis and stack budgets inside immutable axioms             : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:caff13fabd0f11ffe8e3e0b3:eb63608796805e650f96cb0cfa10201538d09a3d9a4cc7af       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:b592d21b2eceaaee31acb6b2:0eb9b820244783e5f805f2650ca88835218e9df7822923c8       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -130,6 +130,7 @@ attrs_align_abs = [1, 128]                                                      
 triad_catch_abs = [1, 64]                                                                                             # | || [O.3] TRD_CAT   ||
 word_bits_abs = [16, 64]                                                                                              # | || [O.3] WRD_BIT   ||
 bytes_copy_cap_abs = [1, 255]                                                                                         # | || [O.3] BYT_CAP   ||
+bytes_bulk_max_abs = [4096, 1073741824]                                                                               # | || [O.3] BYT_BLK   ||
 trit_lift_lo5_abs = [1, 31]                                                                                           # | || [O.3] LFT_LO5   ||
 prelude_mask_abs_hex = "0xFF"                                                                                         # | || [O.3] PRE_MSK   ||
 order_mode_abs_hex = "0x0F"                                                                                           # | || [O.3] ORD_MOD   ||
@@ -144,15 +145,21 @@ sentinels_mask_abs_hex = "0x07"                                                 
 codes_plane_mode_abs_hex = "0x0F"                                                                                     # | || [O.3] CDS_MOD   ||
 dispatch_band_mask_abs_hex = "0x0F"                                                                                   # | || [O.3] DSP_MSK   ||
 table_verify_mask_abs_hex = "0x0F"                                                                                    # | || [O.3] TBL_MSK   ||
-scan_mask_abs_hex = "0x0F"                                                                                            # | || [O.3] SCN_MSK   ||
+sentinel_escape_payload_abs = [1, 242]                                                                                # | || [O.3] ESC_PAY   ||
+scan_mask_abs_hex = "0x1F"                                                                                            # | || [O.3] SCN_MSK   ||
 scan_types_mode_abs_hex = "0x0F"                                                                                      # | || [O.3] SCT_MOD   ||
 scan_parse_mode_abs_hex = "0x0F"                                                                                      # | || [O.3] SCP_MOD   ||
 scan_vault_mode_abs_hex = "0x0F"                                                                                      # | || [O.3] SCV_MOD   ||
 scan_identity_mode_abs_hex = "0x0F"                                                                                   # | || [O.3] SCI_MOD   ||
-trit_mask_abs_hex = "0x07"                                                                                            # | || [O.3] TRT_MSK   ||
+scan_path_mode_abs_hex = "0x0F"                                                                                       # | || [O.3] SCPT_MD   ||
+scan_path_bytes_abs = [32, 255]                                                                                       # | || [O.3] SCPT_BY   ||
+scan_path_depth_abs = [2, 64]                                                                                         # | || [O.3] SCPT_DP   ||
+trit_mask_abs_hex = "0x0F"                                                                                            # | || [O.3] TRT_MSK   ||
 trit_types_mode_abs_hex = "0x0F"                                                                                      # | || [O.3] TRT_TYP   ||
 trit_codec_mode_abs_hex = "0x0F"                                                                                      # | || [O.3] TRT_CDC   ||
 trit_arith_mode_abs_hex = "0x0F"                                                                                      # | || [O.3] TRT_ART   ||
+trit_cube_mode_abs_hex = "0x0F"                                                                                       # | || [O.3] TRT_CUB   ||
+trit_cube_ordinal_abs = [1, 31102]                                                                                    # | || [O.3] TRT_ORD   ||
 trit_wall_policy_abs = [0, 3]                                                                                         # | || [O.3] TRT_WAL   ||
 capabilities_mask_abs_hex = "0x0F"                                                                                    # | || [O.3] CAP_MSK   ||
 cap_types_mode_abs_hex = "0x0F"                                                                                       # | || [O.3] CPT_MOD   ||
@@ -211,21 +218,21 @@ provenance_enum = ["SRC_FALLBACK=0", "SRC_CONFIG=1", "SRC_DATA=2", "SRC_CONFIG_D
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 0..3 & Floor 4 Policy Valves (152)     | [Z:+1] BODY  || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 0..3 & Floor 4 Policy Valves (159)     | [Z:+1] BODY  || [Z:+1] BODY     ||
 # || Level 2 Rooms: [B.0] Org | B.1..B.8 Pass-1 Valves | B.9 Cap Policy | B.10 Landmark Policy | B.11 WHY & Contract      || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.11 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]-----------+ || [B.0] Z=0 BOX   ||
 # || | - [B.1] [Square]   Chassis Policy     : 15 Floor 1 hub/require_all/target/view/cells/probe policy knobs.         | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> Stack Budgets      : Fixed stack capacities for schema identity & generic tablet/TOML records.| || [B.0] COG_2     ||
 # || | - [B.3] <Triangle> Limb Routing       : `bedrock.h` direct-include policy & Wave 2.6 staged Pass-2 limb flags.   | || [B.0] COG_3     ||
-# || | - [B.4] {Circle}   Scanner Policy     : 12 Floor 2B hub + require_all + leaf masks, tab/CR, strict-143 & R1.1.   | || [B.0] COG_4     ||
-# || | - [B.5] {Circle}   Prelude Policy     : 23 Floor 0 hub + leaf mask/stage, align, triad, word/ptr, ord, bit, lft. | || [B.0] COG_5     ||
-# || | - [B.6] {Circle}   Sentinels Policy   : 12 Floor 2A hub + require_all + codes/dispatch/table masks, esc & scrub. | || [B.0] COG_6     ||
-# || | - [B.7] {Circle}   Trit Policy        : 13 Floor 2C hub + require_all + types/codec/arith masks, pad & wall.     | || [B.0] COG_7     ||
+# || | - [B.4] {Circle}   Scanner Policy     : 15 Floor 2B hub + require_all + leaf/path masks, tab/CR, 143 & R1.1.     | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   Prelude Policy     : 24 Floor 0 hub + leaf mask/stage, align, triad, word/ptr, ord, bit, byt. | || [B.0] COG_5     ||
+# || | - [B.6] {Circle}   Sentinels Policy   : 13 Floor 2A hub + require_all + codes/dispatch/table masks, esc & scrub. | || [B.0] COG_6     ||
+# || | - [B.7] {Circle}   Trit Policy        : 15 Floor 2C hub + require_all + types/codec/arith/cube masks, pad & wall.| || [B.0] COG_7     ||
 # || | - [B.8] {Circle}   Registers Policy   : 17 Floor 3 hub+leaf, CSR RO, cap48, bus-align, scrub, zero-up & table.   | || [B.0] COG_8     ||
 # || | - [B.9] {Circle}   Capabilities Policy: 30 Floor 4A hub/types/env/bus/probe mask, rsv, therm, RAM/VRAM, bus/OS.  | || [B.0] COG_9     ||
 # || | - [B.10]{Circle}   Landmarks Policy   : 11 Floor 4B hub/addr/recorder/handoff mask, W^X, 32-slot & FNV-1a knobs. | || [B.0] COG_10    ||
-# || | - [B.11]{Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `valves=152`, `no_leak`).  | || [B.0] COG_11    ||
+# || | - [B.11]{Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `valves=159`, `no_leak`).  | || [B.0] COG_11    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Chassis Default & Elasticity Policy ([chassis_policy]) | Z=0 CHASSIS ]-------------------------+ || [B.1] CHASSIS   ||
 # || | DOC: WHAT - Sets 15 Floor 1 hub, require_all, target, view, cells & probe valves (`0x0F`, `80..143x24..40`).     | || [B.1] DOC_WHAT  ||
@@ -283,12 +290,12 @@ omni_bedrock_need_landmarks = 0                                                 
 stage_explicit_default = 0                                                                                            # | || [B.3.1] STG_EXP ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # || +---[ B.4: {Circle} Floor 2B Scanner Hub & Leaf Policy ([scanner_policy]) | Z=0 SCANNER ]--------------------------+ || [B.4] SCAN_POL  ||
-# || | DOC: WHAT - Sets 12 Floor 2B hub + require_all + types/parse/vault/identity valves (`0x0F`, tab/CR, 143 & R1.1). | || [B.4] DOC_WHAT  ||
+# || | DOC: WHAT - Sets 15 Floor 2B hub + require_all + types/parse/vault/identity/path valves (0x1F, 255B, depth 16).  | || [B.4] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Floor 2B strictness and per-leaf mode knobs tunable in config without editing scanner axioms.  | || [B.4] DOC_WHY   ||
-# || | DOC: HOW  - All 12 valves obey `[axiom_clamps]` (`0x0F` hub/leaf masks with mandatory `0x08` W^X lock, `[0, 1]`).| || [B.4] DOC_HOW   ||
-# || | ---[ B.4.1: Floor 2B Hub, Types, Parse, Vault & Identity Policy Switches ]-------------------------------------- | || [B.4.1] SC_VALV ||
+# || | DOC: HOW  - All 15 valves obey [axiom_clamps] (0x1F hub, 0x0F leaf masks with mandatory 0x08 W^X lock, [0, 1]).  | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Floor 2B Hub, Types, Parse, Vault, Identity & Path Policy Switches ]-------------------------------- | || [B.4.1] SC_VALV ||
 [scanner_policy]                                                                                                      # | || [B.4.1] TABLE   ||
-omni_scan_def_mask_hex = "0x0F"                                                                                       # | || [B.4.1] SC_MASK ||
+omni_scan_def_mask_hex = "0x1F"                                                                                       # | || [B.4.1] SC_MASK ||
 omni_scan_stage_explicit = 0                                                                                          # | || [B.4.1] SC_EXPL ||
 omni_scan_require_all_default = 1                                                                                     # | || [B.4.1] SC_REQA ||
 omni_scan_types_def_mode_hex = "0x0F"                                                                                 # | || [B.4.1] ST_MODE ||
@@ -300,11 +307,14 @@ omni_scan_allow_legacy_vault = 0                                                
 omni_scan_identity_def_mode_hex = "0x0F"                                                                              # | || [B.4.1] SI_MODE ||
 omni_scan_identity_require_complete = 1                                                                               # | || [B.4.1] SI_COMP ||
 omni_scan_identity_allow_room11 = 1                                                                                   # | || [B.4.1] SI_RM11 ||
+omni_scan_path_def_mode_hex = "0x0F"                                                                                  # | || [B.4.1] PT_MODE ||
+omni_scan_path_max_bytes = 255                                                                                        # | || [B.4.1] PT_BYTS ||
+omni_scan_path_max_depth = 16                                                                                         # | || [B.4.1] PT_DPTH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 # || +---[ B.5: {Circle} Floor 0 Prelude Leaf & Hub Policy ([prelude_policy]) | Z=0 PRELUDE ]---------------------------+ || [B.5] PREL_POL  ||
-# || | DOC: WHAT - Sets 23 Floor 0 valves across prelude.h hub mask/stage, attrs, triad, width/ptr, order, bits, bytes. | || [B.5] DOC_WHAT  ||
+# || | DOC: WHAT - Sets 24 Floor 0 valves across prelude.h hub mask/stage, attrs, triad, width/ptr, order, bits, bytes. | || [B.5] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps every Rev 5 Floor 0 O.4.2 fallback knob tunable via bedrock_config.gen.h inside O.3 clamps.    | || [B.5] DOC_WHY   ||
-# || | DOC: HOW  - All 23 valves obey [axiom_clamps] (mask<=0xFF, explicit 0..1, align, catch, word/ptr, ord/bits/cap). | || [B.5] DOC_HOW   ||
+# || | DOC: HOW  - All 24 valves obey [axiom_clamps] (mask<=0xFF, explicit 0..1, align, catch, word/ptr, ord/bits/cap). | || [B.5] DOC_HOW   ||
 # || | ---[ B.5.1: Floor 0 Hub, Attributes, Triad, Width, Order, Bits, Bytes & Trit-Lift Policy Knobs ]---------------- | || [B.5.1] PR_VALV ||
 [prelude_policy]                                                                                                      # | || [B.5.1] TABLE   ||
 omni_prelude_def_mask_hex = "0xFF"                                                                                    # | || [B.5.1] P_MASK  ||
@@ -325,6 +335,7 @@ omni_bits_max_align_pow2 = 4096                                                 
 omni_bytes_min_cap = 8                                                                                                # | || [B.5.1] B_MIN   ||
 omni_bytes_ideal_cap = 64                                                                                             # | || [B.5.1] B_IDL   ||
 omni_bytes_max_cap = 255                                                                                              # | || [B.5.1] B_MAX   ||
+omni_bytes_bulk_max_bytes = 67108864                                                                                  # | || [B.5.1] B_BULK  ||
 omni_bytes_def_mode_hex = "0x0F"                                                                                      # | || [B.5.1] B_MODE  ||
 omni_trit_lift_min_lo5 = 1                                                                                            # | || [B.5.1] L_MIN   ||
 omni_trit_lift_ideal_lo5 = 31                                                                                         # | || [B.5.1] L_IDL   ||
@@ -332,9 +343,9 @@ omni_trit_lift_max_lo5 = 31                                                     
 omni_trit_lift_def_mode_hex = "0x0F"                                                                                  # | || [B.5.1] L_MODE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
 # || +---[ B.6: {Circle} Floor 2A Sentinels Leaf & Hub Policy ([sentinels_policy]) | Z=0 SENTINELS ]--------------------+ || [B.6] SENT_POL  ||
-# || | DOC: WHAT - Sets 12 Floor 2A hub + require_all + codes/dispatch/table valves (`0x07`/`0x0F`, escape & scrub).    | || [B.6] DOC_WHAT  ||
+# || | DOC: WHAT - Sets 13 Floor 2A hub + require_all + codes/dispatch/table valves (0x07/0x0F, escape 242B & scrub).   | || [B.6] DOC_WHAT  ||
 # || | DOC: WHY  - Steers operational sentinel inspection posture inside clamps while Tryte5 243+13=256 stays immutable.| || [B.6] DOC_WHY   ||
-# || | DOC: HOW  - All 12 valves obey [axiom_clamps] (`0x07` DAG, `0x08..0x0F` mandatory `0x08` NULL_LOCK, `[0, 1]`).   | || [B.6] DOC_HOW   ||
+# || | DOC: HOW  - All 13 valves obey [axiom_clamps] (0x07 DAG, 0x08..0x0F mandatory 0x08 NULL_LOCK, [1,242] & [0,1]).  | || [B.6] DOC_HOW   ||
 # || | ---[ B.6.1: Floor 2A Hub, Codes, Dispatch & Table Mask, Explicit, Escape, Trap, Seed Parity & Scrub Knobs ]----- | || [B.6.1] SN_VALV ||
 [sentinels_policy]                                                                                                    # | || [B.6.1] TABLE   ||
 omni_sentinels_def_mask_hex = "0x07"                                                                                  # | || [B.6.1] S_MASK  ||
@@ -343,6 +354,7 @@ omni_sentinels_require_all_default = 1                                          
 omni_codes_def_mode_hex = "0x0F"                                                                                      # | || [B.6.1] C_MODE  ||
 omni_codes_escape_policy = 1                                                                                          # | || [B.6.1] C_ESC   ||
 omni_codes_strict_null_trap = 1                                                                                       # | || [B.6.1] C_NULL  ||
+omni_sentinel_escape_max_payload = 242                                                                                # | || [B.6.1] C_ESMX  ||
 omni_dispatch_def_band_mask_hex = "0x0F"                                                                              # | || [B.6.1] D_MASK  ||
 omni_dispatch_trap_recovery_policy = 1                                                                                # | || [B.6.1] D_TRAP  ||
 omni_dispatch_strict_payload_halt = 1                                                                                 # | || [B.6.1] D_PAY   ||
@@ -351,12 +363,12 @@ omni_table_strict_seed_parity = 1                                               
 omni_table_scrub_on_zero = 1                                                                                          # | || [B.6.1] T_SCRB  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.6] END       ||
 # || +---[ B.7: {Circle} Floor 2C Balanced Trit Leaf & Hub Policy ([trit_policy]) | Z=0 TRIT ]--------------------------+ || [B.7] TRIT_POL  ||
-# || | DOC: WHAT - Sets 13 Floor 2C hub + require_all + types/codec/arith valves (0x07/0x0F, subword, pad & walls).     | || [B.7] DOC_WHAT  ||
+# || | DOC: WHAT - Sets 15 Floor 2C hub + require_all + types/codec/arith/cube valves (0x0F/0x0F, 31102 ord & walls).   | || [B.7] DOC_WHAT  ||
 # || | DOC: WHY  - Steers Floor 2C ternary strictness inside clamps while DualRail2..64 & radix-3 math stays immutable. | || [B.7] DOC_WHY   ||
-# || | DOC: HOW  - All 13 valves obey [axiom_clamps] (0x07 DAG, 0x08..0x0F mandatory 0x08 NULL_LOCK, [0,1] & [0,3]).    | || [B.7] DOC_HOW   ||
-# || | ---[ B.7.1: Floor 2C Hub, Types, Codec & Arith Mask, Null-Trap, Subword, Pad & Wall Policy Knobs ]-------------- | || [B.7.1] TR_VALV ||
+# || | DOC: HOW  - All 15 valves obey [axiom_clamps] (0x0F DAG, 0x08..0x0F mandatory 0x08 NULL_LOCK, [1,31102] & [0,3]).| || [B.7] DOC_HOW   ||
+# || | ---[ B.7.1: Floor 2C Hub, Types, Codec, Arith & Cube Mask, Null-Trap, Subword, Pad & Wall Policy Knobs ]-------- | || [B.7.1] TR_VALV ||
 [trit_policy]                                                                                                         # | || [B.7.1] TABLE   ||
-omni_trit_def_mask_hex = "0x07"                                                                                       # | || [B.7.1] T_MASK  ||
+omni_trit_def_mask_hex = "0x0F"                                                                                       # | || [B.7.1] T_MASK  ||
 omni_trit_stage_explicit = 0                                                                                          # | || [B.7.1] T_EXPL  ||
 omni_trit_require_all_default = 1                                                                                     # | || [B.7.1] T_REQA  ||
 omni_trit_types_def_mode_hex = "0x0F"                                                                                 # | || [B.7.1] TT_MOD  ||
@@ -369,6 +381,8 @@ omni_trit_codec_strict_word27_pad = 1                                           
 omni_trit_arith_def_mode_hex = "0x0F"                                                                                 # | || [B.7.1] TA_MOD  ||
 omni_trit_arith_default_wall = 0                                                                                      # | || [B.7.1] TA_WAL  ||
 omni_trit_arith_strict_null_poison = 1                                                                                # | || [B.7.1] TA_PSN  ||
+omni_trit_cube_def_mode_hex = "0x0F"                                                                                  # | || [B.7.1] CU_MOD  ||
+omni_trit_cube_max_ordinal = 31102                                                                                    # | || [B.7.1] CU_ORD  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.7] END       ||
 # || +---[ B.8: {Circle} Floor 3 Registers Policy ([registers_policy]) | Z=0 REGISTERS ]--------------------------------+ || [B.8] REG_POL   ||
 # || | DOC: WHAT - Sets 17 Floor 3 hub+leaf valves (0x07/0x0F, CSR RO, cap48, bus-align, scrub, zero-up & table).       | || [B.8] DOC_WHAT  ||
@@ -450,12 +464,12 @@ omni_lmk_handoff_strict_fnv1a = 1                                               
 omni_lmk_handoff_scrub_on_abort = 1                                                                                   # | || [B.10.1] LH_SCR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.10] END      ||
 # ||   + - [ B.11: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.11] Z=-1 BOX ||
-# ||   : For Everyday Builders: Groups all 152 adjustable dials into ten clean panels covering Floors 0..3 and          : || [B.11] HUMAN    ||
+# ||   : For Everyday Builders: Groups all 159 adjustable dials into ten clean panels covering Floors 0..3 and          : || [B.11] HUMAN    ||
 # ||   :   Floor 4 (capabilities & landmarks) -- every knob held safely inside immutable factory rails.                 : || [B.11] HUMAN+   ||
-# ||   : For Systems Programmers & Architects: Encodes 152 bounded valves across 10 policy tables (`chassis`..`regs`,   : || [B.11] ENGINE   ||
+# ||   : For Systems Programmers & Architects: Encodes 159 bounded valves across 10 policy tables (`chassis`..`regs`,   : || [B.11] ENGINE   ||
 # ||   :   `capabilities`, `landmarks`), keeping Option 4 split & pure ABI data untouched.                              : || [B.11] ENGINE+  ||
-# ||   : @body_contract class=toml_body | archetype=data_contract.config | valves=152 | policy_tables=10 | no_leak=true : || [B.11] CONTRACT ||
-# ||   : All 152 policy valves clamped inside 75 Block 2 axiom envelopes; yielding custody cleanly to Block 4 gates.    : || [B.11] HANDOFF  ||
+# ||   : @body_contract class=toml_body | archetype=data_contract.config | valves=159 | policy_tables=10 | no_leak=true : || [B.11] CONTRACT ||
+# ||   : All 159 policy valves clamped inside 82 Block 2 axiom envelopes; yielding custody cleanly to Block 4 gates.    : || [B.11] HANDOFF  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.11] FLOOR    ||
 # +=======================================================================================================================+===================+
 
@@ -465,7 +479,7 @@ omni_lmk_handoff_scrub_on_abort = 1                                             
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Bedrock Config 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]---------------+ || [A.0] QA_INDEX  ||
 # || | - [class]   toml_audit : Bedrock Config Contract (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).        | || [A.0] HOST_CLS  ||
-# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` valve count (152), 10 tables & 75 strict clamp rails.| || [A.0] STEP_1    ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` valve count (159), 10 tables & 82 strict clamp rails.| || [A.0] STEP_1    ||
 # || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` rejects out-of-clamp knobs, data-mix & legacy drift. | || [A.0] STEP_2    ||
 # || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` `omnicheck` TOML/tablet/seal/track parity checks.    | || [A.0] STEP_3    ||
 # || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
@@ -473,14 +487,14 @@ omni_lmk_handoff_scrub_on_abort = 1                                             
 # || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Config Clamp Calipers) | Z=0 ALWAYS_PASS ]----------------------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Locks 10 policy tables, 152 valves, 75 clamps, strict-143 default, Pass 2 off & stone twin.          | || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Locks 10 policy tables, 159 valves, 82 clamps, strict-143 default, Pass 2 off & stone twin.          | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately before out-of-range knobs reach C headers.    | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.invariants]` binds exact machine-checked counts cross-verified against the stone twin.       | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] INV_SEC ||
 expected_policy_tables = 10                                                                                           # | || [A.1.1] TABLES  ||
-expected_total_valves = 152                                                                                           # | || [A.1.1] VALVES  ||
-expected_axiom_clamps = 75                                                                                            # | || [A.1.1] CLAMPS  ||
+expected_total_valves = 159                                                                                           # | || [A.1.1] VALVES  ||
+expected_axiom_clamps = 82                                                                                            # | || [A.1.1] CLAMPS  ||
 strict_143_default = true                                                                                             # | || [A.1.1] STR143  ||
 legacy_vault_default = false                                                                                          # | || [A.1.1] NO_LEG  ||
 pass2_limbs_default_off = true                                                                                        # | || [A.1.1] PASS2   ||
@@ -507,7 +521,7 @@ omnicheck_toml = "omnicheck toml -v config/bedrock_config/bedrock_config.toml"  
 omnicheck_tablet = "omnicheck tablet -v config/bedrock_config/bedrock_config.tablet"                                  # | || [A.3.1] TABLET  ||
 omnicheck_seal = "omnicheck seal --verify config/bedrock_config/bedrock_config.*"                                     # | || [A.3.1] SEAL    ||
 omnicheck_track = "omnicheck track --no-tools -v ."                                                                   # | || [A.3.1] TRACK   ||
-relational_invariant = "bedrock_config.toml (10 tables, 152 valves) == bedrock_config.tablet"                         # | || [A.3.1] REL_INV ||
+relational_invariant = "bedrock_config.toml (10 tables, 159 valves) == bedrock_config.tablet"                         # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Clamp Drift / Policy Conflict / Twin Desync (< +1:CLEAR)"                                  # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
@@ -521,7 +535,7 @@ dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"          
 halting_gate = "NULL:TRIPWIRE if config valve escapes [axiom_clamps] or mutates data/abi/"                            # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> all 152 policy valves within 75 clamps & matched 1:1 with stone twin"                       # | || [A.4.2] SIG_P1  ||
+clear_pos1 = "+1:CLEAR -> all 159 policy valves within 82 clamps & matched 1:1 with stone twin"                       # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> Floor 0..4A active valves wired; Wave 2.4B..2.6 siblings staged cleanly"                        # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> valve out-of-clamp or strict/legacy conflict routed via [audit.dar]"                        # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing tablet twin, corrupt seal, or W^X breach -> Operator"                       # | || [A.4.2] SIG_NL  ||
@@ -548,7 +562,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Checks every build dial against its safety stops before any header reads this file.     : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking 152 bounded policy valves.    : || [A.6] ENGINE    ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking 159 bounded policy valves.    : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=config_contract | verify=true | validate=true | t4_tripwires=true : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
 # ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
@@ -585,7 +599,7 @@ baton_consumers = ["track_0:include", "track_0:bedrock_rs", "track_0:cmake", "tr
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
-proceed_pos1 = "+1:PROCEED -> 152 policy valves within 75 clamps & paired 1:1 with stone twin"                        # | || [C.2.1] POS_1   ||
+proceed_pos1 = "+1:PROCEED -> 159 policy valves within 82 clamps & paired 1:1 with stone twin"                        # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Healthy standby held cleanly for Wave 2.4..2.6 Pass-2 header siblings"                          # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches clamp overflow or conflict"                    # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks config gate"                     # | || [C.2.1] POS_4   ||
@@ -604,7 +618,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operat
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.10 (10 policy tables | 152 valves | 75 axiom clamps)"                                      # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.10 (10 policy tables | 159 valves | 82 axiom clamps)"                                      # | || [C.3.1] BODY    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||

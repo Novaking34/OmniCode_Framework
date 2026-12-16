@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-13
-@updated       2026-12-13
+@updated       2026-12-15
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Fourth Reference Pillar)
@@ -209,6 +209,17 @@ Most signals occupy a single deterministic pole (`+1`, `0`, `-1`, or `NULL`). A 
       if { C } is absent or ambiguous                      -->  0:AWAIT  (request context; never guess)
 ```
 
+### 5.3 Layer-4 Conversational Prompt Instruction Set (`yes / ok / no / void`)
+
+At the top rung of OmniCode (natural-language prompts and Game `006`: `Decision Duel`), four everyday decision bases lower `1:1` across the entire `T4` stack with zero semantic loss:
+
+```text
+  PromptISABase ::=  "yes"  -->  PROCEED / CLEAR    -->  +1    -->  0b01
+                  |  "ok"   -->  AWAIT   / CATCH    -->   0    -->  0b00
+                  |  "no"   -->  ROLLBACK / THROW   -->  -1    -->  0b10
+                  |  "void" -->  HALT    / TRIPWIRE -->  NULL  -->  0b11
+```
+
 ---
 
 ## 6. Acoustic and Onomatopoeia Signal Grammar
@@ -308,7 +319,9 @@ RegisterSite    = "@" , ( PronounToken | AliasToken | SignedOffset | Tribble3 ) 
 TwinRailVerdict = VerdictAtom , ":" , VerdictAtom ;
 VerdictAtom     = "CLEAR" | "CATCH" | "THROW" | "TRIPWIRE"
                 | "PROCEED" | "AWAIT" | "AWAITING" | "ROLLBACK" | "HALT"
-                | "+1" | "0" | "-1" | "NULL" | "1" ;
+                | "+1" | "0" | "-1" | "NULL" | "1"
+                | PromptISABase ;
+PromptISABase   = "yes" | "ok" | "no" | "void" ;
 
 LaneOperator    = "[&]" | "[&!]" | "[!&]" | "[|]" | "[|!]" | "[!|]"
                 | "[!=]" | "[~]" | "[<--]" | "[-->]" | "(<--)" | "(-->)" ;

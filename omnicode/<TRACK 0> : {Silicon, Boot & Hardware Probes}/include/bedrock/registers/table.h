@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-28                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -446,7 +446,8 @@ static inline void omni_set_reg_entry(                                          
     const char *riscv64                                                                                              // | || [B.1.1] ST_RV   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.1] ST_OPN  ||
   if ((dst == OMNI_NULL) || (tribble == OMNI_NULL) || (tribble[0] == '\0') || (tribble[1] == '\0')                   // | || [B.1.1] ST_NUL  ||
-      || (tribble[2] == '\0') || (tribble[3] != '\0') || !omni_tribble_is_valid(tribble)) {                          // | || [B.1.1] ST_TRI  ||
+      || (tribble[(size_t)OMNI_REG_TRIBBLE_LEN - 1U] == '\0')                                                        // | || [B.1.1] ST_TRI1 ||
+      || (tribble[(size_t)OMNI_REG_TRIBBLE_LEN] != '\0') || !omni_tribble_is_valid(tribble)) {                       // | || [B.1.1] ST_TRI2 ||
     return;                                                                                                          // | || [B.1.1] ST_RET  ||
   }                                                                                                                  // | || [B.1.1] ST_ENL  ||
   omni_zero_bytes(dst, sizeof(*dst));                                                                                // | || [B.1.1] SET_ZRO ||
@@ -833,12 +834,12 @@ OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_eval(
   if ((t->entries[0].index != (int8_t)OMNI_REG_ZERO_SINK_INDEX)                                                      // | || [B.3.1] EV_Z0A  ||
       || (t->entries[0].plane != (uint8_t)OMNI_PLANE_CENTER_EQUILIBRIUM)                                             // | || [B.3.1] EV_Z0B  ||
       || (t->entries[0].storage_offset_bytes != (int16_t)OMNI_REG_OFFSET_UNBACKED)                                   // | || [B.3.1] EV_Z0C  ||
-      || !omni_reg_bytes_eq(t->entries[0].tribble, "000", (size_t)OMNI_REG_TRIBBLE_LEN)) {                           // | || [B.3.1] EV_Z0D  ||
+      || !omni_span_bytes_eq(t->entries[0].tribble, "000", (size_t)OMNI_REG_TRIBBLE_LEN)) {                          // | || [B.3.1] EV_Z0D  ||
     return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.3.1] EV_RZ0  ||
   }                                                                                                                  // | || [B.3.1] EV_EZ0  ||
   if ((eff.strict_seed_parity != 0U)                                                                                 // | || [B.3.1] EV_ZC1  ||
       && ((t->entries[0].code_len != (uint8_t)OMNI_REG_TABLE_Z0_CODE_LEN)                                            // | || [B.3.1] EV_ZC2  ||
-          || !omni_reg_bytes_eq(t->entries[0].code, "Z0", (size_t)OMNI_REG_TABLE_Z0_CODE_LEN))) {                    // | || [B.3.1] EV_ZC3  ||
+          || !omni_span_bytes_eq(t->entries[0].code, "Z0", (size_t)OMNI_REG_TABLE_Z0_CODE_LEN))) {                   // | || [B.3.1] EV_ZC3  ||
     return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                           // | || [B.3.1] EV_RZC  ||
   }                                                                                                                  // | || [B.3.1] EV_EZC  ||
   for (k = (int8_t)1; k <= (int8_t)OMNI_REG_SYMMETRY_PAIRS; ++k) {                                                   // | || [B.3.1] EV_KLP  ||
@@ -856,8 +857,8 @@ OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_eval(
     if (((unsigned int)eff.mode_mask & (unsigned int)OMNI_REG_TABLE_MODE_SYMMETRY) != 0U) {                          // | || [B.3.1] EV_SYM  ||
       omni_tribble_negate(pos->tribble, flip);                                                                       // | || [B.3.1] EV_NG1  ||
       omni_tribble_negate(neg->tribble, back);                                                                       // | || [B.3.1] EV_NG2  ||
-      if (!omni_reg_bytes_eq(flip, neg->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)                                       // | || [B.3.1] EV_TC1  ||
-          || !omni_reg_bytes_eq(back, pos->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)                                    // | || [B.3.1] EV_TC2  ||
+      if (!omni_span_bytes_eq(flip, neg->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)                                      // | || [B.3.1] EV_TC1  ||
+          || !omni_span_bytes_eq(back, pos->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)                                   // | || [B.3.1] EV_TC2  ||
           || !omni_tribble_decode_index(pos->tribble, &dec_p) || (dec_p != k)                                        // | || [B.3.1] EV_TC3  ||
           || !omni_tribble_decode_index(neg->tribble, &dec_n) || (dec_n != (int8_t)(-k))) {                          // | || [B.3.1] EV_TC4  ||
         return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                       // | || [B.3.1] EV_RK2  ||
@@ -871,7 +872,7 @@ OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_eval(
     }                                                                                                                // | || [B.3.1] EV_EEC  ||
     if ((eff.require_alias_parity != 0U)                                                                             // | || [B.3.1] EV_SA1  ||
         && (e->name_len == e->alias_len)                                                                             // | || [B.3.1] EV_SA2  ||
-        && omni_reg_bytes_eq(e->name, e->alias, (size_t)e->name_len)) {                                              // | || [B.3.1] EV_SA3  ||
+        && omni_span_bytes_eq(e->name, e->alias, (size_t)e->name_len)) {                                             // | || [B.3.1] EV_SA3  ||
       return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                         // | || [B.3.1] EV_RSA  ||
     }                                                                                                                // | || [B.3.1] EV_ESA  ||
   }                                                                                                                  // | || [B.3.1] EV_EL0  ||
@@ -879,19 +880,20 @@ OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_eval(
     const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.1] EV_EP   ||
     for (j = i + 1U; j < (size_t)OMNI_REG_SLOTS_TOTAL; ++j) {                                                        // | || [B.3.1] EV_ULP2 ||
       const omnicode_reg_spec_t *o = &t->entries[j];                                                                 // | || [B.3.1] EV_OP   ||
-      if (((e->code_len == o->code_len) && omni_reg_bytes_eq(e->code, o->code, (size_t)e->code_len))                 // | || [B.3.1] EV_UQ1  ||
+      if (((e->code_len == o->code_len)                                                                              // | || [B.3.1] EV_UQ1A ||
+           && omni_span_bytes_eq(e->code, o->code, (size_t)e->code_len))                                             // | || [B.3.1] EV_UQ1B ||
           || ((e->name_len == o->name_len)                                                                           // | || [B.3.1] EV_UQ2A ||
-              && omni_reg_bytes_eq(e->name, o->name, (size_t)e->name_len))) {                                        // | || [B.3.1] EV_UQ2B ||
+              && omni_span_bytes_eq(e->name, o->name, (size_t)e->name_len))) {                                       // | || [B.3.1] EV_UQ2B ||
         return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                       // | || [B.3.1] EV_RUQ1 ||
       }                                                                                                              // | || [B.3.1] EV_EUQ1 ||
       if ((eff.require_alias_parity != 0U)                                                                           // | || [B.3.1] EV_AL1  ||
           && (((unsigned int)eff.mode_mask & (unsigned int)OMNI_REG_TABLE_MODE_TOKENS) != 0U)) {                     // | || [B.3.1] EV_AL2  ||
         if (((e->alias_len == o->alias_len)                                                                          // | || [B.3.1] EV_UQ3A ||
-             && omni_reg_bytes_eq(e->alias, o->alias, (size_t)e->alias_len))                                         // | || [B.3.1] EV_UQ3B ||
+             && omni_span_bytes_eq(e->alias, o->alias, (size_t)e->alias_len))                                        // | || [B.3.1] EV_UQ3B ||
             || ((e->name_len == o->alias_len)                                                                        // | || [B.3.1] EV_UQ4A ||
-                && omni_reg_bytes_eq(e->name, o->alias, (size_t)e->name_len))                                        // | || [B.3.1] EV_UQ4B ||
+                && omni_span_bytes_eq(e->name, o->alias, (size_t)e->name_len))                                       // | || [B.3.1] EV_UQ4B ||
             || ((e->alias_len == o->name_len)                                                                        // | || [B.3.1] EV_UQ5A ||
-                && omni_reg_bytes_eq(e->alias, o->name, (size_t)e->alias_len))) {                                    // | || [B.3.1] EV_UQ5B ||
+                && omni_span_bytes_eq(e->alias, o->name, (size_t)e->alias_len))) {                                   // | || [B.3.1] EV_UQ5B ||
           return OMNI_REG_TABLE_STATUS_ROLLBACK;                                                                     // | || [B.3.1] EV_RUQ2 ||
         }                                                                                                            // | || [B.3.1] EV_EUQ2 ||
       }                                                                                                              // | || [B.3.1] EV_EAL  ||
@@ -963,9 +965,9 @@ OMNI_NODISCARD static inline const omnicode_reg_spec_t *omni_reg_lookup_by_token
   for (i = 0U; i < (size_t)OMNI_REG_SLOTS_TOTAL; ++i) {                                                              // | || [B.3.2] LKP_LP  ||
     const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.2] LKP_E   ||
     if (((e->name_len <= (uint8_t)OMNI_REG_LABEL_MAX_LEN)                                                            // | || [B.3.2] LKP_N1B ||
-         && ((size_t)e->name_len == len) && omni_reg_bytes_eq(e->name, tok, len))                                    // | || [B.3.2] LKP_NM  ||
+         && ((size_t)e->name_len == len) && omni_span_bytes_eq(e->name, tok, len))                                   // | || [B.3.2] LKP_NM  ||
         || ((e->alias_len <= (uint8_t)OMNI_REG_LABEL_MAX_LEN)                                                        // | || [B.3.2] LKP_A1B ||
-            && ((size_t)e->alias_len == len) && omni_reg_bytes_eq(e->alias, tok, len))) {                            // | || [B.3.2] LKP_AL  ||
+            && ((size_t)e->alias_len == len) && omni_span_bytes_eq(e->alias, tok, len))) {                           // | || [B.3.2] LKP_AL  ||
       return e;                                                                                                      // | || [B.3.2] LKP_HIT ||
     }                                                                                                                // | || [B.3.2] LKP_EIF ||
   }                                                                                                                  // | || [B.3.2] LKP_ELP ||
@@ -980,7 +982,7 @@ OMNI_NODISCARD static inline bool omni_reg_spec_equal(                          
   }                                                                                                                  // | || [B.3.2] SEQ_ENL ||
   if ((x->index != y->index) || (x->plane != y->plane)                                                               // | || [B.3.2] SEQ_HD1 ||
       || (x->storage_offset_bytes != y->storage_offset_bytes)                                                        // | || [B.3.2] SEQ_HD2 ||
-      || !omni_reg_bytes_eq(x->tribble, y->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)) {                                 // | || [B.3.2] SEQ_HD3 ||
+      || !omni_span_bytes_eq(x->tribble, y->tribble, (size_t)OMNI_REG_TRIBBLE_LEN)) {                                // | || [B.3.2] SEQ_HD3 ||
     return false;                                                                                                    // | || [B.3.2] SEQ_RHD ||
   }                                                                                                                  // | || [B.3.2] SEQ_EHD ||
   if ((x->code_len != y->code_len) || (x->name_len != y->name_len) || (x->alias_len != y->alias_len)                 // | || [B.3.2] SEQ_LN1 ||
@@ -997,13 +999,13 @@ OMNI_NODISCARD static inline bool omni_reg_spec_equal(                          
       || (x->riscv64_len > (uint8_t)OMNI_REG_LABEL_MAX_LEN)) {                                                       // | || [B.3.2] SEQ_BN7 ||
     return false;                                                                                                    // | || [B.3.2] SEQ_RBN ||
   }                                                                                                                  // | || [B.3.2] SEQ_EBN ||
-  return omni_reg_bytes_eq(x->code, y->code, (size_t)x->code_len)                                                    // | || [B.3.2] SEQ_CM1 ||
-      && omni_reg_bytes_eq(x->name, y->name, (size_t)x->name_len)                                                    // | || [B.3.2] SEQ_CM2 ||
-      && omni_reg_bytes_eq(x->alias, y->alias, (size_t)x->alias_len)                                                 // | || [B.3.2] SEQ_CM3 ||
-      && omni_reg_bytes_eq(x->group, y->group, (size_t)x->group_len)                                                 // | || [B.3.2] SEQ_CM4 ||
-      && omni_reg_bytes_eq(x->x86_64, y->x86_64, (size_t)x->x86_64_len)                                              // | || [B.3.2] SEQ_CM5 ||
-      && omni_reg_bytes_eq(x->arm64, y->arm64, (size_t)x->arm64_len)                                                 // | || [B.3.2] SEQ_CM6 ||
-      && omni_reg_bytes_eq(x->riscv64, y->riscv64, (size_t)x->riscv64_len);                                        // ==| || [B.3.2] SEQ_CM7 ||
+  return omni_span_bytes_eq(x->code, y->code, (size_t)x->code_len)                                                   // | || [B.3.2] SEQ_CM1 ||
+      && omni_span_bytes_eq(x->name, y->name, (size_t)x->name_len)                                                   // | || [B.3.2] SEQ_CM2 ||
+      && omni_span_bytes_eq(x->alias, y->alias, (size_t)x->alias_len)                                                // | || [B.3.2] SEQ_CM3 ||
+      && omni_span_bytes_eq(x->group, y->group, (size_t)x->group_len)                                                // | || [B.3.2] SEQ_CM4 ||
+      && omni_span_bytes_eq(x->x86_64, y->x86_64, (size_t)x->x86_64_len)                                             // | || [B.3.2] SEQ_CM5 ||
+      && omni_span_bytes_eq(x->arm64, y->arm64, (size_t)x->arm64_len)                                                // | || [B.3.2] SEQ_CM6 ||
+      && omni_span_bytes_eq(x->riscv64, y->riscv64, (size_t)x->riscv64_len);                                       // ==| || [B.3.2] SEQ_CM7 ||
 }                                                                                                                    // | || [B.3.2] END_SEQ ||
 /** @brief Compare two full 27-slot RegisterTables byte-for-byte with OMNI_NULL protection. */                       // | || [B.3.2] DOC_TEQ ||
 OMNI_NODISCARD static inline bool omni_reg_tables_equal(                                                             // | || [B.3.2] FN_TEQ1 ||

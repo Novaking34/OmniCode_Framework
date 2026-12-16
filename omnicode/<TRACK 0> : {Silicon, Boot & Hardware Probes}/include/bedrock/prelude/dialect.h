@@ -25,14 +25,14 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.4] OPEN      ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-// || | @role          ASM Literal Bridge, Tier-1 Headers, C/C++ Standard Tiers, OMNI_NULL & Static Asserts             | || [M.4] ROLE      ||
+// || | @role          ASM Bridge, Tier-1 Headers, C/C++ Tiers, Canonical Endian Latch, OMNI_NULL & Static Asserts      | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; Zero-Dep Atomic Floor 0 Leaf 0)                               | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
@@ -153,6 +153,37 @@ extern "C" {                                                                    
 #define OMNI_DIALECT_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                              // | || [PIN] FC_20B    ||
 /** @brief Canonical Floor 0 Leaf 0 baton bit (0x01) handed forward to prelude.h on commit. */                       // | || [O.3.1] DOC_BTN ||
 #define OMNI_DIALECT_BATON_BIT OMNI_U_CONST(1)                                                                       // | || [PIN] BATON_01  ||
+#ifndef OMNI_ENDIAN_LITTLE                                                                                           // | || [O.3.1] END_IF  ||
+#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__)                                                         // | || [O.3.1] BO_CHK1 ||
+#if (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)                                                                         // | || [O.3.1] BO_BE   ||
+/** @brief Canonical host endianness latch: 0 on big-endian targets (Floor 0 Leaf 0 owner). */                       // | || [O.3.1] DOC_EL0 ||
+#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_LE=0  ||
+#else                                                                                                                // | || [O.3.1] BO_EL   ||
+/** @brief Canonical host endianness latch: 1 on little-endian targets (Floor 0 Leaf 0 owner). */                    // | || [O.3.1] DOC_EL1 ||
+#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [PIN] END_LE=1  ||
+#endif                                                                                                               // | || [O.3.1] BO_END  ||
+#elif defined(__BIG_ENDIAN__) || defined(__ARMEB__) || defined(__THUMBEB__)                                          // | || [O.3.1] BE_MAC1 ||
+/** @brief Canonical host endianness latch: 0 when big-endian arch macro is defined. */                              // | || [O.3.1] DOC_EM0 ||
+#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_LE=0  ||
+#elif defined(__AARCH64EB__)                                                                                         // | || [O.3.1] BE_MAC2 ||
+/** @brief Canonical host endianness latch: 0 on big-endian AArch64 targets. */                                      // | || [O.3.1] DOC_EB6 ||
+#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_LE=0  ||
+#else                                                                                                                // | || [O.3.1] LE_DEF  ||
+/** @brief Canonical host endianness latch: 1 on default little-endian hosts (x86/ARM/RISC-V). */                    // | || [O.3.1] DOC_EM1 ||
+#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [PIN] END_LE=1  ||
+#endif                                                                                                               // | || [O.3.1] END_BO  ||
+#endif /* OMNI_ENDIAN_LITTLE */                                                                                      // | || [O.3.1] END_EL  ||
+#if (OMNI_ENDIAN_LITTLE != 0) && (OMNI_ENDIAN_LITTLE != 1)                                                           // | || [O.3.1] CLM_EL  ||
+#error "O.3 OMNI_ENDIAN_LITTLE must be strictly 0 (big-endian) or 1 (little-endian)"                                 // | || [O.3.1] ERR_EL  ||
+#endif                                                                                                               // | || [O.3.1] END_CEL ||
+#ifndef OMNI_ENDIAN_BIG                                                                                              // | || [O.3.1] IF_EB   ||
+/** @brief Complement host endianness latch: 1 on big-endian targets, 0 on little-endian. */                         // | || [O.3.1] DOC_EB  ||
+#define OMNI_ENDIAN_BIG (OMNI_U_CONST(1) - OMNI_ENDIAN_LITTLE)                                                       // | || [PIN] END_BE    ||
+#endif /* OMNI_ENDIAN_BIG */                                                                                         // | || [O.3.1] END_EB  ||
+#ifndef OMNI_HOST_IS_BIG_ENDIAN                                                                                      // | || [O.3.1] IF_HBE  ||
+/** @brief Semantic alias of OMNI_ENDIAN_BIG for readable byte-order predicates. */                                  // | || [O.3.1] DOC_HBE ||
+#define OMNI_HOST_IS_BIG_ENDIAN OMNI_ENDIAN_BIG                                                                      // | || [PIN] HOST_BE   ||
+#endif /* OMNI_HOST_IS_BIG_ENDIAN */                                                                                 // | || [O.3.1] END_HBE ||
 // || | ---[ O.3.2: Hoverable Dialect Axiom & Discrete ISO Rung Enum Mirrors ]----------------------------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 axioms and ISO C/C++ rungs for clangd hovers. */                       // | || [O.3.2] DOC_AXE ||
@@ -640,8 +671,10 @@ OMNI_STATIC_ASSERT(sizeof(uint32_t) == OMNI_U_CONST(4), dia_u32_sz, "uint32_t = 
 OMNI_STATIC_ASSERT(sizeof(uint64_t) == OMNI_U_CONST(8), dia_u64_sz, "uint64_t = 8B");                                // | || [A.1.1] PIN_U64 ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] REV_OPN ||
     (OMNI_U_CONST(1) == 1U) && (OMNI_DIALECT_INTERFACE_REV == OMNI_U_CONST(5))                                       // | || [A.1.1] REV_A   ||
-        && (OMNI_PRELUDE_INTERFACE_REV == OMNI_U_CONST(5)),                                                          // | || [A.1.1] REV_B   ||
-    prelude_dialect_rev_pin, "OMNI_U_CONST and Rev 5 pin must hold in Floor 0 dialect leaf"                          // | || [A.1.1] REV_MSG ||
+        && (OMNI_PRELUDE_INTERFACE_REV == OMNI_U_CONST(5))                                                           // | || [A.1.1] REV_B   ||
+        && ((OMNI_ENDIAN_LITTLE + OMNI_ENDIAN_BIG) == OMNI_U_CONST(1))                                               // | || [A.1.1] REV_END ||
+        && (OMNI_HOST_IS_BIG_ENDIAN == OMNI_ENDIAN_BIG),                                                             // | || [A.1.1] REV_HBE ||
+    prelude_dialect_rev_pin, "OMNI_U_CONST, Rev 5, and host endian latches must hold in dialect"                     // | || [A.1.1] REV_MSG ||
 );                                                                                                                 // ==| || [A.1.1] REV_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] XOR_OPN ||
     (OMNI_DIALECT_IS_VALID_C_TIER(OMNI_C_STD_TIER)                                                                   // | || [A.1.1] XOR_A1  ||

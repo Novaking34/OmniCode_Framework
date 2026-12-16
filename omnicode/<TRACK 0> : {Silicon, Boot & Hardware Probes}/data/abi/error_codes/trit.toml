@@ -15,21 +15,21 @@
 # || | @group         track0.data.abi.error_codes                                                                       | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 0 - Floor 2C Trit Rank-0 File-Derived Error Codes ABI                               | || [M.2] LAYER     ||
 # || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
-# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 4 .h Rooms -> 25 Codes              | || [M.2] ONTOLOGY  ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 5 .h Rooms -> 31 Codes              | || [M.2] ONTOLOGY  ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-13                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-13                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                            | || [M.4] SYSTEM    ||
-# || | @role          Define Floor 2C Trit per-header error sections (4 .h -> 25 atomic codes 0x0281..0x0299)           | || [M.4] ROLE      ||
+# || | @role          Define Floor 2C Trit per-header error sections (5 .h -> 31 atomic codes 0x0281..0x029F)           | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of trit.tablet)                         | || [M.4] MATURITY  ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
-# || | @scale         4 per-.h sections (0 staged) -> 25 file-derived codes (0 on 0xF6 PROCEED)                         | || [M.5] SCALE     ||
+# || | @scale         5 per-.h sections (0 staged) -> 31 file-derived codes (0 on 0xF6 PROCEED)                         | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @seams         pair: ./trit.tablet | trunks: ../sentinels/sentinels.toml | reg: include/error_codes.toml         | || [M.6] WIRING    ||
 # || | @invariants    1. Strict 1:1 per-.h section geometry ([B.1..B.N] <-> ROOM 3.1..3.N) in 143+1 LF Option A.        | || [M.6] INVAR 1   ||
@@ -41,11 +41,11 @@
 # ||   : @scripture_web Proverbs 13:5                                                                                   : || [Z:-1] WEB (+1) ||
 # ||   :   "A righteous man hates lies, but a wicked man brings shame and disgrace."                                    : || [Z:-1] LIGHT    ||
 # ||   : @principle     Balanced ternary arithmetic and codec guards trap div-zero, overflow, and parity drift cleanly  : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:8cbe334dbf40f35d5e2be980:707a597406e8c4c580bea0ffa62c7b2805532be794ca0426       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:7e29010a382fdcb81a65af61:dc2005c3a59157daaad1efa4b24cc9ba3ed09ad020305a7b       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
-# ||   : For Everyday Builders: Exact file-derived alarms for all 4 Floor 2C trit headers.                              : || [M.8] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 2C shard with 4 per-header sections paired 1:1 with stone twin.           : || [M.8] ENGINE    ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 2C trit headers.                              : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 2C shard with 5 per-header sections paired 1:1 with stone twin.           : || [M.8] ENGINE    ||
 # ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -56,7 +56,7 @@
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Floor 2C Error Shard Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
 # || | - [O.1..O.2] [schema] paired 1:1 with trit.tablet ROOM 2.1 + [opening.policy] (c_branch_exact).                  | || [O.0] ITEM_1    ||
-# || | - [O.3..O.4] [error_shard_bounds] (4 .h rooms, 25 codes, 0x0281..0x0299) + [header_code_counts].                 | || [O.0] ITEM_2    ||
+# || | - [O.3..O.4] [error_shard_bounds] (5 .h rooms, 31 codes, 0x0281..0x029F) + [header_code_counts].                 | || [O.0] ITEM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Locks shard schema id, name, layer (data/abi/error_codes), rank 0 & stone twin pair.                 | || [O.1] DOC_WHAT  ||
@@ -89,16 +89,16 @@ wiring_registry = "include/error_codes.toml"                                    
 trunk_source = "data/abi/sentinels/sentinels.toml"                                                                    # | || [O.2] TRK_REF   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: FLOOR 2C ERROR SHARD BOUNDS ([error_shard_bounds]) | Z=0 CHAMBER ]--------------------------------------+ || [REQ] O.3 BOUNDS||
-# || | DOC: WHAT - Pins Floor 2C subcode band (0x0281..0x0299), 4 .h rooms, 25 codes & 0 on +1:PROCEED.                 | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Pins Floor 2C subcode band (0x0281..0x029F), 5 .h rooms, 31 codes & 0 on +1:PROCEED.                 | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Ensures Rank-0 shard bounds reconcile 1:1 with include/error_codes.toml and stone twin.              | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Static [error_shard_bounds] scalars govern Block 3 rooms & Block 4 invariants.                       | || [O.3] DOC_HOW   ||
 [error_shard_bounds]                                                                                                  # | || [O.3] TABLE     ||
 floor = "Floor 2C Trit"                                                                                               # | || [O.3] FLOOR     ||
 subcode_min_hex = "0x0281"                                                                                            # | || [O.3] MIN_HEX   ||
-subcode_max_hex = "0x0299"                                                                                            # | || [O.3] MAX_HEX   ||
-covered_modules = 4                                                                                                   # | || [O.3] MODS      ||
+subcode_max_hex = "0x029F"                                                                                            # | || [O.3] MAX_HEX   ||
+covered_modules = 5                                                                                                   # | || [O.3] MODS      ||
 staged_pass2_stubs = 0                                                                                                # | || [O.3] STAGED    ||
-total_error_codes = 25                                                                                                # | || [O.3] CODES     ||
+total_error_codes = 31                                                                                                # | || [O.3] CODES     ||
 proceed_error_codes = 0                                                                                               # | || [O.3] PRD_ZERO  ||
 trunks_used = ["0xF3", "0xF4", "0xF5", "0xF8", "0xF9", "0xFB", "0xFF"]                                                # | || [O.3] TRUNKS    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -111,25 +111,27 @@ types_h = 6                                                                     
 codec_h = 6                                                                                                           # | || [O.4] H02       ||
 arith_h = 7                                                                                                           # | || [O.4] H03       ||
 trit_h = 6                                                                                                            # | || [O.4] H04       ||
+cube_h = 6                                                                                                            # | || [O.4] H05       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-# ||   : For Everyday Builders: Exact file-derived alarms for all 4 Floor 2C trit headers.                              : || [O.5] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 2C shard with 4 per-header sections paired 1:1 with stone twin.           : || [O.5] ENGINE    ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 2C trit headers.                              : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 2C shard with 5 per-header sections paired 1:1 with stone twin.           : || [O.5] ENGINE    ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
-# ||   : @intake_posture+ derivation=c_branch_exact | rooms=4 | codes=25 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ derivation=c_branch_exact | rooms=5 | codes=31 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 2C 4 Per-Header Sections (25 Codes)                   || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Org | [B.1..B.4] One Chamber Per Active .h File | [B.5] WHY & Contract                          || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 2C 5 Per-Header Sections (31 Codes)                   || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1..B.5] One Chamber Per Active .h File | [B.6] WHY & Contract                          || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.4) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
+# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.5) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
 # || | - [B.1] [Square] bedrock/trit/types.h           :  6 codes (0x0281..0x0286) | ROOM 3.1                           | || [B.0] H01       ||
 # || | - [B.2] [Square] bedrock/trit/codec.h           :  6 codes (0x0287..0x028C) | ROOM 3.2                           | || [B.0] H02       ||
 # || | - [B.3] [Square] bedrock/trit/arith.h           :  7 codes (0x028D..0x0293) | ROOM 3.3                           | || [B.0] H03       ||
 # || | - [B.4] [Square] bedrock/trit/trit.h            :  6 codes (0x0294..0x0299) | ROOM 3.4                           | || [B.0] H04       ||
-# || | - [B.5] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
+# || | - [B.5] [Square] bedrock/trit/cube.h            :  6 codes (0x029A..0x029F) | ROOM 3.5                           | || [B.0] H05       ||
+# || | - [B.6] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] bedrock/trit/types.h (6 Codes | 0x0281..0x0286) | Z=0 SECTION ]--------------------------------+ || [B.1] HEADER    ||
 # || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/trit/types.h.                     | || [B.1] DOC_W     ||
@@ -360,7 +362,7 @@ macro_sentinel = "0xF9"                                                         
 t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
 t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
 recoverable = true                                                                                                    # | || [B.4] REC       ||
-summary = "Stage mask outside 4/8 linear DAG or flag > 1."                                                            # | || [B.4] SUM       ||
+summary = "Stage mask outside 5/16 linear DAG or flag > 1."                                                           # | || [B.4] SUM       ||
 [[error_codes]]                                                                                                       # | || [B.4] 0298      ||
 code_id = "T0.F2C.TRIT.ERR_NULL_HUB_SINK"                                                                             # | || [B.4] ID        ||
 subcode_hex = "0x0298"                                                                                                # | || [B.4] HEX       ||
@@ -378,13 +380,73 @@ macro_sentinel = "0xF5"                                                         
 t4_weight = 0                                                                                                         # | || [B.4] WGT       ||
 t4_state = "0:CATCH"                                                                                                  # | || [B.4] T4        ||
 recoverable = true                                                                                                    # | || [B.4] REC       ||
-summary = "Coherent partial Floor 2C mask < 0x07 held at 0:AWAIT."                                                    # | || [B.4] SUM       ||
+summary = "Coherent partial Floor 2C mask < 0x0F held at 0:AWAIT."                                                    # | || [B.4] SUM       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
-# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Exact file-derived alarms for all 4 Floor 2C trit headers.                              : || [B.5] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 2C shard with 4 per-header sections paired 1:1 with stone twin.           : || [B.5] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | sections=4 | codes=25 | no_leak=true                : || [B.5] CONTR     ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# || +---[ B.5: [Square] bedrock/trit/cube.h (6 Codes | 0x029A..0x029F) | Z=0 SECTION ]---------------------------------+ || [B.5] HEADER    ||
+# || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/trit/cube.h.                      | || [B.5] DOC_W     ||
+# || | DOC: WHY  - Keeps each .h header isolated in its own room with strict T4 weight bijection.                       | || [B.5] DOC_Y     ||
+# || | DOC: HOW  - Mirrors trit.tablet ROOM 3.5 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                            | || [B.5] DOC_H     ||
+# || | ---[ B.5.1: Atomic C-Branch Error Codes for cube.h (0x029A..0x029F) ]------------------------------------------- | || [B.5.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.5] 029A      ||
+code_id = "T0.F2C.CUBE.ERR_VOID_OR_POISON_ORD"                                                                        # | || [B.5] ID        ||
+subcode_hex = "0x029A"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/trit/cube.h"                                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.5] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.5] T4        ||
+recoverable = false                                                                                                   # | || [B.5] REC       ||
+summary = "Void 0/0xFFFF rev, ord 0/0xFFFF poison, or 11=NULL trit."                                                  # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 029B      ||
+code_id = "T0.F2C.CUBE.ERR_DISARMED_NULL_LOCK"                                                                        # | || [B.5] ID        ||
+subcode_hex = "0x029B"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/trit/cube.h"                                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.5] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.5] T4        ||
+recoverable = false                                                                                                   # | || [B.5] REC       ||
+summary = "Mandatory 0x08 NULL_LOCK off or Leaf 2 arith seal breach."                                                 # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 029C      ||
+code_id = "T0.F2C.CUBE.ERR_ORDINAL_OR_AXIS_OOB"                                                                       # | || [B.5] ID        ||
+subcode_hex = "0x029C"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/trit/cube.h"                                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Ordinal > 31102, cube > 127, intra > 242, or axis OOB."                                                    # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 029D      ||
+code_id = "T0.F2C.CUBE.ERR_TRIT_GLYPH_PARITY"                                                                         # | || [B.5] ID        ||
+subcode_hex = "0x029D"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/trit/cube.h"                                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Malformed [C<c>.<o>[5t]] syntax, trit mismatch, or stale rev."                                             # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 029E      ||
+code_id = "T0.F2C.CUBE.ERR_NULL_SINK_OR_CAP"                                                                          # | || [B.5] ID        ||
+subcode_hex = "0x029E"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/trit/cube.h"                                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "OMNI_NULL config/output sink or format buffer cap < 16 B."                                                 # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 029F      ||
+code_id = "T0.F2C.CUBE.HOLD_FALLBACK_OR_SUBSET"                                                                       # | || [B.5] ID        ||
+subcode_hex = "0x029F"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/trit/cube.h"                                                                                        # | || [B.5] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.5] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.5] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Fallback config, narrowed mode, or subset max_ordinal hold."                                               # | || [B.5] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
+# ||   + - [ B.6: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 2C trit headers.                              : || [B.6] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 2C shard with 5 per-header sections paired 1:1 with stone twin.           : || [B.6] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | sections=5 | codes=31 | no_leak=true                : || [B.6] CONTR     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
@@ -392,7 +454,7 @@ summary = "Coherent partial Floor 2C mask < 0x07 held at 0:AWAIT."              
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | A.6        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Floor 2C Error Shard 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 BENCH ]-----------------------+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (4 rooms).     | || [A.0] MAP       ||
+# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (5 rooms).     | || [A.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------------------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Locks module count, total codes, hex band, 0 on +1:PROCEED & T4 weight bijection.                    | || [A.1] DOC_WHAT  ||
@@ -400,10 +462,10 @@ summary = "Coherent partial Floor 2C mask < 0x07 held at 0:AWAIT."              
 # || | DOC: HOW  - Machine-checked [audit.invariants] verified against Block 2, Block 3 & stone twin.                   | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1] INV_SEC   ||
-expected_modules = 4                                                                                                  # | || [A.1] MODS      ||
-expected_error_codes = 25                                                                                             # | || [A.1] CODES     ||
+expected_modules = 5                                                                                                  # | || [A.1] MODS      ||
+expected_error_codes = 31                                                                                             # | || [A.1] CODES     ||
 subcode_min_hex = "0x0281"                                                                                            # | || [A.1] MIN_HEX   ||
-subcode_max_hex = "0x0299"                                                                                            # | || [A.1] MAX_HEX   ||
+subcode_max_hex = "0x029F"                                                                                            # | || [A.1] MAX_HEX   ||
 proceed_error_codes = 0                                                                                               # | || [A.1] PRD_ZERO  ||
 strict_t4_weight_bijection = true                                                                                     # | || [A.1] T4_BIJECT ||
 per_header_rooms_1to1 = true                                                                                          # | || [A.1] ROOMS_1T1 ||
@@ -416,8 +478,8 @@ require_tablet_pair = true                                                      
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
 [audit.never_fail]                                                                                                    # | || [A.2] NF_TB     ||
 reject_weight_inversion = "returns -1:ROLLBACK if code.t4_weight != trunk.t4_weight or 0xF6 used"                     # | || [A.2] NO_INV    ||
-reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 2C subcode repeats in 0x0281..0x0299"                      # | || [A.2] NO_DUP    ||
-reject_unpaired_twin = "triggers NULL:HALT if trit.tablet ROOM 3.1..3.4 drifts"                                       # | || [A.2] NO_DRFT   ||
+reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 2C subcode repeats in 0x0281..0x029F"                      # | || [A.2] NO_DUP    ||
+reject_unpaired_twin = "triggers NULL:HALT if trit.tablet ROOM 3.1..3.5 drifts"                                       # | || [A.2] NO_DRFT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 # || +---[ A.3: [ASSERT] Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------------------+ || [A.3] ASSERT    ||
 # || | DOC: WHAT - Lists omnicheck TOML, tablet, V2 seal & 1:1 relational parity commands.                              | || [A.3] DOC_WHAT  ||
@@ -428,7 +490,7 @@ reject_unpaired_twin = "triggers NULL:HALT if trit.tablet ROOM 3.1..3.4 drifts" 
 omnicheck_toml = "omnicheck toml -v data/abi/error_codes/trit.toml"                                                   # | || [A.3] TOML      ||
 omnicheck_tablet = "omnicheck tablet -v data/abi/error_codes/trit.tablet"                                             # | || [A.3] TABLET    ||
 omnicheck_seal = "omnicheck seal --verify data/abi/error_codes/trit.*"                                                # | || [A.3] SEAL      ||
-relational_invariant = "trit.toml (4 .h rooms, 25 codes) == trit.tablet"                                              # | || [A.3] REL_INV   ||
+relational_invariant = "trit.toml (5 .h rooms, 31 codes) == trit.tablet"                                              # | || [A.3] REL_INV   ||
 below_clear_action = "flag Floor 2C Error Code / T4 Weight / Twin Desync (< +1:CLEAR)"                                # | || [A.3] FLAG      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------------------+ || [A.4] EMERGE    ||
@@ -439,16 +501,16 @@ below_clear_action = "flag Floor 2C Error Code / T4 Weight / Twin Desync (< +1:C
 [audit.emergence]                                                                                                     # | || [A.4] EM_TB     ||
 rung_layer = "Track 0 Rank 0 Data -> Floor 2C C headers & include/error_codes.toml"                                   # | || [A.4] RUNG      ||
 dag_direction = "forward_only_rank0_error_shard_to_rank1_register_and_headers"                                        # | || [A.4] DAG       ||
-halting_gate = "NULL:TRIPWIRE if Floor 2C count != 25, weight inverts, or seal breaks"                                # | || [A.4] HALT_GT   ||
+halting_gate = "NULL:TRIPWIRE if Floor 2C count != 31, weight inverts, or seal breaks"                                # | || [A.4] HALT_GT   ||
 [audit.signals]                                                                                                       # | || [A.4] SIG_TB    ||
-clear_pos1 = "+1:CLEAR -> 4 Floor 2C .h rooms (25 codes 0x0281..0x0299) match stone 1:1"                              # | || [A.4] SIG_P1    ||
+clear_pos1 = "+1:CLEAR -> 5 Floor 2C .h rooms (31 codes 0x0281..0x029F) match stone 1:1"                              # | || [A.4] SIG_P1    ||
 catch_0 = "0:CATCH -> Floor 2C C headers aligned while Stage 3 Rust wiring awaits promotion"                          # | || [A.4] SIG_0     ||
 throw_neg1 = "-1:THROW -> subcode gap, T4 weight skew, or room drift routed via DAR"                                  # | || [A.4] SIG_N1    ||
 tripwire_null = "NULL:TRIPWIRE -> missing trit.tablet, corrupt V2 seal, or W^X breach"                                # | || [A.4] SIG_NL    ||
 [audit.dar]                                                                                                           # | || [A.4] DAR_TB    ||
-check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 4-room 25-code"                          # | || [A.4] DAR_VFY   ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 5-room 31-code"                          # | || [A.4] DAR_VFY   ||
 check_validate = "sec=A.2 | target=[[error_codes]] | res=R10 | restore=enforce T4 weight"                             # | || [A.4] DAR_VAL   ||
-check_assertions = "sec=A.3 | target=trit.tablet | res=R15 | restore=align ROOM 3.1..3.4"                             # | || [A.4] DAR_ASR   ||
+check_assertions = "sec=A.3 | target=trit.tablet | res=R15 | restore=align ROOM 3.1..3.5"                             # | || [A.4] DAR_ASR   ||
 check_emergence = "sec=A.4 | target=include/error_codes.toml | res=R5 | restore=sync shard"                           # | || [A.4] DAR_EMR   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]-------------------------------------------+ || [A.5] PROOF     ||
@@ -467,7 +529,7 @@ escalations = "NONE"                                                            
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms all 25 Floor 2C file-derived alarms match stone with exact T4 weights.         : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 31 Floor 2C file-derived alarms match stone with exact T4 weights.         : || [A.6] HUMAN     ||
 # ||   : For Verifiers & Systems Architects: Non-destructive Class A toml_audit locking per-.h error shard ABI.         : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
@@ -493,7 +555,7 @@ baton_consumers = [                                                             
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
 [closing.positions]                                                                                                   # | || [C.2] POS_TB    ||
-proceed_pos1 = "+1:PROCEED -> 4 Floor 2C .h rooms (25 codes 0x0281..0x0299) match stone 1:1"                          # | || [C.2] POS_1     ||
+proceed_pos1 = "+1:PROCEED -> 5 Floor 2C .h rooms (31 codes 0x0281..0x029F) match stone 1:1"                          # | || [C.2] POS_1     ||
 await_0 = "0:AWAIT -> Floor 2C shard aligned for C headers ahead of Stage 3 Rust wiring"                              # | || [C.2] POS_2     ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes weight or room drift"                        # | || [C.2] POS_3     ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT locks Floor 2C shard"                            # | || [C.2] POS_4     ||
@@ -507,7 +569,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operat
 # || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
 [closing.seal]                                                                                                        # | || [C.3] SEAL_TB   ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PROOF     ||
-body_ref = "Block 3 B.1..B.4 (4 Floor 2C .h sections | 25 codes 0x0281..0x0299)"                                      # | || [C.3] BODY      ||
+body_ref = "Block 3 B.1..B.5 (5 Floor 2C .h sections | 31 codes 0x0281..0x029F)"                                      # | || [C.3] BODY      ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3] T4STATE   ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||

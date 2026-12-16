@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-11                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-14                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -71,12 +71,12 @@
 || | ROOM 2.2: LIMB 0x40 BOUNDS, UPSTREAM MASKS, TRYTE5 TRAPS & POD FOOTPRINT                                           | || [O.3] HEADER    ||
 || | interface_rev : 5 | limb_bit : 0x40 | leaf_count : 4 | sub_hub_mask : 0x0F | coherent : [0x00,0x01,0x03,0x07,0x0F] | || [O.3] LIMB_MSK  ||
 || | upstream_masks : hub=FF/0F/07/07 | types_chs=0x05 | env/bus_chs=0x04 | leaf_snt=0x01 | domains=6 (48b; 48..63=0)   | || [O.3] UP_MASKS  ||
-|| | traps : BND=249 (0xF9) | PAR=251 (0xFB) | THRM=253 (0xFD) | WX=243 (0xF3) | NULL=255 (0xFF) | @-8/-7/-11/-12/-13   | || [O.3] TRAPS     ||
+|| | traps : BND=249 (0xF9) | PAR=251 (0xFB) | THRM=253 (0xFD) | WX=243 (0xF3) | NULL=255 (0xFF) | -8/-7/-10..-13       | || [O.3] TRAPS     ||
 || | reserves : ram=64/3072..16384MiB | vram=350..4096MiB | thermal_ceil=100% (clamp_hi=80%) | simd=[8,16,32,64]B       | || [O.3] RESERVES  ||
 || | vec_masks : dom0=0x34 | os_gate=0x100034 | shd32=0x100030 | shd16=0x100034 | scl=0x1000FF | all=0x0000FFFFFFFFFFFF | || [O.3] VEC_MSKS  ||
 || | pod_bytes : t_cfg=8B | set=24B | env=8B/12B | bus=64B/12B/120B | body=128B/12B/120B | card=20B | bits=1,2,4,8->15  | || [O.4] POD_BITS  ||
-|| | hal_bus : surfs=7 (0x7F) | bits=16 (0xFFFF) | ptr_aln=8B | fn_rung=3/4 | pacer=100ms/3 | mode=0x0F/08              | || [O.4] HAL_BUS   ||
-|| | probe_abi : archs=7 | body=128B (8B aln) | csr_bind=0x03/0x1F | handoff=8B@+24 | up=bus:0x07/chs:0x08/reg:0x03     | || [O.4] PROBE_ABI ||
+|| | hal_bus : surfs=7 (0x7F) | bits=16 (0xFFFF) | ext=8 (0xFF: DMA..NVME_WEAR) | ptr_aln=8B | fn_rung=3/4 | mode=0F/08 | || [O.4] HAL_BUS   ||
+|| | probe_abi : archs=7 | body=128B (8B aln) | csr_bind=0x03/0x3F (6) | handoff=8B@+24 | zero_page=512B (256+64+64+128)| || [O.4] PROBE_ABI ||
 || | env_fields : [tier_code, thermal_headroom_pct, thermal_floor_pct, simd_max_bytes, ram_reserve_mib, vram_reserve]   | || [O.4] ENV_FLDS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||

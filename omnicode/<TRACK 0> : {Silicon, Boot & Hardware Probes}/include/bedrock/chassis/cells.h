@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -129,12 +129,26 @@ extern "C" {                                                                    
 #define OMNI_TIER_MAX OMNI_U_CONST(2)                                                                                // | || [PIN] TIER_MAX  ||
 /** @brief Invalid silicon-cell trap sentinel (NULL lens matching FaithNet 0xFF). */                                 // | || [O.3.1] DOC_TNF ||
 #define OMNI_TIER_NULL OMNI_U_CONST(0xFF)                                                                            // | || [PIN] TIER_NULL ||
+/** @brief Universal 512-byte logical survival, floppy, MBR & block-device sector span. */                           // | || [O.3.1] DOC_SEC ||
+#define OMNI_SECTOR_SIZE_BYTES OMNI_U_CONST(512)                                                                     // | || [PIN] SECT_512  ||
+/** @brief Number of 512-byte survival sectors contained inside one 4 KiB page (8). */                               // | || [O.3.1] DOC_SP4 ||
+#define OMNI_CELL_SECTORS_PER_4K OMNI_U_CONST(8)                                                                     // | || [PIN] SECT_8    ||
 /** @brief Standard hardware MMU virtual memory 4 KiB page size (4096 B). */                                         // | || [O.3.1] DOC_P4K ||
 #define OMNI_PAGE_SIZE_BYTES OMNI_U_CONST(4096)                                                                      // | || [PIN] PAGE_4K   ||
 /** @brief Standard x86_64/ARM64 2 MiB huge-page physical span (2097152 B). */                                       // | || [O.3.1] DOC_P2M ||
 #define OMNI_PAGE_HUGE_BYTES OMNI_U_CONST(2097152)                                                                   // | || [PIN] PAGE_2M   ||
 /** @brief Number of 4 KiB pages contained inside one 2 MiB huge page (512). */                                      // | || [O.3.1] DOC_PMX ||
 #define OMNI_PAGE_HUGE_MULTIPLIER OMNI_U_CONST(512)                                                                  // | || [PIN] PAGE_512  ||
+/** @brief Canonical 4 KiB base page granule alias (4096 B). */                                                      // | || [O.3.1] DOC_G4K ||
+#define OMNI_CELL_PAGE_4K OMNI_PAGE_SIZE_BYTES                                                                       // | || [PIN] GRAN_4K   ||
+/** @brief ARM64 Apple Silicon 16 KiB base page granule (16384 B). */                                                // | || [O.3.1] DOC_G16 ||
+#define OMNI_CELL_PAGE_16K OMNI_U_CONST(16384)                                                                       // | || [PIN] GRAN_16K  ||
+/** @brief ARM64 server/HPC 64 KiB base page granule (65536 B). */                                                   // | || [O.3.1] DOC_G64 ||
+#define OMNI_CELL_PAGE_64K OMNI_U_CONST(65536)                                                                       // | || [PIN] GRAN_64K  ||
+/** @brief Canonical 2 MiB huge-page granule alias (2097152 B). */                                                   // | || [O.3.1] DOC_G2M ||
+#define OMNI_CELL_HUGEPAGE_2M OMNI_PAGE_HUGE_BYTES                                                                   // | || [PIN] GRAN_2M   ||
+/** @brief Canonical 1 GiB huge-page granule (1073741824 B). */                                                      // | || [O.3.1] DOC_G1G ||
+#define OMNI_CELL_HUGEPAGE_1G OMNI_U_CONST(1073741824)                                                               // | || [PIN] GRAN_1G   ||
 /** @brief Minimum supported silicon L1/L2 cache line width (-1 lens: 32 B). */                                      // | || [O.3.1] DOC_C32 ||
 #define OMNI_CACHELINE_BYTES_MIN OMNI_U_CONST(32)                                                                    // | || [PIN] CL_32B    ||
 /** @brief Ideal universal workstation/server L1/L2 cache line width (0 lens: 64 B). */                              // | || [O.3.1] DOC_C64 ||
@@ -249,6 +263,14 @@ enum omnicode_chassis_cells_axioms {                                            
 #define OMNI_CELLS_STALE_REV4 ((uint32_t)OMNI_U_CONST(4))                                                            // | || [PIN] STALE_RV4 ||
 /** @brief Sub-minimum non-rung cacheline probe constant (16 B < 32 B) for fault tests. */                           // | || [O.3.2] DOC_C16 ||
 #define OMNI_CELLS_BAD_CL16 ((uint16_t)OMNI_U_CONST(16))                                                             // | || [PIN] BAD_CL16  ||
+/** @brief Non-canonical page granule probe constant (8192 B not in {4K,16K,64K,2M,1G}). */                          // | || [O.3.2] DOC_P8K ||
+#define OMNI_CELLS_BAD_PG8K ((uint64_t)OMNI_U_CONST(8192))                                                           // | || [PIN] BAD_PG8K  ||
+/** @brief Off-by-one above single 512 B sector probe constant (513 B -> 2 sectors). */                              // | || [O.3.2] DOC_513 ||
+#define OMNI_CELLS_PROBE_513 ((uint64_t)OMNI_U_CONST(513))                                                           // | || [PIN] PRB_513   ||
+/** @brief Canonical count of discrete cacheline elasticity tiers (3: MIN/IDEAL/MAX). */                             // | || [O.3.2] DOC_TSL ||
+#define OMNI_CELLS_TIER_SLOTS OMNI_U_CONST(3)                                                                        // | || [PIN] TIERS_3   ||
+/** @brief Expected ceiling sector count for 513 B probe (2 sectors). */                                             // | || [O.3.2] DOC_SC2 ||
+#define OMNI_CELLS_EXPECT_2_SECTORS ((uint64_t)OMNI_U_CONST(2))                                                      // | || [PIN] EXP_SC2   ||
 /** @brief Off-by-one below-32B cacheline edge probe constant (31 B). */                                             // | || [O.3.2] DOC_C31 ||
 #define OMNI_CELLS_BAD_CL31 ((uint16_t)OMNI_U_CONST(31))                                                             // | || [PIN] BAD_CL31  ||
 /** @brief Off-by-one above-32B cacheline edge probe constant (33 B). */                                             // | || [O.3.2] DOC_C33 ||
@@ -572,7 +594,7 @@ omni_silicon_classify_simd(uint16_t simd_bytes) OMNI_NOEXCEPT {                 
  */                                                                                                                  // | || [B.1.2] DOC_SB  ||
 OMNI_NODISCARD static inline uint16_t                                                                                // | || [B.1.2] RET_SB  ||
 omni_silicon_slab_bytes(uint16_t line_bytes) OMNI_NOEXCEPT {                                                         // | || [B.1.2] FN_SB   ||
-  static const uint16_t k_slab_bytes[3] = {(uint16_t)OMNI_VAULT_SLAB_BYTES_MIN,                                      // | || [B.1.2] SB_LT0  ||
+  static const uint16_t k_slab_bytes[OMNI_CELLS_TIER_SLOTS] = {(uint16_t)OMNI_VAULT_SLAB_BYTES_MIN,                  // | || [B.1.2] SB_LT0  ||
       (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL, (uint16_t)OMNI_VAULT_SLAB_BYTES_MAX};                                   // | || [B.1.2] SB_LT1  ||
   const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] SB_CL   ||
   if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint16_t)OMNI_U_CONST(0); }                                           // | || [B.1.2] SB_NULL ||
@@ -581,7 +603,7 @@ omni_silicon_slab_bytes(uint16_t line_bytes) OMNI_NOEXCEPT {                    
 /** @brief Return Option A 144B Vault record count per 9-line slab ({2, 4, 8}) or 0 on invalid. */                   // | || [B.1.2] DOC_SR  ||
 OMNI_NODISCARD static inline uint8_t                                                                                 // | || [B.1.2] RET_SR  ||
 omni_silicon_slab_records(uint16_t line_bytes) OMNI_NOEXCEPT {                                                       // | || [B.1.2] FN_SR   ||
-  static const uint8_t k_slab_recs[3] = {(uint8_t)OMNI_VAULT_SLAB_RECORDS_MIN,                                       // | || [B.1.2] SR_LT0  ||
+  static const uint8_t k_slab_recs[OMNI_CELLS_TIER_SLOTS] = {(uint8_t)OMNI_VAULT_SLAB_RECORDS_MIN,                   // | || [B.1.2] SR_LT0  ||
       (uint8_t)OMNI_VAULT_SLAB_RECORDS_IDEAL, (uint8_t)OMNI_VAULT_SLAB_RECORDS_MAX};                                 // | || [B.1.2] SR_LT1  ||
   const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] SR_CL   ||
   if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint8_t)OMNI_U_CONST(0); }                                            // | || [B.1.2] SR_NULL ||
@@ -596,7 +618,7 @@ omni_silicon_slab_records(uint16_t line_bytes) OMNI_NOEXCEPT {                  
  */                                                                                                                  // | || [B.1.2] DOC_RB  ||
 OMNI_NODISCARD static inline uint16_t                                                                                // | || [B.1.2] RET_RB  ||
 omni_silicon_regbank_stride(uint16_t line_bytes) OMNI_NOEXCEPT {                                                     // | || [B.1.2] FN_RB   ||
-  static const uint16_t k_strides[3] = {(uint16_t)OMNI_REGBANK_STRIDE_BYTES_MIN,                                     // | || [B.1.2] RB_LT0  ||
+  static const uint16_t k_strides[OMNI_CELLS_TIER_SLOTS] = {(uint16_t)OMNI_REGBANK_STRIDE_BYTES_MIN,                 // | || [B.1.2] RB_LT0  ||
       (uint16_t)OMNI_REGBANK_STRIDE_BYTES, (uint16_t)OMNI_REGBANK_STRIDE_BYTES};                                     // | || [B.1.2] RB_LT1  ||
   const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] RB_CL   ||
   if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint16_t)OMNI_U_CONST(0); }                                           // | || [B.1.2] RB_NULL ||
@@ -605,12 +627,25 @@ omni_silicon_regbank_stride(uint16_t line_bytes) OMNI_NOEXCEPT {                
 /** @brief Return physical 6T CMOS SRAM transistors per cache line ({1536,3072,6144}) or 0. */                       // | || [B.1.2] DOC_6T  ||
 OMNI_NODISCARD static inline uint16_t                                                                                // | || [B.1.2] RET_6T  ||
 omni_silicon_sram_6t_transistors(uint16_t line_bytes) OMNI_NOEXCEPT {                                                // | || [B.1.2] FN_6T   ||
-  static const uint16_t k_sram_6t[3] = {(uint16_t)OMNI_SRAM_6T_PER_MIN_LINE,                                         // | || [B.1.2] S6_LT0  ||
+  static const uint16_t k_sram_6t[OMNI_CELLS_TIER_SLOTS] = {(uint16_t)OMNI_SRAM_6T_PER_MIN_LINE,                     // | || [B.1.2] S6_LT0  ||
       (uint16_t)OMNI_SRAM_6T_PER_WORKSTATION_LINE, (uint16_t)OMNI_SRAM_6T_PER_MAX_LINE};                             // | || [B.1.2] S6_LT1  ||
   const uint8_t tier = omni_silicon_classify_cacheline(line_bytes);                                                  // | || [B.1.2] S6_CL   ||
   if (tier > (uint8_t)OMNI_TIER_MAX) { return (uint16_t)OMNI_U_CONST(0); }                                           // | || [B.1.2] S6_NULL ||
   return k_sram_6t[omni_index_nospec((size_t)tier, (size_t)OMNI_TIER_MAX + 1U)];                                   // ==| || [B.1.2] S6_RET  ||
 }                                                                                                                    // | || [B.1.2] END_6T  ||
+/** @brief Return true iff bytes matches a canonical MMU page granule {4K,16K,64K,2M,1G}. */                         // | || [B.1.2] DOC_PGV ||
+OMNI_NODISCARD static inline bool omni_cell_is_valid_page_granule(uint64_t bytes) OMNI_NOEXCEPT {                    // | || [B.1.2] FN_PGV  ||
+  return (bytes == (uint64_t)OMNI_CELL_PAGE_4K) || (bytes == (uint64_t)OMNI_CELL_PAGE_16K)                           // | || [B.1.2] PGV_LO  ||
+      || (bytes == (uint64_t)OMNI_CELL_PAGE_64K) || (bytes == (uint64_t)OMNI_CELL_HUGEPAGE_2M)                       // | || [B.1.2] PGV_MID ||
+      || (bytes == (uint64_t)OMNI_CELL_HUGEPAGE_1G);                                                               // ==| || [B.1.2] PGV_HI  ||
+}                                                                                                                    // | || [B.1.2] END_PGV ||
+/** @brief Compute ceiling 512 B sector count via overflow-free Floor 0 omni_div_ceil_u64. */                        // | || [B.1.2] DOC_B2S ||
+OMNI_NODISCARD static inline bool omni_cell_bytes_to_sectors_ceil(                                                   // | || [B.1.2] FN_B2S1 ||
+    uint64_t bytes, uint64_t *OMNI_RESTRICT out_sectors                                                              // | || [B.1.2] FN_B2S2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_B2S3 ||
+  return omni_div_ceil_u64(                                                                                          // | || [B.1.2] B2S_R1  ||
+      bytes, (uint64_t)OMNI_SECTOR_SIZE_BYTES, out_sectors) == OMNI_BITS_PROCEED;                                  // ==| || [B.1.2] B2S_RET ||
+}                                                                                                                    // | || [B.1.2] END_B2S ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Silicon-Cells Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]-------+ || [B.2] RESOLVE   ||
 // || | DOC: WHAT - Validates 8B cells policy cards (B.2.1) and resolves stack sinks atomically (B.2.2).                | || [B.2] DOC_WHAT  ||
@@ -818,12 +853,15 @@ OMNI_STATIC_ASSERT(                                                             
     chassis_cells_regbank_stride_pin, "RegBank strides (224/256B) must span 208B on whole lines"                     // | || [A.1.1] RB_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] RB_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] PG_OPN  ||
-    ((OMNI_PAGE_SIZE_BYTES % OMNI_CACHELINE_BYTES) == OMNI_U_CONST(0))                                               // | || [A.1.1] PG_A    ||
+    ((OMNI_SECTOR_SIZE_BYTES * OMNI_CELL_SECTORS_PER_4K) == OMNI_PAGE_SIZE_BYTES)                                    // | || [A.1.1] PG_S512 ||
+        && ((OMNI_PAGE_SIZE_BYTES % OMNI_CACHELINE_BYTES) == OMNI_U_CONST(0))                                        // | || [A.1.1] PG_A    ||
         && ((OMNI_PAGE_HUGE_MULTIPLIER * OMNI_PAGE_SIZE_BYTES) == OMNI_PAGE_HUGE_BYTES)                              // | || [A.1.1] PG_B    ||
+        && ((OMNI_CELL_HUGEPAGE_1G / OMNI_CELL_HUGEPAGE_2M) == OMNI_PAGE_HUGE_MULTIPLIER)                            // | || [A.1.1] PG_1G   ||
+        && OMNI_IS_POW2_U64(OMNI_CELL_PAGE_16K) && OMNI_IS_POW2_U64(OMNI_CELL_PAGE_64K)                              // | || [A.1.1] PG_ARM  ||
         && (OMNI_SRAM_6T_PER_MIN_LINE == OMNI_U_CONST(1536))                                                         // | || [A.1.1] PG_C    ||
         && (OMNI_SRAM_6T_PER_WORKSTATION_LINE == OMNI_U_CONST(3072))                                                 // | || [A.1.1] PG_D    ||
         && (OMNI_SRAM_6T_PER_MAX_LINE == OMNI_U_CONST(6144)),                                                        // | || [A.1.1] PG_E    ||
-    chassis_cells_page_and_6t_sram_pin, "4KiB/2MiB page & 6T SRAM {1536,3072,6144} T/line must hold"                 // | || [A.1.1] PG_MSG  ||
+    chassis_cells_page_and_6t_sram_pin, "512B/4K/16K/64K/2M/1G ladder & 6T SRAM T/line must hold"                    // | || [A.1.1] PG_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] PG_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] TR_OPN  ||
     (OMNI_TIER_MIN == OMNI_U_CONST(0)) && (OMNI_TIER_IDEAL == OMNI_U_CONST(1))                                       // | || [A.1.1] TR_A    ||
@@ -1184,6 +1222,8 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
   bool cl_edg;                                                                                                       // | || [A.4.1] CL_EDG  ||
   bool sm_edg;                                                                                                       // | || [A.4.1] SM_EDG  ||
   bool geo_ok;                                                                                                       // | || [A.4.1] GEO_OK  ||
+  bool gran_ok;                                                                                                      // | || [A.4.1] GRN_OK  ||
+  uint64_t sect_out = 0U;                                                                                            // | || [A.4.1] SCT_OUT ||
   bool meet_ok;                                                                                                      // | || [A.4.1] MET_OK  ||
   bool gate_ok;                                                                                                      // | || [A.4.1] GAT_OK  ||
   bool all_ok;                                                                                                       // | || [A.4.1] ALL_OK  ||
@@ -1244,6 +1284,17 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_cells_eval_geometry(cl64, (uint16_t)OMNI_CELLS_BAD_SIMD128) == OMNI_CELLS_ROLLBACK)                   // | || [A.4.1] GE_128  ||
       && (omni_cells_eval_geometry(OMNI_CELLS_VOID_U16, idl_sm) == OMNI_CELLS_HALT)                                  // | || [A.4.1] GE_VCL  ||
       && (omni_cells_eval_geometry(cl128, OMNI_CELLS_VOID_U16) == OMNI_CELLS_HALT);                                  // | || [A.4.1] GE_VSM  ||
+  gran_ok = omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_PAGE_4K)                                             // | || [A.4.1] GR_4K   ||
+      && omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_PAGE_16K)                                               // | || [A.4.1] GR_16K  ||
+      && omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_PAGE_64K)                                               // | || [A.4.1] GR_64K  ||
+      && omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_HUGEPAGE_2M)                                            // | || [A.4.1] GR_2M   ||
+      && omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_HUGEPAGE_1G)                                            // | || [A.4.1] GR_1G   ||
+      && !omni_cell_is_valid_page_granule(0U)                                                                        // | || [A.4.1] GR_BD0  ||
+      && !omni_cell_is_valid_page_granule(OMNI_CELLS_BAD_PG8K)                                                       // | || [A.4.1] GR_BD8  ||
+      && omni_cell_bytes_to_sectors_ceil(OMNI_CELLS_PROBE_513, &sect_out)                                            // | || [A.4.1] GR_513  ||
+      && (sect_out == OMNI_CELLS_EXPECT_2_SECTORS)                                                                   // | || [A.4.1] GR_SC2  ||
+      && !omni_cell_bytes_to_sectors_ceil(                                                                           // | || [A.4.1] GR_NL1  ||
+          (uint64_t)OMNI_SECTOR_SIZE_BYTES, (uint64_t *)OMNI_NULL);                                                  // | || [A.4.1] GR_NL2  ||
   meet_ok = (omni_cells_t4_meet(OMNI_CELLS_PROCEED, OMNI_CELLS_HALT) == OMNI_CELLS_HALT)                             // | || [A.4.1] M_HLT   ||
       && (omni_cells_t4_meet(OMNI_CELLS_AWAIT, OMNI_CELLS_ROLLBACK) == OMNI_CELLS_ROLLBACK)                          // | || [A.4.1] M_RBK   ||
       && (omni_cells_t4_meet(OMNI_CELLS_PROCEED, OMNI_CELLS_AWAIT) == OMNI_CELLS_AWAIT)                              // | || [A.4.1] M_AWT   ||
@@ -1269,7 +1320,7 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
         && (omni_cells_eval_cacheline(0U) == OMNI_CELLS_HALT)                                                        // | || [A.4.1] LG_0    ||
         && (omni_cells_eval_cacheline(OMNI_CELLS_VOID_U16) == OMNI_CELLS_HALT);                                      // | || [A.4.1] LG_FFFF ||
   }                                                                                                                  // | || [A.4.1] TG_END  ||
-  all_ok = cl_edg && sm_edg && geo_ok && meet_ok && gate_ok;                                                         // | || [A.4.1] CHK_ALL ||
+  all_ok = cl_edg && sm_edg && geo_ok && gran_ok && meet_ok && gate_ok;                                              // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_CELLS_PROCEED, OMNI_CELLS_ROLLBACK);                                           // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||

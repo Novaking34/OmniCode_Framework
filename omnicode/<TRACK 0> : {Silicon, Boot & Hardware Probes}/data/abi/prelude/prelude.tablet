@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-05                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -77,6 +77,7 @@
 || | word_bits : min=16 | mid=32 | ideal=64 | max=64 | trit_lanes : min=8 | mid=16 | ideal=32 | max=32                  | || [O.3] WORD/TRIT ||
 || | lane_bits : min=4 | sub_byte=8 | max=128 | trit_lane : min=2 | sub_byte=4 | max=64 (6-rung DualRail2..DualRail64)  | || [O.3] LANE_RNG  ||
 || | ptr_bytes : min=2  | ideal=8  | max=16 | bytes_copy_max : 255 | bytes_span_max : 65536 | pod_cfg : 8 | pod_fc : 20 | || [O.3] PTR/POD   ||
+|| | bytes_bulk : default=64MiB (67108864) | abs_max=1GiB (1073741824) | endian_owner : prelude/dialect.h (LE/BE)       | || [O.3] BULK/END  ||
 || | tryte5 : trits=5 | tail=3 | low5_max=31 | max_payload=242 | states=243 | spare=13                                  | || [O.3] TRYTE5    ||
 || | sentinels : floor=243 (0xF3) | ceil=255 (0xFF) | byte_states=256 | rail_states=4 | t3_states=8                     | || [O.3] T3_RAILS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -85,7 +86,7 @@
 || | c_std_tiers : [9, 11, 17, 23] | cpp_std_tiers : [11, 14, 17, 20, 23] | asm_literal_bridge : OMNI_U_CONST           | || [O.4] TIERS     ||
 || | ROOM 2.4: FLOOR 0 LEAF AXIOMS (`attrs`, `triad`, `order`, `bits`, `bytes`, `trit_lift`)                            | || [O.4] LEAF_HDR  ||
 || | attrs_align : [1,16,128] | triad_catch : [1..64] | order_mo : [0,2,3,4,5] (no 1=CONSUME) | leaf_mode : 0x0F/0x08   | || [O.4] LEAF_1    ||
-|| | bits_pow2 : [1..4096] | shifts : [8,16,32,64] | endian : LE=1234 BE=4321 | hspace : [0x09,0x0D,0x20]               | || [O.4] LEAF_2    ||
+|| | bits_pow2 : [1..4096] | shifts : [8,16,32,64] | endian : LE=1234 BE=4321 | ws : [0x09,0x0A,0x0D,0x20]              | || [O.4] LEAF_2    ||
 || | trit_lift_masks : rail=0x03 | lo5=0x1F | dom=0x20 | pad67=0xC0 | span_abs_max : 65536 | 6-rung={4,8,16,32,64,128}b | || [O.4] LEAF_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
@@ -109,13 +110,13 @@
 || | ROOM 3.1: EIGHT ATOMIC FLOOR 0 PRELUDE LEAVES                                                                      | || [B.1] HEADER    ||
 || | IDX | MASK | LEAF      | HEADER PATH                         | OWNED CORE SYMBOLS                                  | || [HDR]           ||
 || +-----+------+-----------+-------------------------------------+-----------------------------------------------------+ || [DIV]           ||
-|| |   0 | 0x01 | dialect   | include/bedrock/prelude/dialect.h   | OMNI_U_CONST, C/CXX_STD_TIER, NOEXCEPT, OMNI_NULL   | || [LEAF 0]        ||
-|| |   1 | 0x02 | attrs     | include/bedrock/prelude/attrs.h     | OMNI_NODISCARD, MAYBE_UNUSED, FALLTHROUGH, ALIGNAS  | || [LEAF 1]        ||
+|| |   0 | 0x01 | dialect   | include/bedrock/prelude/dialect.h   | OMNI_U_CONST, STD_TIER, NOEXCEPT, NULL, ENDIAN_LE/BE| || [LEAF 0]        ||
+|| |   1 | 0x02 | attrs     | include/bedrock/prelude/attrs.h     | NODISCARD, ALIGNAS, PACKED, SECTION, OFFSETOF,EFIAPI| || [LEAF 1]        ||
 || |   2 | 0x04 | triad     | include/bedrock/prelude/triad.h     | OMNI_CLEAR_IF, CATCH_OR, THROW_IF, TRIPWIRE*        | || [LEAF 2]        ||
 || |   3 | 0x08 | width     | include/bedrock/prelude/width.h     | OMNI_HOST_{WORD,TRIT,PTR}, BITS<->TRITS, lane_trits | || [LEAF 3]        ||
-|| |   4 | 0x10 | order     | include/bedrock/prelude/order.h     | BARRIER, READ/WRITE_ONCE, launder, nospec, fence    | || [LEAF 4]        ||
-|| |   5 | 0x20 | bits      | include/bedrock/prelude/bits.h      | bswap, clz/ctz/pop/parity, rotl/r, shr64, U16/64    | || [LEAF 5]        ||
-|| |   6 | 0x40 | bytes     | include/bedrock/prelude/bytes.h     | copy_fixed, eq, memzero, ct_eq, freeze_span_once    | || [LEAF 6]        ||
+|| |   4 | 0x10 | order     | include/bedrock/prelude/order.h     | BARRIER, READ/WRITE_ONCE, nospec, atomic_*, rv_pause| || [LEAF 4]        ||
+|| |   5 | 0x20 | bits      | include/bedrock/prelude/bits.h      | bswap, unaligned_le/be, checked_u64, div_ceil, aln64| || [LEAF 5]        ||
+|| |   6 | 0x40 | bytes     | include/bedrock/prelude/bytes.h     | copy_fixed, eq, ct_eq, memcpy/memmove_bytes, trim_ws| || [LEAF 6]        ||
 || |   7 | 0x80 | trit_lift | include/bedrock/prelude/trit_lift.h | OMNI_RAIL_*, T3_MAKE/FLIP, PACK_5_3, eval_t3, pack53| || [LEAF 7]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: <Triangle> QUAD-STATE SIGNAL TRIAD TRUTH MAP (`+1 / 0 / -1 / -2`) | Z=0 CHAMBER ]-------------------------+ || [B.2] TRIAD     ||

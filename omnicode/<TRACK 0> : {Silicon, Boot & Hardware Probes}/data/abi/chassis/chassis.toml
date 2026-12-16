@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || | @status        active_leg_0_pass_1                                                                               | || [M.3] STATUS    ||
@@ -37,7 +37,7 @@
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Pass-1 Active Twin)                       | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
-# || | @scale         7 arch codes (0..6), 5 plats, 4 view tiers, 6 modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs     | || [M.5] SCALE     ||
+# || | @scale         7+1 arch (0..6+x86_16), 5 plats, 8 callconvs, 12 ISA caps, 4 view, 5 pages, 9/16 DAG, 8/20/12B    | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         pairs: ./chassis.tablet | mirrors: include/bedrock/chassis/{target,view,cells,probe,chassis}.h    | || [M.6] WIRING    ||
@@ -185,7 +185,15 @@ arch_riscv64 = 3                                                                
 arch_x86_32 = 4                                                                                                       # | || Z=0 | X86_32=4  ||
 arch_arm32 = 5                                                                                                        # | || Z=0 | ARM32=5   ||
 arch_riscv32 = 6                                                                                                      # | || Z=0 | RV32=6    ||
+arch_x86_16_boot = 7                                                                                                  # | || Z=0 | X86_16=7  ||
+boot_ptr_bits_16 = 16                                                                                                 # | || Z=0 | BOOT=16b  ||
 ptr_bits_min = 32                                                                                                     # | || Z=0 | PTR>=32b  ||
+va_bits_rungs = [32, 39, 48, 57]                                                                                      # | || Z=0 | VA_RUNGS  ||
+pa_bits_rungs = [32, 48, 52, 56]                                                                                      # | || Z=0 | PA_RUNGS  ||
+callconv_ids = [                                                                                                      # | || Z=0 | CALLCONV  ||
+    "unknown", "sysv_amd64", "ms_efiapi", "aapcs64",                                                                  # | || Z=0 | CC_LO     ||
+    "riscv_lp64", "x86_cdecl", "aapcs32", "riscv_ilp32",                                                              # | || Z=0 | CC_HI     ||
+]                                                                                                                     # | || Z=0 | CC_END    ||
 plat_bare_metal = 0                                                                                                   # | || Z=0 | BARE=0    ||
 plat_linux = 1                                                                                                        # | || Z=0 | LINUX=1   ||
 plat_windows = 2                                                                                                      # | || Z=0 | WIN=2     ||
@@ -193,9 +201,15 @@ plat_macos = 3                                                                  
 plat_uefi = 4                                                                                                         # | || Z=0 | UEFI=4    ||
 valid_ptr_bits = [32, 64]                                                                                             # | || Z=0 | 32/64 PTR ||
 host_trit_ratio = 2                                                                                                   # | || Z=0 | 2:1 TRIT  ||
+endian_owner = "include/bedrock/prelude/dialect.h"                                                                    # | || Z=0 | END_FL0   ||
 endian_little_flag = 1                                                                                                # | || Z=0 | LE=1      ||
 endian_big_flag = 0                                                                                                   # | || Z=0 | BE=0      ||
 isa_flags = ["OMNI_ISA_HAS_AVX2", "OMNI_ISA_HAS_AES", "OMNI_ISA_HAS_SHA"]                                             # | || Z=0 | ISA_FLGS  ||
+isa_ext_flags = [                                                                                                     # | || Z=0 | ISA_EXT   ||
+    "AVX2", "AES", "SHA", "AVX512F", "FMA", "SCALABLE",                                                               # | || Z=0 | EXT_LO    ||
+    "CRC32", "POPCNT", "BMI1", "BMI2", "CLMUL", "DOTPROD",                                                            # | || Z=0 | EXT_HI    ||
+]                                                                                                                     # | || Z=0 | EXT_END   ||
+isa_ext_cap_all_hex = "0x0FFF"                                                                                        # | || Z=0 | EXT_FFF   ||
 rv32e_gpr_slots = 16                                                                                                  # | || Z=0 | RV32E=16  ||
 rv32i_gpr_slots = 32                                                                                                  # | || Z=0 | RV32I=32  ||
 isa_cap_none_hex = "0x00"                                                                                             # | || Z=0 | CAP_00    ||
@@ -248,9 +262,14 @@ tier_min = 0                                                                    
 tier_ideal = 1                                                                                                        # | || Z=0 | IDEAL=1   ||
 tier_max = 2                                                                                                          # | || Z=0 | MAX=2     ||
 tier_null = 255                                                                                                       # | || Z=0 | 0xFF NULL ||
+sector_size_bytes = 512                                                                                               # | || Z=0 | 512B SECT ||
+sectors_per_4k_page = 8                                                                                               # | || Z=0 | 8 SECT/4K ||
 page_size_bytes = 4096                                                                                                # | || Z=0 | 4K PAGE   ||
+page_16k_bytes = 16384                                                                                                # | || Z=0 | 16K PAGE  ||
+page_64k_bytes = 65536                                                                                                # | || Z=0 | 64K PAGE  ||
 page_huge_multiplier = 512                                                                                            # | || Z=0 | 512x4K    ||
 page_huge_bytes = 2097152                                                                                             # | || Z=0 | 2M HUGE   ||
+page_huge_1g_bytes = 1073741824                                                                                       # | || Z=0 | 1G HUGE   ||
 cacheline_shifts = [5, 6, 7]                                                                                          # | || Z=0 | CL_SHFT   ||
 simd_shifts = [3, 4, 5, 6]                                                                                            # | || Z=0 | SIMD_SHFT ||
 cacheline_bytes_min = 32                                                                                              # | || Z=0 | CL 32B    ||
@@ -330,6 +349,7 @@ baton_bit = 8                                                                   
 # || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
 vault_record_math = "143 + 1 == 144"                                                                                  # | || [A.1.1] REC_144 ||
+sector_page_math = "512 * 8 == 4096 | 4096 * 512 == 2097152 | 16384/65536/1073741824"                                 # | || [A.1.1] SECT_PG ||
 slab_min_math = "9 * 32 == 288"                                                                                       # | || [A.1.1] SLB_MIN ||
 slab_ideal_math = "9 * 64 == 576"                                                                                     # | || [A.1.1] SLB_IDL ||
 slab_max_math = "9 * 128 == 1152"                                                                                     # | || [A.1.1] SLB_MAX ||

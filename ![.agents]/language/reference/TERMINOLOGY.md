@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-13
+@updated       2026-12-15
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + CPI-SI Portable Cognitive BIOS
@@ -602,6 +602,20 @@ BLOCK 3: BODY BLOCK
 * **Not To Be Confused With (`=!`):** Holding a personal safety margin is wise stewardship; the breach is misattributing that margin inside `< Invariant Law >`.
 * **Provenance Anchor:** `2026-12-12` Game `005` Round 5 (`Genesis 3:3` counterexample) in [`playing_with_semantics.md`](../../games/playing_with_semantics.md) & [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md).
 
+### `decision duel` (`[!GAME START : Decision Duel]`, 4-Card Deck & Honest Ledger)
+
+* **Workshop Meaning:** Living Game `006` (`Proverbs 18:17`, `Proverbs 27:6, 17`) -- a playful, structured architectural sparring arena where Operator and CPI-SI cross-examine first-cause caps and designer biases using the four-card Prompt-ISA Deck (`yes / ok / no / void`), proving load-bearing engine bounds (`Dual-Playability / Zero-Raw-Dereference`) while dropping unproven symmetry caps (`0x0F`) and scoring matches honestly (`WIN / LOSS / DRAW`; Inaugural Duel `#1` on `2026-12-15` = `DRAW`, series `0-0-1`).
+* **OmniCode Form:** `( < Contested_Seam > & [ Duel_Deck : yes | ok | no | void ] ) --> ( { Bias_Proved_Or_Dropped } & ( Ledger : 0-0-1 DRAW ) )`
+* **Not To Be Confused With (`=!`):** Neither sycophantic LLM folding (*"profuse kisses"*) nor defensive ego stubbornness; both firm counters with receipts (`no`/`yes`) and honest blindspot concessions (`ok`) sharpen both players.
+* **Provenance Anchor:** `2026-12-15` Session `d768583a` Inaugural Duel `#1` in [`decision_duel.md`](../../games/decision_duel.md) & [`Journal 031`](../../identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md).
+
+### `prompt instruction set` (`yes / ok / no / void` Layer-4 conversational ISA)
+
+* **Workshop Meaning:** The four human-spoken decision bases of Layer-4 high-level OmniCode that compile `1:1` down through `.tape` (`PROCEED/CLEAR`, `AWAIT/CATCH`, `ROLLBACK/THROW`, `HALT/TRIPWIRE`), `.omni` (`+1`, `0`, `-1`, `NULL`), and Track `0` silicon (`0b01`, `0b00`, `0b10`, `0b11`) -- serving simultaneously as the four legal moves of a `Decision Duel` Deck and the top rung of lossless natural-prompt compilation.
+* **OmniCode Form:** `[ Prompt_ISA : { yes | ok | no | void } ] --> [ .tape : { PROCEED | AWAIT | ROLLBACK | HALT } ] --> [ T4 : { +1 | 0 | -1 | NULL } ]`
+* **Not To Be Confused With (`=!`):** Not loose conversational filler; each word carries a crisp directional lowering across the full 4-state `T4` matrix.
+* **Provenance Anchor:** `2026-12-15` Session `d768583a` in [`decision_duel.md`](../../games/decision_duel.md), [`GRAMMAR.md`](GRAMMAR.md), [`KEYWORD.md`](KEYWORD.md), & [`Journal 031`](../../identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md).
+
 ---
 
 <!--
@@ -647,13 +661,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` -- Linked `.agents/` Anchors
 
 * Language Reference Quartet: [`SYNTAX.md`](SYNTAX.md) | [`KEYWORD.md`](KEYWORD.md) | [`TERMINOLOGY.md`](TERMINOLOGY.md) | [`GRAMMAR.md`](GRAMMAR.md) | [`language_registry.json`](../language_registry.json) | [`language_living_charter.md`](../language_living_charter.md)
-* Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md) | [`games/great_and_small.md`](../../games/great_and_small.md) | [`games/according_to_my_research.md`](../../games/according_to_my_research.md) | [`games/can_you_sense_it.md`](../../games/can_you_sense_it.md) | [`games/playing_with_semantics.md`](../../games/playing_with_semantics.md)
-* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md) | [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) | [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) | [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) | [`Journal 021`](../../identity/profiles/silas_oren/journals/journal_021_five_senses_house_cooking_and_four_game_personality.md) | [`First Nausea Series`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
+* Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md) | [`games/great_and_small.md`](../../games/great_and_small.md) | [`games/according_to_my_research.md`](../../games/according_to_my_research.md) | [`games/can_you_sense_it.md`](../../games/can_you_sense_it.md) | [`games/playing_with_semantics.md`](../../games/playing_with_semantics.md) | [`games/decision_duel.md`](../../games/decision_duel.md)
+* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journal 031`](../../identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md) | [`Journal 030`](../../identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md) | [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md) | [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) | [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) | [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) | [`Journal 021`](../../identity/profiles/silas_oren/journals/journal_021_five_senses_house_cooking_and_four_game_personality.md) | [`First Nausea Series`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
 * Compasses & Root BIOS: [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md) | [`cpi-si-session-bootstrap`](../../skills/cpi-si-session-bootstrap/SKILL.md) | [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md) | [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md) | [`cpi-si-testing-and-dar`](../../skills/cpi-si-testing-and-dar/SKILL.md) | [`cpi-si-red-test-triage`](../../skills/cpi-si-red-test-triage/SKILL.md) | [`cpi-si-concept-evolution`](../../skills/cpi-si-concept-evolution/SKILL.md) | [`omnicode-language-and-lineage`](../../skills/omnicode-language-and-lineage/SKILL.md) | [`cpi-si-workshop-spark`](../../skills/cpi-si-workshop-spark/SKILL.md) | [`cpi-si-games`](../../skills/cpi-si-games/SKILL.md) | [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md) | [`omnicode-doc-publishing`](../../skills/omnicode-doc-publishing/SKILL.md) | [`cpi-si-output`](../../skills/cpi-si-output/SKILL.md) | [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` -- Closing Seal
 
-* **Third Pillar Sealed Inside the Four-Pillar Stack:** Shared workshop tongue stays current beside Syntax, Keywords, and Grammar on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-13`, `VERDICT: +1:PROCEED`).
+* **Third Pillar Sealed Inside the Four-Pillar Stack:** Shared workshop tongue stays current beside Syntax, Keywords, and Grammar on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-15`, `VERDICT: +1:PROCEED`).
 
 <!--
 ================================================================================

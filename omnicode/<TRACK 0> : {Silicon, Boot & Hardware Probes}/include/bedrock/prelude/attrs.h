@@ -25,14 +25,14 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.4] OPEN      ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-// || | @role          Unified Alignment, Branch Hints, Calling Convention, Inline & Trap Attributes Across Targets     | || [M.4] ROLE      ||
+// || | @role          Alignment, Packed/Section/Weak/Used, Unreachable, Offsetof/Container, EFIAPI & Branch Hints      | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; Floor 0 Leaf 1 Compiler Attributes)                           | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
@@ -278,6 +278,50 @@ enum omnicode_prelude_attrs_axioms {                                            
 /** @brief Compiler latch: 0 under non-MSVC C/C++ toolchains. */                                                     // | || [O.4.3] DOC_MS0 ||
 #define OMNI_ATTRS_COMPILER_MSVC 0                                                                                   // | || [O.4.3] MSVC_0  ||
 #endif                                                                                                               // | || [O.4.3] MS_END  ||
+#if (OMNI_COMPILER_GNU_LIKE > 0)                                                                                     // | || [O.4.3] SEC_IF  ||
+/** @brief Capability latch: 1 when linker section placement attribute is supported. */                              // | || [O.4.3] DOC_SC1 ||
+#define OMNI_ATTRS_HAS_SECTION_ATTR 1                                                                                // | || [O.4.3] SEC_1   ||
+#else                                                                                                                // | || [O.4.3] SEC_EL  ||
+/** @brief Capability latch: 0 when compiler lacks linker section placement attribute. */                            // | || [O.4.3] DOC_SC0 ||
+#define OMNI_ATTRS_HAS_SECTION_ATTR 0                                                                                // | || [O.4.3] SEC_0   ||
+#endif                                                                                                               // | || [O.4.3] SEC_END ||
+/** @brief Public alias of OMNI_ATTRS_HAS_SECTION_ATTR for linker-section callers. */                                // | || [O.4.3] DOC_HSA ||
+#define OMNI_HAS_SECTION_ATTR OMNI_ATTRS_HAS_SECTION_ATTR                                                            // | || [O.4.3] HSA_AL  ||
+#ifdef __has_builtin                                                                                                 // | || [O.4.3] HBU_IF  ||
+#if __has_builtin(__builtin_unreachable)                                                                             // | || [O.4.3] HBU_UN  ||
+/** @brief Capability latch: 1 verified via __has_builtin(__builtin_unreachable). */                                 // | || [O.4.3] DOC_U1  ||
+#define OMNI_ATTRS_HAS_BUILTIN_UNREACHABLE 1                                                                         // | || [O.4.3] UNR_HB  ||
+#endif                                                                                                               // | || [O.4.3] HBU_E2  ||
+#if __has_builtin(__builtin_offsetof)                                                                                // | || [O.4.3] HBO_OF  ||
+/** @brief Capability latch: 1 verified via __has_builtin(__builtin_offsetof). */                                    // | || [O.4.3] DOC_O1  ||
+#define OMNI_ATTRS_HAS_BUILTIN_OFFSETOF 1                                                                            // | || [O.4.3] OFF_HB  ||
+#endif                                                                                                               // | || [O.4.3] HBO_E2  ||
+#endif                                                                                                               // | || [O.4.3] HBU_END ||
+#ifndef OMNI_ATTRS_HAS_BUILTIN_UNREACHABLE                                                                           // | || [O.4.3] UNR_NF  ||
+#if (OMNI_COMPILER_GNU_LIKE > 0)                                                                                     // | || [O.4.3] UNR_GN  ||
+/** @brief Capability latch: 1 inferred from GNU/Clang __builtin_unreachable support. */                             // | || [O.4.3] DOC_U2  ||
+#define OMNI_ATTRS_HAS_BUILTIN_UNREACHABLE 1                                                                         // | || [O.4.3] UNR_ON  ||
+#else                                                                                                                // | || [O.4.3] UNR_EL  ||
+/** @brief Capability latch: 0 when compiler lacks __builtin_unreachable intrinsic. */                               // | || [O.4.3] DOC_U0  ||
+#define OMNI_ATTRS_HAS_BUILTIN_UNREACHABLE 0                                                                         // | || [O.4.3] UNR_OFF ||
+#endif                                                                                                               // | || [O.4.3] UNR_E2  ||
+#endif /* OMNI_ATTRS_HAS_BUILTIN_UNREACHABLE */                                                                      // | || [O.4.3] UNR_END ||
+#ifndef OMNI_ATTRS_HAS_BUILTIN_OFFSETOF                                                                              // | || [O.4.3] OFF_NF  ||
+#if (OMNI_COMPILER_GNU_LIKE > 0)                                                                                     // | || [O.4.3] OFF_GN  ||
+/** @brief Capability latch: 1 inferred from GNU/Clang __builtin_offsetof support. */                                // | || [O.4.3] DOC_O2  ||
+#define OMNI_ATTRS_HAS_BUILTIN_OFFSETOF 1                                                                            // | || [O.4.3] OFF_ON  ||
+#else                                                                                                                // | || [O.4.3] OFF_EL  ||
+/** @brief Capability latch: 0 when falling back to freestanding <stddef.h> offsetof. */                             // | || [O.4.3] DOC_O0  ||
+#define OMNI_ATTRS_HAS_BUILTIN_OFFSETOF 0                                                                            // | || [O.4.3] OFF_OFF ||
+#endif                                                                                                               // | || [O.4.3] OFF_E2  ||
+#endif /* OMNI_ATTRS_HAS_BUILTIN_OFFSETOF */                                                                         // | || [O.4.3] OFF_END ||
+#if (OMNI_COMPILER_GNU_LIKE > 0) && defined(__x86_64__) && !defined(_WIN32) && !defined(__CYGWIN__)                  // | || [O.4.3] MSA_IF  ||
+/** @brief Target latch: 1 on non-Windows x86_64 GCC/Clang needing explicit ms_abi for UEFI. */                      // | || [O.4.3] DOC_MA1 ||
+#define OMNI_ATTRS_HAS_MS_ABI_ATTR 1                                                                                 // | || [O.4.3] MSA_ON  ||
+#else                                                                                                                // | || [O.4.3] MSA_EL  ||
+/** @brief Target latch: 0 when host ABI is already Win64 or non-x86_64 (ARM64/RV64/32-bit). */                      // | || [O.4.3] DOC_MA0 ||
+#define OMNI_ATTRS_HAS_MS_ABI_ATTR 0                                                                                 // | || [O.4.3] MSA_OFF ||
+#endif                                                                                                               // | || [O.4.3] MSA_END ||
 /** @brief Capability mask bit 0 (0x01): standard C++17/C23 [[...]] attributes active. */                            // | || [O.4.3] DOC_C0  ||
 #define OMNI_ATTRS_CAP_BIT0 (OMNI_ATTRS_HAS_STD_ATTR17 ? OMNI_U_CONST(1) : OMNI_U_CONST(0))                          // | || [O.4.3] CAP_B0  ||
 /** @brief Capability mask bit 1 (0x02): native ISO alignof/alignas or _Alignof/_Alignas active. */                  // | || [O.4.3] DOC_C1  ||
@@ -498,6 +542,63 @@ omni_attrs_validate_cfg(const omnicode_attrs_cfg_t *cfg) OMNI_NOEXCEPT {        
 /** @brief Overridable ABI calling convention specifier for cross-language FFI boundaries. */                        // | || [B.2.1] DOC_ABI ||
 #define OMNI_ABI_CALL                                                                                                // | || [B.2.1] ABI_DEF ||
 #endif /* OMNI_ABI_CALL */                                                                                           // | || [B.2.1] ABI_END ||
+#ifndef OMNI_ABI_MS                                                                                                  // | || [B.2.1] AMS_IF  ||
+#if (OMNI_ATTRS_HAS_MS_ABI_ATTR > 0)                                                                                 // | || [B.2.1] AMS_ON  ||
+/** @brief Microsoft x64 calling convention attribute on SysV x86_64 toolchains (UEFI seam). */                      // | || [B.2.1] DOC_AM1 ||
+#define OMNI_ABI_MS __attribute__((ms_abi))                                                                          // | || [B.2.1] AMS_GN  ||
+#else                                                                                                                // | || [B.2.1] AMS_EL  ||
+/** @brief Empty MS ABI specifier on native Win64, ARM64, RISC-V, and 32-bit targets. */                             // | || [B.2.1] DOC_AM0 ||
+#define OMNI_ABI_MS                                                                                                  // | || [B.2.1] AMS_FB  ||
+#endif                                                                                                               // | || [B.2.1] AMS_E1  ||
+#endif /* OMNI_ABI_MS */                                                                                             // | || [B.2.1] AMS_END ||
+#ifndef OMNI_EFIAPI                                                                                                  // | || [B.2.1] EFI_IF  ||
+/** @brief UEFI firmware ABI calling convention alias (ms_abi on SysV x86_64, empty elsewhere). */                   // | || [B.2.1] DOC_EFI ||
+#define OMNI_EFIAPI OMNI_ABI_MS                                                                                      // | || [B.2.1] EFI_DEF ||
+#endif /* OMNI_EFIAPI */                                                                                             // | || [B.2.1] EFI_END ||
+#ifndef OMNI_PACKED                                                                                                  // | || [B.2.1] PKD_IF  ||
+#if (OMNI_COMPILER_GNU_LIKE > 0)                                                                                     // | || [B.2.1] PKD_GN  ||
+/** @brief Pack wire/firmware struct without internal padding under GNU/Clang compilers. */                          // | || [B.2.1] DOC_PK1 ||
+#define OMNI_PACKED __attribute__((packed))                                                                          // | || [B.2.1] PKD_DEF ||
+#else                                                                                                                // | || [B.2.1] PKD_EL  ||
+/** @brief Empty packed suffix on MSVC/non-GNU compilers (paired with OMNI_PACKED_BEGIN/END). */                     // | || [B.2.1] DOC_PK0 ||
+#define OMNI_PACKED                                                                                                  // | || [B.2.1] PKD_FB  ||
+#endif                                                                                                               // | || [B.2.1] PKD_E1  ||
+#endif /* OMNI_PACKED */                                                                                             // | || [B.2.1] PKD_END ||
+#ifndef OMNI_PACKED_BEGIN                                                                                            // | || [B.2.1] PKB_IF  ||
+#if (OMNI_ATTRS_COMPILER_MSVC > 0)                                                                                   // | || [B.2.1] PKB_MS  ||
+/** @brief Begin 1-byte packed layout region under native MSVC via __pragma(pack(push, 1)). */                       // | || [B.2.1] DOC_PB1 ||
+#define OMNI_PACKED_BEGIN __pragma(pack(push, 1))                                                                    // | || [B.2.1] PKB_DEF ||
+#else                                                                                                                // | || [B.2.1] PKB_EL  ||
+/** @brief Empty packed-region opener on GNU/Clang (packing carried by OMNI_PACKED attribute). */                    // | || [B.2.1] DOC_PB0 ||
+#define OMNI_PACKED_BEGIN                                                                                            // | || [B.2.1] PKB_FB  ||
+#endif                                                                                                               // | || [B.2.1] PKB_E1  ||
+#endif /* OMNI_PACKED_BEGIN */                                                                                       // | || [B.2.1] PKB_END ||
+#ifndef OMNI_PACKED_END                                                                                              // | || [B.2.1] PKE_IF  ||
+#if (OMNI_ATTRS_COMPILER_MSVC > 0)                                                                                   // | || [B.2.1] PKE_MS  ||
+/** @brief Close 1-byte packed layout region under native MSVC via __pragma(pack(pop)). */                           // | || [B.2.1] DOC_PE1 ||
+#define OMNI_PACKED_END __pragma(pack(pop))                                                                          // | || [B.2.1] PKE_DEF ||
+#else                                                                                                                // | || [B.2.1] PKE_EL  ||
+/** @brief Empty packed-region closer on GNU/Clang toolchains. */                                                    // | || [B.2.1] DOC_PE0 ||
+#define OMNI_PACKED_END                                                                                              // | || [B.2.1] PKE_FB  ||
+#endif                                                                                                               // | || [B.2.1] PKE_E1  ||
+#endif /* OMNI_PACKED_END */                                                                                         // | || [B.2.1] PKE_END ||
+#ifndef OMNI_OFFSETOF                                                                                                // | || [B.2.1] OFF_IF  ||
+#if (OMNI_ATTRS_HAS_BUILTIN_OFFSETOF > 0)                                                                            // | || [B.2.1] OFF_BI  ||
+/** @brief Zero-UB compile-time byte offset of member within struct type via __builtin_offsetof. */                  // | || [B.2.1] DOC_OF1 ||
+#define OMNI_OFFSETOF(type, member) __builtin_offsetof(type, member)                                                 // | || [B.2.1] OFF_GN  ||
+#else                                                                                                                // | || [B.2.1] OFF_EL  ||
+/** @brief Compile-time byte offset of member within struct type via <stddef.h> offsetof. */                         // | || [B.2.1] DOC_OF0 ||
+#define OMNI_OFFSETOF(type, member) offsetof(type, member)                                                           // | || [B.2.1] OFF_STD ||
+#endif                                                                                                               // | || [B.2.1] OFF_E1  ||
+#endif /* OMNI_OFFSETOF */                                                                                           // | || [B.2.1] OFF_END ||
+#ifndef OMNI_CONTAINER_OF                                                                                            // | || [B.2.1] CNT_IF  ||
+/** @brief Recover enclosing struct pointer from member pointer without heap allocation. */                          // | || [B.2.1] DOC_CNT ||
+#define OMNI_CONTAINER_OF(p, T, m) ((T *)(void *)((uint8_t *)(void *)(p) - OMNI_OFFSETOF(T, m)))                     // | || [B.2.1] CNT_DEF ||
+#endif /* OMNI_CONTAINER_OF */                                                                                       // | || [B.2.1] CNT_END ||
+#ifndef OMNI_ARRAY_LEN                                                                                               // | || [B.2.1] ARL_IF  ||
+/** @brief Compile-time element count of a fixed static C/C++ array. */                                              // | || [B.2.1] DOC_ARL ||
+#define OMNI_ARRAY_LEN(arr) (sizeof(arr) / sizeof((arr)[0]))                                                         // | || [B.2.1] ARL_DEF ||
+#endif /* OMNI_ARRAY_LEN */                                                                                          // | || [B.2.1] ARL_END ||
 // || | ---[ B.2.2: Validate-Before-Write Alignment & Capability Resolver ]-------------------------------------------- | || [B.2.2] RESOLVE ||
 /** @brief Return true iff src is a legal 2-bit attrs provenance tag in {0,1,2,3}. */                                // | || [B.2.2] DOC_SVL ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RT_SVL  ||
@@ -676,6 +777,45 @@ OMNI_NODISCARD static inline enum omnicode_attrs_status omni_attrs_resolve_cfg( 
 #define OMNI_DEPRECATED(msg)                                                                                         // | || [B.3.1] DP_FB   ||
 #endif                                                                                                               // | || [B.3.1] DP_E1   ||
 #endif /* OMNI_DEPRECATED */                                                                                         // | || [B.3.1] DP_END  ||
+#ifndef OMNI_SECTION                                                                                                 // | || [B.3.1] SC_IF   ||
+#if (OMNI_ATTRS_HAS_SECTION_ATTR > 0)                                                                                // | || [B.3.1] SC_GNU  ||
+/** @brief Place symbol into named ELF/PE/Mach-O linker section under GNU/Clang toolchains. */                       // | || [B.3.1] DOC_SC1 ||
+#define OMNI_SECTION(name) __attribute__((section(name)))                                                            // | || [B.3.1] SC_GN   ||
+#else                                                                                                                // | || [B.3.1] SC_EL   ||
+/** @brief Empty linker section fallback when compiler lacks section placement attribute. */                         // | || [B.3.1] DOC_SC0 ||
+#define OMNI_SECTION(name)                                                                                           // | || [B.3.1] SC_FB   ||
+#endif                                                                                                               // | || [B.3.1] SC_E1   ||
+#endif /* OMNI_SECTION */                                                                                            // | || [B.3.1] SC_END  ||
+#ifndef OMNI_WEAK                                                                                                    // | || [B.3.1] WK_IF   ||
+#if (OMNI_COMPILER_GNU_LIKE > 0)                                                                                     // | || [B.3.1] WK_GNU  ||
+/** @brief Mark overridable hook symbol weak under GNU/Clang (for bare-metal BSP overrides). */                      // | || [B.3.1] DOC_WK1 ||
+#define OMNI_WEAK __attribute__((weak))                                                                              // | || [B.3.1] WK_GN   ||
+#else                                                                                                                // | || [B.3.1] WK_EL   ||
+/** @brief Empty weak-symbol fallback on non-GNU toolchains. */                                                      // | || [B.3.1] DOC_WK0 ||
+#define OMNI_WEAK                                                                                                    // | || [B.3.1] WK_FB   ||
+#endif                                                                                                               // | || [B.3.1] WK_E1   ||
+#endif /* OMNI_WEAK */                                                                                               // | || [B.3.1] WK_END  ||
+#ifndef OMNI_USED                                                                                                    // | || [B.3.1] US_IF   ||
+#if (OMNI_COMPILER_GNU_LIKE > 0)                                                                                     // | || [B.3.1] US_GNU  ||
+/** @brief Pin linker-retained table or boot entry symbol against dead-code elimination. */                          // | || [B.3.1] DOC_US1 ||
+#define OMNI_USED __attribute__((used))                                                                              // | || [B.3.1] US_GN   ||
+#else                                                                                                                // | || [B.3.1] US_EL   ||
+/** @brief Empty used-symbol fallback on non-GNU toolchains. */                                                      // | || [B.3.1] DOC_US0 ||
+#define OMNI_USED                                                                                                    // | || [B.3.1] US_FB   ||
+#endif                                                                                                               // | || [B.3.1] US_E1   ||
+#endif /* OMNI_USED */                                                                                               // | || [B.3.1] US_END  ||
+#ifndef OMNI_UNREACHABLE                                                                                             // | || [B.3.1] UR_IF   ||
+#if (OMNI_ATTRS_HAS_BUILTIN_UNREACHABLE > 0)                                                                         // | || [B.3.1] UR_BI   ||
+/** @brief Mark statically unreachable control-flow point via __builtin_unreachable(). */                            // | || [B.3.1] DOC_UR1 ||
+#define OMNI_UNREACHABLE() __builtin_unreachable()                                                                   // | || [B.3.1] UR_GN   ||
+#elif (OMNI_ATTRS_COMPILER_MSVC > 0)                                                                                 // | || [B.3.1] UR_MS   ||
+/** @brief Mark statically unreachable control-flow point under MSVC via __assume(0). */                             // | || [B.3.1] DOC_UR2 ||
+#define OMNI_UNREACHABLE() __assume(0)                                                                               // | || [B.3.1] UR_MV   ||
+#else                                                                                                                // | || [B.3.1] UR_EL   ||
+/** @brief Portable infinite trap loop fallback for unreachable control-flow endpoints. */                           // | || [B.3.1] DOC_UR0 ||
+#define OMNI_UNREACHABLE() for (;;) {}                                                                               // | || [B.3.1] UR_FB   ||
+#endif                                                                                                               // | || [B.3.1] UR_E1   ||
+#endif /* OMNI_UNREACHABLE */                                                                                        // | || [B.3.1] UR_END  ||
 // || | ---[ B.3.2: Monotone T4 Meet Operator & Pure Protocol Status Selector ]---------------------------------------- | || [B.3.2] SELECT  ||
 /** @brief Combine two T4 attribute states via meet-semilattice (-2 < -1 < 0 < +1). */                               // | || [B.3.2] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_attrs_status                                                              // | || [B.3.2] RET_MET ||
@@ -724,8 +864,10 @@ omni_attrs_protocol_status(const omnicode_attrs_cfg_t *cfg) OMNI_NOEXCEPT {     
 // || | ---[ A.1.1: Nine Compile-Time Attribute, Corridor, Cap Mask, 8B/20B POD & Twin-Rail Lattice Calipers ]--------- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] ALN_OPN ||
     (OMNI_ALIGNOF(uint8_t) == 1U) && (OMNI_ALIGNOF(uint32_t) >= 1U)                                                  // | || [A.1.1] ALN_A   ||
-        && (OMNI_ALIGNOF(uint64_t) <= sizeof(uint64_t)),                                                             // | || [A.1.1] ALN_B   ||
-    prelude_attrs_alignof_pin, "OMNI_ALIGNOF scalar alignment bounds must hold across C99..C23/C++"                  // | || [A.1.1] ALN_MSG ||
+        && (OMNI_ALIGNOF(uint64_t) <= sizeof(uint64_t))                                                              // | || [A.1.1] ALN_B   ||
+        && (OMNI_OFFSETOF(omnicode_attrs_cfg_t, req_align) == 4U)                                                    // | || [A.1.1] ALN_OF1 ||
+        && (OMNI_OFFSETOF(omnicode_attrs_cfg_t, cap_mask) == 6U),                                                    // | || [A.1.1] ALN_OF2 ||
+    prelude_attrs_alignof_pin, "OMNI_ALIGNOF and OMNI_OFFSETOF scalar/POD bounds must hold"                          // | || [A.1.1] ALN_MSG ||
 );                                                                                                                 // ==| || [A.1.1] ALN_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] LKL_OPN ||
     (OMNI_LIKELY(1) == 1) && (OMNI_UNLIKELY(0) == 0),                                                                // | || [A.1.1] LKL_A   ||
@@ -796,6 +938,7 @@ omni_attrs_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {        
   }                                                                                                                  // | || [A.1.2] SW_END  ||
   bad_base = (dia_seal == 0U) || (rev != (uint32_t)OMNI_ATTRS_AXIOM_REV)                                             // | || [A.1.2] S1_HB1  ||
       || (acc != 3U) || (slot[OMNI_ATTRS_AXIOM_ALIGN_SLOT - 1] != (uint8_t)0x5AU)                                    // | || [A.1.2] S1_HB2  ||
+      || (OMNI_ARRAY_LEN(slot) != (size_t)OMNI_ATTRS_AXIOM_ALIGN_SLOT)                                               // | || [A.1.2] S1_ARL  ||
       || (OMNI_LIKELY(1) == 0) || (OMNI_UNLIKELY(0) != 0) || (enforced_aln && !aln_ok);                              // | || [A.1.2] S1_HB3  ||
   if (bad_base) {                                                                                                    // | || [A.1.2] S1_HIF  ||
     return OMNI_ATTRS_HALT;                                                                                        // ==| || [A.1.2] S1_HLT  ||

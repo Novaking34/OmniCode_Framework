@@ -175,7 +175,19 @@ enum omnicode_csnt_test_vectors {                                               
   OMNI_CSNT_CANARY_B3 = 12U,         /**< Canary band_spec byte 3 verifying zero mutation. */                        // | || [O.3] VEC_CB3   ||
   OMNI_CSNT_CANARY_ROOM = 99U,       /**< Canary room-band sink byte verifying zero mutation. */                     // | || [O.3] VEC_CRM   ||
   OMNI_CSNT_CANARY_TRITS = 77U,      /**< Canary table trits byte verifying zero mutation. */                        // | || [O.3] VEC_CTR   ||
-  OMNI_CSNT_VERIFY_NO_BANDS = 0x0DU  /**< Narrowed table verify mask omitting BANDS bit (0x0D). */                   // | || [O.3] VEC_V0D   ||
+  OMNI_CSNT_VERIFY_NO_BANDS = 0x0DU, /**< Narrowed table verify mask omitting BANDS bit (0x0D). */                   // | || [O.3] VEC_V0D   ||
+  OMNI_CSNT_ESC_PAY_LEN = 4U,        /**< Nominal 4-byte escape payload probe length. */                             // | || [O.3] VEC_EP4   ||
+  OMNI_CSNT_ESC_TOT_LEN = 7U,        /**< Nominal 3+4 = 7-byte total escape frame length. */                         // | || [O.3] VEC_ET7   ||
+  OMNI_CSNT_ESC_PART_LEN = 5U,       /**< Truncated 5-byte (< 7) escape payload length (0:AWAIT). */                 // | || [O.3] VEC_EP5   ||
+  OMNI_CSNT_ESC_BAD_TAG = 7U,        /**< Out-of-range escape sub-tag probe (7 > 6). */                              // | || [O.3] VEC_EB7   ||
+  OMNI_CSNT_ESC_CAP_SMALL = 2U,      /**< Small escape cap (2 < 4) triggering -1 rollback. */                        // | || [O.3] VEC_EC2   ||
+  OMNI_CSNT_ESC_CANARY = 0x5AU,      /**< Canary byte guarding escape frame & resync sinks. */                       // | || [O.3] VEC_ECN   ||
+  OMNI_CSNT_RESYNC_BUF = 9U,         /**< Length of 9-byte stream resync probe buffer. */                            // | || [O.3] VEC_RB9   ||
+  OMNI_CSNT_RESYNC_EXP = 7U,         /**< Expected clean offset after skipped 0xF7+RESYNC (7). */                    // | || [O.3] VEC_RE7   ||
+  OMNI_CSNT_RESYNC_LIT_EXP = 5U,     /**< Expected clean offset after trap + 0xF7 LIT(0xFF) (5). */                  // | || [O.3] VEC_RL5   ||
+  OMNI_CSNT_DATA_A = 0x2AU,          /**< Nominal Tryte5 data payload byte 42 (0x2A). */                             // | || [O.3] VEC_DA    ||
+  OMNI_CSNT_DATA_B = 0x3BU,          /**< Nominal Tryte5 data payload byte 59 (0x3B). */                             // | || [O.3] VEC_DB    ||
+  OMNI_CSNT_BAD_PROV_RAW = 99U       /**< Out-of-corridor raw provenance probe (99 > 3). */                          // | || [O.3] VEC_BP99  ||
 };                                                                                                                   // | || [O.3] END_VEC   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Test Quad-State T4 Verdict Enum | Z=0 ONTOLOGY ]--------------------------------------------+ || [O.4] ONTOLOGY  ||
@@ -327,10 +339,52 @@ c_sentinels_sec1_always_pass(void) OMNI_NOEXCEPT {                              
       return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.1.1] S1_R2   ||
     }                                                                                                                // | || [B.1.1] S1_E2   ||
   }                                                                                                                  // | || [B.1.1] S1_ELP  ||
-  if (!omni_sent_matches_lit(tbl.entries[OMNI_CSNT_LAST_SLOT].c_macro,                                               // | || [B.1.1] S1_NL1  ||
-                             tbl.entries[OMNI_CSNT_LAST_SLOT].c_macro_len, "OMNI_SENTINEL_NULL")) {                  // | || [B.1.1] S1_NL2  ||
+  if (!omni_fixed_matches_lit(tbl.entries[OMNI_CSNT_LAST_SLOT].c_macro,                                              // | || [B.1.1] S1_NL1  ||
+                              tbl.entries[OMNI_CSNT_LAST_SLOT].c_macro_len, "OMNI_SENTINEL_NULL")) {                 // | || [B.1.1] S1_NL2  ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [B.1.1] S1_R3   ||
   }                                                                                                                  // | || [B.1.1] S1_E3   ||
+  {                                                                                                                  // | || [B.1.1] S1_ESC0 ||
+    uint8_t lit_buf[OMNI_ESC_HEADER_BYTES];                                                                          // | || [B.1.1] S1_ELB  ||
+    omnicode_escape_frame_t efrm;                                                                                    // | || [B.1.1] S1_EFR  ||
+    const uint8_t vx_buf[OMNI_CSNT_ESC_TOT_LEN] = {                                                                  // | || [B.1.1] S1_VX0  ||
+        (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, (uint8_t)OMNI_ESC_SUB_VX02_ROM,                                        // | || [B.1.1] S1_VX1  ||
+        (uint8_t)OMNI_CSNT_ESC_PAY_LEN, (uint8_t)OMNI_CSNT_DATA_A,                                                   // | || [B.1.1] S1_VX2  ||
+        (uint8_t)OMNI_CSNT_DATA_B, (uint8_t)OMNI_CSNT_DATA_A, (uint8_t)OMNI_CSNT_DATA_B};                            // | || [B.1.1] S1_VX3  ||
+    const uint8_t resync_buf[OMNI_CSNT_RESYNC_BUF] = {                                                               // | || [B.1.1] S1_RS0  ||
+        (uint8_t)OMNI_TRAP_BUS, (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN,                                                // | || [B.1.1] S1_RS1  ||
+        (uint8_t)OMNI_ESC_SUB_LITERAL_OCTET, (uint8_t)OMNI_SENTINEL_NULL,                                            // | || [B.1.1] S1_RS2  ||
+        (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, (uint8_t)OMNI_ESC_SUB_RESYNC, 0U,                                      // | || [B.1.1] S1_RS3  ||
+        (uint8_t)OMNI_CSNT_DATA_A, (uint8_t)OMNI_CSNT_DATA_B};                                                       // | || [B.1.1] S1_RS4  ||
+    const uint8_t lit_resync[OMNI_CSNT_ESC_TOT_LEN] = {                                                              // | || [B.1.1] S1_LR0  ||
+        (uint8_t)OMNI_TRAP_BOUNDS, (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN,                                             // | || [B.1.1] S1_LR1  ||
+        (uint8_t)OMNI_ESC_SUB_LITERAL_OCTET, (uint8_t)OMNI_SENTINEL_NULL,                                            // | || [B.1.1] S1_LR2  ||
+        (uint8_t)OMNI_TRAP_PARITY_CRC, (uint8_t)OMNI_CSNT_DATA_A, (uint8_t)OMNI_CSNT_DATA_B};                        // | || [B.1.1] S1_LR3  ||
+    size_t sync_off = 0U;                                                                                            // | || [B.1.1] S1_SOF  ||
+    if (omni_codes_escape_encode_literal((uint8_t)OMNI_SENTINEL_NULL, lit_buf,                                       // | || [B.1.1] S1_EN1  ||
+                                         sizeof(lit_buf)) != OMNI_CODES_PROCEED                                      // | || [B.1.1] S1_EN2  ||
+        || omni_codes_escape_frame_parse(lit_buf, sizeof(lit_buf),                                                   // | || [B.1.1] S1_EP1  ||
+                                         (uint16_t)OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD, &efrm)                          // | || [B.1.1] S1_EP2  ||
+               != OMNI_CODES_PROCEED                                                                                 // | || [B.1.1] S1_EP3  ||
+        || efrm.sub_tag != (uint8_t)OMNI_ESC_SUB_LITERAL_OCTET                                                       // | || [B.1.1] S1_EP4  ||
+        || efrm.arg_byte != (uint8_t)OMNI_SENTINEL_NULL || efrm.payload_bytes != 0U                                  // | || [B.1.1] S1_EP5  ||
+        || efrm.frame_bytes != (uint16_t)OMNI_ESC_HEADER_BYTES                                                       // | || [B.1.1] S1_EP6  ||
+        || omni_codes_escape_frame_parse(vx_buf, sizeof(vx_buf),                                                     // | || [B.1.1] S1_VP1  ||
+                                         (uint16_t)OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD, &efrm)                          // | || [B.1.1] S1_VP2  ||
+               != OMNI_CODES_PROCEED                                                                                 // | || [B.1.1] S1_VP3  ||
+        || efrm.sub_tag != (uint8_t)OMNI_ESC_SUB_VX02_ROM                                                            // | || [B.1.1] S1_VP4  ||
+        || efrm.payload_bytes != (uint16_t)OMNI_CSNT_ESC_PAY_LEN                                                     // | || [B.1.1] S1_VP5  ||
+        || efrm.frame_bytes != (uint16_t)OMNI_CSNT_ESC_TOT_LEN                                                       // | || [B.1.1] S1_VP6  ||
+        || omni_dispatch_escape_subtag_name((uint8_t)OMNI_ESC_SUB_FNP1_FRAME) == OMNI_NULL                           // | || [B.1.1] S1_NM1  ||
+        || omni_dispatch_escape_subtag_name((uint8_t)OMNI_ESC_SUB_RESYNC) == OMNI_NULL                               // | || [B.1.1] S1_NM2  ||
+        || omni_dispatch_resync_stream(resync_buf, sizeof(resync_buf), &sync_off)                                    // | || [B.1.1] S1_RY1  ||
+               != OMNI_DISPATCH_PROCEED                                                                              // | || [B.1.1] S1_RY2  ||
+        || sync_off != (size_t)OMNI_CSNT_RESYNC_EXP                                                                  // | || [B.1.1] S1_RY3  ||
+        || omni_dispatch_resync_stream(lit_resync, sizeof(lit_resync), &sync_off)                                    // | || [B.1.1] S1_RY4  ||
+               != OMNI_DISPATCH_PROCEED                                                                              // | || [B.1.1] S1_RY5  ||
+        || sync_off != (size_t)OMNI_CSNT_RESYNC_LIT_EXP) {                                                           // | || [B.1.1] S1_RY6  ||
+      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.1.1] S1_RES  ||
+    }                                                                                                                // | || [B.1.1] S1_EES  ||
+  }                                                                                                                  // | || [B.1.1] S1_ESC1 ||
   return OMNI_CSNT_PROCEED;                                                                                        // ==| || [B.1.1] S1_OK   ||
 }                                                                                                                    // | || [B.1.1] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -379,6 +433,57 @@ c_sentinels_sec2_never_fail(void) OMNI_NOEXCEPT {                               
       || guard_src != OMNI_CODES_SRC_DATA) {                                                                         // | || [B.2.1] S2_CN4  ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [B.2.1] S2_RCN  ||
   }                                                                                                                  // | || [B.2.1] S2_ECN  ||
+  {                                                                                                                  // | || [B.2.1] S2_ES0  ||
+    const uint8_t psn_esc[OMNI_ESC_HEADER_BYTES] = {                                                                 // | || [B.2.1] S2_EPS  ||
+        (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, (uint8_t)OMNI_SENTINEL_NULL, 0U};                                      // | || [B.2.1] S2_EPS1 ||
+    const uint8_t bad_tag[OMNI_ESC_HEADER_BYTES] = {                                                                 // | || [B.2.1] S2_EBT  ||
+        (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, (uint8_t)OMNI_CSNT_ESC_BAD_TAG, 1U};                                   // | || [B.2.1] S2_EBT1 ||
+    const uint8_t bad_lit[OMNI_ESC_HEADER_BYTES] = {                                                                 // | || [B.2.1] S2_EBL  ||
+        (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, (uint8_t)OMNI_ESC_SUB_LITERAL_OCTET,                                   // | || [B.2.1] S2_EBL1 ||
+        (uint8_t)OMNI_CSNT_DATA_A};                                                                                  // | || [B.2.1] S2_EBL2 ||
+    const uint8_t part_vx[OMNI_CSNT_ESC_PART_LEN] = {                                                                // | || [B.2.1] S2_EPV  ||
+        (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, (uint8_t)OMNI_ESC_SUB_RAW_SPAN,                                        // | || [B.2.1] S2_EPV1 ||
+        (uint8_t)OMNI_CSNT_ESC_PAY_LEN, (uint8_t)OMNI_CSNT_DATA_A, (uint8_t)OMNI_CSNT_DATA_B};                       // | || [B.2.1] S2_EPV2 ||
+    const uint8_t trap_only[OMNI_ESC_HEADER_BYTES] = {                                                               // | || [B.2.1] S2_ETO  ||
+        (uint8_t)OMNI_TRAP_BUS, (uint8_t)OMNI_TRAP_BOUNDS, (uint8_t)OMNI_SENTINEL_AWAIT};                            // | || [B.2.1] S2_ETO1 ||
+    const uint8_t raw_halt[OMNI_ESC_HEADER_BYTES] = {                                                                // | || [B.2.1] S2_ERH  ||
+        (uint8_t)OMNI_TRAP_BUS, (uint8_t)OMNI_SENTINEL_HALT, (uint8_t)OMNI_CSNT_DATA_A};                             // | || [B.2.1] S2_ERH1 ||
+    uint8_t small_buf[1];                                                                                            // | || [B.2.1] S2_ESB  ||
+    const uint16_t cap_max = (uint16_t)OMNI_ESC_PAYLOAD_ABS_MAX;                                                     // | || [B.2.1] S2_CMX  ||
+    const uint16_t cap_sm = (uint16_t)OMNI_CSNT_ESC_CAP_SMALL;                                                       // | || [B.2.1] S2_CSM  ||
+    omnicode_escape_frame_t ef_guard = {                                                                             // | || [B.2.1] S2_EFG0 ||
+        (uint8_t)OMNI_CSNT_ESC_CANARY, (uint8_t)OMNI_CSNT_ESC_CANARY,                                                // | || [B.2.1] S2_EFG1 ||
+        (uint8_t)OMNI_CSNT_ESC_CANARY, (uint8_t)OMNI_CSNT_ESC_CANARY,                                                // | || [B.2.1] S2_EFG2 ||
+        (uint16_t)OMNI_CSNT_ESC_CANARY, (uint16_t)OMNI_CSNT_ESC_CANARY};                                             // | || [B.2.1] S2_EFG3 ||
+    size_t sync_guard = (size_t)OMNI_CSNT_ESC_CANARY;                                                                // | || [B.2.1] S2_SYG  ||
+    if (omni_codes_escape_frame_parse(psn_esc, sizeof(psn_esc), cap_max, OMNI_NULL)                                  // | || [B.2.1] S2_EC1  ||
+            != OMNI_CODES_HALT                                                                                       // | || [B.2.1] S2_EC2  ||
+        || omni_codes_escape_frame_parse(psn_esc, sizeof(psn_esc), cap_max, &ef_guard)                               // | || [B.2.1] S2_EC3  ||
+               != OMNI_CODES_HALT                                                                                    // | || [B.2.1] S2_EC4  ||
+        || omni_codes_escape_frame_parse(bad_tag, sizeof(bad_tag), cap_max, &ef_guard)                               // | || [B.2.1] S2_EC5  ||
+               != OMNI_CODES_ROLLBACK                                                                                // | || [B.2.1] S2_EC6  ||
+        || omni_codes_escape_frame_parse(bad_lit, sizeof(bad_lit), cap_max, &ef_guard)                               // | || [B.2.1] S2_EC7  ||
+               != OMNI_CODES_ROLLBACK                                                                                // | || [B.2.1] S2_EC8  ||
+        || omni_codes_escape_frame_parse(part_vx, 1U, cap_max, &ef_guard) != OMNI_CODES_AWAIT                        // | || [B.2.1] S2_EC9  ||
+        || omni_codes_escape_frame_parse(part_vx, sizeof(part_vx), cap_max, &ef_guard)                               // | || [B.2.1] S2_EC11 ||
+               != OMNI_CODES_AWAIT                                                                                   // | || [B.2.1] S2_EC12 ||
+        || omni_codes_escape_frame_parse(part_vx, sizeof(part_vx), cap_sm, &ef_guard)                                // | || [B.2.1] S2_EC13 ||
+               != OMNI_CODES_ROLLBACK                                                                                // | || [B.2.1] S2_EC14 ||
+        || omni_codes_escape_encode_literal((uint8_t)OMNI_CSNT_DATA_A, small_buf,                                    // | || [B.2.1] S2_EC15 ||
+                                            sizeof(small_buf)) != OMNI_CODES_ROLLBACK                                // | || [B.2.1] S2_EC16 ||
+        || omni_dispatch_escape_subtag_name(0U) != OMNI_NULL                                                         // | || [B.2.1] S2_EC17 ||
+        || omni_dispatch_escape_subtag_name((uint8_t)OMNI_CSNT_ESC_BAD_TAG) != OMNI_NULL                             // | || [B.2.1] S2_EC18 ||
+        || omni_dispatch_resync_stream(trap_only, sizeof(trap_only), &sync_guard)                                    // | || [B.2.1] S2_EC19 ||
+               != OMNI_DISPATCH_AWAIT                                                                                // | || [B.2.1] S2_EC19B||
+        || omni_dispatch_resync_stream(raw_halt, sizeof(raw_halt), OMNI_NULL) != OMNI_DISPATCH_HALT                  // | || [B.2.1] S2_EC20 ||
+        || omni_dispatch_resync_stream(raw_halt, sizeof(raw_halt), &sync_guard)                                      // | || [B.2.1] S2_EC21 ||
+               != OMNI_DISPATCH_HALT                                                                                 // | || [B.2.1] S2_EC21B||
+        || ef_guard.escape_byte != (uint8_t)OMNI_CSNT_ESC_CANARY                                                     // | || [B.2.1] S2_EC22 ||
+        || ef_guard.frame_bytes != (uint16_t)OMNI_CSNT_ESC_CANARY                                                    // | || [B.2.1] S2_EC23 ||
+        || sync_guard != (size_t)OMNI_CSNT_ESC_CANARY) {                                                             // | || [B.2.1] S2_EC24 ||
+      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.2.1] S2_ERC  ||
+    }                                                                                                                // | || [B.2.1] S2_EEC  ||
+  }                                                                                                                  // | || [B.2.1] S2_ES1  ||
   {                                                                                                                  // | || [B.2.1] S2_DBLK ||
     const omnicode_dispatch_cfg_t d_seed = OMNI_DISPATCH_DEFAULT_CFG;                                                // | || [B.2.1] S2_DSD  ||
     omnicode_dispatch_cfg_t d_guard = d_seed;                                                                        // | || [B.2.1] S2_DGD  ||
@@ -778,7 +883,7 @@ c_sentinels_sec4_emergence(void) OMNI_NOEXCEPT {                                
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [B.4.1] S4_RO   ||
   }                                                                                                                  // | || [B.4.1] S4_EO   ||
   {                                                                                                                  // | || [B.4.1] S4_PB0  ||
-    const volatile int bad_raw = 99;                                                                                 // | || [B.4.1] S4_PB1  ||
+    const volatile int bad_raw = (int)OMNI_CSNT_BAD_PROV_RAW;                                                        // | || [B.4.1] S4_PB1  ||
     const omnicode_codes_cfg_t c_fb = omni_codes_fallback_cfg();                                                     // | || [B.4.1] S4_CFB  ||
     const omnicode_dispatch_cfg_t d_fb = omni_dispatch_fallback_cfg();                                               // | || [B.4.1] S4_DFB  ||
     const omnicode_table_cfg_t t_fb = omni_table_fallback_cfg();                                                     // | || [B.4.1] S4_TFB  ||
@@ -813,11 +918,12 @@ c_sentinels_sec4_emergence(void) OMNI_NOEXCEPT {                                
         || omni_dispatch_resolve_cfg_from(&d_fb, OMNI_DISPATCH_SRC_CONFIG, &d_out, &d_src)                           // | || [B.4.1] S4_DR1  ||
                != OMNI_DISPATCH_AWAIT || d_src != OMNI_DISPATCH_SRC_CONFIG                                           // | || [B.4.1] S4_DR2  ||
         || omni_table_execute_from(&t_fb, OMNI_TABLE_SRC_CONFIG_DATA, &fb_tbl, &t_src, &t_crd)                       // | || [B.4.1] S4_TR1  ||
-               != OMNI_TABLE_AWAIT || t_src != OMNI_TABLE_SRC_CONFIG_DATA || t_crd.source != 3U                      // | || [B.4.1] S4_TR2  ||
+               != OMNI_TABLE_AWAIT || t_src != OMNI_TABLE_SRC_CONFIG_DATA                                            // | || [B.4.1] S4_TR2  ||
+        || t_crd.source != (uint8_t)OMNI_TABLE_SRC_CONFIG_DATA                                                       // | || [B.4.1] S4_TR3  ||
         || omni_sentinels_execute_from(                                                                              // | || [B.4.1] S4_HR1  ||
                &h_fb, OMNI_SENTINELS_SRC_CONFIG_DATA, &h_out, &h_src, &h_crd)                                        // | || [B.4.1] S4_HR1B ||
                != OMNI_SENTINELS_HUB_AWAIT || h_src != OMNI_SENTINELS_SRC_CONFIG_DATA                                // | || [B.4.1] S4_HR2  ||
-        || h_crd.source != 3U || h_crd.commit_ok != 1U) {                                                            // | || [B.4.1] S4_HR3  ||
+        || h_crd.source != (uint8_t)OMNI_SENTINELS_SRC_CONFIG_DATA || h_crd.commit_ok != 1U) {                       // | || [B.4.1] S4_HR3  ||
       return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.4.1] S4_RP2  ||
     }                                                                                                                // | || [B.4.1] S4_EP2  ||
     if (omni_sentinel_table_fallback(&fb_tbl, &t_src) != OMNI_TABLE_AWAIT                                            // | || [B.4.1] S4_TF1  ||

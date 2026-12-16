@@ -496,16 +496,6 @@ static inline void omni_sentinel_table_canonical(omnicode_sentinel_table_t *out)
   }                                                                                                                  // | || [B.1.1] CN_EELP ||
 }                                                                                                                    // | || [B.1.1] END_CAN ||
 // || | ---[ B.1.2: Floor 0 bytes.h Span Delegation, O(1) Rust-Parity Entry Lookup & Deep POD Equality ]--------------- | || [B.1.2] SPANS   ||
-/** @brief Compare two bounded POD byte spans via Floor 0 omni_fixed_bytes_eq (zero <string.h>). */                  // | || [B.1.2] DOC_BEQ ||
-OMNI_NODISCARD static inline bool omni_sent_bytes_eq(                                                                // | || [B.1.2] FN_BEQ  ||
-    const char *a, uint8_t alen, const char *b, uint8_t blen) OMNI_NOEXCEPT {                                        // | || [B.1.2] BEQ_P   ||
-  return omni_fixed_bytes_eq(a, alen, b, blen);                                                                    // ==| || [B.1.2] BEQ_DEL ||
-}                                                                                                                    // | || [B.1.2] END_BEQ ||
-/** @brief Verify NUL-terminated literal matches fixed slice via Floor 0 omni_fixed_matches_lit. */                  // | || [B.1.2] DOC_LIT ||
-OMNI_NODISCARD static inline bool omni_sent_matches_lit(                                                             // | || [B.1.2] FN_LIT  ||
-    const char *buf, uint8_t len, const char *lit) OMNI_NOEXCEPT {                                                   // | || [B.1.2] LIT_P   ||
-  return omni_fixed_matches_lit(buf, len, lit);                                                                    // ==| || [B.1.2] LIT_DEL ||
-}                                                                                                                    // | || [B.1.2] END_LIT ||
 /** @brief Return O(1) SentinelSpec pointer for byte_val (243..255), or OMNI_NULL on data. */                        // | || [B.1.2] DOC_EFB ||
 OMNI_NODISCARD static inline const omnicode_sentinel_spec_t *omni_sentinel_table_entry_for_byte(                     // | || [B.1.2] FN_EFB  ||
     const omnicode_sentinel_table_t *t, uint8_t byte_val) OMNI_NOEXCEPT {                                            // | || [B.1.2] EFB_P   ||
@@ -534,8 +524,8 @@ OMNI_NODISCARD static inline bool omni_sentinel_spec_equal(                     
       || (y->c_macro_len > (uint8_t)OMNI_SENTINEL_MACRO_CAP)) {                                                      // | || [B.1.2] SEQ_CP4 ||
     return false;                                                                                                    // | || [B.1.2] SEQ_CPR ||
   }                                                                                                                  // | || [B.1.2] SEQ_ECP ||
-  return omni_sent_bytes_eq(x->symbol, x->symbol_len, y->symbol, y->symbol_len)                                      // | || [B.1.2] SEQ_SYM ||
-      && omni_sent_bytes_eq(x->c_macro, x->c_macro_len, y->c_macro, y->c_macro_len);                               // ==| || [B.1.2] SEQ_MAC ||
+  return omni_fixed_bytes_eq(x->symbol, x->symbol_len, y->symbol, y->symbol_len)                                     // | || [B.1.2] SEQ_SYM ||
+      && omni_fixed_bytes_eq(x->c_macro, x->c_macro_len, y->c_macro, y->c_macro_len);                              // ==| || [B.1.2] SEQ_MAC ||
 }                                                                                                                    // | || [B.1.2] END_SEQ ||
 /** @brief Compare two full 13-slot SentinelTables field-by-field with OMNI_NULL protection. */                      // | || [B.1.2] DOC_TEQ ||
 OMNI_NODISCARD static inline bool omni_sentinel_tables_equal(                                                        // | || [B.1.2] FN_TEQ  ||
@@ -698,8 +688,8 @@ OMNI_NODISCARD static inline bool omni_table_null_anchor_ok_(                   
   return (ns->byte_dec == (uint8_t)OMNI_SENTINEL_NULL)                                                               // | || [B.3.1] ANC_C1  ||
       && (ns->band == (uint8_t)OMNI_BAND_NULL_ANCHOR) && !ns->recoverable                                            // | || [B.3.1] ANC_C2  ||
       && (ns->t4_state == (uint8_t)OMNI_T4_HALT)                                                                     // | || [B.3.1] ANC_C3  ||
-      && omni_sent_matches_lit(ns->symbol, ns->symbol_len, OMNI_SENTINEL_NULL_SYMBOL_LIT)                            // | || [B.3.1] ANC_C4  ||
-      && omni_sent_matches_lit(ns->c_macro, ns->c_macro_len, OMNI_SENTINEL_NULL_MACRO_LIT);                        // ==| || [B.3.1] ANC_C5  ||
+      && omni_fixed_matches_lit(ns->symbol, ns->symbol_len, OMNI_SENTINEL_NULL_SYMBOL_LIT)                           // | || [B.3.1] ANC_C4  ||
+      && omni_fixed_matches_lit(ns->c_macro, ns->c_macro_len, OMNI_SENTINEL_NULL_MACRO_LIT);                       // ==| || [B.3.1] ANC_C5  ||
 }                                                                                                                    // | || [B.3.1] END_ANC ||
 /** @brief Core table evaluator with pre-validated cfg (0xFF HALT vs structural ROLLBACK). */                        // | || [B.3.1] DOC_EVV ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_valid_(                                // | || [B.3.1] FN_EVV  ||
@@ -768,8 +758,8 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_va
                     OMNI_TABLE_ROLLBACK);                                                                            // | || [B.3.1] EVV_UT1 ||
       for (j = i + 1U; j < (size_t)OMNI_TRYTE5_SENTINEL_COUNT; ++j) {                                                // | || [B.3.1] EVV_UL2 ||
         const omnicode_sentinel_spec_t *o = &t->entries[j];                                                          // | || [B.3.1] EVV_UE2 ||
-        const bool dup = omni_sent_bytes_eq(e->symbol, e->symbol_len, o->symbol, o->symbol_len)                      // | || [B.3.1] EVV_USY ||
-            || omni_sent_bytes_eq(e->c_macro, e->c_macro_len, o->c_macro, o->c_macro_len);                           // | || [B.3.1] EVV_UMK ||
+        const bool dup = omni_fixed_bytes_eq(e->symbol, e->symbol_len, o->symbol, o->symbol_len)                     // | || [B.3.1] EVV_USY ||
+            || omni_fixed_bytes_eq(e->c_macro, e->c_macro_len, o->c_macro, o->c_macro_len);                          // | || [B.3.1] EVV_UMK ||
         OMNI_THROW_IF(dup, OMNI_TABLE_ROLLBACK);                                                                     // | || [B.3.1] EVV_UT2 ||
       }                                                                                                              // | || [B.3.1] EVV_EU2 ||
     }                                                                                                                // | || [B.3.1] EVV_EU1 ||
@@ -782,8 +772,8 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_va
       OMNI_TRIPWIRE_GATE(s != OMNI_NULL, OMNI_TABLE_HALT);                                                           // | || [B.3.1] EVV_SNL ||
       OMNI_THROW_IF((e->byte_dec != s->byte_dec) || (e->band != s->band)                                             // | || [B.3.1] EVV_SC1 ||
                         || (e->t4_state != s->t4_state) || (e->recoverable != s->recoverable)                        // | || [B.3.1] EVV_SC2 ||
-                        || !omni_sent_matches_lit(e->symbol, e->symbol_len, s->symbol)                               // | || [B.3.1] EVV_SC3 ||
-                        || !omni_sent_matches_lit(e->c_macro, e->c_macro_len, s->c_macro),                           // | || [B.3.1] EVV_SC4 ||
+                        || !omni_fixed_matches_lit(e->symbol, e->symbol_len, s->symbol)                              // | || [B.3.1] EVV_SC3 ||
+                        || !omni_fixed_matches_lit(e->c_macro, e->c_macro_len, s->c_macro),                          // | || [B.3.1] EVV_SC4 ||
                     OMNI_TABLE_ROLLBACK);                                                                            // | || [B.3.1] EVV_STW ||
     }                                                                                                                // | || [B.3.1] EVV_ESL ||
   }                                                                                                                  // | || [B.3.1] EVV_SE  ||
@@ -1301,8 +1291,8 @@ omni_table_edge_probe(void) OMNI_NOEXCEPT {                                     
     if ((sp != &tbl.entries[i]) || (sd == OMNI_NULL) || (sp->byte_dec != sd->byte_dec)                               // | || [A.4.1] CK_S1   ||
         || (sp->band != sd->band) || (sp->t4_state != sd->t4_state)                                                  // | || [A.4.1] CK_S2A  ||
         || (sp->recoverable != sd->recoverable)                                                                      // | || [A.4.1] CK_S2B  ||
-        || !omni_sent_matches_lit(sp->symbol, sp->symbol_len, sd->symbol)                                            // | || [A.4.1] CK_S3   ||
-        || !omni_sent_matches_lit(sp->c_macro, sp->c_macro_len, sd->c_macro)) {                                      // | || [A.4.1] CK_S4   ||
+        || !omni_fixed_matches_lit(sp->symbol, sp->symbol_len, sd->symbol)                                           // | || [A.4.1] CK_S3   ||
+        || !omni_fixed_matches_lit(sp->c_macro, sp->c_macro_len, sd->c_macro)) {                                     // | || [A.4.1] CK_S4   ||
       can_ok = false;                                                                                                // | || [A.4.1] BAD_CN  ||
     }                                                                                                                // | || [A.4.1] ECK_S   ||
   }                                                                                                                  // | || [A.4.1] END_13  ||

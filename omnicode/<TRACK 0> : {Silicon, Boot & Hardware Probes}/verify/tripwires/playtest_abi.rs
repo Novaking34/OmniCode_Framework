@@ -21,22 +21,22 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-15                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Verification Floor                                                              | || [M.4] SYSTEM    ||
-// || | @role          Render Chassis DAG, 20 Schema Pairs, 10 Fault Traps, 6 Omni, 36 Floor 0..4A Hdrs & Error Shards  | || [M.4] ROLE      ||
+// || | @role          Render Chassis DAG, 20 Schema Pairs, 10 Fault Traps, 6 Omni, 38 Floor 0..4A Hdrs & Error Shards  | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD 20-Schema, Fl 0..4A & ABI Witness)                | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 Edition (std hosted binary over no_std omnicode_track0 crate)              | || [M.5] CHASSIS   ||
-// || | @scale         O(N) 20-schema + 6-omni + 36-header + 8-shard read + O(256) DAG + O(1) 64B/208B/256B probes      | || [M.5] SCALE     ||
+// || | @scale         O(N) 20-schema + 6-omni + 38-header + 8-shard read + O(256) DAG + O(1) 64B/208B/256B probes      | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
 // || | @tags          domain:verify class:rust_bin wx_safe:false floor0_4a:witness                                     | || [M.5] TAGS      ||
 // || | @seams         in: omnicode_track0, data/*, config/*, include/bedrock/{prelude..capabilities}/* | out: stdout   | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body; zero blank gutters). | || [M.6] INVAR 1   ||
 // || |                2. Zero external crates (std only); zero temp writes to disk.                                    | || [M.6] INVAR 2   ||
-// || |                3. Verifies 256-state DAG, 20 schemas, 13s, 27r, 10 traps, 6 omni, 36 Fl 0..4A hdrs & 246 err.   | || [M.6] INVAR 3   ||
+// || |                3. Verifies 256-state DAG, 20 schemas, 13s, 27r, 10 traps, 6 omni, 38 Fl 0..4A hdrs & 258 err.   | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Genesis 42:16                                                                                  : || [Z:-1] KJV (0)  ||
@@ -51,9 +51,9 @@
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Prints a live side-by-side playtest proving the 8-bit DAG, all 20 data schemas,      : || [Z:-1] HUMAN    ||
-// ||   :     13 sentinels, 27 CPU registers, 10 fault traps, 6 omni files, 36 Fl 0..4A headers & 8-shard 246-code reg. : || [Z:-1] HUMAN2   ||
+// ||   :     13 sentinels, 27 CPU registers, 10 fault traps, 6 omni files, 38 Fl 0..4A headers & 8-shard 258-code reg. : || [Z:-1] HUMAN2   ||
 // ||   :   For Systems Programmers & Architects: Proves 48/256 DAG, 20 .toml<->.tablet pairs, no_std *_with_trace,     : || [Z:-1] ENGINE   ||
-// ||   :     silicon -1/0/+1/NULL classifiers, 64B-aligned 256B bank, 10/10 traps, 6 omni & 36 Fl 0..4A Rev 5 hdrs.    : || [Z:-1] ENGINE2  ||
+// ||   :     silicon -1/0/+1/NULL classifiers, 64B-aligned 256B bank, 10/10 traps, 6 omni & 38 Fl 0..4A Rev 5 hdrs.    : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.9] GATE      ||
 // ||   : @metadata_contract archetype=rust_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=false | no_leak=true    : || [M.9] CONTRACT  ||
@@ -69,7 +69,7 @@
 // || | - [class]  rust_bin : Hosted std CLI verifier over no_std omnicode_track0 (0 external crates; 0 temp writes).   | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Module Docs & Std : Dual-audience /*! */ rustdoc + minimal core/std I/O & ExitCode imports.    | || [O.0] ITEM_1    ||
 // || | - [O.2]    Crate Import Firewall   : Pure omnicode_track0 bedrock, chassis, scan, trit, sentinel & reg imports. | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Tables & StackBuf : 20 schema pairs, 6 omni specs, 36 Fl 0..4A headers, 8 shards & StackBuf.   | || [O.0] ITEM_3    ||
+// || | - [O.3]    [REQ] Tables & StackBuf : 20 schema pairs, 6 omni specs, 38 Fl 0..4A headers, 8 shards & StackBuf.   | || [O.0] ITEM_3    ||
 // || | - [O.4]    Resonance Classifiers   : Silicon, sentinel, scan & trit hub live resonance helper predicates.       | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Posture    : Plain human + systems model + verified class=rust_bin @intake_posture.     | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -79,7 +79,7 @@
 // || | DOC: HOW  - Uses single-line /*! ... */ closed before // | || and imports only core::fmt + std::fs/env/path.    | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Single-Line Module Rustdoc & Hosted Standard Library Imports ]------------------------------------- | || [O.1.1] STD_USE ||
 /*! Track 0 Layer 4 live playtest witness displaying chassis DAG, silicon cells, 20 schemas, */                      // | || [O.1] DOC_M1    ||
-/*! 13 sentinels, 27 registers, exact provenance traces, 10 traps, 6 omni & 36 Fl 0..4A headers. */                  // | || [O.1] DOC_M2    ||
+/*! 13 sentinels, 27 registers, exact provenance traces, 10 traps, 6 omni & 38 Fl 0..4A headers. */                  // | || [O.1] DOC_M2    ||
 use core::fmt::{self, Write};                                                                                        // | || [O.1] USE_FMT   ||
 use std::borrow::ToOwned;                                                                                            // | || [O.1] USE_OWN   ||
 use std::collections::{BTreeMap, BTreeSet};                                                                          // | || [O.1] USE_COL   ||
@@ -143,11 +143,11 @@ use omnicode_track0::{                                                          
     select_view_cols, vault_slab_bytes,                                                                              // | || [O.2] USE_HB6   ||
 };                                                                                                                   // | || [O.2] USE_HBE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-// || +---[ O.3: Stack-Backed Text Formatter, 20-Schema, 6-Omni & 36-Header Tables | Z=0 BOUNDS ]-----------------------+ || [O.3] Z=0 BOX   ||
-// || | DOC: WHAT - Pins card width=62, 20 schema pairs, 6 omni, 36 Fl 0..4A hdrs, 8 error shards (246) & StackBuf.     | || [O.3] DOC_WHAT  ||
+// || +---[ O.3: Stack-Backed Text Formatter, 20-Schema, 6-Omni & 38-Header Tables | Z=0 BOUNDS ]-----------------------+ || [O.3] Z=0 BOX   ||
+// || | DOC: WHAT - Pins card width=62, 20 schema pairs, 6 omni, 38 Fl 0..4A hdrs, 8 error shards (258) & StackBuf.     | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Zero hardcoded path scattering: all verified Track 0 data, omni & Fl 0..4A surfaces live in O.3.    | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Binds static arrays checked by Block 4 A.1 pins & stack-only StackBuf<N> formatting helper.         | || [O.3] DOC_HOW   ||
-// || | ---[ O.3.1: Canonical 20-Schema, 6-Omni, 36-Floor-0..4A-Header & 8-Shard Error Register Tables ]--------------- | || [O.3.1] TABLES  ||
+// || | ---[ O.3.1: Canonical 20-Schema, 6-Omni, 38-Floor-0..4A-Header & 8-Shard Error Register Tables ]--------------- | || [O.3.1] TABLES  ||
 const PLAYTEST_CARD_WIDTH: usize = 62;                                                                               // | || [O.3] CARD_W    ||
 const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 20] = [                                                                  // | || [O.3] TBL_SCH1  ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] TBL_SCH2  ||
@@ -224,17 +224,19 @@ const PLAYTEST_FLOOR2A_HEADERS: [&str; 4] = [                                   
     "include/bedrock/sentinels/table.h",                                                                             // | || [O.3] TBL_F2A_4 ||
     "include/bedrock/sentinels/sentinels.h",                                                                         // | || [O.3] TBL_F2A_5 ||
 ];                                                                                                                   // | || [O.3] TBL_F2A_E ||
-const PLAYTEST_FLOOR2B_HEADERS: [&str; 5] = [                                                                        // | || [O.3] TBL_F2B_1 ||
+const PLAYTEST_FLOOR2B_HEADERS: [&str; 6] = [                                                                        // | || [O.3] TBL_F2B_1 ||
     "include/bedrock/scan/types.h",                                                                                  // | || [O.3] TBL_F2B_2 ||
     "include/bedrock/scan/parse.h",                                                                                  // | || [O.3] TBL_F2B_3 ||
     "include/bedrock/scan/vault.h",                                                                                  // | || [O.3] TBL_F2B_4 ||
     "include/bedrock/scan/identity.h",                                                                               // | || [O.3] TBL_F2B_5 ||
+    "include/bedrock/scan/path.h",                                                                                   // | || [O.3] TBL_F2B_P ||
     "include/bedrock/scan/scan.h",                                                                                   // | || [O.3] TBL_F2B_6 ||
 ];                                                                                                                   // | || [O.3] TBL_F2B_E ||
-const PLAYTEST_FLOOR2C_HEADERS: [&str; 4] = [                                                                        // | || [O.3] TBL_F2C_1 ||
+const PLAYTEST_FLOOR2C_HEADERS: [&str; 5] = [                                                                        // | || [O.3] TBL_F2C_1 ||
     "include/bedrock/trit/types.h",                                                                                  // | || [O.3] TBL_F2C_2 ||
     "include/bedrock/trit/codec.h",                                                                                  // | || [O.3] TBL_F2C_3 ||
     "include/bedrock/trit/arith.h",                                                                                  // | || [O.3] TBL_F2C_4 ||
+    "include/bedrock/trit/cube.h",                                                                                   // | || [O.3] TBL_F2C_C ||
     "include/bedrock/trit/trit.h",                                                                                   // | || [O.3] TBL_F2C_5 ||
 ];                                                                                                                   // | || [O.3] TBL_F2C_E ||
 const PLAYTEST_FLOOR3_HEADERS: [&str; 4] = [                                                                         // | || [O.3] TBL_F3_1  ||
@@ -250,9 +252,9 @@ const PLAYTEST_FLOOR4A_HEADERS: [&str; 5] = [                                   
     "include/bedrock/capabilities/probe.h",                                                                          // | || [O.3] TBL_F4A_5 ||
     "include/bedrock/capabilities/capabilities.h",                                                                   // | || [O.3] TBL_F4A_6 ||
 ];                                                                                                                   // | || [O.3] TBL_F4A_E ||
-const PLAYTEST_REV5_C_HEADER_TOTAL: usize = 36;                                                                      // | || [O.3] HDR_TOT   ||
-const PLAYTEST_EXPECTED_ERROR_CODES: usize = 246;                                                                    // | || [O.3] ERR_TOT   ||
-const PLAYTEST_EXPECTED_HEADER_WIRING: usize = 40;                                                                   // | || [O.3] ERR_WIR   ||
+const PLAYTEST_REV5_C_HEADER_TOTAL: usize = 38;                                                                      // | || [O.3] HDR_TOT   ||
+const PLAYTEST_EXPECTED_ERROR_CODES: usize = 258;                                                                    // | || [O.3] ERR_TOT   ||
+const PLAYTEST_EXPECTED_HEADER_WIRING: usize = 42;                                                                   // | || [O.3] ERR_WIR   ||
 const PLAYTEST_ERROR_LEDGER: &str = "include/error_codes.toml";                                                      // | || [O.3] ERR_LDG   ||
 const PLAYTEST_ERROR_SHARDS: [(&str, &str, usize, usize, &str); 8] = [                                               // | || [O.3] ERR_SH0   ||
     ("data/abi/error_codes/prelude.toml", "data/abi/error_codes/prelude.tablet", 9, 56, "T0.F0."),                   // | || [O.3] ERR_SH1   ||
@@ -261,8 +263,8 @@ const PLAYTEST_ERROR_SHARDS: [(&str, &str, usize, usize, &str); 8] = [          
         "data/abi/error_codes/sentinels.toml",                                                                       // | || [O.3] ERR_SH3B  ||
         "data/abi/error_codes/sentinels.tablet", 4, 24, "T0.F2A.",                                                   // | || [O.3] ERR_SH3C  ||
     ),                                                                                                               // | || [O.3] ERR_SH3D  ||
-    ("data/abi/error_codes/scan.toml", "data/abi/error_codes/scan.tablet", 5, 30, "T0.F2B."),                        // | || [O.3] ERR_SH4   ||
-    ("data/abi/error_codes/trit.toml", "data/abi/error_codes/trit.tablet", 4, 25, "T0.F2C."),                        // | || [O.3] ERR_SH5   ||
+    ("data/abi/error_codes/scan.toml", "data/abi/error_codes/scan.tablet", 6, 36, "T0.F2B."),                        // | || [O.3] ERR_SH4   ||
+    ("data/abi/error_codes/trit.toml", "data/abi/error_codes/trit.tablet", 5, 31, "T0.F2C."),                        // | || [O.3] ERR_SH5   ||
     (                                                                                                                // | || [O.3] ERR_SH6A  ||
         "data/abi/error_codes/registers.toml",                                                                       // | || [O.3] ERR_SH6B  ||
         "data/abi/error_codes/registers.tablet", 4, 27, "T0.F3.",                                                    // | || [O.3] ERR_SH6C  ||
@@ -412,13 +414,13 @@ fn check_registers_resonance() -> bool {                                        
 }                                                                                                                    // | || [O.4] FN_RGRE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
-// ||   : For Everyday Builders: Prints silicon bounds, 20 schemas, decoded tables, 10 traps & 36 Fl 0..4A C headers.   : || [Z:-1] HUMAN    ||
+// ||   : For Everyday Builders: Prints silicon bounds, 20 schemas, decoded tables, 10 traps & 38 Fl 0..4A C headers.   : || [Z:-1] HUMAN    ||
 // ||   : For Systems Programmers & Architects: Hosted std verifier exercising trace parsers, DAG, C headers & cards.   : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture class=rust_bin | wx_safe=false | zero_deps=true | zero_unsafe=true | width_ceiling=143        : || [O.6] PROMISE   ||
 // ||   : @intake_posture+ record_bytes=144 | no_leak=true                                                              : || [O.6] PROMISE+  ||
-// ||   : Hosted imports, 20-schema/6-omni/36-header tables & resonance helpers ready; entering Block 3 witness core.   : || [O.6] READY     ||
+// ||   : Hosted imports, 20-schema/6-omni/38-header tables & resonance helpers ready; entering Block 3 witness core.   : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -427,9 +429,9 @@ fn check_registers_resonance() -> bool {                                        
 // || Level 2 Cogs: [B.0] Org Map | [B.1] Envelopes & Card | [B.2] Live Witness & 10 Traps | [B.3] WHY & Contract         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Org Chart & Playtest Witness Cogs (class=rust_bin | B.0 -> B.1..B.3) | Z=0 MAP ]--------------+ || [B.0] Z=0 BOX   ||
-// || | - [class]  rust_bin  : Hosted CLI verifier (20 schemas, 6 omni, 36 Fl 0..4A hdrs, 246-code reg & 10 traps).     | || [B.0] HOST_CLS  ||
+// || | - [class]  rust_bin  : Hosted CLI verifier (20 schemas, 6 omni, 38 Fl 0..4A hdrs, 258-code reg & 10 traps).     | || [B.0] HOST_CLS  ||
 // || | - [B.1]    [Square]  : SourceOrigin, 143-Col Omni/C-Header Envelope Verifiers & 62-Col Playtest Card Renderer.  | || [B.0] COG_1     ||
-// || | - [B.2]    <Triangle>: Live DAG, 20 Schemas, 13s/27r, 64B Bank, 6 Omni, 36 Headers, Error Ledger & 10 Traps.    | || [B.0] COG_2     ||
+// || | - [B.2]    <Triangle>: Live DAG, 20 Schemas, 13s/27r, 64B Bank, 6 Omni, 38 Headers, Error Ledger & 10 Traps.    | || [B.0] COG_2     ||
 // || | - [B.3]    {Circle}  : Dual-Audience WHY & @body_contract Sanctuary yielding cleanly to Block 4 QA bench.       | || [B.0] COG_3     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] SourceOrigin, 5-Block Omni/C-Header Envelopes & 62-Col Card | Z=0 COGS ]----------------------+ || [B.1] Z=0 BOX   ||
@@ -551,11 +553,11 @@ pub fn format_playtest_card(                                                    
     out.into_string()                                                                                                // | || [B.1] CRD_RET   ||
 }                                                                                                                    // | || [B.1] FN_CRDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Live DAG, 20 Schemas, 6 Omni, 36 Fl 0..4A Headers & 10 Traps | Z=0 COGS ]-------------------+ || [B.2] Z=0 BOX   ||
-// || | DOC: WHAT - Runs live 256-DAG, 20-schema parity, 6 omni, 36 Fl 0..4A headers, 8 shards (246) & 10 fault traps.  | || [B.2] DOC_WHAT  ||
+// || +---[ B.2: <Triangle> Live DAG, 20 Schemas, 6 Omni, 38 Fl 0..4A Headers & 10 Traps | Z=0 COGS ]-------------------+ || [B.2] Z=0 BOX   ||
+// || | DOC: WHAT - Runs live 256-DAG, 20-schema parity, 6 omni, 38 Fl 0..4A headers, 8 shards (258) & 10 fault traps.  | || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Track 0 one end-to-end live witness verifying data, C headers, Rust crate & fault traps.      | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - B.2.1 checks DAG, 20 schemas, omni & Fl 0..4A hdrs; B.2.2 drives live playtest & 10 fault traps.    | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: 8-Bit Limb DAG, 20-Schema Parity, 6-Omni, 36-Header & 8-Shard Error Register Verifiers ]----------- | || [B.2.1] VERIFY  ||
+// || | ---[ B.2.1: 8-Bit Limb DAG, 20-Schema Parity, 6-Omni, 38-Header & 8-Shard Error Register Verifiers ]----------- | || [B.2.1] VERIFY  ||
 const fn expected_dag_coherent(mask: u32) -> bool {                                                                  // | || [B.2] FN_EDG    ||
     if (mask & BEDROCK_BIT_SCAN) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                       // | || [B.2] EDG_1     ||
     if (mask & BEDROCK_BIT_TRIT) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                       // | || [B.2] EDG_1T    ||
@@ -1079,7 +1081,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
     println!("  Tribble negation symmetry pairs verified: {sym}/13 (64B lines={})",                                  // | || [B.2] PR_SYM    ||
         RegBank::cacheline_count(64));                                                                               // | || [B.2] PR_SYM2   ||
     let faults_caught = run_fault_probes(&s_tab_raw, &s_toml_raw, &r_tab_raw, &r_toml_raw)?;                         // | || [B.2] RUN_FLT   ||
-    println!("\n[5] PAIRED .TAPE/.OMNI & FL 0..4A ENVELOPES (6 OMNI + 36 HEADERS + LEDGER):");                       // | || [B.2] PR_S5     ||
+    println!("\n[5] PAIRED .TAPE/.OMNI & FL 0..4A ENVELOPES (6 OMNI + 38 HEADERS + LEDGER):");                       // | || [B.2] PR_S5     ||
     let omni_ok = verify_all_omni_envelopes(base)?;                                                                  // | || [B.2] RUN_OMN   ||
     let headers_ok = verify_floor01_headers_and_ledger(base)?;                                                       // | || [B.2] RUN_HDR   ||
     let bank_ok = aligned_mod64 == 0 && z0 == 0                                                                      // | || [B.2] RUN_BOK1  ||
@@ -1170,9 +1172,9 @@ fn run_fault_probes(                                                            
 }                                                                                                                    // | || [B.2] FN_FPE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.3] WHY       ||
-// ||   : For Everyday Builders: Turns quiet tests into an open 20-schema, 36-header & 10-trap hardware witness report. : || [B.3] HUMAN     ||
+// ||   : For Everyday Builders: Turns quiet tests into an open 20-schema, 38-header & 10-trap hardware witness report. : || [B.3] HUMAN     ||
 // ||   : For Systems Programmers & Architects: Drives zero-heap no_std parsers, Option A C-header envelope checks &    : || [B.3] ENGINE    ||
-// ||   :   8-shard 246-code error_codes verification cleanly from a zero-dep Rust CLI without temp files.              : || [B.3] ENGINE+   ||
+// ||   :   8-shard 258-code error_codes verification cleanly from a zero-dep Rust CLI without temp files.              : || [B.3] ENGINE+   ||
 // ||   : @body_contract class=rust_bin | archetype=operational | subsystems=2 | zero_unsafe=true | no_leak=true        : || [B.3] CONTRACT  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -1183,7 +1185,7 @@ fn run_fault_probes(                                                            
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Playtest 4x4 Bench (class=rust_bin | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----------+ || [A.0] QA_INDEX  ||
 // || | - [class]  rust_bin   : Hosted Track 0 witness DAR cell (9 static pins, self-audit, 4-section tests & DAR map). | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   : 9 const assertions locking 20 schemas, 36 Fl 0..4A hdrs, card=62, 13s, 6T & DAG mask.   | || [A.0] ITEM_1    ||
+// || | - [A.1]    [VERIFY]   : 9 const assertions locking 20 schemas, 38 Fl 0..4A hdrs, card=62, 13s, 6T & DAG mask.   | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] : Pure non-destructive playtest_self_audit() checking card, DAG, origins & C envelopes.   | || [A.0] ITEM_2    ||
 // || | - [A.3]    [ASSERT]   : Four-section #[cfg(test)] suite (Always Pass, Never Fail, Invariants, Emergence).       | || [A.0] ITEM_3    ||
 // || | - [A.4]    [EMERGE]   : 1-Layer-Up witness-to-system boundary signals & DAR_MAP 1..4 fault localization cards.  | || [A.0] ITEM_4    ||
@@ -1191,7 +1193,7 @@ fn run_fault_probes(                                                            
 // || | - [A.6]    [WHY]      : Dual-Audience WHY & honest @audit_contract yielding across AUDIT --> CLOSING cleanly.   | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (9 Static Schema, Header, Silicon & Sentinel Pins) | Z=0 PINS ]-------+ || [A.1] Z=0 BOX   ||
-// || | DOC: WHAT - Locks 20 schema pairs, 36 Fl 0..4A hdrs, card=62, ChassisProbe, 256B bank, 6T, 13s & DAG mask.      | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 20 schema pairs, 38 Fl 0..4A hdrs, card=62, ChassisProbe, 256B bank, 6T, 13s & DAG mask.      | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Any table drift, sentinel sum skew, or ABI size mismatch breaks compilation immediately.            | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Emits 9 compile-time const assertions over O.2/O.3 constants and omnicode_track0 ABI types.         | || [A.1] DOC_HOW   ||
 // || | T4_COND A.1: +1=PROCEED (all 9 const pins hold) | 0=AWAIT (N/A) | -1=ROLLBACK/NULL=HALT (compile failure)       | || [A.1] T4_COND   ||
@@ -1251,7 +1253,7 @@ pub fn playtest_self_audit() -> Result<(), &'static str> {                      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [ASSERT] Section 3 - Four-Section Ontological Unit Tests | AUDIT --> CLOSING ]-------------------------+ || [A.3] Z=0 BOX   ||
 // || | DOC: WHAT - Runs all 4 ontological unit sections (Always Pass, Never Fail, Invariants & Emergence).             | || [A.3] DOC_WHAT  ||
-// || | DOC: WHY  - Confirms formatters, card width=62, 20id/36hdr summary & C-header fault rejection under cargo test. | || [A.3] DOC_WHY   ||
+// || | DOC: WHY  - Confirms formatters, card width=62, 20id/38hdr summary & C-header fault rejection under cargo test. | || [A.3] DOC_WHY   ||
 // || | DOC: HOW  - Executes 4 #[test] functions inside #[cfg(test)] mod tests without touching workspace files.        | || [A.3] DOC_HOW   ||
 // || | T4_COND A.3: +1=PROCEED (4/4 tests pass) | 0=AWAIT (filtered run) | -1=ROLLBACK (assert fail) | NULL=HALT (Wire)| || [A.3] T4_COND   ||
 // || | ---[ A.3.1: Four-Section Ontological Unit Test Bench (#[cfg(test)] mod tests) ]-------------------------------- | || [A.3.1] SUITE   ||
@@ -1285,13 +1287,13 @@ mod tests {                                                                     
         assert!(check_five_block_envelope(b"incomplete").is_err());                                                  // | || [A.3] T2_A3     ||
         assert!(check_c_header_envelope(b"// BLOCK 1:\nshort\n").is_err());                                          // | || [A.3] T2_A4     ||
     }                                                                                                                // | || [A.3] T2_END    ||
-    // Section 3: Invariants (Uniform 62-Col Card Geometry, 20id, 36 hdr & 10/10 Trap Verdict)                       // | || [A.3] SEC3      ||
+    // Section 3: Invariants (Uniform 62-Col Card Geometry, 20id, 38 hdr & 10/10 Trap Verdict)                       // | || [A.3] SEC3      ||
     #[test]                                                                                                          // | || [A.3] T3_ATT    ||
     fn test_playtest_sec3_invariants_card_width_62() {                                                               // | || [A.3] T3_FN     ||
         let card = format_playtest_card(true, true, true, true, 10, true);                                           // | || [A.3] T3_C      ||
         assert!(card.is_ascii());                                                                                    // | || [A.3] T3_A1     ||
         assert!(card.contains("READY (+1:PROCEED)"));                                                                // | || [A.3] T3_A2     ||
-        assert!(card.contains("13s | 27r | 20id | 10/10 traps | 6 omni | 36 hdr"));                                  // | || [A.3] T3_A3     ||
+        assert!(card.contains("13s | 27r | 20id | 10/10 traps | 6 omni | 38 hdr"));                                  // | || [A.3] T3_A3     ||
         assert!(card.lines().all(|l| l.len() == PLAYTEST_CARD_WIDTH));                                               // | || [A.3] T3_A4     ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Self-Audit & Epilogue Readiness)                                                        // | || [A.3] SEC4      ||
@@ -1378,8 +1380,8 @@ fn main() -> ExitCode {                                                         
 // || +---[ C.2: [PROJECT] Safe-Stop 4-Position T4 Switch & Twin/Triple-Rail Projection | Z=0 SAFE_STOP ]---------------+ || [C.2] Z=0 BOX   ||
 // || | DOC: WHAT - Projects all 4 safe-stop T4 outcomes and couples Macro CPI- clarity with Micro -SI CLI exit codes.  | || [C.2] DOC_WHAT  ||
 // || | DOC: WHY  - Distinguishes clean +1:PROCEED passes from 0:AWAIT holds, -1:ROLLBACK diffs & NULL:HALT aborts.     | || [C.2] DOC_WHY   ||
-// || | DOC: HOW  - Maps every exit across 256-DAG, 20 schemas, 10 traps, 6 omni, 36 Fl 0..4A hdrs & 8 error shards.    | || [C.2] DOC_HOW   ||
-// || | - proceed_pos1  : +1:PROCEED  ( 256-DAG + 20 schemas + 10/10 traps + 6 omni + 36 hdr + 8 shards green -> 0 )    | || [C.2] +1 OK     ||
+// || | DOC: HOW  - Maps every exit across 256-DAG, 20 schemas, 10 traps, 6 omni, 38 Fl 0..4A hdrs & 8 error shards.    | || [C.2] DOC_HOW   ||
+// || | - proceed_pos1  : +1:PROCEED  ( 256-DAG + 20 schemas + 10/10 traps + 6 omni + 38 hdr + 8 shards green -> 0 )    | || [C.2] +1 OK     ||
 // || | - await_0       : 0:AWAIT     ( Playtest preflight ready at t=0 waiting on operator Track 0 root argument )     | || [C.2]  0 AWAIT  ||
 // || | - rollback_neg1 : -1:ROLLBACK ( Schema diff, C-header skew, or missed trap returns ExitCode(1) cleanly )        | || [C.2] -1 BRAKE  ||
 // || | - halt_null     : NULL:HALT   ( Preflight self-audit failure locks binary before reading any disk path )        | || [C.2] NULL HALT ||
@@ -1397,17 +1399,17 @@ fn main() -> ExitCode {                                                         
 pub const PLAYTEST_MODULE_ID: &str = "omnicode.track0.verify.playtest_abi";                                          // | || [C.3] MOD_ID    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-// ||   : Commit Law: Exits 0 strictly on +1:PROCEED (20 schemas, 36 Fl 0..4A hdrs, 8 shards/246 err & 10 traps green). : || [C.4] LAW_1     ||
+// ||   : Commit Law: Exits 0 strictly on +1:PROCEED (20 schemas, 38 Fl 0..4A hdrs, 8 shards/258 err & 10 traps green). : || [C.4] LAW_1     ||
 // ||   : @closing_contract class=rust_bin | archetype=rust_closing | role=cli_verifier | readiness_probe=true          : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ module_id=true | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                   : || [C.4] CONTRACT+ ||
 // ||   : @closing_contract+ triple_rail=true | proof_bound=true | lifecycle=main_exec | commit_mode=pass_on            : || [C.4] CONTR_3   ||
 // ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true                                           : || [C.4] CONTR_4   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
-// ||   : WHY Everyday Builders: Runs one clear live witness checking all 20 data schemas, 36 Fl 0..4A hdrs & 10 traps. : || [C.5] HUMAN     ||
+// ||   : WHY Everyday Builders: Runs one clear live witness checking all 20 data schemas, 38 Fl 0..4A hdrs & 10 traps. : || [C.5] HUMAN     ||
 // ||   : WHY Systems Programmers & Consumers: Exposes is_playtest_ready(), playtest_status(), PLAYTEST_MODULE_ID &     : || [C.5] ENGINE    ||
-// ||   :   main() -> ExitCode verifying 20 schemas, 6 omni, 36 Fl 0..4A Rev 5 headers & 8-shard 246-code register.     : || [C.5] ENGINE+   ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 20 schemas, 36 Fl 0..4A hdrs, 6 omni & 10 traps clear -> 0.  : || [C.5] WIT_PRD   ||
+// ||   :   main() -> ExitCode verifying 20 schemas, 6 omni, 38 Fl 0..4A Rev 5 headers & 8-shard 258-code register.     : || [C.5] ENGINE+   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 20 schemas, 38 Fl 0..4A hdrs, 6 omni & 10 traps clear -> 0.  : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; preflight ready at t=0 awaiting Track 0 root argument.   : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; schema diff, envelope error, or missed trap exits 1 cleanly.: || [C.5] WIT_RBK   ||
 // ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; preflight self-audit fault locks CLI prior to disk access.       : || [C.5] WIT_HLT   ||

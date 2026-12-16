@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-13
+@updated       2026-12-15
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Keyword Layer)
@@ -452,6 +452,17 @@ OmniCode gives the machine **sounds to listen for** — an acoustic keyword fami
 > [!TIP]
 > **Why `BAM!` Is Unique (`(1:NULL)`):** Unlike `AHA` (`+1`), `HAHA` (`0`), and `DING` (`-1`) which each anchor one clear pole, **`BAM!`** straddles the two extreme ends of $\mathbb{T}_4$ (`+1` full catch vs. `NULL` hard impact) — proving inside the keyword layer itself how live context `{ ... }` clarifies a lawful **double** without collapsing its two distinct meanings (`A =! B`).
 
+### Layer-4 Conversational Prompt Instruction Set (`yes / ok / no / void`, As of 2026-12-15)
+
+Directly above the `.tape` keyword layer sits the first human-spoken rung of high-level OmniCode — the four **Prompt ISA** decision bases (also serving as the four-card Deck in Game `006`: `Decision Duel`) that compile `1:1` down through `.tape`, `.omni`, and Track `0` silicon:
+
+| Prompt Base (Layer 4) | `.tape` Macro Pair (Layer 3) | `.omni` Trit (Layer 2) | Track 0 Bits (Layer 0) | Conversational Lowering |
+| :---: | :---: | :---: | :---: | :--- |
+| **`yes`** | `PROCEED` / `CLEAR` | `+1` | `0b01` | Affirm, stand firm, or advance with verified proof |
+| **`ok`** | `AWAIT` / `CATCH` | `0` | `0b00` | Hold, synchronize, acknowledge, or concede blindspot cleanly |
+| **`no`** | `ROLLBACK` / `THROW` | `-1` | `0b10` | Counter, refute, or unwind unsound assumption/change |
+| **`void`** | `HALT` / `TRIPWIRE` | `NULL` | `0b11` | Disqualify false premise, strawman, or hard boundary breach |
+
 ---
 
 ## Pocket Keyword Cheat-Sheet
@@ -481,6 +492,7 @@ RATIO & DOTS:    % ABOUT/RATIO   . POINT   . . SPAN   [ A . [ mid ] . B ] ZOOM  
 6 CARDINALS:     --> ACT   <-- FROM   --^ RISE   --v DROP   ^-- RAISE_FROM   v-- CARVE
 CAUSAL GUARDS:   !--> GUARD_TO (A before B)   <--! PROVIDED_FIRST / GATED_FROM (B before A)
 ACOUSTIC CUES:   AHA (+1:PROCEED)  HAHA (0:AWAIT)  DING (-1:ROLLBACK)  BAM! ((1:NULL) context double)
+PROMPT ISA (L4): yes (+1:PROCEED/CLEAR)  ok (0:AWAIT/CATCH)  no (-1:ROLLBACK/THROW)  void (NULL:HALT/TRIPWIRE)
 8 DIAGONALS:     _/^ CLIMB  _/v SLOPE_DOWN  _\^ SCALE_UP  _\v IMPORT
                  ^/_ DRAW_UP  v/_ REDUCE  ^\_ REFLECT_UP  v\_ UNPACK
 4 PURE BORDERS:  < > LAW   [ ] DEF   { } CONTEXT   ( ) ASIDE

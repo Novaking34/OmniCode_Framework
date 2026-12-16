@@ -25,14 +25,14 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-10                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.4] OPEN      ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-// || | @role          Byte-Order Swaps, Zero-Safe clz/ctz/popcount, Zero-UB Bitfields & Overflow-Checked Pow2 Align    | || [M.4] ROLE      ||
+// || | @role          Swaps, Unaligned I/O, Bitscan, Checked/Sat Math, Bitfields & size_t/u64 Pow2 Align               | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; Floor 0 Leaf 4A Bit, Endian & Alignment Primitives)           | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
@@ -47,7 +47,7 @@
 // || | @seams         in: bedrock/prelude/width.h | out: prelude/trit_lift.h, prelude.h, chassis/target.h, Floor 5     | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
 // || |                2. Zero UB on clz/ctz(0), shift >= width, or size_t align_up wraparound; OMNI_NULL-safe always.  | || [M.6] INVAR 2   ||
-// || |                3. Mandatory 0x08 SHIFT_TRAP stays armed; OMNI_ENDIAN_LITTLE matches chassis/target.h verbatim.  | || [M.6] INVAR 3   ||
+// || |                3. Mandatory 0x08 SHIFT_TRAP stays armed; inherits canonical OMNI_ENDIAN_* from dialect.h.       | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
@@ -121,34 +121,7 @@ extern "C" {                                                                    
 #if (OMNI_PRELUDE_BITS_REV != OMNI_BITS_INTERFACE_REV)                                                               // | || [O.3.1] CHK_REV ||
 #error "O.3 OMNI_PRELUDE_BITS_REV diverged from Rev 5 bits pin"                                                      // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_CHK ||
-#ifndef OMNI_ENDIAN_LITTLE                                                                                           // | || [O.3.1] END_IF  ||
-#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__)                                                         // | || [O.3.1] BO_CHK1 ||
-#if (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)                                                                         // | || [O.3.1] BO_BE   ||
-/** @brief Host endianness latch: 0 on big-endian targets (matches chassis/target.h verbatim). */                    // | || [O.3.1] DOC_EL0 ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_LE=0  ||
-#else                                                                                                                // | || [O.3.1] BO_EL   ||
-/** @brief Host endianness latch: 1 on little-endian targets (matches chassis/target.h verbatim). */                 // | || [O.3.1] DOC_EL1 ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [PIN] END_LE=1  ||
-#endif                                                                                                               // | || [O.3.1] BO_END  ||
-#elif defined(__BIG_ENDIAN__) || defined(__ARMEB__) || defined(__THUMBEB__)                                          // | || [O.3.1] BE_MAC1 ||
-/** @brief Host endianness latch: 0 when big-endian arch macro is defined. */                                        // | || [O.3.1] DOC_EM0 ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_LE=0  ||
-#elif defined(__AARCH64EB__)                                                                                         // | || [O.3.1] BE_MAC2 ||
-/** @brief Host endianness latch: 0 on big-endian AArch64 targets. */                                                // | || [O.3.1] DOC_EB6 ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_LE=0  ||
-#else                                                                                                                // | || [O.3.1] LE_DEF  ||
-/** @brief Host endianness latch: 1 on default little-endian hosts (x86/ARM/RISC-V). */                              // | || [O.3.1] DOC_EM1 ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [PIN] END_LE=1  ||
-#endif                                                                                                               // | || [O.3.1] END_BO  ||
-#endif /* OMNI_ENDIAN_LITTLE */                                                                                      // | || [O.3.1] END_EL  ||
-#ifndef OMNI_ENDIAN_BIG                                                                                              // | || [O.3.1] IF_EB   ||
-/** @brief Complement host endianness latch: 1 on big-endian targets, 0 on little-endian. */                         // | || [O.3.1] DOC_EB  ||
-#define OMNI_ENDIAN_BIG (OMNI_U_CONST(1) - OMNI_ENDIAN_LITTLE)                                                       // | || [PIN] END_BE    ||
-#endif /* OMNI_ENDIAN_BIG */                                                                                         // | || [O.3.1] END_EB  ||
-#ifndef OMNI_HOST_IS_BIG_ENDIAN                                                                                      // | || [O.3.1] IF_HBE  ||
-/** @brief Semantic alias of OMNI_ENDIAN_BIG for readable byte-order predicates. */                                  // | || [O.3.1] DOC_HBE ||
-#define OMNI_HOST_IS_BIG_ENDIAN OMNI_ENDIAN_BIG                                                                      // | || [PIN] HOST_BE   ||
-#endif /* OMNI_HOST_IS_BIG_ENDIAN */                                                                                 // | || [O.3.1] END_HBE ||
+// || | (OMNI_ENDIAN_LITTLE, OMNI_ENDIAN_BIG, OMNI_HOST_IS_BIG_ENDIAN inherited canonically from prelude/dialect.h.)    | || [O.3.1] END_INH ||
 /** @brief Bit primitive lane bit 0 (0x01): power-of-two & overflow-checked alignment helpers. */                    // | || [O.3.1] DOC_M0  ||
 #define OMNI_BITS_MODE_POW2_ALIGN OMNI_U_CONST(1)                                                                    // | || [PIN] MD_POW2   ||
 /** @brief Bit primitive lane bit 1 (0x02): zero-safe clz32/64, ctz32/64 & popcount32/64. */                         // | || [O.3.1] DOC_M1  ||
@@ -215,7 +188,10 @@ enum omnicode_bits_shift_consts {                                               
   OMNI_BITS_SH_32 = 32,     /**< 4-byte shift width (32 bits). */                                                    // | || [O.3.2] SH_32   ||
   OMNI_BITS_SH_40 = 40,     /**< 5-byte shift width (40 bits). */                                                    // | || [O.3.2] SH_40   ||
   OMNI_BITS_SH_48 = 48,     /**< 6-byte shift width (48 bits). */                                                    // | || [O.3.2] SH_48   ||
-  OMNI_BITS_SH_56 = 56      /**< 7-byte shift width (56 bits). */                                                    // | || [O.3.2] SH_56   ||
+  OMNI_BITS_SH_56 = 56,     /**< 7-byte shift width (56 bits). */                                                    // | || [O.3.2] SH_56   ||
+  OMNI_BITS_IDX_2 = 2,      /**< Byte offset 2 for unaligned multi-byte I/O. */                                      // | || [O.3.2] IDX_2   ||
+  OMNI_BITS_IDX_3 = 3,      /**< Byte offset 3 for unaligned multi-byte I/O. */                                      // | || [O.3.2] IDX_3   ||
+  OMNI_BITS_IDX_4 = 4       /**< Byte offset 4 (half-64 word stride) for unaligned I/O. */                           // | || [O.3.2] IDX_4   ||
 };                                                                                                                   // | || [O.3.2] SH_END  ||
 /** @brief Full 8-bit all-ones mask (0xFF). */                                                                       // | || [O.3.2] DOC_FF  ||
 #define OMNI_B_FF_ OMNI_U_CONST(0xFF)                                                                                // | || [PIN] B_FF      ||
@@ -572,6 +548,93 @@ OMNI_NODISCARD static inline uint32_t omni_cpu_to_be32(uint32_t v) OMNI_NOEXCEPT
 OMNI_NODISCARD static inline uint64_t omni_cpu_to_be64(uint64_t v) OMNI_NOEXCEPT {                                   // | || [B.1.1] FN_CB4  ||
   return omni_be64_to_cpu(v);                                                                                      // ==| || [B.1.1] RT_CB4  ||
 }                                                                                                                    // | || [B.1.1] END_CB4 ||
+/** @brief Unaligned null-safe little-endian uint16_t load from arbitrary byte address. */                           // | || [B.1.1] DOC_UL2 ||
+OMNI_NODISCARD static inline uint16_t omni_load_le16_unaligned(const void *ptr) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_UL2  ||
+  const uint8_t *p = (const uint8_t *)ptr;                                                                           // | || [B.1.1] UL2_P   ||
+  if (p == OMNI_NULL) { return 0U; }                                                                                 // | || [B.1.1] UL2_NUL ||
+  return (uint16_t)(((unsigned int)p[0]) | (((unsigned int)p[1]) << OMNI_BITS_SH_8));                              // ==| || [B.1.1] UL2_RET ||
+}                                                                                                                    // | || [B.1.1] END_UL2 ||
+/** @brief Unaligned null-safe little-endian uint32_t load from arbitrary byte address. */                           // | || [B.1.1] DOC_UL4 ||
+OMNI_NODISCARD static inline uint32_t omni_load_le32_unaligned(const void *ptr) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_UL4  ||
+  const uint8_t *p = (const uint8_t *)ptr;                                                                           // | || [B.1.1] UL4_P   ||
+  if (p == OMNI_NULL) { return 0U; }                                                                                 // | || [B.1.1] UL4_NUL ||
+  return ((uint32_t)p[0]) | (((uint32_t)p[1]) << OMNI_BITS_SH_8)                                                     // | || [B.1.1] UL4_A   ||
+      | (((uint32_t)p[OMNI_BITS_IDX_2]) << OMNI_BITS_SH_16)                                                          // | || [B.1.1] UL4_B   ||
+      | (((uint32_t)p[OMNI_BITS_IDX_3]) << OMNI_BITS_SH_24);                                                       // ==| || [B.1.1] UL4_RET ||
+}                                                                                                                    // | || [B.1.1] END_UL4 ||
+/** @brief Unaligned null-safe little-endian uint64_t load from arbitrary byte address. */                           // | || [B.1.1] DOC_UL8 ||
+OMNI_NODISCARD static inline uint64_t omni_load_le64_unaligned(const void *ptr) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_UL8  ||
+  const uint8_t *p = (const uint8_t *)ptr;                                                                           // | || [B.1.1] UL8_P   ||
+  if (p == OMNI_NULL) { return 0U; }                                                                                 // | || [B.1.1] UL8_NUL ||
+  return ((uint64_t)omni_load_le32_unaligned(p))                                                                     // | || [B.1.1] UL8_LO  ||
+      | (((uint64_t)omni_load_le32_unaligned(p + OMNI_BITS_IDX_4)) << OMNI_BITS_SH_32);                            // ==| || [B.1.1] UL8_RET ||
+}                                                                                                                    // | || [B.1.1] END_UL8 ||
+/** @brief Unaligned null-safe big-endian uint16_t load from arbitrary byte address. */                              // | || [B.1.1] DOC_UB2 ||
+OMNI_NODISCARD static inline uint16_t omni_load_be16_unaligned(const void *ptr) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_UB2  ||
+  const uint8_t *p = (const uint8_t *)ptr;                                                                           // | || [B.1.1] UB2_P   ||
+  if (p == OMNI_NULL) { return 0U; }                                                                                 // | || [B.1.1] UB2_NUL ||
+  return (uint16_t)((((unsigned int)p[0]) << OMNI_BITS_SH_8) | ((unsigned int)p[1]));                              // ==| || [B.1.1] UB2_RET ||
+}                                                                                                                    // | || [B.1.1] END_UB2 ||
+/** @brief Unaligned null-safe big-endian uint32_t load from arbitrary byte address. */                              // | || [B.1.1] DOC_UB4 ||
+OMNI_NODISCARD static inline uint32_t omni_load_be32_unaligned(const void *ptr) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_UB4  ||
+  const uint8_t *p = (const uint8_t *)ptr;                                                                           // | || [B.1.1] UB4_P   ||
+  if (p == OMNI_NULL) { return 0U; }                                                                                 // | || [B.1.1] UB4_NUL ||
+  return (((uint32_t)p[0]) << OMNI_BITS_SH_24) | (((uint32_t)p[1]) << OMNI_BITS_SH_16)                               // | || [B.1.1] UB4_A   ||
+      | (((uint32_t)p[OMNI_BITS_IDX_2]) << OMNI_BITS_SH_8) | ((uint32_t)p[OMNI_BITS_IDX_3]);                       // ==| || [B.1.1] UB4_RET ||
+}                                                                                                                    // | || [B.1.1] END_UB4 ||
+/** @brief Unaligned null-safe big-endian uint64_t load from arbitrary byte address. */                              // | || [B.1.1] DOC_UB8 ||
+OMNI_NODISCARD static inline uint64_t omni_load_be64_unaligned(const void *ptr) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_UB8  ||
+  const uint8_t *p = (const uint8_t *)ptr;                                                                           // | || [B.1.1] UB8_P   ||
+  if (p == OMNI_NULL) { return 0U; }                                                                                 // | || [B.1.1] UB8_NUL ||
+  return (((uint64_t)omni_load_be32_unaligned(p)) << OMNI_BITS_SH_32)                                                // | || [B.1.1] UB8_HI  ||
+      | ((uint64_t)omni_load_be32_unaligned(p + OMNI_BITS_IDX_4));                                                 // ==| || [B.1.1] UB8_RET ||
+}                                                                                                                    // | || [B.1.1] END_UB8 ||
+/** @brief Unaligned null-safe little-endian uint16_t store to arbitrary byte address. */                            // | || [B.1.1] DOC_SL2 ||
+static inline void omni_store_le16_unaligned(void *ptr, uint16_t v) OMNI_NOEXCEPT {                                  // | || [B.1.1] FN_SL2  ||
+  uint8_t *p = (uint8_t *)ptr;                                                                                       // | || [B.1.1] SL2_P   ||
+  if (p == OMNI_NULL) { return; }                                                                                    // | || [B.1.1] SL2_NUL ||
+  p[0] = (uint8_t)(v & OMNI_B_FF_);                                                                                  // | || [B.1.1] SL2_B0  ||
+  p[1] = (uint8_t)((v >> OMNI_BITS_SH_8) & OMNI_B_FF_);                                                              // | || [B.1.1] SL2_B1  ||
+}                                                                                                                    // | || [B.1.1] END_SL2 ||
+/** @brief Unaligned null-safe little-endian uint32_t store to arbitrary byte address. */                            // | || [B.1.1] DOC_SL4 ||
+static inline void omni_store_le32_unaligned(void *ptr, uint32_t v) OMNI_NOEXCEPT {                                  // | || [B.1.1] FN_SL4  ||
+  uint8_t *p = (uint8_t *)ptr;                                                                                       // | || [B.1.1] SL4_P   ||
+  if (p == OMNI_NULL) { return; }                                                                                    // | || [B.1.1] SL4_NUL ||
+  p[0] = (uint8_t)(v & OMNI_B_FF_);                                                                                  // | || [B.1.1] SL4_B0  ||
+  p[1] = (uint8_t)((v >> OMNI_BITS_SH_8) & OMNI_B_FF_);                                                              // | || [B.1.1] SL4_B1  ||
+  p[OMNI_BITS_IDX_2] = (uint8_t)((v >> OMNI_BITS_SH_16) & OMNI_B_FF_);                                               // | || [B.1.1] SL4_B2  ||
+  p[OMNI_BITS_IDX_3] = (uint8_t)((v >> OMNI_BITS_SH_24) & OMNI_B_FF_);                                               // | || [B.1.1] SL4_B3  ||
+}                                                                                                                    // | || [B.1.1] END_SL4 ||
+/** @brief Unaligned null-safe little-endian uint64_t store to arbitrary byte address. */                            // | || [B.1.1] DOC_SL8 ||
+static inline void omni_store_le64_unaligned(void *ptr, uint64_t v) OMNI_NOEXCEPT {                                  // | || [B.1.1] FN_SL8  ||
+  uint8_t *p = (uint8_t *)ptr;                                                                                       // | || [B.1.1] SL8_P   ||
+  if (p == OMNI_NULL) { return; }                                                                                    // | || [B.1.1] SL8_NUL ||
+  omni_store_le32_unaligned(p, (uint32_t)(v & OMNI_B_F32_));                                                         // | || [B.1.1] SL8_LO  ||
+  omni_store_le32_unaligned(p + OMNI_BITS_IDX_4, (uint32_t)(v >> OMNI_BITS_SH_32));                                  // | || [B.1.1] SL8_HI  ||
+}                                                                                                                    // | || [B.1.1] END_SL8 ||
+/** @brief Unaligned null-safe big-endian uint16_t store to arbitrary byte address. */                               // | || [B.1.1] DOC_SB2 ||
+static inline void omni_store_be16_unaligned(void *ptr, uint16_t v) OMNI_NOEXCEPT {                                  // | || [B.1.1] FN_SB2  ||
+  uint8_t *p = (uint8_t *)ptr;                                                                                       // | || [B.1.1] SB2_P   ||
+  if (p == OMNI_NULL) { return; }                                                                                    // | || [B.1.1] SB2_NUL ||
+  p[0] = (uint8_t)((v >> OMNI_BITS_SH_8) & OMNI_B_FF_);                                                              // | || [B.1.1] SB2_B0  ||
+  p[1] = (uint8_t)(v & OMNI_B_FF_);                                                                                  // | || [B.1.1] SB2_B1  ||
+}                                                                                                                    // | || [B.1.1] END_SB2 ||
+/** @brief Unaligned null-safe big-endian uint32_t store to arbitrary byte address. */                               // | || [B.1.1] DOC_SB4 ||
+static inline void omni_store_be32_unaligned(void *ptr, uint32_t v) OMNI_NOEXCEPT {                                  // | || [B.1.1] FN_SB4  ||
+  uint8_t *p = (uint8_t *)ptr;                                                                                       // | || [B.1.1] SB4_P   ||
+  if (p == OMNI_NULL) { return; }                                                                                    // | || [B.1.1] SB4_NUL ||
+  p[0] = (uint8_t)((v >> OMNI_BITS_SH_24) & OMNI_B_FF_);                                                             // | || [B.1.1] SB4_B0  ||
+  p[1] = (uint8_t)((v >> OMNI_BITS_SH_16) & OMNI_B_FF_);                                                             // | || [B.1.1] SB4_B1  ||
+  p[OMNI_BITS_IDX_2] = (uint8_t)((v >> OMNI_BITS_SH_8) & OMNI_B_FF_);                                                // | || [B.1.1] SB4_B2  ||
+  p[OMNI_BITS_IDX_3] = (uint8_t)(v & OMNI_B_FF_);                                                                    // | || [B.1.1] SB4_B3  ||
+}                                                                                                                    // | || [B.1.1] END_SB4 ||
+/** @brief Unaligned null-safe big-endian uint64_t store to arbitrary byte address. */                               // | || [B.1.1] DOC_SB8 ||
+static inline void omni_store_be64_unaligned(void *ptr, uint64_t v) OMNI_NOEXCEPT {                                  // | || [B.1.1] FN_SB8  ||
+  uint8_t *p = (uint8_t *)ptr;                                                                                       // | || [B.1.1] SB8_P   ||
+  if (p == OMNI_NULL) { return; }                                                                                    // | || [B.1.1] SB8_NUL ||
+  omni_store_be32_unaligned(p, (uint32_t)(v >> OMNI_BITS_SH_32));                                                    // | || [B.1.1] SB8_HI  ||
+  omni_store_be32_unaligned(p + OMNI_BITS_IDX_4, (uint32_t)(v & OMNI_B_F32_));                                       // | || [B.1.1] SB8_LO  ||
+}                                                                                                                    // | || [B.1.1] END_SB8 ||
 // || | ---[ B.1.2: Zero-Safe clz/ctz/popcount, Zero-UB Bitfield Macros & Overflow-Checked Pow2 Align ]---------------  | || [B.1.2] BITSCAN ||
 /** @brief Count leading zero bits in uint32_t; zero-input safe (returns 32 on v == 0). */                           // | || [B.1.2] DOC_LZ3 ||
 OMNI_NODISCARD static inline uint8_t omni_clz32(uint32_t v) OMNI_NOEXCEPT {                                          // | || [B.1.2] FN_LZ3  ||
@@ -782,6 +845,93 @@ OMNI_NODISCARD static inline bool omni_is_aligned_ptr(const void *ptr, size_t al
   }                                                                                                                  // | || [B.1.2] APT_ECH ||
   return (((uintptr_t)ptr) & ((uintptr_t)(align - 1U))) == 0U;                                                     // ==| || [B.1.2] APT_RET ||
 }                                                                                                                    // | || [B.1.2] END_APT ||
+/** @brief Return true iff 64-bit physical address val is aligned to pow2 boundary align. */                         // | || [B.1.2] DOC_IA6 ||
+OMNI_NODISCARD static inline bool omni_is_aligned_u64(uint64_t val, uint64_t align) OMNI_NOEXCEPT {                  // | || [B.1.2] FN_IA6  ||
+  if (!omni_is_pow2_u64(align)) { return false; }                                                                    // | || [B.1.2] IA6_CHK ||
+  return (val & (align - 1U)) == 0U;                                                                               // ==| || [B.1.2] IA6_RET ||
+}                                                                                                                    // | || [B.1.2] END_IA6 ||
+/** @brief Round 64-bit physical address val down to pow2 align; returns 0 if align not pow2. */                     // | || [B.1.2] DOC_AD6 ||
+OMNI_NODISCARD static inline uint64_t                                                                                // | || [B.1.2] RT_AD6  ||
+omni_align_down_u64(uint64_t val, uint64_t align) OMNI_NOEXCEPT {                                                    // | || [B.1.2] FN_AD6  ||
+  if (!omni_is_pow2_u64(align)) { return 0U; }                                                                       // | || [B.1.2] AD6_CHK ||
+  return val & (~(align - 1U));                                                                                    // ==| || [B.1.2] AD6_RET ||
+}                                                                                                                    // | || [B.1.2] END_AD6 ||
+/** @brief Overflow-checked 64-bit physical-address round-up; Validate-Before-Write (-1 on wrap). */                 // | || [B.1.2] DOC_AU6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_align_up_u64(                                            // | || [B.1.2] FN_AU61 ||
+    uint64_t val, uint64_t align, uint64_t *OMNI_RESTRICT out_aligned) OMNI_NOEXCEPT {                               // | || [B.1.2] FN_AU62 ||
+  uint64_t mask;                                                                                                     // | || [B.1.2] AU6_MSK ||
+  OMNI_THROW_IF((out_aligned == OMNI_NULL) || !omni_is_pow2_u64(align), OMNI_BITS_ROLLBACK);                         // | || [B.1.2] AU6_TH1 ||
+  mask = align - 1U;                                                                                                 // | || [B.1.2] AU6_SM  ||
+  OMNI_THROW_IF(val > (OMNI_B_F64_ - mask), OMNI_BITS_ROLLBACK);                                                     // | || [B.1.2] AU6_OVF ||
+  *out_aligned = (val + mask) & (~mask);                                                                             // | || [B.1.2] AU6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] AU6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_AU6 ||
+/** @brief Checked uint64_t addition; Validate-Before-Write (-1 ROLLBACK on overflow/NULL). */                       // | || [B.1.2] DOC_CA6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_add_u64_checked(                                         // | || [B.1.2] FN_CA61 ||
+    uint64_t a, uint64_t b, uint64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                             // | || [B.1.2] FN_CA62 ||
+  OMNI_THROW_IF((out == OMNI_NULL) || (a > (OMNI_B_F64_ - b)), OMNI_BITS_ROLLBACK);                                  // | || [B.1.2] CA6_CHK ||
+  *out = a + b;                                                                                                      // | || [B.1.2] CA6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] CA6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_CA6 ||
+/** @brief Checked uint64_t subtraction; Validate-Before-Write (-1 ROLLBACK on underflow/NULL). */                   // | || [B.1.2] DOC_CS6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_sub_u64_checked(                                         // | || [B.1.2] FN_CS61 ||
+    uint64_t a, uint64_t b, uint64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                             // | || [B.1.2] FN_CS62 ||
+  OMNI_THROW_IF((out == OMNI_NULL) || (a < b), OMNI_BITS_ROLLBACK);                                                  // | || [B.1.2] CS6_CHK ||
+  *out = a - b;                                                                                                      // | || [B.1.2] CS6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] CS6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_CS6 ||
+/** @brief Portable 32x32->64 checked uint64_t multiply (zero __int128, zero 64-bit division). */                    // | || [B.1.2] DOC_CM6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_mul_u64_checked(                                         // | || [B.1.2] FN_CM61 ||
+    uint64_t a, uint64_t b, uint64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                             // | || [B.1.2] FN_CM62 ||
+  const uint64_t a_hi = a >> OMNI_BITS_SH_32;                                                                        // | || [B.1.2] CM6_AH  ||
+  const uint64_t a_lo = a & (uint64_t)OMNI_B_F32_;                                                                   // | || [B.1.2] CM6_AL  ||
+  const uint64_t b_hi = b >> OMNI_BITS_SH_32;                                                                        // | || [B.1.2] CM6_BH  ||
+  const uint64_t b_lo = b & (uint64_t)OMNI_B_F32_;                                                                   // | || [B.1.2] CM6_BL  ||
+  uint64_t cross;                                                                                                    // | || [B.1.2] CM6_CR  ||
+  uint64_t cross_hi;                                                                                                 // | || [B.1.2] CM6_CH  ||
+  uint64_t lo_prod;                                                                                                  // | || [B.1.2] CM6_LP  ||
+  OMNI_THROW_IF((out == OMNI_NULL) || ((a_hi != 0U) && (b_hi != 0U)), OMNI_BITS_ROLLBACK);                           // | || [B.1.2] CM6_CK1 ||
+  cross = (a_hi * b_lo) + (a_lo * b_hi);                                                                             // | || [B.1.2] CM6_X1  ||
+  OMNI_THROW_IF((cross >> OMNI_BITS_SH_32) != 0U, OMNI_BITS_ROLLBACK);                                               // | || [B.1.2] CM6_CK2 ||
+  cross_hi = cross << OMNI_BITS_SH_32;                                                                               // | || [B.1.2] CM6_X2  ||
+  lo_prod = a_lo * b_lo;                                                                                             // | || [B.1.2] CM6_X3  ||
+  OMNI_THROW_IF(lo_prod > (OMNI_B_F64_ - cross_hi), OMNI_BITS_ROLLBACK);                                             // | || [B.1.2] CM6_CK3 ||
+  *out = lo_prod + cross_hi;                                                                                         // | || [B.1.2] CM6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] CM6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_CM6 ||
+/** @brief Saturating uint64_t addition clamping at UINT64_MAX instead of wrapping. */                               // | || [B.1.2] DOC_SA6 ||
+OMNI_NODISCARD static inline uint64_t omni_add_u64_sat(uint64_t a, uint64_t b) OMNI_NOEXCEPT {                       // | || [B.1.2] FN_SA6  ||
+  return (a > (OMNI_B_F64_ - b)) ? OMNI_B_F64_ : (a + b);                                                          // ==| || [B.1.2] SA6_RET ||
+}                                                                                                                    // | || [B.1.2] END_SA6 ||
+/** @brief Saturating uint64_t subtraction clamping at 0 instead of underflowing. */                                 // | || [B.1.2] DOC_SS6 ||
+OMNI_NODISCARD static inline uint64_t omni_sub_u64_sat(uint64_t a, uint64_t b) OMNI_NOEXCEPT {                       // | || [B.1.2] FN_SS6  ||
+  return (a < b) ? 0U : (a - b);                                                                                   // ==| || [B.1.2] SS6_RET ||
+}                                                                                                                    // | || [B.1.2] END_SS6 ||
+/** @brief Checked size_t addition; Validate-Before-Write (-1 ROLLBACK on overflow/NULL). */                         // | || [B.1.2] DOC_ASZ ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_add_size_checked(                                        // | || [B.1.2] FN_ASZ1 ||
+    size_t a, size_t b, size_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                                   // | || [B.1.2] FN_ASZ2 ||
+  OMNI_THROW_IF((out == OMNI_NULL) || (a > (OMNI_B_SIZE_MAX_ - b)), OMNI_BITS_ROLLBACK);                             // | || [B.1.2] ASZ_CHK ||
+  *out = a + b;                                                                                                      // | || [B.1.2] ASZ_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] ASZ_OK  ||
+}                                                                                                                    // | || [B.1.2] END_ASZ ||
+/** @brief Checked size_t multiply via portable 64-bit product; Validate-Before-Write. */                            // | || [B.1.2] DOC_MSZ ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_mul_size_checked(                                        // | || [B.1.2] FN_MSZ1 ||
+    size_t a, size_t b, size_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                                   // | || [B.1.2] FN_MSZ2 ||
+  uint64_t prod64 = 0U;                                                                                              // | || [B.1.2] MSZ_P64 ||
+  OMNI_THROW_IF(out == OMNI_NULL, OMNI_BITS_ROLLBACK);                                                               // | || [B.1.2] MSZ_NUL ||
+  OMNI_THROW_IF(omni_mul_u64_checked((uint64_t)a, (uint64_t)b, &prod64) != OMNI_BITS_PROCEED,                        // | || [B.1.2] MSZ_CK1 ||
+      OMNI_BITS_ROLLBACK);                                                                                           // | || [B.1.2] MSZ_CK2 ||
+  OMNI_THROW_IF(prod64 > (uint64_t)OMNI_B_SIZE_MAX_, OMNI_BITS_ROLLBACK);                                            // | || [B.1.2] MSZ_RNG ||
+  *out = (size_t)prod64;                                                                                             // | || [B.1.2] MSZ_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] MSZ_OK  ||
+}                                                                                                                    // | || [B.1.2] END_MSZ ||
+/** @brief Overflow-free ceiling division ceil(num / den); Validate-Before-Write (-1 on den==0). */                  // | || [B.1.2] DOC_DC6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_div_ceil_u64(                                            // | || [B.1.2] FN_DC61 ||
+    uint64_t num, uint64_t den, uint64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                         // | || [B.1.2] FN_DC62 ||
+  OMNI_THROW_IF((out == OMNI_NULL) || (den == 0U), OMNI_BITS_ROLLBACK);                                              // | || [B.1.2] DC6_CHK ||
+  *out = (num == 0U) ? 0U : (((num - 1U) / den) + 1U);                                                               // | || [B.1.2] DC6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] DC6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_DC6 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Stack-Only 8B Bit Policy Validator & Atomic Resolver | Z=0 POLICY SURFACE ]-----------------+ || [B.2] POLICY    ||
 // || | DOC: WHAT - Validates 8B bit-policy cards & resolves provenance into non-aliasing OMNI_RESTRICT stack sinks.    | || [B.2] DOC_WHAT  ||
@@ -1142,6 +1292,42 @@ omni_bits_sec2_never_fail(void) OMNI_NOEXCEPT {                                 
       && (omni_align_down_size(13U, 8U) == 8U) && (omni_align_down_size(13U, 3U) == 0U)                              // | || [A.2.1] AL_DN   ||
       && (omni_align_up_size(13U, 8U, &aln_out) == OMNI_BITS_PROCEED) && (aln_out == 16U)                            // | || [A.2.1] AL_UP   ||
       && omni_is_aligned_ptr(&aligned_slot, 1U) && !omni_is_aligned_ptr(OMNI_NULL, 1U);                              // | || [A.2.1] AL_PTR  ||
+  {                                                                                                                  // | || [A.2.1] EXT_OPN ||
+    uint8_t ub[9];                                                                                                   // | || [A.2.1] EX_UB   ||
+    uint64_t u_out = 42U;                                                                                            // | || [A.2.1] EX_U64  ||
+    size_t s_out = 42U;                                                                                              // | || [A.2.1] EX_SZ   ||
+    const uint64_t pa_4g = ((uint64_t)1U << OMNI_BITS_SH_32) + 17U;                                                  // | || [A.2.1] EX_PA   ||
+    const uint64_t pa_exp = ((uint64_t)1U << OMNI_BITS_SH_32) + 4096U;                                               // | || [A.2.1] EX_PE   ||
+    omni_store_le64_unaligned(&ub[1], vec64);                                                                        // | || [A.2.1] EX_SL8  ||
+    swap_ok = swap_ok && (omni_load_le64_unaligned(&ub[1]) == vec64)                                                 // | || [A.2.1] EX_LL8  ||
+        && (omni_load_be64_unaligned(&ub[1]) == exp64)                                                               // | || [A.2.1] EX_LB8  ||
+        && (omni_load_le64_unaligned(OMNI_NULL) == 0U);                                                              // | || [A.2.1] EX_LN8  ||
+    omni_store_be32_unaligned(&ub[1], OMNI_BITS_VEC_SW32);                                                           // | || [A.2.1] EX_SB4  ||
+    swap_ok = swap_ok && (omni_load_be32_unaligned(&ub[1]) == OMNI_BITS_VEC_SW32)                                    // | || [A.2.1] EX_LB4  ||
+        && (omni_load_le32_unaligned(&ub[1]) == OMNI_BITS_EXP_SW32);                                                 // | || [A.2.1] EX_LL4  ||
+    omni_store_be16_unaligned(&ub[1], OMNI_BITS_VEC_SW16);                                                           // | || [A.2.1] EX_SB2  ||
+    swap_ok = swap_ok && (omni_load_be16_unaligned(&ub[1]) == OMNI_BITS_VEC_SW16)                                    // | || [A.2.1] EX_LB2  ||
+        && (omni_load_le16_unaligned(&ub[1]) == OMNI_BITS_EXP_SW16);                                                 // | || [A.2.1] EX_LL2  ||
+    aln_ok = aln_ok && (omni_add_u64_checked(OMNI_B_F64_, 1U, &u_out) == OMNI_BITS_ROLLBACK)                         // | || [A.2.1] EX_AO   ||
+        && (u_out == 42U)                                                                                            // | || [A.2.1] EX_AO2  ||
+        && (omni_sub_u64_checked(1U, 2U, &u_out) == OMNI_BITS_ROLLBACK) && (u_out == 42U)                            // | || [A.2.1] EX_SO   ||
+        && (omni_mul_u64_checked(OMNI_B_F64_, 2U, &u_out) == OMNI_BITS_ROLLBACK) && (u_out == 42U)                   // | || [A.2.1] EX_MO   ||
+        && (omni_div_ceil_u64(10U, 0U, &u_out) == OMNI_BITS_ROLLBACK) && (u_out == 42U)                              // | || [A.2.1] EX_D0   ||
+        && (omni_add_u64_checked(10U, 20U, &u_out) == OMNI_BITS_PROCEED) && (u_out == 30U)                           // | || [A.2.1] EX_AOK  ||
+        && (omni_sub_u64_checked(30U, 12U, &u_out) == OMNI_BITS_PROCEED) && (u_out == 18U)                           // | || [A.2.1] EX_SOK  ||
+        && (omni_mul_u64_checked(70000U, 70000U, &u_out) == OMNI_BITS_PROCEED)                                       // | || [A.2.1] EX_MOK1 ||
+        && (u_out == ((uint64_t)70000U * (uint64_t)70000U))                                                          // | || [A.2.1] EX_MOK2 ||
+        && (omni_div_ceil_u64(OMNI_B_F64_, OMNI_B_F64_, &u_out) == OMNI_BITS_PROCEED)                                // | || [A.2.1] EX_DOK1 ||
+        && (u_out == 1U)                                                                                             // | || [A.2.1] EX_DOK2 ||
+        && (omni_add_u64_sat(OMNI_B_F64_, 9U) == OMNI_B_F64_) && (omni_sub_u64_sat(3U, 9U) == 0U)                    // | || [A.2.1] EX_SAT  ||
+        && (omni_add_size_checked(OMNI_B_SIZE_MAX_, 1U, &s_out) == OMNI_BITS_ROLLBACK)                               // | || [A.2.1] EX_ASZ1 ||
+        && (s_out == 42U)                                                                                            // | || [A.2.1] EX_ASZ2 ||
+        && (omni_mul_size_checked(OMNI_B_SIZE_MAX_, 2U, &s_out) == OMNI_BITS_ROLLBACK)                               // | || [A.2.1] EX_MSZ1 ||
+        && (s_out == 42U)                                                                                            // | || [A.2.1] EX_MSZ2 ||
+        && (omni_align_up_u64(pa_4g, 4096U, &u_out) == OMNI_BITS_PROCEED) && (u_out == pa_exp)                       // | || [A.2.1] EX_AU6  ||
+        && omni_is_aligned_u64(pa_exp, 4096U)                                                                        // | || [A.2.1] EX_AD61 ||
+        && (omni_align_down_u64(pa_4g, 4096U) == (pa_exp - 4096U));                                                  // | || [A.2.1] EX_AD62 ||
+  }                                                                                                                  // | || [A.2.1] EXT_CLS ||
   sink_ok = (guard_cfg.version_tag == seed.version_tag)                                                              // | || [A.2.1] SNK_1   ||
       && (guard_cfg.max_align_pow2 == seed.max_align_pow2)                                                           // | || [A.2.1] SNK_2   ||
       && (guard_cfg.mode_mask == seed.mode_mask) && (guard_src == OMNI_BITS_SRC_DATA);                               // | || [A.2.1] SNK_3   ||

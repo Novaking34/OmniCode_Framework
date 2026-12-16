@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -157,6 +157,14 @@ extern "C" {                                                                    
 #define OMNI_SCAN_VAULT_DOT_CH '.'                                                                                   // | || [PIN] CH_DOT    ||
 /** @brief Structural ASCII delimiter pin for BLOCK/ROOM trailing colon (':' = 0x3A). */                             // | || [O.3.1] DOC_COL ||
 #define OMNI_SCAN_VAULT_COLON_CH ':'                                                                                 // | || [PIN] CH_COLON  ||
+/** @brief Structural ASCII delimiter pin for TOML inline array comma (',' = 0x2C). */                               // | || [O.3.1] DOC_CMA ||
+#define OMNI_SCAN_VAULT_COMMA_CH ','                                                                                 // | || [PIN] CH_COMMA  ||
+/** @brief Minimum byte length (5) for a TOML [[array_of_tables]] header ("[[x]]"). */                               // | || [O.3.1] DOC_AT5 ||
+#define OMNI_SCAN_VAULT_ARR_TBL_MIN_LEN OMNI_U_CONST(5)                                                              // | || [PIN] ARR_MIN5  ||
+/** @brief Byte thickness (2) of double-bracket "[[" / "]]" TOML array-of-tables framing. */                         // | || [O.3.1] DOC_DB2 ||
+#define OMNI_SCAN_VAULT_DBL_BRK_LEN OMNI_U_CONST(2)                                                                  // | || [PIN] DBL_BRK2  ||
+/** @brief Byte length (3) of TOML multiline basic-string delimiter ("\"\"\""). */                                   // | || [O.3.1] DOC_TQ3 ||
+#define OMNI_SCAN_VAULT_TRIPLE_Q_LEN OMNI_U_CONST(3)                                                                 // | || [PIN] TRPQ_3    ||
 /** @brief Leaf 2 mode bit 0 (0x01): quote-aware TOML stripping & unquoting enabled. */                              // | || [O.3.1] DOC_M0  ||
 #define OMNI_SCAN_VAULT_MODE_TOML_UNQUOTE OMNI_U_CONST(0x01)                                                         // | || [PIN] MODE_TOML ||
 /** @brief Leaf 2 mode bit 1 (0x02): strict 143/140/100 wall & pillar collision enabled. */                          // | || [O.3.1] DOC_M1  ||
@@ -442,6 +450,112 @@ omni_unquote_toml(omni_slice_t v, omni_slice_t *out) OMNI_NOEXCEPT {            
   *out = omni_slice_sub(t, 1U, t.len - 1U);                                                                          // | || [B.1.1] UNQ_OUT ||
   return true;                                                                                                       // | || [B.1.1] UNQ_OK  ||
 }                                                                                                                    // | || [B.1.1] END_UNQ ||
+/** @brief Classify & extract trimmed table name from a TOML [[array_of_tables]] header line. */                     // | || [B.1.1] DOC_ATH ||
+OMNI_NODISCARD static inline bool omni_vault_parse_array_table_header(                                               // | || [B.1.1] FN_ATH1 ||
+    omni_slice_t line, omni_slice_t *out_name) OMNI_NOEXCEPT {                                                       // | || [B.1.1] FN_ATH2 ||
+  const size_t db = (size_t)OMNI_SCAN_VAULT_DBL_BRK_LEN;                                                             // | || [B.1.1] ATH_DB  ||
+  omni_slice_t t;                                                                                                    // | || [B.1.1] ATH_T   ||
+  omni_slice_t inner;                                                                                                // | || [B.1.1] ATH_IN  ||
+  size_t i = 0U;                                                                                                     // | || [B.1.1] ATH_I   ||
+  if (out_name == OMNI_NULL) { return false; }                                                                       // | || [B.1.1] ATH_NUL ||
+  t = omni_strip_toml_comment(line);                                                                                 // | || [B.1.1] ATH_STR ||
+  if ((t.ptr == OMNI_NULL) || (t.len < (size_t)OMNI_SCAN_VAULT_ARR_TBL_MIN_LEN)                                      // | || [B.1.1] ATH_CK1 ||
+      || (t.ptr[0] != OMNI_SCAN_VAULT_LBRACK_CH) || (t.ptr[1] != OMNI_SCAN_VAULT_LBRACK_CH)                          // | || [B.1.1] ATH_CK2 ||
+      || (t.ptr[t.len - db] != OMNI_SCAN_VAULT_RBRACK_CH)                                                            // | || [B.1.1] ATH_CK3 ||
+      || (t.ptr[t.len - 1U] != OMNI_SCAN_VAULT_RBRACK_CH)) {                                                         // | || [B.1.1] ATH_CK4 ||
+    return false;                                                                                                    // | || [B.1.1] ATH_F1  ||
+  }                                                                                                                  // | || [B.1.1] ATH_E1  ||
+  inner = omni_slice_trim(omni_slice_sub(t, db, t.len - db));                                                        // | || [B.1.1] ATH_SUB ||
+  if (omni_slice_is_empty(inner)) { return false; }                                                                  // | || [B.1.1] ATH_EMP ||
+  for (i = 0U; i < inner.len; ++i) {                                                                                 // | || [B.1.1] ATH_LP  ||
+    if ((inner.ptr[i] == OMNI_SCAN_VAULT_LBRACK_CH)                                                                  // | || [B.1.1] ATH_B1  ||
+        || (inner.ptr[i] == OMNI_SCAN_VAULT_RBRACK_CH)) {                                                            // | || [B.1.1] ATH_B2  ||
+      return false;                                                                                                  // | || [B.1.1] ATH_F2  ||
+    }                                                                                                                // | || [B.1.1] ATH_E2  ||
+  }                                                                                                                  // | || [B.1.1] ATH_ELP ||
+  *out_name = inner;                                                                                                 // | || [B.1.1] ATH_WR  ||
+  return true;                                                                                                     // ==| || [B.1.1] ATH_OK  ||
+}                                                                                                                    // | || [B.1.1] END_ATH ||
+/** @brief Quote- & escape-aware cursor stepping elements inside inline TOML [a, "b,c", d]. */                       // | || [B.1.1] DOC_IAE ||
+OMNI_NODISCARD static inline bool omni_vault_next_inline_array_elem(                                                 // | || [B.1.1] FN_IAE1 ||
+    omni_slice_t arr_body, size_t *cursor, omni_slice_t *out_elem) OMNI_NOEXCEPT {                                   // | || [B.1.1] FN_IAE2 ||
+  size_t lo = 0U;                                                                                                    // | || [B.1.1] IAE_LO  ||
+  size_t hi = arr_body.len;                                                                                          // | || [B.1.1] IAE_HI  ||
+  size_t pos;                                                                                                        // | || [B.1.1] IAE_POS ||
+  size_t i;                                                                                                          // | || [B.1.1] IAE_I   ||
+  bool in_q = false;                                                                                                 // | || [B.1.1] IAE_INQ ||
+  bool esc = false;                                                                                                  // | || [B.1.1] IAE_ESC ||
+  omni_slice_t cand;                                                                                                 // | || [B.1.1] IAE_CND ||
+  if ((arr_body.ptr == OMNI_NULL) || (cursor == OMNI_NULL) || (out_elem == OMNI_NULL)) {                             // | || [B.1.1] IAE_NUL ||
+    return false;                                                                                                    // | || [B.1.1] IAE_F1  ||
+  }                                                                                                                  // | || [B.1.1] IAE_E1  ||
+  while ((lo < hi) && omni_is_space(arr_body.ptr[lo])) { lo += 1U; }                                                 // | || [B.1.1] IAE_TL  ||
+  while ((hi > lo) && omni_is_space(arr_body.ptr[hi - 1U])) { hi -= 1U; }                                            // | || [B.1.1] IAE_TR  ||
+  if ((lo < hi) && (arr_body.ptr[lo] == OMNI_SCAN_VAULT_LBRACK_CH)) {                                                // | || [B.1.1] IAE_LB  ||
+    if (((hi - lo) < (size_t)OMNI_SCAN_VAULT_MIN_ENCLOSED_LEN)                                                       // | || [B.1.1] IAE_RB1 ||
+        || (arr_body.ptr[hi - 1U] != OMNI_SCAN_VAULT_RBRACK_CH)) {                                                   // | || [B.1.1] IAE_RB2 ||
+      return false;                                                                                                  // | || [B.1.1] IAE_F2  ||
+    }                                                                                                                // | || [B.1.1] IAE_E2  ||
+    lo += 1U;                                                                                                        // | || [B.1.1] IAE_SKL ||
+    hi -= 1U;                                                                                                        // | || [B.1.1] IAE_SKR ||
+  }                                                                                                                  // | || [B.1.1] IAE_ELB ||
+  pos = (*cursor < lo) ? lo : *cursor;                                                                               // | || [B.1.1] IAE_ST  ||
+  while ((pos < hi) && omni_is_space(arr_body.ptr[pos])) { pos += 1U; }                                              // | || [B.1.1] IAE_SKW ||
+  if (pos >= hi) { return false; }                                                                                   // | || [B.1.1] IAE_END ||
+  for (i = pos; i < hi; ++i) {                                                                                       // | || [B.1.1] IAE_LP  ||
+    const char ch = arr_body.ptr[i];                                                                                 // | || [B.1.1] IAE_CH  ||
+    if (esc) { esc = false; continue; }                                                                              // | || [B.1.1] IAE_ES1 ||
+    if (in_q && (ch == OMNI_SCAN_VAULT_ESCAPE_CH)) { esc = true; continue; }                                         // | || [B.1.1] IAE_ES2 ||
+    if (ch == OMNI_SCAN_VAULT_QUOTE_CH) { in_q = !in_q; continue; }                                                  // | || [B.1.1] IAE_QT  ||
+    if (!in_q && (ch == OMNI_SCAN_VAULT_COMMA_CH)) { break; }                                                        // | || [B.1.1] IAE_BRK ||
+  }                                                                                                                  // | || [B.1.1] IAE_ELP ||
+  if (in_q) { return false; }                                                                                        // | || [B.1.1] IAE_UNQ ||
+  cand = omni_slice_trim(omni_slice_sub(arr_body, pos, i));                                                          // | || [B.1.1] IAE_SUB ||
+  if (omni_slice_is_empty(cand)) { return false; }                                                                   // | || [B.1.1] IAE_EMP ||
+  *cursor = (i < hi) ? (i + 1U) : hi;                                                                                // | || [B.1.1] IAE_ADV ||
+  *out_elem = cand;                                                                                                  // | || [B.1.1] IAE_WR  ||
+  return true;                                                                                                     // ==| || [B.1.1] IAE_OK  ||
+}                                                                                                                    // | || [B.1.1] END_IAE ||
+/** @brief Zero-heap TOML multiline basic-string (triple-quote) scanner advancing *cursor. */                        // | || [B.1.1] DOC_MLB ||
+OMNI_NODISCARD static inline bool omni_vault_scan_multiline_basic(                                                   // | || [B.1.1] FN_MLB1 ||
+    const char *buf, size_t len, size_t *cursor, omni_slice_t *out_body) OMNI_NOEXCEPT {                             // | || [B.1.1] FN_MLB2 ||
+  const size_t tq = (size_t)OMNI_SCAN_VAULT_TRIPLE_Q_LEN;                                                            // | || [B.1.1] MLB_TQ  ||
+  const size_t w2 = (size_t)OMNI_SCAN_VAULT_WIDE_WALL_BYTES;                                                         // | || [B.1.1] MLB_W2  ||
+  size_t pos;                                                                                                        // | || [B.1.1] MLB_POS ||
+  size_t start;                                                                                                      // | || [B.1.1] MLB_ST  ||
+  size_t i;                                                                                                          // | || [B.1.1] MLB_I   ||
+  if ((buf == OMNI_NULL) || (cursor == OMNI_NULL) || (out_body == OMNI_NULL)) { return false; }                      // | || [B.1.1] MLB_NUL ||
+  pos = *cursor;                                                                                                     // | || [B.1.1] MLB_LD  ||
+  if ((pos > len) || ((len - pos) < (tq + tq))                                                                       // | || [B.1.1] MLB_LEN ||
+      || (buf[pos] != OMNI_SCAN_VAULT_QUOTE_CH) || (buf[pos + 1U] != OMNI_SCAN_VAULT_QUOTE_CH)                       // | || [B.1.1] MLB_OP1 ||
+      || (buf[pos + w2] != OMNI_SCAN_VAULT_QUOTE_CH)) {                                                              // | || [B.1.1] MLB_OP2 ||
+    return false;                                                                                                    // | || [B.1.1] MLB_F1  ||
+  }                                                                                                                  // | || [B.1.1] MLB_E1  ||
+  start = pos + tq;                                                                                                  // | || [B.1.1] MLB_SK0 ||
+  if ((start < len) && (buf[start] == (char)OMNI_SCAN_ASCII_CR)                                                      // | || [B.1.1] MLB_CR1 ||
+      && ((start + 1U) < len) && (buf[start + 1U] == (char)OMNI_SCAN_ASCII_LF)) {                                    // | || [B.1.1] MLB_CR2 ||
+    start += w2;                                                                                                     // | || [B.1.1] MLB_SCR ||
+  } else if ((start < len) && (buf[start] == (char)OMNI_SCAN_ASCII_LF)) {                                            // | || [B.1.1] MLB_LF1 ||
+    start += 1U;                                                                                                     // | || [B.1.1] MLB_SLF ||
+  }                                                                                                                  // | || [B.1.1] MLB_ELN ||
+  for (i = start; i < len; ) {                                                                                       // | || [B.1.1] MLB_LP  ||
+    if (buf[i] == OMNI_SCAN_VAULT_ESCAPE_CH) {                                                                       // | || [B.1.1] MLB_ESC ||
+      if ((i + 1U) >= len) { return false; }                                                                         // | || [B.1.1] MLB_EF  ||
+      i += w2;                                                                                                       // | || [B.1.1] MLB_ADV ||
+      continue;                                                                                                      // | || [B.1.1] MLB_CT  ||
+    }                                                                                                                // | || [B.1.1] MLB_EES ||
+    if (((len - i) >= tq) && (buf[i] == OMNI_SCAN_VAULT_QUOTE_CH)                                                    // | || [B.1.1] MLB_CL1 ||
+        && (buf[i + 1U] == OMNI_SCAN_VAULT_QUOTE_CH)                                                                 // | || [B.1.1] MLB_CL2 ||
+        && (buf[i + w2] == OMNI_SCAN_VAULT_QUOTE_CH)) {                                                              // | || [B.1.1] MLB_CL3 ||
+      if (!omni_validate_ascii_span(buf + start, i - start)) { return false; }                                       // | || [B.1.1] MLB_ASC ||
+      *out_body = omni_slice_from_parts(buf + start, i - start);                                                     // | || [B.1.1] MLB_WR  ||
+      *cursor = i + tq;                                                                                              // | || [B.1.1] MLB_CUR ||
+      return true;                                                                                                   // | || [B.1.1] MLB_OK  ||
+    }                                                                                                                // | || [B.1.1] MLB_ECL ||
+    i += 1U;                                                                                                         // | || [B.1.1] MLB_INC ||
+  }                                                                                                                  // | || [B.1.1] MLB_ELP ||
+  return false;                                                                                                    // ==| || [B.1.1] MLB_NO  ||
+}                                                                                                                    // | || [B.1.1] END_MLB ||
 // || | ---[ B.1.2: Strict 143/140/100 Vault Wall Colliders, Room Check & 2-Pass Pipe Split (5) ]---------------------  | || [B.1.2] COLLIDE ||
 /** @brief Verify solid +===...===+ or pillar-split +===+===+ tablet border row invariants. */                       // | || [B.1.2] DOC_BDR ||
 OMNI_NODISCARD static inline enum omnicode_scan_status                                                               // | || [B.1.2] RET_BDR ||
@@ -1351,10 +1465,20 @@ omni_scan_vault_triad_gate(omni_slice_t line) OMNI_NOEXCEPT {                   
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status                                                         // | || [A.4.1] RET_EDG ||
 omni_scan_vault_edge_probe(void) OMNI_NOEXCEPT {                                                                     // | || [A.4.1] FN_EDG  ||
   const omnicode_scan_vault_cfg_t str_cfg = OMNI_SCAN_VAULT_FALLBACK_CFG;                                            // | || [A.4.1] E_STR   ||
-  const omnicode_scan_vault_cfg_t leg_cfg = {5U, 0x0FU, 0U, 1U, 5U};                                                 // | || [A.4.1] E_LEG   ||
-  const omnicode_scan_vault_cfg_t nrw_cfg = {5U, OMNI_SCAN_VAULT_NARROWED_MODE, 1U, 0U, 5U};                         // | || [A.4.1] E_NRW   ||
+  const omnicode_scan_vault_cfg_t leg_cfg = {                                                                        // | || [A.4.1] E_LEG1  ||
+      OMNI_SCAN_VAULT_INTERFACE_REV, OMNI_SCAN_VAULT_MODE_ALL, 0U, 1U, OMNI_SCAN_VAULT_MAX_BLOCK};                   // | || [A.4.1] E_LEG2  ||
+  const omnicode_scan_vault_cfg_t nrw_cfg = {                                                                        // | || [A.4.1] E_NRW1  ||
+      OMNI_SCAN_VAULT_INTERFACE_REV, OMNI_SCAN_VAULT_NARROWED_MODE, 1U, 0U,                                          // | || [A.4.1] E_NRW2  ||
+      OMNI_SCAN_VAULT_MAX_BLOCK};                                                                                    // | || [A.4.1] E_NRW3  ||
   const omni_slice_t shb = OMNI_SLICE_LIT("#!/bin/sh");                                                              // | || [A.4.1] E_SHB   ||
   const omni_slice_t bad_row = OMNI_SLICE_LIT("broken");                                                             // | || [A.4.1] E_BAD   ||
+  static const char ml_buf[] = "\"\"\"\nlineA\nlineB\"\"\"";                                                         // | || [A.4.1] E_MLB   ||
+  omni_slice_t t_nm = omni_slice_empty();                                                                            // | || [A.4.1] E_TNM   ||
+  omni_slice_t a_el = omni_slice_empty();                                                                            // | || [A.4.1] E_AEL   ||
+  omni_slice_t ml_out = omni_slice_empty();                                                                          // | || [A.4.1] E_MLO   ||
+  size_t a_cur = 0U;                                                                                                 // | || [A.4.1] E_ACR   ||
+  size_t m_cur = 0U;                                                                                                 // | || [A.4.1] E_MCR   ||
+  bool toml_ok = false;                                                                                              // | || [A.4.1] E_TOK   ||
   const omnicode_scan_vault_source_t d_src = OMNI_SCAN_VAULT_SRC_DATA;                                               // | || [A.4.1] E_DSRC  ||
   omnicode_scan_vault_cfg_t *n_cfg = (omnicode_scan_vault_cfg_t *)OMNI_NULL;                                         // | || [A.4.1] E_NCF   ||
   omnicode_scan_vault_source_t *n_src = (omnicode_scan_vault_source_t *)OMNI_NULL;                                   // | || [A.4.1] E_NSR   ||
@@ -1406,7 +1530,18 @@ omni_scan_vault_edge_probe(void) OMNI_NOEXCEPT {                                
       && (omni_scan_vault_row_gate_core_(bad_row, true) == (int)OMNI_SCAN_VAULT_ROLLBACK)                            // | || [A.4.1] GT_7    ||
       && (omni_scan_vault_row_gate_core_(shb, true) == (int)OMNI_SCAN_VAULT_HALT)                                    // | || [A.4.1] GT_8    ||
       && (omni_scan_vault_row_gate_core_(s143, false) == (int)OMNI_SCAN_VAULT_HALT);                                 // | || [A.4.1] GT_9    ||
-  return OMNI_CATCH_OR(ev_ok && gt_ok, OMNI_SCAN_VAULT_PROCEED, OMNI_SCAN_VAULT_ROLLBACK);                         // ==| || [A.4.1] EDG_RET ||
+  toml_ok = omni_vault_parse_array_table_header(OMNI_SLICE_LIT(" [[scan_leaves]] # ok"), &t_nm)                      // | || [A.4.1] TM_1    ||
+      && OMNI_SLICE_EQ_LIT(t_nm, "scan_leaves")                                                                      // | || [A.4.1] TM_2    ||
+      && !omni_vault_parse_array_table_header(OMNI_SLICE_LIT("[schema]"), &t_nm)                                     // | || [A.4.1] TM_3    ||
+      && omni_vault_next_inline_array_elem(OMNI_SLICE_LIT("[\"a,b\", 42]"), &a_cur, &a_el)                           // | || [A.4.1] TM_4    ||
+      && OMNI_SLICE_EQ_LIT(a_el, "\"a,b\"")                                                                          // | || [A.4.1] TM_5    ||
+      && omni_vault_next_inline_array_elem(OMNI_SLICE_LIT("[\"a,b\", 42]"), &a_cur, &a_el)                           // | || [A.4.1] TM_6    ||
+      && OMNI_SLICE_EQ_LIT(a_el, "42")                                                                               // | || [A.4.1] TM_7    ||
+      && !omni_vault_next_inline_array_elem(OMNI_SLICE_LIT("[\"a,b\", 42]"), &a_cur, &a_el)                          // | || [A.4.1] TM_8    ||
+      && omni_vault_scan_multiline_basic(ml_buf, sizeof(ml_buf) - 1U, &m_cur, &ml_out)                               // | || [A.4.1] TM_9    ||
+      && OMNI_SLICE_EQ_LIT(ml_out, "lineA\nlineB") && (m_cur == (sizeof(ml_buf) - 1U));                              // | || [A.4.1] TM_10   ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.4.1] EDG_R1  ||
+      ev_ok && gt_ok && toml_ok, OMNI_SCAN_VAULT_PROCEED, OMNI_SCAN_VAULT_ROLLBACK);                               // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||

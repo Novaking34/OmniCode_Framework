@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-28                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -44,7 +44,7 @@
 // || | @envelope      -13..0..+13 (27=3^3) | 54 tokens | Opt4 -8 cap48 / -7 bus | MODE=0x08..0x0F | BATON=0x01         | || [EXT] ENVELOPE  ||
 // || | @tags          domain:registers subsystem:types subsystems:3 class:c_header floor:3 leaf:0                      | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: prelude.h (0xFF), codes.h (0x01), trit.h (0x07) | out: registers/{bank,table,registers}.h    | || [M.6] WIRING    ||
+// || | @seams         in: prelude.h (0xFF), cells.h (0x04), codes.h (0x01), trit.h (0x0F) | out: bank/table/registers  | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
 // || |                2. Zero libc & zero scan/ dep; dogfoods prelude.h (width/order/bytes/bits) & trit.h cleanly.     | || [M.6] INVAR 2   ||
 // || |                3. 27 signed tribble slots == 3^3; 54 Pronoun+Alias tokens; Z0 unbacked; Opt4 -8 cap48/-7 bus.   | || [M.6] INVAR 3   ||
@@ -81,7 +81,7 @@
 // || +---[ O.0: Opening Index & Floor 3 Leaf 0 Register Types Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 ]--+ || [REQ] O.0 INDEX ||
 // || | - [class]  c_header                     : Freestanding C99..C23 + C++11..23 + ASM Floor 3 Leaf 0 types leaf.    | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
-// || | - [O.2]    Floor 0/2A/2C Intake & C++   : Includes prelude.h (0xFF), codes.h (0x01), trit.h (0x07) & extern "C".| || [O.0] ITEM_2    ||
+// || | - [O.2]    Floor 0/1/2A/2C Intake       : Includes prelude (0xFF), cells (0x04), codes (0x01), trit (0x0F) C++. | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 27-slot 208B/256B geometry, Opt4 -8/-7, modes, PODs & probes.  | || [O.0] ITEM_3    ||
 // || | - [O.4]    Policy Seam, Clamps & PODs   : Config seam, 7 clamped valves, 54-token enums & 8B/20B Twin-Rail PODs.| || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience pocket/ABI model + verified class=c_header posture.     | || [O.0] ITEM_5    ||
@@ -94,11 +94,12 @@
 #ifndef OMNICODE_TRACK0_BEDROCK_REGISTERS_TYPES_H                                                                    // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACK0_BEDROCK_REGISTERS_TYPES_H                                                                  // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
-// || +---[ O.2: Floor 0 Prelude, Floor 2A Codes, Floor 2C Trit Intake & Extern-C Baton | Z=0 FIREWALL ]----------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Pulls prelude.h (0xFF), codes.h (0x01), trit.h (0x07) & opens extern "C" under !__ASSEMBLER__.      | || [O.2] DOC_WHAT  ||
-// || | DOC: WHY  - Enforces strict downward DAG (Floor 3 Leaf 0 -> Floors 0/2A/2C, zero scan/) keeping GAS .S pure.    | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Includes all three upstream headers before !__ASSEMBLER__ so ASM inherits OMNI_U_CONST & Tribble3.  | || [O.2] DOC_HOW   ||
+// || +---[ O.2: Floor 0/1/2A/2C Intake (Prelude, Cells, Codes, Trit) & Extern-C Baton | Z=0 FIREWALL ]-----------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Pulls prelude (0xFF), cells (0x04), codes (0x01), trit (0x0F) & opens extern "C" under !__ASSEMBLER.| || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Enforces strict downward DAG (Floor 3 -> Floors 0/1/2A/2C, zero scan/) keeping GAS .S pure.         | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Includes all four upstream headers before !__ASSEMBLER__ so ASM inherits 512B sector & Tribble3.    | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
+#include "bedrock/chassis/cells.h"                                                                                   // | || [O.2] CELLS     ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
 #include "bedrock/trit/trit.h"                                                                                       // | || [O.2] TRIT      ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
@@ -167,8 +168,23 @@ extern "C" {                                                                    
 #define OMNI_REGBANK_EXT_SIZE_BYTES OMNI_U_CONST(40)                                                                 // | || [PIN] EXT_40B   ||
 /** @brief Combined byte size of negative CSR + extension planes (104B). */                                          // | || [O.3.1] DOC_NGS ||
 #define OMNI_REGBANK_NEG_SIZE_BYTES OMNI_U_CONST(104)                                                                // | || [PIN] NEG_104B  ||
-/** @brief Standard disk/FaithNet sector boundary (512B) verifying half-sector fit. */                               // | || [O.3.1] DOC_SEC ||
-#define OMNI_SECTOR_SIZE_BYTES OMNI_U_CONST(512)                                                                     // | || [PIN] SEC_512B  ||
+/* OMNI_SECTOR_SIZE_BYTES (512B) is canonically owned by Floor 1 chassis/cells.h. */                                 // | || [O.3.1] SEC_FL1 ||
+/** @brief Full 13-bit positive execution slot mask covering +1..+13 (bit k = idx - 1, 0x1FFF). */                   // | || [O.3.1] DOC_EMK ||
+#define OMNI_REG_EXEC_MASK_ALL OMNI_U_CONST(0x1FFF)                                                                // ==| || [PIN] EXEC_1FFF ||
+/** @brief Callee-saved ABI frame/link slots (+1,+2,+3,+13: this/mine/ours/we = 0x1007). */                          // | || [O.3.1] DOC_CLM ||
+#define OMNI_REG_CALLEE_SAVED_MASK OMNI_U_CONST(0x1007)                                                            // ==| || [PIN] CL_1007   ||
+/** @brief Caller-saved ABI scratch/arg/state/flow slots (+4..+12: it..which = 0x0FF8). */                           // | || [O.3.1] DOC_CRM ||
+#define OMNI_REG_CALLER_SAVED_MASK OMNI_U_CONST(0x0FF8)                                                            // ==| || [PIN] CR_0FF8   ||
+/** @brief Count of callee-saved positive execution slots (+1,+2,+3,+13 = 4). */                                     // | || [O.3.1] DOC_CLC ||
+#define OMNI_REG_CALLEE_SAVED_COUNT OMNI_U_CONST(4)                                                                  // | || [PIN] CL_CNT=4  ||
+/** @brief Count of caller-saved positive execution slots (+4..+12 = 9). */                                          // | || [O.3.1] DOC_CRC2||
+#define OMNI_REG_CALLER_SAVED_COUNT OMNI_U_CONST(9)                                                                  // | || [PIN] CR_CNT=9  ||
+/** @brief Zero-page sector slice reserved for Floor 4B OMNI05LM boot handoff POD (64B). */                          // | || [O.3.1] DOC_ZPH ||
+#define OMNI_REG_ZERO_PAGE_HANDOFF_BYTES OMNI_U_CONST(64)                                                            // | || [PIN] ZP_HND64  ||
+/** @brief Zero-page sector slice reserved for Floor 4A HalBusDescriptor POD (64B). */                               // | || [O.3.1] DOC_ZPB ||
+#define OMNI_REG_ZERO_PAGE_HAL_BUS_BYTES OMNI_U_CONST(64)                                                            // | || [PIN] ZP_BUS64  ||
+/** @brief Zero-page sector slice reserved for Floor 4A BodyCapabilities POD (128B). */                              // | || [O.3.1] DOC_ZPC ||
+#define OMNI_REG_ZERO_PAGE_BODY_CAPS_BYTES OMNI_U_CONST(128)                                                         // | || [PIN] ZP_CAP128 ||
 /** @brief Number of symmetric register polarity planes (center, +exec, -csr, -ext). */                              // | || [O.3.1] DOC_PLC ||
 #define OMNI_REG_PLANE_COUNT OMNI_U_CONST(4)                                                                         // | || [PIN] PLANES=4  ||
 /** @brief Option 4 fixed signed slot index for HalBusDescriptor SRAM pointer (@-7 them/bus). */                     // | || [O.3.1] DOC_OB7 ||
@@ -249,8 +265,8 @@ extern "C" {                                                                    
 #define OMNI_REG_TYPES_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(0xFF)                                                      // | || [PIN] UP_PRE_FF ||
 /** @brief Required upstream Floor 2A Leaf 0 sentinels/codes.h baton bit (0x01). */                                  // | || [O.3.1] DOC_UP2 ||
 #define OMNI_REG_TYPES_UPSTREAM_CODES_BIT OMNI_U_CONST(0x01)                                                         // | || [PIN] UP_CDS_01 ||
-/** @brief Required upstream Floor 2C trit.h full 3-leaf active mask (0x07). */                                      // | || [O.3.1] DOC_UP3 ||
-#define OMNI_REG_TYPES_UPSTREAM_TRIT_MASK OMNI_U_CONST(0x07)                                                         // | || [PIN] UP_TRT_07 ||
+/** @brief Required upstream Floor 2C trit.h full 4-leaf active mask (0x0F). */                                      // | || [O.3.1] DOC_UP3 ||
+#define OMNI_REG_TYPES_UPSTREAM_TRIT_MASK OMNI_U_CONST(0x0F)                                                         // | || [PIN] UP_TRT_0F ||
 /** @brief Floor 3 Leaf 0 own DAG bit (0x01 = types.h). */                                                           // | || [O.3.1] DOC_LBT ||
 #define OMNI_REG_TYPES_LEAF_BIT OMNI_U_CONST(0x01)                                                                   // | || [PIN] LEAF_01   ||
 /** @brief Floor 3 Leaf 0 baton bit handed forward to bank.h, table.h & registers.h (0x01). */                       // | || [O.3.1] DOC_BTB ||
@@ -718,6 +734,21 @@ OMNI_NODISCARD static inline bool omni_reg_pair128_is_valid(                    
   }                                                                                                                  // | || [B.1.2] P12_EEX ||
   return ((int)hi_index == ((int)lo_index - 1));                                                                   // ==| || [B.1.2] P12_RNG ||
 }                                                                                                                    // | || [B.1.2] END_P12 ||
+/** @brief Return single-bit mask (1 << (index - 1)) for positive exec slot +1..+13, or 0. */                        // | || [B.1.2] DOC_EXB ||
+OMNI_NODISCARD static inline uint16_t omni_reg_exec_bit(int8_t index) OMNI_NOEXCEPT {                                // | || [B.1.2] FN_EXB  ||
+  if ((index < (int8_t)1) || (index > (int8_t)OMNI_REG_ADDR_MAX)) {                                                  // | || [B.1.2] EXB_BAD ||
+    return (uint16_t)0U;                                                                                             // | || [B.1.2] EXB_R0  ||
+  }                                                                                                                  // | || [B.1.2] EXB_EBD ||
+  return (uint16_t)((uint16_t)1U << (unsigned int)((int)index - 1));                                               // ==| || [B.1.2] EXB_RET ||
+}                                                                                                                    // | || [B.1.2] END_EXB ||
+/** @brief Return true iff slot is callee-saved ABI frame/link (+1,+2,+3,+13 = 0x1007). */                           // | || [B.1.2] DOC_CLV ||
+OMNI_NODISCARD static inline bool omni_reg_is_callee_saved(int8_t index) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_CLV  ||
+  return (omni_reg_exec_bit(index) & (uint16_t)OMNI_REG_CALLEE_SAVED_MASK) != (uint16_t)0U;                        // ==| || [B.1.2] CLV_RET ||
+}                                                                                                                    // | || [B.1.2] END_CLV ||
+/** @brief Return true iff slot is caller-saved ABI scratch/arg/state/flow (+4..+12 = 0x0FF8). */                    // | || [B.1.2] DOC_CRV ||
+OMNI_NODISCARD static inline bool omni_reg_is_caller_saved(int8_t index) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_CRV  ||
+  return (omni_reg_exec_bit(index) & (uint16_t)OMNI_REG_CALLER_SAVED_MASK) != (uint16_t)0U;                        // ==| || [B.1.2] CRV_RET ||
+}                                                                                                                    // | || [B.1.2] END_CRV ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Tribble Negation, Byte Span, Plane Decoder & Policy Gate | Z=0 POLICY ]---------------------+ || [B.2] POLICY    ||
 // || | DOC: WHAT - Implements tribble flip, Floor 0 byte compare, nospec plane IDs, t4_meet & Validate-Before-Write.   | || [B.2] DOC_WHAT  ||
@@ -743,9 +774,9 @@ static inline void omni_tribble_negate(                                         
   }                                                                                                                  // | || [B.2.1] TN_ELP  ||
   out[(size_t)OMNI_REG_TRIBBLE_LEN] = '\0';                                                                        // ==| || [B.2.1] TN_END  ||
 }                                                                                                                    // | || [B.2.1] END_TNG ||
-/** @brief Return true iff char ch is a valid balanced-ternary tribble glyph ('-', '0', '+'). */                     // | || [B.2.1] DOC_TCV ||
+/** @brief Return true iff char ch is a valid balanced-ternary tribble glyph via trit/codec.h. */                    // | || [B.2.1] DOC_TCV ||
 OMNI_NODISCARD static inline bool omni_tribble_char_is_valid(char ch) OMNI_NOEXCEPT {                                // | || [B.2.1] FN_TCV  ||
-  return (ch == '-') || (ch == '0') || (ch == '+');                                                                // ==| || [B.2.1] TCV_RET ||
+  return omni_trit_glyph_is_valid(ch);                                                                             // ==| || [B.2.1] TCV_RET ||
 }                                                                                                                    // | || [B.2.1] END_TCV ||
 /** @brief Return true iff tri points to three valid balanced-ternary glyphs ('-', '0', '+'). */                     // | || [B.2.1] DOC_TIV ||
 OMNI_NODISCARD static inline bool omni_tribble_is_valid(                                                             // | || [B.2.1] FN_TIV1 ||
@@ -762,54 +793,33 @@ OMNI_NODISCARD static inline bool omni_tribble_is_valid(                        
   }                                                                                                                  // | || [B.2.1] TIV_ELP ||
   return true;                                                                                                     // ==| || [B.2.1] TIV_OK  ||
 }                                                                                                                    // | || [B.2.1] END_TIV ||
-/** @brief Decode 3-trit balanced tribble (9*t0 + 3*t1 + t2) into signed index [-13..+13]. */                        // | || [B.2.1] DOC_TDC ||
+/** @brief Decode 3-trit balanced tribble into signed index [-13..+13] via trit/codec.h. */                          // | || [B.2.1] DOC_TDC ||
 OMNI_NODISCARD static inline bool omni_tribble_decode_index(                                                         // | || [B.2.1] FN_TDC1 ||
     const char tri[OMNI_REG_TRIBBLE_LEN], int8_t *OMNI_RESTRICT out_index                                            // | || [B.2.1] FN_TDC2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_TDC3 ||
-  int acc = 0;                                                                                                       // | || [B.2.1] TDC_ACC ||
-  size_t i;                                                                                                          // | || [B.2.1] TDC_I   ||
-  if ((tri == OMNI_NULL) || (out_index == OMNI_NULL) || !omni_tribble_is_valid(tri)) {                               // | || [B.2.1] TDC_NUL ||
+  int8_t dec = (int8_t)0;                                                                                            // | || [B.2.1] TDC_DEC ||
+  if ((tri == OMNI_NULL) || (out_index == OMNI_NULL)) {                                                              // | || [B.2.1] TDC_NUL ||
     return false;                                                                                                    // | || [B.2.1] TDC_RF  ||
   }                                                                                                                  // | || [B.2.1] TDC_ENL ||
-  for (i = 0U; i < (size_t)OMNI_REG_TRIBBLE_LEN; ++i) {                                                              // | || [B.2.1] TDC_LP  ||
-    const int d = (tri[i] == '+') ? 1 : ((tri[i] == '-') ? (-1) : 0);                                                // | || [B.2.1] TDC_DG  ||
-    acc = (acc * OMNI_REG_TRIBBLE_RADIX_MID) + d;                                                                    // | || [B.2.1] TDC_HR  ||
-  }                                                                                                                  // | || [B.2.1] TDC_ELP ||
-  *out_index = (int8_t)acc;                                                                                          // | || [B.2.1] TDC_WR  ||
+  if (omni_tribble3_from_glyphs(tri, &dec) != OMNI_TRIT_OK) {                                                        // | || [B.2.1] TDC_DLG ||
+    return false;                                                                                                    // | || [B.2.1] TDC_BAD ||
+  }                                                                                                                  // | || [B.2.1] TDC_EDG ||
+  *out_index = dec;                                                                                                  // | || [B.2.1] TDC_WR  ||
   return true;                                                                                                     // ==| || [B.2.1] TDC_OK  ||
 }                                                                                                                    // | || [B.2.1] END_TDC ||
-/** @brief Encode signed register index [-13..+13] into NUL-terminated balanced tribble out[4]. */                   // | || [B.2.1] DOC_TEN ||
+/** @brief Encode signed index [-13..+13] into NUL-terminated out[4] via trit/codec.h. */                            // | || [B.2.1] DOC_TEN ||
 OMNI_NODISCARD static inline bool omni_tribble_encode_index(                                                         // | || [B.2.1] FN_TEN1 ||
     int8_t index, char out[OMNI_REG_TRIBBLE_BUF_BYTES]                                                               // | || [B.2.1] FN_TEN2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_TEN3 ||
-  int val;                                                                                                           // | || [B.2.1] TEN_V   ||
-  size_t k;                                                                                                          // | || [B.2.1] TEN_K   ||
   if ((out == OMNI_NULL) || !omni_reg_index_is_valid(index)) {                                                       // | || [B.2.1] TEN_NUL ||
     return false;                                                                                                    // | || [B.2.1] TEN_RF  ||
   }                                                                                                                  // | || [B.2.1] TEN_ENL ||
-  val = (int)index;                                                                                                  // | || [B.2.1] TEN_SV  ||
-  for (k = 0U; k < (size_t)OMNI_REG_TRIBBLE_LEN; ++k) {                                                              // | || [B.2.1] TEN_LP  ||
-    int rem = val % OMNI_REG_TRIBBLE_RADIX_MID;                                                                      // | || [B.2.1] TEN_RM  ||
-    const size_t pos = ((size_t)OMNI_REG_TRIBBLE_LEN - 1U) - k;                                                      // | || [B.2.1] TEN_PS  ||
-    val /= OMNI_REG_TRIBBLE_RADIX_MID;                                                                               // | || [B.2.1] TEN_DV  ||
-    if (rem > 1) {                                                                                                   // | || [B.2.1] TEN_HI  ||
-      rem -= OMNI_REG_TRIBBLE_RADIX_MID;                                                                             // | || [B.2.1] TEN_HS  ||
-      val += 1;                                                                                                      // | || [B.2.1] TEN_HC  ||
-    } else if (rem < (-1)) {                                                                                         // | || [B.2.1] TEN_LO  ||
-      rem += OMNI_REG_TRIBBLE_RADIX_MID;                                                                             // | || [B.2.1] TEN_LA  ||
-      val -= 1;                                                                                                      // | || [B.2.1] TEN_LC  ||
-    }                                                                                                                // | || [B.2.1] TEN_EB  ||
-    out[pos] = (rem > 0) ? '+' : ((rem < 0) ? '-' : '0');                                                            // | || [B.2.1] TEN_CH  ||
-  }                                                                                                                  // | || [B.2.1] TEN_ELP ||
+  if (omni_tribble3_to_glyphs(index, out) != OMNI_TRIT_OK) {                                                         // | || [B.2.1] TEN_DLG ||
+    return false;                                                                                                    // | || [B.2.1] TEN_BAD ||
+  }                                                                                                                  // | || [B.2.1] TEN_EDG ||
   out[(size_t)OMNI_REG_TRIBBLE_LEN] = '\0';                                                                          // | || [B.2.1] TEN_Z   ||
   return true;                                                                                                     // ==| || [B.2.1] TEN_OK  ||
 }                                                                                                                    // | || [B.2.1] END_TEN ||
-/** @brief Compare two fixed char spans of length n via Floor 0 prelude/bytes.h cleanly. */                          // | || [B.2.1] DOC_BEQ ||
-OMNI_NODISCARD static inline bool omni_reg_bytes_eq(                                                                 // | || [B.2.1] FN_BEQ1 ||
-    const char *a, const char *b, size_t n                                                                           // | || [B.2.1] FN_BEQ2 ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_BEQ3 ||
-  return omni_span_bytes_eq(a, b, n);                                                                              // ==| || [B.2.1] BEQ_RET ||
-}                                                                                                                    // | || [B.2.1] END_BEQ ||
 /** @brief Return canonical ASCII plane identifier string via Floor 0 omni_index_nospec, or NULL. */                 // | || [B.2.1] DOC_PAI ||
 OMNI_NODISCARD static inline const char *omni_reg_plane_as_id(uint8_t plane) OMNI_NOEXCEPT {                         // | || [B.2.1] FN_PAI  ||
   static const char *const k_plane_ids[OMNI_REG_PLANE_COUNT] = {                                                     // | || [B.2.1] PAI_TB  ||
@@ -821,44 +831,37 @@ OMNI_NODISCARD static inline const char *omni_reg_plane_as_id(uint8_t plane) OMN
   safe_idx = omni_index_nospec((size_t)plane, (size_t)OMNI_REG_PLANE_COUNT);                                         // | || [B.2.1] PAI_NSP ||
   return k_plane_ids[safe_idx];                                                                                    // ==| || [B.2.1] PAI_RET ||
 }                                                                                                                    // | || [B.2.1] END_PAI ||
-/** @brief Parse trimmed ASCII byte span into omnicode_reg_plane enum without scan/ headers. */                      // | || [B.2.1] DOC_PID ||
+/** @brief Parse trimmed ASCII byte span into omnicode_reg_plane via Floor 0 prelude/bytes.h. */                     // | || [B.2.1] DOC_PID ||
 OMNI_NODISCARD static inline bool omni_parse_plane_id_bytes(                                                         // | || [B.2.1] FN_PID1 ||
     const char *ptr, size_t len, uint8_t *out                                                                        // | || [B.2.1] FN_PID2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_PID3 ||
   size_t start = 0U;                                                                                                 // | || [B.2.1] PID_ST  ||
-  size_t end = len;                                                                                                  // | || [B.2.1] PID_ED  ||
+  size_t end = 0U;                                                                                                   // | || [B.2.1] PID_ED  ||
   size_t trimmed = 0U;                                                                                               // | || [B.2.1] PID_TRM ||
   const char *s = (const char *)OMNI_NULL;                                                                           // | || [B.2.1] PID_S   ||
-  if ((ptr == OMNI_NULL) || (out == OMNI_NULL)) {                                                                    // | || [B.2.1] PID_NUL ||
+  if ((ptr == OMNI_NULL) || (out == OMNI_NULL)                                                                       // | || [B.2.1] PID_NL1 ||
+      || !omni_trim_ascii_ws_span(ptr, len, &start, &end)) {                                                         // | || [B.2.1] PID_NL2 ||
     return false;                                                                                                    // | || [B.2.1] PID_RF1 ||
   }                                                                                                                  // | || [B.2.1] PID_ENL ||
-  while ((start < end) && ((ptr[start] == ' ') || (ptr[start] == '\t')                                               // | || [B.2.1] PID_L1  ||
-                           || (ptr[start] == '\r') || (ptr[start] == '\n'))) {                                       // | || [B.2.1] PID_L2  ||
-    start += 1U;                                                                                                     // | || [B.2.1] PID_LI  ||
-  }                                                                                                                  // | || [B.2.1] PID_EL  ||
-  while ((end > start) && ((ptr[end - 1U] == ' ') || (ptr[end - 1U] == '\t')                                         // | || [B.2.1] PID_R1  ||
-                           || (ptr[end - 1U] == '\r') || (ptr[end - 1U] == '\n'))) {                                 // | || [B.2.1] PID_R2  ||
-    end -= 1U;                                                                                                       // | || [B.2.1] PID_RD  ||
-  }                                                                                                                  // | || [B.2.1] PID_ER  ||
   trimmed = end - start;                                                                                             // | || [B.2.1] PID_SL  ||
   s = ptr + start;                                                                                                   // | || [B.2.1] PID_SP  ||
   if ((trimmed == (size_t)OMNI_REG_PLANE_ID_CENTER_LEN)                                                              // | || [B.2.1] PID_C1  ||
-      && omni_reg_bytes_eq(s, "center_equilibrium", (size_t)OMNI_REG_PLANE_ID_CENTER_LEN)) {                         // | || [B.2.1] PID_C2  ||
+      && omni_span_bytes_eq(s, "center_equilibrium", (size_t)OMNI_REG_PLANE_ID_CENTER_LEN)) {                        // | || [B.2.1] PID_C2  ||
     *out = (uint8_t)OMNI_PLANE_CENTER_EQUILIBRIUM;                                                                   // | || [B.2.1] PID_SC  ||
     return true;                                                                                                     // | || [B.2.1] PID_RC  ||
   }                                                                                                                  // | || [B.2.1] PID_EC  ||
   if ((trimmed == (size_t)OMNI_REG_PLANE_ID_EXEC_LEN)                                                                // | || [B.2.1] PID_E1  ||
-      && omni_reg_bytes_eq(s, "exec_positive", (size_t)OMNI_REG_PLANE_ID_EXEC_LEN)) {                                // | || [B.2.1] PID_E2  ||
+      && omni_span_bytes_eq(s, "exec_positive", (size_t)OMNI_REG_PLANE_ID_EXEC_LEN)) {                               // | || [B.2.1] PID_E2  ||
     *out = (uint8_t)OMNI_PLANE_EXEC_POSITIVE;                                                                        // | || [B.2.1] PID_SE  ||
     return true;                                                                                                     // | || [B.2.1] PID_RE  ||
   }                                                                                                                  // | || [B.2.1] PID_EE  ||
   if ((trimmed == (size_t)OMNI_REG_PLANE_ID_CSR_LEN)                                                                 // | || [B.2.1] PID_S1  ||
-      && omni_reg_bytes_eq(s, "csr_negative", (size_t)OMNI_REG_PLANE_ID_CSR_LEN)) {                                  // | || [B.2.1] PID_S2  ||
+      && omni_span_bytes_eq(s, "csr_negative", (size_t)OMNI_REG_PLANE_ID_CSR_LEN)) {                                 // | || [B.2.1] PID_S2  ||
     *out = (uint8_t)OMNI_PLANE_CSR_NEGATIVE;                                                                         // | || [B.2.1] PID_SS  ||
     return true;                                                                                                     // | || [B.2.1] PID_RS  ||
   }                                                                                                                  // | || [B.2.1] PID_ES  ||
   if ((trimmed == (size_t)OMNI_REG_PLANE_ID_EXT_LEN)                                                                 // | || [B.2.1] PID_X1  ||
-      && omni_reg_bytes_eq(s, "ext_reserved", (size_t)OMNI_REG_PLANE_ID_EXT_LEN)) {                                  // | || [B.2.1] PID_X2  ||
+      && omni_span_bytes_eq(s, "ext_reserved", (size_t)OMNI_REG_PLANE_ID_EXT_LEN)) {                                 // | || [B.2.1] PID_X2  ||
     *out = (uint8_t)OMNI_PLANE_EXT_RESERVED;                                                                         // | || [B.2.1] PID_SX  ||
     return true;                                                                                                     // | || [B.2.1] PID_RX  ||
   }                                                                                                                  // | || [B.2.1] PID_EX  ||
@@ -1067,7 +1070,7 @@ omni_reg_types_protocol_status(const omnicode_reg_types_cfg_t *probe_cfg) OMNI_N
 // +======================================================================================================================+===================+
 // || +---[ A.0: Register Types 4x4 Bench (class=c_header | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----------------+ || [A.0] QA_INDEX  ||
 // || | - [class]  c_header : Floor 3 Leaf 0 freestanding 4x4 state-machine bench (27 slots, 54 tokens, Option 4).      | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   Always Pass  : 10 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over 0xFF/0x01/0x07.  | || [A.0] STEP_1    ||
+// || | - [A.1]    [VERIFY]   Always Pass  : 10 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass() over 0xFF/0x01/0x0F.  | || [A.0] STEP_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail   : Non-destructive fault inversion, Option 4, priv/subword & Null-Sink guard. | || [A.0] STEP_2    ||
 // || | - [A.3]    [TRIAD]    Live Gate    : 1 OMNI_TRIPWIRE + 1x triad_gate_core_ + legacy slot triad_gate().          | || [A.0] STEP_3    ||
 // || | - [A.4]    [EMERGE]   1-Layer Up   : edge_probe() over 4..128b lanes, t4_meet & DAR_MAP (0x0301..0x0306).       | || [A.0] STEP_4    ||
@@ -1079,7 +1082,7 @@ omni_reg_types_protocol_status(const omnicode_reg_types_cfg_t *probe_cfg) OMNI_N
 // || | DOC: WHAT - Pins Rev 5, 0x01 baton, 27==3^3, 54 Pronoun==Alias pairs, 208B/256B, Option 4 -8/-7 & 8B/20B PODs.  | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Stops register ABI drift, alias desync, Option 4 collision, or upstream skew before compile passes. | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - A.1.1 fires 10 OMNI_STATIC_ASSERT pins + O(1) sec1_always_pass(allow_injected_proceed).             | || [A.1] DOC_HOW   ||
-// || | T4_COND: +1:PROCEED all 10 pins & 0xFF/0x01/0x07 ok | 0:AWAIT -D inject | -1:ROLLBACK skew | NULL:HALT breach.  | || [A.1] T4_COND   ||
+// || | T4_COND: +1:PROCEED all 10 pins & 0xFF/0x01/0x0F ok | 0:AWAIT -D inject | -1:ROLLBACK skew | NULL:HALT breach.  | || [A.1] T4_COND   ||
 // || | ---[ A.1.1: Ten Compile-Time ABI Calipers & O(1) Section 1 Always-Pass Evaluator ]----------------------------- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA1_OP  ||
     (OMNI_REG_TYPES_INTERFACE_REV == OMNI_U_CONST(5))                                                                // | || [A.1.1] SA1_C1  ||
@@ -1090,7 +1093,7 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_CODES_BATON_BIT == OMNI_REG_TYPES_UPSTREAM_CODES_BIT)                                               // | || [A.1.1] SA1_C6  ||
         && (OMNI_TRIT_ACTIVE_MASK == OMNI_REG_TYPES_UPSTREAM_TRIT_MASK),                                             // | || [A.1.1] SA1_C7  ||
     reg_types_rev5_baton_upstream_pin,                                                                               // | || [A.1.1] SA1_NM  ||
-    "Floor 3 Leaf 0 must lock Rev 5, baton 0x01, prelude 0xFF, codes 0x01 and trit 0x07");                           // | || [A.1.1] SA1_MS  ||
+    "Floor 3 Leaf 0 must lock Rev 5, baton 0x01, prelude 0xFF, codes 0x01 and trit 0x0F");                           // | || [A.1.1] SA1_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA2_OP  ||
     (OMNI_REG_TYPES_MODE_ALL == OMNI_U_CONST(0x0F))                                                                  // | || [A.1.1] SA2_C1  ||
         && (OMNI_REG_TYPES_MODE_Z0_LOCK == OMNI_U_CONST(0x08))                                                       // | || [A.1.1] SA2_C2  ||
@@ -1113,9 +1116,15 @@ OMNI_STATIC_ASSERT(                                                             
              + OMNI_REGBANK_EXT_SIZE_BYTES)                                                                          // | || [A.1.1] SA4_C2B ||
             == OMNI_REGBANK_SIZE_BYTES)                                                                              // | || [A.1.1] SA4_C3  ||
         && (OMNI_REGBANK_SIZE_BYTES < OMNI_REG_ALIGNED_BANK_BYTES)                                                   // | || [A.1.1] SA4_C4  ||
-        && (OMNI_REG_ALIGNED_BANK_BYTES <= (OMNI_SECTOR_SIZE_BYTES / OMNI_U_CONST(2))),                              // | || [A.1.1] SA4_C5  ||
+        && (OMNI_REG_ALIGNED_BANK_BYTES <= (OMNI_SECTOR_SIZE_BYTES / OMNI_U_CONST(2)))                               // | || [A.1.1] SA4_C5  ||
+        && ((OMNI_REG_ALIGNED_BANK_BYTES + OMNI_REG_ZERO_PAGE_HANDOFF_BYTES                                          // | || [A.1.1] SA4_C6A ||
+             + OMNI_REG_ZERO_PAGE_HAL_BUS_BYTES + OMNI_REG_ZERO_PAGE_BODY_CAPS_BYTES)                                // | || [A.1.1] SA4_C6B ||
+            == OMNI_SECTOR_SIZE_BYTES)                                                                               // | || [A.1.1] SA4_C6C ||
+        && ((OMNI_REG_CALLEE_SAVED_MASK | OMNI_REG_CALLER_SAVED_MASK) == OMNI_REG_EXEC_MASK_ALL)                     // | || [A.1.1] SA4_C7  ||
+        && ((OMNI_REG_CALLEE_SAVED_MASK & OMNI_REG_CALLER_SAVED_MASK) == OMNI_U_CONST(0))                            // | || [A.1.1] SA4_C8  ||
+        && ((OMNI_REG_CALLEE_SAVED_COUNT + OMNI_REG_CALLER_SAVED_COUNT) == OMNI_REG_EXEC_COUNT),                     // | || [A.1.1] SA4_C9  ||
     reg_types_regbank_half_sector_pin,                                                                               // | || [A.1.1] SA4_NM  ||
-    "208B RegBank (104+64+40) must fit inside 256B aligned SRAM half of a 512B sector");                             // | || [A.1.1] SA4_MS  ||
+    "208B RegBank, 512B zero-page budget & 0x1007/0x0FF8 calling masks must align cleanly");                         // | || [A.1.1] SA4_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA5_OP  ||
     (OMNI_REG_OPTION4_BUS_SLOT == (-7)) && (OMNI_REG_OPTION4_RIGHTS_SLOT == (-8))                                    // | || [A.1.1] SA5_C1  ||
         && ((int)OMNI_REG_THEM == OMNI_REG_OPTION4_BUS_SLOT)                                                         // | || [A.1.1] SA5_C2  ||
@@ -1279,10 +1288,10 @@ omni_reg_types_sec2_never_fail(void) OMNI_NOEXCEPT {                            
       && (omni_reg_plane_polarity((uint8_t)OMNI_PLANE_CSR_NEGATIVE) == (int8_t)(-1))                                 // | || [A.2.1] G_PL2   ||
       && (omni_reg_plane_for_index(OMNI_REG_TYPES_OOB_POS14) == (uint8_t)OMNI_REG_PLANE_COUNT)                       // | || [A.2.1] G_PLO   ||
       && (pid_e != OMNI_NULL)                                                                                        // | || [A.2.1] G_PID1  ||
-      && omni_reg_bytes_eq(pid_e, "exec_positive", (size_t)OMNI_REG_PLANE_ID_EXEC_LEN)                               // | || [A.2.1] G_PID2  ||
+      && omni_span_bytes_eq(pid_e, "exec_positive", (size_t)OMNI_REG_PLANE_ID_EXEC_LEN)                              // | || [A.2.1] G_PID2  ||
       && (omni_reg_plane_as_id((uint8_t)OMNI_REG_PLANE_COUNT) == OMNI_NULL)                                          // | || [A.2.1] G_PID3  ||
-      && omni_reg_bytes_eq(flip, "0-+", (size_t)OMNI_REG_TRIBBLE_LEN)                                                // | || [A.2.1] G_TR1   ||
-      && omni_reg_bytes_eq(back, "0+-", (size_t)OMNI_REG_TRIBBLE_LEN)                                                // | || [A.2.1] G_TR2   ||
+      && omni_span_bytes_eq(flip, "0-+", (size_t)OMNI_REG_TRIBBLE_LEN)                                               // | || [A.2.1] G_TR1   ||
+      && omni_span_bytes_eq(back, "0+-", (size_t)OMNI_REG_TRIBBLE_LEN)                                               // | || [A.2.1] G_TR2   ||
       && omni_tribble_is_valid("0+-") && !omni_tribble_is_valid("00?")                                               // | || [A.2.1] G_TR3   ||
       && !omni_tribble_is_valid((const char *)OMNI_NULL)                                                             // | || [A.2.1] G_TR4   ||
       && !omni_tribble_encode_index(OMNI_REG_TYPES_OOB_POS14, flip)                                                  // | || [A.2.1] G_TR5   ||
@@ -1310,7 +1319,13 @@ omni_reg_types_sec2_never_fail(void) OMNI_NOEXCEPT {                            
       && omni_reg_pair128_is_valid((int8_t)OMNI_REG_IT, (int8_t)OMNI_REG_I)                                          // | || [A.2.1] G_P12A  ||
       && omni_reg_pair128_is_valid((int8_t)OMNI_REG_THAT, (int8_t)OMNI_REG_THEIRS)                                   // | || [A.2.1] G_P12B  ||
       && !omni_reg_pair128_is_valid((int8_t)OMNI_REG_WHOSE, (int8_t)OMNI_REG_ANY)                                    // | || [A.2.1] G_P12C  ||
-      && !omni_reg_pair128_is_valid((int8_t)OMNI_REG_NONE, (int8_t)OMNI_REG_THIS);                                   // | || [A.2.1] G_P12D  ||
+      && !omni_reg_pair128_is_valid((int8_t)OMNI_REG_NONE, (int8_t)OMNI_REG_THIS)                                    // | || [A.2.1] G_P12D  ||
+      && omni_reg_is_callee_saved((int8_t)OMNI_REG_THIS)                                                             // | || [A.2.1] G_CL1   ||
+      && omni_reg_is_callee_saved((int8_t)OMNI_REG_WE)                                                               // | || [A.2.1] G_CL13  ||
+      && omni_reg_is_caller_saved((int8_t)OMNI_REG_IT)                                                               // | || [A.2.1] G_CR4   ||
+      && !omni_reg_is_callee_saved((int8_t)OMNI_REG_IT)                                                              // | || [A.2.1] G_NCL4  ||
+      && !omni_reg_is_caller_saved((int8_t)OMNI_REG_NONE)                                                            // | || [A.2.1] G_NCR0  ||
+      && !omni_reg_is_callee_saved((int8_t)OMNI_REG_THAT);                                                           // | || [A.2.1] G_NCLN1 ||
   sw_ok = (omni_reg_apply_subword_write(                                                                             // | || [A.2.1] SW_1A   ||
                OMNI_REG_TYPES_PROBE_OLD_WORD, OMNI_REG_TYPES_PROBE_SUB_VAL,                                          // | || [A.2.1] SW_1B   ||
                (uint16_t)OMNI_DUAL_RAIL4_BITS, true, &sw_zup) == OMNI_REG_TYPES_PROCEED)                             // | || [A.2.1] SW_1C   ||
@@ -1520,7 +1535,7 @@ omni_reg_types_macro_from_ground(enum omnicode_reg_types_status s_ground) OMNI_N
   }                                                                                                                  // | || [A.5.1] MFG_EIF ||
   return omni_reg_types_si_to_cpi(s_ground);                                                                       // ==| || [A.5.1] MFG_RET ||
 }                                                                                                                    // | || [A.5.1] END_MFG ||
-/** @brief Internal live frontier gate covering Floor 0 (0xFF), codes (0x01) & trit (0x07). */                       // | || [A.5.1] DOC_UPR ||
+/** @brief Internal live frontier gate covering Floor 0 (0xFF), codes (0x01) & trit (0x0F). */                       // | || [A.5.1] DOC_UPR ||
 OMNI_NODISCARD static inline bool omni_reg_types_upstreams_ready_(void) OMNI_NOEXCEPT {                              // | || [A.5.1] FN_UPR  ||
   return ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                                       // | || [A.5.1] UPR_1   ||
       && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_REG_TYPES_UPSTREAM_PRELUDE_MASK)                      // | || [A.5.1] UPR_2   ||
@@ -1594,7 +1609,7 @@ omni_reg_types_audit_verdict(const omnicode_reg_types_cfg_t *cfg) OMNI_NOEXCEPT 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Register Types Execution & 20B Flight Card | Z=0 EXECUTION ]-------------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Synthesizes the 20B Flight Card, gates execute() through Block 4, and proves readiness via is_ready.| || [C.1] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures baton 0x01 passes only after 27 slots, 54 tokens, Option 4 & 0xFF/0x01/0x07 upstreams clear.| || [C.1] DOC_WHY   ||
+// || | DOC: WHY  - Ensures baton 0x01 passes only after 27 slots, 54 tokens, Option 4 & 0xFF/0x01/0x0F upstreams clear.| || [C.1] DOC_WHY   ||
 // || | DOC: HOW  - C.1.1 checks prelude+codes+trit live, runs sec1..sec4 strictly 1x & projects Macro CPI- clarity.    | || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||

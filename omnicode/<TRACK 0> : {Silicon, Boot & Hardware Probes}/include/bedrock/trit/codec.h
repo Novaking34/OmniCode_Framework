@@ -25,14 +25,14 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.4] OPEN      ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Balanced Ternary Silicon Substrate                                              | || [M.4] SYSTEM    ||
-// || | @role          Encode/Decode 8 Pack Modes, 3^0..3^26 Powers, Tribble3/Tryte5, DualRail2..64 & 8B/20B Cards      | || [M.4] ROLE      ||
+// || | @role          Encode/Decode 8 Packs, 3^0..3^26, FaithNet 6T, Glyphs, DualRail2..64 & 8B/20B Cards              | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 2C Leaf 1 Trit Codecs Foundation)       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
@@ -44,7 +44,7 @@
 // || | @envelope      Tryte5 [0..242] vs [243..255] | Tribble3 [0..26] | 3^0..3^26 | MODE=0x08..0x0F | BATON=0x02/0x03 | || [EXT] ENVELOPE  ||
 // || | @tags          domain:trit subsystem:codec subsystems:4 class:c_header floor:2 leaf:1                           | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: prelude.h (0xFF), codes.h (0x01), trit/types.h (0x01) | out: trit/{arith,trit}.h, codec.rs   | || [M.6] WIRING    ||
+// || | @seams         in: prelude.h (0xFF), codes.h (0x01), trit/types.h (0x01) | out: trit/{arith,cube,trit}.h        | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
 // || |                2. Out-of-band Tryte5 bytes >= 243 & 11=NULL lanes fail closed with ERR_PARITY/ERR_NULL.         | || [M.6] INVAR 2   ||
 // || |                3. Dogfoods bits.h, trit_lift.h, codes.h & types.h; zero libc, zero heap, C99..C++23 parity.     | || [M.6] INVAR 3   ||
@@ -164,6 +164,24 @@ extern "C" {                                                                    
 #define OMNI_TRIBBLE3_TRAP_U5 OMNI_U_CONST(31)                                                                       // | || [PIN] TRB_31    ||
 /** @brief Bit shift (27) isolating reserved top 5 pad lanes [31:27] of Word27. */                                   // | || [O.3.1] DOC_W2P ||
 #define OMNI_WORD27_PAD_SHIFT OMNI_U_CONST(27)                                                                       // | || [PIN] W27_SH27  ||
+/** @brief FaithNet binary byte bridge width (6 balanced trits per byte, 3^6 = 729 > 256). */                        // | || [O.3.1] DOC_FNT ||
+#define OMNI_TRIT_FAITHNET_BYTE_TRITS OMNI_U_CONST(6)                                                              // ==| || [PIN] FNET_6T   ||
+/** @brief FaithNet binary byte centering bias (+128: v = b - 128 in [-128..+127]). */                               // | || [O.3.1] DOC_FNB ||
+#define OMNI_TRIT_FAITHNET_BYTE_BIAS OMNI_U_CONST(128)                                                               // | || [PIN] FNET_128  ||
+/** @brief Maximum unsigned 8-bit byte value (255) for FaithNet 6-trit decode bounds. */                             // | || [O.3.1] DOC_B25 ||
+#define OMNI_TRIT_BYTE_MAX_U8 OMNI_U_CONST(255)                                                                      // | || [PIN] BYTE_255  ||
+/** @brief Exact ASCII glyph length of a 3-trit balanced Tribble3 token (3). */                                      // | || [O.3.1] DOC_G3L ||
+#define OMNI_TRIT_TRIBBLE3_GLYPH_LEN OMNI_U_CONST(3)                                                                 // | || [PIN] GLY_3     ||
+/** @brief Exact ASCII glyph length of a 5-trit balanced Tryte5 token (5). */                                        // | || [O.3.1] DOC_G5L ||
+#define OMNI_TRIT_TRYTE5_GLYPH_LEN OMNI_U_CONST(5)                                                                   // | || [PIN] GLY_5     ||
+/** @brief Canonical balanced ternary negative glyph character ('-'). */                                             // | || [O.3.1] DOC_GN  ||
+#define OMNI_TRIT_GLYPH_NEG '-'                                                                                      // | || [PIN] CH_NEG    ||
+/** @brief Canonical balanced ternary neutral zero glyph character ('0'). */                                         // | || [O.3.1] DOC_GZ  ||
+#define OMNI_TRIT_GLYPH_ZERO '0'                                                                                     // | || [PIN] CH_ZERO   ||
+/** @brief Canonical balanced ternary positive glyph character ('+'). */                                             // | || [O.3.1] DOC_GP  ||
+#define OMNI_TRIT_GLYPH_POS '+'                                                                                      // | || [PIN] CH_POS    ||
+/** @brief Canonical balanced ternary 11=NULL fault glyph character ('?'). */                                        // | || [O.3.1] DOC_GQ  ||
+#define OMNI_TRIT_GLYPH_NULL '?'                                                                                     // | || [PIN] CH_NULL   ||
 /** @brief Mode lane bit 0: all 8 byte-packing/unpacking codecs active (0x01). */                                    // | || [O.3.1] DOC_M0  ||
 #define OMNI_TRIT_CODEC_MODE_PACK8 OMNI_U_CONST(0x01)                                                                // | || [PIN] MODE_PK8  ||
 /** @brief Mode lane bit 1: dense Tryte5 & Tribble3 radix codecs active (0x02). */                                   // | || [O.3.1] DOC_M1  ||
@@ -284,6 +302,16 @@ enum omnicode_trit_codec_axioms {                                               
 #define OMNI_TRIT_CODEC_PROBE_LANE15 ((uint8_t)OMNI_U_CONST(15))                                                     // | || [PIN] LANE_15   ||
 /** @brief Dirty Word27 pad mask (1U << 27) verifying pad-lane rejection on decode. */                               // | || [O.3.2] DOC_WPD ||
 #define OMNI_TRIT_CODEC_PROBE_W27_DIRTY ((uint32_t)1U << OMNI_WORD27_PAD_SHIFT)                                      // | || [PIN] W27_DRT   ||
+/** @brief Sample FaithNet binary byte (0xA5) for 1B <-> 6-trit bridge verification. */                              // | || [O.3.2] DOC_FNB ||
+#define OMNI_TRIT_CODEC_PROBE_FNET_BYTE ((uint8_t)OMNI_U_CONST(0xA5))                                                // | || [PIN] FNET_A5   ||
+/** @brief Non-canonical balanced trit poison (+2 outside {-1,0,+1}) tripping ERR_NULL. */                           // | || [O.3.2] DOC_FNP ||
+#define OMNI_TRIT_CODEC_PROBE_FNET_BAD_TRIT ((int8_t)2)                                                              // | || [PIN] FNET_BAD2 ||
+/** @brief Sample invalid ASCII glyph ('X') verifying glyph decoder ERR_PARITY rejection. */                         // | || [O.3.2] DOC_GBD ||
+#define OMNI_TRIT_CODEC_PROBE_BAD_GLYPH 'X'                                                                          // | || [PIN] GLY_BADX  ||
+/** @brief Sample Tryte5 signed witness (-68 = offset 53 -> "-0+++") for glyph codec tests. */                       // | || [O.3.2] DOC_N68 ||
+#define OMNI_TRIT_CODEC_PROBE_T5_NEG68 ((int16_t)(-68))                                                              // | || [PIN] T5_NEG68  ||
+/** @brief Sample DualRail32 signed witness (-123,456,789,012,345) inside +-9.26e14. */                              // | || [O.3.2] DOC_D32 ||
+#define OMNI_TRIT_CODEC_PROBE_DR32_VAL (-123456789012345LL)                                                          // | || [PIN] DR32_VAL  ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Trit Codec Policy Clamps & 8B/20B Twin-Rail PODs | Z=0 FALLBACK ]-------------------------+ || [O.4] FALLBACK  ||
@@ -651,6 +679,163 @@ omni_tribble3_decode_i8(uint8_t u5, int8_t *out_val) OMNI_NOEXCEPT {            
   *out_val = (int8_t)((int)u5 - OMNI_TRIBBLE3_SIGNED_MAX);                                                           // | || [B.3.1] T3D_DEC ||
   return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.1] T3D_OK  ||
 }                                                                                                                    // | || [B.3.1] END_T3D ||
+// || | ---[ B.3.2: FaithNet 6-Trit Byte Bridge (1B <-> 6T, +128 Bias) & Balanced '-','0','+' Glyph Codecs ]----------  | || [B.3.2] FNETGLY ||
+/** @brief Encode arbitrary byte (0..255) into 6 LE balanced trits centered at +128 (FaithNet). */                   // | || [B.3.2] DOC_FNE ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_trit_encode_byte_faithnet(                               // | || [B.3.2] FN_FNE1 ||
+    uint8_t byte_val, int8_t out_trits[OMNI_TRIT_FAITHNET_BYTE_TRITS]                                                // | || [B.3.2] FN_FNE2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_FNE3 ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.2] FNE_R3  ||
+  const int r2 = (int)OMNI_TRIT_RADIX3_NEG_REM;                                                                      // | || [B.3.2] FNE_R2  ||
+  int v = (int)byte_val - (int)OMNI_TRIT_FAITHNET_BYTE_BIAS;                                                         // | || [B.3.2] FNE_V   ||
+  uint8_t k;                                                                                                         // | || [B.3.2] FNE_K   ||
+  if (out_trits == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                         // | || [B.3.2] FNE_NUL ||
+  for (k = 0U; k < (uint8_t)OMNI_TRIT_FAITHNET_BYTE_TRITS; ++k) {                                                    // | || [B.3.2] FNE_LP  ||
+    int rem = v % r3;                                                                                                // | || [B.3.2] FNE_MOD ||
+    v /= r3;                                                                                                         // | || [B.3.2] FNE_DIV ||
+    if (rem == r2) { rem = -1; v += 1; }                                                                             // | || [B.3.2] FNE_P2  ||
+    else if (rem == -r2) { rem = 1; v -= 1; }                                                                        // | || [B.3.2] FNE_N2  ||
+    out_trits[k] = (int8_t)rem;                                                                                      // | || [B.3.2] FNE_WR  ||
+  }                                                                                                                  // | || [B.3.2] FNE_ELP ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.2] FNE_OK  ||
+}                                                                                                                    // | || [B.3.2] END_FNE ||
+/** @brief Decode 6 LE balanced trits (FaithNet +128 bias) into byte [0..255] fail-closed. */                        // | || [B.3.2] DOC_FND ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_trit_decode_byte_faithnet(                               // | || [B.3.2] FN_FND1 ||
+    const int8_t trits[OMNI_TRIT_FAITHNET_BYTE_TRITS], uint8_t *out_byte                                             // | || [B.3.2] FN_FND2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_FND3 ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.2] FND_R3  ||
+  int acc = 0;                                                                                                       // | || [B.3.2] FND_ACC ||
+  int weight = 1;                                                                                                    // | || [B.3.2] FND_WGT ||
+  int shifted;                                                                                                       // | || [B.3.2] FND_SHF ||
+  uint8_t k;                                                                                                         // | || [B.3.2] FND_K   ||
+  if (out_byte == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                          // | || [B.3.2] FND_NUL ||
+  if (trits == OMNI_NULL) {                                                                                          // | || [B.3.2] FND_INL ||
+    *out_byte = (uint8_t)OMNI_SENTINEL_NULL;                                                                         // | || [B.3.2] FND_INZ ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.2] FND_INR ||
+  }                                                                                                                  // | || [B.3.2] FND_EIN ||
+  for (k = 0U; k < (uint8_t)OMNI_TRIT_FAITHNET_BYTE_TRITS; ++k) {                                                    // | || [B.3.2] FND_LP  ||
+    const int t = (int)trits[k];                                                                                     // | || [B.3.2] FND_T   ||
+    if ((t < -1) || (t > 1)) {                                                                                       // | || [B.3.2] FND_BAD ||
+      *out_byte = (uint8_t)OMNI_SENTINEL_NULL;                                                                       // | || [B.3.2] FND_BSN ||
+      return OMNI_TRIT_ERR_NULL;                                                                                     // | || [B.3.2] FND_BER ||
+    }                                                                                                                // | || [B.3.2] FND_EBD ||
+    acc += t * weight;                                                                                               // | || [B.3.2] FND_ADD ||
+    weight *= r3;                                                                                                    // | || [B.3.2] FND_W3  ||
+  }                                                                                                                  // | || [B.3.2] FND_ELP ||
+  shifted = acc + (int)OMNI_TRIT_FAITHNET_BYTE_BIAS;                                                                 // | || [B.3.2] FND_BIA ||
+  if ((shifted < 0) || (shifted > (int)OMNI_TRIT_BYTE_MAX_U8)) {                                                     // | || [B.3.2] FND_OVF ||
+    *out_byte = (uint8_t)OMNI_SENTINEL_NULL;                                                                         // | || [B.3.2] FND_OSN ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.2] FND_OER ||
+  }                                                                                                                  // | || [B.3.2] FND_EOV ||
+  *out_byte = (uint8_t)shifted;                                                                                      // | || [B.3.2] FND_WR  ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.2] FND_OK  ||
+}                                                                                                                    // | || [B.3.2] END_FND ||
+/** @brief Return true iff ASCII character is one of the 3 canonical trit glyphs ('-','0','+'). */                   // | || [B.3.2] DOC_GLV ||
+OMNI_NODISCARD static inline bool omni_trit_glyph_is_valid(char ch) OMNI_NOEXCEPT {                                  // | || [B.3.2] FN_GLV  ||
+  return (ch == OMNI_TRIT_GLYPH_NEG) || (ch == OMNI_TRIT_GLYPH_ZERO)                                                 // | || [B.3.2] GLV_1   ||
+      || (ch == OMNI_TRIT_GLYPH_POS);                                                                              // ==| || [B.3.2] GLV_2   ||
+}                                                                                                                    // | || [B.3.2] END_GLV ||
+/** @brief Map 2-bit T4 wire trit onto canonical ASCII glyph ('-', '0', '+', or '?'). */                             // | || [B.3.2] DOC_T2G ||
+OMNI_NODISCARD static inline char omni_trit_to_glyph(enum omnicode_t4_trit t) OMNI_NOEXCEPT {                        // | || [B.3.2] FN_T2G  ||
+  if (t == OMNI_T4_NEG1) { return OMNI_TRIT_GLYPH_NEG; }                                                             // | || [B.3.2] T2G_N   ||
+  if (t == OMNI_T4_ZERO) { return OMNI_TRIT_GLYPH_ZERO; }                                                            // | || [B.3.2] T2G_Z   ||
+  if (t == OMNI_T4_POS1) { return OMNI_TRIT_GLYPH_POS; }                                                             // | || [B.3.2] T2G_P   ||
+  return OMNI_TRIT_GLYPH_NULL;                                                                                     // ==| || [B.3.2] T2G_Q   ||
+}                                                                                                                    // | || [B.3.2] END_T2G ||
+/** @brief Parse canonical ASCII trit glyph ('-','0','+') into T4 wire trit fail-closed. */                          // | || [B.3.2] DOC_G2T ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_trit_from_glyph(                                         // | || [B.3.2] FN_G2T1 ||
+    char ch, enum omnicode_t4_trit *out                                                                              // | || [B.3.2] FN_G2T2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_G2T3 ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.2] G2T_NUL ||
+  if (ch == OMNI_TRIT_GLYPH_NEG) { *out = OMNI_T4_NEG1; return OMNI_TRIT_OK; }                                       // | || [B.3.2] G2T_N   ||
+  if (ch == OMNI_TRIT_GLYPH_ZERO) { *out = OMNI_T4_ZERO; return OMNI_TRIT_OK; }                                      // | || [B.3.2] G2T_Z   ||
+  if (ch == OMNI_TRIT_GLYPH_POS) { *out = OMNI_T4_POS1; return OMNI_TRIT_OK; }                                       // | || [B.3.2] G2T_P   ||
+  *out = OMNI_T4_NULL;                                                                                               // | || [B.3.2] G2T_BAD ||
+  return OMNI_TRIT_ERR_PARITY;                                                                                     // ==| || [B.3.2] G2T_ERR ||
+}                                                                                                                    // | || [B.3.2] END_G2T ||
+/** @brief Encode signed Tribble3 (-13..+13) into 3 MSB-first balanced glyphs ('-','0','+'). */                      // | || [B.3.2] DOC_3TG ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_tribble3_to_glyphs(                                      // | || [B.3.2] FN_3TG1 ||
+    int8_t val, char out_glyphs[OMNI_TRIT_TRIBBLE3_GLYPH_LEN]                                                        // | || [B.3.2] FN_3TG2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_3TG3 ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.2] G3E_R3  ||
+  const int r2 = (int)OMNI_TRIT_RADIX3_NEG_REM;                                                                      // | || [B.3.2] G3E_R2  ||
+  int v = (int)val;                                                                                                  // | || [B.3.2] G3E_V   ||
+  uint8_t k;                                                                                                         // | || [B.3.2] G3E_K   ||
+  if (out_glyphs == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                        // | || [B.3.2] G3E_NUL ||
+  if ((v < OMNI_TRIBBLE3_SIGNED_MIN) || (v > OMNI_TRIBBLE3_SIGNED_MAX)) {                                            // | || [B.3.2] G3E_BND ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.2] G3E_OVF ||
+  }                                                                                                                  // | || [B.3.2] G3E_EBN ||
+  for (k = 0U; k < (uint8_t)OMNI_TRIT_TRIBBLE3_GLYPH_LEN; ++k) {                                                     // | || [B.3.2] G3E_LP  ||
+    const uint8_t pos = (uint8_t)(((uint8_t)OMNI_TRIT_TRIBBLE3_GLYPH_LEN - 1U) - k);                                 // | || [B.3.2] G3E_POS ||
+    int rem = v % r3;                                                                                                // | || [B.3.2] G3E_MOD ||
+    v /= r3;                                                                                                         // | || [B.3.2] G3E_DIV ||
+    if (rem == r2) { rem = -1; v += 1; }                                                                             // | || [B.3.2] G3E_P2  ||
+    else if (rem == -r2) { rem = 1; v -= 1; }                                                                        // | || [B.3.2] G3E_N2  ||
+    out_glyphs[pos] = (rem > 0) ? OMNI_TRIT_GLYPH_POS                                                                // | || [B.3.2] G3E_C1  ||
+        : ((rem < 0) ? OMNI_TRIT_GLYPH_NEG : OMNI_TRIT_GLYPH_ZERO);                                                  // | || [B.3.2] G3E_C2  ||
+  }                                                                                                                  // | || [B.3.2] G3E_ELP ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.2] G3E_OK  ||
+}                                                                                                                    // | || [B.3.2] END_3TG ||
+/** @brief Decode 3 MSB-first balanced glyphs ('-','0','+') into signed Tribble3 (-13..+13). */                      // | || [B.3.2] DOC_3FG ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_tribble3_from_glyphs(                                    // | || [B.3.2] FN_3FG1 ||
+    const char glyphs[OMNI_TRIT_TRIBBLE3_GLYPH_LEN], int8_t *out_val                                                 // | || [B.3.2] FN_3FG2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_3FG3 ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.2] G3D_R3  ||
+  int acc = 0;                                                                                                       // | || [B.3.2] G3D_ACC ||
+  uint8_t k;                                                                                                         // | || [B.3.2] G3D_K   ||
+  if ((glyphs == OMNI_NULL) || (out_val == OMNI_NULL)) { return OMNI_TRIT_ERR_NULL; }                                // | || [B.3.2] G3D_NUL ||
+  for (k = 0U; k < (uint8_t)OMNI_TRIT_TRIBBLE3_GLYPH_LEN; ++k) {                                                     // | || [B.3.2] G3D_LP  ||
+    enum omnicode_t4_trit t = OMNI_T4_NULL;                                                                          // | || [B.3.2] G3D_T   ||
+    bool ok_t = false;                                                                                               // | || [B.3.2] G3D_OK  ||
+    if (omni_trit_from_glyph(glyphs[k], &t) != OMNI_TRIT_OK) {                                                       // | || [B.3.2] G3D_BAD ||
+      *out_val = 0;                                                                                                  // | || [B.3.2] G3D_Z   ||
+      return OMNI_TRIT_ERR_PARITY;                                                                                   // | || [B.3.2] G3D_ERR ||
+    }                                                                                                                // | || [B.3.2] G3D_EBD ||
+    acc = (acc * r3) + (int)omni_t4_to_i8((uint8_t)t, &ok_t);                                                        // | || [B.3.2] G3D_HR  ||
+  }                                                                                                                  // | || [B.3.2] G3D_ELP ||
+  *out_val = (int8_t)acc;                                                                                            // | || [B.3.2] G3D_WR  ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.2] G3D_FIN ||
+}                                                                                                                    // | || [B.3.2] END_3FG ||
+/** @brief Encode signed Tryte5 (-121..+121) into 5 MSB-first balanced glyphs ('-','0','+'). */                      // | || [B.3.2] DOC_5TG ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_tryte5_to_glyphs(                                        // | || [B.3.2] FN_5TG1 ||
+    int16_t val, char out_glyphs[OMNI_TRIT_TRYTE5_GLYPH_LEN]                                                         // | || [B.3.2] FN_5TG2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_5TG3 ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.2] G5E_R3  ||
+  const int r2 = (int)OMNI_TRIT_RADIX3_NEG_REM;                                                                      // | || [B.3.2] G5E_R2  ||
+  int v = (int)val;                                                                                                  // | || [B.3.2] G5E_V   ||
+  uint8_t k;                                                                                                         // | || [B.3.2] G5E_K   ||
+  if (out_glyphs == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                        // | || [B.3.2] G5E_NUL ||
+  if (!omni_codes_signed_in_tryte5((int32_t)val)) { return OMNI_TRIT_ERR_OVERFLOW; }                                 // | || [B.3.2] G5E_OVF ||
+  for (k = 0U; k < (uint8_t)OMNI_TRIT_TRYTE5_GLYPH_LEN; ++k) {                                                       // | || [B.3.2] G5E_LP  ||
+    const uint8_t pos = (uint8_t)(((uint8_t)OMNI_TRIT_TRYTE5_GLYPH_LEN - 1U) - k);                                   // | || [B.3.2] G5E_POS ||
+    int rem = v % r3;                                                                                                // | || [B.3.2] G5E_MOD ||
+    v /= r3;                                                                                                         // | || [B.3.2] G5E_DIV ||
+    if (rem == r2) { rem = -1; v += 1; }                                                                             // | || [B.3.2] G5E_P2  ||
+    else if (rem == -r2) { rem = 1; v -= 1; }                                                                        // | || [B.3.2] G5E_N2  ||
+    out_glyphs[pos] = (rem > 0) ? OMNI_TRIT_GLYPH_POS                                                                // | || [B.3.2] G5E_C1  ||
+        : ((rem < 0) ? OMNI_TRIT_GLYPH_NEG : OMNI_TRIT_GLYPH_ZERO);                                                  // | || [B.3.2] G5E_C2  ||
+  }                                                                                                                  // | || [B.3.2] G5E_ELP ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.2] G5E_OK  ||
+}                                                                                                                    // | || [B.3.2] END_5TG ||
+/** @brief Decode 5 MSB-first balanced glyphs ('-','0','+') into signed Tryte5 (-121..+121). */                      // | || [B.3.2] DOC_5FG ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_tryte5_from_glyphs(                                      // | || [B.3.2] FN_5FG1 ||
+    const char glyphs[OMNI_TRIT_TRYTE5_GLYPH_LEN], int16_t *out_val                                                  // | || [B.3.2] FN_5FG2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_5FG3 ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.2] G5D_R3  ||
+  int acc = 0;                                                                                                       // | || [B.3.2] G5D_ACC ||
+  uint8_t k;                                                                                                         // | || [B.3.2] G5D_K   ||
+  if ((glyphs == OMNI_NULL) || (out_val == OMNI_NULL)) { return OMNI_TRIT_ERR_NULL; }                                // | || [B.3.2] G5D_NUL ||
+  for (k = 0U; k < (uint8_t)OMNI_TRIT_TRYTE5_GLYPH_LEN; ++k) {                                                       // | || [B.3.2] G5D_LP  ||
+    enum omnicode_t4_trit t = OMNI_T4_NULL;                                                                          // | || [B.3.2] G5D_T   ||
+    bool ok_t = false;                                                                                               // | || [B.3.2] G5D_OK  ||
+    if (omni_trit_from_glyph(glyphs[k], &t) != OMNI_TRIT_OK) {                                                       // | || [B.3.2] G5D_BAD ||
+      *out_val = 0;                                                                                                  // | || [B.3.2] G5D_Z   ||
+      return OMNI_TRIT_ERR_PARITY;                                                                                   // | || [B.3.2] G5D_ERR ||
+    }                                                                                                                // | || [B.3.2] G5D_EBD ||
+    acc = (acc * r3) + (int)omni_t4_to_i8((uint8_t)t, &ok_t);                                                        // | || [B.3.2] G5D_HR  ||
+  }                                                                                                                  // | || [B.3.2] G5D_ELP ||
+  *out_val = (int16_t)acc;                                                                                           // | || [B.3.2] G5D_WR  ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.2] G5D_FIN ||
+}                                                                                                                    // | || [B.3.2] END_5FG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // || +---[ B.4: {Circle} 6-Rung DualRail2..64 Lane Readers, Balanced Codecs & 8B Policy Gate | Z=0 COGS ]--------------+ || [B.4] DUALRAIL  ||
 // || | DOC: WHAT - Exposes all 6 DualRail{2..64}_get() readers, DualRail2..16/Word27 codecs & 8B codec policy gate.    | || [B.4] DOC_WHAT  ||
@@ -934,6 +1119,47 @@ omni_word27_decode_i64(omnicode_dual_rail32_t w, int64_t *out) OMNI_NOEXCEPT {  
   *out = acc;                                                                                                        // | || [B.4.1] D27_SET ||
   return OMNI_TRIT_OK;                                                                                             // ==| || [B.4.1] D27_OK  ||
 }                                                                                                                    // | || [B.4.1] END_D27 ||
+/** @brief Encode full 32-trit signed int64_t (+-926.5T) into DualRail32 cleanly. */                                 // | || [B.4.1] DOC_E32 ||
+OMNI_NODISCARD static inline enum omnicode_trit_status                                                               // | || [B.4.1] RET_E32 ||
+omni_dual_rail32_encode_i64(int64_t val, omnicode_dual_rail32_t *out) OMNI_NOEXCEPT {                                // | || [B.4.1] FN_E32  ||
+  const int64_t r3 = (int64_t)OMNI_TRIT_RADIX3;                                                                      // | || [B.4.1] E32_R3  ||
+  const int64_t r2 = (int64_t)OMNI_TRIT_RADIX3_NEG_REM;                                                              // | || [B.4.1] E32_R2  ||
+  int64_t rem = val;                                                                                                 // | || [B.4.1] E32_REM ||
+  uint32_t pos = 0U;                                                                                                 // | || [B.4.1] E32_POS ||
+  uint32_t neg = 0U;                                                                                                 // | || [B.4.1] E32_NEG ||
+  uint8_t i;                                                                                                         // | || [B.4.1] E32_IDX ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.4.1] E32_NUL ||
+  if ((rem < -OMNI_DUAL_RAIL32_SIGNED_MAX) || (rem > OMNI_DUAL_RAIL32_SIGNED_MAX)) {                                 // | || [B.4.1] E32_BND ||
+    *out = omni_dual_rail32_null();                                                                                  // | || [B.4.1] E32_TRP ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.4.1] E32_OVF ||
+  }                                                                                                                  // | || [B.4.1] E32_EBN ||
+  for (i = 0U; i < (uint8_t)OMNI_DUAL_RAIL32_TRITS; ++i) {                                                           // | || [B.4.1] E32_LP  ||
+    int64_t m = rem % r3;                                                                                            // | || [B.4.1] E32_MOD ||
+    if (m < 0) { m += r3; }                                                                                          // | || [B.4.1] E32_PM  ||
+    if (m == 1) { pos |= ((uint32_t)1U << i); rem -= 1; }                                                            // | || [B.4.1] E32_T1  ||
+    else if (m == r2) { neg |= ((uint32_t)1U << i); rem += 1; }                                                      // | || [B.4.1] E32_T2  ||
+    rem /= r3;                                                                                                       // | || [B.4.1] E32_DIV ||
+  }                                                                                                                  // | || [B.4.1] E32_ELP ||
+  *out = omni_dual_rail32_make(pos, neg);                                                                            // | || [B.4.1] E32_SET ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.4.1] E32_OK  ||
+}                                                                                                                    // | || [B.4.1] END_E32 ||
+/** @brief Decode full 32-trit DualRail32 into int64_t (+-926.5T), trapping 11=NULL collisions. */                   // | || [B.4.1] DOC_D32 ||
+OMNI_NODISCARD static inline enum omnicode_trit_status                                                               // | || [B.4.1] RET_D32 ||
+omni_dual_rail32_decode_i64(omnicode_dual_rail32_t w, int64_t *out) OMNI_NOEXCEPT {                                  // | || [B.4.1] FN_D32  ||
+  const int64_t r3 = (int64_t)OMNI_TRIT_RADIX3;                                                                      // | || [B.4.1] D32_R3  ||
+  int64_t acc = 0;                                                                                                   // | || [B.4.1] D32_ACC ||
+  int64_t weight = 1;                                                                                                // | || [B.4.1] D32_WGT ||
+  uint8_t i;                                                                                                         // | || [B.4.1] D32_IDX ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.4.1] D32_NUL ||
+  if (!omni_dual_rail32_is_clean(w)) { *out = 0; return OMNI_TRIT_ERR_NULL; }                                        // | || [B.4.1] D32_CLN ||
+  for (i = 0U; i < (uint8_t)OMNI_DUAL_RAIL32_TRITS; ++i) {                                                           // | || [B.4.1] D32_LP  ||
+    if (((w.pos >> i) & 1U) != 0U) { acc += weight; }                                                                // | || [B.4.1] D32_P   ||
+    else if (((w.neg >> i) & 1U) != 0U) { acc -= weight; }                                                           // | || [B.4.1] D32_N   ||
+    if ((i + 1U) < (uint8_t)OMNI_DUAL_RAIL32_TRITS) { weight *= r3; }                                                // | || [B.4.1] D32_W3  ||
+  }                                                                                                                  // | || [B.4.1] D32_ELP ||
+  *out = acc;                                                                                                        // | || [B.4.1] D32_SET ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.4.1] D32_OK  ||
+}                                                                                                                    // | || [B.4.1] END_D32 ||
 /** @brief Read dual-rail lane 0..63 from 128-bit omnicode_dual_rail64_t wide vector cleanly. */                     // | || [B.4.1] DOC_G64 ||
 OMNI_NODISCARD static inline enum omnicode_t4_trit                                                                   // | || [B.4.1] RET_G64 ||
 omni_dual_rail64_get(omnicode_dual_rail64_t w, uint8_t lane) OMNI_NOEXCEPT {                                         // | || [B.4.1] FN_G64  ||
@@ -1229,7 +1455,24 @@ omni_trit_codec_sec2_core_(void) OMNI_NOEXCEPT {                                
       && (omni_word27_decode_i64(dr32, &s64) == OMNI_TRIT_OK) && (s64 == OMNI_WORD27_SIGNED_MAX)                     // | || [A.2.1] CK_W27D ||
       && (omni_word27_decode_i64(                                                                                    // | || [A.2.1] CK_W2P1 ||
               omni_dual_rail32_make(OMNI_TRIT_CODEC_PROBE_W27_DIRTY, 0U), &s64)                                      // | || [A.2.1] CK_W2P2 ||
-          == OMNI_TRIT_ERR_NULL);                                                                                    // | || [A.2.1] CK_W2P3 ||
+          == OMNI_TRIT_ERR_NULL)                                                                                     // | || [A.2.1] CK_W2P3 ||
+      && (omni_dual_rail32_encode_i64(OMNI_DUAL_RAIL32_SIGNED_MAX + 1LL, &dr32)                                      // | || [A.2.1] CK_32O1 ||
+          == OMNI_TRIT_ERR_OVERFLOW)                                                                                 // | || [A.2.1] CK_32O2 ||
+      && omni_dual_rail32_has_null(dr32)                                                                             // | || [A.2.1] CK_32O3 ||
+      && (omni_dual_rail32_decode_i64(omni_dual_rail32_null(), &s64) == OMNI_TRIT_ERR_NULL);                         // | || [A.2.1] CK_32N  ||
+  {                                                                                                                  // | || [A.2.1] FN_BLK  ||
+    const int8_t f_ovf[OMNI_TRIT_FAITHNET_BYTE_TRITS] = {1, 1, 1, 1, 1, 1};                                          // | || [A.2.1] FN_OVF  ||
+    const int8_t f_psn[OMNI_TRIT_FAITHNET_BYTE_TRITS] = {                                                            // | || [A.2.1] FN_PSN1 ||
+        0, OMNI_TRIT_CODEC_PROBE_FNET_BAD_TRIT, 0, 0, 0, 0};                                                         // | || [A.2.1] FN_PSN2 ||
+    enum omnicode_t4_trit gt = OMNI_T4_ZERO;                                                                         // | || [A.2.1] FN_GT   ||
+    codec_ok = codec_ok                                                                                              // | || [A.2.1] FN_CHK0 ||
+        && (omni_trit_decode_byte_faithnet(f_ovf, &b) == OMNI_TRIT_ERR_OVERFLOW)                                     // | || [A.2.1] FN_CHK1 ||
+        && (b == (uint8_t)OMNI_SENTINEL_NULL)                                                                        // | || [A.2.1] FN_CHK2 ||
+        && (omni_trit_decode_byte_faithnet(f_psn, &b) == OMNI_TRIT_ERR_NULL)                                         // | || [A.2.1] FN_CHK3 ||
+        && (omni_trit_from_glyph(OMNI_TRIT_CODEC_PROBE_BAD_GLYPH, &gt) == OMNI_TRIT_ERR_PARITY)                      // | || [A.2.1] FN_CHK4 ||
+        && (gt == OMNI_T4_NULL)                                                                                      // | || [A.2.1] FN_CHK5 ||
+        && (omni_trit_to_glyph(OMNI_T4_NULL) == OMNI_TRIT_GLYPH_NULL);                                               // | || [A.2.1] FN_CHK6 ||
+  }                                                                                                                  // | || [A.2.1] FN_END  ||
   pol_ok = (omni_trit_codec_resolve_cfg(&stale, &canary, &src_c) == OMNI_TRIT_CODEC_ROLLBACK)                        // | || [A.2.1] PL_STL  ||
       && (canary.version_tag == OMNI_TRIT_CODEC_CANARY_TAG) && (src_c == OMNI_TRIT_CODEC_SRC_DATA)                   // | || [A.2.1] PL_CN1  ||
       && (omni_trit_codec_resolve_cfg(&over, &canary, &src_c) == OMNI_TRIT_CODEC_ROLLBACK)                           // | || [A.2.1] PL_OVR  ||
@@ -1413,6 +1656,31 @@ omni_trit_codec_edge_probe(void) OMNI_NOEXCEPT {                                
       && (omni_trit_codec_protocol_status(&def_c) >= OMNI_TRIT_CODEC_AWAIT)                                          // | || [A.4.1] RL_PS1  ||
       && (omni_trit_codec_protocol_status((const omnicode_trit_codec_cfg_t *)OMNI_NULL)                              // | || [A.4.1] RL_PS2A ||
           == OMNI_TRIT_CODEC_AWAIT);                                                                                 // | || [A.4.1] RL_PS2B ||
+  {                                                                                                                  // | || [A.4.1] FG_BLK  ||
+    int8_t fn_trits[OMNI_TRIT_FAITHNET_BYTE_TRITS];                                                                  // | || [A.4.1] FG_TR   ||
+    char g3[OMNI_TRIT_TRIBBLE3_GLYPH_LEN];                                                                           // | || [A.4.1] FG_G3   ||
+    char g5[OMNI_TRIT_TRYTE5_GLYPH_LEN];                                                                             // | || [A.4.1] FG_G5   ||
+    uint8_t fn_out = 0U;                                                                                             // | || [A.4.1] FG_BO   ||
+    int8_t g3_out = 0;                                                                                               // | || [A.4.1] FG_O3   ||
+    int16_t g5_out = 0;                                                                                              // | || [A.4.1] FG_O5   ||
+    int64_t d32_out = 0;                                                                                             // | || [A.4.1] FG_O32  ||
+    omnicode_dual_rail32_t d32_w;                                                                                    // | || [A.4.1] FG_W32  ||
+    rail_ok = rail_ok                                                                                                // | || [A.4.1] FG_CK0  ||
+        && (omni_trit_encode_byte_faithnet(OMNI_TRIT_CODEC_PROBE_FNET_BYTE, fn_trits)                                // | || [A.4.1] FG_CK1A ||
+            == OMNI_TRIT_OK)                                                                                         // | || [A.4.1] FG_CK1B ||
+        && (omni_trit_decode_byte_faithnet(fn_trits, &fn_out) == OMNI_TRIT_OK)                                       // | || [A.4.1] FG_CK2  ||
+        && (fn_out == OMNI_TRIT_CODEC_PROBE_FNET_BYTE)                                                               // | || [A.4.1] FG_CK3  ||
+        && (omni_tribble3_to_glyphs((int8_t)OMNI_TRIBBLE3_SIGNED_MIN, g3) == OMNI_TRIT_OK)                           // | || [A.4.1] FG_CK4  ||
+        && (omni_tribble3_from_glyphs(g3, &g3_out) == OMNI_TRIT_OK)                                                  // | || [A.4.1] FG_CK5  ||
+        && (g3_out == (int8_t)OMNI_TRIBBLE3_SIGNED_MIN)                                                              // | || [A.4.1] FG_CK6  ||
+        && (omni_tryte5_to_glyphs(OMNI_TRIT_CODEC_PROBE_T5_NEG68, g5) == OMNI_TRIT_OK)                               // | || [A.4.1] FG_CK7  ||
+        && (g5[0] == OMNI_TRIT_GLYPH_NEG) && (g5[1] == OMNI_TRIT_GLYPH_ZERO)                                         // | || [A.4.1] FG_CK8  ||
+        && (omni_tryte5_from_glyphs(g5, &g5_out) == OMNI_TRIT_OK)                                                    // | || [A.4.1] FG_CK9  ||
+        && (g5_out == OMNI_TRIT_CODEC_PROBE_T5_NEG68)                                                                // | || [A.4.1] FG_CK10 ||
+        && (omni_dual_rail32_encode_i64(OMNI_TRIT_CODEC_PROBE_DR32_VAL, &d32_w) == OMNI_TRIT_OK)                     // | || [A.4.1] FG_CK11 ||
+        && (omni_dual_rail32_decode_i64(d32_w, &d32_out) == OMNI_TRIT_OK)                                            // | || [A.4.1] FG_CK12 ||
+        && (d32_out == OMNI_TRIT_CODEC_PROBE_DR32_VAL);                                                              // | || [A.4.1] FG_CK13 ||
+  }                                                                                                                  // | || [A.4.1] FG_END  ||
   {                                                                                                                  // | || [A.4.1] GT_BLK  ||
     omnicode_trit_codec_cfg_t *const n_cfg = (omnicode_trit_codec_cfg_t *)OMNI_NULL;                                 // | || [A.4.1] N_CFG   ||
     omnicode_trit_codec_source_t *const n_src = (omnicode_trit_codec_source_t *)OMNI_NULL;                           // | || [A.4.1] N_SRC   ||
@@ -1435,7 +1703,7 @@ omni_trit_codec_edge_probe(void) OMNI_NOEXCEPT {                                
   OMNI_TRIPWIRE_GATE(pack_ok && rail_ok && gate_ok, OMNI_TRIT_CODEC_HALT);                                           // | || [A.4.1] EP_TRP  ||
   return OMNI_TRIT_CODEC_PROCEED;                                                                                  // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x0245..0x0248) ]------------------------| || [A.4.2] DAR_MAP ||
+// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x0287..0x028C) ]------------------------| || [A.4.2] DAR_MAP ||
 // || | DAR_MAP 1: sec=A.1 | target=codec.h:O.3..O.4  | res=R20 | code=T0.F2C.CODEC.ERR_DISARMED_NULL_LOCK | 0xF3       | || [A.4.2] DAR_VFY ||
 // || | DAR_MAP 2: sec=A.2 | target=codec.h:B.3..B.4  | res=R10 | code=T0.F2C.CODEC.ERR_SENTINEL_OR_PAD | 0xFB          | || [A.4.2] DAR_VAL ||
 // || | DAR_MAP 3: sec=A.3 | target=codec.h:resolve   | res=R15 | code=T0.F2C.CODEC.ERR_RADIX_OVERFLOW | 0xF9           | || [A.4.2] DAR_ASR ||

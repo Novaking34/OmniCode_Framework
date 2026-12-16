@@ -23,13 +23,13 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-12                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-15                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Workspace Command Base (`make` -> `target/release/omni`)                                 | || [M.4] SYSTEM    ||
-# || | @role          Expose 43 Concise Make Verbs Over 0-Dep Go `omni` Covering 41 Hdrs, 152 Valves & 57 CTest Probes  | || [M.4] ROLE      ||
+# || | @role          Expose 43 Concise Make Verbs Over 0-Dep Go `omni` Covering 43 Hdrs, 159 Valves & 57 CTest Probes  | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Zero-Tab `.RECIPEPREFIX := >`; Pending Template Auditor)       | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       gnu-make >=4.0 | zero-deps | zero-python | zero-tab `.RECIPEPREFIX := >` | colon-free-alias-safe  | || [M.5] PROFILE   ||
@@ -147,7 +147,7 @@ $(eval FLR ?= floor4_capabilities)                                              
 # || |   [O.6] -> [B.1] help + omni-bin -> [B.2] status/build/test -> [B.3] CMake/CTest -> [B.4] Rust/Audit -> [B.5]    | || [B.0] PIPELINE  ||
 # || | - [B.1] [Square]   Help & Go Guard   : `help` menu & atomic 0-dep Go `omni-bin` freshness guard.                 | || [B.0] ITEM_1    ||
 # || | - [B.2] <Triangle> Status/Build/Test : `status`, `env`, `alias`, `build*`, and `test*` wrappers.                 | || [B.0] ITEM_2    ||
-# || | - [B.3] <Triangle> CMake & CTest     : 5 labeled `ctest*` targets & 5 `cmake-*` presets (57 probes / 152 valves).| || [B.0] ITEM_3    ||
+# || | - [B.3] <Triangle> CMake & CTest     : 5 labeled `ctest*` targets & 5 `cmake-*` presets (57 probes / 159 valves).| || [B.0] ITEM_3    ||
 # || | - [B.4] {Circle}   Rust, Gates & BIOS: `rust-test`, `bare-metal`, `clippy`, `playtest`, `watchman*`, `fmt..bios`.| || [B.0] ITEM_4    ||
 # || | - [B.5] {Circle}   Dual WHY & Gate   : Exports `@body_contract` yielding cleanly to Block 4 (`makefile-audit`).  | || [B.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -164,11 +164,11 @@ help:                                                                           
 > printf "  env             Print resolved paths & toolchain binaries\n"                                              # | || [B.1.1] HLP_05  ||
 > printf "  alias           Sync colon-free target/.aliases/ symlinks\n"                                              # | || [B.1.1] HLP_06  ||
 > printf "  omni-bin        Build/refresh target/release/omni if sources changed\n\n"                                 # | || [B.1.1] HLP_07  ||
-> printf "CMake House & CTest (Track 0, 41 Hdrs, 152 Valves, 57 Probes):\n"                                           # | || [B.1.1] HLP_08  ||
+> printf "CMake House & CTest (Track 0, 43 Hdrs, 159 Valves, 57 Probes):\n"                                           # | || [B.1.1] HLP_08  ||
 > printf "  ctest           Build (cached) & run all 57 Track 0 CTest probes\n"                                       # | || [B.1.1] HLP_09  ||
 > printf "  ctest-verify    Run 38 verification probes (C99..C23 + ASM + C11 cfg)\n"                                  # | || [B.1.1] HLP_10  ||
 > printf "  ctest-validate  Run 19 validation probes (C++20/23 + C++20 cfg)\n"                                        # | || [B.1.1] HLP_11  ||
-> printf "  ctest-config    Run 2 generated-config seam probes (152 TOML valves)\n"                                   # | || [B.1.1] HLP_12  ||
+> printf "  ctest-config    Run 2 generated-config seam probes (159 TOML valves)\n"                                   # | || [B.1.1] HLP_12  ||
 > printf "  ctest-floor     Run probes for one floor (FLR=$(FLR))\n"                                                  # | || [B.1.1] HLP_13  ||
 > printf "  cmake-audit     Audit 7-Floor CMake House, registry.toml & cmake.slate\n"                                 # | || [B.1.1] HLP_14  ||
 > printf "  cmake-gcc       Configure/build/test Track 0 GCC Debug preset\n"                                          # | || [B.1.1] HLP_15  ||
@@ -241,7 +241,7 @@ test-t7: omni-bin                                                               
 # || | DOC: WHAT - Exposes 5 labeled `ctest*` lanes and 5 isolated `cmake-*` presets (`audit`, `gcc`, `clang`, `rel`).  | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps `target/cmake_track0` warm and idempotent while letting builders test one floor (`FLR=...`).   | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Delegates directly to `"$(OMNI)" ctest` and `"$(OMNI)" cmake` with `FLR` forwarded safely.           | || [B.3] DOC_HOW   ||
-# || | ---[ B.3.1: Labeled CTest Probe Matrix Lanes (57 Probes / 152 Valves) ]----------------------------------------- | || [B.3.1] CTEST   ||
+# || | ---[ B.3.1: Labeled CTest Probe Matrix Lanes (57 Probes / 159 Valves) ]----------------------------------------- | || [B.3.1] CTEST   ||
 ctest: omni-bin                                                                                                       # | || [B.3.1] CT_ALL  ||
 > @"$(OMNI)" ctest                                                                                                    # | || [B.3.1] CTA_CMD ||
 ctest-verify: omni-bin                                                                                                # | || [B.3.1] CT_VFY  ||

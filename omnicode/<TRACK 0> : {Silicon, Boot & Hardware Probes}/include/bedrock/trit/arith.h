@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -44,7 +44,7 @@
 // || | @envelope      11=NULL poisons strictly | 4 explicit walls (Trap/Hold/Wrap/Carry) | MODE=0x08..0x0F | B=0x04/07 | || [EXT] ENVELOPE  ||
 // || | @tags          domain:trit subsystem:arith subsystems:4 class:c_header floor:2 leaf:2                           | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: prelude.h (0xFF), codes.h (0x01), trit/{types,codec}.h (0x03) | out: trit.h, arith.rs        | || [M.6] WIRING    ||
+// || | @seams         in: prelude.h (0xFF), codes.h (0x01), trit/{types,codec}.h (0x03) | out: cube.h, trit.h, arith.rs| || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
 // || |                2. Strict T4 fail-closed propagation: OMNI_T4_NULL in any operand returns OMNI_T4_NULL.          | || [M.6] INVAR 2   ||
 // || |                3. Overflow wall policy is NEVER implicit; Trap/Hold/Wrap/Carry stay UB-free over full int64_t.  | || [M.6] INVAR 3   ||
@@ -225,6 +225,24 @@ enum omnicode_trit_arith_axioms {                                               
 #define OMNI_TRIT_ARITH_PROBE_I64_MAX 9223372036854775807LL                                                          // | || [PIN] I64_MAX   ||
 /** @brief Exact signed 64-bit floor (INT64_MIN) proving UB-free centered modulo wrap. */                            // | || [O.3.2] DOC_IMN ||
 #define OMNI_TRIT_ARITH_PROBE_I64_MIN (-9223372036854775807LL - 1LL)                                                 // | || [PIN] I64_MIN   ||
+/** @brief Exact 27-bit lane mask (0x07FFFFFFU) keeping Word27 pad lanes [31:27] zero on shl. */                     // | || [O.3.2] DOC_WLM ||
+#define OMNI_WORD27_LANE_MASK ((uint32_t)0x07FFFFFFUL)                                                               // | || [PIN] W27_MSK   ||
+/** @brief Limb shift width (14 bits) for UB-free 3-chunk Word27 modular multiplication. */                          // | || [O.3.2] DOC_MCB ||
+#define OMNI_TRIT_ARITH_MUL_CHUNK_BITS OMNI_U_CONST(14)                                                              // | || [PIN] MUL_B14   ||
+/** @brief High limb shift width (28 bits = 2*14) for UB-free Word27 modular multiply. */                            // | || [O.3.2] DOC_MCH ||
+#define OMNI_TRIT_ARITH_MUL_HI_SHIFT OMNI_U_CONST(28)                                                                // | || [PIN] MUL_B28   ||
+/** @brief 14-bit limb mask (0x3FFFULL) for portable C99 128-bit mod-3^27 reduction. */                              // | || [O.3.2] DOC_MCM ||
+#define OMNI_TRIT_ARITH_MUL_CHUNK_MASK 0x3FFFULL                                                                     // | || [PIN] MUL_M14   ||
+/** @brief Sample DualRail16 multiplier factor (5000: 5000*5000 = 25M > 21.5M) for mul tests. */                     // | || [O.3.2] DOC_M16 ||
+#define OMNI_TRIT_ARITH_PROBE_DR16_FAC 5000L                                                                         // | || [PIN] D16_F5000 ||
+/** @brief Sample shift count (2 trits) verifying Tryte5/DualRail16/Word27 shift symmetry. */                        // | || [O.3.2] DOC_SH2 ||
+#define OMNI_TRIT_ARITH_PROBE_SHIFT2 ((uint8_t)OMNI_U_CONST(2))                                                      // | || [PIN] SHF_2     ||
+/** @brief Sample Tryte5 input (+4 -> biased 125) whose shl(2) yields +36 cleanly. */                                // | || [O.3.2] DOC_T54 ||
+#define OMNI_TRIT_ARITH_PROBE_T5_VAL4 ((int16_t)4)                                                                   // | || [PIN] T5_V4     ||
+/** @brief Expected Tryte5 shl(2) product (+36 = 4 * 3^2) verifying shift-left parity. */                            // | || [O.3.2] DOC_T36 ||
+#define OMNI_TRIT_ARITH_PROBE_T5_SHL36 ((int16_t)36)                                                                 // | || [PIN] T5_S36    ||
+/** @brief Exact modular square max*max mod 3^27 == +1,906,399,371,247 ((3^27 + 1) / 4). */                          // | || [O.3.2] DOC_MSQ ||
+#define OMNI_TRIT_ARITH_PROBE_W27_MAXSQ 1906399371247LL                                                              // | || [PIN] W27_MSQ   ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Trit Arith Policy Clamps & 8B/20B Twin-Rail PODs | Z=0 FALLBACK ]-------------------------+ || [O.4] FALLBACK  ||
@@ -956,6 +974,203 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail64_sub(    
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] D6S_BDY ||
   return omni_dual_rail64_add(a, omni_dual_rail64_negate(b), policy, out, out_carry);                              // ==| || [B.3.2] D6S_FWD ||
 }                                                                                                                    // | || [B.3.2] END_64S ||
+// || | ---[ B.3.3: Tritwise Shifts (Tryte5/DualRail16/Word27) & UB-Free Checked Multiply (DualRail16/Word27) ]-------  | || [B.3.3] SHF_MUL ||
+/** @brief Balanced tritwise left shift on Tryte5 byte [0..242] (shift >= 5 yields balanced 0). */                   // | || [B.3.3] DOC_T5L ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_tryte5_shl(                                              // | || [B.3.3] FN_T5L  ||
+    uint8_t byte_val, uint8_t shift, uint8_t *out_byte                                                               // | || [B.3.3] T5L_ARG ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] T5L_BDY ||
+  int16_t v = 0;                                                                                                     // | || [B.3.3] T5L_V   ||
+  bool ok_p = false;                                                                                                 // | || [B.3.3] T5L_OKP ||
+  int64_t adj = 0;                                                                                                   // | || [B.3.3] T5L_ADJ ||
+  enum omnicode_trit_status st;                                                                                      // | || [B.3.3] T5L_ST  ||
+  if (out_byte == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                          // | || [B.3.3] T5L_NL  ||
+  if (omni_tryte5_decode_i16(byte_val, &v) != OMNI_TRIT_OK) {                                                        // | || [B.3.3] T5L_DEC ||
+    *out_byte = (uint8_t)OMNI_SENTINEL_NULL;                                                                         // | || [B.3.3] T5L_SNT ||
+    return OMNI_TRIT_ERR_PARITY;                                                                                     // | || [B.3.3] T5L_ERR ||
+  }                                                                                                                  // | || [B.3.3] T5L_ED  ||
+  if (shift >= (uint8_t)OMNI_TRYTE5_TRITS) {                                                                         // | || [B.3.3] T5L_OV  ||
+    *out_byte = (uint8_t)OMNI_TRYTE5_SIGNED_MAX;                                                                     // | || [B.3.3] T5L_Z0  ||
+    return OMNI_TRIT_OK;                                                                                             // | || [B.3.3] T5L_RZ  ||
+  }                                                                                                                  // | || [B.3.3] T5L_EOV ||
+  if (shift == 0U) { *out_byte = byte_val; return OMNI_TRIT_OK; }                                                    // | || [B.3.3] T5L_S0  ||
+  st = omni_wall_apply_i64((int64_t)v * (int64_t)omni_pow3(shift, &ok_p),                                            // | || [B.3.3] T5L_W1  ||
+      (uint8_t)OMNI_TRYTE5_TRITS, OMNI_WALL_WRAP, &adj, (int8_t *)OMNI_NULL);                                        // | || [B.3.3] T5L_W2  ||
+  if (!ok_p || (st != OMNI_TRIT_OK)) {                                                                               // | || [B.3.3] T5L_WE  ||
+    *out_byte = (uint8_t)OMNI_SENTINEL_NULL;                                                                         // | || [B.3.3] T5L_WS  ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.3] T5L_WR  ||
+  }                                                                                                                  // | || [B.3.3] T5L_EWE ||
+  return omni_tryte5_encode_i16((int16_t)adj, out_byte);                                                           // ==| || [B.3.3] T5L_OK  ||
+}                                                                                                                    // | || [B.3.3] END_T5L ||
+/** @brief Balanced tritwise right shift on Tryte5 byte [0..242] (zero-fills top trits cleanly). */                  // | || [B.3.3] DOC_T5R ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_tryte5_shr(                                              // | || [B.3.3] FN_T5R  ||
+    uint8_t byte_val, uint8_t shift, uint8_t *out_byte                                                               // | || [B.3.3] T5R_ARG ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] T5R_BDY ||
+  const int r3 = (int)OMNI_TRIT_RADIX3;                                                                              // | || [B.3.3] T5R_R3  ||
+  const int r2 = (int)OMNI_TRIT_RADIX3_NEG_REM;                                                                      // | || [B.3.3] T5R_R2  ||
+  int16_t v = 0;                                                                                                     // | || [B.3.3] T5R_V   ||
+  int rem = 0;                                                                                                       // | || [B.3.3] T5R_RM  ||
+  int acc = 0;                                                                                                       // | || [B.3.3] T5R_ACC ||
+  int weight = 1;                                                                                                    // | || [B.3.3] T5R_WGT ||
+  uint8_t k;                                                                                                         // | || [B.3.3] T5R_K   ||
+  if (out_byte == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                          // | || [B.3.3] T5R_NL  ||
+  if (omni_tryte5_decode_i16(byte_val, &v) != OMNI_TRIT_OK) {                                                        // | || [B.3.3] T5R_DEC ||
+    *out_byte = (uint8_t)OMNI_SENTINEL_NULL;                                                                         // | || [B.3.3] T5R_SNT ||
+    return OMNI_TRIT_ERR_PARITY;                                                                                     // | || [B.3.3] T5R_ERR ||
+  }                                                                                                                  // | || [B.3.3] T5R_ED  ||
+  if (shift >= (uint8_t)OMNI_TRYTE5_TRITS) {                                                                         // | || [B.3.3] T5R_OV  ||
+    *out_byte = (uint8_t)OMNI_TRYTE5_SIGNED_MAX;                                                                     // | || [B.3.3] T5R_Z0  ||
+    return OMNI_TRIT_OK;                                                                                             // | || [B.3.3] T5R_RZ  ||
+  }                                                                                                                  // | || [B.3.3] T5R_EOV ||
+  if (shift == 0U) { *out_byte = byte_val; return OMNI_TRIT_OK; }                                                    // | || [B.3.3] T5R_S0  ||
+  rem = (int)v;                                                                                                      // | || [B.3.3] T5R_SV  ||
+  for (k = 0U; k < (uint8_t)OMNI_TRYTE5_TRITS; ++k) {                                                                // | || [B.3.3] T5R_LP  ||
+    int d = rem % r3;                                                                                                // | || [B.3.3] T5R_MD  ||
+    rem /= r3;                                                                                                       // | || [B.3.3] T5R_DV  ||
+    if (d == r2) { d = -1; rem += 1; }                                                                               // | || [B.3.3] T5R_P2  ||
+    else if (d == -r2) { d = 1; rem -= 1; }                                                                          // | || [B.3.3] T5R_N2  ||
+    if (k >= shift) { acc += d * weight; weight *= r3; }                                                             // | || [B.3.3] T5R_AC  ||
+  }                                                                                                                  // | || [B.3.3] T5R_ELP ||
+  return omni_tryte5_encode_i16((int16_t)acc, out_byte);                                                           // ==| || [B.3.3] T5R_OK  ||
+}                                                                                                                    // | || [B.3.3] END_T5R ||
+/** @brief Tritwise left shift on 16-trit DualRail16 (traps 11=NULL; shift >= 16 yields zero). */                    // | || [B.3.3] DOC_16L ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail16_shl(                                         // | || [B.3.3] FN_16L  ||
+    omnicode_dual_rail16_t w, uint8_t shift, omnicode_dual_rail16_t *out                                             // | || [B.3.3] S16L_A  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] S16L_B  ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.3] S16L_NL ||
+  if (!omni_dual_rail16_is_clean(w)) { *out = omni_dual_rail16_null(); return OMNI_TRIT_ERR_NULL; }                  // | || [B.3.3] S16L_CL ||
+  if (shift >= (uint8_t)OMNI_DUAL_RAIL16_TRITS) {                                                                    // | || [B.3.3] S16L_OV ||
+    *out = omni_dual_rail16_make(0U, 0U);                                                                            // | || [B.3.3] S16L_Z  ||
+    return OMNI_TRIT_OK;                                                                                             // | || [B.3.3] S16L_RZ ||
+  }                                                                                                                  // | || [B.3.3] S16L_EO ||
+  *out = omni_dual_rail16_make(                                                                                      // | || [B.3.3] S16L_M1 ||
+      (uint16_t)((unsigned int)w.pos << shift), (uint16_t)((unsigned int)w.neg << shift));                           // | || [B.3.3] S16L_M2 ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.3] S16L_OK ||
+}                                                                                                                    // | || [B.3.3] END_16L ||
+/** @brief Tritwise right shift on 16-trit DualRail16 (traps 11=NULL; shift >= 16 yields zero). */                   // | || [B.3.3] DOC_16R ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail16_shr(                                         // | || [B.3.3] FN_16R  ||
+    omnicode_dual_rail16_t w, uint8_t shift, omnicode_dual_rail16_t *out                                             // | || [B.3.3] S16R_A  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] S16R_B  ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.3] S16R_NL ||
+  if (!omni_dual_rail16_is_clean(w)) { *out = omni_dual_rail16_null(); return OMNI_TRIT_ERR_NULL; }                  // | || [B.3.3] S16R_CL ||
+  if (shift >= (uint8_t)OMNI_DUAL_RAIL16_TRITS) {                                                                    // | || [B.3.3] S16R_OV ||
+    *out = omni_dual_rail16_make(0U, 0U);                                                                            // | || [B.3.3] S16R_Z  ||
+    return OMNI_TRIT_OK;                                                                                             // | || [B.3.3] S16R_RZ ||
+  }                                                                                                                  // | || [B.3.3] S16R_EO ||
+  *out = omni_dual_rail16_make(                                                                                      // | || [B.3.3] S16R_M1 ||
+      (uint16_t)((unsigned int)w.pos >> shift), (uint16_t)((unsigned int)w.neg >> shift));                           // | || [B.3.3] S16R_M2 ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.3] S16R_OK ||
+}                                                                                                                    // | || [B.3.3] END_16R ||
+/** @brief Tritwise left shift on 27-trit Word27 (keeps top 5 pad lanes zero; traps 11=NULL). */                     // | || [B.3.3] DOC_27L ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_word27_shl(                                              // | || [B.3.3] FN_27L  ||
+    omnicode_dual_rail32_t w, uint8_t shift, omnicode_dual_rail32_t *out                                             // | || [B.3.3] S27L_A  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] S27L_B  ||
+  const unsigned int psh = (unsigned int)OMNI_WORD27_PAD_SHIFT;                                                      // | || [B.3.3] S27L_PS ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.3] S27L_NL ||
+  if (!omni_dual_rail32_is_clean(w) || (((w.pos | w.neg) >> psh) != 0U)) {                                           // | || [B.3.3] S27L_CL ||
+    *out = omni_dual_rail32_null();                                                                                  // | || [B.3.3] S27L_CN ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.3] S27L_CR ||
+  }                                                                                                                  // | || [B.3.3] S27L_EC ||
+  if (shift >= (uint8_t)OMNI_WORD27_TRITS) {                                                                         // | || [B.3.3] S27L_OV ||
+    *out = omni_dual_rail32_make(0U, 0U);                                                                            // | || [B.3.3] S27L_Z  ||
+    return OMNI_TRIT_OK;                                                                                             // | || [B.3.3] S27L_RZ ||
+  }                                                                                                                  // | || [B.3.3] S27L_EO ||
+  *out = omni_dual_rail32_make(                                                                                      // | || [B.3.3] S27L_M1 ||
+      (w.pos << shift) & OMNI_WORD27_LANE_MASK, (w.neg << shift) & OMNI_WORD27_LANE_MASK);                           // | || [B.3.3] S27L_M2 ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.3] S27L_OK ||
+}                                                                                                                    // | || [B.3.3] END_27L ||
+/** @brief Tritwise right shift on 27-trit Word27 (traps 11=NULL or dirty pad; >= 27 -> 0). */                       // | || [B.3.3] DOC_27R ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_word27_shr(                                              // | || [B.3.3] FN_27R  ||
+    omnicode_dual_rail32_t w, uint8_t shift, omnicode_dual_rail32_t *out                                             // | || [B.3.3] S27R_A  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] S27R_B  ||
+  const unsigned int psh = (unsigned int)OMNI_WORD27_PAD_SHIFT;                                                      // | || [B.3.3] S27R_PS ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.3] S27R_NL ||
+  if (!omni_dual_rail32_is_clean(w) || (((w.pos | w.neg) >> psh) != 0U)) {                                           // | || [B.3.3] S27R_CL ||
+    *out = omni_dual_rail32_null();                                                                                  // | || [B.3.3] S27R_CN ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.3] S27R_CR ||
+  }                                                                                                                  // | || [B.3.3] S27R_EC ||
+  if (shift >= (uint8_t)OMNI_WORD27_TRITS) {                                                                         // | || [B.3.3] S27R_OV ||
+    *out = omni_dual_rail32_make(0U, 0U);                                                                            // | || [B.3.3] S27R_Z  ||
+    return OMNI_TRIT_OK;                                                                                             // | || [B.3.3] S27R_RZ ||
+  }                                                                                                                  // | || [B.3.3] S27R_EO ||
+  *out = omni_dual_rail32_make(w.pos >> shift, w.neg >> shift);                                                      // | || [B.3.3] S27R_M1 ||
+  return OMNI_TRIT_OK;                                                                                             // ==| || [B.3.3] S27R_OK ||
+}                                                                                                                    // | || [B.3.3] END_27R ||
+/** @brief Checked 16-trit DualRail16 multiply `a * b` under all 4 walls (UB-free in int64). */                      // | || [B.3.3] DOC_16M ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_dual_rail16_mul(                                         // | || [B.3.3] FN_16M  ||
+    omnicode_dual_rail16_t a, omnicode_dual_rail16_t b, enum omnicode_wall_policy policy,                            // | || [B.3.3] M16_A1  ||
+    omnicode_dual_rail16_t *out, int8_t *out_carry                                                                   // | || [B.3.3] M16_A2  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] M16_BDY ||
+  int32_t va = 0;                                                                                                    // | || [B.3.3] M16_VA  ||
+  int32_t vb = 0;                                                                                                    // | || [B.3.3] M16_VB  ||
+  int64_t adj = 0;                                                                                                   // | || [B.3.3] M16_ADJ ||
+  enum omnicode_trit_status st;                                                                                      // | || [B.3.3] M16_ST  ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.3] M16_NL  ||
+  if ((omni_dual_rail16_decode_i32(a, &va) != OMNI_TRIT_OK)                                                          // | || [B.3.3] M16_D1  ||
+      || (omni_dual_rail16_decode_i32(b, &vb) != OMNI_TRIT_OK)) {                                                    // | || [B.3.3] M16_D2  ||
+    *out = omni_dual_rail16_null();                                                                                  // | || [B.3.3] M16_TN  ||
+    if (out_carry != OMNI_NULL) { *out_carry = 0; }                                                                  // | || [B.3.3] M16_CZ  ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.3] M16_RN  ||
+  }                                                                                                                  // | || [B.3.3] M16_ED  ||
+  st = omni_wall_apply_i64(                                                                                          // | || [B.3.3] M16_W1  ||
+      (int64_t)va * (int64_t)vb, (uint8_t)OMNI_DUAL_RAIL16_TRITS, policy, &adj, out_carry);                          // | || [B.3.3] M16_W2  ||
+  if (st != OMNI_TRIT_OK) { *out = omni_dual_rail16_null(); return st; }                                             // | || [B.3.3] M16_WE  ||
+  return omni_dual_rail16_encode_i32((int32_t)adj, out);                                                           // ==| || [B.3.3] M16_OK  ||
+}                                                                                                                    // | || [B.3.3] END_16M ||
+/** @brief Checked 27-trit Word27 multiply `a * b` under all 4 walls (100% portable, 0 UB). */                       // | || [B.3.3] DOC_27M ||
+OMNI_NODISCARD static inline enum omnicode_trit_status omni_word27_mul(                                              // | || [B.3.3] FN_27M  ||
+    omnicode_dual_rail32_t a, omnicode_dual_rail32_t b, enum omnicode_wall_policy policy,                            // | || [B.3.3] M27_A1  ||
+    omnicode_dual_rail32_t *out, int8_t *out_carry                                                                   // | || [B.3.3] M27_A2  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.3] M27_BDY ||
+  const uint64_t lim = (uint64_t)OMNI_WORD27_SIGNED_MAX;                                                             // | || [B.3.3] M27_LIM ||
+  const uint64_t span = (uint64_t)OMNI_TRIT_POW3_27_SPAN;                                                            // | || [B.3.3] M27_SPN ||
+  int64_t va = 0;                                                                                                    // | || [B.3.3] M27_VA  ||
+  int64_t vb = 0;                                                                                                    // | || [B.3.3] M27_VB  ||
+  bool neg = false;                                                                                                  // | || [B.3.3] M27_NEG ||
+  uint64_t ua = 0ULL;                                                                                                // | || [B.3.3] M27_UA  ||
+  uint64_t ub = 0ULL;                                                                                                // | || [B.3.3] M27_UB  ||
+  uint64_t c2 = 0ULL;                                                                                                // | || [B.3.3] M27_C2  ||
+  uint64_t c1 = 0ULL;                                                                                                // | || [B.3.3] M27_C1  ||
+  uint64_t c0 = 0ULL;                                                                                                // | || [B.3.3] M27_C0  ||
+  uint64_t rem = 0ULL;                                                                                               // | || [B.3.3] M27_RM  ||
+  int64_t wrapped = 0;                                                                                               // | || [B.3.3] M27_WRP ||
+  if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.3.3] M27_NL  ||
+  if (out_carry != OMNI_NULL) { *out_carry = 0; }                                                                    // | || [B.3.3] M27_CZ  ||
+  if ((omni_word27_decode_i64(a, &va) != OMNI_TRIT_OK)                                                               // | || [B.3.3] M27_D1  ||
+      || (omni_word27_decode_i64(b, &vb) != OMNI_TRIT_OK)) {                                                         // | || [B.3.3] M27_D2  ||
+    *out = omni_dual_rail32_null();                                                                                  // | || [B.3.3] M27_TN  ||
+    return OMNI_TRIT_ERR_NULL;                                                                                       // | || [B.3.3] M27_RN  ||
+  }                                                                                                                  // | || [B.3.3] M27_ED  ||
+  if (!omni_wall_policy_is_valid((uint8_t)policy)) {                                                                 // | || [B.3.3] M27_PV  ||
+    *out = omni_dual_rail32_null();                                                                                  // | || [B.3.3] M27_PN  ||
+    return OMNI_TRIT_ERR_PARITY;                                                                                     // | || [B.3.3] M27_PR  ||
+  }                                                                                                                  // | || [B.3.3] M27_EP  ||
+  neg = ((va < 0) != (vb < 0));                                                                                      // | || [B.3.3] M27_SN  ||
+  ua = (uint64_t)((va < 0) ? -va : va);                                                                              // | || [B.3.3] M27_AU  ||
+  ub = (uint64_t)((vb < 0) ? -vb : vb);                                                                              // | || [B.3.3] M27_BU  ||
+  if ((ua == 0ULL) || (ub <= (lim / ua))) {                                                                          // | || [B.3.3] M27_FIT ||
+    const int64_t prod = neg ? -(int64_t)(ua * ub) : (int64_t)(ua * ub);                                             // | || [B.3.3] M27_PRD ||
+    return omni_word27_encode_i64(prod, out);                                                                        // | || [B.3.3] M27_FOK ||
+  }                                                                                                                  // | || [B.3.3] M27_EFT ||
+  if (policy == OMNI_WALL_TRAP) {                                                                                    // | || [B.3.3] M27_TP  ||
+    *out = omni_dual_rail32_null();                                                                                  // | || [B.3.3] M27_TPN ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.3] M27_TPR ||
+  }                                                                                                                  // | || [B.3.3] M27_ETP ||
+  if (policy == OMNI_WALL_HOLD) {                                                                                    // | || [B.3.3] M27_HD  ||
+    return omni_word27_encode_i64(neg ? -OMNI_WORD27_SIGNED_MAX : OMNI_WORD27_SIGNED_MAX, out);                      // | || [B.3.3] M27_HOK ||
+  }                                                                                                                  // | || [B.3.3] M27_EHD ||
+  c2 = ua >> (unsigned int)OMNI_TRIT_ARITH_MUL_HI_SHIFT;                                                             // | || [B.3.3] M27_SC2 ||
+  c1 = (ua >> (unsigned int)OMNI_TRIT_ARITH_MUL_CHUNK_BITS) & OMNI_TRIT_ARITH_MUL_CHUNK_MASK;                        // | || [B.3.3] M27_SC1 ||
+  c0 = ua & OMNI_TRIT_ARITH_MUL_CHUNK_MASK;                                                                          // | || [B.3.3] M27_SC0 ||
+  rem = (c2 * ub) % span;                                                                                            // | || [B.3.3] M27_R2  ||
+  rem = ((rem << (unsigned int)OMNI_TRIT_ARITH_MUL_CHUNK_BITS) + (c1 * ub)) % span;                                  // | || [B.3.3] M27_R1  ||
+  rem = ((rem << (unsigned int)OMNI_TRIT_ARITH_MUL_CHUNK_BITS) + (c0 * ub)) % span;                                  // | || [B.3.3] M27_R0  ||
+  if (neg && (rem != 0ULL)) { rem = span - rem; }                                                                    // | || [B.3.3] M27_SGN ||
+  wrapped = (rem > lim) ? ((int64_t)rem - (int64_t)span) : (int64_t)rem;                                             // | || [B.3.3] M27_CNT ||
+  if ((policy == OMNI_WALL_CARRY) && (out_carry != OMNI_NULL)) {                                                     // | || [B.3.3] M27_CY  ||
+    *out_carry = neg ? (int8_t)OMNI_TRIT_ARITH_CARRY_NEG1 : (int8_t)OMNI_TRIT_ARITH_CARRY_POS1;                      // | || [B.3.3] M27_CYW ||
+  }                                                                                                                  // | || [B.3.3] M27_ECY ||
+  return omni_word27_encode_i64(wrapped, out);                                                                     // ==| || [B.3.3] M27_OK  ||
+}                                                                                                                    // | || [B.3.3] END_27M ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // || +---[ B.4: {Circle} T4 Meet-Lattice, 8B Arith Policy Validation & Null-Sink Resolution | Z=0 COGS ]---------------+ || [B.4] POLICY    ||
 // || | DOC: WHAT - Exposes t4_meet(), validate_cfg(), Null-Sink resolve_cfg(), default/fallback & protocol_status().   | || [B.4] DOC_WHAT  ||
@@ -1265,7 +1480,13 @@ OMNI_NODISCARD static inline bool omni_trit_arith_sec2_core_(void) OMNI_NOEXCEPT
           == OMNI_TRIT_ERR_NULL)                                                                                     // | || [A.2.1] WL_14   ||
       && (omni_dual_rail16_div_mod(                                                                                  // | || [A.2.1] WL_15A  ||
               omni_dual_rail16_make(1U, 0U), omni_dual_rail16_make(0U, 0U), OMNI_NULL, OMNI_NULL)                    // | || [A.2.1] WL_15B  ||
-          == OMNI_TRIT_ERR_DIV_ZERO);                                                                                // | || [A.2.1] WL_15C  ||
+          == OMNI_TRIT_ERR_DIV_ZERO)                                                                                 // | || [A.2.1] WL_15C  ||
+      && (omni_word27_mul(w27_hi, w27_hi, OMNI_WALL_TRAP, &w27_out, &wcry)                                           // | || [A.2.1] WL_16A1 ||
+          == OMNI_TRIT_ERR_OVERFLOW)                                                                                 // | || [A.2.1] WL_16A2 ||
+      && omni_dual_rail32_has_null(w27_out)                                                                          // | || [A.2.1] WL_16B  ||
+      && (omni_word27_shl(omni_dual_rail32_null(), 1U, &w27_out) == OMNI_TRIT_ERR_NULL)                              // | || [A.2.1] WL_17A  ||
+      && (omni_word27_shr(omni_dual_rail32_make(OMNI_TRIT_CODEC_PROBE_W27_DIRTY, 0U), 1U, &w27_out)                  // | || [A.2.1] WL_17B  ||
+          == OMNI_TRIT_ERR_NULL);                                                                                    // | || [A.2.1] WL_17C  ||
   cfg_ok = (omni_trit_arith_validate_cfg((const omnicode_trit_arith_cfg_t *)OMNI_NULL)                               // | || [A.2.1] CF_N1   ||
           == OMNI_TRIT_ARITH_ROLLBACK)                                                                               // | || [A.2.1] CF_N2   ||
       && (omni_trit_arith_resolve_cfg(&stale, &canary, &src) == OMNI_TRIT_ARITH_ROLLBACK)                            // | || [A.2.1] CF_ST   ||
@@ -1563,6 +1784,36 @@ omni_trit_arith_edge_probe(void) OMNI_NOEXCEPT {                                
         && (omni_dual_rail64_sub(m64, m64, OMNI_WALL_TRAP, &r64, &cr) == OMNI_TRIT_OK)                               // | || [A.4.1] DRW_64S ||
         && (r64.pos == 0ULL) && (r64.neg == 0ULL);                                                                   // | || [A.4.1] DRW_64Z ||
   }                                                                                                                  // | || [A.4.1] DRW_CLS ||
+  {                                                                                                                  // | || [A.4.1] SM_OPN  ||
+    uint8_t t5_in = 0U;                                                                                              // | || [A.4.1] SM_T5I  ||
+    uint8_t t5_sh = 0U;                                                                                              // | || [A.4.1] SM_T5S  ||
+    int16_t t5_v = 0;                                                                                                // | || [A.4.1] SM_T5V  ||
+    omnicode_dual_rail16_t m16_f;                                                                                    // | || [A.4.1] SM_M16F ||
+    omnicode_dual_rail16_t m16_r;                                                                                    // | || [A.4.1] SM_M16R ||
+    omnicode_dual_rail32_t m27_r;                                                                                    // | || [A.4.1] SM_M27R ||
+    multi_ok = multi_ok                                                                                              // | || [A.4.1] SM_CK0  ||
+        && (omni_tryte5_encode_i16(OMNI_TRIT_ARITH_PROBE_T5_VAL4, &t5_in) == OMNI_TRIT_OK)                           // | || [A.4.1] SM_CK1  ||
+        && (omni_tryte5_shl(t5_in, OMNI_TRIT_ARITH_PROBE_SHIFT2, &t5_sh) == OMNI_TRIT_OK)                            // | || [A.4.1] SM_CK2  ||
+        && (omni_tryte5_decode_i16(t5_sh, &t5_v) == OMNI_TRIT_OK)                                                    // | || [A.4.1] SM_CK3  ||
+        && (t5_v == OMNI_TRIT_ARITH_PROBE_T5_SHL36)                                                                  // | || [A.4.1] SM_CK4  ||
+        && (omni_tryte5_shr(t5_sh, OMNI_TRIT_ARITH_PROBE_SHIFT2, &t5_sh) == OMNI_TRIT_OK)                            // | || [A.4.1] SM_CK5  ||
+        && (omni_tryte5_decode_i16(t5_sh, &t5_v) == OMNI_TRIT_OK)                                                    // | || [A.4.1] SM_CK6  ||
+        && (t5_v == OMNI_TRIT_ARITH_PROBE_T5_VAL4)                                                                   // | || [A.4.1] SM_CK7  ||
+        && (omni_dual_rail16_encode_i32(OMNI_TRIT_ARITH_PROBE_DR16_FAC, &m16_f) == OMNI_TRIT_OK)                     // | || [A.4.1] SM_CK8  ||
+        && (omni_dual_rail16_mul(m16_f, m16_f, OMNI_WALL_TRAP, &m16_r, &cr)                                          // | || [A.4.1] SM_CK9A ||
+            == OMNI_TRIT_ERR_OVERFLOW)                                                                               // | || [A.4.1] SM_CK9B ||
+        && (omni_dual_rail16_mul(m16_f, m16_f, OMNI_WALL_HOLD, &m16_r, &cr) == OMNI_TRIT_OK)                         // | || [A.4.1] SM_CK10 ||
+        && (omni_dual_rail16_decode_i32(m16_r, &s32) == OMNI_TRIT_OK)                                                // | || [A.4.1] SM_CK11 ||
+        && (s32 == (int32_t)OMNI_DUAL_RAIL16_SIGNED_MAX)                                                             // | || [A.4.1] SM_CK12 ||
+        && (omni_word27_mul(w27_a, w27_a, OMNI_WALL_CARRY, &m27_r, &cr) == OMNI_TRIT_OK)                             // | || [A.4.1] SM_CK13 ||
+        && (omni_word27_decode_i64(m27_r, &s64) == OMNI_TRIT_OK)                                                     // | || [A.4.1] SM_CK14 ||
+        && (s64 == OMNI_TRIT_ARITH_PROBE_W27_MAXSQ)                                                                  // | || [A.4.1] SM_CK15 ||
+        && (cr == (int8_t)OMNI_TRIT_ARITH_CARRY_POS1)                                                                // | || [A.4.1] SM_CK16 ||
+        && (omni_word27_shl(w27_b, OMNI_TRIT_ARITH_PROBE_SHIFT2, &m27_r) == OMNI_TRIT_OK)                            // | || [A.4.1] SM_CK17 ||
+        && (omni_word27_shr(m27_r, OMNI_TRIT_ARITH_PROBE_SHIFT2, &m27_r) == OMNI_TRIT_OK)                            // | || [A.4.1] SM_CK18 ||
+        && (omni_word27_decode_i64(m27_r, &s64) == OMNI_TRIT_OK)                                                     // | || [A.4.1] SM_CK19 ||
+        && (s64 == OMNI_TRIT_ARITH_PROBE_W27_STEP);                                                                  // | || [A.4.1] SM_CK20 ||
+  }                                                                                                                  // | || [A.4.1] SM_CLS  ||
   {                                                                                                                  // | || [A.4.1] GT_BLK  ||
     omnicode_trit_arith_cfg_t *const n_cfg = (omnicode_trit_arith_cfg_t *)OMNI_NULL;                                 // | || [A.4.1] N_CFG   ||
     omnicode_trit_arith_source_t *const n_src = (omnicode_trit_arith_source_t *)OMNI_NULL;                           // | || [A.4.1] N_SRC   ||
@@ -1590,7 +1841,7 @@ omni_trit_arith_edge_probe(void) OMNI_NOEXCEPT {                                
   OMNI_TRIPWIRE_GATE(swar_ok && wall_ok && multi_ok && gate_ok, OMNI_TRIT_ARITH_HALT);                               // | || [A.4.1] EP_TRP  ||
   return OMNI_TRIT_ARITH_PROCEED;                                                                                  // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x0249..0x024D) ]------------------------| || [A.4.2] DAR_MAP ||
+// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x028D..0x0293) ]------------------------| || [A.4.2] DAR_MAP ||
 // || | DAR_MAP 1: sec=A.1 | target=arith.h:O.3..O.4  | res=R20 | code=T0.F2C.ARITH.ERR_DISARMED_NULL_LOCK | 0xF3       | || [A.4.2] DAR_VFY ||
 // || | DAR_MAP 2: sec=A.2 | target=arith.h:B.1..B.4  | res=R10 | code=T0.F2C.ARITH.ERR_DIV_OR_MOD_BY_ZERO | 0xF8       | || [A.4.2] DAR_VAL ||
 // || | DAR_MAP 3: sec=A.3 | target=arith.h:resolve   | res=R15 | code=T0.F2C.ARITH.ERR_WALL_TRAP_OR_WINDOW | 0xF9      | || [A.4.2] DAR_ASR ||

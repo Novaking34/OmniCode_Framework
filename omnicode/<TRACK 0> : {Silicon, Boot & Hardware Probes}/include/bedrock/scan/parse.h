@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -40,8 +40,8 @@
 // || | @wx_safe       true                                                                                             | || [M.5] WX_SAFE   ||
 // || | @stratum       BASE_BEDROCK                                                                                     | || [EXT] STRATUM   ||
 // || | @format        c_header_leaf | freestanding_decoders | zero_libc                                                | || [EXT] FORMAT    ||
-// || | @width_ladder  8-bit / 16-bit / 32-bit / 64-bit unsigned & i8 / i16 signed + 1..16 hex nibble bounds            | || [EXT] LADDER    ||
-// || | @envelope      u8<=255 | u16<=65535 | u32<=0xFFFFFFFF | i8[-128..127] | i16[-32768..32767] | ASCII=0x20..0x7E   | || [EXT] ENVELOPE  ||
+// || | @width_ladder  8/16/32/64-bit unsigned & i8/i16/i32/i64 signed + 1..16 hex nibble bounds (u8/u16/u32/u64)       | || [EXT] LADDER    ||
+// || | @envelope      u8..u64 | i8..i64 | hex_u8..u64 | ASCII=0x20..0x7E | zero signed-overflow UB                     | || [EXT] ENVELOPE  ||
 // || | @tags          domain:scan subsystem:parse subsystems:3 class:c_header floor:2 leaf:1                           | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/prelude.h (0xFF), scan/types.h (0x01) | out: scan/{vault,identity,scan}.h, readers/  | || [M.6] WIRING    ||
@@ -181,6 +181,12 @@ extern "C" {                                                                    
 #define OMNI_SCAN_PARSE_I16_MAX 32767                                                                                // | || [PIN] I16_MAX   ||
 /** @brief Positive magnitude ceiling (32768) guarding negative int16_t decode without UB. */                        // | || [O.3.1] DOC_MAG ||
 #define OMNI_SCAN_PARSE_I16_NEG_MAG 32768                                                                            // | || [PIN] I16_MAG   ||
+/** @brief Inclusive signed int32_t lower floor (-2147483648 without negation overflow). */                          // | || [O.3.1] DOC_I3N ||
+#define OMNI_SCAN_PARSE_I32_MIN (-2147483647 - 1)                                                                    // | || [PIN] I32_MIN   ||
+/** @brief Inclusive signed int32_t upper ceiling (2147483647). */                                                   // | || [O.3.1] DOC_I3P ||
+#define OMNI_SCAN_PARSE_I32_MAX 2147483647                                                                           // | || [PIN] I32_MAX   ||
+/** @brief Positive magnitude ceiling (2147483648) guarding negative int32_t decode without UB. */                   // | || [O.3.1] DOC_M32 ||
+#define OMNI_SCAN_PARSE_I32_NEG_MAG OMNI_U_CONST(2147483648)                                                         // | || [PIN] I32_MAG   ||
 /** @brief Signed 32-bit int ceiling (0x7FFFFFFF) guarding find_char/find_str index cast. */                         // | || [O.3.1] DOC_IMX ||
 #define OMNI_SCAN_PARSE_FIND_INDEX_MAX OMNI_U_CONST(0x7FFFFFFF)                                                      // | || [PIN] FIND_MAX  ||
 /** @brief Leaf 1 mode bit 0: slice trim, search & atomic split primitives active (0x01). */                         // | || [O.3.1] DOC_MS  ||
@@ -227,6 +233,16 @@ enum omnicode_scan_parse_axioms {                                               
 };                                                                                                                   // | || [O.3.2] AX_END  ||
 /** @brief Inclusive uint64_t ceiling (~0ULL) avoiding magic literals in decimal overflow check. */                  // | || [O.3.2] DOC_U64 ||
 #define OMNI_SCAN_PARSE_U64_MAX (~((uint64_t)0U))                                                                    // | || [PIN] U64_MAX   ||
+/** @brief Inclusive signed int64_t upper ceiling (9223372036854775807LL). */                                        // | || [O.3.2] DOC_I6P ||
+#define OMNI_SCAN_PARSE_I64_MAX ((int64_t)9223372036854775807LL)                                                     // | || [PIN] I64_MAX   ||
+/** @brief Inclusive signed int64_t lower floor (-9223372036854775808 without UB). */                                // | || [O.3.2] DOC_I6N ||
+#define OMNI_SCAN_PARSE_I64_MIN ((int64_t)(-9223372036854775807LL - 1LL))                                            // | || [PIN] I64_MIN   ||
+/** @brief Positive unsigned magnitude ceiling (2^63) guarding int64_t minimum decode cleanly. */                    // | || [O.3.2] DOC_M64 ||
+#define OMNI_SCAN_PARSE_I64_NEG_MAG ((uint64_t)9223372036854775808ULL)                                               // | || [PIN] I64_MAG   ||
+/** @brief Probe 32-bit mixed-case hex sample (0xDEADBEEF) for omni_parse_hex_u32_slice. */                          // | || [O.3.2] DOC_H32 ||
+#define OMNI_SCAN_PARSE_PROBE_HEX_U32 ((uint32_t)OMNI_U_CONST(0xDEADBEEF))                                           // | || [PIN] HEX_U32   ||
+/** @brief Probe Track 0 Word27 lower floor (-3812798742493) for omni_parse_i64_slice. */                            // | || [O.3.2] DOC_W27 ||
+#define OMNI_SCAN_PARSE_PROBE_W27_MIN ((int64_t)(-3812798742493LL))                                                  // | || [PIN] W27_MIN   ||
 /** @brief Maximum size_t sentinel (~0) guarding omni_next_line against len + 1U wraparound. */                      // | || [O.3.2] DOC_SZM ||
 #define OMNI_SCAN_PARSE_SIZE_MAX (~((size_t)0U))                                                                     // | || [PIN] SIZE_MAX  ||
 /** @brief Stale ABI revision poison probe (99 != 5 -> -1:ROLLBACK). */                                              // | || [O.3.2] DOC_PRV ||
@@ -525,11 +541,6 @@ omni_slice_contains(omni_slice_t hay, const char *needle) OMNI_NOEXCEPT {       
   }                                                                                                                  // | || [B.1.1] CNT_E1  ||
   return omni_slice_contains_slice(hay, omni_slice_from_parts(needle, omni_cstr_len(needle)));                     // ==| || [B.1.1] CNT_RET ||
 }                                                                                                                    // | || [B.1.1] END_CNT ||
-/** @brief Constant-length n-byte equality delegating cleanly to Floor 0 omni_span_bytes_eq. */                      // | || [B.1.1] DOC_FXE ||
-OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.1] RET_FXE ||
-omni_fixed_bytes_equal(const char *a, const char *b, size_t n) OMNI_NOEXCEPT {                                       // | || [B.1.1] FN_FXE  ||
-  return omni_span_bytes_eq(a, b, n);                                                                              // ==| || [B.1.1] FXE_RET ||
-}                                                                                                                    // | || [B.1.1] END_FXE ||
 // || | ---[ B.1.2: Validate-Before-Write Bounded Span Splitters & Tokenizers (4 Helpers) ]---------------------------  | || [B.1.2] SPLITS  ||
 /** @brief Split slice s once on delimiter byte delim into left and right sub-slices. */                             // | || [B.1.2] DOC_SP1 ||
 OMNI_NODISCARD static inline bool omni_split_once_char(                                                              // | || [B.1.2] FN_SP1A ||
@@ -771,6 +782,65 @@ omni_parse_u8_slice(omni_slice_t s, uint8_t *out_val) OMNI_NOEXCEPT {           
   *out_val = (uint8_t)v;                                                                                             // | || [B.2.2] U8_OUT  ||
   return true;                                                                                                     // ==| || [B.2.2] U8_RET  ||
 }                                                                                                                    // | || [B.2.2] END_U8  ||
+/** @brief Parse signed 64-bit decimal slice (INT64_MIN..INT64_MAX) with zero signed UB. */                          // | || [B.2.2] DOC_I64 ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_I64 ||
+omni_parse_i64_slice(omni_slice_t s, int64_t *out_val) OMNI_NOEXCEPT {                                               // | || [B.2.2] FN_I64  ||
+  const uint64_t radix = (uint64_t)OMNI_SCAN_PARSE_DEC_RADIX;                                                        // | || [B.2.2] I64_RDX ||
+  size_t i = 0U;                                                                                                     // | || [B.2.2] I64_IDX ||
+  bool neg = false;                                                                                                  // | || [B.2.2] I64_NEG ||
+  uint64_t limit = (uint64_t)OMNI_SCAN_PARSE_I64_MAX;                                                                // | || [B.2.2] I64_LIM ||
+  uint64_t mag = 0U;                                                                                                 // | || [B.2.2] I64_MAG ||
+  if (out_val == OMNI_NULL) {                                                                                        // | || [B.2.2] I64_NUL ||
+    return false;                                                                                                    // | || [B.2.2] I64_F1  ||
+  }                                                                                                                  // | || [B.2.2] I64_E1  ||
+  s = omni_slice_trim(s);                                                                                            // | || [B.2.2] I64_TRM ||
+  if (omni_slice_is_empty(s)) {                                                                                      // | || [B.2.2] I64_EMP ||
+    return false;                                                                                                    // | || [B.2.2] I64_F2  ||
+  }                                                                                                                  // | || [B.2.2] I64_E2  ||
+  if (s.ptr[0] == '-') {                                                                                             // | || [B.2.2] I64_MIN ||
+    neg = true;                                                                                                      // | || [B.2.2] I64_SN  ||
+    limit = OMNI_SCAN_PARSE_I64_NEG_MAG;                                                                             // | || [B.2.2] I64_SLM ||
+    i = 1U;                                                                                                          // | || [B.2.2] I64_I1  ||
+  } else if (s.ptr[0] == '+') {                                                                                      // | || [B.2.2] I64_PLS ||
+    i = 1U;                                                                                                          // | || [B.2.2] I64_I2  ||
+  }                                                                                                                  // | || [B.2.2] I64_ESG ||
+  if (i >= s.len) {                                                                                                  // | || [B.2.2] I64_NDG ||
+    return false;                                                                                                    // | || [B.2.2] I64_F3  ||
+  }                                                                                                                  // | || [B.2.2] I64_E3  ||
+  for (; i < s.len; ++i) {                                                                                           // | || [B.2.2] I64_LP  ||
+    const char ch = s.ptr[i];                                                                                        // | || [B.2.2] I64_CH  ||
+    uint64_t digit;                                                                                                  // | || [B.2.2] I64_DIG ||
+    if ((ch < '0') || (ch > '9')) {                                                                                  // | || [B.2.2] I64_BAD ||
+      return false;                                                                                                  // | || [B.2.2] I64_F4  ||
+    }                                                                                                                // | || [B.2.2] I64_E4  ||
+    digit = (uint64_t)(ch - '0');                                                                                    // | || [B.2.2] I64_CVT ||
+    if (mag > ((limit - digit) / radix)) {                                                                           // | || [B.2.2] I64_OVF ||
+      return false;                                                                                                  // | || [B.2.2] I64_F5  ||
+    }                                                                                                                // | || [B.2.2] I64_E5  ||
+    mag = (mag * radix) + digit;                                                                                     // | || [B.2.2] I64_MUL ||
+  }                                                                                                                  // | || [B.2.2] I64_ELP ||
+  if (neg) {                                                                                                         // | || [B.2.2] I64_APP ||
+    if (mag == OMNI_SCAN_PARSE_I64_NEG_MAG) {                                                                        // | || [B.2.2] I64_EMN ||
+      *out_val = OMNI_SCAN_PARSE_I64_MIN;                                                                            // | || [B.2.2] I64_SMN ||
+    } else {                                                                                                         // | || [B.2.2] I64_ENM ||
+      *out_val = -(int64_t)mag;                                                                                      // | || [B.2.2] I64_FLP ||
+    }                                                                                                                // | || [B.2.2] I64_EE  ||
+  } else {                                                                                                           // | || [B.2.2] I64_POS ||
+    *out_val = (int64_t)mag;                                                                                         // | || [B.2.2] I64_OUT ||
+  }                                                                                                                  // | || [B.2.2] I64_ENG ||
+  return true;                                                                                                     // ==| || [B.2.2] I64_RET ||
+}                                                                                                                    // | || [B.2.2] END_I64 ||
+/** @brief Parse signed 32-bit decimal slice (INT32_MIN..INT32_MAX) without UB. */                                   // | || [B.2.2] DOC_I32 ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_I32 ||
+omni_parse_i32_slice(omni_slice_t s, int32_t *out_val) OMNI_NOEXCEPT {                                               // | || [B.2.2] FN_I32  ||
+  int64_t v = 0;                                                                                                     // | || [B.2.2] I32_VAL ||
+  if ((out_val == OMNI_NULL) || !omni_parse_i64_slice(s, &v)                                                         // | || [B.2.2] I32_CK1 ||
+      || (v < (int64_t)OMNI_SCAN_PARSE_I32_MIN) || (v > (int64_t)OMNI_SCAN_PARSE_I32_MAX)) {                         // | || [B.2.2] I32_CK2 ||
+    return false;                                                                                                    // | || [B.2.2] I32_F   ||
+  }                                                                                                                  // | || [B.2.2] I32_E   ||
+  *out_val = (int32_t)v;                                                                                             // | || [B.2.2] I32_OUT ||
+  return true;                                                                                                     // ==| || [B.2.2] I32_RET ||
+}                                                                                                                    // | || [B.2.2] END_I32 ||
 /** @brief Parse signed 16-bit decimal slice (-32768..32767) into *out_val without UB. */                            // | || [B.2.2] DOC_I16 ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_I16 ||
 omni_parse_i16_slice(omni_slice_t s, int16_t *out_val) OMNI_NOEXCEPT {                                               // | || [B.2.2] FN_I16  ||
@@ -870,6 +940,18 @@ omni_parse_hex_u64_slice(omni_slice_t s, uint64_t *out_val) OMNI_NOEXCEPT {     
   *out_val = acc;                                                                                                    // | || [B.2.2] H64_OUT ||
   return true;                                                                                                     // ==| || [B.2.2] H64_RET ||
 }                                                                                                                    // | || [B.2.2] END_H64 ||
+/** @brief Parse bounded 0x-prefixed 32-bit hex slice (1..8 nibbles, 0..0xFFFFFFFF). */                              // | || [B.2.2] DOC_H32 ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_H32 ||
+omni_parse_hex_u32_slice(omni_slice_t s, uint32_t *out_val) OMNI_NOEXCEPT {                                          // | || [B.2.2] FN_H32  ||
+  uint64_t v = 0U;                                                                                                   // | || [B.2.2] H32_VAL ||
+  s = omni_slice_trim(s);                                                                                            // | || [B.2.2] H32_TRM ||
+  if ((out_val == OMNI_NULL) || (s.len > (size_t)OMNI_SCAN_PARSE_HEX_MAX_LEN_U32)                                    // | || [B.2.2] H32_CK1 ||
+      || !omni_parse_hex_u64_slice(s, &v) || (v > (uint64_t)OMNI_SCAN_PARSE_U32_MAX)) {                              // | || [B.2.2] H32_CK2 ||
+    return false;                                                                                                    // | || [B.2.2] H32_F   ||
+  }                                                                                                                  // | || [B.2.2] H32_E   ||
+  *out_val = (uint32_t)v;                                                                                            // | || [B.2.2] H32_OUT ||
+  return true;                                                                                                     // ==| || [B.2.2] H32_RET ||
+}                                                                                                                    // | || [B.2.2] END_H32 ||
 /** @brief Parse bounded 0x-prefixed 16-bit hex slice (1..4 nibbles, 0..0xFFFF). */                                  // | || [B.2.2] DOC_H16 ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_H16 ||
 omni_parse_hex_u16_slice(omni_slice_t s, uint16_t *out_val) OMNI_NOEXCEPT {                                          // | || [B.2.2] FN_H16  ||
@@ -1498,6 +1580,9 @@ omni_scan_parse_edge_probe(void) OMNI_NOEXCEPT {                                
   int8_t rmin = 0;                                                                                                   // | || [A.4.1] OUT_RMN ||
   int8_t rmax = 0;                                                                                                   // | || [A.4.1] OUT_RMX ||
   int16_t i16v = 0;                                                                                                  // | || [A.4.1] OUT_I16 ||
+  int32_t i32v = 0;                                                                                                  // | || [A.4.1] OUT_I32 ||
+  int64_t i64v = 0;                                                                                                  // | || [A.4.1] OUT_I64 ||
+  uint32_t hx32 = 0U;                                                                                                // | || [A.4.1] OUT_H32 ||
   uint16_t hx16 = 0U;                                                                                                // | || [A.4.1] OUT_H16 ||
   uint8_t hx8 = 0U;                                                                                                  // | || [A.4.1] OUT_H8  ||
   bool bv = false;                                                                                                   // | || [A.4.1] OUT_BV  ||
@@ -1525,7 +1610,7 @@ omni_scan_parse_edge_probe(void) OMNI_NOEXCEPT {                                
       && omni_slice_eq(lf, "k") && omni_slice_eq(rt, "v")                                                            // | || [A.4.1] SL_5    ||
       && omni_split_two_tokens(OMNI_SLICE_LIT("  X+4\texec_gp "), &lf, &rt)                                          // | || [A.4.1] SL_6    ||
       && omni_slice_eq(lf, "X+4") && omni_slice_eq(rt, "exec_gp")                                                    // | || [A.4.1] SL_7    ||
-      && omni_fixed_bytes_equal("OMNI", "OMNI", (size_t)OMNI_SCAN_PARSE_MODE_COUNT)                                  // | || [A.4.1] SL_8    ||
+      && omni_span_bytes_eq("OMNI", "OMNI", (size_t)OMNI_SCAN_PARSE_MODE_COUNT)                                      // | || [A.4.1] SL_8    ||
       && omni_next_line(crlf_buf, sizeof(crlf_buf) - 1U, &cur, &ln1) && omni_slice_eq(ln1, "line1")                  // | || [A.4.1] SL_9    ||
       && omni_next_line(crlf_buf, sizeof(crlf_buf) - 1U, &cur, &ln2) && omni_slice_eq(ln2, "line2")                  // | || [A.4.1] SL_10   ||
       && !omni_next_line(crlf_buf, sizeof(crlf_buf) - 1U, &cur, &ln2);                                               // | || [A.4.1] SL_11   ||
@@ -1538,6 +1623,17 @@ omni_scan_parse_edge_probe(void) OMNI_NOEXCEPT {                                
       && (u8v == (uint8_t)OMNI_SCAN_PARSE_U8_MAX)                                                                    // | || [A.4.1] NM_5B   ||
       && omni_parse_i16_slice(OMNI_SLICE_LIT("-32768"), &i16v)                                                       // | || [A.4.1] NM_6A   ||
       && (i16v == (int16_t)OMNI_SCAN_PARSE_I16_MIN)                                                                  // | || [A.4.1] NM_6B   ||
+      && omni_parse_i32_slice(OMNI_SLICE_LIT("-2147483648"), &i32v)                                                  // | || [A.4.1] NM_I3A  ||
+      && (i32v == (int32_t)OMNI_SCAN_PARSE_I32_MIN)                                                                  // | || [A.4.1] NM_I3B  ||
+      && !omni_parse_i32_slice(OMNI_SLICE_LIT("2147483648"), &i32v)                                                  // | || [A.4.1] NM_I3O  ||
+      && omni_parse_i64_slice(OMNI_SLICE_LIT("-9223372036854775808"), &i64v)                                         // | || [A.4.1] NM_I6A  ||
+      && (i64v == OMNI_SCAN_PARSE_I64_MIN)                                                                           // | || [A.4.1] NM_I6B  ||
+      && omni_parse_i64_slice(OMNI_SLICE_LIT("-3812798742493"), &i64v)                                               // | || [A.4.1] NM_W27A ||
+      && (i64v == OMNI_SCAN_PARSE_PROBE_W27_MIN)                                                                     // | || [A.4.1] NM_W27B ||
+      && !omni_parse_i64_slice(OMNI_SLICE_LIT("9223372036854775808"), &i64v)                                         // | || [A.4.1] NM_I6O  ||
+      && omni_parse_hex_u32_slice(OMNI_SLICE_LIT("0xDeadBeef"), &hx32)                                               // | || [A.4.1] NM_H3A  ||
+      && (hx32 == OMNI_SCAN_PARSE_PROBE_HEX_U32)                                                                     // | || [A.4.1] NM_H3B  ||
+      && !omni_parse_hex_u32_slice(OMNI_SLICE_LIT("0x100000000"), &hx32)                                             // | || [A.4.1] NM_H3O  ||
       && omni_parse_i8_range(OMNI_SLICE_LIT("-13..+13"), &rmin, &rmax)                                               // | || [A.4.1] NM_7A   ||
       && (rmin == OMNI_SCAN_PARSE_PROBE_RANGE_NEG) && (rmax == OMNI_SCAN_PARSE_PROBE_RANGE_POS)                      // | || [A.4.1] NM_7B   ||
       && omni_parse_hex_u16_slice(OMNI_SLICE_LIT("0x8000"), &hx16)                                                   // | || [A.4.1] NM_8A   ||
@@ -1550,7 +1646,7 @@ omni_scan_parse_edge_probe(void) OMNI_NOEXCEPT {                                
       && omni_parse_bool_slice(OMNI_SLICE_LIT("false"), &bv) && !bv;                                                 // | || [A.4.1] NM_12   ||
   clen = omni_copy_slice_fixed(cbuf, sizeof(cbuf), OMNI_SLICE_LIT(" OMNI "));                                        // | || [A.4.1] DO_CPY  ||
   cpy_ok = (clen == (uint8_t)OMNI_SCAN_PARSE_MODE_COUNT) && (cbuf[sizeof(cbuf) - 1U] == '\0')                        // | || [A.4.1] CP_1    ||
-      && omni_fixed_bytes_equal(cbuf, "OMNI", (size_t)clen)                                                          // | || [A.4.1] CP_2    ||
+      && omni_span_bytes_eq(cbuf, "OMNI", (size_t)clen)                                                              // | || [A.4.1] CP_2    ||
       && (omni_copy_slice_fixed(                                                                                     // | || [A.4.1] CP_3A   ||
               (char *)OMNI_NULL, OMNI_SCAN_PARSE_PROBE_OVER_COPY_CAP, OMNI_SLICE_LIT("x")) == 0U);                   // | || [A.4.1] CP_3B   ||
   omni_memzero_fixed(cbuf, sizeof(cbuf));                                                                            // | || [A.4.1] CP_SCRB ||

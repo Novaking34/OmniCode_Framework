@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -188,6 +188,30 @@ extern "C" {                                                                    
 #define OMNI_CODES_BATON_BIT OMNI_U_CONST(1)                                                                         // | || [PIN] BATON_01  ||
 /** @brief Required upstream Floor 0 prelude.h frontier mask beneath Floor 2A (0xFF = 255). */                       // | || [O.3.1] DOC_UPM ||
 #define OMNI_CODES_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(255)                                                           // | || [PIN] UP_0XFF   ||
+/** @brief Fixed 3-byte 0xF7 escape frame header length [0xF7, sub_tag, arg_byte]. */                                // | || [O.3.1] DOC_EH  ||
+#define OMNI_ESC_HEADER_BYTES OMNI_U_CONST(3)                                                                        // | || [PIN] ESC_HDR=3 ||
+/** @brief Immutable minimum payload byte cap for 0xF7 escape frames (1 byte). */                                    // | || [O.3.1] DOC_EM0 ||
+#define OMNI_ESC_PAYLOAD_ABS_MIN OMNI_U_CONST(1)                                                                     // | || [PIN] ESC_MIN=1 ||
+/** @brief Immutable maximum payload byte cap for 0xF7 escape frames (242 = Tryte5 data max). */                     // | || [O.3.1] DOC_EM1 ||
+#define OMNI_ESC_PAYLOAD_ABS_MAX OMNI_U_CONST(242)                                                                   // | || [PIN] ESC_MX242 ||
+/** @brief Stack-only byte footprint of omnicode_escape_frame_t (8 bytes, 0 padding). */                             // | || [O.3.1] DOC_EP8 ||
+#define OMNI_ESC_FRAME_POD_BYTES OMNI_U_CONST(8)                                                                     // | || [PIN] ESC_POD=8 ||
+/** @brief Escape sub-tag 1: single escaped literal sentinel octet (0xF3..0xFF) in arg_byte. */                      // | || [O.3.1] DOC_ES1 ||
+#define OMNI_ESC_SUB_LITERAL_OCTET OMNI_U_CONST(1)                                                                   // | || [PIN] ESC_LIT=1 ||
+/** @brief Escape sub-tag 2: bounded raw binary payload span (1..max_payload bytes). */                              // | || [O.3.1] DOC_ES2 ||
+#define OMNI_ESC_SUB_RAW_SPAN OMNI_U_CONST(2)                                                                        // | || [PIN] ESC_RAW=2 ||
+/** @brief Escape sub-tag 3: Track 3 VX02 Scripture ROM capsule marker payload. */                                   // | || [O.3.1] DOC_ES3 ||
+#define OMNI_ESC_SUB_VX02_ROM OMNI_U_CONST(3)                                                                        // | || [PIN] ESC_VX3=3 ||
+/** @brief Escape sub-tag 4: ALGO-02 V2 cryptographic seal payload marker. */                                        // | || [O.3.1] DOC_ES4 ||
+#define OMNI_ESC_SUB_ALGO02_SEAL OMNI_U_CONST(4)                                                                     // | || [PIN] ESC_SL4=4 ||
+/** @brief Escape sub-tag 5: Track 4 FaithNet FNP/1 frame capsule payload. */                                        // | || [O.3.1] DOC_ES5 ||
+#define OMNI_ESC_SUB_FNP1_FRAME OMNI_U_CONST(5)                                                                      // | || [PIN] ESC_FN5=5 ||
+/** @brief Escape sub-tag 6: stream resynchronization barrier [0xF7, 0x06, 0x00]. */                                 // | || [O.3.1] DOC_ES6 ||
+#define OMNI_ESC_SUB_RESYNC OMNI_U_CONST(6)                                                                          // | || [PIN] ESC_SYN=6 ||
+/** @brief Lowest valid 0xF7 escape sub-tag ID (1 = LITERAL_OCTET). */                                               // | || [O.3.1] DOC_ESN ||
+#define OMNI_ESC_SUB_MIN OMNI_ESC_SUB_LITERAL_OCTET                                                                  // | || [PIN] ESC_MN=1  ||
+/** @brief Highest valid 0xF7 escape sub-tag ID (6 = RESYNC). */                                                     // | || [O.3.1] DOC_ESX ||
+#define OMNI_ESC_SUB_MAX OMNI_ESC_SUB_RESYNC                                                                         // | || [PIN] ESC_MX=6  ||
 // || | ---[ O.3.2: Hoverable Codes Axiom Enum Mirrors, Sentinel Code Enum & Fault-Probe Tokens ]---------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 Tryte5, sentinel, POD & baton pins for clangd. */                      // | || [O.3.2] DOC_AXE ||
@@ -241,6 +265,8 @@ typedef enum omnicode_sentinel_code {                                           
 #define OMNI_CODES_OVER_CNT14 ((uint8_t)OMNI_U_CONST(14))                                                            // | || [PIN] OVR_CNT14 ||
 /** @brief Mid-range Tryte5 payload data byte probe constant (120 inside 0..242). */                                 // | || [O.3.2] DOC_M12 ||
 #define OMNI_CODES_MID_DATA_120 ((uint8_t)OMNI_U_CONST(120))                                                         // | || [PIN] MID_120   ||
+/** @brief Byte index of arg_byte inside 3-byte 0xF7 escape header (2). */                                           // | || [O.3.2] DOC_EIX ||
+#define OMNI_ESC_IDX_ARG ((size_t)OMNI_U_CONST(2))                                                                   // | || [PIN] ESC_ARG2  ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Sentinel Policy Clamps & 8B/20B Twin-Rail Codes POD Ontology | Z=0 FALLBACK ]-------------+ || [O.4] FALLBACK  ||
@@ -269,8 +295,8 @@ typedef enum omnicode_sentinel_code {                                           
 #elif defined(OMNI_CODES_DEF_MODE_MASK) || defined(OMNI_CODES_ESCAPE_POLICY)                                         // | || [O.4.1] CHK_IN2 ||
 /** @brief Compile-time provenance: 1 when -D DEF_MODE_MASK or ESCAPE_POLICY override applied. */                    // | || [O.4.1] DOC_IN2 ||
 #define OMNI_CODES_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON2 ||
-#elif defined(OMNI_CODES_STRICT_NULL_TRAP)                                                                           // | || [O.4.1] CHK_IN3 ||
-/** @brief Compile-time provenance: 1 when -D STRICT_NULL_TRAP override applied. */                                  // | || [O.4.1] DOC_IN3 ||
+#elif defined(OMNI_CODES_STRICT_NULL_TRAP) || defined(OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD)                              // | || [O.4.1] CHK_IN3 ||
+/** @brief Compile-time provenance: 1 when -D STRICT_NULL_TRAP or ESCAPE_MAX_PAYLOAD applied. */                     // | || [O.4.1] DOC_IN3 ||
 #define OMNI_CODES_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON3 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
 /** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 codes fallback defaults apply. */                      // | || [O.4.1] DOC_IN0 ||
@@ -289,6 +315,10 @@ typedef enum omnicode_sentinel_code {                                           
 /** @brief Quarantined 0xFF strict null trap (1 = fail-closed -2:HALT; 0 = paused 0:AWAIT). */                       // | || [O.4.2] DOC_NUL ||
 #define OMNI_CODES_STRICT_NULL_TRAP OMNI_U_CONST(1)                                                                  // | || [DFLT] NUL=1    ||
 #endif /* OMNI_CODES_STRICT_NULL_TRAP */                                                                             // | || [O.4.2] END_NUL ||
+#ifndef OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD                                                                             // | || [O.4.2] IF_ESMX ||
+/** @brief Quarantined 0xF7 escape frame payload byte cap (default 242; clamped [1..242]). */                        // | || [O.4.2] DOC_ESM ||
+#define OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD OMNI_ESC_PAYLOAD_ABS_MAX                                                    // | || [DFLT] ESMX=242 ||
+#endif /* OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD */                                                                        // | || [O.4.2] END_ESM ||
 #if (((OMNI_CODES_DEF_MODE_MASK) & OMNI_CODES_MODE_NULL_LOCK) == OMNI_U_CONST(0))                                    // | || [O.4.2] CLM_NLK ||
 #error "O.4 OMNI_CODES_DEF_MODE_MASK must keep bit 3 (0x08 OMNI_CODES_MODE_NULL_LOCK) armed"                         // | || [O.4.2] ERR_NLK ||
 #endif                                                                                                               // | || [O.4.2] END_CNL ||
@@ -301,6 +331,12 @@ typedef enum omnicode_sentinel_code {                                           
 #if ((OMNI_CODES_STRICT_NULL_TRAP) > OMNI_U_CONST(1))                                                                // | || [O.4.2] CLM_SNT ||
 #error "O.4 OMNI_CODES_STRICT_NULL_TRAP must stay within boolean corridor [0, 1]"                                    // | || [O.4.2] ERR_SNT ||
 #endif                                                                                                               // | || [O.4.2] END_CSN ||
+#if ((OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD) < OMNI_ESC_PAYLOAD_ABS_MIN)                                                  // | || [O.4.2] CLM_ES0 ||
+#error "O.4 OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD must be >= 1"                                                           // | || [O.4.2] ERR_ES0 ||
+#endif                                                                                                               // | || [O.4.2] END_CE0 ||
+#if ((OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD) > OMNI_ESC_PAYLOAD_ABS_MAX)                                                  // | || [O.4.2] CLM_ES1 ||
+#error "O.4 OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD exceeded Tryte5 data ceiling (242)"                                     // | || [O.4.2] ERR_ES1 ||
+#endif                                                                                                               // | || [O.4.2] END_CE1 ||
 // || | ---[ O.4.3: Codes Provenance, Twin-Rail Enums & 8B/20B POD Ontology (!__ASSEMBLER__) ]------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=DATA, 11=CONFIG_DATA). */                     // | || [O.4.3] DOC_SRC ||
@@ -332,6 +368,15 @@ typedef struct omnicode_codes_cfg {                                             
   uint8_t strict_null_trap;   /**< Policy for 0xFF null: 1=HALT, 0=AWAIT (byte 6). */                                // | || [POD] NUL_TRP   ||
   uint8_t sentinel_count_pin; /**< Mandatory Tryte5 sentinel slot pin == 13 (byte 7). */                             // | || [POD] SENT_PIN  ||
 } omnicode_codes_cfg_t;                                                                                            // ==| || [POD] END_CF    ||
+/** @brief Stack-only 8B POD describing a bounded 0xF7 escape frame (2B align, 0 pad). */                            // | || [O.4.3] DOC_EF  ||
+typedef struct omnicode_escape_frame {                                                                               // | || [O.4.3] EF_STR  ||
+  uint8_t escape_byte;    /**< Escape prefix byte == 0xF7 (byte 0). */                                               // | || [POD] EF_ESC    ||
+  uint8_t sub_tag;        /**< Valid sub-tag ID in [1..6] (byte 1). */                                               // | || [POD] EF_TAG    ||
+  uint8_t arg_byte;       /**< Escaped octet (LIT), 0 (RESYNC), or payload len (byte 2). */                          // | || [POD] EF_ARG    ||
+  uint8_t header_bytes;   /**< Fixed 3-byte frame header length == 3 (byte 3). */                                    // | || [POD] EF_HDR    ||
+  uint16_t payload_bytes; /**< Trailing payload byte count in [0..242] (bytes 4..5). */                              // | || [POD] EF_PAY    ||
+  uint16_t frame_bytes;   /**< Total frame bytes (header_bytes + payload_bytes, bytes 6..7). */                      // | || [POD] EF_TOT    ||
+} omnicode_escape_frame_t;                                                                                         // ==| || [POD] END_EF    ||
 /** @brief Stack-only 20B POD Flight Card carrying Leaf 0 Tryte5 pins, T4 & 0x01 baton. */                           // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_codes_flight_card {                                                                          // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev;  /**< Interface rev matching OMNI_CODES_INTERFACE_REV (bytes 0..3). */                     // | || [FC] INTF_REV   ||
@@ -502,6 +547,78 @@ OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_byte_at_slot(
   *out_byte = (uint8_t)((uint8_t)OMNI_TRYTE5_SENTINEL_MIN + slot);                                                   // | || [B.1.2] BYT_WR  ||
   return OMNI_CODES_PROCEED;                                                                                       // ==| || [B.1.2] BYT_OK  ||
 }                                                                                                                    // | || [B.1.2] END_BYT ||
+// || | ---[ B.1.3: Bounded 0xF7 Escape Frame Contract (Sub-Tag Validator, Parser & Literal Encoder) ]----------------  | || [B.1.3] ESC_FRM ||
+/** @brief Return true iff sub_tag sits inside the 6 valid 0xF7 escape frame sub-tags [1..6]. */                     // | || [B.1.3] DOC_ETG ||
+OMNI_NODISCARD static inline bool omni_codes_is_valid_escape_subtag(uint8_t sub_tag) OMNI_NOEXCEPT {                 // | || [B.1.3] FN_ETG  ||
+  return (sub_tag >= (uint8_t)OMNI_ESC_SUB_MIN) && (sub_tag <= (uint8_t)OMNI_ESC_SUB_MAX);                         // ==| || [B.1.3] RET_ETG ||
+}                                                                                                                    // | || [B.1.3] END_ETG ||
+/**
+ * @brief Parse bounded 0xF7 escape frame header and payload length without mutating on fault.
+ * @param[in] buf Candidate stream bytes starting at 0xF7 prefix.
+ * @param[in] len Available byte count in buf.
+ * @param[in] max_payload Payload length ceiling in [1..242].
+ * @param[out] out_frame Optional non-aliasing sink written strictly on +1:PROCEED.
+ * @return +1 complete frame, 0 truncated awaiting bytes, -1 bad prefix/tag/arg, or -2 on 0xFF.
+ */                                                                                                                  // | || [B.1.3] DOC_EPR ||
+OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_escape_frame_parse(                               // | || [B.1.3] FN_EPR  ||
+    const uint8_t *buf, size_t len, uint16_t max_payload,                                                            // | || [B.1.3] EPR_A1  ||
+    omnicode_escape_frame_t *OMNI_RESTRICT out_frame                                                                 // | || [B.1.3] EPR_A2  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.3] EPR_OPN ||
+  uint8_t tag;                                                                                                       // | || [B.1.3] VAR_TAG ||
+  uint8_t arg;                                                                                                       // | || [B.1.3] VAR_ARG ||
+  uint16_t pay_len = 0U;                                                                                             // | || [B.1.3] VAR_PAY ||
+  uint16_t tot_len = (uint16_t)OMNI_ESC_HEADER_BYTES;                                                                // | || [B.1.3] VAR_TOT ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.1.3] EPR_C1  ||
+      ((buf == OMNI_NULL) && (len > 0U)) || (max_payload < (uint16_t)OMNI_ESC_PAYLOAD_ABS_MIN)                       // | || [B.1.3] EPR_C2  ||
+          || (max_payload > (uint16_t)OMNI_ESC_PAYLOAD_ABS_MAX),                                                     // | || [B.1.3] EPR_C3  ||
+      OMNI_CODES_ROLLBACK);                                                                                          // | || [B.1.3] EPR_RB1 ||
+  if (len == 0U) { return OMNI_CODES_AWAIT; }                                                                        // | || [B.1.3] EPR_AW0 ||
+  OMNI_THROW_IF(buf[0] != (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN, OMNI_CODES_ROLLBACK);                                // | || [B.1.3] EPR_PFX ||
+  if (len < (size_t)OMNI_ESC_IDX_ARG) { return OMNI_CODES_AWAIT; }                                                   // | || [B.1.3] EPR_AW1 ||
+  tag = buf[1];                                                                                                      // | || [B.1.3] EPR_TAG ||
+  OMNI_TRIPWIRE_GATE(tag != OMNI_CODES_VOID_U8, OMNI_CODES_HALT);                                                    // | || [B.1.3] EPR_HLT ||
+  OMNI_THROW_IF(!omni_codes_is_valid_escape_subtag(tag), OMNI_CODES_ROLLBACK);                                       // | || [B.1.3] EPR_TGK ||
+  if (len < (size_t)OMNI_ESC_HEADER_BYTES) { return OMNI_CODES_AWAIT; }                                              // | || [B.1.3] EPR_AW2 ||
+  arg = buf[OMNI_ESC_IDX_ARG];                                                                                       // | || [B.1.3] EPR_ARG ||
+  if (tag == (uint8_t)OMNI_ESC_SUB_LITERAL_OCTET) {                                                                  // | || [B.1.3] IF_LIT  ||
+    OMNI_THROW_IF(!omni_is_sentinel_byte(arg), OMNI_CODES_ROLLBACK);                                                 // | || [B.1.3] LIT_OK  ||
+  } else if (tag == (uint8_t)OMNI_ESC_SUB_RESYNC) {                                                                  // | || [B.1.3] EL_SYN  ||
+    OMNI_THROW_IF(arg != 0U, OMNI_CODES_ROLLBACK);                                                                   // | || [B.1.3] SYN_OK  ||
+  } else {                                                                                                           // | || [B.1.3] EL_PAY  ||
+    OMNI_THROW_IF((arg == 0U) || ((uint16_t)arg > max_payload), OMNI_CODES_ROLLBACK);                                // | || [B.1.3] PAY_OK  ||
+    pay_len = (uint16_t)arg;                                                                                         // | || [B.1.3] SET_PAY ||
+    tot_len = (uint16_t)((uint16_t)OMNI_ESC_HEADER_BYTES + pay_len);                                                 // | || [B.1.3] SET_TOT ||
+    if (len < (size_t)tot_len) { return OMNI_CODES_AWAIT; }                                                          // | || [B.1.3] PAY_AWT ||
+  }                                                                                                                  // | || [B.1.3] END_IF  ||
+  if (out_frame != OMNI_NULL) {                                                                                      // | || [B.1.3] WR_IF   ||
+    out_frame->escape_byte = (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN;                                                   // | || [B.1.3] WR_ESC  ||
+    out_frame->sub_tag = tag;                                                                                        // | || [B.1.3] WR_TAG  ||
+    out_frame->arg_byte = arg;                                                                                       // | || [B.1.3] WR_ARG  ||
+    out_frame->header_bytes = (uint8_t)OMNI_ESC_HEADER_BYTES;                                                        // | || [B.1.3] WR_HDR  ||
+    out_frame->payload_bytes = pay_len;                                                                              // | || [B.1.3] WR_PAY  ||
+    out_frame->frame_bytes = tot_len;                                                                                // | || [B.1.3] WR_TOT  ||
+  }                                                                                                                  // | || [B.1.3] WR_END  ||
+  return OMNI_CODES_PROCEED;                                                                                       // ==| || [B.1.3] EPR_OK  ||
+}                                                                                                                    // | || [B.1.3] END_EPR ||
+/**
+ * @brief Encode literal sentinel byte (0xF3..0xFF) into 3-byte 0xF7 escape frame [0xF7, 1, byte].
+ * @param[in] literal_byte Sentinel byte in 0xF3..0xFF to wrap safely inside data stream.
+ * @param[out] out_buf Non-null destination buffer of at least 3 bytes.
+ * @param[in] cap Destination buffer capacity in bytes.
+ * @return +1 PROCEED on 3-byte write, or -1 ROLLBACK on non-sentinel byte, NULL, or cap < 3.
+ */                                                                                                                  // | || [B.1.3] DOC_ENC ||
+OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_escape_encode_literal(                            // | || [B.1.3] FN_ENC  ||
+    uint8_t literal_byte, uint8_t *OMNI_RESTRICT out_buf, size_t cap                                                 // | || [B.1.3] ENC_ARG ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.3] ENC_OPN ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.1.3] ENC_C1  ||
+      (out_buf == OMNI_NULL) || (cap < (size_t)OMNI_ESC_HEADER_BYTES)                                                // | || [B.1.3] ENC_C2  ||
+          || !omni_is_sentinel_byte(literal_byte),                                                                   // | || [B.1.3] ENC_C3  ||
+      OMNI_CODES_ROLLBACK);                                                                                          // | || [B.1.3] ENC_RB  ||
+  out_buf[0] = (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN;                                                                 // | || [B.1.3] ENC_B0  ||
+  out_buf[1] = (uint8_t)OMNI_ESC_SUB_LITERAL_OCTET;                                                                  // | || [B.1.3] ENC_B1  ||
+  out_buf[OMNI_ESC_IDX_ARG] = literal_byte;                                                                          // | || [B.1.3] ENC_B2  ||
+  return OMNI_CODES_PROCEED;                                                                                       // ==| || [B.1.3] ENC_OK  ||
+}                                                                                                                    // | || [B.1.3] END_ENC ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Codes Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]---------------+ || [B.2] RESOLVE   ||
 // || | DOC: WHAT - Validates 8B codes policy cards (B.2.1) and resolves stack sinks atomically (B.2.2).                | || [B.2] DOC_WHAT  ||
@@ -726,8 +843,9 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] SA7_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA8_OPN ||
     (sizeof(omnicode_codes_cfg_t) == OMNI_CODES_CFG_BYTES)                                                           // | || [A.1.1] SA8_A   ||
-        && (sizeof(omnicode_codes_flight_card_t) == OMNI_CODES_FLIGHT_CARD_BYTES),                                   // | || [A.1.1] SA8_B   ||
-    codes_pod_sizes_pin, "Codes cfg (8B) and Flight Card (20B) PODs must carry zero padding"                         // | || [A.1.1] SA8_MSG ||
+        && (sizeof(omnicode_codes_flight_card_t) == OMNI_CODES_FLIGHT_CARD_BYTES)                                    // | || [A.1.1] SA8_B   ||
+        && (sizeof(omnicode_escape_frame_t) == OMNI_ESC_FRAME_POD_BYTES),                                            // | || [A.1.1] SA8_C   ||
+    codes_pod_sizes_pin, "Codes cfg (8B), Flight Card (20B) & escape frame (8B) must carry 0 pad"                    // | || [A.1.1] SA8_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA8_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA9_OPN ||
     (OMNI_CODES_HALT == -2) && (OMNI_CODES_ROLLBACK == -1)                                                           // | || [A.1.1] SA9_A   ||

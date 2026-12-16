@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -126,6 +126,16 @@ extern "C" {                                                                    
 #define OMNI_SCAN_IDENTITY_FALLBACK_RMIN OMNI_U_CONST(1)                                                             // | || [PIN] FBK_RMN1  ||
 /** @brief Structural ASCII delimiter pin for TOML key=value separator ('=' = 0x3D). */                              // | || [O.3.1] DOC_EQ  ||
 #define OMNI_SCAN_IDENTITY_EQ_CH '='                                                                                 // | || [PIN] CH_EQ     ||
+/** @brief Structural ASCII tag sigil pin for Block 1 @key metadata fields ('@' = 0x40). */                          // | || [O.3.1] DOC_AT  ||
+#define OMNI_SCAN_IDENTITY_AT_CH '@'                                                                                 // | || [PIN] CH_AT     ||
+/** @brief Structural ASCII comment prefix pin for ASM/INI semicolon lines (';' = 0x3B). */                          // | || [O.3.1] DOC_SM  ||
+#define OMNI_SCAN_IDENTITY_SEMI_CH ';'                                                                               // | || [PIN] CH_SEMI   ||
+/** @brief Byte length (2) of two-char comment & wall prefixes ("//", "--", "||"). */                                // | || [O.3.1] DOC_DP2 ||
+#define OMNI_SCAN_IDENTITY_DBL_PFX_LEN OMNI_U_CONST(2)                                                               // | || [PIN] DBL_PFX2  ||
+/** @brief Byte length (6) of sovereign "#!omni" comment prefix allowed past W^X shebang gate. */                    // | || [O.3.1] DOC_OS6 ||
+#define OMNI_SCAN_IDENTITY_OMNI_SHB_LEN OMNI_U_CONST(6)                                                              // | || [PIN] SHB_OMNI6 ||
+/** @brief Byte length (13) of canonical "OMNI-SEAL-V2:" ALGO-02 witness token prefix. */                            // | || [O.3.1] DOC_V2P ||
+#define OMNI_SCAN_IDENTITY_V2_PFX_LEN OMNI_U_CONST(13)                                                               // | || [PIN] V2_PFX13  ||
 /** @brief Leaf 3 mode bit 0 (0x01): [schema] TOML identity extractor lane enabled. */                               // | || [O.3.1] DOC_M0  ||
 #define OMNI_SCAN_IDENTITY_MODE_TOML OMNI_U_CONST(0x01)                                                              // | || [PIN] MODE_TML  ||
 /** @brief Leaf 3 mode bit 1 (0x02): Option A .tablet ROOM 2.1/1.1 extractor lane enabled. */                        // | || [O.3.1] DOC_M1  ||
@@ -651,6 +661,92 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_schema_identit
   return omni_parse_schema_identity_tablet_with_cfg_(buf, len,                                                       // | || [B.1.2] TAB_DL1 ||
       (OMNI_SCAN_IDENTITY_REQUIRE_COMPLETE != 0), (OMNI_SCAN_IDENTITY_ALLOW_ROOM11 != 0), out);                    // ==| || [B.1.2] TAB_DL2 ||
 }                                                                                                                    // | || [B.1.2] END_TAB ||
+/** @brief Extract @key value tag from comment-framed (// ||, # ||, #!omni, ;, --) 5-Block line. */                  // | || [B.1.2] DOC_CT  ||
+OMNI_NODISCARD static inline bool omni_identity_scan_comment_tag(                                                    // | || [B.1.2] FN_CT1  ||
+    omni_slice_t raw_line, omni_slice_t *out_key, omni_slice_t *out_val) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_CT2  ||
+  const size_t p2 = (size_t)OMNI_SCAN_IDENTITY_DBL_PFX_LEN;                                                          // | || [B.1.2] CT_P2   ||
+  omni_slice_t s;                                                                                                    // | || [B.1.2] CT_S    ||
+  omni_slice_t key;                                                                                                  // | || [B.1.2] CT_KEY  ||
+  omni_slice_t val;                                                                                                  // | || [B.1.2] CT_VAL  ||
+  size_t i = 0U;                                                                                                     // | || [B.1.2] CT_I    ||
+  if ((raw_line.ptr == OMNI_NULL) || (out_key == OMNI_NULL) || (out_val == OMNI_NULL)) {                             // | || [B.1.2] CT_NUL  ||
+    return false;                                                                                                    // | || [B.1.2] CT_F1   ||
+  }                                                                                                                  // | || [B.1.2] CT_E1   ||
+  s = raw_line;                                                                                                      // | || [B.1.2] CT_LD   ||
+  if ((s.len == (size_t)OMNI_TABLET_VAULT_COLS)                                                                      // | || [B.1.2] CT_G1   ||
+      && (s.ptr[OMNI_TABLET_PILLAR_IDX] == OMNI_SCAN_VAULT_OUTER_WALL_CH)) {                                         // | || [B.1.2] CT_G2   ||
+    s = omni_slice_sub(s, 0U, (size_t)OMNI_TABLET_PILLAR_IDX);                                                       // | || [B.1.2] CT_GUT  ||
+  }                                                                                                                  // | || [B.1.2] CT_EG   ||
+  s = omni_slice_trim(s);                                                                                            // | || [B.1.2] CT_TR1  ||
+  if (OMNI_SLICE_STARTS_WITH_LIT(s, "#!omni")) {                                                                     // | || [B.1.2] CT_OMN  ||
+    s = omni_slice_sub(s, (size_t)OMNI_SCAN_IDENTITY_OMNI_SHB_LEN, s.len);                                           // | || [B.1.2] CT_SKO  ||
+  } else if (OMNI_SLICE_STARTS_WITH_LIT(s, "#!")) {                                                                  // | || [B.1.2] CT_SHB  ||
+    return false;                                                                                                    // | || [B.1.2] CT_FSH  ||
+  } else if (OMNI_SLICE_STARTS_WITH_LIT(s, "//") || OMNI_SLICE_STARTS_WITH_LIT(s, "--")) {                           // | || [B.1.2] CT_C2   ||
+    s = omni_slice_sub(s, p2, s.len);                                                                                // | || [B.1.2] CT_SK2  ||
+  } else if (!omni_slice_is_empty(s)                                                                                 // | || [B.1.2] CT_C1A  ||
+      && ((s.ptr[0] == OMNI_SCAN_VAULT_COMMENT_CH) || (s.ptr[0] == OMNI_SCAN_IDENTITY_SEMI_CH))) {                   // | || [B.1.2] CT_C1B  ||
+    s = omni_slice_sub(s, 1U, s.len);                                                                                // | || [B.1.2] CT_SK1  ||
+  }                                                                                                                  // | || [B.1.2] CT_EC   ||
+  s = omni_slice_trim(s);                                                                                            // | || [B.1.2] CT_TR2  ||
+  if (OMNI_SLICE_STARTS_WITH_LIT(s, "||")) { s = omni_slice_trim(omni_slice_sub(s, p2, s.len)); }                    // | || [B.1.2] CT_WL1  ||
+  if (!omni_slice_is_empty(s)                                                                                        // | || [B.1.2] CT_WL2A ||
+      && ((s.ptr[0] == OMNI_SCAN_VAULT_OUTER_WALL_CH) || (s.ptr[0] == OMNI_SCAN_VAULT_COLON_CH))) {                  // | || [B.1.2] CT_WL2B ||
+    s = omni_slice_trim(omni_slice_sub(s, 1U, s.len));                                                               // | || [B.1.2] CT_WL2S ||
+  }                                                                                                                  // | || [B.1.2] CT_EWL2 ||
+  if (!omni_slice_is_empty(s)                                                                                        // | || [B.1.2] CT_WR1A ||
+      && ((s.ptr[s.len - 1U] == OMNI_SCAN_VAULT_OUTER_WALL_CH)                                                       // | || [B.1.2] CT_WR1B ||
+          || (s.ptr[s.len - 1U] == OMNI_SCAN_VAULT_COLON_CH))) {                                                     // | || [B.1.2] CT_WR1C ||
+    s = omni_slice_trim(omni_slice_sub(s, 0U, s.len - 1U));                                                          // | || [B.1.2] CT_WR1S ||
+  }                                                                                                                  // | || [B.1.2] CT_EWR1 ||
+  if ((s.len <= 1U) || (s.ptr[0] != OMNI_SCAN_IDENTITY_AT_CH)) { return false; }                                     // | || [B.1.2] CT_AT   ||
+  s = omni_slice_sub(s, 1U, s.len);                                                                                  // | || [B.1.2] CT_SKAT ||
+  while ((i < s.len) && !omni_is_space(s.ptr[i])) { i += 1U; }                                                       // | || [B.1.2] CT_KLP  ||
+  if ((i == 0U) || (i >= s.len)) { return false; }                                                                   // | || [B.1.2] CT_KCK  ||
+  key = omni_slice_sub(s, 0U, i);                                                                                    // | || [B.1.2] CT_KSET ||
+  val = omni_slice_trim(omni_slice_sub(s, i, s.len));                                                                // | || [B.1.2] CT_VSET ||
+  if (omni_slice_is_empty(val)) { return false; }                                                                    // | || [B.1.2] CT_VEMP ||
+  *out_key = key;                                                                                                    // | || [B.1.2] CT_WK   ||
+  *out_val = val;                                                                                                    // | || [B.1.2] CT_WV   ||
+  return true;                                                                                                     // ==| || [B.1.2] CT_OK   ||
+}                                                                                                                    // | || [B.1.2] END_CT  ||
+/** @brief Scan 7-bit ASCII 5-Block text for an ALGO-02 OMNI-SEAL-V2: token atomically. */                           // | || [B.1.2] DOC_V2  ||
+OMNI_NODISCARD static inline bool omni_identity_scan_v2_seal(                                                        // | || [B.1.2] FN_V21  ||
+    const char *buf, size_t len, omni_slice_t *out_seal) OMNI_NOEXCEPT {                                             // | || [B.1.2] FN_V22  ||
+  size_t cursor = 0U;                                                                                                // | || [B.1.2] V2_CUR  ||
+  omni_slice_t raw;                                                                                                  // | || [B.1.2] V2_RAW  ||
+  if ((buf == OMNI_NULL) || (out_seal == OMNI_NULL) || !omni_validate_ascii_span(buf, len)) {                        // | || [B.1.2] V2_NUL  ||
+    return false;                                                                                                    // | || [B.1.2] V2_F1   ||
+  }                                                                                                                  // | || [B.1.2] V2_E1   ||
+  if (omni_span_has_shebang(buf, len)                                                                                // | || [B.1.2] V2_WX1  ||
+      && !OMNI_SLICE_STARTS_WITH_LIT(omni_slice_from_parts(buf, len), "#!omni")) {                                   // | || [B.1.2] V2_WX2  ||
+    return false;                                                                                                    // | || [B.1.2] V2_F2   ||
+  }                                                                                                                  // | || [B.1.2] V2_E2   ||
+  while (omni_next_line(buf, len, &cursor, &raw)) {                                                                  // | || [B.1.2] V2_LP   ||
+    omni_slice_t k;                                                                                                  // | || [B.1.2] V2_K    ||
+    omni_slice_t v;                                                                                                  // | || [B.1.2] V2_V    ||
+    omni_slice_t tok;                                                                                                // | || [B.1.2] V2_TOK  ||
+    if (omni_identity_scan_comment_tag(raw, &k, &v) && OMNI_SLICE_EQ_LIT(k, "scripture_seal")) {                     // | || [B.1.2] V2_TAG  ||
+      tok = omni_leading_token(v);                                                                                   // | || [B.1.2] V2_LTK  ||
+      if (OMNI_SLICE_STARTS_WITH_LIT(tok, "OMNI-SEAL-V2:")                                                           // | || [B.1.2] V2_CK1  ||
+          && (tok.len > (size_t)OMNI_SCAN_IDENTITY_V2_PFX_LEN)) {                                                    // | || [B.1.2] V2_CK2  ||
+        *out_seal = tok;                                                                                             // | || [B.1.2] V2_WR1  ||
+        return true;                                                                                                 // | || [B.1.2] V2_OK1  ||
+      }                                                                                                              // | || [B.1.2] V2_ECK  ||
+    }                                                                                                                // | || [B.1.2] V2_ETAG ||
+    {                                                                                                                // | || [B.1.2] V2_FB1  ||
+      const int pos = omni_slice_find_str(raw, "OMNI-SEAL-V2:");                                                     // | || [B.1.2] V2_POS  ||
+      if (pos >= 0) {                                                                                                // | || [B.1.2] V2_FND  ||
+        tok = omni_leading_token(omni_slice_sub(raw, (size_t)pos, raw.len));                                         // | || [B.1.2] V2_FTK  ||
+        if (tok.len > (size_t)OMNI_SCAN_IDENTITY_V2_PFX_LEN) {                                                       // | || [B.1.2] V2_FLN  ||
+          *out_seal = tok;                                                                                           // | || [B.1.2] V2_WR2  ||
+          return true;                                                                                               // | || [B.1.2] V2_OK2  ||
+        }                                                                                                            // | || [B.1.2] V2_EFL  ||
+      }                                                                                                              // | || [B.1.2] V2_EFN  ||
+    }                                                                                                                // | || [B.1.2] V2_EFB  ||
+  }                                                                                                                  // | || [B.1.2] V2_ELP  ||
+  return false;                                                                                                    // ==| || [B.1.2] V2_NO   ||
+}                                                                                                                    // | || [B.1.2] END_V2  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Twin-Rail 8B Policy Builders, Validator & Atomic Resolver | Z=0 POLICY ]--------------------+ || [B.2] POLICY    ||
 // || | DOC: WHAT - Builds 8B policy cards, validates WX_LOCK/void/corridors (B.2.1) & resolves OMNI_RESTRICT (B.2.2).  | || [B.2] DOC_WHAT  ||
@@ -1276,10 +1372,22 @@ omni_scan_identity_edge_probe(void) OMNI_NOEXCEPT {                             
   static const char id_tb[] =                                                                                        // | || [A.4.1] E_TB1   ||
       "id : omnicode.t0 | name : n | layer : L0 | version : 0.1.3-dev | rank : 0";                                   // | || [A.4.1] E_TB2   ||
   static const char wx_buf[] = "#!/bin/sh\n";                                                                        // | || [A.4.1] E_WX    ||
+  static const char seal_doc[] =                                                                                     // | || [A.4.1] E_SLD1  ||
+      "#!omni @layer Track0\n// || : @scripture_seal OMNI-SEAL-V2:O:1234:5678 :\n";                                  // | || [A.4.1] E_SLD2  ||
   const omnicode_scan_identity_cfg_t nom_cfg = OMNI_SCAN_IDENTITY_FALLBACK_CFG;                                      // | || [A.4.1] E_NOM   ||
-  const omnicode_scan_identity_cfg_t no11_cfg = {5U, 0x0FU, 1U, 0U, 5U};                                             // | || [A.4.1] E_N11   ||
-  const omnicode_scan_identity_cfg_t part_cfg = {5U, 0x0FU, 0U, 1U, 5U};                                             // | || [A.4.1] E_PRT   ||
-  const omnicode_scan_identity_cfg_t nrw_cfg = {5U, OMNI_SCAN_IDENTITY_NARROWED_MODE, 1U, 1U, 5U};                   // | || [A.4.1] E_NRW   ||
+  const omnicode_scan_identity_cfg_t no11_cfg = {                                                                    // | || [A.4.1] E_N11A  ||
+      OMNI_SCAN_IDENTITY_INTERFACE_REV, OMNI_SCAN_IDENTITY_MODE_ALL, 1U, 0U,                                         // | || [A.4.1] E_N11B  ||
+      OMNI_SCAN_IDENTITY_CORE_FIELDS};                                                                               // | || [A.4.1] E_N11C  ||
+  const omnicode_scan_identity_cfg_t part_cfg = {                                                                    // | || [A.4.1] E_PRTA  ||
+      OMNI_SCAN_IDENTITY_INTERFACE_REV, OMNI_SCAN_IDENTITY_MODE_ALL, 0U, 1U,                                         // | || [A.4.1] E_PRTB  ||
+      OMNI_SCAN_IDENTITY_CORE_FIELDS};                                                                               // | || [A.4.1] E_PRTC  ||
+  const omnicode_scan_identity_cfg_t nrw_cfg = {                                                                     // | || [A.4.1] E_NRWA  ||
+      OMNI_SCAN_IDENTITY_INTERFACE_REV, OMNI_SCAN_IDENTITY_NARROWED_MODE, 1U, 1U,                                    // | || [A.4.1] E_NRWB  ||
+      OMNI_SCAN_IDENTITY_CORE_FIELDS};                                                                               // | || [A.4.1] E_NRWC  ||
+  omni_slice_t tg_k = omni_slice_empty();                                                                            // | || [A.4.1] E_TGK   ||
+  omni_slice_t tg_v = omni_slice_empty();                                                                            // | || [A.4.1] E_TGV   ||
+  omni_slice_t sl_v = omni_slice_empty();                                                                            // | || [A.4.1] E_SLV   ||
+  bool tag_ok = false;                                                                                               // | || [A.4.1] E_TGOK  ||
   const omnicode_scan_identity_source_t d_src = OMNI_SCAN_IDENTITY_SRC_DATA;                                         // | || [A.4.1] E_DSRC  ||
   omnicode_scan_identity_cfg_t *n_cfg = (omnicode_scan_identity_cfg_t *)OMNI_NULL;                                   // | || [A.4.1] E_NCF   ||
   omnicode_scan_identity_source_t *n_src = (omnicode_scan_identity_source_t *)OMNI_NULL;                             // | || [A.4.1] E_NSR   ||
@@ -1333,7 +1441,16 @@ omni_scan_identity_edge_probe(void) OMNI_NOEXCEPT {                             
           == (int)OMNI_SCAN_IDENTITY_HALT)                                                                           // | || [A.4.1] GT_9B   ||
       && (omni_scan_identity_buf_gate_core_(id_tm, sizeof(id_tm) - 1U, false)                                        // | || [A.4.1] GT_10A  ||
           == (int)OMNI_SCAN_IDENTITY_HALT);                                                                          // | || [A.4.1] GT_10B  ||
-  return OMNI_CATCH_OR(ev_ok && gt_ok, OMNI_SCAN_IDENTITY_PROCEED, OMNI_SCAN_IDENTITY_ROLLBACK);                   // ==| || [A.4.1] EDG_RET ||
+  tag_ok = omni_identity_scan_comment_tag(OMNI_SLICE_LIT("// || | @id demo.v1 |"), &tg_k, &tg_v)                     // | || [A.4.1] TG_1    ||
+      && OMNI_SLICE_EQ_LIT(tg_k, "id") && OMNI_SLICE_EQ_LIT(tg_v, "demo.v1")                                         // | || [A.4.1] TG_2    ||
+      && omni_identity_scan_comment_tag(OMNI_SLICE_LIT("#!omni @layer Track0"), &tg_k, &tg_v)                        // | || [A.4.1] TG_3    ||
+      && OMNI_SLICE_EQ_LIT(tg_k, "layer") && OMNI_SLICE_EQ_LIT(tg_v, "Track0")                                       // | || [A.4.1] TG_4    ||
+      && !omni_identity_scan_comment_tag(OMNI_SLICE_LIT("#!/bin/sh @id x"), &tg_k, &tg_v)                            // | || [A.4.1] TG_5    ||
+      && omni_identity_scan_v2_seal(seal_doc, sizeof(seal_doc) - 1U, &sl_v)                                          // | || [A.4.1] TG_6    ||
+      && OMNI_SLICE_EQ_LIT(sl_v, "OMNI-SEAL-V2:O:1234:5678")                                                         // | || [A.4.1] TG_7    ||
+      && !omni_identity_scan_v2_seal(wx_buf, sizeof(wx_buf) - 1U, &sl_v);                                            // | || [A.4.1] TG_8    ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.4.1] EDG_R1  ||
+      ev_ok && gt_ok && tag_ok, OMNI_SCAN_IDENTITY_PROCEED, OMNI_SCAN_IDENTITY_ROLLBACK);                          // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xFB ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||

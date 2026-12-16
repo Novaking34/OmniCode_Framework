@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -156,6 +156,8 @@ ptr_ideal_bytes = 8                                                             
 ptr_max_bytes = 16                                                                                                    # | || [O.3] PTR_MAX16 ||
 bytes_copy_abs_max = 255                                                                                              # | || [O.3] CPY_MAX   ||
 bytes_span_abs_max = 65536                                                                                            # | || [O.3] SPN_MAX64 ||
+bytes_bulk_abs_max = 1073741824                                                                                       # | || [O.3] BLK_MAX1G ||
+bytes_bulk_default = 67108864                                                                                         # | || [O.3] BLK_DF64M ||
 pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
 pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
 tryte_trits = 5                                                                                                       # | || [O.3] TRYTE=5   ||
@@ -178,6 +180,8 @@ t3_states = 8                                                                   
 c_std_tiers = [9, 11, 17, 23]                                                                                         # | || [O.4] C_TIERS   ||
 cpp_std_tiers = [11, 14, 17, 20, 23]                                                                                  # | || [O.4] CXX_TIERS ||
 asm_literal_bridge = "OMNI_U_CONST"                                                                                   # | || [O.4] ASM_LIT   ||
+endian_owner = "include/bedrock/prelude/dialect.h"                                                                    # | || [O.4] END_OWN   ||
+endian_macros = ["OMNI_ENDIAN_LITTLE", "OMNI_ENDIAN_BIG", "OMNI_HOST_IS_BIG_ENDIAN"]                                  # | || [O.4] END_MAC   ||
 [prelude_leaf_axioms]                                                                                                 # | || [O.4] LEAF_AX   ||
 attrs_align_corridor_bytes = [1, 16, 128]                                                                             # | || [O.4] AT_ALN    ||
 triad_catch_limit_range = [1, 64]                                                                                     # | || [O.4] TR_CATCH  ||
@@ -188,6 +192,7 @@ bits_shift_ceilings = [8, 16, 32, 64]                                           
 bits_endian_little = 1234                                                                                             # | || [O.4] BT_LE     ||
 bits_endian_big = 4321                                                                                                # | || [O.4] BT_BE     ||
 bytes_hspace_hex = ["0x09", "0x0D", "0x20"]                                                                           # | || [O.4] BY_HSPC   ||
+bytes_ws_hex = ["0x09", "0x0A", "0x0D", "0x20"]                                                                       # | || [O.4] BY_WSPC   ||
 lift_rail_pair_mask_hex = "0x03"                                                                                      # | || [O.4] LF_RAIL   ||
 lift_tryte5_lo5_mask_hex = "0x1F"                                                                                     # | || [O.4] LF_LO5    ||
 lift_tryte5_domain_bit_hex = "0x20"                                                                                   # | || [O.4] LF_DOM    ||
@@ -232,7 +237,10 @@ mask_hex = "0x01"                                                               
 upstream_mask_hex = "0x00"                                                                                            # | || [B.1.1] L0_UP   ||
 cumulative_mask_hex = "0x01"                                                                                          # | || [B.1.1] L0_CUM  ||
 header = "include/bedrock/prelude/dialect.h"                                                                          # | || [B.1.1] L0_HDR  ||
-symbols = ["OMNI_U_CONST", "OMNI_C_STD_TIER", "OMNI_CXX_STD_TIER", "OMNI_NOEXCEPT", "OMNI_NULL"]                      # | || [B.1.1] L0_SYMS ||
+symbols = [                                                                                                           # | || [B.1.1] L0_SYMS ||
+  "OMNI_U_CONST", "OMNI_C_STD_TIER", "OMNI_CXX_STD_TIER", "OMNI_NOEXCEPT",                                            # | || [B.1.1] L0_S1   ||
+  "OMNI_NULL", "OMNI_ENDIAN_LITTLE", "OMNI_ENDIAN_BIG", "OMNI_HOST_IS_BIG_ENDIAN",                                    # | || [B.1.1] L0_S2   ||
+]                                                                                                                     # | || [B.1.1] L0_END  ||
                                                                                                                       # | || [B.1.1] GAP_01  ||
 [[leaves]]                                                                                                            # | || [B.1.1] LEAF_1  ||
 index = 1                                                                                                             # | || [B.1.1] L1_IDX  ||
@@ -242,8 +250,10 @@ upstream_mask_hex = "0x01"                                                      
 cumulative_mask_hex = "0x03"                                                                                          # | || [B.1.1] L1_CUM  ||
 header = "include/bedrock/prelude/attrs.h"                                                                            # | || [B.1.1] L1_HDR  ||
 symbols = [                                                                                                           # | || [B.1.1] L1_SYMS ||
-  "OMNI_NODISCARD", "OMNI_MAYBE_UNUSED", "OMNI_FALLTHROUGH",                                                          # | || [B.1.1] L1_S1   ||
-  "OMNI_ALIGNAS", "OMNI_ALIGNOF",                                                                                     # | || [B.1.1] L1_S2   ||
+  "OMNI_NODISCARD", "OMNI_MAYBE_UNUSED", "OMNI_FALLTHROUGH", "OMNI_ALIGNAS",                                          # | || [B.1.1] L1_S1   ||
+  "OMNI_ALIGNOF", "OMNI_PACKED", "OMNI_SECTION", "OMNI_WEAK", "OMNI_USED",                                            # | || [B.1.1] L1_S2   ||
+  "OMNI_UNREACHABLE", "OMNI_OFFSETOF", "OMNI_CONTAINER_OF", "OMNI_ARRAY_LEN",                                         # | || [B.1.1] L1_S3   ||
+  "OMNI_ABI_MS", "OMNI_EFIAPI",                                                                                       # | || [B.1.1] L1_S4   ||
 ]                                                                                                                     # | || [B.1.1] L1_END  ||
                                                                                                                       # | || [B.1.1] GAP_12  ||
 [[leaves]]                                                                                                            # | || [B.1.1] LEAF_2  ||
@@ -283,6 +293,8 @@ symbols = [                                                                     
   "OMNI_COMPILER_BARRIER", "OMNI_READ_ONCE_U8", "OMNI_WRITE_ONCE_U8",                                                 # | || [B.1.2] L4_S1   ||
   "omni_order_launder_u8", "omni_order_launder_size", "omni_index_mask_nospec",                                       # | || [B.1.2] L4_S2   ||
   "omni_index_nospec", "omni_memory_fence", "omni_cpu_relax",                                                         # | || [B.1.2] L4_S3   ||
+  "omni_atomic_load_acq_u32", "omni_atomic_store_rel_u32", "omni_atomic_cas_acq_rel_u32",                             # | || [B.1.2] L4_S4   ||
+  "omni_atomic_load_acq_u64", "omni_atomic_store_rel_u64", "omni_atomic_cas_acq_rel_u64",                             # | || [B.1.2] L4_S5   ||
 ]                                                                                                                     # | || [B.1.2] L4_END  ||
                                                                                                                       # | || [B.1.2] GAP_45  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_5  ||
@@ -296,6 +308,8 @@ symbols = [                                                                     
   "omni_bswap32", "omni_clz32", "omni_ctz32", "omni_popcount32", "omni_parity32",                                     # | || [B.1.2] L5_S1   ||
   "omni_rotl32", "omni_rotl64", "omni_bits_shr64_checked", "OMNI_BITS_EXTRACT_U8",                                    # | || [B.1.2] L5_S2   ||
   "OMNI_BITS_EXTRACT_U16", "OMNI_BITS_INSERT_U8", "OMNI_BITS_INSERT_U64", "omni_align_up_size",                       # | || [B.1.2] L5_S3   ||
+  "omni_load_le64_unaligned", "omni_store_be64_unaligned", "omni_add_u64_checked",                                    # | || [B.1.2] L5_S4   ||
+  "omni_mul_u64_checked", "omni_div_ceil_u64", "omni_align_up_u64", "omni_is_aligned_u64",                            # | || [B.1.2] L5_S5   ||
 ]                                                                                                                     # | || [B.1.2] L5_END  ||
                                                                                                                       # | || [B.1.2] GAP_56  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_6  ||
@@ -308,7 +322,8 @@ header = "include/bedrock/prelude/bytes.h"                                      
 symbols = [                                                                                                           # | || [B.1.2] L6_SYMS ||
   "omni_copy_cstr_fixed", "omni_span_bytes_eq", "omni_fixed_bytes_eq",                                                # | || [B.1.2] L6_S1   ||
   "omni_fixed_matches_lit", "omni_memzero_fixed", "omni_ct_bytes_eq",                                                 # | || [B.1.2] L6_S2   ||
-  "omni_freeze_span_once",                                                                                            # | || [B.1.2] L6_S3   ||
+  "omni_freeze_span_once", "omni_memcpy_bytes", "omni_memmove_bytes",                                                 # | || [B.1.2] L6_S3   ||
+  "omni_is_ascii_ws", "omni_trim_ascii_ws_span",                                                                      # | || [B.1.2] L6_S4   ||
 ]                                                                                                                     # | || [B.1.2] L6_END  ||
                                                                                                                       # | || [B.1.2] GAP_67  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_7  ||

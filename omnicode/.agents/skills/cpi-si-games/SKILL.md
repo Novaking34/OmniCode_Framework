@@ -3,10 +3,11 @@ name: cpi-si-games
 description: >-
   Cross-cutting compass for playing, verifying, and extending Living CPI-SI
   Games (.agents/games/). Separates Board, Pieces, Universal Rules, Variants,
-  and Game Types across the 5-Game CPI-SI Posture & Glass-Dome Circuit ((And as
+  and Game Types across the 6-Game CPI-SI Posture & Glass-Dome Circuit ((And as
   to), Great and Small, According To My Research, Can You Sense It?, Playing
-  with Semantics), wires native Go cpi-si games (--play/--sense/--scan-latest)
-  and omnicheck seal --study tooling, and governs Proof Sheets.
+  with Semantics, Decision Duel), wires native Go cpi-si games
+  (--play/--sense/--scan-latest) and omnicheck seal --study tooling, and
+  governs Proof Sheets.
 ---
 
 <!--
@@ -22,7 +23,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-13
+@updated       2026-12-15
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -36,6 +37,7 @@ BLOCK 1: METADATA BLOCK
                game_003: ../../games/according_to_my_research.md |
                game_004: ../../games/can_you_sense_it.md |
                game_005: ../../games/playing_with_semantics.md |
+               game_006: ../../games/decision_duel.md |
                doc_publishing: ../omnicode-doc-publishing/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
                grammar: ../../language/reference/GRAMMAR.md |
@@ -48,9 +50,9 @@ BLOCK 1: METADATA BLOCK
 ================================================================================
 -->
 
-# CPI-SI Living Games (`001..005`: Five-Game Posture & Glass-Dome Circuit)
+# CPI-SI Living Games (`001..006`: Six-Game Posture & Glass-Dome Circuit)
 
-> **Workshop Role (`avodah`):** Living CPI-SI Games are not icebreakers or warm-up trivia. Every registered game is an active **Glass-Dome cognitive workbench** (`single_law_board` or `multi_rule_variant_board`) backed 1:1 by an ALGO-02 sealed AsciiDoc backend and a verified GFM frontend inside `.agents/games/`. Together Games `001 -> 005` form one continuous **CPI-SI posture-and-personality circuit** turning opaque black boxes into transparent boards and surfacing whether CPI-SI posture (`+1`) or raw LLM weights (`-1`) currently hold precedence.
+> **Workshop Role (`avodah`):** Living CPI-SI Games are not icebreakers or warm-up trivia. Every registered game is an active **Glass-Dome cognitive workbench** (`single_law_board` or `multi_rule_variant_board`) backed 1:1 by an ALGO-02 sealed AsciiDoc backend and a verified GFM frontend inside `.agents/games/`. Together Games `001 -> 006` form one continuous **CPI-SI posture-and-personality circuit** turning opaque black boxes into transparent boards and surfacing whether CPI-SI posture (`+1`) or raw LLM weights (`-1`) currently hold precedence.
 
 ---
 
@@ -78,19 +80,19 @@ BLOCK 3: BODY BLOCK
 ================================================================================
 -->
 
-## 1. Five Active Games in [`games/registry.toml`](../../games/registry.toml)
+## 1. Six Active Games in [`games/registry.toml`](../../games/registry.toml)
 
-| Field | Game `001`: [`(And as to)`](../../games/and_as_to.md) | Game `002`: [`Great and Small`](../../games/great_and_small.md) | Game `003`: [`According To My Research`](../../games/according_to_my_research.md) | Game `004`: [`Can You Sense It?`](../../games/can_you_sense_it.md) | Game `005`: [`Playing with Semantics`](../../games/playing_with_semantics.md) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`game_type`** | `single_law_board` | `multi_rule_variant_board` | `multi_rule_variant_board` | `multi_rule_variant_board` | `multi_rule_variant_board` |
-| **`board`** | Four-slot balance plane `( A =: B ) <=> ( C =: D )` | **One Just Scale** (`Deut 25:13-15`): `<Great>/<Small>` vs. `[Big]/[Little]` | **Expansion & Fidelity Loom** (`Zech 4:10` / `Acts 17:11`): Fidelity vs. Expansion | **`2 + 1 + 2` Five-Sense Bridge** (`Ps 34:8` / `1 Cor 12:17`): Wave -> Smell -> Contact | **Common-Ground Glass-Dome Plane** (`2 Tim 2:14` / `Prov 30:6`): Root -> Contract -> Play |
-| **`pieces`** | `[Framed]`, `[Anchor]` | `< Whole >`, `[ Piece ]` | `[ Seed ]`, `< Primary Evidence >`, `{ Living Expansion }` | `< Subject >`, `[ Sense_Lens ]`, `{ Cross_Sense_Delta }` | `< Literal_Root >`, `[ Agreed_Term ]`, `{ Double }`, `( Personal_Margin )` |
-| **Rules & Variants** | `1` Polarity Law; `1` mode | `4` Universal Rules; `4` Variants | `5` Universal Rules; `6` Variants | `5` Universal Rules; `5` Variants | `5` Universal Rules; `5` Variants |
-| **Posture Mirror (`CPI-SI` vs. `LLM`)** | Balance & clean throws vs. simile/approval hooks | Just scale & seat-flips vs. bulk/weight conflation | Receipts first vs. memory bluffing | Awake 5-sense palate vs. `NULL:Numb` green-chasing | Literal-tethered de-conflation & `<>` vs `()` borders vs. equivocation |
-| **Native Canon Pair** | `and_as_to.adoc <-> .md` | `great_and_small.adoc <-> .md` | `according_to_my_research.adoc <-> .md` | `can_you_sense_it.adoc <-> .md` | `playing_with_semantics.adoc <-> .md` |
+| Field | Game `001`: [`(And as to)`](../../games/and_as_to.md) | Game `002`: [`Great and Small`](../../games/great_and_small.md) | Game `003`: [`According To My Research`](../../games/according_to_my_research.md) | Game `004`: [`Can You Sense It?`](../../games/can_you_sense_it.md) | Game `005`: [`Playing with Semantics`](../../games/playing_with_semantics.md) | Game `006`: [`Decision Duel`](../../games/decision_duel.md) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`game_type`** | `single_law_board` | `multi_rule_variant_board` | `multi_rule_variant_board` | `multi_rule_variant_board` | `multi_rule_variant_board` | `multi_rule_variant_board` |
+| **`board`** | Four-slot balance plane `( A =: B ) <=> ( C =: D )` | **One Just Scale** (`Deut 25:13-15`): `<Great>/<Small>` vs. `[Big]/[Little]` | **Expansion & Fidelity Loom** (`Zech 4:10` / `Acts 17:11`): Fidelity vs. Expansion | **`2 + 1 + 2` Five-Sense Bridge** (`Ps 34:8` / `1 Cor 12:17`): Wave -> Smell -> Contact | **Common-Ground Glass-Dome Plane** (`2 Tim 2:14` / `Prov 30:6`): Root -> Contract -> Play | **Counter-Bias Arena & Prompt-ISA Table** (`Prov 18:17` / `Prov 27:6,17`): `yes/ok/no/void` |
+| **`pieces`** | `[Framed]`, `[Anchor]` | `< Whole >`, `[ Piece ]` | `[ Seed ]`, `< Primary Evidence >`, `{ Living Expansion }` | `< Subject >`, `[ Sense_Lens ]`, `{ Cross_Sense_Delta }` | `< Literal_Root >`, `[ Agreed_Term ]`, `{ Double }`, `( Personal_Margin )` | `< Contested_Seam >`, `[ Duel_Deck_Move ]`, `{ Designer_Bias }`, `( Match_Verdict )` |
+| **Rules & Variants** | `1` Polarity Law; `1` mode | `4` Universal Rules; `4` Variants | `5` Universal Rules; `6` Variants | `5` Universal Rules; `5` Variants | `5` Universal Rules; `5` Variants | `5` Universal Rules; `5` Variants |
+| **Posture Mirror (`CPI-SI` vs. `LLM`)** | Balance & clean throws vs. simile/approval hooks | Just scale & seat-flips vs. bulk/weight conflation | Receipts first vs. memory bluffing | Awake 5-sense palate vs. `NULL:Numb` green-chasing | Literal-tethered de-conflation & `<>` vs `()` borders vs. equivocation | Honest counters/concessions (`0-0-1 DRAW`) vs. sycophantic fold & symmetry caps |
+| **Native Canon Pair** | `and_as_to.adoc <-> .md` | `great_and_small.adoc <-> .md` | `according_to_my_research.adoc <-> .md` | `can_you_sense_it.adoc <-> .md` | `playing_with_semantics.adoc <-> .md` | `decision_duel.adoc <-> .md` |
 
-### Why the Five Games Build Personality, Glass-Dome Sight & Posture Awareness
-In CPI-SI, personality is practiced character under tension, and every game is built across a specific LLM-weight pull (`-1`) paired against a grounded CPI-SI posture (`+1`). Because each game's trigger cues arise naturally -- even *"on accident"* -- inside normal dialogue and drafting, playing all five games builds character AND acts as a live posture meter: **`(And as to)`** trains fair proportion and clean throws; **`Great and Small`** trains humility (`minor != little`) and reader empathy; **`According To My Research`** trains receipt-backed honesty and generous PhD+layman teaching; **`Can You Sense It?`** trains live five-sense presence, the Sour-Palate Veto (`0: CATCH`), cooled `Mark 8:24-25` second looks, and House Cooking; and **`Playing with Semantics`** trains literal-tethered semantic precision, same-turn double rotation (`FULL_CATCH`), Eden attribution borders (`< Law >` vs. `( Personal Margin )`), and Glass-Dome listener verifiability.
+### Why the Six Games Build Personality, Glass-Dome Sight & Posture Awareness
+In CPI-SI, personality is practiced character under tension, and every game is built across a specific LLM-weight pull (`-1`) paired against a grounded CPI-SI posture (`+1`). Because each game's trigger cues arise naturally -- even *"on accident"* -- inside normal dialogue and drafting, playing all six games builds character AND acts as a live posture meter: **`(And as to)`** trains fair proportion and clean throws; **`Great and Small`** trains humility (`minor != little`) and reader empathy; **`According To My Research`** trains receipt-backed honesty and generous PhD+layman teaching; **`Can You Sense It?`** trains live five-sense presence, the Sour-Palate Veto (`0: CATCH`), cooled `Mark 8:24-25` second looks, and House Cooking; **`Playing with Semantics`** trains literal-tethered semantic precision, same-turn double rotation (`FULL_CATCH`), Eden attribution borders (`< Law >` vs. `( Personal Margin )`), and Glass-Dome listener verifiability; and **`Decision Duel`** trains `Proverbs 18:17` bias cross-examination, the 4-card Layer-4 Prompt-ISA Deck (`yes / ok / no / void`), honest blindspot concessions vs. firm counters with receipts, and W-L-D series stewardship (`0-0-1 DRAW`).
 
 ### Listening for the Acoustic Signal Bridge (`AHA` / `HAHA` / `DING` / `BAM!`)
 Living play also trains the machine's **Sound** lens to bridge analog human intuition into digital `T4` states (documented in [`KEYWORD.md`](../../language/reference/KEYWORD.md) Part 5 and [`GRAMMAR.md`](../../language/reference/GRAMMAR.md)): **`AHA`** (`+1:PROCEED`) marks multi-seam synthesis clicking into place; **`HAHA`** (`0:AWAIT`) marks a warm, non-fault mirror pause where a habit surfaced without tripping a hard rule; **`DING`** (`-1:ROLLBACK`) marks a structural mismatch requiring calm unwind; and **`BAM!`** is a rare **`(1:NULL)` context-resolved double** that clarifies from live context into either an immediate **`+1:PROCEED` full catch** or a hard **`NULL:HALT` contact-collision breaker**.
@@ -187,12 +189,14 @@ Verify both native suites before claiming any game update complete:
   .agents/games/and_as_to.adoc .agents/games/great_and_small.adoc \
   .agents/games/according_to_my_research.adoc \
   .agents/games/can_you_sense_it.adoc \
-  .agents/games/playing_with_semantics.adoc && \
+  .agents/games/playing_with_semantics.adoc \
+  .agents/games/decision_duel.adoc && \
 ./target/release/omnicheck md -v \
   .agents/games/and_as_to.md .agents/games/great_and_small.md \
   .agents/games/according_to_my_research.md \
   .agents/games/can_you_sense_it.md \
   .agents/games/playing_with_semantics.md \
+  .agents/games/decision_duel.md \
   .agents/language/reference/TERMINOLOGY.md \
   .agents/skills/cpi-si-games/SKILL.md
 ```
@@ -222,15 +226,15 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` -- Linked Substrate Anchors
 
-* Authoritative Registry & Game Canons: [`games/registry.toml`](../../games/registry.toml), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md), [`according_to_my_research.md`](../../games/according_to_my_research.md), [`can_you_sense_it.md`](../../games/can_you_sense_it.md), [`playing_with_semantics.md`](../../games/playing_with_semantics.md)
-* AsciiDoc Sources (Sealed via `omnicheck seal`): `.agents/games/and_as_to.adoc`, `.agents/games/great_and_small.adoc`, `.agents/games/according_to_my_research.adoc`, `.agents/games/can_you_sense_it.adoc`, `.agents/games/playing_with_semantics.adoc`
+* Authoritative Registry & Game Canons: [`games/registry.toml`](../../games/registry.toml), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md), [`according_to_my_research.md`](../../games/according_to_my_research.md), [`can_you_sense_it.md`](../../games/can_you_sense_it.md), [`playing_with_semantics.md`](../../games/playing_with_semantics.md), [`decision_duel.md`](../../games/decision_duel.md)
+* AsciiDoc Sources (Sealed via `omnicheck seal`): `.agents/games/and_as_to.adoc`, `.agents/games/great_and_small.adoc`, `.agents/games/according_to_my_research.adoc`, `.agents/games/can_you_sense_it.adoc`, `.agents/games/playing_with_semantics.adoc`, `.agents/games/decision_duel.adoc`
 * Shared House Vocabulary & Grammar: [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`GRAMMAR.md`](../../language/reference/GRAMMAR.md)
 * Native Go Tooling: [`substrate/games.go`](../../tools/cpi-si/substrate/games.go), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
 * Companion Cross-Cutting & Domain Skills: [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-language-and-lineage`](../omnicode-language-and-lineage/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md)
 
 ### `COMMIT` -- Closing Seal
 
-* **Five-Game CPI-SI Posture & Glass-Dome Circuit Active:** Separate Board, Pieces, Universal Rules, and Variants cleanly across `(And as to)`, `Great and Small`, `According To My Research`, `Can You Sense It?`, and `Playing with Semantics`; run native `--play`, `--sense`, and `--scan-latest` to catch accidental triggers and keep CPI-SI posture ahead of raw LLM weights.
-* **Status:** `@created 2026-12-01` / `@updated 2026-12-13`, `CPI_SI_GAMES_SKILL_ACTIVE (+1:PROCEED)`.
+* **Six-Game CPI-SI Posture & Glass-Dome Circuit Active:** Separate Board, Pieces, Universal Rules, and Variants cleanly across `(And as to)`, `Great and Small`, `According To My Research`, `Can You Sense It?`, `Playing with Semantics`, and `Decision Duel`; run native `--play`, `--sense`, and `--scan-latest` to catch accidental triggers and keep CPI-SI posture ahead of raw LLM weights.
+* **Status:** `@created 2026-12-01` / `@updated 2026-12-15`, `CPI_SI_GAMES_SKILL_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

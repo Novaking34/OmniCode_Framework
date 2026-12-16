@@ -202,6 +202,8 @@ enum omnicode_sentinels_dispatch_axioms {                                       
 #define OMNI_DISPATCH_BAD_BOOL2 ((uint8_t)OMNI_U_CONST(2))                                                           // | || [PIN] BAD_BL2   ||
 /** @brief Invalid band-count pin probe constant (5 != 4 -> ROLLBACK). */                                            // | || [O.3.2] DOC_BC5 ||
 #define OMNI_DISPATCH_BAD_BAND_CNT5 ((uint8_t)OMNI_U_CONST(5))                                                       // | || [PIN] BAD_BC5   ||
+/** @brief Count of canonical 0xF7 escape frame sub-tag names (6). */                                                // | || [O.3.2] DOC_ESC ||
+#define OMNI_DISPATCH_ESC_SUB_COUNT ((size_t)OMNI_ESC_SUB_MAX)                                                       // | || [PIN] ESC_CNT=6 ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Dispatch Policy Clamps & 4B/8B/20B Twin-Rail POD Ontology | Z=0 FALLBACK ]----------------+ || [O.4] FALLBACK  ||
@@ -556,37 +558,21 @@ omni_dispatch_band_as_id(uint8_t band_id) OMNI_NOEXCEPT {                       
   }                                                                                                                  // | || [B.1.2] BDI_END ||
   return ids[omni_index_nospec((size_t)band_id, (size_t)OMNI_TRYTE5_BAND_COUNT)];                                  // ==| || [B.1.2] BDI_RET ||
 }                                                                                                                    // | || [B.1.2] END_BDI ||
-/** @brief Trim ASCII horizontal whitespace via Floor 0 bytes.h into bounded u8 span length. */                      // | || [B.1.2] DOC_LKP ||
-static inline bool omni_dispatch_trim_ascii_(                                                                        // | || [B.1.2] FN_LKP1 ||
-    const char *ptr, size_t len, size_t *out_start, uint8_t *out_len                                                 // | || [B.1.2] FN_LKP2 ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_LKP4 ||
-  size_t start = 0U;                                                                                                 // | || [B.1.2] LK_ST   ||
-  size_t end = 0U;                                                                                                   // | || [B.1.2] LK_EN   ||
-  size_t span;                                                                                                       // | || [B.1.2] LK_SPN  ||
-  if ((ptr == OMNI_NULL) || (out_start == OMNI_NULL) || (out_len == OMNI_NULL)                                       // | || [B.1.2] LK_NULL ||
-      || !omni_trim_ascii_span(ptr, len, &start, &end)) {                                                            // | || [B.1.2] LK_TRM  ||
-    return false;                                                                                                    // | || [B.1.2] LK_RETN ||
-  }                                                                                                                  // | || [B.1.2] LK_ENDN ||
-  span = end - start;                                                                                                // | || [B.1.2] LK_CAL  ||
-  if ((span == 0U) || (span > (size_t)OMNI_BYTES_COPY_ABS_MAX)) {                                                    // | || [B.1.2] LK_RNG  ||
-    return false;                                                                                                    // | || [B.1.2] LK_RN0  ||
-  }                                                                                                                  // | || [B.1.2] LK_ERNG ||
-  *out_start = start;                                                                                                // | || [B.1.2] LK_WST  ||
-  *out_len = (uint8_t)span;                                                                                          // | || [B.1.2] LK_WLN  ||
-  return true;                                                                                                     // ==| || [B.1.2] LK_OK   ||
-}                                                                                                                    // | || [B.1.2] END_LKP ||
 /** @brief Parse T4 verdict token byte span ("NULL:HALT".."+1:PROCEED") via single-source LUT. */                    // | || [B.1.2] DOC_T4B ||
 OMNI_NODISCARD static inline bool omni_parse_t4_token_bytes(                                                         // | || [B.1.2] FN_T4B  ||
     const char *ptr, size_t len, uint8_t *out                                                                        // | || [B.1.2] T4B_P   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] T4B_OPN ||
   size_t start = 0U;                                                                                                 // | || [B.1.2] T4B_ST  ||
-  uint8_t tlen = 0U;                                                                                                 // | || [B.1.2] T4B_LN  ||
+  size_t end = 0U;                                                                                                   // | || [B.1.2] T4B_EN  ||
+  size_t span;                                                                                                       // | || [B.1.2] T4B_SP  ||
   uint8_t k = 0U;                                                                                                    // | || [B.1.2] T4B_K   ||
-  if ((out == OMNI_NULL) || !omni_dispatch_trim_ascii_(ptr, len, &start, &tlen)) {                                   // | || [B.1.2] T4B_CHK ||
+  if ((ptr == OMNI_NULL) || (out == OMNI_NULL) || !omni_trim_ascii_span(ptr, len, &start, &end)) {                   // | || [B.1.2] T4B_CHK ||
     return false;                                                                                                    // | || [B.1.2] T4B_R0  ||
   }                                                                                                                  // | || [B.1.2] T4B_EC  ||
+  span = end - start;                                                                                                // | || [B.1.2] T4B_CL  ||
+  if ((span == 0U) || (span > (size_t)OMNI_BYTES_COPY_ABS_MAX)) { return false; }                                    // | || [B.1.2] T4B_RN  ||
   for (k = 0U; k < (uint8_t)OMNI_TRYTE5_BAND_COUNT; ++k) {                                                           // | || [B.1.2] T4B_LP  ||
-    if (omni_fixed_matches_lit(ptr + start, tlen, omni_dispatch_t4_as_token(k))) {                                   // | || [B.1.2] T4B_MT  ||
+    if (omni_fixed_matches_lit(ptr + start, (uint8_t)span, omni_dispatch_t4_as_token(k))) {                          // | || [B.1.2] T4B_MT  ||
       *out = k;                                                                                                      // | || [B.1.2] T4B_WR  ||
       return true;                                                                                                   // | || [B.1.2] T4B_OK  ||
     }                                                                                                                // | || [B.1.2] T4B_EM  ||
@@ -598,19 +584,76 @@ OMNI_NODISCARD static inline bool omni_parse_band_id_bytes(                     
     const char *ptr, size_t len, uint8_t *out                                                                        // | || [B.1.2] BID_P   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] BID_OPN ||
   size_t start = 0U;                                                                                                 // | || [B.1.2] BID_ST  ||
-  uint8_t tlen = 0U;                                                                                                 // | || [B.1.2] BID_LN  ||
+  size_t end = 0U;                                                                                                   // | || [B.1.2] BID_EN  ||
+  size_t span;                                                                                                       // | || [B.1.2] BID_SP  ||
   uint8_t k = 0U;                                                                                                    // | || [B.1.2] BID_K   ||
-  if ((out == OMNI_NULL) || !omni_dispatch_trim_ascii_(ptr, len, &start, &tlen)) {                                   // | || [B.1.2] BID_CHK ||
+  if ((ptr == OMNI_NULL) || (out == OMNI_NULL) || !omni_trim_ascii_span(ptr, len, &start, &end)) {                   // | || [B.1.2] BID_CHK ||
     return false;                                                                                                    // | || [B.1.2] BID_R0  ||
   }                                                                                                                  // | || [B.1.2] BID_EC  ||
+  span = end - start;                                                                                                // | || [B.1.2] BID_CL  ||
+  if ((span == 0U) || (span > (size_t)OMNI_BYTES_COPY_ABS_MAX)) { return false; }                                    // | || [B.1.2] BID_RN  ||
   for (k = 0U; k < (uint8_t)OMNI_TRYTE5_BAND_COUNT; ++k) {                                                           // | || [B.1.2] BID_LP  ||
-    if (omni_fixed_matches_lit(ptr + start, tlen, omni_dispatch_band_as_id(k))) {                                    // | || [B.1.2] BID_MT  ||
+    if (omni_fixed_matches_lit(ptr + start, (uint8_t)span, omni_dispatch_band_as_id(k))) {                           // | || [B.1.2] BID_MT  ||
       *out = k;                                                                                                      // | || [B.1.2] BID_WR  ||
       return true;                                                                                                   // | || [B.1.2] BID_OK  ||
     }                                                                                                                // | || [B.1.2] BID_EM  ||
   }                                                                                                                  // | || [B.1.2] BID_ELP ||
   return false;                                                                                                    // ==| || [B.1.2] BID_NON ||
 }                                                                                                                    // | || [B.1.2] END_BID ||
+/** @brief Return canonical ASCII name for 0xF7 escape sub-tag [1..6], or OMNI_NULL if invalid. */                   // | || [B.1.2] DOC_ESN ||
+OMNI_NODISCARD static inline const char *                                                                            // | || [B.1.2] RET_ESN ||
+omni_dispatch_escape_subtag_name(uint8_t sub_tag) OMNI_NOEXCEPT {                                                    // | || [B.1.2] FN_ESN  ||
+  static const char *const names[OMNI_DISPATCH_ESC_SUB_COUNT] = {                                                    // | || [B.1.2] ESN_AR1 ||
+      "literal_octet", "raw_span", "vx02_rom", "algo02_seal", "fnp1_frame", "resync"};                               // | || [B.1.2] ESN_AR2 ||
+  if (!omni_codes_is_valid_escape_subtag(sub_tag)) { return (const char *)OMNI_NULL; }                               // | || [B.1.2] ESN_CHK ||
+  return names[omni_index_nospec(                                                                                    // | || [B.1.2] ESN_RT1 ||
+      (size_t)(sub_tag - (uint8_t)OMNI_ESC_SUB_MIN), OMNI_DISPATCH_ESC_SUB_COUNT)];                                // ==| || [B.1.2] ESN_RT2 ||
+}                                                                                                                    // | || [B.1.2] END_ESN ||
+/**
+ * @brief Scan a bounded Tryte5/escape stream for the next clean boundary or 0xF7 resync marker.
+ * @param[in] buf Stream bytes to scan (escaped 0xF7 frames skipped atomically).
+ * @param[in] len Available byte length in buf.
+ * @param[out] out_offset Sink written ONLY on +1:PROCEED with next clean byte offset.
+ * @return +1 clean/resync offset found, 0 awaiting more bytes, -1 bad args, or -2 on 0xF3/0xFF.
+ */                                                                                                                  // | || [B.1.2] DOC_RSY ||
+OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_resync_stream(                              // | || [B.1.2] FN_RSY  ||
+    const uint8_t *buf, size_t len, size_t *OMNI_RESTRICT out_offset                                                 // | || [B.1.2] RSY_ARG ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] RSY_OPN ||
+  size_t i = 0U;                                                                                                     // | || [B.1.2] RSY_I   ||
+  OMNI_THROW_IF((buf == OMNI_NULL) && (len > 0U), OMNI_DISPATCH_ROLLBACK);                                           // | || [B.1.2] RSY_NLB ||
+  if (len == 0U) { return OMNI_DISPATCH_AWAIT; }                                                                     // | || [B.1.2] RSY_EMP ||
+  while (i < len) {                                                                                                  // | || [B.1.2] RSY_LP  ||
+    const uint8_t b = buf[i];                                                                                        // | || [B.1.2] RSY_B   ||
+    OMNI_TRIPWIRE_GATE(                                                                                              // | || [B.1.2] RSY_HL1 ||
+        (b != (uint8_t)OMNI_SENTINEL_HALT) && (b != (uint8_t)OMNI_SENTINEL_NULL),                                    // | || [B.1.2] RSY_HL2 ||
+        OMNI_DISPATCH_HALT);                                                                                         // | || [B.1.2] RSY_HL3 ||
+    if (b == (uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN) {                                                                 // | || [B.1.2] RSY_ESC ||
+      omnicode_escape_frame_t frm;                                                                                   // | || [B.1.2] RSY_FRM ||
+      const enum omnicode_codes_status fst = omni_codes_escape_frame_parse(                                          // | || [B.1.2] RSY_PR1 ||
+          buf + i, len - i, (uint16_t)OMNI_SENTINEL_ESCAPE_MAX_PAYLOAD, &frm);                                       // | || [B.1.2] RSY_PR2 ||
+      OMNI_TRIPWIRE_GATE(fst != OMNI_CODES_HALT, OMNI_DISPATCH_HALT);                                                // | || [B.1.2] RSY_FHL ||
+      if (fst == OMNI_CODES_AWAIT) { return OMNI_DISPATCH_AWAIT; }                                                   // | || [B.1.2] RSY_FAW ||
+      if (fst == OMNI_CODES_PROCEED) {                                                                               // | || [B.1.2] RSY_FOK ||
+        if (frm.sub_tag == (uint8_t)OMNI_ESC_SUB_RESYNC) {                                                           // | || [B.1.2] RSY_MRK ||
+          OMNI_THROW_IF(out_offset == OMNI_NULL, OMNI_DISPATCH_ROLLBACK);                                            // | || [B.1.2] RSY_SN1 ||
+          *out_offset = i + (size_t)frm.frame_bytes;                                                                 // | || [B.1.2] RSY_WR1 ||
+          return OMNI_DISPATCH_PROCEED;                                                                              // | || [B.1.2] RSY_RT1 ||
+        }                                                                                                            // | || [B.1.2] RSY_EMK ||
+        i += (size_t)frm.frame_bytes;                                                                                // | || [B.1.2] RSY_SKP ||
+        continue;                                                                                                    // | || [B.1.2] RSY_CNT ||
+      }                                                                                                              // | || [B.1.2] RSY_EFK ||
+      ++i;                                                                                                           // | || [B.1.2] RSY_BAD ||
+      continue;                                                                                                      // | || [B.1.2] RSY_BCN ||
+    }                                                                                                                // | || [B.1.2] RSY_EES ||
+    if (omni_is_tryte5_data(b) || (b == (uint8_t)OMNI_SENTINEL_PROCEED)) {                                           // | || [B.1.2] RSY_CLN ||
+      OMNI_THROW_IF(out_offset == OMNI_NULL, OMNI_DISPATCH_ROLLBACK);                                                // | || [B.1.2] RSY_SN2 ||
+      *out_offset = i;                                                                                               // | || [B.1.2] RSY_WR2 ||
+      return OMNI_DISPATCH_PROCEED;                                                                                  // | || [B.1.2] RSY_RT2 ||
+    }                                                                                                                // | || [B.1.2] RSY_ECL ||
+    ++i;                                                                                                             // | || [B.1.2] RSY_ADV ||
+  }                                                                                                                  // | || [B.1.2] RSY_ELP ||
+  return OMNI_DISPATCH_AWAIT;                                                                                      // ==| || [B.1.2] RSY_AWT ||
+}                                                                                                                    // | || [B.1.2] END_RSY ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Dispatch Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]------------+ || [B.2] RESOLVE   ||
 // || | DOC: WHAT - Validates 8B dispatch policy cards (B.2.1) and resolves stack sinks atomically (B.2.2).             | || [B.2] DOC_WHAT  ||

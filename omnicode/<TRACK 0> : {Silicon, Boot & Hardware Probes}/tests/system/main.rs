@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -77,15 +77,16 @@ const SYS_TIER: u8 = 4;                                                         
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Header Inventory & Active Mask Exports | Z=0 SURFACE ]-------------------------------------------------+ || [O.4] Z=0 BOX   ||
 use omnicode_track0::{BEDROCK_ACTIVE_MASK_RUST, bedrock_mask_is_coherent};                                           // | || [O.4] USE_HB    ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 36] = [                                                                       // | || [O.4] HDR_ARR   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 38] = [                                                                       // | || [O.4] HDR_ARR   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.4] HDR_0A    ||
     "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.4] HDR_0B    ||
     "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.4] HDR_0C    ||
     "chassis/target.h", "chassis/view.h", "chassis/cells.h", "chassis/probe.h",                                      // | || [O.4] HDR_1A    ||
     "chassis/chassis.h",                                                                                             // | || [O.4] HDR_1B    ||
     "bedrock.h",                                                                                                     // | || [O.4] HDR_1     ||
-    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan/identity.h", "scan/scan.h",                                // | || [O.4] HDR_2B    ||
-    "trit/types.h", "trit/codec.h", "trit/arith.h", "trit/trit.h",                                                   // | || [O.4] HDR_2C    ||
+    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan/identity.h",                                               // | || [O.4] HDR_2B    ||
+    "scan/path.h", "scan/scan.h",                                                                                    // | || [O.4] HDR_2B2   ||
+    "trit/types.h", "trit/codec.h", "trit/arith.h", "trit/cube.h", "trit/trit.h",                                    // | || [O.4] HDR_2C    ||
     "sentinels/codes.h", "sentinels/dispatch.h", "sentinels/table.h",                                                // | || [O.4] HDR_2A    ||
     "sentinels/sentinels.h",                                                                                         // | || [O.4] HDR_2     ||
     "registers/types.h", "registers/bank.h", "registers/table.h",                                                    // | || [O.4] HDR_3L    ||
@@ -96,7 +97,7 @@ const EXPECTED_BEDROCK_HEADERS: [&str; 36] = [                                  
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [Z:-1] M_O5     ||
 // ||   : For Everyday Builders: Connects the C/C++ compiler matrix and playtester suites under one Tier-4 runner.      : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Pins Tier-4 identity, 36 header expectations & 0x3F closure preflight.  : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Pins Tier-4 identity, 38 header expectations & 0x3F closure preflight.  : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [Z:-1] M_O6     ||
@@ -134,17 +135,17 @@ const fn sys_tier_bounds_ok() -> bool {                                         
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms Tier-4 identity, 36 header relpaths, and system readiness pass cleanly before exit.      | || [A.0] HUMAN     ||
+// || | WHY Everyday: Confirms Tier-4 identity, 38 header relpaths, and system readiness pass cleanly before exit.      | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; executes sys_harness_self_audit() and 4 ontological runner test sections.     | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=0x3F mask | Throw=Result/Err on skew | Tripwire=tier!=4/hdr!=36 (+1/0/-1/NULL T4)           | || [A.0] TRIAD     ||
+// || | Signal Triad: Catch=0x3F mask | Throw=Result/Err on skew | Tripwire=tier!=4/hdr!=38 (+1/0/-1/NULL T4)           | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: Compile-Time Tier-4 Identity & 36-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
+// || +---[ A.1: Compile-Time Tier-4 Identity & 38-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(SYS_TIER == 4);                                                                                // | || [A.1] PIN_T4    ||
-const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 36);                                                         // | || [A.1] PIN_HD29  ||
+const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 38);                                                         // | || [A.1] PIN_HD29  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Runner Self-Audit Probe | Z=0 AUDIT ]-----------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -176,11 +177,11 @@ fn test_sys_harness_sec2_never_fail_tier_bounds() {                             
     assert_ne!(SYS_TIER, 2);                                                                                         // | || [A.3] T2_NE2    ||
     assert_ne!(SYS_TIER, 3);                                                                                         // | || [A.3] T2_NE3    ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (Runner Identity, 36-Header List & 0x3F Active Mask Closure)                                // | || [A.3] SEC3      ||
+// Section 3: Invariants (Runner Identity, 38-Header List & 0x3F Active Mask Closure)                                // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_sys_harness_sec3_invariants_id() {                                                                           // | || [A.3] T3_FN     ||
     assert_eq!(SYS_HARNESS_ID, "omnicode.track0.tests.system");                                                      // | || [A.3] T3_ID     ||
-    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 36);                                                                  // | || [A.3] T3_HD29   ||
+    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 38);                                                                  // | || [A.3] T3_HD29   ||
     assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_M3F    ||
     assert!(sys_tier_bounds_ok());                                                                                   // | || [A.3] T3_BND    ||
 }                                                                                                                    // | || [A.3] T3_END    ||
@@ -201,7 +202,7 @@ fn test_sys_harness_sec4_emergence_readiness() {                                
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [C.0] OPEN      ||
 // || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms C/C++ compiler automation, 36 headers, and playtester suites reported READY.             | || [C.0] HUMAN     ||
+// || | WHY Everyday: Confirms C/C++ compiler automation, 38 headers, and playtester suites reported READY.             | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_sys_harness_ready(), sys_harness_status(), SYS_HARNESS_MODULE_ID & T4 switch table.     | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 system runner tests in Block 4.           | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||

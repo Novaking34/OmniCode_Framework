@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -213,6 +213,31 @@ enum {                                                                          
 #define OMNI_CPRE_U64_INS5A ((uint64_t)0x5AULL)                                                                      // | || [O.3] U64_I5A   ||
 #define OMNI_CPRE_U64_SH40 OMNI_U_CONST(40)                                                                          // | || [O.3] U64_S40   ||
 #define OMNI_CPRE_SHL64_EXP ((uint64_t)0x100ULL)                                                                     // | || [O.3] SHL_EXP   ||
+#define OMNI_CPRE_PACKED_SZ ((size_t)OMNI_U_CONST(5))                                                                // | || [O.3] PKD_SZ5   ||
+#define OMNI_CPRE_EFI_IN ((uint32_t)OMNI_U_CONST(41))                                                                // | || [O.3] EFI_41    ||
+#define OMNI_CPRE_EFI_OUT ((uint32_t)OMNI_U_CONST(42))                                                               // | || [O.3] EFI_42    ||
+#define OMNI_CPRE_BULK_LEN ((size_t)OMNI_U_CONST(8192))                                                              // | || [O.3] BLK_8K    ||
+#define OMNI_CPRE_BULK_LAST ((size_t)OMNI_U_CONST(8191))                                                             // | || [O.3] BLK_8KL   ||
+#define OMNI_CPRE_BULK_TAG ((uint8_t)OMNI_U_CONST(0x5A))                                                             // | || [O.3] BLK_TAG   ||
+#define OMNI_CPRE_BULK_XOR ((uint8_t)OMNI_U_CONST(0xA5))                                                             // | || [O.3] BLK_XOR   ||
+#define OMNI_CPRE_UB_CAP ((size_t)OMNI_U_CONST(12))                                                                  // | || [O.3] UB_CAP    ||
+#define OMNI_CPRE_UB_OFF ((size_t)OMNI_U_CONST(3))                                                                   // | || [O.3] UB_OFF3   ||
+#define OMNI_CPRE_CNY64 ((uint64_t)OMNI_U_CONST(77))                                                                 // | || [O.3] CNY_64    ||
+#define OMNI_CPRE_PA_ALIGN ((uint64_t)OMNI_U_CONST(4096))                                                            // | || [O.3] PA_ALN    ||
+#define OMNI_CPRE_PA_BIAS ((uint64_t)OMNI_U_CONST(17))                                                               // | || [O.3] PA_BIAS   ||
+#define OMNI_CPRE_MUL_FAC ((uint64_t)OMNI_U_CONST(70000))                                                            // | || [O.3] MUL_70K   ||
+#define OMNI_CPRE_ATO_SEED ((uint32_t)OMNI_U_CONST(10))                                                              // | || [O.3] ATO_10    ||
+#define OMNI_CPRE_ATO_ADD ((uint32_t)OMNI_U_CONST(5))                                                                // | || [O.3] ATO_5     ||
+#define OMNI_CPRE_ATO_OR ((uint32_t)OMNI_U_CONST(0x20))                                                              // | || [O.3] ATO_OR    ||
+#define OMNI_CPRE_ATO_AND ((uint32_t)OMNI_U_CONST(0x0F))                                                             // | || [O.3] ATO_AND   ||
+#define OMNI_CPRE_ATO_FIN ((uint32_t)OMNI_U_CONST(99))                                                               // | || [O.3] ATO_99    ||
+#define OMNI_CPRE_WS_LEN ((size_t)OMNI_U_CONST(8))                                                                   // | || [O.3] WS_LEN8   ||
+#define OMNI_CPRE_WS_LO ((size_t)OMNI_U_CONST(2))                                                                    // | || [O.3] WS_LO2    ||
+#define OMNI_CPRE_WS_HI ((size_t)OMNI_U_CONST(6))                                                                    // | || [O.3] WS_HI6    ||
+#define OMNI_CPRE_MV_LEN ((size_t)OMNI_U_CONST(4))                                                                   // | || [O.3] MV_LEN4   ||
+#define OMNI_CPRE_MV_OFF ((size_t)OMNI_U_CONST(2))                                                                   // | || [O.3] MV_OFF2   ||
+#define OMNI_CPRE_OVER_BULK ((size_t)OMNI_BYTES_BULK_MAX_BYTES + (size_t)1U)                                         // | || [O.3] OVR_BLK   ||
+#define OMNI_CPRE_BAD_SRC 99                                                                                         // | || [O.3] BAD_SRC   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 256-mask coherence sweep (15 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).  | || [O.4] DOC_WHAT  ||
@@ -258,6 +283,23 @@ static OMNI_FORCE_INLINE unsigned omni_cpre_fast_add(unsigned a, unsigned b) OMN
 static OMNI_NOINLINE OMNI_COLD int omni_cpre_cold_fault(int code) OMNI_NOEXCEPT {                                    // | || [B.1] FN_COLD   ||
   return code;                                                                                                       // | || [B.1] COLD_RET  ||
 }                                                                                                                    // | || [B.1] END_COLD  ||
+/** @brief Exercises OMNI_EFIAPI calling convention and OMNI_UNREACHABLE across C/C++ builds. */                     // | || [B.1.1] DOC_EFI ||
+static uint32_t OMNI_EFIAPI omni_cpre_efi_probe(uint32_t x) OMNI_NOEXCEPT {                                          // | || [B.1] FN_EFI    ||
+  if (x == OMNI_CPRE_EFI_IN) {                                                                                       // | || [B.1] EFI_IF    ||
+    return x + 1U;                                                                                                   // | || [B.1] EFI_OK    ||
+  }                                                                                                                  // | || [B.1] EFI_EIF   ||
+  if (x != OMNI_CPRE_EFI_IN) {                                                                                       // | || [B.1] EFI_EL    ||
+    return x;                                                                                                        // | || [B.1] EFI_RT    ||
+  }                                                                                                                  // | || [B.1] EFI_EEL   ||
+  OMNI_UNREACHABLE();                                                                                                // | || [B.1] EFI_UNR   ||
+}                                                                                                                    // | || [B.1] END_EFI   ||
+OMNI_PACKED_BEGIN                                                                                                    // | || [B.1] PKD_BEG   ||
+/** @brief 5-byte packed struct proving OMNI_PACKED / OFFSETOF / CONTAINER_OF without padding. */                    // | || [B.1] DOC_PKD   ||
+struct omni_cpre_packed_wire {                                                                                       // | || [B.1] PKD_STR   ||
+  uint8_t tag;                                                                                                       // | || [B.1] PKD_TAG   ||
+  uint32_t val;                                                                                                      // | || [B.1] PKD_VAL   ||
+} OMNI_PACKED;                                                                                                       // | || [B.1] PKD_FIN   ||
+OMNI_PACKED_END                                                                                                      // | || [B.1] PKD_END   ||
 // || | ---[ B.1.2: 9-Stage Twin-Wing Progression, SEALED 0->1 Latch & 256-State Coherence Sweep ]--------------------- | || [B.1.2] DAG_SWP ||
 /** @brief Verifies 9-stage twin-wing progression, SEALED 0->1, 15/256 coherence & Leaf 0..4A. */                    // | || [B.1.2] DOC_S1  ||
 static int omni_cpre_section1_stage_dag(void) OMNI_NOEXCEPT {                                                        // | || [B.1] FN_SEC1   ||
@@ -707,7 +749,7 @@ static int omni_cpre_section4_provenance_bitmask(void) OMNI_NOEXCEPT {          
   const omnicode_trit_lift_cfg_t tlf_fb = omni_trit_lift_fallback_cfg();                                             // | || [B.3] PRV_LFB   ||
   const omnicode_prelude_cfg_t pre_fb = omni_prelude_fallback_cfg();                                                 // | || [B.3] PRV_PFB   ||
   const omnicode_prelude_cfg_t pre_df = omni_prelude_default_cfg();                                                  // | || [B.3] PRV_PDF   ||
-  const volatile int bad_raw = 99;                                                                                   // | || [B.3] PRV_BDR   ||
+  const volatile int bad_raw = OMNI_CPRE_BAD_SRC;                                                                    // | || [B.3] PRV_BDR   ||
   const omnicode_prelude_source_t bad_psrc = (omnicode_prelude_source_t)bad_raw;                                     // | || [B.3] PRV_BPS   ||
   const omnicode_dialect_source_t bad_dsrc = (omnicode_dialect_source_t)bad_raw;                                     // | || [B.3] PRV_BDS   ||
   omnicode_prelude_cfg_t out_pre = pre_fb;                                                                           // | || [B.3] PRV_OPR   ||
@@ -726,10 +768,16 @@ static int omni_cpre_section4_provenance_bitmask(void) OMNI_NOEXCEPT {          
   omnicode_dialect_cfg_t void_dia = OMNI_DIALECT_DEFAULT_CFG;                                                        // | || [B.3] PRV_VDI   ||
   void_pre.version_tag = 0U; void_pre.target_mask = 0U; void_pre.stage_flags = 0U;                                   // | || [B.3] PRV_VPS   ||
   void_dia.version_tag = 0U;                                                                                         // | || [B.3] PRV_VDS   ||
-  if ((dia_fb.version_tag != 5U) || (atr_fb.version_tag != 5U) || (trd_fb.version_tag != 5U)                         // | || [B.3] PRV_F1    ||
-      || (wid_fb.version_tag != 5U) || (ord_fb.version_tag != 5U) || (bit_fb.version_tag != 5U)                      // | || [B.3] PRV_F2    ||
-      || (byt_fb.version_tag != 5U) || (tlf_fb.version_tag != 5U) || (pre_fb.version_tag != 5U)                      // | || [B.3] PRV_F3    ||
-      || (pre_df.version_tag != 5U)) {                                                                               // | || [B.3] PRV_F4    ||
+  if ((dia_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                                // | || [B.3] PRV_F1A   ||
+      || (atr_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F1B   ||
+      || (trd_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F1C   ||
+      || (wid_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F2A   ||
+      || (ord_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F2B   ||
+      || (bit_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F2C   ||
+      || (byt_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F3A   ||
+      || (tlf_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F3B   ||
+      || (pre_fb.version_tag != OMNI_C_PRELUDE_TEST_REV)                                                             // | || [B.3] PRV_F3C   ||
+      || (pre_df.version_tag != OMNI_C_PRELUDE_TEST_REV)) {                                                          // | || [B.3] PRV_F4    ||
     return 1;                                                                                                        // | || [B.3] PRV_E1    ||
   }                                                                                                                  // | || [B.3] PRV_C1    ||
   if (!omni_prelude_source_is_valid(OMNI_PRELUDE_SRC_FALLBACK)                                                       // | || [B.3] PRV_P1    ||
@@ -835,6 +883,89 @@ static int omni_cpre_section4_provenance_bitmask(void) OMNI_NOEXCEPT {          
   }                                                                                                                  // | || [B.3] PRV_BE    ||
   return 0;                                                                                                          // | || [B.3] PRV_OK    ||
 }                                                                                                                    // | || [B.3] END_PRV   ||
+/** @brief Exercises Wave A.0 endian, attrs, atomics, unaligned/checked math & 8K bulk copy. */                      // | || [B.3] DOC_WA0   ||
+static int omni_cpre_section4_wave_a0_primitives(void) OMNI_NOEXCEPT {                                               // | || [B.3] FN_WA0    ||
+  static uint8_t bulk_src[OMNI_CPRE_BULK_LEN];                                                                       // | || [B.3] WA0_BS    ||
+  static uint8_t bulk_dst[OMNI_CPRE_BULK_LEN];                                                                       // | || [B.3] WA0_BD    ||
+  uint8_t ub[OMNI_CPRE_UB_CAP];                                                                                      // | || [B.3] WA0_UB    ||
+  uint8_t mv[OMNI_CPRE_WS_LEN];                                                                                      // | || [B.3] WA0_MV    ||
+  struct omni_cpre_packed_wire pw;                                                                                   // | || [B.3] WA0_PW    ||
+  struct omni_cpre_packed_wire *pw_back;                                                                             // | || [B.3] WA0_PWB   ||
+  uint32_t a32 = OMNI_CPRE_ATO_SEED;                                                                                 // | || [B.3] WA0_A32   ||
+  uint32_t e32 = OMNI_CPRE_ATO_SEED + OMNI_CPRE_ATO_ADD;                                                             // | || [B.3] WA0_E32   ||
+  uint64_t a64 = (uint64_t)OMNI_CPRE_ATO_SEED;                                                                       // | || [B.3] WA0_A64   ||
+  uint64_t e64 = (uint64_t)(OMNI_CPRE_ATO_SEED + OMNI_CPRE_ATO_ADD);                                                 // | || [B.3] WA0_E64   ||
+  const uint64_t vec64 = ((uint64_t)OMNI_CPRE_BSWAP_IN << OMNI_BITS_SH_32)                                           // | || [B.3] WA0_V64A  ||
+      | (uint64_t)OMNI_CPRE_BSWAP_OUT;                                                                               // | || [B.3] WA0_V64B  ||
+  const uint64_t pa_4g = ((uint64_t)1U << OMNI_BITS_SH_32) + OMNI_CPRE_PA_BIAS;                                      // | || [B.3] WA0_PA    ||
+  const uint64_t pa_up = ((uint64_t)1U << OMNI_BITS_SH_32) + OMNI_CPRE_PA_ALIGN;                                     // | || [B.3] WA0_PU    ||
+  const uint64_t pa_dn = ((uint64_t)1U << OMNI_BITS_SH_32);                                                          // | || [B.3] WA0_PD    ||
+  uint64_t u_out = OMNI_CPRE_CNY64;                                                                                  // | || [B.3] WA0_UO    ||
+  size_t s_out = OMNI_CPRE_CANARY_IDX;                                                                               // | || [B.3] WA0_SO    ||
+  size_t tlo = 0U;                                                                                                   // | || [B.3] WA0_TLO   ||
+  size_t thi = 0U;                                                                                                   // | || [B.3] WA0_THI   ||
+  size_t i = 0U;                                                                                                     // | || [B.3] WA0_I     ||
+  pw.tag = OMNI_CPRE_BULK_TAG;                                                                                       // | || [B.3] WA0_PWT   ||
+  pw.val = OMNI_CPRE_ORD_SEED;                                                                                       // | || [B.3] WA0_PWV   ||
+  pw_back = OMNI_CONTAINER_OF(&pw.val, struct omni_cpre_packed_wire, val);                                           // | || [B.3] WA0_CNT   ||
+  if (((OMNI_ENDIAN_LITTLE + OMNI_ENDIAN_BIG) != 1U)                                                                 // | || [B.3] WA0_END   ||
+      || (OMNI_HOST_IS_BIG_ENDIAN != OMNI_ENDIAN_BIG)                                                                // | || [B.3] WA0_HBE   ||
+      || (sizeof(struct omni_cpre_packed_wire) != OMNI_CPRE_PACKED_SZ)                                               // | || [B.3] WA0_PSZ   ||
+      || (OMNI_OFFSETOF(struct omni_cpre_packed_wire, val) != 1U)                                                    // | || [B.3] WA0_OFF   ||
+      || (pw_back != &pw) || (OMNI_ARRAY_LEN(ub) != OMNI_CPRE_UB_CAP)                                                // | || [B.3] WA0_ARL   ||
+      || (omni_cpre_efi_probe(OMNI_CPRE_EFI_IN) != OMNI_CPRE_EFI_OUT)) {                                             // | || [B.3] WA0_EFI   ||
+    return 1;                                                                                                        // | || [B.3] WA0_F1    ||
+  }                                                                                                                  // | || [B.3] WA0_E1    ||
+  omni_atomic_store_rel_u32(&a32, OMNI_CPRE_ATO_SEED);                                                               // | || [B.3] WA0_AS3   ||
+  omni_atomic_store_rel_u64(&a64, (uint64_t)OMNI_CPRE_ATO_SEED);                                                     // | || [B.3] WA0_AS6   ||
+  if ((omni_atomic_fetch_add_acq_rel_u32(&a32, OMNI_CPRE_ATO_ADD) != OMNI_CPRE_ATO_SEED)                             // | || [B.3] WA0_AA3   ||
+      || (omni_atomic_fetch_or_acq_rel_u32(&a32, OMNI_CPRE_ATO_OR) != e32)                                           // | || [B.3] WA0_AO3   ||
+      || (omni_atomic_fetch_and_acq_rel_u32(&a32, OMNI_CPRE_ATO_AND) != (e32 | OMNI_CPRE_ATO_OR))                    // | || [B.3] WA0_AN3   ||
+      || !omni_atomic_cas_acq_rel_u32(&a32, &e32, OMNI_CPRE_ATO_FIN)                                                 // | || [B.3] WA0_AC3   ||
+      || (omni_atomic_load_acq_u32(&a32) != OMNI_CPRE_ATO_FIN)                                                       // | || [B.3] WA0_AL3   ||
+      || (omni_atomic_fetch_add_acq_rel_u64(&a64, (uint64_t)OMNI_CPRE_ATO_ADD)                                       // | || [B.3] WA0_AA6   ||
+          != (uint64_t)OMNI_CPRE_ATO_SEED)                                                                           // | || [B.3] WA0_AA6B  ||
+      || !omni_atomic_cas_acq_rel_u64(&a64, &e64, vec64)                                                             // | || [B.3] WA0_AC6   ||
+      || (omni_atomic_load_acq_u64(&a64) != vec64)                                                                   // | || [B.3] WA0_AL6   ||
+      || omni_atomic_cas_acq_rel_u64((uint64_t *)OMNI_NULL, &e64, 1U)) {                                             // | || [B.3] WA0_ANL   ||
+    return 1;                                                                                                        // | || [B.3] WA0_F2    ||
+  }                                                                                                                  // | || [B.3] WA0_E2    ||
+  omni_store_le64_unaligned(&ub[OMNI_CPRE_UB_OFF], vec64);                                                           // | || [B.3] WA0_SL8   ||
+  if ((omni_load_le64_unaligned(&ub[OMNI_CPRE_UB_OFF]) != vec64)                                                     // | || [B.3] WA0_LL8   ||
+      || (omni_load_be64_unaligned(&ub[OMNI_CPRE_UB_OFF]) != omni_bswap64(vec64))                                    // | || [B.3] WA0_LB8   ||
+      || (omni_add_u64_checked(OMNI_B_F64_, 1U, &u_out) != OMNI_BITS_ROLLBACK)                                       // | || [B.3] WA0_AO    ||
+      || (u_out != OMNI_CPRE_CNY64)                                                                                  // | || [B.3] WA0_CN1   ||
+      || (omni_mul_u64_checked(OMNI_B_F64_, OMNI_CPRE_MUL_FAC, &u_out) != OMNI_BITS_ROLLBACK)                        // | || [B.3] WA0_MO    ||
+      || (u_out != OMNI_CPRE_CNY64)                                                                                  // | || [B.3] WA0_CN2   ||
+      || (omni_mul_u64_checked(OMNI_CPRE_MUL_FAC, OMNI_CPRE_MUL_FAC, &u_out) != OMNI_BITS_PROCEED)                   // | || [B.3] WA0_MOK   ||
+      || (u_out != (OMNI_CPRE_MUL_FAC * OMNI_CPRE_MUL_FAC))                                                          // | || [B.3] WA0_MVL   ||
+      || (omni_div_ceil_u64(OMNI_B_F64_, OMNI_B_F64_, &u_out) != OMNI_BITS_PROCEED) || (u_out != 1U)                 // | || [B.3] WA0_DC    ||
+      || (omni_add_size_checked(OMNI_B_SIZE_MAX_, 1U, &s_out) != OMNI_BITS_ROLLBACK)                                 // | || [B.3] WA0_ASZ   ||
+      || (s_out != OMNI_CPRE_CANARY_IDX)                                                                             // | || [B.3] WA0_CN3   ||
+      || (omni_align_up_u64(pa_4g, OMNI_CPRE_PA_ALIGN, &u_out) != OMNI_BITS_PROCEED)                                 // | || [B.3] WA0_AU6   ||
+      || (u_out != pa_up) || !omni_is_aligned_u64(pa_up, OMNI_CPRE_PA_ALIGN)                                         // | || [B.3] WA0_IA6   ||
+      || (omni_align_down_u64(pa_4g, OMNI_CPRE_PA_ALIGN) != pa_dn)) {                                                // | || [B.3] WA0_AD6   ||
+    return 1;                                                                                                        // | || [B.3] WA0_F3    ||
+  }                                                                                                                  // | || [B.3] WA0_E3    ||
+  for (i = 0U; i < OMNI_CPRE_BULK_LEN; ++i) {                                                                        // | || [B.3] WA0_BL1   ||
+    bulk_src[i] = (uint8_t)(OMNI_CPRE_BULK_TAG ^ (uint8_t)i);                                                        // | || [B.3] WA0_BL2   ||
+    bulk_dst[i] = OMNI_CPRE_BULK_XOR;                                                                                // | || [B.3] WA0_BL3   ||
+  }                                                                                                                  // | || [B.3] WA0_BLE   ||
+  for (i = 0U; i < OMNI_CPRE_WS_LEN; ++i) { mv[i] = (uint8_t)(i + 1U); }                                             // | || [B.3] WA0_MV0   ||
+  if ((omni_memcpy_bytes(bulk_dst, bulk_src, OMNI_CPRE_BULK_LEN) != OMNI_BYTES_PROCEED)                              // | || [B.3] WA0_CP8   ||
+      || (bulk_dst[0] != bulk_src[0])                                                                                // | || [B.3] WA0_CPV1  ||
+      || (bulk_dst[OMNI_CPRE_BULK_LAST] != bulk_src[OMNI_CPRE_BULK_LAST])                                            // | || [B.3] WA0_CPV2  ||
+      || (omni_memcpy_bytes(bulk_dst, bulk_src, OMNI_CPRE_OVER_BULK) != OMNI_BYTES_ROLLBACK)                         // | || [B.3] WA0_OVR   ||
+      || (omni_memcpy_bytes(&mv[OMNI_CPRE_MV_OFF], mv, OMNI_CPRE_MV_LEN) != OMNI_BYTES_ROLLBACK)                     // | || [B.3] WA0_OVL   ||
+      || (omni_memmove_bytes(&mv[OMNI_CPRE_MV_OFF], mv, OMNI_CPRE_MV_LEN) != OMNI_BYTES_PROCEED)                     // | || [B.3] WA0_MVB   ||
+      || (mv[OMNI_CPRE_MV_OFF] != 1U)                                                                                // | || [B.3] WA0_MVR   ||
+      || !omni_is_ascii_ws('\n')                                                                                     // | || [B.3] WA0_WSP   ||
+      || !omni_trim_ascii_ws_span("\n\tOMNI\r\n", OMNI_CPRE_WS_LEN, &tlo, &thi)                                      // | || [B.3] WA0_TWS   ||
+      || (tlo != OMNI_CPRE_WS_LO) || (thi != OMNI_CPRE_WS_HI)) {                                                     // | || [B.3] WA0_TWV   ||
+    return 1;                                                                                                        // | || [B.3] WA0_F4    ||
+  }                                                                                                                  // | || [B.3] WA0_E4    ||
+  return 0;                                                                                                          // | || [B.3] WA0_OK    ||
+}                                                                                                                    // | || [B.3] END_WA0   ||
 /** @brief Orchestrates all 4 standalone Floor 0 exercise suites returning 0 pass or 1..5 fail. */                   // | || [B.3] DOC_RUN4  ||
 static int omni_cpre_run_four_sections(void) OMNI_NOEXCEPT {                                                         // | || [B.3] FN_RUN4   ||
   if (omni_cpre_section1_stage_dag() != 0) {                                                                         // | || [B.3] R_S1      ||
@@ -852,6 +983,9 @@ static int omni_cpre_run_four_sections(void) OMNI_NOEXCEPT {                    
   if (omni_cpre_section4_provenance_bitmask() != 0) {                                                                // | || [B.3] R_S4P     ||
     return OMNI_CPRE_RC_S4;                                                                                          // | || [B.3] F_S4P     ||
   }                                                                                                                  // | || [B.3] E_S4P     ||
+  if (omni_cpre_section4_wave_a0_primitives() != 0) {                                                                // | || [B.3] R_WA0     ||
+    return OMNI_CPRE_RC_S4;                                                                                          // | || [B.3] F_WA0     ||
+  }                                                                                                                  // | || [B.3] E_WA0     ||
   return (OMNI_PRELUDE_ACTIVE_MASK == OMNI_PRELUDE_MASK_ALL && OMNI_PRELUDE_AUDIT_ACTIVE())                          // | || [B.3] R_OK1     ||
       ? 0                                                                                                            // | || [B.3] R_OK2     ||
       : OMNI_CPRE_RC_S5;                                                                                             // | || [B.3] R_OK3     ||

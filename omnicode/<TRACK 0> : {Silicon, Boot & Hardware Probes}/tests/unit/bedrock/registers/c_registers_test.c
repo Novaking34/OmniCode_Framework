@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-12                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -174,6 +174,8 @@ enum { OMNI_CREG_S5_SEALED = (unsigned)OMNI_REG_SEALED };                       
 #define OMNI_CREG_PROBE_CAP_VAL ((uint64_t)0x0000123456789ABCULL)                                                    // | || [O.3] PRB_CAP   ||
 /** @brief Invalid privilege mode probe (2) proving can_write_slot rejects out-of-range priv. */                     // | || [O.3] DOC_BPR   ||
 #define OMNI_CREG_BAD_PRIV_MODE ((uint8_t)OMNI_U_CONST(2))                                                           // | || [O.3] BAD_PRV   ||
+/** @brief Out-of-range 2-bit provenance probe (99) proving source_is_valid rejects junk tags. */                    // | || [O.3] DOC_BPV   ||
+#define OMNI_CREG_BAD_PROV_RAW 99                                                                                    // | || [O.3] BAD_PRV99 ||
 /** @brief Overlong C-string probe (> OMNI_REG_LABEL_MAX_LEN) proving NUL-safe truncation. */                        // | || [O.3] DOC_LNG   ||
 #define OMNI_CREG_LONG_STR "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"                                                    // | || [O.3] LNG_STR   ||
 /** @brief Canonical positive tribbles +1..+13 matched against negated mirrors -1..-13. */                           // | || [O.3] DOC_PTB   ||
@@ -678,11 +680,33 @@ c_reg_sec3_invariants(void) OMNI_NOEXCEPT {                                     
   for (i = 0U; i < (size_t)OMNI_CREG_TRIBBLE_PAIRS; ++i) {                                                           // | || [B.3] S3_TLP    ||
     omni_tribble_negate(OMNI_CREG_POS_TRIBBLES[i], flip);                                                            // | || [B.3] S3_TN1    ||
     omni_tribble_negate(flip, back);                                                                                 // | || [B.3] S3_TN2    ||
-    if (!omni_reg_bytes_eq(flip, OMNI_CREG_NEG_TRIBBLES[i], (size_t)OMNI_REG_TRIBBLE_LEN)                            // | || [B.3] S3_TC1    ||
-        || !omni_reg_bytes_eq(back, OMNI_CREG_POS_TRIBBLES[i], (size_t)OMNI_REG_TRIBBLE_LEN)) {                      // | || [B.3] S3_TC2    ||
+    if (!omni_span_bytes_eq(flip, OMNI_CREG_NEG_TRIBBLES[i], (size_t)OMNI_REG_TRIBBLE_LEN)                           // | || [B.3] S3_TC1    ||
+        || !omni_span_bytes_eq(back, OMNI_CREG_POS_TRIBBLES[i], (size_t)OMNI_REG_TRIBBLE_LEN)) {                     // | || [B.3] S3_TC2    ||
       return OMNI_CREG_ROLLBACK;                                                                                     // | || [B.3] S3_RTB    ||
     }                                                                                                                // | || [B.3] S3_ETC    ||
   }                                                                                                                  // | || [B.3] S3_ETLP   ||
+  {                                                                                                                  // | || [B.3] S3_CC_OP  ||
+    uint16_t seen_callee = (uint16_t)0U;                                                                             // | || [B.3] S3_CC_CL  ||
+    uint16_t seen_caller = (uint16_t)0U;                                                                             // | || [B.3] S3_CC_CR  ||
+    int8_t idx_c = (int8_t)1;                                                                                        // | || [B.3] S3_CC_IX  ||
+    for (idx_c = (int8_t)1; idx_c <= (int8_t)OMNI_REG_ADDR_MAX; ++idx_c) {                                           // | || [B.3] S3_CC_LP  ||
+      const uint16_t bit = omni_reg_exec_bit(idx_c);                                                                 // | || [B.3] S3_CC_BT  ||
+      const bool is_cl = omni_reg_is_callee_saved(idx_c);                                                            // | || [B.3] S3_CC_IL  ||
+      const bool is_cr = omni_reg_is_caller_saved(idx_c);                                                            // | || [B.3] S3_CC_IR  ||
+      if ((bit == (uint16_t)0U) || (is_cl == is_cr)) { return OMNI_CREG_ROLLBACK; }                                  // | || [B.3] S3_CC_CK  ||
+      if (is_cl) { seen_callee = (uint16_t)(seen_callee | bit); }                                                    // | || [B.3] S3_CC_AL  ||
+      if (is_cr) { seen_caller = (uint16_t)(seen_caller | bit); }                                                    // | || [B.3] S3_CC_AR  ||
+    }                                                                                                                // | || [B.3] S3_CC_EL  ||
+    if ((seen_callee != (uint16_t)OMNI_REG_CALLEE_SAVED_MASK)                                                        // | || [B.3] S3_CC_V1  ||
+        || (seen_caller != (uint16_t)OMNI_REG_CALLER_SAVED_MASK)                                                     // | || [B.3] S3_CC_V2  ||
+        || ((seen_callee | seen_caller) != (uint16_t)OMNI_REG_EXEC_MASK_ALL)                                         // | || [B.3] S3_CC_V3  ||
+        || omni_reg_is_callee_saved((int8_t)OMNI_REG_NONE)                                                           // | || [B.3] S3_CC_V4  ||
+        || omni_reg_is_caller_saved((int8_t)OMNI_REG_NONE)                                                           // | || [B.3] S3_CC_V5  ||
+        || omni_reg_is_callee_saved((int8_t)OMNI_REG_THAT)                                                           // | || [B.3] S3_CC_V6  ||
+        || omni_reg_is_caller_saved((int8_t)OMNI_REG_TYPES_OOB_POS14)) {                                             // | || [B.3] S3_CC_V7  ||
+      return OMNI_CREG_ROLLBACK;                                                                                     // | || [B.3] S3_CC_RF  ||
+    }                                                                                                                // | || [B.3] S3_CC_EF  ||
+  }                                                                                                                  // | || [B.3] S3_CC_EN  ||
   for (pl = 0U; pl < (uint8_t)OMNI_REG_PLANE_COUNT; ++pl) {                                                          // | || [B.3] S3_PLP    ||
     const char *id = omni_reg_plane_as_id(pl);                                                                       // | || [B.3] S3_PID    ||
     size_t len = 0U;                                                                                                 // | || [B.3] S3_PLN    ||
@@ -833,7 +857,7 @@ c_reg_sec3_invariants(void) OMNI_NOEXCEPT {                                     
 /** @brief Verify 2-bit provenance predicates, *_from gates & table hydration across Floor 3. */                     // | || [B.4] DOC_PRV   ||
 OMNI_NODISCARD static inline enum omnicode_c_reg_verdict                                                             // | || [B.4] FN_PRV_T  ||
 c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                                                         // | || [B.4] FN_PRV    ||
-  const volatile int bad_raw = 99;                                                                                   // | || [B.4] PV_BAD    ||
+  const volatile int bad_raw = OMNI_CREG_BAD_PROV_RAW;                                                               // | || [B.4] PV_BAD    ||
   const omnicode_reg_types_cfg_t t_fb = omni_reg_types_fallback_cfg();                                               // | || [B.4] PV_TFB    ||
   const omnicode_reg_bank_cfg_t b_fb = omni_reg_bank_fallback_cfg();                                                 // | || [B.4] PV_BFB    ||
   const omnicode_reg_table_cfg_t l_fb = omni_reg_table_fallback_cfg();                                               // | || [B.4] PV_LFB    ||

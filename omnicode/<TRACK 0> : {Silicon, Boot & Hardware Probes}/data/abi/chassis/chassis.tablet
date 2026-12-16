@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-27                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-10                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -31,7 +31,7 @@
 || | @role           Stone Reference Table for Target ISA/OS, Elastic Console Viewports, Silicon Cells & 12B Probe ABI  | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Twin)                                      | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
-|| | @scale          7 arch codes (0..6), 5 plats, 4 view tiers, 6 modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs      | || [M.5] SCALE     ||
+|| | @scale          7+1 arch (0..6+x86_16), 5 plats, 8 callconvs, 12 ISA caps, 4 view, 5 pages, 9/16 DAG, 8/20/12B     | || [M.5] SCALE     ||
 || | @seams          pairs: ./chassis.toml | mirrors: include/bedrock/chassis/{target,view,cells,probe,chassis}.h       | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Every constant & offset matches `chassis.toml` and Floor 1 C/Rust headers byte-for-byte.        | || [M.6] INVAR 2   ||
@@ -109,12 +109,15 @@
 || | ARCH     |    4 | OMNI_ARCH_X86_32     | 32-bit x86 / i386 legacy & embedded target                                | || [ARCH 4]        ||
 || | ARCH     |    5 | OMNI_ARCH_ARM32      | 32-bit ARM / ARMv7 embedded target                                        | || [ARCH 5]        ||
 || | ARCH     |    6 | OMNI_ARCH_RISCV32    | 32-bit RISC-V RV32I / RV32E embedded target                               | || [ARCH 6]        ||
+|| | ARCH_BT  |    7 | OMNI_ARCH_X86_16     | 16-bit x86 real-mode MBR/floppy boot survival ID ([BITS 16] bridge)       | || [ARCH 7 BOOT]   ||
+|| | VA/PA    | 32.. | OMNI_HOST_VA/PA_BITS | VA rungs {32,39,48,57} | PA rungs {32,48,52,56} | endian from dialect.h   | || [VA/PA RUNGS]   ||
+|| | CALLCONV | 0..7 | OMNI_CALLCONV_*      | UNK/SYSV_AMD64/MS_EFIAPI/AAPCS64/RV_LP64/X86_CDECL/AAPCS32/RV_ILP32       | || [CALLCONV 0..7] ||
 || | PLAT     |    0 | OMNI_PLAT_BARE_METAL | Freestanding bare-metal / QEMU ring-0                                     | || [PLAT 0]        ||
 || | PLAT     |    1 | OMNI_PLAT_LINUX      | Hosted Linux target                                                       | || [PLAT 1]        ||
 || | PLAT     |    2 | OMNI_PLAT_WINDOWS    | Hosted Windows target                                                     | || [PLAT 2]        ||
 || | PLAT     |    3 | OMNI_PLAT_MACOS      | Hosted Apple Darwin/macOS target                                          | || [PLAT 3]        ||
 || | PLAT     |    4 | OMNI_PLAT_UEFI       | Freestanding UEFI firmware target                                         | || [PLAT 4]        ||
-|| | ISA_FLAG | 0/1  | OMNI_ISA_HAS_*       | AVX2=0x01, AES=0x02, SHA=0x04 (CRYPTO=0x06, ALL=0x07); RV32E=16/RV32I=32  | || [ISA/RV32E]     ||
+|| | ISA_FLAG | 0/1  | OMNI_ISA_HAS_*       | 3b base (AVX2|AES|SHA=0x07) + 12b ext (0x0FFF -> capabilities/probe.h)    | || [ISA 3b/12b]    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: VIEWPORT TIERS, COLUMN CEILINGS & SURFACE MODES | Z=0 CHAMBER ]-------------------------------------------+ || [B.2] VIEW      ||
 || | ROOM 3.2: OPERATOR VIEWPORT CORRIDOR                                                                               | || [B.2] HEADER    ||
@@ -135,6 +138,7 @@
 || | IDEAL (0) |    1 |      64 B |  32 B | 4 rec /  576 B    | Workstation AVX2 default; 4 CL = 256 B RegBank stride   | || [CELL IDEAL]    ||
 || | MAX (+1)  |    2 |     128 B |  64 B | 8 rec / 1152 B    | AVX-512 wide spatial cache line ceiling                 | || [CELL MAX]      ||
 || | STRIDE/6T | 0xFF | 4K / 512x4K | 16B bse | 224/256B RegBk    | cl_sh=[5,6,7], simd_sh=[3..6], 6T=48/B, 0xFF/0x04   | || [CELL CORR]     ||
+|| | PAGE/SECT | 512B | 8x512=4K    | 16K/64K | 2 MiB / 1 GiB     | Universal sector -> granule -> hugepage ladder      | || [SECT/GRAN]     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.4: 12-BYTE REPR(C) CHASSIS PROBE ABI WIRE TABLE | Z=0 CHAMBER ]----------------------------------------------+ || [B.4] PROBE     ||
 || | ROOM 3.4: 12-BYTE OMNICODE_CHASSIS_PROBE_T BYTE MAP                                                                | || [B.4] HEADER    ||

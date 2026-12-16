@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-26                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -176,7 +176,16 @@ enum {                                                                          
 #define OMNI_CCHS_LEAVES_3 ((uint8_t)OMNI_U_CONST(3))                                                                // | || [O.3] LVS_3     ||
 #define OMNI_CCHS_LEAVES_4 ((uint8_t)OMNI_U_CONST(4))                                                                // | || [O.3] LVS_4     ||
 #define OMNI_CCHS_ISA_CAP_MAX ((uint8_t)OMNI_U_CONST(3))                                                             // | || [O.3] CAP_3     ||
+#define OMNI_CCHS_ISA_EXT_CAP_MAX ((uint8_t)OMNI_U_CONST(12))                                                        // | || [O.3] EXCAP_12  ||
 #define OMNI_CCHS_PTR_MIN32 ((uint16_t)OMNI_U_CONST(32))                                                             // | || [O.3] PTR_32    ||
+#define OMNI_CCHS_BAD_SRC99 99                                                                                       // | || [O.3] BAD_99    ||
+#define OMNI_CCHS_SRC_BOTH3 ((uint8_t)OMNI_U_CONST(3))                                                               // | || [O.3] SRC_3     ||
+#define OMNI_CCHS_VOID_U8 ((uint8_t)OMNI_U_CONST(0xFF))                                                              // | || [O.3] VOID_FF   ||
+#define OMNI_CCHS_SECT_512 ((uint64_t)OMNI_U_CONST(512))                                                             // | || [O.3] SCT_512   ||
+#define OMNI_CCHS_SECT_513 ((uint64_t)OMNI_U_CONST(513))                                                             // | || [O.3] SCT_513   ||
+#define OMNI_CCHS_EXPECT_2 ((uint64_t)OMNI_U_CONST(2))                                                               // | || [O.3] EXP_2     ||
+#define OMNI_CCHS_EXPECT_8 ((uint64_t)OMNI_U_CONST(8))                                                               // | || [O.3] EXP_8     ||
+#define OMNI_CCHS_CANARY_U64 ((uint64_t)OMNI_U_CONST(0x55AA))                                                        // | || [O.3] CAN_U64   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 16-mask coherence sweep (9 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).    | || [O.4] DOC_WHAT  ||
@@ -293,7 +302,17 @@ static int omni_cchs_section1_stage_dag_and_target(void) OMNI_NOEXCEPT {        
       || (omni_target_audit_verdict(&act_tcfg) < OMNI_TARGET_AWAIT)                                                  // | || [B.1] S1_TAV1   ||
       || (omni_target_audit_verdict((const omnicode_target_cfg_t *)OMNI_NULL) != OMNI_TARGET_AWAIT)                  // | || [B.1] S1_TAV2   ||
       || (omni_target_macro_clarity() != OMNI_TARGET_CPI_CLEAR)                                                      // | || [B.1] S1_TMC    ||
-      || (OMNI_TARGET_IS_RV32E > OMNI_U_CONST(1))) {                                                                 // | || [B.1] S1_A32_8  ||
+      || (OMNI_TARGET_IS_RV32E > OMNI_U_CONST(1))                                                                    // | || [B.1] S1_A32_8  ||
+      || !omni_target_is_boot_arch((uint8_t)OMNI_ARCH_X86_16)                                                        // | || [B.1] S1_X16_A  ||
+      || (omni_target_arch_name((uint8_t)OMNI_ARCH_X86_16)[0] != 'x')                                                // | || [B.1] S1_X16_N  ||
+      || !omni_target_is_valid_callconv((uint8_t)OMNI_HOST_CALLCONV)                                                 // | || [B.1] S1_CC_OK  ||
+      || omni_target_is_valid_callconv(OMNI_TARGET_BAD_CC8)                                                          // | || [B.1] S1_CC_BD  ||
+      || (omni_target_callconv_name((uint8_t)OMNI_CALLCONV_MS_EFIAPI)[0] != 'm')                                     // | || [B.1] S1_CC_NM  ||
+      || !omni_target_is_va_rung((uint8_t)OMNI_HOST_VA_BITS)                                                         // | || [B.1] S1_VA_OK  ||
+      || omni_target_is_va_rung(OMNI_TARGET_BAD_VA40)                                                                // | || [B.1] S1_VA_BD  ||
+      || (omni_target_isa_ext_cap_count() > OMNI_CCHS_ISA_EXT_CAP_MAX)                                               // | || [B.1] S1_EX_CT  ||
+      || (((uint8_t)(omni_target_isa_ext_caps() & (uint16_t)OMNI_ISA_CAP_ALL))                                       // | || [B.1] S1_EX_L1  ||
+          != omni_target_isa_caps())) {                                                                              // | || [B.1] S1_EX_L2  ||
     return 1;                                                                                                        // | || [B.1] S1_F5     ||
   }                                                                                                                  // | || [B.1] S1_EA32   ||
   return 0;                                                                                                          // | || [B.1] S1_OK     ||
@@ -388,6 +407,28 @@ static int omni_cchs_section2_view_and_cells(void) OMNI_NOEXCEPT {              
       || (omni_cells_macro_clarity() != OMNI_CELLS_CPI_CLEAR)) {                                                     // | || [B.2] S2_CMC    ||
     return 1;                                                                                                        // | || [B.2] S2_F8     ||
   }                                                                                                                  // | || [B.2] S2_EF8    ||
+  {                                                                                                                  // | || [B.2] S2_GR_O   ||
+    uint64_t sects = OMNI_CCHS_CANARY_U64;                                                                           // | || [B.2] S2_SCT    ||
+    const uint64_t u64_max = ~(uint64_t)0U;                                                                          // | || [B.2] S2_UMAX   ||
+    if (!omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_PAGE_4K)                                                // | || [B.2] S2_G4K    ||
+        || !omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_PAGE_16K)                                            // | || [B.2] S2_G16K   ||
+        || !omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_PAGE_64K)                                            // | || [B.2] S2_G64K   ||
+        || !omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_HUGEPAGE_2M)                                         // | || [B.2] S2_G2M    ||
+        || !omni_cell_is_valid_page_granule((uint64_t)OMNI_CELL_HUGEPAGE_1G)                                         // | || [B.2] S2_G1G    ||
+        || omni_cell_is_valid_page_granule(OMNI_CELLS_BAD_PG8K)                                                      // | || [B.2] S2_G8K    ||
+        || !omni_cell_bytes_to_sectors_ceil(0U, &sects) || (sects != 0U)                                             // | || [B.2] S2_S0     ||
+        || !omni_cell_bytes_to_sectors_ceil(1U, &sects) || (sects != 1U)                                             // | || [B.2] S2_S1     ||
+        || !omni_cell_bytes_to_sectors_ceil(OMNI_CCHS_SECT_512, &sects) || (sects != 1U)                             // | || [B.2] S2_S512   ||
+        || !omni_cell_bytes_to_sectors_ceil(OMNI_CCHS_SECT_513, &sects)                                              // | || [B.2] S2_S513A  ||
+        || (sects != OMNI_CCHS_EXPECT_2)                                                                             // | || [B.2] S2_S513B  ||
+        || !omni_cell_bytes_to_sectors_ceil((uint64_t)OMNI_PAGE_SIZE_BYTES, &sects)                                  // | || [B.2] S2_S4KA   ||
+        || (sects != OMNI_CCHS_EXPECT_8)                                                                             // | || [B.2] S2_S4KB   ||
+        || !omni_cell_bytes_to_sectors_ceil(u64_max, &sects)                                                         // | || [B.2] S2_SMXA   ||
+        || (sects != ((u64_max / OMNI_CCHS_SECT_512) + 1U))                                                          // | || [B.2] S2_SMXB   ||
+        || omni_cell_bytes_to_sectors_ceil(OMNI_CCHS_SECT_512, (uint64_t *)OMNI_NULL)) {                             // | || [B.2] S2_SNUL   ||
+      return 1;                                                                                                      // | || [B.2] S2_F9     ||
+    }                                                                                                                // | || [B.2] S2_EF9    ||
+  }                                                                                                                  // | || [B.2] S2_GR_C   ||
   return 0;                                                                                                          // | || [B.2] S2_OK     ||
 }                                                                                                                    // | || [B.2] END_S2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
@@ -533,7 +574,7 @@ static int omni_cchs_section4_hub_flight_card(void) OMNI_NOEXCEPT {             
 }                                                                                                                    // | || [B.3] END_S4    ||
 /** @brief Suite 5: Verify 2-bit provenance (0..3), FALLBACK_CFG & probe profile hydration. */                       // | || [B.3] DOC_S5    ||
 static int omni_cchs_section5_provenance_bitmask(void) OMNI_NOEXCEPT {                                               // | || [B.3] FN_S5     ||
-  const volatile int bad_raw = 99;                                                                                   // | || [B.3] S5_BAD    ||
+  const volatile int bad_raw = OMNI_CCHS_BAD_SRC99;                                                                  // | || [B.3] S5_BAD    ||
   const omnicode_target_cfg_t t_fb = omni_target_fallback_cfg();                                                     // | || [B.3] S5_TFB    ||
   const omnicode_view_cfg_t v_fb = omni_view_fallback_cfg();                                                         // | || [B.3] S5_VFB    ||
   const omnicode_cells_cfg_t c_fb = omni_cells_fallback_cfg();                                                       // | || [B.3] S5_CFB    ||
@@ -593,10 +634,11 @@ static int omni_cchs_section5_provenance_bitmask(void) OMNI_NOEXCEPT {          
           != OMNI_CELLS_ROLLBACK)                                                                                    // | || [B.3] S5_CR6    ||
       || (omni_probe_execute_from(&p_fb, OMNI_PROBE_SRC_CONFIG_DATA, &out_p, &p_src, &p_card)                        // | || [B.3] S5_PR1    ||
           != OMNI_CHAS_AWAIT)                                                                                        // | || [B.3] S5_PR2    ||
-      || (p_src != OMNI_PROBE_SRC_CONFIG_DATA) || (p_card.source != 3U) || (p_card.commit_ok != 1U)                  // | || [B.3] S5_PR3    ||
+      || (p_src != OMNI_PROBE_SRC_CONFIG_DATA) || (p_card.source != OMNI_CCHS_SRC_BOTH3)                             // | || [B.3] S5_PR3A   ||
+      || (p_card.commit_ok != 1U)                                                                                    // | || [B.3] S5_PR3B   ||
       || (omni_chassis_execute_from(&h_fb, OMNI_CHASSIS_SRC_CONFIG_DATA, &h_out, &h_src, &h_card)                    // | || [B.3] S5_HR1    ||
           != OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [B.3] S5_HR2    ||
-      || (h_src != OMNI_CHASSIS_SRC_CONFIG_DATA) || (h_card.source != 3U)                                            // | || [B.3] S5_HR3    ||
+      || (h_src != OMNI_CHASSIS_SRC_CONFIG_DATA) || (h_card.source != OMNI_CCHS_SRC_BOTH3)                           // | || [B.3] S5_HR3    ||
       || (h_card.commit_ok != 1U)                                                                                    // | || [B.3] S5_HR4    ||
       || (omni_chassis_resolve_cfg_from(                                                                             // | || [B.3] S5_HR5    ||
               &h_void, (omnicode_chassis_hub_source_t)bad_raw,                                                       // | || [B.3] S5_HR6    ||
@@ -630,7 +672,7 @@ static int omni_cchs_section5_provenance_bitmask(void) OMNI_NOEXCEPT {          
     return 1;                                                                                                        // | || [B.3] S5_F4B    ||
   }                                                                                                                  // | || [B.3] S5_ECLR   ||
   bad_p = host_p;                                                                                                    // | || [B.3] S5_BP1B   ||
-  bad_p.arch_id = 0xFFU;                                                                                             // | || [B.3] S5_BP2    ||
+  bad_p.arch_id = OMNI_CCHS_VOID_U8;                                                                                 // | || [B.3] S5_BP2    ||
   if ((omni_probe_from_profile(                                                                                      // | || [B.3] S5_BH1    ||
            &bad_p, (omnicode_probe_source_t)bad_raw, &p_fb, OMNI_PROBE_SRC_DATA,                                     // | || [B.3] S5_BH2    ||
            (omnicode_chassis_probe_t *)OMNI_NULL, &p_src) != OMNI_CHAS_HALT)                                         // | || [B.3] S5_BH3    ||

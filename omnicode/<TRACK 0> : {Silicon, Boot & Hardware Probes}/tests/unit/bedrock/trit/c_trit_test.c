@@ -4,7 +4,7 @@
 // +======================================================================================================================+===================+
 // || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
 // || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
-// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 0x00..0x07 DAG, Leaves 0..2 & Hub Cards. | || [M.0] ITEM_2    ||
+// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 0x00..0x0F DAG, Leaves 0..3 & Hub Cards. | || [M.0] ITEM_2    ||
 // || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
 // || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 2C probe brief.   | || [M.0] ITEM_4    ||
 // || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
@@ -15,7 +15,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
 // || | @id            omnicode.track0.tests.unit.bedrock.c_trit                                                        | || [M.2] ID        ||
 // || | @group         track0.tests.unit                                                                                | || [M.2] GROUP     ||
-// || | @layer         Track 0 Floor 2C Verification - Standalone C/C++ Staged 3-Leaf Balanced Ternary Silicon Gate     | || [M.2] LAYER     ||
+// || | @layer         Track 0 Floor 2C Verification - Standalone C/C++ Staged 4-Leaf Balanced Ternary Silicon Gate     | || [M.2] LAYER     ||
 // || | @archetype     standalone_c_driver | c_probe | floor2c_trit_verification                                        | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <hosted_probe> [ c_probe ] | Option A 143+1 LF = 144 B | Floor 2C Standalone Driver     | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
@@ -23,26 +23,26 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Balanced Ternary Silicon Substrate Probe                                        | || [M.4] SYSTEM    ||
-// || | @role          Verify Floor 0 prelude + Staged Floor 2C trit.h (0x00..0x07), Hub & Leaves 0..2 Flight Cards     | || [M.4] ROLE      ||
+// || | @role          Verify Floor 0 prelude + Staged Floor 2C trit.h (0x00..0x0F), Hub & Leaves 0..3 Flight Cards     | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 6-Standard C/C++ CTest Matrix Verified)         | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | C99, C11, C17, C23, C++20, C++23 Standalone Binaries (-Werror -Wpedantic)            | || [M.5] PROFILE   ||
-// || | @scale         O(1) stack-only checks across 6 passes, Leaves 0..2 + Hub Cards, 8 packs, Word27 & 4 walls       | || [M.5] SCALE     ||
+// || | @scale         O(1) stack-only checks across 7 passes, Leaves 0..3 + Hub Cards, 8 packs, FaithNet, Mul & VX02   | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
 // || | @format        c_probe | reentrant_dag_stage_probe | 4x4_dar_audit                                              | || [EXT] FORMAT    ||
-// || | @width_ladder  4..128-bit binary <=> DualRail2..64 (2..64 trits) + Tryte5 (243+13) + Word27 (+/-3.81T)          | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT=0xF3 | TRAP_BOUNDS=0xF9 | TRAP_PARITY=0xFB | 0x00..0x07 leaves | 0x01..0x07 batons     | || [EXT] ENVELOPE  ||
+// || | @width_ladder  4..128-bit binary <=> DualRail2..64 (2..64 trits) + Tryte5 (243+13) + Word27 + VX02 (128x243)    | || [EXT] LADDER    ||
+// || | @envelope      NULL:HALT=0xF3 | TRAP_BOUNDS=0xF9 | TRAP_PARITY=0xFB | 0x00..0x0F leaves | 0x01..0x0F batons     | || [EXT] ENVELOPE  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/prelude.h, bedrock/trit/trit.h | out: CMake CTest + tests/common/mod.rs + trit.rs    | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | || [M.6] INVAR 1   ||
 // || |                2. Standalone Floor 2C Boundary: NEVER includes bedrock.h, scan.h, registers.h, or readers.      | || [M.6] INVAR 2   ||
-// || |                3. Stages 6 passes 0x00..0x07 & exercises Leaves 0..2 + Hub 8B/20B Twin-Rail Flight Cards.       | || [M.6] INVAR 3   ||
+// || |                3. Stages 7 passes 0x00..0x0F & exercises Leaves 0..3 + Hub 8B/20B Twin-Rail Flight Cards.       | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 // ||   : @scripture_kjv Proverbs 27:3                                                                                  : || [KJV 0] ANCHOR  ||
@@ -54,10 +54,10 @@
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
-// ||   :   For Everyday Builders: Proves dual-rail wires, 8 byte packs, balanced arithmetic & wall guards agree across : || [M.8] HUMAN     ||
-// ||   :     six C and C++ compilers without pulling higher modules or mutating caller memory on fault.                : || [M.8] HUMAN+    ||
-// ||   :   For Systems Programmers & Architects: External SOUND witness staging trit.h across 6 passes (0x00..0x07)    : || [M.8] ENGINE    ||
-// ||   :     and verifying Leaves 0..2 + Hub Rev 5 8B/20B Flight Cards, execute() gates, SWAR ops & 4 wall policies.   : || [M.8] ENGINE+   ||
+// ||   :   For Everyday Builders: Proves dual-rail wires, 8 byte packs, FaithNet, shifts, mul & VX02 cubes agree       : || [M.8] HUMAN     ||
+// ||   :     across six C and C++ compilers without pulling higher modules or mutating caller memory on fault.         : || [M.8] HUMAN+    ||
+// ||   :   For Systems Programmers & Architects: External SOUND witness staging trit.h across 7 passes (0x00..0x0F)    : || [M.8] ENGINE    ||
+// ||   :     and verifying Leaves 0..3 + Hub Rev 5 8B/20B Flight Cards, execute() gates, SWAR, mul & VX02 5D cubes.    : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
 // ||   : @metadata_contract archetype=c_probe | modules=10 | tags=25 | seal=V2 | wx_safe=false | no_leak=true          : || [M.9] CONTRACT  ||
@@ -66,21 +66,21 @@
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Staged Floor 2C Intakes 0x00..0x07| [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Staged Floor 2C Intakes 0x00..0x0F| [Z:+1] OPEN    || [Z:+1] OPENING  ||
 // || Level 2 Chambers: [O.0] Index | [O.1] Staged DAG | [O.2] Firewall | [O.3] Pins | [O.4] Verdict | [O.5..O.6] Gate    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Floor 2C Probe Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
 // || | - [class]  c_probe : Standalone C99..C++23 Floor 2C probe (prelude.h + trit/trit.h + <stdio.h>; zero readers).  | || [O.0] HOST_CLS  ||
-// || | - [O.1]    6-Pass Monotonic DAG    : Steps trit.h 0x00->0x07 + bare + NEED_ALL, capturing MASK, TIP & SEALED.   | || [O.0] ITEM_1    ||
+// || | - [O.1]    7-Pass Monotonic DAG    : Steps trit.h 0x00->0x0F + bare + NEED_ALL, capturing MASK, TIP & SEALED.   | || [O.0] ITEM_1    ||
 // || | - [O.2]    Hosted Test Firewall    : Mounts <stdio.h> strictly inside test driver; never mounts bedrock/regs.   | || [O.0] ITEM_2    ||
 // || | - [O.3]    Rev 5 & Vector Pins     : Hoists all numeric test constants, bit patterns & canaries into O.3.       | || [O.0] ITEM_3    ||
 // || | - [O.4]    T4 Verdict Ontology     : Defines omnicode_c_trit_verdict (+1/0/-1/-2) matching Track 0 T4 rails.    | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate: Everyday/Systems lens & @intake_posture contract yielding to Block 3.      | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
-// || +---[ O.1: Staged 6-Pass Monotonic Trit Inclusion Sequence (0x00 -> 0x01 -> 0x03 -> 0x07 x3) | Z=0 STAGING ]------+ || [O.1] STAGES    ||
-// || | DOC: WHAT - Steps trit.h across 6 passes and captures ACTIVE_MASK, TIP_MASK & SEALED at every single stage.     | || [O.1] DOC_WHAT  ||
-// || | DOC: WHY  - Proves re-entrant Floor 2C leaf loading advances single-tip frontier 0x00..0x04 and latches 0->1.   | || [O.1] DOC_WHY   ||
-// || | DOC: HOW  - Mounts prelude.h first, then NEED_NONE..NEED_ARITH, bare #include, and NEED_ALL idempotently.       | || [O.1] DOC_HOW   ||
+// || +---[ O.1: Staged 7-Pass Monotonic Trit Inclusion Sequence (0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F x3) | STAGING ]--+ || [O.1] STAGES    ||
+// || | DOC: WHAT - Steps trit.h across 7 passes and captures ACTIVE_MASK, TIP_MASK & SEALED at every single stage.     | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Proves re-entrant Floor 2C leaf loading advances single-tip frontier 0x00..0x08 and latches 0->1.   | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Mounts prelude.h first, then NEED_NONE..NEED_CUBE, bare #include, and NEED_ALL idempotently.        | || [O.1] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.1] PRELUDE   ||
 #define OMNI_TRIT_NEED_NONE 1                                                                                        // | || [O.1] NEED_NONE ||
 #include "bedrock/trit/trit.h"                                                                                       // | || [O.1] PASS_00   ||
@@ -102,18 +102,23 @@ enum { OMNI_CTRT_S2_SEALED = (unsigned)OMNI_TRIT_SEALED };                      
 enum { OMNI_CTRT_S3_MASK = (unsigned)OMNI_TRIT_ACTIVE_MASK };                                                        // | || [O.1] CAPT_07   ||
 enum { OMNI_CTRT_S3_TIP = (unsigned)OMNI_TRIT_TIP_MASK };                                                            // | || [O.1] TIP_07    ||
 enum { OMNI_CTRT_S3_SEALED = (unsigned)OMNI_TRIT_SEALED };                                                           // | || [O.1] SEAL_07   ||
+#define OMNI_TRIT_NEED_CUBE 1                                                                                        // | || [O.1] NEED_CUB  ||
+#include "bedrock/trit/trit.h"                                                                                       // | || [O.1] PASS_0F   ||
+enum { OMNI_CTRT_S4_MASK = (unsigned)OMNI_TRIT_ACTIVE_MASK };                                                        // | || [O.1] CAPT_0F   ||
+enum { OMNI_CTRT_S4_TIP = (unsigned)OMNI_TRIT_TIP_MASK };                                                            // | || [O.1] TIP_0F    ||
+enum { OMNI_CTRT_S4_SEALED = (unsigned)OMNI_TRIT_SEALED };                                                           // | || [O.1] SEAL_0F   ||
 #include "bedrock/trit/trit.h"                                                                                       // | || [O.1] PASS_BAR  ||
-enum { OMNI_CTRT_S4_MASK = (unsigned)OMNI_TRIT_ACTIVE_MASK };                                                        // | || [O.1] CAPT_BAR  ||
-enum { OMNI_CTRT_S4_TIP = (unsigned)OMNI_TRIT_TIP_MASK };                                                            // | || [O.1] TIP_BAR   ||
-enum { OMNI_CTRT_S4_SEALED = (unsigned)OMNI_TRIT_SEALED };                                                           // | || [O.1] SEAL_BAR  ||
+enum { OMNI_CTRT_S5_MASK = (unsigned)OMNI_TRIT_ACTIVE_MASK };                                                        // | || [O.1] CAPT_BAR  ||
+enum { OMNI_CTRT_S5_TIP = (unsigned)OMNI_TRIT_TIP_MASK };                                                            // | || [O.1] TIP_BAR   ||
+enum { OMNI_CTRT_S5_SEALED = (unsigned)OMNI_TRIT_SEALED };                                                           // | || [O.1] SEAL_BAR  ||
 #define OMNI_TRIT_NEED_ALL 1                                                                                         // | || [O.1] NEED_ALL  ||
 #include "bedrock/trit/trit.h"                                                                                       // | || [O.1] PASS_ALL  ||
-enum { OMNI_CTRT_S5_MASK = (unsigned)OMNI_TRIT_ACTIVE_MASK };                                                        // | || [O.1] CAPT_ALL  ||
-enum { OMNI_CTRT_S5_TIP = (unsigned)OMNI_TRIT_TIP_MASK };                                                            // | || [O.1] TIP_ALL   ||
-enum { OMNI_CTRT_S5_SEALED = (unsigned)OMNI_TRIT_SEALED };                                                           // | || [O.1] SEAL_ALL  ||
+enum { OMNI_CTRT_S6_MASK = (unsigned)OMNI_TRIT_ACTIVE_MASK };                                                        // | || [O.1] CAPT_ALL  ||
+enum { OMNI_CTRT_S6_TIP = (unsigned)OMNI_TRIT_TIP_MASK };                                                            // | || [O.1] TIP_ALL   ||
+enum { OMNI_CTRT_S6_SEALED = (unsigned)OMNI_TRIT_SEALED };                                                           // | || [O.1] SEAL_ALL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Hosted Verification Firewall & Console Output Header | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Includes hosted <stdio.h> strictly after all 6 staged trit.h passes finish freestanding mounting.   | || [O.2] DOC_WHAT  ||
+// || | DOC: WHAT - Includes hosted <stdio.h> strictly after all 7 staged trit.h passes finish freestanding mounting.   | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps Floor 2C headers 100% freestanding while letting CTest read TRACK0_C_TRIT_OK cleanly.         | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Imports <stdio.h> inside test driver only; never includes bedrock.h, scan.h, registers.h or readers.| || [O.2] DOC_HOW   ||
 #include <stdio.h>                                                                                                   // | || [O.2] STDIO_H   ||
@@ -186,6 +191,32 @@ enum { OMNI_CTRT_S5_SEALED = (unsigned)OMNI_TRIT_SEALED };                      
 #define OMNI_CTRT_BITS_VOID ((uint16_t)OMNI_U_CONST(0xFFFF))                                                         // | || [O.3] B_VOID    ||
 /** @brief Hub canary revision stamp verifying zero sink mutation on rejected Hub calls. */                          // | || [O.3] DOC_HCN   ||
 #define OMNI_CTRT_HUB_CANARY_REV ((uint16_t)OMNI_TRIT_STALE_REV_HI)                                                  // | || [O.3] HUB_CNY   ||
+/** @brief Hoisted Wave A.2 FaithNet, glyph, DR32, shift, mul, div & VX02 cube probe constants. */                   // | || [O.3] DOC_WA2   ||
+#define OMNI_CTRT_BAD_SRC_RAW ((int)99)                                                                              // | || [O.3] BAD_SRC   ||
+#define OMNI_CTRT_RUNG_IDX_2 ((size_t)2U)                                                                            // | || [O.3] RNG_2     ||
+#define OMNI_CTRT_RUNG_IDX_5 ((size_t)5U)                                                                            // | || [O.3] RNG_5     ||
+#define OMNI_CTRT_DIV_A ((int32_t)100)                                                                               // | || [O.3] DIV_100   ||
+#define OMNI_CTRT_DIV_B ((int32_t)7)                                                                                 // | || [O.3] DIV_7     ||
+#define OMNI_CTRT_DIV_Q ((int32_t)14)                                                                                // | || [O.3] DIV_14    ||
+#define OMNI_CTRT_DIV_R ((int32_t)2)                                                                                 // | || [O.3] DIV_2     ||
+#define OMNI_CTRT_FNET_BYTE_SPACE ((unsigned int)OMNI_U_CONST(256))                                                  // | || [O.3] FN_256    ||
+#define OMNI_CTRT_FNET_OVF_TRIT ((int8_t)1)                                                                          // | || [O.3] FN_OVF    ||
+#define OMNI_CTRT_GLYPH_T3_NEG7 ((int8_t)(-7))                                                                       // | || [O.3] G3_M7     ||
+#define OMNI_CTRT_GLYPH_T5_P87 ((int16_t)87)                                                                         // | || [O.3] G5_87     ||
+#define OMNI_CTRT_DR32_PROBE_VAL ((int64_t)926510094425920LL)                                                        // | || [O.3] D32_V     ||
+#define OMNI_CTRT_VX_ORD_GEN1 ((uint16_t)OMNI_U_CONST(1))                                                            // | || [O.3] VX_1      ||
+#define OMNI_CTRT_VX_ORD_PS119 ((uint16_t)OMNI_U_CONST(18424))                                                       // | || [O.3] VX_18424  ||
+#define OMNI_CTRT_VX_ORD_LAST ((uint16_t)OMNI_U_CONST(31102))                                                        // | || [O.3] VX_31102  ||
+#define OMNI_CTRT_VX_DIST3_M ((uint8_t)OMNI_U_CONST(6))                                                              // | || [O.3] VX_D3M    ||
+#define OMNI_CTRT_VX_DIST3_C ((uint8_t)OMNI_U_CONST(2))                                                              // | || [O.3] VX_D3C    ||
+#define OMNI_CTRT_VX_DIST5_M ((uint8_t)OMNI_U_CONST(10))                                                             // | || [O.3] VX_D5M    ||
+#define OMNI_CTRT_VX_DIST5_C ((uint8_t)OMNI_U_CONST(2))                                                              // | || [O.3] VX_D5C    ||
+#define OMNI_CTRT_VX_BAD_STR "[C30.53[-----]]"                                                                       // | || [O.3] VX_BADS   ||
+#define OMNI_CTRT_VX_BAD_LEN ((size_t)OMNI_U_CONST(15))                                                              // | || [O.3] VX_BADL   ||
+#define OMNI_CTRT_VX_FMT_CAP ((size_t)OMNI_U_CONST(24))                                                              // | || [O.3] VX_FCAP   ||
+#define OMNI_CTRT_IDX_2 ((size_t)2U)                                                                                 // | || [O.3] IDX_2     ||
+#define OMNI_CTRT_IDX_3 ((size_t)3U)                                                                                 // | || [O.3] IDX_3     ||
+#define OMNI_CTRT_IDX_4 ((size_t)4U)                                                                                 // | || [O.3] IDX_4     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Test Quad-State T4 Verdict Enum | Z=0 ONTOLOGY ]--------------------------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Declares quad-state omnicode_c_trit_verdict (+1/0/-1/-2) shared across Block 3..5 driver gates.     | || [O.4] DOC_WHAT  ||
@@ -202,13 +233,13 @@ enum omnicode_c_trit_verdict {                                                  
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.5 MODEL||
 // ||   : For Everyday Builders: Loads each balanced trit piece step by step, then proves every valid value round-trips : || [O.5] HUMAN     ||
 // ||   :   and every dirty wire, bad mask, or wall overflow stops cleanly without touching caller memory.              : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Proves trit.h Core-guard re-entrancy across 6 passes (0x00 -> 0x07) and : || [O.5] ENGINE    ||
-// ||   :   exercises Leaves 0..2 + Hub Rev 5 8B/20B Twin-Rail Flight Cards as an external SOUND witness across 6 C/C++.: || [O.5] ENGINE+   ||
+// ||   : For Systems Programmers & Architects: Proves trit.h Core-guard re-entrancy across 7 passes (0x00 -> 0x0F) and : || [O.5] ENGINE    ||
+// ||   :   exercises Leaves 0..3 + Hub Rev 5 8B/20B Twin-Rail Flight Cards as an external SOUND witness across 6 C/C++.: || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.6 GATE ||
 // ||   : @intake_posture class=c_probe | wx_safe=false | hosted_stdio=true | zero_heap=true | standalone_floor2c=true  : || [O.6] POSTURE1  ||
 // ||   : @intake_posture+ width_ceiling=143 | record_bytes=144 | no_leak=true                                          : || [O.6] POSTURE2  ||
-// ||   : Floor 2C leaves staged across 6 passes (0x00 -> 0x01 -> 0x03 -> 0x07 x3); entering Body sections B.1..B.4.    : || [O.6] READY     ||
+// ||   : Floor 2C leaves staged across 7 passes (0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F x3); entering Body B.1..B.4.     : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -217,18 +248,153 @@ enum omnicode_c_trit_verdict {                                                  
 // || Level 2 Cogs: [B.0] Order | [B.1] Always Pass | [B.2] Never Fail | [B.3] Invariants | [B.4] Emergence | [B.5] WHY   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Classification List (class=c_probe | B.0 -> B.1..B.5) | Z=0 NAVIGATION MAP ]----------+ || [B.0] ORG CHART ||
-// || | - [class]  c_probe    : Standalone Floor 2C C99..C++23 DAR driver verifying trit.h & Leaves 0..2 + Hub Cards.   | || [B.0] HOST_CLS  ||
-// || | - [B.1] [Square]      : Section 1 Always Pass -- 6 passes, DualRail2..64, 8 packs, add/sub & 4 Flight Cards.    | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle>    : Section 2 Never Fail -- 11=NULL carry=0, >=243, 8-mask sweep & Hub/Leaf fault canaries. | || [B.0] ITEM_2    ||
+// || | - [class]  c_probe    : Standalone Floor 2C C99..C++23 DAR driver verifying trit.h & Leaves 0..3 + Hub Cards.   | || [B.0] HOST_CLS  ||
+// || | - [B.1] [Square]      : Section 1 Always Pass -- 7 passes, DualRail2..64, 8 packs, FaithNet, Mul, VX02 & Cards. | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle>    : Section 2 Never Fail -- 11=NULL carry=0, >=243, 16-mask sweep & Hub/Leaf fault traps.   | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}      : Section 3 Invariants -- 16-pair De Morgan, 64/8-lane SWAR, INT64 walls & 4..128b lanes. | || [B.0] ITEM_3    ||
 // || | - [B.4..5] {Circle}   : Section 4 Emergence + WHY & @body_contract yielding cleanly across BODY --> AUDIT.      | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-// || +---[ B.1: [Square] Section 1 Always Pass - 6 Passes, 8 Packs, Add/Sub & 4 Flight Cards | Z=0 NOMINAL ]-----------+ || [B.1] ALWYS_PS  ||
-// || | DOC: WHAT - Verifies 6 staged passes, DualRail2..64, OOB clamp, 8 packs, 5 add/sub rungs & Leaves 0..2 + Hub.   | || [B.1] DOC_WHAT  ||
+// || +---[ B.1: [Square] Section 1 Always Pass - 7 Passes, 8 Packs, FaithNet, Mul, VX02 & 5 Cards | Z=0 NOMINAL ]------+ || [B.1] ALWYS_PS  ||
+// || | DOC: WHAT - Verifies 7 staged passes, DualRail2..64, 8 packs, FaithNet 6T, glyphs, shifts, mul, VX02 & 5 cards. | || [B.1] DOC_WHAT  ||
 // || | DOC: WHY  - Acts as external SOUND witness proving Floor 2C nominal paths agree across C99..C23 & C++20..23.    | || [B.1] DOC_WHY   ||
-// || | DOC: HOW  - Exercises every Leaf 0..2 and Hub execute() gate with stack-only PODs and round-trips every codec.  | || [B.1] DOC_HOW   ||
+// || | DOC: HOW  - Exercises every Leaf 0..3 and Hub execute() gate with stack-only PODs and round-trips every codec.  | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Section 1 Always-Pass Nominal Floor 2C Suite ]----------------------------------------------------- | || [B.1.1] NOMINAL ||
-/** @brief Section 1: Verify 6 passes, DualRail2..64, OOB clamp, 8 packs, add/sub & 4 cards. */                      // | || [B.1] DOC_S1    ||
+/** @brief Helper verifying Wave A.2 FaithNet 6T, glyphs, DR32, shifts, mul & VX02 5D cubes. */                      // | || [B.1] DOC_WA2   ||
+OMNI_NODISCARD static inline bool c_trit_verify_wave_a2_extensions_(void) OMNI_NOEXCEPT {                            // | || [B.1] FN_WA2    ||
+  unsigned int b_idx = 0U;                                                                                           // | || [B.1] WA2_BI    ||
+  int8_t fn_trits[OMNI_TRIT_FAITHNET_BYTE_TRITS];                                                                    // | || [B.1] WA2_FN    ||
+  uint8_t fn_out = 0U;                                                                                               // | || [B.1] WA2_FO    ||
+  const int8_t fn_ovf[OMNI_TRIT_FAITHNET_BYTE_TRITS] = {                                                             // | || [B.1] WA2_OV1   ||
+      OMNI_CTRT_FNET_OVF_TRIT, OMNI_CTRT_FNET_OVF_TRIT, OMNI_CTRT_FNET_OVF_TRIT,                                     // | || [B.1] WA2_OV2   ||
+      OMNI_CTRT_FNET_OVF_TRIT, OMNI_CTRT_FNET_OVF_TRIT, OMNI_CTRT_FNET_OVF_TRIT};                                    // | || [B.1] WA2_OV3   ||
+  const int8_t fn_bad[OMNI_TRIT_FAITHNET_BYTE_TRITS] = {                                                             // | || [B.1] WA2_BD1   ||
+      OMNI_TRIT_CODEC_PROBE_FNET_BAD_TRIT, 0, 0, 0, 0, 0};                                                           // | || [B.1] WA2_BD2   ||
+  char g3[OMNI_TRIT_TRIBBLE3_GLYPH_LEN];                                                                             // | || [B.1] WA2_G3    ||
+  char g5[OMNI_TRIT_TRYTE5_GLYPH_LEN];                                                                               // | || [B.1] WA2_G5    ||
+  int8_t g3_v = 0;                                                                                                   // | || [B.1] WA2_G3V   ||
+  int16_t g5_v = 0;                                                                                                  // | || [B.1] WA2_G5V   ||
+  enum omnicode_t4_trit gt = OMNI_T4_ZERO;                                                                           // | || [B.1] WA2_GT    ||
+  omnicode_dual_rail32_t dr32;                                                                                       // | || [B.1] WA2_D32   ||
+  int64_t s64 = 0;                                                                                                   // | || [B.1] WA2_S64   ||
+  uint8_t t5_in = 0U;                                                                                                // | || [B.1] WA2_T5I   ||
+  uint8_t t5_sh = 0U;                                                                                                // | || [B.1] WA2_T5S   ||
+  int16_t t5_v = 0;                                                                                                  // | || [B.1] WA2_T5V   ||
+  omnicode_dual_rail16_t m16_f;                                                                                      // | || [B.1] WA2_M16   ||
+  omnicode_dual_rail16_t m16_r;                                                                                      // | || [B.1] WA2_M16R  ||
+  int32_t s32 = 0;                                                                                                   // | || [B.1] WA2_S32   ||
+  int8_t cr = 0;                                                                                                     // | || [B.1] WA2_CR    ||
+  omnicode_dual_rail32_t w27_hi;                                                                                     // | || [B.1] WA2_W27H  ||
+  omnicode_dual_rail32_t w27_r;                                                                                      // | || [B.1] WA2_W27R  ||
+  const uint16_t vx_ords[] = {                                                                                       // | || [B.1] WA2_VO1   ||
+      OMNI_CTRT_VX_ORD_GEN1, OMNI_TRIT_CUBE_PROBE_ORD_EX37, OMNI_TRIT_CUBE_PROBE_ORD_1S6,                            // | || [B.1] WA2_VO2   ||
+      OMNI_CTRT_VX_ORD_PS119, OMNI_TRIT_CUBE_PROBE_ORD_RV21, OMNI_CTRT_VX_ORD_LAST};                                 // | || [B.1] WA2_VO3   ||
+  size_t vi = 0U;                                                                                                    // | || [B.1] WA2_VI    ||
+  omnicode_vx02_coord_t c0;                                                                                          // | || [B.1] WA2_C0    ||
+  omnicode_vx02_coord_t c26;                                                                                         // | || [B.1] WA2_C26   ||
+  omnicode_vx02_coord_t c242;                                                                                        // | || [B.1] WA2_C242  ||
+  omnicode_vx02_coord_t ca;                                                                                          // | || [B.1] WA2_CA    ||
+  uint8_t d_val = 0U;                                                                                                // | || [B.1] WA2_DV    ||
+  for (b_idx = 0U; b_idx < OMNI_CTRT_FNET_BYTE_SPACE; ++b_idx) {                                                     // | || [B.1] WA2_FLP   ||
+    if ((omni_trit_encode_byte_faithnet((uint8_t)b_idx, fn_trits) != OMNI_TRIT_OK)                                   // | || [B.1] WA2_FE    ||
+        || (omni_trit_decode_byte_faithnet(fn_trits, &fn_out) != OMNI_TRIT_OK)                                       // | || [B.1] WA2_FD    ||
+        || (fn_out != (uint8_t)b_idx)) {                                                                             // | || [B.1] WA2_FC    ||
+      return false;                                                                                                  // | || [B.1] WA2_FR    ||
+    }                                                                                                                // | || [B.1] WA2_FEI   ||
+  }                                                                                                                  // | || [B.1] WA2_EFL   ||
+  if ((omni_trit_decode_byte_faithnet(fn_ovf, &fn_out) != OMNI_TRIT_ERR_OVERFLOW)                                    // | || [B.1] WA2_FO1   ||
+      || (omni_trit_decode_byte_faithnet(fn_bad, &fn_out) != OMNI_TRIT_ERR_NULL)                                     // | || [B.1] WA2_FB1   ||
+      || !omni_trit_glyph_is_valid(OMNI_TRIT_GLYPH_NEG)                                                              // | || [B.1] WA2_GL1   ||
+      || !omni_trit_glyph_is_valid(OMNI_TRIT_GLYPH_ZERO)                                                             // | || [B.1] WA2_GL2   ||
+      || !omni_trit_glyph_is_valid(OMNI_TRIT_GLYPH_POS)                                                              // | || [B.1] WA2_GL3   ||
+      || omni_trit_glyph_is_valid(OMNI_TRIT_CODEC_PROBE_BAD_GLYPH)                                                   // | || [B.1] WA2_GL4   ||
+      || (omni_trit_from_glyph(OMNI_TRIT_GLYPH_POS, &gt) != OMNI_TRIT_OK) || (gt != OMNI_T4_POS1)                    // | || [B.1] WA2_GL5   ||
+      || (omni_trit_to_glyph(OMNI_T4_NEG1) != OMNI_TRIT_GLYPH_NEG)                                                   // | || [B.1] WA2_GL6   ||
+      || (omni_tribble3_to_glyphs(OMNI_CTRT_GLYPH_T3_NEG7, g3) != OMNI_TRIT_OK)                                      // | || [B.1] WA2_G3A   ||
+      || (g3[0] != OMNI_TRIT_GLYPH_NEG) || (g3[1] != OMNI_TRIT_GLYPH_POS)                                            // | || [B.1] WA2_G3B   ||
+      || (g3[OMNI_CTRT_IDX_2] != OMNI_TRIT_GLYPH_NEG)                                                                // | || [B.1] WA2_G3C   ||
+      || (omni_tribble3_from_glyphs(g3, &g3_v) != OMNI_TRIT_OK) || (g3_v != OMNI_CTRT_GLYPH_T3_NEG7)                 // | || [B.1] WA2_G3D   ||
+      || (omni_tryte5_to_glyphs(OMNI_CTRT_GLYPH_T5_P87, g5) != OMNI_TRIT_OK)                                         // | || [B.1] WA2_G5A   ||
+      || (g5[0] != OMNI_TRIT_GLYPH_POS) || (g5[1] != OMNI_TRIT_GLYPH_ZERO)                                           // | || [B.1] WA2_G5B   ||
+      || (g5[OMNI_CTRT_IDX_2] != OMNI_TRIT_GLYPH_POS)                                                                // | || [B.1] WA2_G5C   ||
+      || (g5[OMNI_CTRT_IDX_3] != OMNI_TRIT_GLYPH_NEG)                                                                // | || [B.1] WA2_G5D   ||
+      || (g5[OMNI_CTRT_IDX_4] != OMNI_TRIT_GLYPH_ZERO)                                                               // | || [B.1] WA2_G5E   ||
+      || (omni_tryte5_from_glyphs(g5, &g5_v) != OMNI_TRIT_OK) || (g5_v != OMNI_CTRT_GLYPH_T5_P87)) {                 // | || [B.1] WA2_G5F   ||
+    return false;                                                                                                    // | || [B.1] WA2_RGL   ||
+  }                                                                                                                  // | || [B.1] WA2_EGL   ||
+  if ((omni_dual_rail32_encode_i64(OMNI_CTRT_DR32_PROBE_VAL, &dr32) != OMNI_TRIT_OK)                                 // | || [B.1] WA2_32E   ||
+      || (omni_dual_rail32_decode_i64(dr32, &s64) != OMNI_TRIT_OK)                                                   // | || [B.1] WA2_32D1  ||
+      || (s64 != OMNI_CTRT_DR32_PROBE_VAL)                                                                           // | || [B.1] WA2_32D2  ||
+      || (omni_dual_rail32_encode_i64(-OMNI_CTRT_DR32_PROBE_VAL, &dr32) != OMNI_TRIT_OK)                             // | || [B.1] WA2_32N   ||
+      || (omni_dual_rail32_decode_i64(dr32, &s64) != OMNI_TRIT_OK)                                                   // | || [B.1] WA2_32M1  ||
+      || (s64 != -OMNI_CTRT_DR32_PROBE_VAL)                                                                          // | || [B.1] WA2_32M2  ||
+      || (omni_dual_rail32_encode_i64(OMNI_DUAL_RAIL32_SIGNED_MAX + 1LL, &dr32)                                      // | || [B.1] WA2_32O1  ||
+          != OMNI_TRIT_ERR_OVERFLOW)) {                                                                              // | || [B.1] WA2_32O2  ||
+    return false;                                                                                                    // | || [B.1] WA2_R32   ||
+  }                                                                                                                  // | || [B.1] WA2_E32   ||
+  if ((omni_tryte5_encode_i16(OMNI_TRIT_ARITH_PROBE_T5_VAL4, &t5_in) != OMNI_TRIT_OK)                                // | || [B.1] WA2_SH1   ||
+      || (omni_tryte5_shl(t5_in, OMNI_TRIT_ARITH_PROBE_SHIFT2, &t5_sh) != OMNI_TRIT_OK)                              // | || [B.1] WA2_SH2   ||
+      || (omni_tryte5_decode_i16(t5_sh, &t5_v) != OMNI_TRIT_OK)                                                      // | || [B.1] WA2_SH3A  ||
+      || (t5_v != OMNI_TRIT_ARITH_PROBE_T5_SHL36)                                                                    // | || [B.1] WA2_SH3B  ||
+      || (omni_tryte5_shr(t5_sh, OMNI_TRIT_ARITH_PROBE_SHIFT2, &t5_sh) != OMNI_TRIT_OK)                              // | || [B.1] WA2_SH4   ||
+      || (omni_tryte5_decode_i16(t5_sh, &t5_v) != OMNI_TRIT_OK)                                                      // | || [B.1] WA2_SH5A  ||
+      || (t5_v != OMNI_TRIT_ARITH_PROBE_T5_VAL4)                                                                     // | || [B.1] WA2_SH5B  ||
+      || (omni_dual_rail16_encode_i32(OMNI_TRIT_ARITH_PROBE_DR16_FAC, &m16_f) != OMNI_TRIT_OK)                       // | || [B.1] WA2_SH6   ||
+      || (omni_dual_rail16_shl(m16_f, 1U, &m16_r) != OMNI_TRIT_OK)                                                   // | || [B.1] WA2_SH7   ||
+      || (omni_dual_rail16_shr(m16_r, 1U, &m16_r) != OMNI_TRIT_OK)                                                   // | || [B.1] WA2_SH8   ||
+      || (omni_dual_rail16_decode_i32(m16_r, &s32) != OMNI_TRIT_OK)                                                  // | || [B.1] WA2_SH9   ||
+      || (s32 != OMNI_TRIT_ARITH_PROBE_DR16_FAC)                                                                     // | || [B.1] WA2_SH10  ||
+      || (omni_dual_rail16_mul(m16_f, m16_f, OMNI_WALL_TRAP, &m16_r, &cr) != OMNI_TRIT_ERR_OVERFLOW)                 // | || [B.1] WA2_ML1   ||
+      || (omni_dual_rail16_mul(m16_f, m16_f, OMNI_WALL_HOLD, &m16_r, &cr) != OMNI_TRIT_OK)                           // | || [B.1] WA2_ML2   ||
+      || (omni_dual_rail16_decode_i32(m16_r, &s32) != OMNI_TRIT_OK)                                                  // | || [B.1] WA2_ML3   ||
+      || (s32 != (int32_t)OMNI_DUAL_RAIL16_SIGNED_MAX)                                                               // | || [B.1] WA2_ML4   ||
+      || (omni_word27_encode_i64(OMNI_WORD27_SIGNED_MAX, &w27_hi) != OMNI_TRIT_OK)                                   // | || [B.1] WA2_ML5   ||
+      || (omni_word27_mul(w27_hi, w27_hi, OMNI_WALL_TRAP, &w27_r, &cr) != OMNI_TRIT_ERR_OVERFLOW)                    // | || [B.1] WA2_ML6   ||
+      || (omni_word27_mul(w27_hi, w27_hi, OMNI_WALL_HOLD, &w27_r, &cr) != OMNI_TRIT_OK)                              // | || [B.1] WA2_ML7   ||
+      || (omni_word27_decode_i64(w27_r, &s64) != OMNI_TRIT_OK) || (s64 != OMNI_WORD27_SIGNED_MAX)                    // | || [B.1] WA2_ML8   ||
+      || (omni_word27_mul(w27_hi, w27_hi, OMNI_WALL_WRAP, &w27_r, &cr) != OMNI_TRIT_OK)                              // | || [B.1] WA2_ML9   ||
+      || (omni_word27_decode_i64(w27_r, &s64) != OMNI_TRIT_OK)                                                       // | || [B.1] WA2_ML10A ||
+      || (s64 != OMNI_TRIT_ARITH_PROBE_W27_MAXSQ)                                                                    // | || [B.1] WA2_ML10B ||
+      || (cr != 0)                                                                                                   // | || [B.1] WA2_ML11  ||
+      || (omni_word27_mul(w27_hi, w27_hi, OMNI_WALL_CARRY, &w27_r, &cr) != OMNI_TRIT_OK)                             // | || [B.1] WA2_ML12  ||
+      || (omni_word27_decode_i64(w27_r, &s64) != OMNI_TRIT_OK)                                                       // | || [B.1] WA2_ML13A ||
+      || (s64 != OMNI_TRIT_ARITH_PROBE_W27_MAXSQ)                                                                    // | || [B.1] WA2_ML13B ||
+      || (cr != (int8_t)OMNI_TRIT_ARITH_CARRY_POS1)) {                                                               // | || [B.1] WA2_ML14  ||
+    return false;                                                                                                    // | || [B.1] WA2_RML   ||
+  }                                                                                                                  // | || [B.1] WA2_EML   ||
+  for (vi = 0U; vi < (sizeof(vx_ords) / sizeof(vx_ords[0])); ++vi) {                                                 // | || [B.1] WA2_VLP   ||
+    omnicode_vx02_coord_t vc;                                                                                        // | || [B.1] WA2_VC    ||
+    omnicode_vx02_coord_t vp;                                                                                        // | || [B.1] WA2_VP    ||
+    uint16_t ord_rt = 0U;                                                                                            // | || [B.1] WA2_VO    ||
+    char fbuf[OMNI_CTRT_VX_FMT_CAP];                                                                                 // | || [B.1] WA2_FB    ||
+    size_t flen = 0U;                                                                                                // | || [B.1] WA2_FL    ||
+    if ((omni_vx02_from_ordinal(vx_ords[vi], &vc) != OMNI_TRIT_OK)                                                   // | || [B.1] WA2_V1    ||
+        || (omni_vx02_to_ordinal(&vc, &ord_rt) != OMNI_TRIT_OK) || (ord_rt != vx_ords[vi])                           // | || [B.1] WA2_V2    ||
+        || (omni_vx02_format(&vc, fbuf, sizeof(fbuf), &flen) != OMNI_TRIT_OK)                                        // | || [B.1] WA2_V3    ||
+        || (omni_vx02_parse(fbuf, flen, &vp) != OMNI_TRIT_OK)                                                        // | || [B.1] WA2_V4    ||
+        || (vp.cube_idx != vc.cube_idx) || (vp.intra_offset != vc.intra_offset)) {                                   // | || [B.1] WA2_V5    ||
+      return false;                                                                                                  // | || [B.1] WA2_RV    ||
+    }                                                                                                                // | || [B.1] WA2_EV    ||
+  }                                                                                                                  // | || [B.1] WA2_EVL   ||
+  if ((omni_vx02_from_cube_intra(0U, 0U, &c0) != OMNI_TRIT_OK)                                                       // | || [B.1] WA2_D1    ||
+      || (omni_vx02_from_cube_intra(0U, OMNI_TRIT_CUBE_PROBE_P26, &c26) != OMNI_TRIT_OK)                             // | || [B.1] WA2_D2    ||
+      || (omni_vx02_from_cube_intra(0U, (uint8_t)OMNI_TRIT_CUBE_INTRA_MAX, &c242) != OMNI_TRIT_OK)                   // | || [B.1] WA2_D3    ||
+      || (omni_vx02_from_anchor_xyz(0U, 0U, 1, 1, 1, &ca) != OMNI_TRIT_OK)                                           // | || [B.1] WA2_D4    ||
+      || (ca.intra_offset != OMNI_TRIT_CUBE_PROBE_P26)                                                               // | || [B.1] WA2_D5    ||
+      || (omni_vx02_dist3d_manhattan(&c0, &c26, &d_val) != OMNI_TRIT_OK)                                             // | || [B.1] WA2_D6A   ||
+      || (d_val != OMNI_CTRT_VX_DIST3_M)                                                                             // | || [B.1] WA2_D6B   ||
+      || (omni_vx02_dist3d_chebyshev(&c0, &c26, &d_val) != OMNI_TRIT_OK)                                             // | || [B.1] WA2_D7A   ||
+      || (d_val != OMNI_CTRT_VX_DIST3_C)                                                                             // | || [B.1] WA2_D7B   ||
+      || (omni_vx02_dist5d_manhattan(&c0, &c242, &d_val) != OMNI_TRIT_OK)                                            // | || [B.1] WA2_D8A   ||
+      || (d_val != OMNI_CTRT_VX_DIST5_M)                                                                             // | || [B.1] WA2_D8B   ||
+      || (omni_vx02_dist5d_chebyshev(&c0, &c242, &d_val) != OMNI_TRIT_OK)                                            // | || [B.1] WA2_D9A   ||
+      || (d_val != OMNI_CTRT_VX_DIST5_C)                                                                             // | || [B.1] WA2_D9B   ||
+      || (omni_vx02_parse(OMNI_CTRT_VX_BAD_STR, OMNI_CTRT_VX_BAD_LEN, &ca)                                           // | || [B.1] WA2_D10A  ||
+          != OMNI_TRIT_ERR_PARITY)) {                                                                                // | || [B.1] WA2_D10B  ||
+    return false;                                                                                                    // | || [B.1] WA2_RD    ||
+  }                                                                                                                  // | || [B.1] WA2_ED    ||
+  return true;                                                                                                     // ==| || [B.1] WA2_OK    ||
+}                                                                                                                    // | || [B.1] END_WA2   ||
+/** @brief Section 1: Verify 7 passes, DualRail2..64, OOB clamp, 8 packs, add/sub & 5 cards. */                      // | || [B.1] DOC_S1    ||
 OMNI_NODISCARD static inline enum omnicode_c_trit_verdict                                                            // | || [B.1] FN_S1_T   ||
 c_trit_sec1_always_pass(void) OMNI_NOEXCEPT {                                                                        // | || [B.1] FN_S1     ||
   uint8_t u5 = 0U;                                                                                                   // | || [B.1] S1_U5     ||
@@ -271,6 +437,10 @@ c_trit_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
   omnicode_trit_arith_cfg_t a_out = a_nom;                                                                           // | || [B.1] S1_AOUT   ||
   omnicode_trit_arith_source_t a_src = OMNI_TRIT_ARITH_SRC_FALLBACK;                                                 // | || [B.1] S1_ASRC   ||
   omnicode_trit_arith_flight_card_t a_card;                                                                          // | || [B.1] S1_ACRD   ||
+  const omnicode_trit_cube_cfg_t q_nom = omni_trit_cube_fallback_cfg();                                              // | || [B.1] S1_QNOM   ||
+  omnicode_trit_cube_cfg_t q_out = q_nom;                                                                            // | || [B.1] S1_QOUT   ||
+  omnicode_trit_cube_source_t q_src = OMNI_TRIT_CUBE_SRC_FALLBACK;                                                   // | || [B.1] S1_QSRC   ||
+  omnicode_trit_cube_flight_card_t q_card;                                                                           // | || [B.1] S1_QCRD   ||
   const omnicode_trit_cfg_t h_nom = OMNI_TRIT_DEFAULT_CFG;                                                           // | || [B.1] S1_HNOM   ||
   omnicode_trit_cfg_t h_out = h_nom;                                                                                 // | || [B.1] S1_HOUT   ||
   omnicode_trit_hub_source_t h_src = OMNI_TRIT_SRC_FALLBACK;                                                         // | || [B.1] S1_HSRC   ||
@@ -278,21 +448,24 @@ c_trit_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
   if ((OMNI_CTRT_S0_MASK != (unsigned)OMNI_TRIT_MASK_NONE)                                                           // | || [B.1] S1_M0     ||
       || (OMNI_CTRT_S1_MASK != (unsigned)OMNI_TRIT_MASK_TYPES)                                                       // | || [B.1] S1_M1     ||
       || (OMNI_CTRT_S2_MASK != (unsigned)OMNI_TRIT_MASK_CODEC)                                                       // | || [B.1] S1_M2     ||
-      || (OMNI_CTRT_S3_MASK != (unsigned)OMNI_TRIT_MASK_ALL)                                                         // | || [B.1] S1_M3     ||
+      || (OMNI_CTRT_S3_MASK != (unsigned)OMNI_TRIT_MASK_ARITH)                                                       // | || [B.1] S1_M3     ||
       || (OMNI_CTRT_S4_MASK != (unsigned)OMNI_TRIT_MASK_ALL)                                                         // | || [B.1] S1_M4     ||
       || (OMNI_CTRT_S5_MASK != (unsigned)OMNI_TRIT_MASK_ALL)                                                         // | || [B.1] S1_M5     ||
+      || (OMNI_CTRT_S6_MASK != (unsigned)OMNI_TRIT_MASK_ALL)                                                         // | || [B.1] S1_M6     ||
       || (OMNI_CTRT_S0_TIP != (unsigned)OMNI_TRIT_MASK_NONE)                                                         // | || [B.1] S1_T0     ||
       || (OMNI_CTRT_S1_TIP != (unsigned)OMNI_TRIT_BIT_TYPES)                                                         // | || [B.1] S1_T1     ||
       || (OMNI_CTRT_S2_TIP != (unsigned)OMNI_TRIT_BIT_CODEC)                                                         // | || [B.1] S1_T2     ||
       || (OMNI_CTRT_S3_TIP != (unsigned)OMNI_TRIT_BIT_ARITH)                                                         // | || [B.1] S1_T3     ||
-      || (OMNI_CTRT_S4_TIP != (unsigned)OMNI_TRIT_BIT_ARITH)                                                         // | || [B.1] S1_T4     ||
-      || (OMNI_CTRT_S5_TIP != (unsigned)OMNI_TRIT_BIT_ARITH)                                                         // | || [B.1] S1_T5     ||
+      || (OMNI_CTRT_S4_TIP != (unsigned)OMNI_TRIT_BIT_CUBE)                                                          // | || [B.1] S1_T4     ||
+      || (OMNI_CTRT_S5_TIP != (unsigned)OMNI_TRIT_BIT_CUBE)                                                          // | || [B.1] S1_T5     ||
+      || (OMNI_CTRT_S6_TIP != (unsigned)OMNI_TRIT_BIT_CUBE)                                                          // | || [B.1] S1_T6     ||
       || (OMNI_CTRT_S0_SEALED != (unsigned)OMNI_TRIT_FLAG_OFF)                                                       // | || [B.1] S1_SL0    ||
       || (OMNI_CTRT_S1_SEALED != (unsigned)OMNI_TRIT_FLAG_OFF)                                                       // | || [B.1] S1_SL1    ||
       || (OMNI_CTRT_S2_SEALED != (unsigned)OMNI_TRIT_FLAG_OFF)                                                       // | || [B.1] S1_SL2    ||
-      || (OMNI_CTRT_S3_SEALED != (unsigned)OMNI_TRIT_FLAG_ON)                                                        // | || [B.1] S1_SL3    ||
+      || (OMNI_CTRT_S3_SEALED != (unsigned)OMNI_TRIT_FLAG_OFF)                                                       // | || [B.1] S1_SL3    ||
       || (OMNI_CTRT_S4_SEALED != (unsigned)OMNI_TRIT_FLAG_ON)                                                        // | || [B.1] S1_SL4    ||
-      || (OMNI_CTRT_S5_SEALED != (unsigned)OMNI_TRIT_FLAG_ON)) {                                                     // | || [B.1] S1_SL5    ||
+      || (OMNI_CTRT_S5_SEALED != (unsigned)OMNI_TRIT_FLAG_ON)                                                        // | || [B.1] S1_SL5    ||
+      || (OMNI_CTRT_S6_SEALED != (unsigned)OMNI_TRIT_FLAG_ON)) {                                                     // | || [B.1] S1_SL6    ||
     return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.1] S1_R1     ||
   }                                                                                                                  // | || [B.1] S1_EM     ||
   if (!omni_dual_rail2_is_clean(a2) || !omni_dual_rail2_is_clean(n2)                                                 // | || [B.1] S1_D2A    ||
@@ -325,13 +498,17 @@ c_trit_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
       || (omni_trit_arith_execute(&a_nom, &a_out, &a_src, &a_card) != OMNI_TRIT_ARITH_PROCEED)                       // | || [B.1] S1_AX1    ||
       || (a_src != OMNI_TRIT_ARITH_SRC_DATA) || (a_card.commit_ok != (uint8_t)OMNI_TRIT_FLAG_ON)                     // | || [B.1] S1_AX2    ||
       || (a_card.baton_mask != (uint8_t)OMNI_TRIT_ARITH_CUMULATIVE_MASK)                                             // | || [B.1] S1_AX3    ||
+      || (omni_trit_cube_execute(&q_nom, &q_out, &q_src, &q_card) != OMNI_TRIT_CUBE_PROCEED)                         // | || [B.1] S1_QX1    ||
+      || (q_src != OMNI_TRIT_CUBE_SRC_DATA) || (q_card.commit_ok != (uint8_t)OMNI_TRIT_FLAG_ON)                      // | || [B.1] S1_QX2    ||
+      || (q_card.baton_mask != (uint8_t)OMNI_TRIT_CUBE_CUMULATIVE_MASK)                                              // | || [B.1] S1_QX3    ||
       || (omni_trit_execute(&h_nom, &h_out, &h_src, &h_card) != OMNI_TRIT_HUB_PROCEED)                               // | || [B.1] S1_HX1    ||
       || (h_src != OMNI_TRIT_SRC_DATA) || (h_card.commit_ok != (uint8_t)OMNI_TRIT_FLAG_ON)                           // | || [B.1] S1_HX2    ||
       || (h_card.active_mask != (uint8_t)OMNI_TRIT_MASK_ALL)                                                         // | || [B.1] S1_HX3    ||
-      || (h_card.tip_mask != (uint8_t)OMNI_TRIT_BIT_ARITH)                                                           // | || [B.1] S1_HX4    ||
+      || (h_card.tip_mask != (uint8_t)OMNI_TRIT_BIT_CUBE)                                                            // | || [B.1] S1_HX4    ||
       || (h_card.baton_mask != (uint8_t)OMNI_TRIT_MASK_ALL)) {                                                       // | || [B.1] S1_HX5    ||
     return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.1] S1_REX    ||
   }                                                                                                                  // | || [B.1] S1_EEX    ||
+  if (!c_trit_verify_wave_a2_extensions_()) { return OMNI_CTRT_ROLLBACK; }                                           // | || [B.1] S1_WA2    ||
   omni_t4_sub((uint8_t)OMNI_T4_NEG1, (uint8_t)OMNI_T4_POS1, (uint8_t)OMNI_T4_POS1, &sb_d, &sb_b);                    // | || [B.1] S1_SUB    ||
   if ((sb_d != (uint8_t)OMNI_T4_ZERO) || (sb_b != (uint8_t)OMNI_T4_NEG1)) {                                          // | || [B.1] S1_RSUB1  ||
     return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.1] S1_RSUB2  ||
@@ -408,10 +585,10 @@ c_trit_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
   return (w27 == -OMNI_WORD27_SIGNED_MAX) ? OMNI_CTRT_PROCEED : OMNI_CTRT_ROLLBACK;                                // ==| || [B.1] S1_RET    ||
 }                                                                                                                    // | || [B.1] END_S1    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Section 2 Never Fail - Dirty Carry=0, 8-Mask Sweep & Fault Canaries | Z=0 NEVER_FAIL ]------+ || [B.2] NEVER_FL  ||
+// || +---[ B.2: <Triangle> Section 2 Never Fail - Dirty Carry=0, 16-Mask Sweep & Fault Canaries | Z=0 NEVER_FAIL ]-----+ || [B.2] NEVER_FL  ||
 // || | DOC: WHAT - Rejects 11=NULL planes (zeroing out_carry), >=243, raw wall>=4, bad masks & Hub/Leaf fault cards.   | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Guarantees Null-Sink Dominance (-2 over -1) and zero caller canary mutation across Leaves 0..2+Hub. | || [B.2] DOC_WHY   ||
-// || | DOC: HOW  - Runs exhaustive 8-mask sweep (4/8 coherent) plus stale, poison, null-sink & partial execute() traps.| || [B.2] DOC_HOW   ||
+// || | DOC: WHY  - Guarantees Null-Sink Dominance (-2 over -1) and zero caller canary mutation across Leaves 0..3+Hub. | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Runs exhaustive 16-mask sweep (5/16 coh) plus stale, poison, null-sink & partial execute() traps.   | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Section 2 Adversarial Fault-Inversion & Atomic Canary Suite ]-------------------------------------- | || [B.2.1] FAULTS  ||
 /** @brief Section 2: Reject dirty planes (carry=0), bad masks, >=243 & Hub/Leaf fault cards. */                     // | || [B.2] DOC_S2    ||
 OMNI_NODISCARD static inline enum omnicode_c_trit_verdict                                                            // | || [B.2] FN_S2_T   ||
@@ -448,6 +625,13 @@ c_trit_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
   omnicode_trit_arith_cfg_t a_cny = a_nom;                                                                           // | || [B.2] S2_ACN    ||
   omnicode_trit_arith_source_t a_src = OMNI_TRIT_ARITH_SRC_DATA;                                                     // | || [B.2] S2_ASR    ||
   omnicode_trit_arith_flight_card_t a_crd;                                                                           // | || [B.2] S2_ACD    ||
+  omnicode_trit_cube_cfg_t q_nom = omni_trit_cube_fallback_cfg();                                                    // | || [B.2] S2_QNM    ||
+  omnicode_trit_cube_cfg_t q_nrw = q_nom;                                                                            // | || [B.2] S2_QNW    ||
+  omnicode_trit_cube_cfg_t q_stl = q_nom;                                                                            // | || [B.2] S2_QST    ||
+  omnicode_trit_cube_cfg_t q_psn = q_nom;                                                                            // | || [B.2] S2_QPS    ||
+  omnicode_trit_cube_cfg_t q_cny = q_nom;                                                                            // | || [B.2] S2_QCN    ||
+  omnicode_trit_cube_source_t q_src = OMNI_TRIT_CUBE_SRC_DATA;                                                       // | || [B.2] S2_QSR    ||
+  omnicode_trit_cube_flight_card_t q_crd;                                                                            // | || [B.2] S2_QCD    ||
   omnicode_trit_cfg_t h_nom = OMNI_TRIT_DEFAULT_CFG;                                                                 // | || [B.2] S2_HNM    ||
   omnicode_trit_cfg_t h_prt = h_nom;                                                                                 // | || [B.2] S2_HPT    ||
   omnicode_trit_cfg_t h_stl = h_nom;                                                                                 // | || [B.2] S2_HST    ||
@@ -469,7 +653,11 @@ c_trit_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
   a_stl.version_tag = OMNI_TRIT_ARITH_STALE_REV4;                                                                    // | || [B.2] S2_AMS    ||
   a_psn.mode_mask = OMNI_TRIT_ARITH_POISON_NO_NULL_LOCK;                                                             // | || [B.2] S2_AMP    ||
   a_cny.version_tag = OMNI_TRIT_ARITH_CANARY_TAG;                                                                    // | || [B.2] S2_AMC    ||
-  h_prt.def_mask = (uint8_t)OMNI_TRIT_MASK_CODEC;                                                                    // | || [B.2] S2_HP1    ||
+  q_nrw.mode_mask = OMNI_TRIT_CUBE_NARROWED_MODE;                                                                    // | || [B.2] S2_QMN    ||
+  q_stl.version_tag = OMNI_TRIT_CUBE_STALE_REV4;                                                                     // | || [B.2] S2_QMS    ||
+  q_psn.mode_mask = OMNI_TRIT_CUBE_POISON_NO_NULL_LOCK;                                                              // | || [B.2] S2_QMP    ||
+  q_cny.version_tag = OMNI_TRIT_CUBE_CANARY_TAG;                                                                     // | || [B.2] S2_QMC    ||
+  h_prt.def_mask = (uint8_t)OMNI_TRIT_MASK_ARITH;                                                                    // | || [B.2] S2_HP1    ||
   h_prt.require_all = (uint8_t)OMNI_TRIT_FLAG_OFF;                                                                   // | || [B.2] S2_HP2    ||
   h_stl.interface_rev = (uint16_t)OMNI_TRIT_STALE_REV_LO;                                                            // | || [B.2] S2_HS1    ||
   h_bad.def_mask = (uint8_t)OMNI_TRIT_BAD_MASK_NO_CDC;                                                               // | || [B.2] S2_HB1    ||
@@ -483,6 +671,7 @@ c_trit_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
       || omni_trit_mask_is_coherent((unsigned int)OMNI_TRIT_BAD_MASK_ART_ONLY)                                       // | || [B.2] S2_MK3    ||
       || omni_trit_mask_is_coherent((unsigned int)OMNI_TRIT_BAD_MASK_NO_CDC)                                         // | || [B.2] S2_MK4    ||
       || omni_trit_mask_is_coherent((unsigned int)OMNI_TRIT_BAD_MASK_NO_TYP)                                         // | || [B.2] S2_MK5    ||
+      || omni_trit_mask_is_coherent((unsigned int)OMNI_TRIT_BAD_MASK_CUB_ONLY)                                       // | || [B.2] S2_MK5B   ||
       || omni_trit_mask_is_coherent((unsigned int)OMNI_TRIT_BAD_MASK_OOB)) {                                         // | || [B.2] S2_MK6    ||
     return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.2] S2_RMK    ||
   }                                                                                                                  // | || [B.2] S2_EMK    ||
@@ -548,6 +737,21 @@ c_trit_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
       || (omni_trit_arith_execute(&a_nrw, &a_cny, &a_src, &a_crd) != OMNI_TRIT_ARITH_AWAIT)) {                       // | || [B.2] S2_AA4    ||
     return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.2] S2_RA4    ||
   }                                                                                                                  // | || [B.2] S2_EA4    ||
+  if ((omni_trit_cube_execute(&q_stl, &q_cny, &q_src, &q_crd) != OMNI_TRIT_CUBE_ROLLBACK)                            // | || [B.2] S2_QS1    ||
+      || (q_cny.version_tag != OMNI_TRIT_CUBE_CANARY_TAG) || (q_crd.commit_ok != 0U)                                 // | || [B.2] S2_QS2    ||
+      || (omni_trit_cube_execute(&q_psn, &q_cny, &q_src, &q_crd) != OMNI_TRIT_CUBE_HALT)                             // | || [B.2] S2_QP1    ||
+      || (q_cny.version_tag != OMNI_TRIT_CUBE_CANARY_TAG) || (q_crd.baton_mask != 0U)                                // | || [B.2] S2_QP2    ||
+      || (omni_trit_cube_execute(&q_psn, (omnicode_trit_cube_cfg_t *)OMNI_NULL, &q_src, &q_crd)                      // | || [B.2] S2_QD1    ||
+          != OMNI_TRIT_CUBE_HALT)                                                                                    // | || [B.2] S2_QD2    ||
+      || (q_crd.commit_ok != 0U) || (q_crd.baton_mask != 0U)                                                         // | || [B.2] S2_QD2B   ||
+      || (omni_trit_cube_execute(&q_nom, (omnicode_trit_cube_cfg_t *)OMNI_NULL, &q_src, &q_crd)                      // | || [B.2] S2_QD3    ||
+          != OMNI_TRIT_CUBE_ROLLBACK)                                                                                // | || [B.2] S2_QD4    ||
+      || (omni_trit_cube_execute(                                                                                    // | || [B.2] S2_QA1A   ||
+              (const omnicode_trit_cube_cfg_t *)OMNI_NULL, &q_cny, &q_src, &q_crd)                                   // | || [B.2] S2_QA1B   ||
+          != OMNI_TRIT_CUBE_AWAIT)                                                                                   // | || [B.2] S2_QA2    ||
+      || (omni_trit_cube_execute(&q_nrw, &q_cny, &q_src, &q_crd) != OMNI_TRIT_CUBE_AWAIT)) {                         // | || [B.2] S2_QA4    ||
+    return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.2] S2_RQ4    ||
+  }                                                                                                                  // | || [B.2] S2_EQ4    ||
   if ((omni_trit_execute(&h_stl, &h_cny, &h_src, &h_crd) != OMNI_TRIT_HUB_ROLLBACK)                                  // | || [B.2] S2_HS2    ||
       || (omni_trit_execute(&h_bad, &h_cny, &h_src, &h_crd) != OMNI_TRIT_HUB_ROLLBACK)                               // | || [B.2] S2_HB2    ||
       || (h_cny.interface_rev != OMNI_CTRT_HUB_CANARY_REV) || (h_crd.commit_ok != 0U)                                // | || [B.2] S2_HC2    ||
@@ -779,15 +983,16 @@ c_trit_sec3_invariants(void) OMNI_NOEXCEPT {                                    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // || +---[ B.4: {Circle} Section 4 Emergence - Hub Audits, Leaf Counts & Twin-Rail Verdicts | Z=0 EMERGE ]-------------+ || [B.4] EMERGE    ||
 // || | DOC: WHAT - Verifies composite Hub audits, leaf popcounts, orch triad gate & Twin-Rail hub_audit_verdict().     | || [B.4] DOC_WHAT  ||
-// || | DOC: WHY  - Confirms single-tip frontier 0x04 -> 0x07 readiness holds cleanly before Floor 3 registers/ mounts. | || [B.4] DOC_WHY   ||
+// || | DOC: WHY  - Confirms single-tip frontier 0x08 -> 0x0F readiness holds cleanly before Floor 3 registers/ mounts. | || [B.4] DOC_WHY   ||
 // || | DOC: HOW  - Probes ALL_MOUNTED, AUDIT_ACTIVE, self_audit, active_leaf_count, hub_audit_verdict & is_ready().    | || [B.4] DOC_HOW   ||
 // || | ---[ B.4.1: Section 4 Composite Floor 2C Hub Emergence Suite ]------------------------------------------------- | || [B.4.1] HUB_EM  ||
 /** @brief Verify 2-bit provenance bitmasks, *_from gates & rung-table hydration across Floor 2C. */                 // | || [B.4] DOC_PRV   ||
 OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                      // | || [B.4] FN_PRV    ||
-  const volatile int bad_raw = 99;                                                                                   // | || [B.4] PRV_BAD   ||
+  const volatile int bad_raw = OMNI_CTRT_BAD_SRC_RAW;                                                                // | || [B.4] PRV_BAD   ||
   const omnicode_trit_types_cfg_t t_fb = omni_trit_types_fallback_cfg();                                             // | || [B.4] PRV_TFB   ||
   const omnicode_trit_codec_cfg_t c_fb = omni_trit_codec_fallback_cfg();                                             // | || [B.4] PRV_CFB   ||
   const omnicode_trit_arith_cfg_t a_fb = omni_trit_arith_fallback_cfg();                                             // | || [B.4] PRV_AFB   ||
+  const omnicode_trit_cube_cfg_t q_fb = omni_trit_cube_fallback_cfg();                                               // | || [B.4] PRV_QFB   ||
   const omnicode_trit_cfg_t h_fb = omni_trit_fallback_cfg();                                                         // | || [B.4] PRV_HFB   ||
   const omnicode_trit_cfg_t h_df = omni_trit_default_cfg();                                                          // | || [B.4] PRV_HDF   ||
   omnicode_trit_types_cfg_t t_out = t_fb;                                                                            // | || [B.4] PRV_TO    ||
@@ -799,6 +1004,9 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
   omnicode_trit_arith_cfg_t a_out = a_fb;                                                                            // | || [B.4] PRV_AO    ||
   omnicode_trit_arith_source_t a_src = OMNI_TRIT_ARITH_SRC_FALLBACK;                                                 // | || [B.4] PRV_AS    ||
   omnicode_trit_arith_flight_card_t a_card;                                                                          // | || [B.4] PRV_AC    ||
+  omnicode_trit_cube_cfg_t q_out = q_fb;                                                                             // | || [B.4] PRV_QO    ||
+  omnicode_trit_cube_source_t q_src = OMNI_TRIT_CUBE_SRC_FALLBACK;                                                   // | || [B.4] PRV_QS    ||
+  omnicode_trit_cube_flight_card_t q_card;                                                                           // | || [B.4] PRV_QC    ||
   omnicode_trit_cfg_t h_out = h_fb;                                                                                  // | || [B.4] PRV_HO    ||
   omnicode_trit_hub_source_t h_src = OMNI_TRIT_SRC_FALLBACK;                                                         // | || [B.4] PRV_HS    ||
   omnicode_trit_flight_card_t h_card;                                                                                // | || [B.4] PRV_HC    ||
@@ -814,6 +1022,7 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
       || omni_trit_types_source_is_valid((omnicode_trit_types_source_t)bad_raw)                                      // | || [B.4] PRV_BM6   ||
       || !omni_trit_codec_source_has_config(OMNI_TRIT_CODEC_SRC_CONFIG_DATA)                                         // | || [B.4] PRV_BM7   ||
       || !omni_trit_arith_source_has_data(OMNI_TRIT_ARITH_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_BM8   ||
+      || !omni_trit_cube_source_has_config(OMNI_TRIT_CUBE_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_BM8B  ||
       || !omni_trit_source_has_config(OMNI_TRIT_SRC_CONFIG_DATA)                                                     // | || [B.4] PRV_BM9   ||
       || (h_df.interface_rev != (uint16_t)OMNI_TRIT_HUB_INTERFACE_REV)) {                                            // | || [B.4] PRV_BM10  ||
     return false;                                                                                                    // | || [B.4] PRV_R1    ||
@@ -838,6 +1047,10 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
               &a_fb, OMNI_TRIT_ARITH_SRC_CONFIG_DATA, &a_out, &a_src, &a_card)                                       // | || [B.4] PRV_AF2   ||
           != OMNI_TRIT_ARITH_AWAIT)                                                                                  // | || [B.4] PRV_AF3   ||
       || (a_src != OMNI_TRIT_ARITH_SRC_CONFIG_DATA)                                                                  // | || [B.4] PRV_AF4   ||
+      || (omni_trit_cube_execute_from(                                                                               // | || [B.4] PRV_QF1   ||
+              &q_fb, OMNI_TRIT_CUBE_SRC_CONFIG_DATA, &q_out, &q_src, &q_card)                                        // | || [B.4] PRV_QF2   ||
+          != OMNI_TRIT_CUBE_AWAIT)                                                                                   // | || [B.4] PRV_QF3   ||
+      || (q_src != OMNI_TRIT_CUBE_SRC_CONFIG_DATA)                                                                   // | || [B.4] PRV_QF4   ||
       || (omni_trit_execute_from(                                                                                    // | || [B.4] PRV_HF1   ||
               &h_fb, OMNI_TRIT_SRC_CONFIG_DATA, &h_out, &h_src, &h_card) != OMNI_TRIT_HUB_AWAIT)                     // | || [B.4] PRV_HF2   ||
       || (h_src != OMNI_TRIT_SRC_CONFIG_DATA)                                                                        // | || [B.4] PRV_HF3A  ||
@@ -849,7 +1062,8 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
       || (omni_trit_rung_table_fallback(&tbl, &t_src) != OMNI_TRIT_TYPES_AWAIT)                                      // | || [B.4] PRV_RT3   ||
       || (t_src != OMNI_TRIT_TYPES_SRC_FALLBACK)                                                                     // | || [B.4] PRV_RT4   ||
       || (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_AWAIT)                                              // | || [B.4] PRV_RT5   ||
-      || (tbl.word27_states != OMNI_WORD27_STATES) || (tbl.rungs[5].bits != 128U)) {                                 // | || [B.4] PRV_RT6   ||
+      || (tbl.word27_states != OMNI_WORD27_STATES)                                                                   // | || [B.4] PRV_RT6A  ||
+      || (tbl.rungs[OMNI_CTRT_RUNG_IDX_5].bits != OMNI_CTRT_BITS_128)) {                                             // | || [B.4] PRV_RT6B  ||
     return false;                                                                                                    // | || [B.4] PRV_R4    ||
   }                                                                                                                  // | || [B.4] PRV_E4    ||
   tbl.source = (uint8_t)OMNI_TRIT_TYPES_SRC_DATA;                                                                    // | || [B.4] PRV_RT7   ||
@@ -875,7 +1089,7 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
   }                                                                                                                  // | || [B.4] PRV_RE5E  ||
   tbl.source = (uint8_t)OMNI_TRIT_TYPES_SRC_CONFIG_DATA;                                                             // | || [B.4] PRV_RT9   ||
   if (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_AWAIT) { return false; }                                // | || [B.4] PRV_RT10  ||
-  tbl.rungs[2].bits = 6U;                                                                                            // | || [B.4] PRV_RT11  ||
+  tbl.rungs[OMNI_CTRT_RUNG_IDX_2].bits = OMNI_CTRT_BITS_6;                                                           // | || [B.4] PRV_RT11  ||
   if (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_ROLLBACK) { return false; }                             // | || [B.4] PRV_RT12  ||
   tbl.interface_rev = OMNI_TRIT_TYPES_VOID_REV32;                                                                    // | || [B.4] PRV_RT13  ||
   if ((omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_HALT)                                                  // | || [B.4] PRV_RT14  ||
@@ -898,22 +1112,24 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
     int64_t vr27 = 0;                                                                                                // | || [B.4] DV_VR27   ||
     const enum omnicode_trit_hub_status exp_s1 =                                                                     // | || [B.4] DV_ES1    ||
         (OMNI_TRIT_CFG_INJECTED > 0) ? OMNI_TRIT_HUB_AWAIT : OMNI_TRIT_HUB_PROCEED;                                  // | || [B.4] DV_ES2    ||
-    if ((omni_dual_rail16_encode_i32(100, &a16) != OMNI_TRIT_OK)                                                     // | || [B.4] DV_E1     ||
-        || (omni_dual_rail16_encode_i32(7, &b16) != OMNI_TRIT_OK)                                                    // | || [B.4] DV_E2     ||
+    if ((omni_dual_rail16_encode_i32(OMNI_CTRT_DIV_A, &a16) != OMNI_TRIT_OK)                                         // | || [B.4] DV_E1     ||
+        || (omni_dual_rail16_encode_i32(OMNI_CTRT_DIV_B, &b16) != OMNI_TRIT_OK)                                      // | || [B.4] DV_E2     ||
         || (omni_dual_rail16_div_mod(a16, b16, &q16, &r16) != OMNI_TRIT_OK)                                          // | || [B.4] DV_D1     ||
-        || (omni_dual_rail16_decode_i32(q16, &vq16) != OMNI_TRIT_OK) || (vq16 != 14)                                 // | || [B.4] DV_D2     ||
-        || (omni_dual_rail16_decode_i32(r16, &vr16) != OMNI_TRIT_OK) || (vr16 != 2)                                  // | || [B.4] DV_D3     ||
+        || (omni_dual_rail16_decode_i32(q16, &vq16) != OMNI_TRIT_OK) || (vq16 != OMNI_CTRT_DIV_Q)                    // | || [B.4] DV_D2     ||
+        || (omni_dual_rail16_decode_i32(r16, &vr16) != OMNI_TRIT_OK) || (vr16 != OMNI_CTRT_DIV_R)                    // | || [B.4] DV_D3     ||
         || (omni_dual_rail16_div_mod(a16, omni_dual_rail16_make(0U, 0U), &q16, &r16)                                 // | || [B.4] DV_Z1     ||
             != OMNI_TRIT_ERR_DIV_ZERO)                                                                               // | || [B.4] DV_Z2     ||
         || (omni_dual_rail16_div_mod(omni_dual_rail16_null(), b16, &q16, &r16)                                       // | || [B.4] DV_N1A    ||
             != OMNI_TRIT_ERR_NULL)                                                                                   // | || [B.4] DV_N1     ||
         || (omni_dual_rail16_div_mod(a16, b16, (omnicode_dual_rail16_t *)OMNI_NULL,                                  // | || [B.4] DV_NL1    ||
                 (omnicode_dual_rail16_t *)OMNI_NULL) != OMNI_TRIT_ERR_NULL)                                          // | || [B.4] DV_NL2    ||
-        || (omni_word27_encode_i64(100, &a27) != OMNI_TRIT_OK)                                                       // | || [B.4] DV_W1     ||
-        || (omni_word27_encode_i64(7, &b27) != OMNI_TRIT_OK)                                                         // | || [B.4] DV_W2     ||
+        || (omni_word27_encode_i64((int64_t)OMNI_CTRT_DIV_A, &a27) != OMNI_TRIT_OK)                                  // | || [B.4] DV_W1     ||
+        || (omni_word27_encode_i64((int64_t)OMNI_CTRT_DIV_B, &b27) != OMNI_TRIT_OK)                                  // | || [B.4] DV_W2     ||
         || (omni_word27_div_mod(a27, b27, &q27, &r27) != OMNI_TRIT_OK)                                               // | || [B.4] DV_W3     ||
-        || (omni_word27_decode_i64(q27, &vq27) != OMNI_TRIT_OK) || (vq27 != 14)                                      // | || [B.4] DV_W4     ||
-        || (omni_word27_decode_i64(r27, &vr27) != OMNI_TRIT_OK) || (vr27 != 2)                                       // | || [B.4] DV_W5     ||
+        || (omni_word27_decode_i64(q27, &vq27) != OMNI_TRIT_OK)                                                      // | || [B.4] DV_W4A    ||
+        || (vq27 != (int64_t)OMNI_CTRT_DIV_Q)                                                                        // | || [B.4] DV_W4B    ||
+        || (omni_word27_decode_i64(r27, &vr27) != OMNI_TRIT_OK)                                                      // | || [B.4] DV_W5A    ||
+        || (vr27 != (int64_t)OMNI_CTRT_DIV_R)                                                                        // | || [B.4] DV_W5B    ||
         || (omni_word27_div_mod(a27, omni_dual_rail32_make(0U, 0U), &q27, &r27)                                      // | || [B.4] DV_WZ1    ||
             != OMNI_TRIT_ERR_DIV_ZERO)                                                                               // | || [B.4] DV_WZ2    ||
         || (omni_word27_div_mod(omni_dual_rail32_null(), b27, &q27, &r27) != OMNI_TRIT_ERR_NULL)                     // | || [B.4] DV_WN1    ||
@@ -922,6 +1138,7 @@ OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) 
         || (omni_trit_types_protocol_status(&t_fb) != OMNI_TRIT_TYPES_PROCEED)                                       // | || [B.4] DV_PT     ||
         || (omni_trit_codec_protocol_status(&c_fb) != OMNI_TRIT_CODEC_PROCEED)                                       // | || [B.4] DV_PC     ||
         || (omni_trit_arith_protocol_status(&a_fb) != OMNI_TRIT_ARITH_PROCEED)                                       // | || [B.4] DV_PA     ||
+        || (omni_trit_cube_protocol_status(&q_fb) != OMNI_TRIT_CUBE_PROCEED)                                         // | || [B.4] DV_PQ     ||
         || (omni_trit_protocol_status(&h_fb) != OMNI_TRIT_HUB_PROCEED)                                               // | || [B.4] DV_PH     ||
         || (omni_trit_hub_sec1_always_pass(true) != OMNI_TRIT_HUB_PROCEED)                                           // | || [B.4] DV_S1T    ||
         || (omni_trit_hub_sec1_always_pass(false) != exp_s1)) {                                                      // | || [B.4] DV_S1F    ||
@@ -936,13 +1153,14 @@ c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                     
   const omnicode_trit_types_cfg_t t_nom = omni_trit_types_fallback_cfg();                                            // | || [B.4] S4_TNOM   ||
   const omnicode_trit_codec_cfg_t c_nom = omni_trit_codec_fallback_cfg();                                            // | || [B.4] S4_CNOM   ||
   const omnicode_trit_arith_cfg_t a_nom = omni_trit_arith_fallback_cfg();                                            // | || [B.4] S4_ANOM   ||
+  const omnicode_trit_cube_cfg_t q_nom = omni_trit_cube_fallback_cfg();                                              // | || [B.4] S4_QNOM   ||
   const omnicode_trit_cfg_t h_nom = OMNI_TRIT_DEFAULT_CFG;                                                           // | || [B.4] S4_NOM    ||
   if (!c_trit_verify_provenance_and_hydration_()) {                                                                  // | || [B.4] S4_PRV    ||
     return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.4] S4_PRVR   ||
   }                                                                                                                  // | || [B.4] S4_PRVE   ||
   if (!OMNI_TRIT_ALL_MOUNTED() || !OMNI_TRIT_AUDIT_ACTIVE() || !omni_trit_all_stages_ready()                         // | || [B.4] S4_AUD1   ||
       || !omni_trit_self_audit() || !omni_trit_types_is_ready() || !omni_trit_codec_is_ready()                       // | || [B.4] S4_AUD2   ||
-      || !omni_trit_arith_is_ready() || !omni_trit_is_ready()) {                                                     // | || [B.4] S4_AUD3   ||
+      || !omni_trit_arith_is_ready() || !omni_trit_cube_is_ready() || !omni_trit_is_ready()) {                       // | || [B.4] S4_AUD3   ||
     return OMNI_CTRT_HALT;                                                                                           // | || [B.4] S4_HLT    ||
   }                                                                                                                  // | || [B.4] S4_EA     ||
   if ((omni_trit_active_leaf_count() != (uint8_t)OMNI_TRIT_LEAF_COUNT)                                               // | || [B.4] S4_CNT1   ||
@@ -960,6 +1178,10 @@ c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                     
       || (omni_trit_arith_audit_verdict((const omnicode_trit_arith_cfg_t *)OMNI_NULL)                                // | || [B.4] S4_AV2A   ||
           != OMNI_TRIT_ARITH_AWAIT)                                                                                  // | || [B.4] S4_AV2B   ||
       || (omni_trit_arith_macro_clarity() != OMNI_TRIT_ARITH_CPI_CLEAR)                                              // | || [B.4] S4_AMAC   ||
+      || (omni_trit_cube_audit_verdict(&q_nom) != OMNI_TRIT_CUBE_PROCEED)                                            // | || [B.4] S4_QV1    ||
+      || (omni_trit_cube_audit_verdict((const omnicode_trit_cube_cfg_t *)OMNI_NULL)                                  // | || [B.4] S4_QV2A   ||
+          != OMNI_TRIT_CUBE_AWAIT)                                                                                   // | || [B.4] S4_QV2B   ||
+      || (omni_trit_cube_macro_clarity() != OMNI_TRIT_CUBE_CPI_CLEAR)                                                // | || [B.4] S4_QMAC   ||
       || (omni_trit_hub_audit_verdict(&h_nom) != OMNI_TRIT_HUB_PROCEED)                                              // | || [B.4] S4_VRD1   ||
       || (omni_trit_hub_audit_verdict((const omnicode_trit_cfg_t *)OMNI_NULL)                                        // | || [B.4] S4_VRD2A  ||
           != OMNI_TRIT_HUB_AWAIT)                                                                                    // | || [B.4] S4_VRD2B  ||
@@ -970,7 +1192,7 @@ c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                     
 }                                                                                                                    // | || [B.4] END_S4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 // ||   + - [ B.5: Dual-Audience Operational Rationale & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - -+ || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Runs standalone trit checks across all 4 suites, Leaves 0..2 & Hub Flight Cards.       : || [Z:-1] HUMAN    ||
+// ||   : For Everyday Builders: Runs standalone trit checks across all 4 suites, Leaves 0..3 & Hub Flight Cards.       : || [Z:-1] HUMAN    ||
 // ||   : For Systems Programmers & Architects: Pure stack B.1..B.4 C99..C++23 SOUND harness yielding cleanly to Audit. : || [Z:-1] ENGINE   ||
 // ||   : @body_contract class=c_probe | archetype=operational | subsystems=4 | zero_heap=true | omni_null=true         : || [B.5] CONTRACT  ||
 // ||   : @body_contract+ no_leak=true                                                                                  : || [B.5] CONTRACT+ ||
@@ -983,7 +1205,7 @@ c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                     
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Floor 2C Probe 4x4 Bench (class=c_probe | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]------------+ || [A.0] QA_INDEX  ||
 // || | - [class]  c_probe    : Standalone Floor 2C DAR cell (10 static pins + 1 wire + 4-Signal Quad + Proof Sheet).   | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   : 10 OMNI_STATIC_ASSERT pins locking 0x00..0x07, TIP 0..4, SEAL 0->1 & 8B/20B PODs.       | || [A.0] ITEM_1    ||
+// || | - [A.1]    [VERIFY]   : 10 OMNI_STATIC_ASSERT pins locking 0x00..0x0F, TIP 0..8, SEAL 0->1 & 8B/16B/20B PODs.   | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] : Pure non-destructive c_trit_driver_self_audit() covering B.1..B.4 & OMNI_TRIT_HEADER_ID.| || [A.0] ITEM_2    ||
 // || | - [A.3]    [ASSERT]   : OMNI_TRIPWIRE + 4-Signal Quad c_trit_triad_gate() (+1/0/-1/-2 T4).                      | || [A.0] ITEM_3    ||
 // || | - [A.4]    [EMERGE]   : 1-Layer-Up Floor 2C -> Floor 3 boundary signals & DAR_MAP 1..4 error ledger links.      | || [A.0] ITEM_4    ||
@@ -991,16 +1213,16 @@ c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                     
 // || | - [A.6]    [WHY]      : Dual-Audience WHY & honest @audit_contract yielding across AUDIT --> CLOSING cleanly.   | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (10 Static Stage, Tip, Seal, POD & Baton Pins) | Z=0 ALWAYS_PASS ]----+ || [A.1] PINS      ||
-// || | DOC: WHAT - Locks 6-pass 0x00..0x07 staging, TIP 0x00..0x04, SEALED 0->1, DualRail2..64 & Leaves 0..2 + Hub POD.| || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 7-pass 0x00..0x0F staging, TIP 0x00..0x08, SEALED 0->1, DualRail2..64 & Leaves 0..3 + Hub POD.| || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Any Floor 2C ABI, POD size, or baton regression breaks compilation immediately across 6 dialects.   | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Emits 10 OMNI_STATIC_ASSERT calipers checked against O.1 captures and trit/{types..trit}.h.         | || [A.1] DOC_HOW   ||
 // || | T4_COND A.1: +1=PROCEED (all 10 compile-time pins hold) | 0=AWAIT (N/A) | -1=ROLLBACK/NULL=HALT (compile error) | || [A.1] T4_COND   ||
-// || | ---[ A.1.1: Ten Compile-Time Stage Mask, Tip, SEALED Latch, 8B/20B POD & Baton Calipers ]---------------------- | || [A.1.1] CALIPER ||
+// || | ---[ A.1.1: Ten Compile-Time Stage Mask, Tip, SEALED Latch, 8B/16B/20B POD & Baton Calipers ]------------------ | || [A.1.1] CALIPER ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_1A    ||
     (OMNI_TRIT_INTERFACE_REV == OMNI_C_TRIT_TEST_REV)                                                                // | || [A.1] PIN_1B1   ||
         && (OMNI_TRIT_ACTIVE_MASK == OMNI_TRIT_MASK_ALL),                                                            // | || [A.1] PIN_1B2   ||
     c_trit_driver_pin,                                                                                               // | || [A.1] PIN_1U    ||
-    "Standalone C trit driver requires Rev 5 and full 0x07 Floor 2C leaf mount"                                      // | || [A.1] PIN_1C    ||
+    "Standalone C trit driver requires Rev 5 and full 0x0F Floor 2C leaf mount"                                      // | || [A.1] PIN_1C    ||
 );                                                                                                                 // ==| || [A.1] PIN_1E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_2A    ||
     (OMNI_TRIT_PACK_MODE_COUNT == OMNI_C_TRIT_EXP_PACKS)                                                             // | || [A.1] PIN_2B1   ||
@@ -1009,29 +1231,30 @@ OMNI_STATIC_ASSERT(                                                             
     "Floor 2C must keep 8 byte-packing modes and 27 power-of-3 entries"                                              // | || [A.1] PIN_2C    ||
 );                                                                                                                 // ==| || [A.1] PIN_2E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_3A    ||
-    (OMNI_CTRT_S0_MASK == 0x00U) && (OMNI_CTRT_S1_MASK == 0x01U) && (OMNI_CTRT_S2_MASK == 0x03U),                    // | || [A.1] PIN_3B    ||
-    c_trit_stg02_pin,                                                                                                // | || [A.1] PIN_3U    ||
-    "Staged trit.h masks S0..S2 must progress 0x00 -> 0x01 -> 0x03"                                                  // | || [A.1] PIN_3C    ||
+    (OMNI_CTRT_S0_MASK == 0x00U) && (OMNI_CTRT_S1_MASK == 0x01U)                                                     // | || [A.1] PIN_3B1   ||
+        && (OMNI_CTRT_S2_MASK == 0x03U) && (OMNI_CTRT_S3_MASK == 0x07U),                                             // | || [A.1] PIN_3B2   ||
+    c_trit_stg03_pin,                                                                                                // | || [A.1] PIN_3U    ||
+    "Staged trit.h masks S0..S3 must progress 0x00 -> 0x01 -> 0x03 -> 0x07"                                          // | || [A.1] PIN_3C    ||
 );                                                                                                                 // ==| || [A.1] PIN_3E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_4A    ||
-    (OMNI_CTRT_S3_MASK == 0x07U) && (OMNI_CTRT_S4_MASK == 0x07U) && (OMNI_CTRT_S5_MASK == 0x07U),                    // | || [A.1] PIN_4B    ||
-    c_trit_stg35_pin,                                                                                                // | || [A.1] PIN_4U    ||
-    "Staged trit.h masks S3..S5 must hold 0x07 across arith, bare, and NEED_ALL"                                     // | || [A.1] PIN_4C    ||
+    (OMNI_CTRT_S4_MASK == 0x0FU) && (OMNI_CTRT_S5_MASK == 0x0FU) && (OMNI_CTRT_S6_MASK == 0x0FU),                    // | || [A.1] PIN_4B    ||
+    c_trit_stg46_pin,                                                                                                // | || [A.1] PIN_4U    ||
+    "Staged trit.h masks S4..S6 must hold 0x0F across cube, bare, and NEED_ALL"                                      // | || [A.1] PIN_4C    ||
 );                                                                                                                 // ==| || [A.1] PIN_4E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_5A    ||
     (OMNI_CTRT_S0_SEALED == 0U) && (OMNI_CTRT_S1_SEALED == 0U) && (OMNI_CTRT_S2_SEALED == 0U)                        // | || [A.1] PIN_5B1   ||
-        && (OMNI_CTRT_S3_SEALED == 1U) && (OMNI_CTRT_S4_SEALED == 1U)                                                // | || [A.1] PIN_5B2   ||
-        && (OMNI_CTRT_S5_SEALED == 1U),                                                                              // | || [A.1] PIN_5B3   ||
+        && (OMNI_CTRT_S3_SEALED == 0U) && (OMNI_CTRT_S4_SEALED == 1U)                                                // | || [A.1] PIN_5B2   ||
+        && (OMNI_CTRT_S5_SEALED == 1U) && (OMNI_CTRT_S6_SEALED == 1U),                                               // | || [A.1] PIN_5B3   ||
     c_trit_seal_latch_pin,                                                                                           // | || [A.1] PIN_5U    ||
-    "OMNI_TRIT_SEALED must hold 0 across partial stages and latch 1 at 0x07"                                         // | || [A.1] PIN_5C    ||
+    "OMNI_TRIT_SEALED must hold 0 across partial stages and latch 1 at 0x0F"                                         // | || [A.1] PIN_5C    ||
 );                                                                                                                 // ==| || [A.1] PIN_5E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_6A    ||
     (sizeof(omnicode_dual_rail2_t) == 1U) && (sizeof(omnicode_dual_rail4_t) == 1U)                                   // | || [A.1] PIN_6B1   ||
         && (sizeof(omnicode_dual_rail8_t) == 2U) && (sizeof(omnicode_dual_rail16_t) == 4U)                           // | || [A.1] PIN_6B2   ||
         && (sizeof(omnicode_dual_rail32_t) == 8U) && (sizeof(omnicode_dual_rail64_t) == 16U)                         // | || [A.1] PIN_6B3   ||
-        && (OMNI_TRIT_DUAL_RAIL_RUNG_COUNT == 6U),                                                                   // | || [A.1] PIN_6B4   ||
+        && (sizeof(omnicode_vx02_coord_t) == 16U) && (OMNI_TRIT_DUAL_RAIL_RUNG_COUNT == 6U),                         // | || [A.1] PIN_6B4   ||
     c_trit_dualrail_pods_pin,                                                                                        // | || [A.1] PIN_6U    ||
-    "DualRail2..64 PODs must pin {1,1,2,4,8,16} bytes across all 6 rungs"                                            // | || [A.1] PIN_6C    ||
+    "DualRail2..64 PODs & 16B VX02 coord must stay exact across all 6 rungs"                                         // | || [A.1] PIN_6C    ||
 );                                                                                                                 // ==| || [A.1] PIN_6E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_7A    ||
     (sizeof(omnicode_trit_types_cfg_t) == 8U) && (sizeof(omnicode_trit_types_flight_card_t) == 20U)                  // | || [A.1] PIN_7B1   ||
@@ -1042,9 +1265,11 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1] PIN_7E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_8A    ||
     (sizeof(omnicode_trit_arith_cfg_t) == 8U) && (sizeof(omnicode_trit_arith_flight_card_t) == 20U)                  // | || [A.1] PIN_8B1   ||
-        && (sizeof(omnicode_trit_cfg_t) == 8U) && (sizeof(omnicode_trit_flight_card_t) == 20U),                      // | || [A.1] PIN_8B2   ||
-    c_trit_leaf2_hub_pods_pin,                                                                                       // | || [A.1] PIN_8U    ||
-    "Leaf 2 arith and Hub trit PODs must remain exact 8B cfg and 20B Flight Card"                                    // | || [A.1] PIN_8C    ||
+        && (sizeof(omnicode_trit_cube_cfg_t) == 8U)                                                                  // | || [A.1] PIN_8B2   ||
+        && (sizeof(omnicode_trit_cube_flight_card_t) == 20U)                                                         // | || [A.1] PIN_8B3   ||
+        && (sizeof(omnicode_trit_cfg_t) == 8U) && (sizeof(omnicode_trit_flight_card_t) == 20U),                      // | || [A.1] PIN_8B4   ||
+    c_trit_leaf23_hub_pods_pin,                                                                                      // | || [A.1] PIN_8U    ||
+    "Leaves 2..3 arith/cube and Hub PODs must remain exact 8B cfg and 20B Flight Card"                               // | || [A.1] PIN_8C    ||
 );                                                                                                                 // ==| || [A.1] PIN_8E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_9A    ||
     (OMNI_TRIT_TYPES_LEAF_BIT == 0x01U) && (OMNI_TRIT_TYPES_BATON_BIT == 0x01U)                                      // | || [A.1] PIN_9B1   ||
@@ -1053,17 +1278,19 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_TRIT_CODEC_CUMULATIVE_MASK == 0x03U) && (OMNI_TRIT_CODEC_BATON_MASK == 0x03U)                       // | || [A.1] PIN_9B4   ||
         && (OMNI_TRIT_ARITH_LEAF_BIT == 0x04U) && (OMNI_TRIT_ARITH_BATON_BIT == 0x04U)                               // | || [A.1] PIN_9B5   ||
         && (OMNI_TRIT_ARITH_CUMULATIVE_MASK == 0x07U) && (OMNI_TRIT_ARITH_BATON_MASK == 0x07U)                       // | || [A.1] PIN_9B6   ||
-        && (OMNI_TRIT_TYPES_SEALED == 1U) && (OMNI_TRIT_CODEC_SEALED == 1U)                                          // | || [A.1] PIN_9B7   ||
-        && (OMNI_TRIT_ARITH_SEALED == 1U),                                                                           // | || [A.1] PIN_9B8   ||
+        && (OMNI_TRIT_CUBE_LEAF_BIT == 0x08U) && (OMNI_TRIT_CUBE_BATON_BIT == 0x08U)                                 // | || [A.1] PIN_9B7   ||
+        && (OMNI_TRIT_CUBE_CUMULATIVE_MASK == 0x0FU) && (OMNI_TRIT_CUBE_BATON_MASK == 0x0FU)                         // | || [A.1] PIN_9B8   ||
+        && (OMNI_TRIT_TYPES_SEALED == 1U) && (OMNI_TRIT_CODEC_SEALED == 1U)                                          // | || [A.1] PIN_9B9   ||
+        && (OMNI_TRIT_ARITH_SEALED == 1U) && (OMNI_TRIT_CUBE_SEALED == 1U),                                          // | || [A.1] PIN_9B10  ||
     c_trit_baton_ladder_pin,                                                                                         // | || [A.1] PIN_9U    ||
-    "Floor 2C Leaves 0..2 uniform 4-macro batons must ladder 0x01 -> 0x03 -> 0x07"                                   // | || [A.1] PIN_9C    ||
+    "Floor 2C Leaves 0..3 uniform 4-macro batons must ladder 0x01 -> 0x03 -> 0x07 -> 0x0F"                           // | || [A.1] PIN_9C    ||
 );                                                                                                                 // ==| || [A.1] PIN_9E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_10A   ||
     (OMNI_CTRT_S0_TIP == 0x00U) && (OMNI_CTRT_S1_TIP == 0x01U) && (OMNI_CTRT_S2_TIP == 0x02U)                        // | || [A.1] PIN_10B1  ||
-        && (OMNI_CTRT_S3_TIP == 0x04U) && (OMNI_CTRT_S4_TIP == 0x04U)                                                // | || [A.1] PIN_10B2  ||
-        && (OMNI_CTRT_S5_TIP == 0x04U),                                                                              // | || [A.1] PIN_10B3  ||
+        && (OMNI_CTRT_S3_TIP == 0x04U) && (OMNI_CTRT_S4_TIP == 0x08U)                                                // | || [A.1] PIN_10B2  ||
+        && (OMNI_CTRT_S5_TIP == 0x08U) && (OMNI_CTRT_S6_TIP == 0x08U),                                               // | || [A.1] PIN_10B3  ||
     c_trit_tip_ladder_pin,                                                                                           // | || [A.1] PIN_10U   ||
-    "Floor 2C staged TIP_MASK must climb 0x00 -> 0x01 -> 0x02 -> 0x04 across 6 passes"                               // | || [A.1] PIN_10C   ||
+    "Floor 2C staged TIP_MASK must climb 0x00 -> 0x01 -> 0x02 -> 0x04 -> 0x08 across 7 passes"                       // | || [A.1] PIN_10C   ||
 );                                                                                                                 // ==| || [A.1] PIN_10E   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Non-Destructive 4-Suite Self-Audit) | Z=0 NEVER_FAIL ]--------------+ || [A.2] AUDIT     ||
@@ -1088,9 +1315,9 @@ OMNI_NODISCARD static inline bool c_trit_driver_self_audit(void) OMNI_NOEXCEPT {
 // || | T4_COND A.3: +1=PROCEED (4 suites clear) | 0=AWAIT (hold) | -1=ROLLBACK (v==RBK) | NULL=HALT (sa false/HALT)    | || [A.3] T4_COND   ||
 // || | ---[ A.3.1: Compile-Time Sealed-Mask Tripwire & Live 4-Signal Quad Driver Gate ]------------------------------- | || [A.3.1] QUAD_GT ||
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3] WIRE_1    ||
-    (OMNI_TRIT_SEALED == OMNI_U_CONST(1)) && (OMNI_TRIT_MASK_ALL == OMNI_U_CONST(0x07)),                             // | || [A.3] WIRE_2    ||
+    (OMNI_TRIT_SEALED == OMNI_U_CONST(1)) && (OMNI_TRIT_MASK_ALL == OMNI_U_CONST(0x0F)),                             // | || [A.3] WIRE_2    ||
     c_trit_driver_sealed_wire,                                                                                       // | || [A.3] WIRE_3    ||
-    "Tripwire: Standalone C trit driver must verify Floor 2C 0x07 leaf mask & SEALED=1"                              // | || [A.3] WIRE_4    ||
+    "Tripwire: Standalone C trit driver must verify Floor 2C 0x0F leaf mask & SEALED=1"                              // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
 /** @brief Evaluate C trit verdict through 4-Signal Quad (+1, 0, -1, -2). */                                         // | || [A.3] DOC_TG    ||
 OMNI_NODISCARD static inline int c_trit_triad_gate(enum omnicode_c_trit_verdict v) OMNI_NOEXCEPT {                   // | || [A.3] FN_TG     ||
@@ -1103,7 +1330,7 @@ OMNI_NODISCARD static inline int c_trit_triad_gate(enum omnicode_c_trit_verdict 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR_MAP | Z=0 EMERGENCE ]-------------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Maps Floor 2C probe verdicts 1-layer-up to Floor 3 registers/ & publishes DAR_MAP 1..4 pointers.    | || [A.4] DOC_WHAT  ||
-// || | DOC: WHY  - Localizes Leaf 0..2 + Hub Flight Card, radix, SWAR, or wall regressions straight to error_codes.    | || [A.4] DOC_WHY   ||
+// || | DOC: WHY  - Localizes Leaf 0..3 + Hub Flight Card, radix, SWAR, mul or VX02 regressions straight to errors.     | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - Binds 4-Signal Quad (0xF6/0xF5/0xF4/0xF3) and 4 DAR_MAP entries covering A.1..A.4 cleanly.          | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (Floor 2C->3 clean) | 0=AWAIT (hold) | -1=ROLLBACK (0xF9) | NULL=HALT (0xF3 NULL lock)  | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: 4-Signal Quad Mapping (0xF6 CLEAR / 0xF5 CATCH / 0xF4 THROW / 0xF3 TRIPWIRE) ]--------------------- | || [A.4.1] SIGNALS ||
@@ -1116,14 +1343,14 @@ OMNI_NODISCARD static inline int c_trit_triad_gate(enum omnicode_c_trit_verdict 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes A.1..A.4 driver verification into a single VALID + SOUND Proof Sheet for Block 5.       | || [A.5] DOC_WHAT  ||
-// || | DOC: WHY  - Confirms static pins, Leaves 0..2 + Hub Flight Cards, canaries & DAR map converge before exit 0.    | || [A.5] DOC_WHY   ||
+// || | DOC: WHY  - Confirms static pins, Leaves 0..3 + Hub Flight Cards, canaries & DAR map converge before exit 0.    | || [A.5] DOC_WHY   ||
 // || | DOC: HOW  - Publishes live PROOF_SHEET verdict bound to C.3 PROOF_CARD and C.1 omni_c_trit_test_is_ready().     | || [A.5] DOC_HOW   ||
 // || | ---[ A.5.1: Valid + Sound Convergence Proof Sheet ]------------------------------------------------------------ | || [A.5.1] SHEET   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
 // || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 // ||   + - [ A.6: [WHY] Dual WHY & @audit_contract Handshake (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [A.6] WHY       ||
-// ||   : For Everyday Builders: Confirms standalone trit & Leaves 0..2 + Hub Flight Card checks pass across C and C++. : || [A.6] HUMAN     ||
+// ||   : For Everyday Builders: Confirms standalone trit & Leaves 0..3 + Hub Flight Card checks pass across C and C++. : || [A.6] HUMAN     ||
 // ||   : For Systems Programmers & Architects: External SOUND Floor 2C DAR cell locking 10 static pins, 1 tripwire,    : || [A.6] ENGINE    ||
 // ||   :   4-Signal Quad gating & DAR_MAP across all 6 strict C99..C23 & C++20..23 compiler tiers.                     : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_probe | domain=tests | subsystems=4 | archetype=c_test_driver                         : || [A.6] CONTRACT  ||
@@ -1141,24 +1368,24 @@ OMNI_NODISCARD static inline int c_trit_triad_gate(enum omnicode_c_trit_verdict 
 // +======================================================================================================================+===================+
 // || +---[ C.0: CLOSING INDEX (class=c_probe | role=test_driver | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------------+ || [C.0] INDEX     ||
 // || | - [class]   c_probe      : Standalone Floor 2C polyglot probe closing (PLAY->PROJECT->RECORD->COMMIT->WITNESS). | || [C.0] CLASS     ||
-// || | - [C.1]     [PLAY] [EXEC]: omni_c_trit_test_is_ready() & main() emitting TRACK0_C_TRIT_OK rev=5 mask=0x07.      | || [C.0] ITEM_1    ||
+// || | - [C.1]     [PLAY] [EXEC]: omni_c_trit_test_is_ready() & main() emitting TRACK0_C_TRIT_OK rev=5 mask=0x0F.      | || [C.0] ITEM_1    ||
 // || | - [C.2]     [PROJECT]    : 4 Safe-Stop T4 exits (Macro CPI- : Micro -SI) & Double/Triple-Rail reverse walk.     | || [C.0] ITEM_2    ||
 // || | - [C.3]     [RECORD]     : PROOF_CARD, OMNI_C_TRIT_DRIVER_ID & OMNI_C_TRIT_TEST_SEALED completion latch.        | || [C.0] ITEM_3    ||
 // || | - [C.4]     [COMMIT]     : Commit Gate Law (pass_on/rest; non-zero exit on fault) & @closing_contract.          | || [C.0] ITEM_4    ||
 // || | - [C.5]     [WITNESS]    : Dual-Audience WHY, 4 twin-rail witnesses & Nehemiah 1:7 Triadic 3rd Key.             | || [C.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Readiness Probe & Standalone Polyglot Entrypoint | Z=+1 EXECUTION ]----------------------+ || [C.1] EXEC      ||
-// || | DOC: WHAT - Exports omni_c_trit_test_is_ready() and main() gating all 4 suites + Leaves 0..2 & Hub readiness.   | || [C.1] DOC_WHAT  ||
+// || | DOC: WHAT - Exports omni_c_trit_test_is_ready() and main() gating all 4 suites + Leaves 0..3 & Hub readiness.   | || [C.1] DOC_WHAT  ||
 // || | DOC: WHY  - Gives CTest and tests/system/bedrock/trit.rs one deterministic PASS/FAIL stdout witness token.      | || [C.1] DOC_WHY   ||
 // || | DOC: HOW  - Calls c_trit_triad_gate(PROCEED) & readiness probe, returning 0 on +1:PROCEED else 1.               | || [C.1] DOC_HOW   ||
-/** @brief Live Block 5 probe proving Floor 2C 0x07 mask, SEALED=1, Hub & Leaves 0..2 are ready. */                  // | || [C.1] DOC_RDY   ||
+/** @brief Live Block 5 probe proving Floor 2C 0x0F mask, SEALED=1, Hub & Leaves 0..3 are ready. */                  // | || [C.1] DOC_RDY   ||
 OMNI_NODISCARD static inline bool omni_c_trit_test_is_ready(void) OMNI_NOEXCEPT {                                    // | || [C.1] FN_RDY    ||
   return (OMNI_TRIT_ACTIVE_MASK == OMNI_TRIT_MASK_ALL)                                                               // | || [C.1] RDY_1     ||
       && (OMNI_TRIT_SEALED == OMNI_U_CONST(1))                                                                       // | || [C.1] RDY_2     ||
       && omni_trit_types_is_ready() && omni_trit_codec_is_ready()                                                    // | || [C.1] RDY_3     ||
-      && omni_trit_arith_is_ready() && omni_trit_is_ready();                                                       // ==| || [C.1] RDY_4     ||
+      && omni_trit_arith_is_ready() && omni_trit_cube_is_ready() && omni_trit_is_ready();                          // ==| || [C.1] RDY_4     ||
 }                                                                                                                    // | || [C.1] END_RDY   ||
-/** @brief Execute standalone Floor 2C C/C++ trit probe across 6 staged passes & 4 DAR suites. */                    // | || [C.1] DOC_MAIN  ||
+/** @brief Execute standalone Floor 2C C/C++ trit probe across 7 staged passes & 4 DAR suites. */                    // | || [C.1] DOC_MAIN  ||
 int main(void) {                                                                                                     // | || [C.1] MAIN_FN   ||
   if ((c_trit_triad_gate(OMNI_CTRT_PROCEED) != (int)OMNI_CTRT_PROCEED)                                               // | || [C.1] GATE_CK1  ||
       || !omni_c_trit_test_is_ready()) {                                                                             // | || [C.1] GATE_CK2  ||
@@ -1179,11 +1406,11 @@ int main(void) {                                                                
 // || | DOC: WHAT - Projects all 4 safe-stop T4 outcomes and couples Macro CPI- clarity with Micro -SI driver control.  | || [C.2] DOC_WHAT  ||
 // || | DOC: WHY  - Ensures CTest distinguishes partial 0:AWAIT holds from -1:ROLLBACK failures or NULL:HALT aborts.    | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 documents Double-Rail CPI-<->-SI & Triple-Rail reverse walk.        | || [C.2] DOC_HOW   ||
-// || | - proceed_pos1  : +1:PROCEED  ( 6 staged passes 0x00..0x07, Leaves 0..2 + Hub Cards & 6 C/C++ probes exit 0 )   | || [C.2] POS_1     ||
-// || | - await_0       : 0:AWAIT     ( Partial stage {0x00, 0x01, 0x03} or fallback/narrowed policy holds calmly )     | || [C.2] POS_2     ||
+// || | - proceed_pos1  : +1:PROCEED  ( 7 staged passes 0x00..0x0F, Leaves 0..3 + Hub Cards & 6 C/C++ probes exit 0 )   | || [C.2] POS_1     ||
+// || | - await_0       : 0:AWAIT     ( Partial stage {0x00..0x07} or fallback/narrowed policy holds calmly )           | || [C.2] POS_2     ||
 // || | - rollback_neg1 : -1:ROLLBACK ( Any codec trap, SWAR/De Morgan mismatch, canary drift or bad mask exits 1 )     | || [C.2] POS_3     ||
 // || | - halt_null     : NULL:HALT   ( Static ABI pin, tripwire, or 11=NULL self-audit drift locks CTest exit non-0 )  | || [C.2] POS_4     ||
-// || | - double_rail   : Macro CPI- (+1:CLEAR..NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) across Leaves 0..2+Hub.| || [C.2] DBL_RL    ||
+// || | - double_rail   : Macro CPI- (+1:CLEAR..NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) across Leaves 0..3+Hub.| || [C.2] DBL_RL    ||
 // || | - triple_rail   : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler.         | || [C.2] TRP_RL    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Driver Identity & Completion Latch | Z=0 RECORD ]---------------------------------+ || [C.3] RECORD    ||
@@ -1197,7 +1424,7 @@ int main(void) {                                                                
 #define OMNI_C_TRIT_TEST_SEALED OMNI_U_CONST(1)                                                                      // | || [C.3] SEAL_FLAG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-// ||   : Commit Law: Exits 0 strictly on +1:PROCEED (0x07 sealed & 4 suites clear); exits 1 on -1:ROLLBACK/NULL:HALT.  : || [C.4] LAW_1     ||
+// ||   : Commit Law: Exits 0 strictly on +1:PROCEED (0x0F sealed & 4 suites clear); exits 1 on -1:ROLLBACK/NULL:HALT.  : || [C.4] LAW_1     ||
 // ||   : @closing_contract class=c_probe | archetype=c_test_driver | role=test_driver | seal_macro=true                : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ readiness_probe=true | module_id=true | guard_close=false | extern_c_close=false           : || [C.4] CONTRACT+ ||
 // ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                 : || [C.4] CONTR_3   ||
@@ -1205,9 +1432,9 @@ int main(void) {                                                                
 // ||   : @closing_contract+ third_key=true | zero_heap=true | omni_null=true | no_leak=true                            : || [C.4] CONTR_5   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
-// ||   : WHY Everyday Builders: Prints clear one-line confirmation once staged trit & Leaves 0..2 + Hub Cards pass.    : || [C.5] HUMAN     ||
+// ||   : WHY Everyday Builders: Prints clear one-line confirmation once staged trit & Leaves 0..3 + Hub Cards pass.    : || [C.5] HUMAN     ||
 // ||   : WHY Systems Programmers & Consumers: Returns exit 0 and TRACK0_C_TRIT_OK banner to CTest and Rust harnesses.  : || [C.5] ENGINE    ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 6 standards, 6 passes & Leaves 0..2 + Hub Cards clear.       : || [C.5] WIT_PRD   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 6 standards, 7 passes & Leaves 0..3 + Hub Cards clear.       : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; partial stage or fallback policy held calmly.            : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; codec, SWAR, wall, canary or mask fault exits 1 cleanly.    : || [C.5] WIT_RBK   ||
 // ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; static pin, tripwire, or 11=NULL self-audit breach aborted run.  : || [C.5] WIT_HLT   ||

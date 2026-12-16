@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -134,8 +134,14 @@ extern "C" {                                                                    
 #define OMNI_ARCH_ARM32 OMNI_U_CONST(5)                                                                              // | || [PIN] ARCH_A32  ||
 /** @brief Architecture identifier for 32-bit RISC-V RV32I/RV32E silicon targets (6). */                             // | || [O.3.1] DOC_A6  ||
 #define OMNI_ARCH_RISCV32 OMNI_U_CONST(6)                                                                            // | || [PIN] ARCH_RV32 ||
-/** @brief Unoverrideable upper inclusive bound for Floor 1 Leaf 0 architecture IDs (6). */                          // | || [O.3.1] DOC_AMX ||
+/** @brief Unoverrideable upper inclusive bound for Floor 1 Leaf 0 runtime architecture IDs (6). */                  // | || [O.3.1] DOC_AMX ||
 #define OMNI_ARCH_MAX OMNI_ARCH_RISCV32                                                                              // | || [PIN] ARCH<=6   ||
+/** @brief 16-bit x86 real-mode boot survival architecture ID (7; [BITS 16] floppy bridge). */                       // | || [O.3.1] DOC_A7  ||
+#define OMNI_ARCH_X86_16 OMNI_U_CONST(7)                                                                             // | || [PIN] ARCH_X16  ||
+/** @brief Inclusive upper bound spanning runtime ISAs (0..6) plus 16-bit boot survival (7). */                      // | || [O.3.1] DOC_BMX ||
+#define OMNI_ARCH_BOOT_MAX OMNI_ARCH_X86_16                                                                          // | || [PIN] BARCH<=7  ||
+/** @brief Real-mode 16-bit boot-sector pointer width constant for Stage-0 floppy bridge (16b). */                   // | || [O.3.1] DOC_B16 ||
+#define OMNI_TARGET_BOOT_PTR16 OMNI_U_CONST(16)                                                                      // | || [PIN] BOOT_16B  ||
 #if defined(__riscv_32e)                                                                                             // | || [O.3.1] IF_R32E ||
 /** @brief Compile-time flag (1/0) marking RISC-V RV32E 16-register embedded sub-tier. */                            // | || [O.3.1] DOC_RE1 ||
 #define OMNI_TARGET_IS_RV32E OMNI_U_CONST(1)                                                                         // | || [PIN] RV32E_1   ||
@@ -264,26 +270,107 @@ extern "C" {                                                                    
 #define OMNI_PTR_BITS OMNI_U_CONST(64)                                                                               // | || [PIN] PTR_64D   ||
 #endif                                                                                                               // | || [O.3.1] END_PTD ||
 #endif /* OMNI_PTR_BITS */                                                                                           // | || [O.3.1] END_PTR ||
-#ifndef OMNI_ENDIAN_LITTLE                                                                                           // | || [O.3.1] IF_END1 ||
-#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__)                                                         // | || [O.3.1] HAS_BE  ||
-#if (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)                                                                         // | || [O.3.1] IF_BE   ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3.1] DOC_E0A ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] ENDIAN_BE ||
-#endif                                                                                                               // | || [O.3.1] END_BE  ||
-#endif                                                                                                               // | || [O.3.1] END_BO  ||
-#endif /* OMNI_ENDIAN_LITTLE */                                                                                      // | || [O.3.1] END_EN1 ||
-#ifndef OMNI_ENDIAN_LITTLE                                                                                           // | || [O.3.1] IF_END2 ||
-#if defined(__BIG_ENDIAN__) || defined(__ARMEB__) || defined(__THUMBEB__)                                            // | || [O.3.1] IF_BE2  ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3.1] DOC_E0B ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_BE2   ||
-#elif defined(__AARCH64EB__)                                                                                         // | || [O.3.1] IF_BE3  ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3.1] DOC_E0C ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [PIN] END_BE3   ||
-#else                                                                                                                // | || [O.3.1] EL_LE   ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3.1] DOC_E1  ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [PIN] ENDIAN_LE ||
-#endif                                                                                                               // | || [O.3.1] END_B23 ||
-#endif /* OMNI_ENDIAN_LITTLE */                                                                                      // | || [O.3.1] END_END ||
+/** @brief Canonical 32-bit virtual-address width rung (x86_32 / ARM32 / RV32 Sv32). */                              // | || [O.3.1] DOC_V32 ||
+#define OMNI_TARGET_VA_BITS_32 OMNI_U_CONST(32)                                                                      // | || [PIN] VA_32     ||
+/** @brief Canonical 39-bit virtual-address width rung (RISC-V Sv39 / AArch64 3-level). */                           // | || [O.3.1] DOC_V39 ||
+#define OMNI_TARGET_VA_BITS_39 OMNI_U_CONST(39)                                                                      // | || [PIN] VA_39     ||
+/** @brief Canonical 48-bit virtual-address width rung (x86_64 4-level / AArch64 / RV64 Sv48). */                    // | || [O.3.1] DOC_V48 ||
+#define OMNI_TARGET_VA_BITS_48 OMNI_U_CONST(48)                                                                      // | || [PIN] VA_48     ||
+/** @brief Canonical 57-bit virtual-address width rung (x86_64 LA57 / RV64 Sv57). */                                 // | || [O.3.1] DOC_V57 ||
+#define OMNI_TARGET_VA_BITS_57 OMNI_U_CONST(57)                                                                      // | || [PIN] VA_57     ||
+/** @brief Internal helper matching lower VA rungs {32, 39}. */                                                      // | || [O.3.1] DOC_VLO ||
+#define OMNI_TARGET_IS_VA_LO(b) (((b) == OMNI_TARGET_VA_BITS_32) || ((b) == OMNI_TARGET_VA_BITS_39))                 // | || [PIN] VA_LO     ||
+/** @brief Internal helper matching upper VA rungs {48, 57}. */                                                      // | || [O.3.1] DOC_VHI ||
+#define OMNI_TARGET_IS_VA_HI(b) (((b) == OMNI_TARGET_VA_BITS_48) || ((b) == OMNI_TARGET_VA_BITS_57))                 // | || [PIN] VA_HI     ||
+/** @brief Compile-time predicate matching canonical VA width rungs {32, 39, 48, 57}. */                             // | || [O.3.1] DOC_VRG ||
+#define OMNI_TARGET_IS_VA_RUNG(b) (OMNI_TARGET_IS_VA_LO(b) || OMNI_TARGET_IS_VA_HI(b))                               // | || [PIN] VA_RUNG   ||
+/** @brief Canonical 32-bit physical-address width rung (non-PAE 32-bit targets). */                                 // | || [O.3.1] DOC_PA3 ||
+#define OMNI_TARGET_PA_BITS_32 OMNI_U_CONST(32)                                                                      // | || [PIN] PA_32     ||
+/** @brief Canonical 48-bit physical-address width rung (standard x86_64 / ARMv8.0). */                              // | || [O.3.1] DOC_PA4 ||
+#define OMNI_TARGET_PA_BITS_48 OMNI_U_CONST(48)                                                                      // | || [PIN] PA_48     ||
+/** @brief Canonical 52-bit physical-address width rung (x86_64 LA57 / ARMv8.2 LPA). */                              // | || [O.3.1] DOC_PA5 ||
+#define OMNI_TARGET_PA_BITS_52 OMNI_U_CONST(52)                                                                      // | || [PIN] PA_52     ||
+/** @brief Canonical 56-bit physical-address width rung (RISC-V Sv39/Sv48/Sv57 PPN). */                              // | || [O.3.1] DOC_PA6 ||
+#define OMNI_TARGET_PA_BITS_56 OMNI_U_CONST(56)                                                                      // | || [PIN] PA_56     ||
+#ifndef OMNI_HOST_VA_BITS                                                                                            // | || [O.3.1] IF_HVA  ||
+#if (OMNI_PTR_BITS == OMNI_TARGET_PTR_ABS_MIN)                                                                       // | || [O.3.1] HVA_32  ||
+/** @brief Compile-time default host virtual-address width (32-bit target = 32 bits). */                             // | || [O.3.1] DOC_HV3 ||
+#define OMNI_HOST_VA_BITS OMNI_TARGET_VA_BITS_32                                                                     // | || [PIN] HVA_32    ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_RISCV64)                                                                            // | || [O.3.1] HVA_RV  ||
+/** @brief Compile-time default host virtual-address width (RISC-V RV64 Sv39 = 39 bits). */                          // | || [O.3.1] DOC_HVR ||
+#define OMNI_HOST_VA_BITS OMNI_TARGET_VA_BITS_39                                                                     // | || [PIN] HVA_39    ||
+#elif defined(OMNI_TARGET_LA57)                                                                                      // | || [O.3.1] HVA_57  ||
+/** @brief Compile-time default host virtual-address width (x86_64 LA57 = 57 bits). */                               // | || [O.3.1] DOC_HV5 ||
+#define OMNI_HOST_VA_BITS OMNI_TARGET_VA_BITS_57                                                                     // | || [PIN] HVA_57    ||
+#else                                                                                                                // | || [O.3.1] HVA_EL  ||
+/** @brief Compile-time default host virtual-address width (x86_64/AArch64 4-level = 48 bits). */                    // | || [O.3.1] DOC_HV4 ||
+#define OMNI_HOST_VA_BITS OMNI_TARGET_VA_BITS_48                                                                     // | || [PIN] HVA_48    ||
+#endif                                                                                                               // | || [O.3.1] EN_HVA  ||
+#endif /* OMNI_HOST_VA_BITS */                                                                                       // | || [O.3.1] FN_HVA  ||
+#ifndef OMNI_HOST_PA_BITS                                                                                            // | || [O.3.1] IF_HPA  ||
+#if (OMNI_PTR_BITS == OMNI_TARGET_PTR_ABS_MIN)                                                                       // | || [O.3.1] HPA_32  ||
+/** @brief Compile-time default host physical-address width (32-bit target = 32 bits). */                            // | || [O.3.1] DOC_HP3 ||
+#define OMNI_HOST_PA_BITS OMNI_TARGET_PA_BITS_32                                                                     // | || [PIN] HPA_32    ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_RISCV64)                                                                            // | || [O.3.1] HPA_RV  ||
+/** @brief Compile-time default host physical-address width (RISC-V Sv39/Sv48 = 56 bits). */                         // | || [O.3.1] DOC_HPR ||
+#define OMNI_HOST_PA_BITS OMNI_TARGET_PA_BITS_56                                                                     // | || [PIN] HPA_56    ||
+#elif defined(OMNI_TARGET_LA57)                                                                                      // | || [O.3.1] HPA_52  ||
+/** @brief Compile-time default host physical-address width (LA57/LPA = 52 bits). */                                 // | || [O.3.1] DOC_HP5 ||
+#define OMNI_HOST_PA_BITS OMNI_TARGET_PA_BITS_52                                                                     // | || [PIN] HPA_52    ||
+#else                                                                                                                // | || [O.3.1] HPA_EL  ||
+/** @brief Compile-time default host physical-address width (x86_64/AArch64 = 48 bits). */                           // | || [O.3.1] DOC_HP4 ||
+#define OMNI_HOST_PA_BITS OMNI_TARGET_PA_BITS_48                                                                     // | || [PIN] HPA_48    ||
+#endif                                                                                                               // | || [O.3.1] EN_HPA  ||
+#endif /* OMNI_HOST_PA_BITS */                                                                                       // | || [O.3.1] FN_HPA  ||
+/** @brief Calling-convention ID: unrecognized / freestanding custom ABI (0). */                                     // | || [O.3.1] DOC_CC0 ||
+#define OMNI_CALLCONV_UNKNOWN OMNI_U_CONST(0)                                                                        // | || [PIN] CC_UNK    ||
+/** @brief Calling-convention ID: System V AMD64 ABI (Linux/BSD/macOS/bare-metal x86_64, 1). */                      // | || [O.3.1] DOC_CC1 ||
+#define OMNI_CALLCONV_SYSV_AMD64 OMNI_U_CONST(1)                                                                     // | || [PIN] CC_SYSV   ||
+/** @brief Calling-convention ID: Microsoft x64 / UEFI EFIAPI calling convention (2). */                             // | || [O.3.1] DOC_CC2 ||
+#define OMNI_CALLCONV_MS_EFIAPI OMNI_U_CONST(2)                                                                      // | || [PIN] CC_MSEFI  ||
+/** @brief Calling-convention ID: ARM 64-bit AAPCS64 calling convention (3). */                                      // | || [O.3.1] DOC_CC3 ||
+#define OMNI_CALLCONV_AAPCS64 OMNI_U_CONST(3)                                                                        // | || [PIN] CC_AAP64  ||
+/** @brief Calling-convention ID: RISC-V 64-bit LP64 / LP64D calling convention (4). */                              // | || [O.3.1] DOC_CC4 ||
+#define OMNI_CALLCONV_RISCV_LP64 OMNI_U_CONST(4)                                                                     // | || [PIN] CC_RV64   ||
+/** @brief Calling-convention ID: 32-bit x86 cdecl / System V i386 calling convention (5). */                        // | || [O.3.1] DOC_CC5 ||
+#define OMNI_CALLCONV_X86_CDECL OMNI_U_CONST(5)                                                                      // | || [PIN] CC_X86    ||
+/** @brief Calling-convention ID: 32-bit ARM AAPCS / EABI calling convention (6). */                                 // | || [O.3.1] DOC_CC6 ||
+#define OMNI_CALLCONV_AAPCS32 OMNI_U_CONST(6)                                                                        // | || [PIN] CC_AAP32  ||
+/** @brief Calling-convention ID: 32-bit RISC-V ILP32 / ILP32E calling convention (7). */                            // | || [O.3.1] DOC_CC7 ||
+#define OMNI_CALLCONV_RISCV_ILP32 OMNI_U_CONST(7)                                                                    // | || [PIN] CC_RV32   ||
+/** @brief Inclusive upper bound for canonical Floor 1 calling-convention IDs (7). */                                // | || [O.3.1] DOC_CCM ||
+#define OMNI_CALLCONV_MAX OMNI_CALLCONV_RISCV_ILP32                                                                  // | || [PIN] CC<=7     ||
+#ifndef OMNI_HOST_CALLCONV                                                                                           // | || [O.3.1] IF_HCC  ||
+#if (OMNI_ARCH_ID == OMNI_ARCH_X86_64) && (OMNI_PLAT_ID == OMNI_PLAT_WINDOWS)                                        // | || [O.3.1] HCC_WIN ||
+/** @brief Active compile-time host calling convention (Microsoft x64 = 2). */                                       // | || [O.3.1] DOC_HMW ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_MS_EFIAPI                                                                   // | || [PIN] HCC_MSWIN ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_X86_64) && (OMNI_PLAT_ID == OMNI_PLAT_UEFI)                                         // | || [O.3.1] HCC_EFI ||
+/** @brief Active compile-time host calling convention (UEFI EFIAPI = 2). */                                         // | || [O.3.1] DOC_HME ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_MS_EFIAPI                                                                   // | || [PIN] HCC_MSEFI ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_X86_64)                                                                             // | || [O.3.1] HCC_SV  ||
+/** @brief Active compile-time host calling convention (System V AMD64 ABI = 1). */                                  // | || [O.3.1] DOC_HS  ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_SYSV_AMD64                                                                  // | || [PIN] HCC_SYSV  ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_AARCH64)                                                                            // | || [O.3.1] HCC_A6  ||
+/** @brief Active compile-time host calling convention (ARM64 AAPCS64 = 3). */                                       // | || [O.3.1] DOC_HA6 ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_AAPCS64                                                                     // | || [PIN] HCC_AAP64 ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_RISCV64)                                                                            // | || [O.3.1] HCC_R6  ||
+/** @brief Active compile-time host calling convention (RISC-V LP64 = 4). */                                         // | || [O.3.1] DOC_HR6 ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_RISCV_LP64                                                                  // | || [PIN] HCC_RV64  ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_X86_32)                                                                             // | || [O.3.1] HCC_X3  ||
+/** @brief Active compile-time host calling convention (x86 32-bit cdecl = 5). */                                    // | || [O.3.1] DOC_HX3 ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_X86_CDECL                                                                   // | || [PIN] HCC_X32   ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_ARM32)                                                                              // | || [O.3.1] HCC_A3  ||
+/** @brief Active compile-time host calling convention (ARM32 AAPCS = 6). */                                         // | || [O.3.1] DOC_HA3 ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_AAPCS32                                                                     // | || [PIN] HCC_AAP32 ||
+#elif (OMNI_ARCH_ID == OMNI_ARCH_RISCV32)                                                                            // | || [O.3.1] HCC_R3  ||
+/** @brief Active compile-time host calling convention (RISC-V ILP32 = 7). */                                        // | || [O.3.1] DOC_HR3 ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_RISCV_ILP32                                                                 // | || [PIN] HCC_RV32  ||
+#else                                                                                                                // | || [O.3.1] HCC_EL  ||
+/** @brief Active compile-time host calling convention (unknown = 0). */                                             // | || [O.3.1] DOC_HU  ||
+#define OMNI_HOST_CALLCONV OMNI_CALLCONV_UNKNOWN                                                                     // | || [PIN] HCC_UNK   ||
+#endif                                                                                                               // | || [O.3.1] EN_HCC  ||
+#endif /* OMNI_HOST_CALLCONV */                                                                                      // | || [O.3.1] FN_HCC  ||
+/* OMNI_ENDIAN_LITTLE / OMNI_ENDIAN_BIG are canonically owned by Floor 0 prelude/dialect.h. */                       // | || [O.3.1] END_FL0 ||
 #ifndef OMNI_ISA_HAS_AVX2                                                                                            // | || [O.3.1] IF_AVX2 ||
 #if defined(__AVX2__)                                                                                                // | || [O.3.1] HAS_AX2 ||
 /** @brief Compile-time flag (1/0) indicating AVX2 256-bit SIMD instruction availability. */                         // | || [O.3.1] DOC_AX1 ||
@@ -311,6 +398,87 @@ extern "C" {                                                                    
 #define OMNI_ISA_HAS_SHA OMNI_U_CONST(0)                                                                             // | || [PIN] SHA_0     ||
 #endif                                                                                                               // | || [O.3.1] END_SHA ||
 #endif /* OMNI_ISA_HAS_SHA */                                                                                        // | || [O.3.1] FIN_SHA ||
+#ifndef OMNI_ISA_HAS_AVX512F                                                                                         // | || [O.3.1] IF_A512 ||
+#if defined(__AVX512F__)                                                                                             // | || [O.3.1] HS_A512 ||
+/** @brief Compile-time flag (1/0) indicating AVX-512F 512-bit SIMD availability. */                                 // | || [O.3.1] DC_5121 ||
+#define OMNI_ISA_HAS_AVX512F OMNI_U_CONST(1)                                                                         // | || [PIN] A512_1    ||
+#else                                                                                                                // | || [O.3.1] EL_A512 ||
+/** @brief Compile-time flag (1/0) indicating AVX-512F 512-bit SIMD availability. */                                 // | || [O.3.1] DC_5120 ||
+#define OMNI_ISA_HAS_AVX512F OMNI_U_CONST(0)                                                                         // | || [PIN] A512_0    ||
+#endif                                                                                                               // | || [O.3.1] EN_A512 ||
+#endif /* OMNI_ISA_HAS_AVX512F */                                                                                    // | || [O.3.1] FN_A512 ||
+#ifndef OMNI_ISA_HAS_FMA                                                                                             // | || [O.3.1] IF_FMA  ||
+#if defined(__FMA__) || defined(__ARM_FEATURE_FMA)                                                                   // | || [O.3.1] HS_FMA  ||
+/** @brief Compile-time flag (1/0) indicating hardware fused multiply-add availability. */                           // | || [O.3.1] DC_FMA1 ||
+#define OMNI_ISA_HAS_FMA OMNI_U_CONST(1)                                                                             // | || [PIN] FMA_1     ||
+#else                                                                                                                // | || [O.3.1] EL_FMA  ||
+/** @brief Compile-time flag (1/0) indicating hardware fused multiply-add availability. */                           // | || [O.3.1] DC_FMA0 ||
+#define OMNI_ISA_HAS_FMA OMNI_U_CONST(0)                                                                             // | || [PIN] FMA_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_FMA  ||
+#endif /* OMNI_ISA_HAS_FMA */                                                                                        // | || [O.3.1] FN_FMA  ||
+#ifndef OMNI_ISA_HAS_SCALABLE                                                                                        // | || [O.3.1] IF_SCL  ||
+#if defined(__ARM_FEATURE_SVE) || defined(__riscv_vector)                                                            // | || [O.3.1] HS_SCL  ||
+/** @brief Compile-time flag (1/0) indicating scalable vector ISA (ARM SVE / RISC-V RVV). */                         // | || [O.3.1] DC_SCL1 ||
+#define OMNI_ISA_HAS_SCALABLE OMNI_U_CONST(1)                                                                        // | || [PIN] SCL_1     ||
+#else                                                                                                                // | || [O.3.1] EL_SCL  ||
+/** @brief Compile-time flag (1/0) indicating scalable vector ISA (ARM SVE / RISC-V RVV). */                         // | || [O.3.1] DC_SCL0 ||
+#define OMNI_ISA_HAS_SCALABLE OMNI_U_CONST(0)                                                                        // | || [PIN] SCL_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_SCL  ||
+#endif /* OMNI_ISA_HAS_SCALABLE */                                                                                   // | || [O.3.1] FN_SCL  ||
+#ifndef OMNI_ISA_HAS_CRC32                                                                                           // | || [O.3.1] IF_CRC  ||
+#if defined(__SSE4_2__) || defined(__ARM_FEATURE_CRC32)                                                              // | || [O.3.1] HS_CRC  ||
+/** @brief Compile-time flag (1/0) indicating hardware CRC32 / SSE4.2 availability. */                               // | || [O.3.1] DC_CRC1 ||
+#define OMNI_ISA_HAS_CRC32 OMNI_U_CONST(1)                                                                           // | || [PIN] CRC_1     ||
+#else                                                                                                                // | || [O.3.1] EL_CRC  ||
+/** @brief Compile-time flag (1/0) indicating hardware CRC32 / SSE4.2 availability. */                               // | || [O.3.1] DC_CRC0 ||
+#define OMNI_ISA_HAS_CRC32 OMNI_U_CONST(0)                                                                           // | || [PIN] CRC_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_CRC  ||
+#endif /* OMNI_ISA_HAS_CRC32 */                                                                                      // | || [O.3.1] FN_CRC  ||
+#ifndef OMNI_ISA_HAS_POPCNT                                                                                          // | || [O.3.1] IF_POP  ||
+#if defined(__POPCNT__)                                                                                              // | || [O.3.1] HS_POP  ||
+/** @brief Compile-time flag (1/0) indicating hardware POPCNT instruction availability. */                           // | || [O.3.1] DC_POP1 ||
+#define OMNI_ISA_HAS_POPCNT OMNI_U_CONST(1)                                                                          // | || [PIN] POP_1     ||
+#else                                                                                                                // | || [O.3.1] EL_POP  ||
+/** @brief Compile-time flag (1/0) indicating hardware POPCNT instruction availability. */                           // | || [O.3.1] DC_POP0 ||
+#define OMNI_ISA_HAS_POPCNT OMNI_U_CONST(0)                                                                          // | || [PIN] POP_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_POP  ||
+#endif /* OMNI_ISA_HAS_POPCNT */                                                                                     // | || [O.3.1] FN_POP  ||
+#ifndef OMNI_ISA_HAS_BMI1                                                                                            // | || [O.3.1] IF_BM1  ||
+#if defined(__BMI__)                                                                                                 // | || [O.3.1] HS_BM1  ||
+/** @brief Compile-time flag (1/0) indicating x86 BMI1 bit-manipulation availability. */                             // | || [O.3.1] DC_BM11 ||
+#define OMNI_ISA_HAS_BMI1 OMNI_U_CONST(1)                                                                            // | || [PIN] BM1_1     ||
+#else                                                                                                                // | || [O.3.1] EL_BM1  ||
+/** @brief Compile-time flag (1/0) indicating x86 BMI1 bit-manipulation availability. */                             // | || [O.3.1] DC_BM10 ||
+#define OMNI_ISA_HAS_BMI1 OMNI_U_CONST(0)                                                                            // | || [PIN] BM1_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_BM1  ||
+#endif /* OMNI_ISA_HAS_BMI1 */                                                                                       // | || [O.3.1] FN_BM1  ||
+#ifndef OMNI_ISA_HAS_BMI2                                                                                            // | || [O.3.1] IF_BM2  ||
+#if defined(__BMI2__)                                                                                                // | || [O.3.1] HS_BM2  ||
+/** @brief Compile-time flag (1/0) indicating x86 BMI2 bit-manipulation availability. */                             // | || [O.3.1] DC_BM21 ||
+#define OMNI_ISA_HAS_BMI2 OMNI_U_CONST(1)                                                                            // | || [PIN] BM2_1     ||
+#else                                                                                                                // | || [O.3.1] EL_BM2  ||
+/** @brief Compile-time flag (1/0) indicating x86 BMI2 bit-manipulation availability. */                             // | || [O.3.1] DC_BM20 ||
+#define OMNI_ISA_HAS_BMI2 OMNI_U_CONST(0)                                                                            // | || [PIN] BM2_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_BM2  ||
+#endif /* OMNI_ISA_HAS_BMI2 */                                                                                       // | || [O.3.1] FN_BM2  ||
+#ifndef OMNI_ISA_HAS_CLMUL                                                                                           // | || [O.3.1] IF_CLM  ||
+#if defined(__PCLMUL__) || defined(__ARM_FEATURE_CRYPTO)                                                             // | || [O.3.1] HS_CLM  ||
+/** @brief Compile-time flag (1/0) indicating carry-less multiply (PCLMUL/PMULL) availability. */                    // | || [O.3.1] DC_CLM1 ||
+#define OMNI_ISA_HAS_CLMUL OMNI_U_CONST(1)                                                                           // | || [PIN] CLM_1     ||
+#else                                                                                                                // | || [O.3.1] EL_CLM  ||
+/** @brief Compile-time flag (1/0) indicating carry-less multiply (PCLMUL/PMULL) availability. */                    // | || [O.3.1] DC_CLM0 ||
+#define OMNI_ISA_HAS_CLMUL OMNI_U_CONST(0)                                                                           // | || [PIN] CLM_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_CLM  ||
+#endif /* OMNI_ISA_HAS_CLMUL */                                                                                      // | || [O.3.1] FN_CLM  ||
+#ifndef OMNI_ISA_HAS_DOTPROD                                                                                         // | || [O.3.1] IF_DOT  ||
+#if defined(__ARM_FEATURE_DOTPROD)                                                                                   // | || [O.3.1] HS_DOT  ||
+/** @brief Compile-time flag (1/0) indicating SIMD dot-product instruction availability. */                          // | || [O.3.1] DC_DOT1 ||
+#define OMNI_ISA_HAS_DOTPROD OMNI_U_CONST(1)                                                                         // | || [PIN] DOT_1     ||
+#else                                                                                                                // | || [O.3.1] EL_DOT  ||
+/** @brief Compile-time flag (1/0) indicating SIMD dot-product instruction availability. */                          // | || [O.3.1] DC_DOT0 ||
+#define OMNI_ISA_HAS_DOTPROD OMNI_U_CONST(0)                                                                         // | || [PIN] DOT_0     ||
+#endif                                                                                                               // | || [O.3.1] EN_DOT  ||
+#endif /* OMNI_ISA_HAS_DOTPROD */                                                                                    // | || [O.3.1] FN_DOT  ||
 /** @brief Packed ISA capability bitmask: zero optional SIMD/crypto extensions (0x00). */                            // | || [O.3.1] DOC_CN0 ||
 #define OMNI_ISA_CAP_NONE OMNI_U_CONST(0)                                                                            // | || [PIN] CAP_NONE  ||
 /** @brief Packed ISA capability bit 0: AVX2 256-bit SIMD availability (0x01). */                                    // | || [O.3.1] DOC_CAX ||
@@ -325,6 +493,42 @@ extern "C" {                                                                    
 #define OMNI_ISA_CAP_CRYPTO (((OMNI_ISA_HAS_AES) << 1) | ((OMNI_ISA_HAS_SHA) << 2))                                  // | || [PIN] CAP_CRYPT ||
 /** @brief Packed active ISA capability mask (AVX2 | AES | SHA) bounded inside [0x00..0x07]. */                      // | || [O.3.1] DOC_CMK ||
 #define OMNI_ISA_CAP_MASK ((OMNI_ISA_HAS_AVX2) | OMNI_ISA_CAP_CRYPTO)                                                // | || [PIN] CAP_MASK  ||
+/** @brief Extended 12-bit ISA cap bit 3: AVX-512F availability (0x0008). */                                         // | || [O.3.1] DC_EX3  ||
+#define OMNI_ISA_EXT_CAP_AVX512F OMNI_U_CONST(0x0008)                                                                // | || [PIN] EX_A512   ||
+/** @brief Extended 12-bit ISA cap bit 4: FMA availability (0x0010). */                                              // | || [O.3.1] DC_EX4  ||
+#define OMNI_ISA_EXT_CAP_FMA OMNI_U_CONST(0x0010)                                                                    // | || [PIN] EX_FMA    ||
+/** @brief Extended 12-bit ISA cap bit 5: ARM SVE / RISC-V RVV availability (0x0020). */                             // | || [O.3.1] DC_EX5  ||
+#define OMNI_ISA_EXT_CAP_SCALABLE OMNI_U_CONST(0x0020)                                                               // | || [PIN] EX_SCL    ||
+/** @brief Extended 12-bit ISA cap bit 6: CRC32 / SSE4.2 availability (0x0040). */                                   // | || [O.3.1] DC_EX6  ||
+#define OMNI_ISA_EXT_CAP_CRC32 OMNI_U_CONST(0x0040)                                                                  // | || [PIN] EX_CRC    ||
+/** @brief Extended 12-bit ISA cap bit 7: POPCNT availability (0x0080). */                                           // | || [O.3.1] DC_EX7  ||
+#define OMNI_ISA_EXT_CAP_POPCNT OMNI_U_CONST(0x0080)                                                                 // | || [PIN] EX_POP    ||
+/** @brief Extended 12-bit ISA cap bit 8: BMI1 availability (0x0100). */                                             // | || [O.3.1] DC_EX8  ||
+#define OMNI_ISA_EXT_CAP_BMI1 OMNI_U_CONST(0x0100)                                                                   // | || [PIN] EX_BM1    ||
+/** @brief Extended 12-bit ISA cap bit 9: BMI2 availability (0x0200). */                                             // | || [O.3.1] DC_EX9  ||
+#define OMNI_ISA_EXT_CAP_BMI2 OMNI_U_CONST(0x0200)                                                                   // | || [PIN] EX_BM2    ||
+/** @brief Extended 12-bit ISA cap bit 10: PCLMUL/PMULL availability (0x0400). */                                    // | || [O.3.1] DC_EX10 ||
+#define OMNI_ISA_EXT_CAP_CLMUL OMNI_U_CONST(0x0400)                                                                  // | || [PIN] EX_CLM    ||
+/** @brief Extended 12-bit ISA cap bit 11: SIMD DOTPROD availability (0x0800). */                                    // | || [O.3.1] DC_EX11 ||
+#define OMNI_ISA_EXT_CAP_DOTPROD OMNI_U_CONST(0x0800)                                                                // | || [PIN] EX_DOT    ||
+/** @brief Full 12-bit extended ISA capability mask ceiling (0x0FFF; low 3b == CAP_ALL). */                          // | || [O.3.1] DC_EXAL ||
+#define OMNI_ISA_EXT_CAP_ALL OMNI_U_CONST(0x0FFF)                                                                    // | || [PIN] EX_ALL    ||
+/** @brief Internal packed extended SIMD bits 3..4 (AVX512F | FMA). */                                               // | || [O.3.1] DC_EXS1 ||
+#define OMNI_ISA_EXT_S2 (((OMNI_ISA_HAS_AVX512F) << 3) | ((OMNI_ISA_HAS_FMA) << 4))                                  // | || [PIN] EX_S2     ||
+/** @brief Internal packed extended SIMD bits 3..5 (AVX512F | FMA | SCALABLE). */                                    // | || [O.3.1] DC_EXS  ||
+#define OMNI_ISA_EXT_S3 (OMNI_ISA_EXT_S2 | ((OMNI_ISA_HAS_SCALABLE) << 5))                                           // | || [PIN] EX_S3     ||
+/** @brief Internal packed extended ALU bits 6..7 (CRC32 | POPCNT). */                                               // | || [O.3.1] DC_EXA1 ||
+#define OMNI_ISA_EXT_A2 (((OMNI_ISA_HAS_CRC32) << 6) | ((OMNI_ISA_HAS_POPCNT) << 7))                                 // | || [PIN] EX_A2     ||
+/** @brief Internal packed extended ALU bits 6..8 (CRC32 | POPCNT | BMI1). */                                        // | || [O.3.1] DC_EXA  ||
+#define OMNI_ISA_EXT_A3 (OMNI_ISA_EXT_A2 | ((OMNI_ISA_HAS_BMI1) << 8))                                               // | || [PIN] EX_A3     ||
+/** @brief Internal packed extended ALU bits 9..10 (BMI2 | CLMUL). */                                                // | || [O.3.1] DC_EXB1 ||
+#define OMNI_ISA_EXT_B2 (((OMNI_ISA_HAS_BMI2) << 9) | ((OMNI_ISA_HAS_CLMUL) << 10))                                  // | || [PIN] EX_B2     ||
+/** @brief Internal packed extended ALU/SIMD bits 9..11 (BMI2 | CLMUL | DOTPROD). */                                 // | || [O.3.1] DC_EXB  ||
+#define OMNI_ISA_EXT_B3 (OMNI_ISA_EXT_B2 | ((OMNI_ISA_HAS_DOTPROD) << 11))                                           // | || [PIN] EX_B3     ||
+/** @brief Internal lower 9 bits of extended ISA capability mask (0..8). */                                          // | || [O.3.1] DC_EXL  ||
+#define OMNI_ISA_EXT_LO (OMNI_ISA_CAP_MASK | OMNI_ISA_EXT_S3 | OMNI_ISA_EXT_A3)                                      // | || [PIN] EX_LO     ||
+/** @brief Packed 12-bit active compile-time ISA capability mask [0x0000..0x0FFF]. */                                // | || [O.3.1] DC_EXMK ||
+#define OMNI_ISA_EXT_CAP_MASK (OMNI_ISA_EXT_LO | OMNI_ISA_EXT_B3)                                                    // | || [PIN] EX_MASK   ||
 /** @brief Exact stack-only byte footprint of omnicode_target_cfg_t (8 bytes, 0 padding). */                         // | || [O.3.1] DOC_CFB ||
 #define OMNI_TARGET_CFG_BYTES OMNI_U_CONST(8)                                                                        // | || [PIN] CFG_8B    ||
 /** @brief Exact stack-only byte footprint of omnicode_target_flight_card_t (20 bytes, 0 pad). */                    // | || [O.3.1] DOC_FCB ||
@@ -344,6 +548,7 @@ enum omnicode_chassis_target_axioms {                                           
   OMNI_TARGET_AXIOM_PTR_MAX = 64,      /**< Maximum Floor 1 pointer bit rung (64 bits). */                           // | || [O.3.2] AX_P64  ||
   OMNI_TARGET_AXIOM_CAP_ALL = 7,       /**< Full ISA cap bitmask ceiling (AVX2|AES|SHA = 7). */                      // | || [O.3.2] AX_CAP7 ||
   OMNI_TARGET_AXIOM_CAP_BITS = 3,      /**< Bit-width of Floor 1 ISA capability mask (3 bits). */                    // | || [O.3.2] AX_CAPB ||
+  OMNI_TARGET_AXIOM_EXT_CAP_BITS = 12, /**< Bit-width of extended ISA capability mask (12 bits). */                  // | || [O.3.2] AX_EXCB ||
   OMNI_TARGET_AXIOM_CFG_BYTES = 8,     /**< Stack-only target cfg POD byte size (8B, 0 pad). */                      // | || [O.3.2] AX_CFG8 ||
   OMNI_TARGET_AXIOM_FC_BYTES = 20,     /**< Stack-only target Flight Card byte size (20B, 0 pad). */                 // | || [O.3.2] AX_FC20 ||
   OMNI_TARGET_AXIOM_BATON_BIT = 1,     /**< Floor 1 Leaf 0 DAG baton bit (0x01 = TARGET). */                         // | || [O.3.2] AX_BTN1 ||
@@ -371,6 +576,12 @@ enum omnicode_chassis_target_axioms {                                           
 #define OMNI_TARGET_BAD_BOOL2 ((uint8_t)OMNI_U_CONST(2))                                                             // | || [PIN] BAD_BL2   ||
 /** @brief Canonical out-of-corridor ISA capability mask probe constant (0x08 > 0x07). */                            // | || [O.3.2] DOC_BC8 ||
 #define OMNI_TARGET_BAD_CAP8 ((uint8_t)OMNI_U_CONST(8))                                                              // | || [PIN] BAD_CAP8  ||
+/** @brief Canonical out-of-corridor extended ISA cap mask probe constant (0x1000 > 0x0FFF). */                      // | || [O.3.2] DOC_ECX ||
+#define OMNI_TARGET_BAD_EXT_CAP12 ((uint16_t)OMNI_U_CONST(0x1000))                                                   // | || [PIN] BAD_EX12  ||
+/** @brief Canonical out-of-corridor calling-convention probe constant (8 > OMNI_CALLCONV_MAX). */                   // | || [O.3.2] DOC_CC8 ||
+#define OMNI_TARGET_BAD_CC8 ((uint8_t)OMNI_U_CONST(8))                                                               // | || [PIN] BAD_CC8   ||
+/** @brief Canonical non-rung virtual-address width probe constant (40b not in {32,39,48,57}). */                    // | || [O.3.2] DOC_V40 ||
+#define OMNI_TARGET_BAD_VA40 ((uint8_t)OMNI_U_CONST(40))                                                             // | || [PIN] BAD_VA40  ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Target Policy Clamps, Host Latch & Target POD Ontology | Z=0 FALLBACK ]-------------------+ || [O.4] FALLBACK  ||
@@ -466,6 +677,12 @@ enum omnicode_chassis_target_axioms {                                           
 #if (OMNI_ISA_HAS_SHA > OMNI_U_CONST(1)) || (OMNI_ISA_CAP_MASK > OMNI_ISA_CAP_ALL)                                   // | || [O.4.2] CLM_IS2 ||
 #error "O.4 OMNI_ISA_HAS_SHA and OMNI_ISA_CAP_MASK breached [0..1] / [0x00..0x07] corridor"                          // | || [O.4.2] ERR_IS2 ||
 #endif                                                                                                               // | || [O.4.2] END_CI2 ||
+#if !OMNI_TARGET_IS_VA_RUNG(OMNI_HOST_VA_BITS) || (OMNI_HOST_CALLCONV > OMNI_CALLCONV_MAX)                           // | || [O.4.2] CLM_VHC ||
+#error "O.4 OMNI_HOST_VA_BITS must sit in {32,39,48,57} & OMNI_HOST_CALLCONV <= 7"                                   // | || [O.4.2] ERR_VHC ||
+#endif                                                                                                               // | || [O.4.2] END_VHC ||
+#if (OMNI_ISA_EXT_CAP_MASK > OMNI_ISA_EXT_CAP_ALL)                                                                   // | || [O.4.2] CLM_EXM ||
+#error "O.4 OMNI_ISA_EXT_CAP_MASK exceeded 12-bit ceiling (0x0FFF)"                                                  // | || [O.4.2] ERR_EXM ||
+#endif                                                                                                               // | || [O.4.2] END_EXM ||
 // || | ---[ O.4.3: Target Labels, Prelude Host Latch, Provenance, Twin-Rail & 8B/20B Target POD Ontology ]-----------  | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Human-readable architecture label resolved at compile time. */                                            // | || [O.4.3] DOC_ANM ||
@@ -629,11 +846,15 @@ OMNI_NODISCARD static inline bool omni_target_is_ptr_rung(uint16_t ptr_bits) OMN
   const unsigned int u = (unsigned int)ptr_bits;                                                                     // | || [B.1.1] PRG_U   ||
   return OMNI_TARGET_IS_RUNG_PTR_BITS(u);                                                                          // ==| || [B.1.1] PRG_RET ||
 }                                                                                                                    // | || [B.1.1] END_PRG ||
-/** @brief Return true iff arch_id sits within declared Floor 1 architecture bounds [0..6]. */                       // | || [B.1.1] DOC_ARC ||
+/** @brief Return true iff arch_id sits within declared Floor 1 runtime arch bounds [0..6]. */                       // | || [B.1.1] DOC_ARC ||
 OMNI_NODISCARD static inline bool omni_target_is_valid_arch(uint8_t arch_id) OMNI_NOEXCEPT {                         // | || [B.1.1] FN_ARC  ||
   return ((unsigned int)arch_id <= OMNI_ARCH_MAX);                                                                 // ==| || [B.1.1] ARC_RET ||
 }                                                                                                                    // | || [B.1.1] END_ARC ||
-/** @brief Map numeric ARCH_ID [0..6] to canonical lowercase ASCII ISA name ("unknown" on OOB). */                   // | || [B.1.1] DOC_ANM ||
+/** @brief Return true iff arch_id lies in runtime [0..6] or 16-bit x86 boot survival [7]. */                        // | || [B.1.1] DOC_BAR ||
+OMNI_NODISCARD static inline bool omni_target_is_boot_arch(uint8_t arch_id) OMNI_NOEXCEPT {                          // | || [B.1.1] FN_BAR  ||
+  return ((unsigned int)arch_id <= OMNI_ARCH_BOOT_MAX);                                                            // ==| || [B.1.1] BAR_RET ||
+}                                                                                                                    // | || [B.1.1] END_BAR ||
+/** @brief Map numeric ARCH_ID [0..7] to canonical lowercase ASCII ISA name ("unknown" on OOB). */                   // | || [B.1.1] DOC_ANM ||
 OMNI_NODISCARD static inline const char *omni_target_arch_name(uint8_t arch_id) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_ANM  ||
   switch ((unsigned int)arch_id) {                                                                                   // | || [B.1.1] ANM_SW  ||
     case OMNI_ARCH_X86_64: return "x86_64";                                                                          // | || [B.1.1] ANM_X64 ||
@@ -642,9 +863,32 @@ OMNI_NODISCARD static inline const char *omni_target_arch_name(uint8_t arch_id) 
     case OMNI_ARCH_X86_32: return "x86_32";                                                                          // | || [B.1.1] ANM_X32 ||
     case OMNI_ARCH_ARM32: return "arm32";                                                                            // | || [B.1.1] ANM_A32 ||
     case OMNI_ARCH_RISCV32: return "riscv32";                                                                        // | || [B.1.1] ANM_R32 ||
+    case OMNI_ARCH_X86_16: return "x86_16";                                                                          // | || [B.1.1] ANM_X16 ||
     default: return "unknown";                                                                                     // ==| || [B.1.1] ANM_UNK ||
   }                                                                                                                  // | || [B.1.1] ANM_END ||
 }                                                                                                                    // | || [B.1.1] END_ANM ||
+/** @brief Return true iff cc sits within declared Floor 1 calling-convention bounds [0..7]. */                      // | || [B.1.1] DOC_CCV ||
+OMNI_NODISCARD static inline bool omni_target_is_valid_callconv(uint8_t cc) OMNI_NOEXCEPT {                          // | || [B.1.1] FN_CCV  ||
+  return ((unsigned int)cc <= OMNI_CALLCONV_MAX);                                                                  // ==| || [B.1.1] CCV_RET ||
+}                                                                                                                    // | || [B.1.1] END_CCV ||
+/** @brief Map numeric CALLCONV [0..7] to canonical ASCII ABI label ("unknown" on OOB). */                           // | || [B.1.1] DOC_CCN ||
+OMNI_NODISCARD static inline const char *omni_target_callconv_name(uint8_t cc) OMNI_NOEXCEPT {                       // | || [B.1.1] FN_CCN  ||
+  switch ((unsigned int)cc) {                                                                                        // | || [B.1.1] CCN_SW  ||
+    case OMNI_CALLCONV_SYSV_AMD64: return "sysv_amd64";                                                              // | || [B.1.1] CCN_SV  ||
+    case OMNI_CALLCONV_MS_EFIAPI: return "ms_efiapi";                                                                // | || [B.1.1] CCN_MS  ||
+    case OMNI_CALLCONV_AAPCS64: return "aapcs64";                                                                    // | || [B.1.1] CCN_A64 ||
+    case OMNI_CALLCONV_RISCV_LP64: return "riscv_lp64";                                                              // | || [B.1.1] CCN_R64 ||
+    case OMNI_CALLCONV_X86_CDECL: return "x86_cdecl";                                                                // | || [B.1.1] CCN_X32 ||
+    case OMNI_CALLCONV_AAPCS32: return "aapcs32";                                                                    // | || [B.1.1] CCN_A32 ||
+    case OMNI_CALLCONV_RISCV_ILP32: return "riscv_ilp32";                                                            // | || [B.1.1] CCN_R32 ||
+    default: return "unknown";                                                                                     // ==| || [B.1.1] CCN_UNK ||
+  }                                                                                                                  // | || [B.1.1] CCN_END ||
+}                                                                                                                    // | || [B.1.1] END_CCN ||
+/** @brief Return true iff va_bits sits on a canonical VA width rung {32, 39, 48, 57}. */                            // | || [B.1.1] DOC_VAV ||
+OMNI_NODISCARD static inline bool omni_target_is_va_rung(uint8_t va_bits) OMNI_NOEXCEPT {                            // | || [B.1.1] FN_VAV  ||
+  const unsigned int u = (unsigned int)va_bits;                                                                      // | || [B.1.1] VAV_U   ||
+  return OMNI_TARGET_IS_VA_RUNG(u);                                                                                // ==| || [B.1.1] VAV_RET ||
+}                                                                                                                    // | || [B.1.1] END_VAV ||
 /** @brief Return true iff plat_id sits within declared Floor 1 platform bounds [0..4]. */                           // | || [B.1.1] DOC_PLT ||
 OMNI_NODISCARD static inline bool omni_target_is_valid_plat(uint8_t plat_id) OMNI_NOEXCEPT {                         // | || [B.1.1] FN_PLT  ||
   return ((unsigned int)plat_id <= OMNI_PLAT_MAX);                                                                 // ==| || [B.1.1] PLT_RET ||
@@ -665,6 +909,21 @@ OMNI_NODISCARD static inline bool omni_target_has_isa_cap(uint8_t cap_mask) OMNI
   OMNI_THROW_IF((req == 0U) || (bad != 0U), false);                                                                  // | || [B.1.2] HCP_THW ||
   return ((((unsigned int)omni_target_isa_caps()) & req) == req);                                                  // ==| || [B.1.2] HCP_RET ||
 }                                                                                                                    // | || [B.1.2] END_HCP ||
+/** @brief Return packed 12-bit extended ISA capability bitmask in [0x0000..0x0FFF]. */                              // | || [B.1.2] DOC_ECP ||
+OMNI_NODISCARD static inline uint16_t omni_target_isa_ext_caps(void) OMNI_NOEXCEPT {                                 // | || [B.1.2] FN_ECP  ||
+  return (uint16_t)OMNI_ISA_EXT_CAP_MASK;                                                                          // ==| || [B.1.2] ECP_RET ||
+}                                                                                                                    // | || [B.1.2] END_ECP ||
+/** @brief Return count of active extended host ISA capability bits [0..12] via omni_popcount32. */                  // | || [B.1.2] DOC_ECC ||
+OMNI_NODISCARD static inline uint8_t omni_target_isa_ext_cap_count(void) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_ECC  ||
+  return omni_popcount32((uint32_t)omni_target_isa_ext_caps());                                                    // ==| || [B.1.2] ECC_RET ||
+}                                                                                                                    // | || [B.1.2] END_ECC ||
+/** @brief Return true iff non-empty valid ext cap_mask bits (subset of 0x0FFF) are active. */                       // | || [B.1.2] DOC_HEC ||
+OMNI_NODISCARD static inline bool omni_target_has_isa_ext_cap(uint16_t cap_mask) OMNI_NOEXCEPT {                     // | || [B.1.2] FN_HEC  ||
+  const unsigned int req = (unsigned int)cap_mask;                                                                   // | || [B.1.2] HEC_REQ ||
+  const unsigned int bad = req & ~((unsigned int)OMNI_ISA_EXT_CAP_ALL);                                              // | || [B.1.2] HEC_BAD ||
+  OMNI_THROW_IF((req == 0U) || (bad != 0U), false);                                                                  // | || [B.1.2] HEC_THW ||
+  return ((((unsigned int)omni_target_isa_ext_caps()) & req) == req);                                              // ==| || [B.1.2] HEC_RET ||
+}                                                                                                                    // | || [B.1.2] END_HEC ||
 /** @brief Map valid Floor 1 pointer rung {32, 64} to dual-rail trit lanes {16, 32}, else 0. */                      // | || [B.1.2] DOC_TLN ||
 OMNI_NODISCARD static inline uint8_t                                                                                 // | || [B.1.2] RET_TLN ||
 omni_target_trit_lanes_for_ptr(uint16_t ptr_bits) OMNI_NOEXCEPT {                                                    // | || [B.1.2] FN_TLN  ||
@@ -868,9 +1127,12 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] PRE_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] ID_OPN  ||
     (OMNI_ARCH_ID <= OMNI_ARCH_MAX) && (OMNI_PLAT_ID <= OMNI_PLAT_MAX)                                               // | || [A.1.1] ID_A    ||
-        && (OMNI_ISA_CAP_MASK <= OMNI_ISA_CAP_ALL)                                                                   // | || [A.1.1] ID_B    ||
-        && (OMNI_ISA_CAP_ALL == OMNI_BITS_MASK_U32(OMNI_TARGET_AXIOM_CAP_BITS)),                                     // | || [A.1.1] ID_C    ||
-    chassis_target_id_corridor_pin, "ARCH_ID, PLAT_ID and ISA_CAP_MASK must stay within bounds"                      // | || [A.1.1] ID_MSG  ||
+        && (OMNI_ARCH_BOOT_MAX == OMNI_ARCH_X86_16) && (OMNI_HOST_CALLCONV <= OMNI_CALLCONV_MAX)                     // | || [A.1.1] ID_AB   ||
+        && OMNI_TARGET_IS_VA_RUNG(OMNI_HOST_VA_BITS) && (OMNI_ISA_CAP_MASK <= OMNI_ISA_CAP_ALL)                      // | || [A.1.1] ID_B    ||
+        && (OMNI_ISA_CAP_ALL == OMNI_BITS_MASK_U32(OMNI_TARGET_AXIOM_CAP_BITS))                                      // | || [A.1.1] ID_C    ||
+        && ((OMNI_ISA_EXT_CAP_MASK & OMNI_ISA_CAP_ALL) == OMNI_ISA_CAP_MASK)                                         // | || [A.1.1] ID_D    ||
+        && (OMNI_ISA_EXT_CAP_MASK <= OMNI_ISA_EXT_CAP_ALL),                                                          // | || [A.1.1] ID_E    ||
+    chassis_target_id_corridor_pin, "ARCH/PLAT/CC/VA and 3b/12b ISA cap masks must stay bounded"                     // | || [A.1.1] ID_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] ID_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] PTR_OPN ||
     OMNI_TARGET_IS_RUNG_PTR_BITS(OMNI_PTR_BITS) && OMNI_IS_POW2_U64(OMNI_PTR_BITS)                                   // | || [A.1.1] PTR_A   ||
@@ -1200,7 +1462,15 @@ omni_target_edge_probe(void) OMNI_NOEXCEPT {                                    
       && (omni_target_has_isa_cap((uint8_t)OMNI_ISA_CAP_AVX2) == (OMNI_ISA_HAS_AVX2 != 0U))                          // | || [A.4.1] C_AVX2  ||
       && (omni_target_has_isa_cap((uint8_t)OMNI_ISA_CAP_AES) == (OMNI_ISA_HAS_AES != 0U))                            // | || [A.4.1] C_AES   ||
       && (omni_target_has_isa_cap((uint8_t)OMNI_ISA_CAP_SHA) == (OMNI_ISA_HAS_SHA != 0U))                            // | || [A.4.1] C_SHA   ||
-      && (omni_target_isa_cap_count() <= (uint8_t)OMNI_TARGET_AXIOM_CAP_BITS);                                       // | || [A.4.1] C_PCNT  ||
+      && (omni_target_isa_cap_count() <= (uint8_t)OMNI_TARGET_AXIOM_CAP_BITS)                                        // | || [A.4.1] C_PCNT  ||
+      && !omni_target_has_isa_ext_cap((uint16_t)OMNI_ISA_CAP_NONE)                                                   // | || [A.4.1] C_EX0   ||
+      && !omni_target_has_isa_ext_cap(OMNI_TARGET_BAD_EXT_CAP12)                                                     // | || [A.4.1] C_EXB   ||
+      && (omni_target_isa_ext_cap_count() <= (uint8_t)OMNI_TARGET_AXIOM_EXT_CAP_BITS)                                // | || [A.4.1] C_EXCT  ||
+      && omni_target_is_boot_arch((uint8_t)OMNI_ARCH_X86_16)                                                         // | || [A.4.1] C_BX16  ||
+      && omni_target_is_valid_callconv((uint8_t)OMNI_HOST_CALLCONV)                                                  // | || [A.4.1] C_CCOK  ||
+      && !omni_target_is_valid_callconv(OMNI_TARGET_BAD_CC8)                                                         // | || [A.4.1] C_CCBD  ||
+      && omni_target_is_va_rung((uint8_t)OMNI_HOST_VA_BITS)                                                          // | || [A.4.1] C_VAOK  ||
+      && !omni_target_is_va_rung(OMNI_TARGET_BAD_VA40);                                                              // | || [A.4.1] C_VABD  ||
   tup_ok = (omni_target_eval_host_tuple(x64, plin, p64, 0U) == OMNI_TARGET_PROCEED)                                  // | || [A.4.1] TP_PRD  ||
       && (omni_target_eval_host_tuple(a64, puefi, p32, 0U) == exp_32)                                                // | || [A.4.1] TP_32   ||
       && (omni_target_eval_host_tuple(unk, pbare, p64, 1U) == OMNI_TARGET_AWAIT)                                     // | || [A.4.1] TP_UOK  ||

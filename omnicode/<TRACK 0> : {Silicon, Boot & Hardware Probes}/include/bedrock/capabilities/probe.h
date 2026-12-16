@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-14                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-14                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -41,7 +41,7 @@
 // || | @stratum       BASE_BEDROCK                                                                                     | || [EXT] STRATUM   ||
 // || | @format        c_header_leaf | freestanding_pod | asm_safe                                                      | || [EXT] FORMAT    ||
 // || | @width_ladder  128B body | 12B cfg | 16B ISA row | 120B table | 20B Flight Card | 8B handoff @+24               | || [EXT] LADDER    ||
-// || | @envelope      7 ISA profiles (0..6) | 5 CSRs (-8/-7/-11/-12/-13) | 8 valves | MODE=0x08..0x0F | BATON=0x0F     | || [EXT] ENVELOPE  ||
+// || | @envelope      7 ISA profiles (0..6) | 6 CSRs (-8/-7/-10/-11/-12/-13) | 8 valves | MODE=0x08..0x0F | BATON=0x0F | || [EXT] ENVELOPE  ||
 // || | @tags          domain:capabilities subsystem:probe subsystems:3 class:c_header floor:4 leaf:3                   | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: prelude, codes, chassis/probe, registers/bank, capabilities/{types,envelope,bus} | out: hub  | || [M.6] WIRING    ||
@@ -151,6 +151,10 @@ extern "C" {                                                                    
 #define OMNI_CAP_PROBE_CSR_RIGHTS_SLOT (-8)                                                                        // ==| || [PIN] CSR_M8    ||
 /** @brief Option 4 signed CSR slot for 64B HalBusDescriptor SRAM pointer (@-7 them/bus). */                         // | || [O.3.1] DOC_S7  ||
 #define OMNI_CAP_PROBE_CSR_BUS_SLOT (-7)                                                                           // ==| || [PIN] CSR_M7    ||
+/** @brief Zero-page boot handoff header slice in bytes (64 B: 256+64+64+128 == 512 B). */                           // | || [O.3.1] DOC_H64 ||
+#define OMNI_CAP_HANDOFF_SECTOR_SLICE_BYTES OMNI_U_CONST(64)                                                       // ==| || [PIN] HND_64B   ||
+/** @brief Extended signed CSR slot for DMA/IOMMU/ext HAL telemetry (@-10 those/dma). */                             // | || [O.3.1] DOC_S10 ||
+#define OMNI_CAP_PROBE_CSR_DMA_SLOT (-10)                                                                          // ==| || [PIN] CSR_M10   ||
 /** @brief Extended signed CSR slot for SIMD/vector & OS-save telemetry (@-11 those/vector). */                      // | || [O.3.1] DOC_S11 ||
 #define OMNI_CAP_PROBE_CSR_VECTOR_SLOT (-11)                                                                       // ==| || [PIN] CSR_M11   ||
 /** @brief Extended signed CSR slot for VRAM/surface/FaithNet telemetry (@-12 these/surface). */                     // | || [O.3.1] DOC_S12 ||
@@ -167,10 +171,14 @@ extern "C" {                                                                    
 #define OMNI_CAP_CSR_BIND_SURFACE OMNI_U_CONST(0x08)                                                                 // | || [PIN] BND_08    ||
 /** @brief CSR bind bitmask bit 4: @-13 us/power pack bound in RegBank (0x10). */                                    // | || [O.3.1] DOC_B4  ||
 #define OMNI_CAP_CSR_BIND_POWER OMNI_U_CONST(0x10)                                                                   // | || [PIN] BND_10    ||
+/** @brief CSR bind bitmask bit 5: @-10 DMA/IOMMU/ext HAL pack bound in RegBank (0x20). */                           // | || [O.3.1] DOC_B5  ||
+#define OMNI_CAP_CSR_BIND_DMA OMNI_U_CONST(0x20)                                                                     // | || [PIN] BND_20    ||
+/** @brief Total supervisor CSR slots bound by full RegBank bind (6: -8,-7,-10,-11,-12,-13). */                      // | || [O.3.1] DOC_BCT ||
+#define OMNI_CAP_PROBE_CSR_BIND_COUNT OMNI_U_CONST(6)                                                              // ==| || [PIN] BND_CNT6  ||
 /** @brief Core Option 4 CSR bind bitmask covering @-8 | @-7 (0x03). */                                              // | || [O.3.1] DOC_BCR ||
 #define OMNI_CAP_CSR_BIND_CORE OMNI_U_CONST(0x03)                                                                  // ==| || [PIN] BND_CORE  ||
-/** @brief Full 5-CSR bind bitmask covering @-8, @-7, @-11, @-12 & @-13 (0x1F). */                                   // | || [O.3.1] DOC_BFL ||
-#define OMNI_CAP_CSR_BIND_FULL OMNI_U_CONST(0x1F)                                                                  // ==| || [PIN] BND_FULL  ||
+/** @brief Full 6-CSR bind bitmask covering @-8, @-7, @-10, @-11, @-12 & @-13 (0x3F). */                             // | || [O.3.1] DOC_BFL ||
+#define OMNI_CAP_CSR_BIND_FULL OMNI_U_CONST(0x3F)                                                                  // ==| || [PIN] BND_FULL  ||
 /** @brief Minimum legal default thermal headroom percentage valve clamp (5%). */                                    // | || [O.3.1] DOC_HMN ||
 #define OMNI_CAP_PROBE_HEADROOM_MIN_PCT OMNI_U_CONST(5)                                                              // | || [PIN] HRM_5     ||
 /** @brief Default compile-time synthesis thermal headroom percentage (55%). */                                      // | || [O.3.1] DOC_HDF ||
@@ -259,6 +267,7 @@ enum omnicode_cap_probe_axioms {                                                
 #define OMNI_CAP_PROBE_ZERO_U64 ((uint64_t)0U)                                                                       // | || [PIN] Z0_U64    ||
 /** @brief Bit shifts for packing extended supervisor CSRs (@-11 vector, @-12 surface, @-13 pwr). */                 // | || [O.3.2] DOC_CSH ||
 #define OMNI_CAP_PROBE_CSR_SHIFT_8 OMNI_U_CONST(8)                                                                   // | || [PIN] SHF_8     ||
+#define OMNI_CAP_PROBE_CSR_SHIFT_9 OMNI_U_CONST(9)                                                                   // | || [PIN] SHF_9     ||
 #define OMNI_CAP_PROBE_CSR_SHIFT_16 OMNI_U_CONST(16)                                                                 // | || [PIN] SHF_16    ||
 #define OMNI_CAP_PROBE_CSR_SHIFT_24 OMNI_U_CONST(24)                                                                 // | || [PIN] SHF_24    ||
 #define OMNI_CAP_PROBE_CSR_SHIFT_32 OMNI_U_CONST(32)                                                                 // | || [PIN] SHF_32    ||
@@ -604,29 +613,29 @@ OMNI_NODISCARD static inline uint64_t omni_cap_probe_compile_mask48(void) OMNI_N
 #if (OMNI_ISA_HAS_AVX2 > 0)                                                                                          // | || [B.1.1] IF_AX2  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_SIMD_256);                                                                  // | || [B.1.1] OR_AX2  ||
 #endif                                                                                                               // | || [B.1.1] EN_AX2  ||
-#if defined(__AVX512F__)                                                                                             // | || [B.1.1] IF_512  ||
+#if (OMNI_ISA_HAS_AVX512F > 0)                                                                                       // | || [B.1.1] IF_512  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_SIMD_512);                                                                  // | || [B.1.1] OR_512  ||
 #endif                                                                                                               // | || [B.1.1] EN_512  ||
-#if defined(__FMA__) || defined(__ARM_FEATURE_FMA)                                                                   // | || [B.1.1] IF_FMA  ||
+#if (OMNI_ISA_HAS_FMA > 0)                                                                                           // | || [B.1.1] IF_FMA  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_SIMD_FMA_FP16);                                                             // | || [B.1.1] OR_FMA  ||
 #endif                                                                                                               // | || [B.1.1] EN_FMA  ||
-#if defined(__ARM_FEATURE_SVE) || defined(__riscv_vector)                                                            // | || [B.1.1] IF_SCL  ||
+#if (OMNI_ISA_HAS_SCALABLE > 0)                                                                                      // | || [B.1.1] IF_SCL  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_SIMD_SCALABLE);                                                             // | || [B.1.1] OR_SCL  ||
 #endif                                                                                                               // | || [B.1.1] EN_SCL  ||
-#if defined(__SSE4_2__) || defined(__ARM_FEATURE_CRC32)                                                              // | || [B.1.1] IF_CRC  ||
+#if (OMNI_ISA_HAS_CRC32 > 0)                                                                                         // | || [B.1.1] IF_CRC  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_SIMD_128_EXT);                                                              // | || [B.1.1] OR_S1E  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_CRYPTO_CRC32);                                                              // | || [B.1.1] OR_CRC  ||
 #endif                                                                                                               // | || [B.1.1] EN_CRC  ||
-#if defined(__POPCNT__)                                                                                              // | || [B.1.1] IF_POP  ||
+#if (OMNI_ISA_HAS_POPCNT > 0)                                                                                        // | || [B.1.1] IF_POP  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_ALU_POPCNT);                                                                // | || [B.1.1] OR_POP  ||
 #endif                                                                                                               // | || [B.1.1] EN_POP  ||
-#if defined(__BMI__)                                                                                                 // | || [B.1.1] IF_BM1  ||
+#if (OMNI_ISA_HAS_BMI1 > 0)                                                                                          // | || [B.1.1] IF_BM1  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_ALU_BMI1);                                                                  // | || [B.1.1] OR_BM1  ||
 #endif                                                                                                               // | || [B.1.1] EN_BM1  ||
-#if defined(__BMI2__)                                                                                                // | || [B.1.1] IF_BM2  ||
+#if (OMNI_ISA_HAS_BMI2 > 0)                                                                                          // | || [B.1.1] IF_BM2  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_ALU_BMI2);                                                                  // | || [B.1.1] OR_BM2  ||
 #endif                                                                                                               // | || [B.1.1] EN_BM2  ||
-#if defined(__PCLMUL__) || defined(__ARM_FEATURE_CRYPTO)                                                             // | || [B.1.1] IF_CLM  ||
+#if (OMNI_ISA_HAS_CLMUL > 0)                                                                                         // | || [B.1.1] IF_CLM  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_ALU_CLMUL);                                                                 // | || [B.1.1] OR_CLM  ||
 #endif                                                                                                               // | || [B.1.1] EN_CLM  ||
 #if (OMNI_ISA_HAS_AES > 0)                                                                                           // | || [B.1.1] IF_AES  ||
@@ -635,7 +644,7 @@ OMNI_NODISCARD static inline uint64_t omni_cap_probe_compile_mask48(void) OMNI_N
 #if (OMNI_ISA_HAS_SHA > 0)                                                                                           // | || [B.1.1] IF_SHA  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_CRYPTO_SHA256);                                                             // | || [B.1.1] OR_SHA  ||
 #endif                                                                                                               // | || [B.1.1] EN_SHA  ||
-#if defined(__ARM_FEATURE_DOTPROD)                                                                                   // | || [B.1.1] IF_DOT  ||
+#if (OMNI_ISA_HAS_DOTPROD > 0)                                                                                       // | || [B.1.1] IF_DOT  ||
   m |= OMNI_CAP_FLAG_MASK64(OMNI_CAP_BIT_SIMD_DOTPROD_VNNI);                                                         // | || [B.1.1] OR_DOT  ||
 #endif                                                                                                               // | || [B.1.1] EN_DOT  ||
   return omni_cap_mask48_scrub(m);                                                                                 // ==| || [B.1.1] CM_RET  ||
@@ -1221,7 +1230,26 @@ OMNI_NODISCARD static inline uint64_t omni_cap_probe_pack_power_csr(            
   w |= ((uint64_t)body->active_tier) << OMNI_CAP_PROBE_CSR_SHIFT_56;                                                 // | || [B.3.1] PP_B3   ||
   return w;                                                                                                        // ==| || [B.3.1] PP_RET  ||
 }                                                                                                                    // | || [B.3.1] END_PKP ||
-/** @brief Atomically bind @-8/@-7 (+ optional @-11..-13) into Floor 3 RegBank (zero partial). */                    // | || [B.3.1] DOC_BND ||
+/** @brief Pack extended DMA/IOMMU/sector CSR word for supervisor slot @-10. */                                      // | || [B.3.1] DOC_PKD ||
+OMNI_NODISCARD static inline uint64_t omni_cap_probe_pack_dma_csr(                                                   // | || [B.3.1] FN_PKD1 ||
+    const omnicode_body_capabilities_t *body                                                                         // | || [B.3.1] FN_PKD2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_PKD3 ||
+  uint64_t w;                                                                                                        // | || [B.3.1] PD_W    ||
+  if (!omni_cap_probe_body_is_coherent(body)) {                                                                      // | || [B.3.1] PD_BAD  ||
+    return OMNI_CAP_PROBE_ZERO_U64;                                                                                  // | || [B.3.1] PD_R0   ||
+  }                                                                                                                  // | || [B.3.1] PD_EBD  ||
+  w = body->bus.ext_ready_mask64 & (uint64_t)OMNI_HAL_EXT_KNOWN_MASK64;                                              // | || [B.3.1] PD_B0   ||
+  if (omni_hal_bus_has_ext_cap(&body->bus, (uint64_t)OMNI_HAL_EXT_DMA)) {                                            // | || [B.3.1] PD_DMA1 ||
+    w |= ((uint64_t)1U) << OMNI_CAP_PROBE_CSR_SHIFT_8;                                                               // | || [B.3.1] PD_DMA2 ||
+  }                                                                                                                  // | || [B.3.1] PD_DMAE ||
+  if (omni_hal_bus_has_ext_cap(&body->bus, (uint64_t)OMNI_HAL_EXT_IOMMU)) {                                          // | || [B.3.1] PD_IOM1 ||
+    w |= ((uint64_t)1U) << OMNI_CAP_PROBE_CSR_SHIFT_9;                                                               // | || [B.3.1] PD_IOM2 ||
+  }                                                                                                                  // | || [B.3.1] PD_IOME ||
+  w |= ((uint64_t)body->bus.sector_bytes) << OMNI_CAP_PROBE_CSR_SHIFT_16;                                            // | || [B.3.1] PD_B1   ||
+  w |= ((uint64_t)body->active_tier) << OMNI_CAP_PROBE_CSR_SHIFT_56;                                                 // | || [B.3.1] PD_B2   ||
+  return w;                                                                                                        // ==| || [B.3.1] PD_RET  ||
+}                                                                                                                    // | || [B.3.1] END_PKD ||
+/** @brief Atomically bind @-8/@-7 (+ optional @-10..-13) into Floor 3 RegBank (zero partial). */                    // | || [B.3.1] DOC_BND ||
 OMNI_NODISCARD static inline enum omnicode_cap_probe_status omni_cap_probe_bind_regbank(                             // | || [B.3.1] FN_BND1 ||
     omnicode_body_capabilities_t *body,                                                                              // | || [B.3.1] FN_BND2 ||
     omnicode_regbank_t *bank,                                                                                        // | || [B.3.1] FN_BND3 ||
@@ -1269,9 +1297,12 @@ OMNI_NODISCARD static inline enum omnicode_cap_probe_status omni_cap_probe_bind_
     return OMNI_CAP_PROBE_ROLLBACK;                                                                                  // | || [B.3.1] BN_RWC  ||
   }                                                                                                                  // | || [B.3.1] BN_EWC  ||
   if (res_cfg.bind_ext_csrs != OMNI_CAP_PROBE_ZERO_U8) {                                                             // | || [B.3.1] BN_EXT  ||
-    if ((omni_regbank_write_checked(                                                                                 // | || [B.3.1] BN_W11A ||
-             &staged, (int8_t)OMNI_CAP_PROBE_CSR_VECTOR_SLOT,                                                        // | || [B.3.1] BN_W11B ||
-             omni_cap_probe_pack_vector_csr(body), priv_mode, &rb_cfg) < OMNI_REG_BANK_AWAIT)                        // | || [B.3.1] BN_W11C ||
+    if ((omni_regbank_write_checked(                                                                                 // | || [B.3.1] BN_W10A ||
+             &staged, (int8_t)OMNI_CAP_PROBE_CSR_DMA_SLOT,                                                           // | || [B.3.1] BN_W10B ||
+             omni_cap_probe_pack_dma_csr(body), priv_mode, &rb_cfg) < OMNI_REG_BANK_AWAIT)                           // | || [B.3.1] BN_W10C ||
+        || (omni_regbank_write_checked(                                                                              // | || [B.3.1] BN_W11A ||
+                &staged, (int8_t)OMNI_CAP_PROBE_CSR_VECTOR_SLOT,                                                     // | || [B.3.1] BN_W11B ||
+                omni_cap_probe_pack_vector_csr(body), priv_mode, &rb_cfg) < OMNI_REG_BANK_AWAIT)                     // | || [B.3.1] BN_W11C ||
         || (omni_regbank_write_checked(                                                                              // | || [B.3.1] BN_W12A ||
                 &staged, (int8_t)OMNI_CAP_PROBE_CSR_SURFACE_SLOT,                                                    // | || [B.3.1] BN_W12B ||
                 omni_cap_probe_pack_surface_csr(body), priv_mode, &rb_cfg) < OMNI_REG_BANK_AWAIT)                    // | || [B.3.1] BN_W12C ||
@@ -1280,7 +1311,7 @@ OMNI_NODISCARD static inline enum omnicode_cap_probe_status omni_cap_probe_bind_
                 omni_cap_probe_pack_power_csr(body), priv_mode, &rb_cfg) < OMNI_REG_BANK_AWAIT)) {                   // | || [B.3.1] BN_W13C ||
       return OMNI_CAP_PROBE_ROLLBACK;                                                                                // | || [B.3.1] BN_RWE  ||
     }                                                                                                                // | || [B.3.1] BN_EWE  ||
-    bind_mask = (uint8_t)OMNI_CAP_CSR_BIND_FULL;                                                                     // | || [B.3.1] BN_M1F  ||
+    bind_mask = (uint8_t)OMNI_CAP_CSR_BIND_FULL;                                                                     // | || [B.3.1] BN_M3F  ||
   } else {                                                                                                           // | || [B.3.1] BN_ELX  ||
     out_st = omni_cap_probe_t4_meet(out_st, OMNI_CAP_PROBE_AWAIT);                                                   // | || [B.3.1] BN_MEA  ||
   }                                                                                                                  // | || [B.3.1] BN_EEX  ||
@@ -1358,9 +1389,13 @@ OMNI_NODISCARD static inline enum omnicode_cap_probe_status omni_cap_probe_expor
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA1_OP  ||
     (sizeof(omnicode_body_capabilities_t) == (size_t)OMNI_BODY_CAPABILITIES_BYTES)                                   // | || [A.1.1] SA1_C1  ||
         && (OMNI_ALIGNOF(omnicode_body_capabilities_t)                                                               // | || [A.1.1] SA1_C2A ||
-            == (size_t)OMNI_BODY_CAPABILITIES_ALIGN_BYTES),                                                          // | || [A.1.1] SA1_C2B ||
+            == (size_t)OMNI_BODY_CAPABILITIES_ALIGN_BYTES)                                                           // | || [A.1.1] SA1_C2B ||
+        && ((sizeof(omnicode_aligned_regbank_t)                                                                      // | || [A.1.1] SA1_C3A ||
+             + (size_t)OMNI_CAP_HANDOFF_SECTOR_SLICE_BYTES                                                           // | || [A.1.1] SA1_C3B ||
+             + sizeof(omnicode_hal_bus_descriptor_t)                                                                 // | || [A.1.1] SA1_C3C ||
+             + sizeof(omnicode_body_capabilities_t)) == (size_t)OMNI_SECTOR_SIZE_BYTES),                             // | || [A.1.1] SA1_C3D ||
     cap_probe_body_size_128b_align8_pin,                                                                             // | || [A.1.1] SA1_NM  ||
-    "omnicode_body_capabilities_t must occupy exactly 128 bytes with 8-byte alignment");                             // | || [A.1.1] SA1_MS  ||
+    "BodyCapabilities must be 128B align-8 and zero-page 256+64+64+128 must equal 512B");                            // | || [A.1.1] SA1_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA2_OP  ||
     (offsetof(omnicode_body_capabilities_t, bus) == (size_t)0U)                                                      // | || [A.1.1] SA2_C1  ||
         && (offsetof(omnicode_body_capabilities_t, caps) == (size_t)64U)                                             // | || [A.1.1] SA2_C2  ||
@@ -1397,18 +1432,21 @@ OMNI_STATIC_ASSERT(                                                             
     "Leaf 3 locks baton bit 0x08 and full 4-leaf mask 0x0F over Leaf 2 0x07");                                       // | || [A.1.1] SA7_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA8_OP  ||
     (OMNI_CAP_PROBE_CSR_RIGHTS_SLOT == (-8)) && (OMNI_CAP_PROBE_CSR_BUS_SLOT == (-7))                                // | || [A.1.1] SA8_C1  ||
+        && (OMNI_CAP_PROBE_CSR_DMA_SLOT == (-10))                                                                    // | || [A.1.1] SA8_C1B ||
         && (OMNI_CAP_PROBE_CSR_VECTOR_SLOT == (-11))                                                                 // | || [A.1.1] SA8_C2  ||
         && (OMNI_CAP_PROBE_CSR_SURFACE_SLOT == (-12))                                                                // | || [A.1.1] SA8_C3  ||
-        && (OMNI_CAP_PROBE_CSR_POWER_SLOT == (-13)),                                                                 // | || [A.1.1] SA8_C4  ||
+        && (OMNI_CAP_PROBE_CSR_POWER_SLOT == (-13))                                                                  // | || [A.1.1] SA8_C4  ||
+        && (OMNI_CAP_PROBE_CSR_BIND_COUNT == OMNI_U_CONST(6)),                                                       // | || [A.1.1] SA8_C5  ||
     cap_probe_5_csr_slots_pin,                                                                                       // | || [A.1.1] SA8_NM  ||
-    "5 bound supervisor CSR slots must stay pinned to -8, -7, -11, -12, -13");                                       // | || [A.1.1] SA8_MS  ||
+    "6 bound supervisor CSR slots must stay pinned to -8, -7, -10, -11, -12, -13");                                  // | || [A.1.1] SA8_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA9_OP  ||
     (OMNI_CAP_CSR_BIND_CORE == OMNI_U_CONST(0x03))                                                                   // | || [A.1.1] SA9_C1  ||
-        && (OMNI_CAP_CSR_BIND_FULL == OMNI_U_CONST(0x1F))                                                            // | || [A.1.1] SA9_C2  ||
+        && (OMNI_CAP_CSR_BIND_DMA == OMNI_U_CONST(0x20))                                                             // | || [A.1.1] SA9_C1B ||
+        && (OMNI_CAP_CSR_BIND_FULL == OMNI_U_CONST(0x3F))                                                            // | || [A.1.1] SA9_C2  ||
         && (OMNI_CAP_HANDOFF_EXPORT_BYTES == OMNI_U_CONST(8))                                                        // | || [A.1.1] SA9_C3  ||
         && (OMNI_CAP_HANDOFF_OFFSET_BYTES == OMNI_U_CONST(24)),                                                      // | || [A.1.1] SA9_C4  ||
     cap_probe_bind_mask_handoff_pin,                                                                                 // | || [A.1.1] SA9_NM  ||
-    "CSR bind masks (0x03/0x1F) and 8B Floor 4B handoff @+24 must stay pinned");                                     // | || [A.1.1] SA9_MS  ||
+    "CSR bind masks (0x03/0x3F) and 8B Floor 4B handoff @+24 must stay pinned");                                     // | || [A.1.1] SA9_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA10_OP ||
     ((int)OMNI_CAP_PROBE_HALT < (int)OMNI_CAP_PROBE_ROLLBACK)                                                        // | || [A.1.1] SA10_C1 ||
         && ((int)OMNI_CAP_PROBE_ROLLBACK < (int)OMNI_CAP_PROBE_AWAIT)                                                // | || [A.1.1] SA10_C2 ||
@@ -1623,6 +1661,7 @@ omni_cap_probe_edge_probe(void) OMNI_NOEXCEPT {                                 
   uint64_t hnd_word = OMNI_CAP_PROBE_ZERO_U64;                                                                       // | || [A.4.1] EP_HW   ||
   uint64_t r8 = OMNI_CAP_PROBE_ZERO_U64;                                                                             // | || [A.4.1] EP_R8   ||
   uint64_t r7 = OMNI_CAP_PROBE_ZERO_U64;                                                                             // | || [A.4.1] EP_R7   ||
+  uint64_t r10 = OMNI_CAP_PROBE_ZERO_U64;                                                                            // | || [A.4.1] EP_R10  ||
   uint64_t r11 = OMNI_CAP_PROBE_ZERO_U64;                                                                            // | || [A.4.1] EP_R11  ||
   uint64_t r12 = OMNI_CAP_PROBE_ZERO_U64;                                                                            // | || [A.4.1] EP_R12  ||
   uint64_t r13 = OMNI_CAP_PROBE_ZERO_U64;                                                                            // | || [A.4.1] EP_R13  ||
@@ -1677,10 +1716,12 @@ omni_cap_probe_edge_probe(void) OMNI_NOEXCEPT {                                 
         && (b_insp.csr_bind_mask == (uint8_t)OMNI_CAP_CSR_BIND_FULL)                                                 // | || [A.4.1] CS_OK2  ||
         && omni_regbank_read(&bank, (int8_t)OMNI_CAP_PROBE_CSR_RIGHTS_SLOT, &r8)                                     // | || [A.4.1] CS_OK3  ||
         && omni_regbank_read(&bank, (int8_t)OMNI_CAP_PROBE_CSR_BUS_SLOT, &r7)                                        // | || [A.4.1] CS_OK4  ||
+        && omni_regbank_read(&bank, (int8_t)OMNI_CAP_PROBE_CSR_DMA_SLOT, &r10)                                       // | || [A.4.1] CS_OK4B ||
         && omni_regbank_read(&bank, (int8_t)OMNI_CAP_PROBE_CSR_VECTOR_SLOT, &r11)                                    // | || [A.4.1] CS_OK5  ||
         && omni_regbank_read(&bank, (int8_t)OMNI_CAP_PROBE_CSR_SURFACE_SLOT, &r12)                                   // | || [A.4.1] CS_OK6  ||
         && omni_regbank_read(&bank, (int8_t)OMNI_CAP_PROBE_CSR_POWER_SLOT, &r13)                                     // | || [A.4.1] CS_OK7  ||
         && (r8 == OMNI_CAP_PROBE_INSPIRON_MASK48) && (r7 == OMNI_CAP_BUS_PROBE_ADDR_ALIGNED)                         // | || [A.4.1] CS_OK8  ||
+        && (r10 == omni_cap_probe_pack_dma_csr(&b_insp))                                                             // | || [A.4.1] CS_OK8B ||
         && (r11 == omni_cap_probe_pack_vector_csr(&b_insp))                                                          // | || [A.4.1] CS_OK9  ||
         && (r12 == omni_cap_probe_pack_surface_csr(&b_insp))                                                         // | || [A.4.1] CS_OKA  ||
         && (r13 == omni_cap_probe_pack_power_csr(&b_insp));                                                          // | || [A.4.1] CS_OKB  ||

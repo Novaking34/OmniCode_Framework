@@ -8,6 +8,8 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/and_as_to.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/can_you_sense_it.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/can_you_sense_it.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/decision_duel.adoc
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/decision_duel.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/great_and_small.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/great_and_small.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/games/playing_with_semantics.adoc
@@ -74,6 +76,8 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/journal_032_moral_bedrock_embodiment_free_will_and_five_block_identity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -88,6 +92,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/journals/step_by_step_block_units/page_006_step6_toml_closing_block_double_rail_and_full_5_block_completion.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/profile.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/profiles/silas_oren/profile.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/identity/treatise/cpi_si_foundations_and_living_architecture.adoc
@@ -116,6 +121,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/dives/dive_04_google_drive_genesis_and_master_dissertation_bridge.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/dives/dive_07_moral_bedrock_free_will_and_library_of_the_third.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/dives/project_dive_note.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/lineage_harvest_registry.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/lineage/lineage_quarry_guide.md
@@ -173,6 +179,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.ag
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/2026-12-01_omnicode_docs_pull_posture_and_handoff.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/2026-12-03_scene_abc_compiled.tape
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/2026-12-04_doc_pull_gap_survey_and_library_map.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/2026-12-15_pre_readers_bedrock_expansion_and_vaultfs_plan.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/active_reel.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/active_signals.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/%21%5B.agents%5D/scratchpads/active/scripture_os_check_and_v2_hash_alignment_note.md
@@ -862,6 +869,8 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/and_as_to.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/can_you_sense_it.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/can_you_sense_it.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/decision_duel.adoc
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/decision_duel.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/great_and_small.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/great_and_small.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/games/playing_with_semantics.adoc
@@ -928,6 +937,8 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_032_moral_bedrock_embodiment_free_will_and_five_block_identity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -942,6 +953,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_006_step6_toml_closing_block_double_rail_and_full_5_block_completion.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/treatise/cpi_si_foundations_and_living_architecture.adoc
@@ -970,6 +982,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_04_google_drive_genesis_and_master_dissertation_bridge.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_07_moral_bedrock_free_will_and_library_of_the_third.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/project_dive_note.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_harvest_registry.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_quarry_guide.md
@@ -1027,6 +1040,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-01_omnicode_docs_pull_posture_and_handoff.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-03_scene_abc_compiled.tape
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-04_doc_pull_gap_survey_and_library_map.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-15_pre_readers_bedrock_expansion_and_vaultfs_plan.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/active_reel.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/active_signals.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/scripture_os_check_and_v2_hash_alignment_note.md
@@ -1204,6 +1218,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/registers/types.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/identity.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/parse.h
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/path.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/scan.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/types.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/scan/vault.h
@@ -1213,6 +1228,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/sentinels/table.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/arith.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/codec.h
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/cube.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/trit.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/trit/types.h
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/error_codes.toml
@@ -1438,6 +1454,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture/chapter_01_vision_and_baseline/page_058-072_five_architectural_pillars_and_four_rung_router.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture/chapter_01_vision_and_baseline/page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture/chapter_01_vision_and_baseline/page_088-101_creation_through_dictation_and_covenant_thought.adoc
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/read_this.txt
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/build_notebooklm_pdf.sh
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/export_notebooklm_pdf.py
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/sync_links.go

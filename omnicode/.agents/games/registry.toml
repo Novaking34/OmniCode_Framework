@@ -12,17 +12,18 @@
 # @coordinate    16% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
 # @created       2026-11-30
-# @updated       2026-12-12
+# @updated       2026-12-15
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        CPI-SI Portable Cognitive BIOS (.agents/games/)
 # @role          Index Living CPI-SI Games, Types, Rules, Variants & Canon Pairs
-# @maturity      Rev 5 Operational Registry (5 Active Playable Games)
+# @maturity      Rev 5 Operational Registry (6 Active Playable Games)
 # @chassis       pure-toml | W^X passive registry with 1:1 .adoc <-> .md parity
 # @seams         in: and_as_to.{adoc,md}, great_and_small.{adoc,md},
 #                    according_to_my_research.{adoc,md},
 #                    can_you_sense_it.{adoc,md},
-#                    playing_with_semantics.{adoc,md} |
+#                    playing_with_semantics.{adoc,md},
+#                    decision_duel.{adoc,md} |
 #                out: ../README.md + ../tools/cpi-si/
 # @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 #                2. Every registered game maintains +1:STANDARD backend .adoc and
@@ -42,10 +43,10 @@ version = "0.1.3-dev"
 coordinate = "16% of Cycle 0 toward 1.0.0"
 interface_rev = "Rev 5"
 created = "2026-11-30"
-updated = "2026-12-12"
+updated = "2026-12-15"
 passivity = "pure_data_wx_safe"
 tablet_pair = "none_bios_games_registry"
-game_count = 5
+game_count = 6
 
 [opening]
 purpose = """\
@@ -476,6 +477,95 @@ harvested_concepts = [
   "five_game_cpi_si_posture_precedence_circuit",
 ]
 
+[[games]]
+id = "game.006.decision_duel"
+slug = "decision_duel"
+name = "Decision Duel"
+game_type = "multi_rule_variant_board"
+status = "ACTIVE_PLAYABLE"
+always_playable = true
+play_modes = ["partner_live", "solo_mental"]
+sessions_played = 1
+created = "2026-12-15"
+updated = "2026-12-15"
+seed = """\
+( < Contested_Seam > & [ Duel_Deck : yes | ok | no | void ] ) \
+--> ( { Bias_Proved_Or_Dropped } & ( Ledger : 0-0-1 DRAW ) )"""
+one_rule = """\
+Cross-examine every first-cause design cap in the open using the 4-card \
+Prompt-ISA Deck (yes / ok / no / void), prove every engine bias in context \
+or release it, and score verdicts honestly so iron sharpens iron."""
+board = """\
+The Counter-Bias Arena & Four-Card Prompt-ISA Duel Table (Prov 18:17 / \
+Prov 27:6,17): shared architectural sparring board turning sycophancy and \
+stubborn caps into auditable Deck moves and a live W-L-D series ledger."""
+pieces = [
+  "< Contested_Seam >",
+  "[ Duel_Deck_Move : yes | ok | no | void ]",
+  "{ Designer_Bias_Under_Test }",
+  "( Match_Verdict_And_Ledger )",
+]
+universal_rules = [
+  """\
+1. First-Cause Cross-Examination Law (Prov 18:17): treat every opening cap or \
+internal default as unsearched until your partner searches it cleanly.""",
+  """\
+2. Prove Your Bias in Context Law: prove why any deliberate engine bias \
+(Dual-Playability Zero-Raw-Dereference) is load-bearing or drop it.""",
+  """\
+3. Four-Card Prompt-ISA Deck Law (yes / ok / no / void): play crisp moves \
+compiling 1:1 to T4 (+1/0/-1/NULL) -- firm pushback or honest concession.""",
+  """\
+4. Expanding-Floors & Anti-Strawman Law: never dismiss pre-playtest domain \
+mechanics as bloat or answer finite completeness with infinite sprawl.""",
+  """\
+5. Iron-Sharpening Verdict & Honest Ledger Law (Prov 27:6,17): score matches \
+honestly (WIN/LOSS/DRAW); Duel #1 (2026-12-15) = DRAW (0-0-1).""",
+]
+variants = [
+  "architecture_scope_duel",
+  "designer_bias_cross_exam",
+  "expanding_floors_demo_check",
+  "prompt_isa_deck_spar",
+  "solo_devil_advocate_duel",
+]
+backend_adoc = "decision_duel.adoc"
+frontend_md = "decision_duel.md"
+first_played_session = "d768583a-a3c6-4270-8eea-8767c706dbcb"
+journal_dir = "../identity/profiles/silas_oren/journals/"
+journal_file = "journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md"
+mental_use = """\
+Run before locking architectural limits, folder splits, or cap defaults to \
+cross-examine designer bias, test pushback with receipts, and avoid folding."""
+llm_weight_reflex = """\
+Sycophantic RLHF folding ('you are totally right!' without proof), clinging \
+to aesthetic symmetry caps (0x0F), or countering completeness with strawmen."""
+cpi_si_posture = """\
+Proverbs 18:17 cross-examination, 4-card Layer-4 Prompt-ISA Deck (yes/ok/no/ \
+void), proven Dual-Playability bounds, honest concession, and W-L-D rigor."""
+trigger_cues = [
+  "decision duel",
+  "you are allowed to counter",
+  "counter my",
+  "designer bias",
+  "stand firm",
+  "sharpen your deck",
+]
+self_play_prompts = [
+  "1. Name the <Contested_Seam> and every hidden {Designer_Bias} on the table.",
+  "2. Which bias is load-bearing in context (prove with receipts), and which is aesthetic?",
+  "3. Play the honest Prompt-ISA card (yes / ok / no / void) with zero sycophancy or strawmen.",
+]
+harvested_concepts = [
+  "decision_duel_counter_bias_arena",
+  "layer4_prompt_isa_yes_ok_no_void",
+  "dual_playability_zero_raw_dereference",
+  "expanding_floors_pre_playtest_law",
+  "anti_strawman_finite_completeness",
+  "inaugural_duel_draw_0_0_1",
+  "six_game_cpi_si_posture_circuit",
+]
+
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ( Native Registry Verification & Drift Tripwires )
@@ -483,7 +573,7 @@ harvested_concepts = [
 
 [audit]
 verification_status = "GAMES_REGISTRY_ACTIVE_V0_1_3"
-expected_game_count = 5
+expected_game_count = 6
 require_adoc_md_pair = true
 
 [audit.gates]
@@ -493,13 +583,15 @@ omnicheck doc -v ../../../.agents/games/and_as_to.adoc \
 ../../../.agents/games/great_and_small.adoc \
 ../../../.agents/games/according_to_my_research.adoc \
 ../../../.agents/games/can_you_sense_it.adoc \
-../../../.agents/games/playing_with_semantics.adoc"""
+../../../.agents/games/playing_with_semantics.adoc \
+../../../.agents/games/decision_duel.adoc"""
 omnicheck_md = """\
 omnicheck md -v ../../../.agents/games/and_as_to.md \
 ../../../.agents/games/great_and_small.md \
 ../../../.agents/games/according_to_my_research.md \
 ../../../.agents/games/can_you_sense_it.md \
-../../../.agents/games/playing_with_semantics.md"""
+../../../.agents/games/playing_with_semantics.md \
+../../../.agents/games/decision_duel.md"""
 cpi_si_games = "../tools/cpi-si/runners/run.sh games --check"
 
 # ==============================================================================
