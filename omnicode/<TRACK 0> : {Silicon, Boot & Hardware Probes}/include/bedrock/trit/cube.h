@@ -629,29 +629,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_dist5d_chebyshe
 // || | DOC: WHAT - Formats and parses canonical "[C<cube>.<off>[<5trits>]]" tokens with zero libc and strict parity.   | || [B.3] DOC_WHAT  ||
 // || | DOC: WHY  - Lets bare-metal bootloaders and VaultFS round-trip Track 3 seals without <stdio.h> or heap allocs.  | || [B.3] DOC_WHY   ||
 // || | DOC: HOW  - B.3.1 writes/parses decimal cube/offset, cross-checks 5-trit glyphs vs intra_offset & never mutates.| || [B.3] DOC_HOW   ||
-// || | ---[ B.3.1: Freestanding Decimal Helper, omni_vx02_format() & Parity-Checked omni_vx02_parse() ]--------------- | || [B.3.1] IO_CORE ||
-/** @brief Internal zero-libc unsigned byte decimal emitter (0..255 -> 1..3 ASCII digits). */                        // | || [B.3.1] DOC_DEC ||
-static inline size_t omni_vx02_emit_u8_(uint8_t val, char *dst, size_t pos) OMNI_NOEXCEPT {                          // | || [B.3.1] FN_DEC  ||
-  const unsigned int r10 = (unsigned int)OMNI_TRIT_CUBE_RADIX_DEC;                                                   // | || [B.3.1] DC_R10  ||
-  char rev[OMNI_TRIT_CUBE_MAX_DEC_DIGITS];                                                                           // | || [B.3.1] DC_REV  ||
-  unsigned int v = (unsigned int)val;                                                                                // | || [B.3.1] DC_V    ||
-  size_t n = 0U;                                                                                                     // | || [B.3.1] DC_N    ||
-  if (v == 0U) {                                                                                                     // | || [B.3.1] DC_Z0   ||
-    dst[pos] = OMNI_TRIT_CUBE_CH_ZERO;                                                                               // | || [B.3.1] DC_ZW   ||
-    return pos + 1U;                                                                                                 // | || [B.3.1] DC_ZR   ||
-  }                                                                                                                  // | || [B.3.1] DC_EZ   ||
-  while ((v > 0U) && (n < (size_t)OMNI_TRIT_CUBE_MAX_DEC_DIGITS)) {                                                  // | || [B.3.1] DC_LP   ||
-    rev[n] = (char)((unsigned int)OMNI_TRIT_CUBE_CH_ZERO + (v % r10));                                               // | || [B.3.1] DC_DG   ||
-    v /= r10;                                                                                                        // | || [B.3.1] DC_DV   ||
-    n += 1U;                                                                                                         // | || [B.3.1] DC_NI   ||
-  }                                                                                                                  // | || [B.3.1] DC_ELP  ||
-  while (n > 0U) {                                                                                                   // | || [B.3.1] DC_RL   ||
-    n -= 1U;                                                                                                         // | || [B.3.1] DC_ND   ||
-    dst[pos] = rev[n];                                                                                               // | || [B.3.1] DC_WR   ||
-    pos += 1U;                                                                                                       // | || [B.3.1] DC_PI   ||
-  }                                                                                                                  // | || [B.3.1] DC_ERL  ||
-  return pos;                                                                                                      // ==| || [B.3.1] DC_RET  ||
-}                                                                                                                    // | || [B.3.1] END_DEC ||
+// || | ---[ B.3.1: omni_vx02_format() (via Floor 0 bytes.h) & Parity-Checked omni_vx02_parse() ]---------------------- | || [B.3.1] IO_CORE ||
 /** @brief Format canonical VX02 coordinate as NUL-terminated "[C<cube>.<off>[<5trits>]]". */                        // | || [B.3.1] DOC_FMT ||
 OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_format(                                             // | || [B.3.1] FN_FMT1 ||
     const omnicode_vx02_coord_t *coord, char *out_buf, size_t cap, size_t *out_len                                   // | || [B.3.1] FN_FMT2 ||
@@ -660,7 +638,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_format(        
   char g5[OMNI_TRIT_TRYTE5_GLYPH_LEN];                                                                               // | || [B.3.1] FM_G5   ||
   enum omnicode_trit_status st;                                                                                      // | || [B.3.1] FM_ST   ||
   size_t pos = 0U;                                                                                                   // | || [B.3.1] FM_POS  ||
-  uint8_t k;                                                                                                         // | || [B.3.1] FM_K    ||
+  size_t dlen = 0U;                                                                                                  // | || [B.3.1] FM_DLN  ||
   if (out_buf == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                           // | || [B.3.1] FM_NL   ||
   st = omni_vx02_to_ordinal(coord, &ord);                                                                            // | || [B.3.1] FM_VL   ||
   if (st != OMNI_TRIT_OK) { return st; }                                                                             // | || [B.3.1] FM_VE   ||
@@ -673,16 +651,23 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_format(        
   pos += 1U;                                                                                                         // | || [B.3.1] FM_P0   ||
   out_buf[pos] = OMNI_TRIT_CUBE_CH_C;                                                                                // | || [B.3.1] FM_W1   ||
   pos += 1U;                                                                                                         // | || [B.3.1] FM_P1   ||
-  pos = omni_vx02_emit_u8_(coord->cube_idx, out_buf, pos);                                                           // | || [B.3.1] FM_WC   ||
+  if (!omni_dec_write_u64(out_buf + pos, cap - pos, (uint64_t)coord->cube_idx, &dlen)) {                             // | || [B.3.1] FM_WC   ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.1] FM_WCE  ||
+  }                                                                                                                  // | || [B.3.1] FM_EWC  ||
+  pos += dlen;                                                                                                       // | || [B.3.1] FM_PC   ||
   out_buf[pos] = OMNI_TRIT_CUBE_CH_DOT;                                                                              // | || [B.3.1] FM_WD   ||
   pos += 1U;                                                                                                         // | || [B.3.1] FM_PD   ||
-  pos = omni_vx02_emit_u8_(coord->intra_offset, out_buf, pos);                                                       // | || [B.3.1] FM_WO   ||
+  if (!omni_dec_write_u64(out_buf + pos, cap - pos, (uint64_t)coord->intra_offset, &dlen)) {                         // | || [B.3.1] FM_WO   ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.1] FM_WOE  ||
+  }                                                                                                                  // | || [B.3.1] FM_EWO  ||
+  pos += dlen;                                                                                                       // | || [B.3.1] FM_PO   ||
   out_buf[pos] = OMNI_TRIT_CUBE_CH_LBRK;                                                                             // | || [B.3.1] FM_W2   ||
   pos += 1U;                                                                                                         // | || [B.3.1] FM_P2   ||
-  for (k = 0U; k < (uint8_t)OMNI_TRIT_TRYTE5_GLYPH_LEN; ++k) {                                                       // | || [B.3.1] FM_LP   ||
-    out_buf[pos] = g5[k];                                                                                            // | || [B.3.1] FM_WG   ||
-    pos += 1U;                                                                                                       // | || [B.3.1] FM_PG   ||
-  }                                                                                                                  // | || [B.3.1] FM_ELP  ||
+  if (omni_memcpy_bytes(out_buf + pos, g5, (size_t)OMNI_TRIT_TRYTE5_GLYPH_LEN)                                       // | || [B.3.1] FM_WG1  ||
+      != OMNI_BYTES_PROCEED) {                                                                                       // | || [B.3.1] FM_WG2  ||
+    return OMNI_TRIT_ERR_OVERFLOW;                                                                                   // | || [B.3.1] FM_WGE  ||
+  }                                                                                                                  // | || [B.3.1] FM_EWG  ||
+  pos += (size_t)OMNI_TRIT_TRYTE5_GLYPH_LEN;                                                                         // | || [B.3.1] FM_PG   ||
   out_buf[pos] = OMNI_TRIT_CUBE_CH_RBRK;                                                                             // | || [B.3.1] FM_W3   ||
   pos += 1U;                                                                                                         // | || [B.3.1] FM_P3   ||
   out_buf[pos] = OMNI_TRIT_CUBE_CH_RBRK;                                                                             // | || [B.3.1] FM_W4   ||
@@ -707,8 +692,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_parse(         
     return OMNI_TRIT_ERR_PARITY;                                                                                     // | || [B.3.1] PR_PFE  ||
   }                                                                                                                  // | || [B.3.1] PR_EPF  ||
   pos += (size_t)OMNI_PACK_TRIT2_BITS;                                                                               // | || [B.3.1] PR_P2   ||
-  while ((pos < len) && (str[pos] >= OMNI_TRIT_CUBE_CH_ZERO)                                                         // | || [B.3.1] PR_CL1  ||
-         && (str[pos] <= OMNI_TRIT_CUBE_CH_NINE)) {                                                                  // | || [B.3.1] PR_CL2  ||
+  while ((pos < len) && omni_is_ascii_digit(str[pos])) {                                                             // | || [B.3.1] PR_CL1  ||
     if (digits >= (size_t)OMNI_TRIT_CUBE_MAX_DEC_DIGITS) { return OMNI_TRIT_ERR_OVERFLOW; }                          // | || [B.3.1] PR_CD3  ||
     cube_v = (cube_v * r10) + (unsigned int)(str[pos] - OMNI_TRIT_CUBE_CH_ZERO);                                     // | || [B.3.1] PR_CV   ||
     digits += 1U;                                                                                                    // | || [B.3.1] PR_CI   ||
@@ -719,8 +703,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_parse(         
   }                                                                                                                  // | || [B.3.1] PR_DOTE ||
   pos += 1U;                                                                                                         // | || [B.3.1] PR_DP   ||
   digits = 0U;                                                                                                       // | || [B.3.1] PR_D0   ||
-  while ((pos < len) && (str[pos] >= OMNI_TRIT_CUBE_CH_ZERO)                                                         // | || [B.3.1] PR_OL1  ||
-         && (str[pos] <= OMNI_TRIT_CUBE_CH_NINE)) {                                                                  // | || [B.3.1] PR_OL2  ||
+  while ((pos < len) && omni_is_ascii_digit(str[pos])) {                                                             // | || [B.3.1] PR_OL1  ||
     if (digits >= (size_t)OMNI_TRIT_CUBE_MAX_DEC_DIGITS) { return OMNI_TRIT_ERR_OVERFLOW; }                          // | || [B.3.1] PR_OD3  ||
     off_v = (off_v * r10) + (unsigned int)(str[pos] - OMNI_TRIT_CUBE_CH_ZERO);                                       // | || [B.3.1] PR_OV   ||
     digits += 1U;                                                                                                    // | || [B.3.1] PR_OI   ||
@@ -758,7 +741,16 @@ OMNI_NODISCARD static inline enum omnicode_trit_status omni_vx02_parse(         
 OMNI_NODISCARD static inline enum omnicode_trit_cube_status omni_trit_cube_t4_meet(                                  // | || [B.4.1] FN_MT1  ||
     enum omnicode_trit_cube_status a, enum omnicode_trit_cube_status b                                               // | || [B.4.1] FN_MT2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.1] FN_MT3  ||
-  return ((int)a < (int)b) ? a : b;                                                                                // ==| || [B.4.1] MT_RET  ||
+  if ((a <= OMNI_TRIT_CUBE_HALT) || (b <= OMNI_TRIT_CUBE_HALT)) {                                                    // | || [B.4.1] MT_HLT  ||
+    return OMNI_TRIT_CUBE_HALT;                                                                                      // | || [B.4.1] MT_HR   ||
+  }                                                                                                                  // | || [B.4.1] MT_HE   ||
+  if ((a <= OMNI_TRIT_CUBE_ROLLBACK) || (b <= OMNI_TRIT_CUBE_ROLLBACK)) {                                            // | || [B.4.1] MT_RBK  ||
+    return OMNI_TRIT_CUBE_ROLLBACK;                                                                                  // | || [B.4.1] MT_RR   ||
+  }                                                                                                                  // | || [B.4.1] MT_RE   ||
+  if ((a <= OMNI_TRIT_CUBE_AWAIT) || (b <= OMNI_TRIT_CUBE_AWAIT)) {                                                  // | || [B.4.1] MT_AWT  ||
+    return OMNI_TRIT_CUBE_AWAIT;                                                                                     // | || [B.4.1] MT_AR   ||
+  }                                                                                                                  // | || [B.4.1] MT_AE   ||
+  return OMNI_TRIT_CUBE_PROCEED;                                                                                   // ==| || [B.4.1] MT_RET  ||
 }                                                                                                                    // | || [B.4.1] END_MT  ||
 /** @brief True iff provenance tag lies within the 2-bit bitmask corridor [0..3]. */                                 // | || [B.4.1] DOC_SV  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.1] RET_SV  ||
@@ -820,7 +812,6 @@ OMNI_NODISCARD static inline enum omnicode_trit_cube_status omni_trit_cube_resol
     v_st = omni_trit_cube_t4_meet(omni_trit_cube_validate_cfg(&chosen), OMNI_TRIT_CUBE_AWAIT);                       // | || [B.4.1] FLB_VAL ||
   } else {                                                                                                           // | || [B.4.1] DAT_ELS ||
     chosen = *raw_cfg;                                                                                               // | || [B.4.1] DAT_CPY ||
-    src = (caller_src == OMNI_TRIT_CUBE_SRC_FALLBACK) ? OMNI_TRIT_CUBE_SRC_DATA : caller_src;                        // | || [B.4.1] DAT_SDT ||
     v_st = omni_trit_cube_validate_cfg(&chosen);                                                                     // | || [B.4.1] DAT_VAL ||
   }                                                                                                                  // | || [B.4.1] FLB_END ||
   if ((out_cfg == OMNI_NULL) || !omni_trit_cube_source_is_valid(caller_src)) {                                       // | || [B.4.1] SINK_IF ||
@@ -828,6 +819,9 @@ OMNI_NODISCARD static inline enum omnicode_trit_cube_status omni_trit_cube_resol
   }                                                                                                                  // | || [B.4.1] SINK_EN ||
   OMNI_TRIPWIRE_GATE(v_st != OMNI_TRIT_CUBE_HALT, OMNI_TRIT_CUBE_HALT);                                              // | || [B.4.1] DAT_HLT ||
   OMNI_THROW_IF(v_st == OMNI_TRIT_CUBE_ROLLBACK, OMNI_TRIT_CUBE_ROLLBACK);                                           // | || [B.4.1] DAT_RBK ||
+  if (raw_cfg != OMNI_NULL) {                                                                                        // | || [B.4.1] DAT_US1 ||
+    src = (caller_src == OMNI_TRIT_CUBE_SRC_FALLBACK) ? OMNI_TRIT_CUBE_SRC_DATA : caller_src;                        // | || [B.4.1] DAT_SDT ||
+  }                                                                                                                  // | || [B.4.1] DAT_US2 ||
   if (omni_trit_cube_source_has_config(src)) {                                                                       // | || [B.4.1] DAT_CFG ||
     v_st = omni_trit_cube_t4_meet(v_st, OMNI_TRIT_CUBE_AWAIT);                                                       // | || [B.4.1] DAT_CAW ||
   }                                                                                                                  // | || [B.4.1] DAT_ECF ||

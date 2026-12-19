@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-11                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -70,7 +70,7 @@
 || +---[ O.3: CAPABILITIES AXIOMS & O.4: FLOOR 4A SUB-HUB LEAF BITS | Z=0 SILICON BOUNDS ]------------------------------+ || [O.3/O.4] Z=0   ||
 || | ROOM 2.2: LIMB 0x40 BOUNDS, UPSTREAM MASKS, TRYTE5 TRAPS & POD FOOTPRINT                                           | || [O.3] HEADER    ||
 || | interface_rev : 5 | limb_bit : 0x40 | leaf_count : 4 | sub_hub_mask : 0x0F | coherent : [0x00,0x01,0x03,0x07,0x0F] | || [O.3] LIMB_MSK  ||
-|| | upstream_masks : hub=FF/0F/07/07 | types_chs=0x05 | env/bus_chs=0x04 | leaf_snt=0x01 | domains=6 (48b; 48..63=0)   | || [O.3] UP_MASKS  ||
+|| | upstream_masks : hub=FF/0F/07/07/07 (intg) | types_c=0x05 | env/bus_c=0x04 | leaf_s=0x01 | 6 doms (48b; 48..63=0)  | || [O.3] UP_MASKS  ||
 || | traps : BND=249 (0xF9) | PAR=251 (0xFB) | THRM=253 (0xFD) | WX=243 (0xF3) | NULL=255 (0xFF) | -8/-7/-10..-13       | || [O.3] TRAPS     ||
 || | reserves : ram=64/3072..16384MiB | vram=350..4096MiB | thermal_ceil=100% (clamp_hi=80%) | simd=[8,16,32,64]B       | || [O.3] RESERVES  ||
 || | vec_masks : dom0=0x34 | os_gate=0x100034 | shd32=0x100030 | shd16=0x100034 | scl=0x1000FF | all=0x0000FFFFFFFFFFFF | || [O.3] VEC_MSKS  ||
@@ -157,7 +157,7 @@
 || +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
 || | [S.1] Always Pass (S.1)  : domains=6 | bits=48 | envs=4 | header_entries=5 (5 active) | limb=0x40 | sub_hub=0x0F   | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | reserved_48_63_zero=true        | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : active_5_staged_0=true | up=FF/0F/07/07 | policy_in_cfg=true | zero_ext_deps=true       | || [S.3] CALIPER   ||
+|| | [S.3] Invariants  (S.3)  : active_5_staged_0=true | up=FF/0F/07/07/07 | policy_in_cfg=true | zero_ext_deps=true    | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
 || +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
 || | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | floor4a_below_floor5=true | T4 Catch/Throw/Trip=active  | || [S.4] PARITY    ||

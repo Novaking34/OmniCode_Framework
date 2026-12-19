@@ -113,16 +113,16 @@ extern "C" {                                                                    
 #define OMNI_SCAN_PATH_SCHEME_COUNT OMNI_U_CONST(4)                                                                // ==| || [PIN] SCHEMES=4 ||
 /** @brief Immutable lower bound (32 B) for clamped OMNI_SCAN_PATH_MAX_BYTES corridor. */                            // | || [O.3.1] DOC_BMN ||
 #define OMNI_SCAN_PATH_MIN_BYTES_ABS OMNI_U_CONST(32)                                                                // | || [PIN] BYT_MIN   ||
-/** @brief Immutable upper ceiling (255 B) for clamped OMNI_SCAN_PATH_MAX_BYTES corridor. */                         // | || [O.3.1] DOC_BMX ||
-#define OMNI_SCAN_PATH_MAX_BYTES_ABS OMNI_U_CONST(255)                                                             // ==| || [PIN] BYT_MAX   ||
+/** @brief Immutable upper ceiling (4096 B) for clamped OMNI_SCAN_PATH_MAX_BYTES corridor. */                        // | || [O.3.1] DOC_BMX ||
+#define OMNI_SCAN_PATH_MAX_BYTES_ABS OMNI_U_CONST(4096)                                                            // ==| || [PIN] BYT_MAX   ||
 /** @brief Immutable lower bound (2) for clamped OMNI_SCAN_PATH_MAX_DEPTH corridor. */                               // | || [O.3.1] DOC_DMN ||
 #define OMNI_SCAN_PATH_MIN_DEPTH_ABS OMNI_U_CONST(2)                                                                 // | || [PIN] DPT_MIN   ||
 /** @brief Immutable upper ceiling (64) for clamped OMNI_SCAN_PATH_MAX_DEPTH corridor. */                            // | || [O.3.1] DOC_DMX ||
 #define OMNI_SCAN_PATH_MAX_DEPTH_ABS OMNI_U_CONST(64)                                                              // ==| || [PIN] DPT_MAX   ||
-/** @brief Pure survival fallback byte ceiling (255 B) matching bedrock_config.toml. */                              // | || [O.3.1] DOC_BDF ||
-#define OMNI_SCAN_PATH_DEF_BYTES_FALLBACK OMNI_U_CONST(255)                                                          // | || [PIN] DEF_BYT   ||
-/** @brief Pure survival fallback path segment depth ceiling (16) matching bedrock_config.toml. */                   // | || [O.3.1] DOC_DDF ||
-#define OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK OMNI_U_CONST(16)                                                           // | || [PIN] DEF_DPT   ||
+/** @brief Survival fallback byte ceiling (512 B = 1 VaultFS sector) matching bedrock_config. */                     // | || [O.3.1] DOC_BDF ||
+#define OMNI_SCAN_PATH_DEF_BYTES_FALLBACK OMNI_U_CONST(512)                                                          // | || [PIN] DEF_BYT   ||
+/** @brief Pure survival fallback path segment depth ceiling (32) matching bedrock_config.toml. */                   // | || [O.3.1] DOC_DDF ||
+#define OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK OMNI_U_CONST(32)                                                           // | || [PIN] DEF_DPT   ||
 /** @brief Inclusive maximum Track directory index in `<TRACK N> : {Role}` (7 -> Tracks 0..7). */                    // | || [O.3.1] DOC_TRK ||
 #define OMNI_SCAN_PATH_TRACK_MAX OMNI_U_CONST(7)                                                                     // | || [PIN] TRK_MAX7  ||
 /** @brief Inclusive maximum Track 3 VX02 hypercube index (`C0..C127`). */                                           // | || [O.3.1] DOC_CUB ||
@@ -181,6 +181,8 @@ extern "C" {                                                                    
 #define OMNI_SCAN_PATH_PLUS_CH '+'                                                                                   // | || [PIN] CH_PLUS   ||
 /** @brief Structural ASCII pin for '_' identifier underscore (0x5F). */                                             // | || [O.3.1] DOC_UND ||
 #define OMNI_SCAN_PATH_UNDER_CH '_'                                                                                  // | || [PIN] CH_UNDER  ||
+/** @brief Third zero-padding index inside 12B omnicode_scan_path_cfg_t.reserved_pad[3] (2). */                      // | || [O.3.1] DOC_PD2 ||
+#define OMNI_SCAN_PATH_PAD_IDX2 OMNI_U_CONST(2)                                                                      // | || [PIN] PAD_IDX2  ||
 /** @brief Leaf 4 mode bit 0 (0x01): URI scheme classifier lane enabled. */                                          // | || [O.3.1] DOC_M0  ||
 #define OMNI_SCAN_PATH_MODE_URI OMNI_U_CONST(0x01)                                                                   // | || [PIN] MODE_URI  ||
 /** @brief Leaf 4 mode bit 1 (0x02): '/' segment cursor & traversal firewall enabled. */                             // | || [O.3.1] DOC_M1  ||
@@ -195,8 +197,8 @@ extern "C" {                                                                    
 #define OMNI_SCAN_PATH_MODE_COUNT OMNI_U_CONST(4)                                                                    // | || [PIN] MCNT=4    ||
 /** @brief Fail-closed void poison sentinel (0xFF) forcing immediate NULL:HALT (-2). */                              // | || [O.3.1] DOC_VD  ||
 #define OMNI_SCAN_PATH_VOID_U8 OMNI_U_CONST(0xFF)                                                                    // | || [PIN] VOID_0XFF ||
-/** @brief Byte size of stack-only 8B Leaf 4 policy card POD (omnicode_scan_path_cfg_t). */                          // | || [O.3.1] DOC_C8  ||
-#define OMNI_SCAN_PATH_CFG_BYTES OMNI_U_CONST(8)                                                                     // | || [PIN] CFG_8B    ||
+/** @brief Byte size of stack-only 12B Leaf 4 policy card POD (omnicode_scan_path_cfg_t). */                         // | || [O.3.1] DOC_C8  ||
+#define OMNI_SCAN_PATH_CFG_BYTES OMNI_U_CONST(12)                                                                    // | || [PIN] CFG_12B   ||
 /** @brief Byte size of stack-only 20B Leaf 4 Flight Card POD (flight_card_t). */                                    // | || [O.3.1] DOC_F20 ||
 #define OMNI_SCAN_PATH_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                            // | || [PIN] FC_20B    ||
 /** @brief Floor 2B Leaf 4 baton bit (0x10) matching scan/scan.h OMNI_SCAN_BIT_PATH. */                              // | || [O.3.1] DOC_LB  ||
@@ -217,10 +219,10 @@ extern "C" {                                                                    
 enum omnicode_scan_path_axiom {                                                                                      // | || [O.3.2] AX_ENUM ||
   OMNI_SCAN_PATH_AXIOM_REV = 5,         /**< ABI interface revision pin (Rev 5). */                                  // | || [O.3.2] AX_REV  ||
   OMNI_SCAN_PATH_AXIOM_SCHEMES = 4,     /**< Canonical URI scheme count (4). */                                      // | || [O.3.2] AX_SCH  ||
-  OMNI_SCAN_PATH_AXIOM_MAX_BYTES = 255, /**< Immutable path byte ceiling (255 B). */                                 // | || [O.3.2] AX_BYT  ||
+  OMNI_SCAN_PATH_AXIOM_MAX_BYTES = 4096,/**< Immutable path byte ceiling (4096 B = 4KiB page). */                    // | || [O.3.2] AX_BYT  ||
   OMNI_SCAN_PATH_AXIOM_MAX_DEPTH = 64,  /**< Immutable path depth ceiling (64). */                                   // | || [O.3.2] AX_DPT  ||
   OMNI_SCAN_PATH_AXIOM_MODE_ALL = 15,   /**< Full 4-bit Leaf 4 mode ceiling (0x0F). */                               // | || [O.3.2] AX_MAL  ||
-  OMNI_SCAN_PATH_AXIOM_CFG_BYTES = 8,   /**< Stack-only policy card POD byte size (8 B). */                          // | || [O.3.2] AX_CF8  ||
+  OMNI_SCAN_PATH_AXIOM_CFG_BYTES = 12,  /**< Stack-only policy card POD byte size (12 B). */                         // | || [O.3.2] AX_CF12 ||
   OMNI_SCAN_PATH_AXIOM_FC_BYTES = 20,   /**< Stack-only Flight Card POD byte size (20 B). */                         // | || [O.3.2] AX_FC20 ||
   OMNI_SCAN_PATH_AXIOM_BATON_BIT = 16,  /**< Floor 2B Leaf 4 baton bit (0x10). */                                    // | || [O.3.2] AX_BT10 ||
   OMNI_SCAN_PATH_AXIOM_CUM_MASK = 31    /**< Cumulative Floor 2B Leaf 0..4 mask (0x1F). */                           // | || [O.3.2] AX_CM1F ||
@@ -306,12 +308,12 @@ omni_scan_path_mode_mask_valid(uint8_t mode_mask) OMNI_NOEXCEPT {               
 #define OMNI_SCAN_PATH_DEF_MODE_MASK OMNI_SCAN_PATH_MODE_ALL                                                         // | || [DFLT] MOD=0X0F ||
 #endif /* OMNI_SCAN_PATH_DEF_MODE_MASK */                                                                            // | || [O.4.2] END_MOD ||
 #ifndef OMNI_SCAN_PATH_MAX_BYTES                                                                                     // | || [O.4.2] IF_BYT  ||
-/** @brief Quarantined default path byte length ceiling (default 255, corridor [32..255]). */                        // | || [O.4.2] DOC_BYT ||
-#define OMNI_SCAN_PATH_MAX_BYTES OMNI_SCAN_PATH_DEF_BYTES_FALLBACK                                                   // | || [DFLT] BYT=255  ||
+/** @brief Quarantined default path byte length ceiling (default 512, corridor [32..4096]). */                       // | || [O.4.2] DOC_BYT ||
+#define OMNI_SCAN_PATH_MAX_BYTES OMNI_SCAN_PATH_DEF_BYTES_FALLBACK                                                   // | || [DFLT] BYT=512  ||
 #endif /* OMNI_SCAN_PATH_MAX_BYTES */                                                                                // | || [O.4.2] END_BYT ||
 #ifndef OMNI_SCAN_PATH_MAX_DEPTH                                                                                     // | || [O.4.2] IF_DPT  ||
-/** @brief Quarantined default path segment depth ceiling (default 16, corridor [2..64]). */                         // | || [O.4.2] DOC_DPT ||
-#define OMNI_SCAN_PATH_MAX_DEPTH OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK                                                   // | || [DFLT] DPT=16   ||
+/** @brief Quarantined default path segment depth ceiling (default 32, corridor [2..64]). */                         // | || [O.4.2] DOC_DPT ||
+#define OMNI_SCAN_PATH_MAX_DEPTH OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK                                                   // | || [DFLT] DPT=32   ||
 #endif /* OMNI_SCAN_PATH_MAX_DEPTH */                                                                                // | || [O.4.2] END_DPT ||
 #if (((OMNI_SCAN_PATH_DEF_MODE_MASK) & OMNI_SCAN_PATH_MODE_WX_LOCK) == OMNI_U_CONST(0))                              // | || [O.4.2] CLM_WX  ||
 #error "O.4 OMNI_SCAN_PATH_DEF_MODE_MASK must keep bit 3 (0x08 WX_LOCK) armed"                                       // | || [O.4.2] ERR_WX  ||
@@ -323,7 +325,7 @@ omni_scan_path_mode_mask_valid(uint8_t mode_mask) OMNI_NOEXCEPT {               
 #error "O.4 OMNI_SCAN_PATH_MAX_BYTES fell below O.3 floor (32 B)"                                                    // | || [O.4.2] ERR_BL  ||
 #endif                                                                                                               // | || [O.4.2] END_CBL ||
 #if ((OMNI_SCAN_PATH_MAX_BYTES) > OMNI_SCAN_PATH_MAX_BYTES_ABS)                                                      // | || [O.4.2] CLM_BH  ||
-#error "O.4 OMNI_SCAN_PATH_MAX_BYTES exceeded O.3 ceiling (255 B)"                                                   // | || [O.4.2] ERR_BH  ||
+#error "O.4 OMNI_SCAN_PATH_MAX_BYTES exceeded O.3 ceiling (4096 B)"                                                  // | || [O.4.2] ERR_BH  ||
 #endif                                                                                                               // | || [O.4.2] END_CBH ||
 #if ((OMNI_SCAN_PATH_MAX_DEPTH) < OMNI_SCAN_PATH_MIN_DEPTH_ABS)                                                      // | || [O.4.2] CLM_DL  ||
 #error "O.4 OMNI_SCAN_PATH_MAX_DEPTH fell below O.3 floor (2)"                                                       // | || [O.4.2] ERR_DL  ||
@@ -361,25 +363,25 @@ typedef enum omnicode_scan_path_cpi_signal {                                    
   OMNI_SCAN_PATH_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on traversal/OOB drift. */                   // | || [-1] CPI_THROW  ||
   OMNI_SCAN_PATH_CPI_TRIP = -2   /**< NULL:TRIP (-2): Breaker on void/W^X/ctrl/identity fail. */                     // | || [NULL] CPI_TRIP ||
 } omnicode_scan_path_cpi_signal_t;                                                                                   // | || [O.4.3] CPI_END ||
-/** @brief Stack-only 8B POD Leaf 4 Scan Path policy card (4B align, 0 pad, #[repr(C)] ABI). */                      // | || [O.4.3] DOC_CFG ||
+/** @brief Stack-only 12B POD Leaf 4 Scan Path policy card (4B align, 0 pad, #[repr(C)] ABI). */                     // | || [O.4.3] DOC_CFG ||
 typedef struct omnicode_scan_path_cfg {                                                                              // | || [O.4.3] CFG_STR ||
   uint32_t version_tag;     /**< Interface rev matching OMNI_SCAN_PATH_INTERFACE_REV (0..3). */                      // | || [POD] VERSION   ||
-  uint8_t mode_mask;        /**< Active Leaf 4 mode mask in [0x08..0x0F] (byte 4). */                                // | || [POD] MODE_MSK  ||
-  uint8_t max_bytes;        /**< Active path byte length ceiling [32..255] (byte 5). */                              // | || [POD] MAX_BYTES ||
-  uint8_t max_depth;        /**< Active path segment depth ceiling [2..64] (byte 6). */                              // | || [POD] MAX_DEPTH ||
-  uint8_t scheme_count_pin; /**< Pinned URI scheme count == 4 (byte 7). */                                           // | || [POD] SCHM_PIN  ||
+  uint16_t max_bytes;       /**< Active path byte length ceiling [32..4096] (bytes 4..5). */                         // | || [POD] MAX_BYTES ||
+  uint8_t mode_mask;        /**< Active Leaf 4 mode mask in [0x08..0x0F] (byte 6). */                                // | || [POD] MODE_MSK  ||
+  uint8_t max_depth;        /**< Active path segment depth ceiling [2..64] (byte 7). */                              // | || [POD] MAX_DEPTH ||
+  uint8_t scheme_count_pin; /**< Pinned URI scheme count == 4 (byte 8). */                                           // | || [POD] SCHM_PIN  ||
+  uint8_t reserved_pad[3];  /**< Explicit zero ABI padding bytes (bytes 9..11). */                                   // | || [POD] PAD_ZERO  ||
 } omnicode_scan_path_cfg_t;                                                                                        // ==| || [POD] END_CF    ||
 /** @brief Stack-only 20B POD Flight Card carrying Leaf 4 path pins, T4 & 0x1F baton. */                             // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_scan_path_flight_card {                                                                      // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev; /**< Interface rev matching OMNI_SCAN_PATH_INTERFACE_REV (0..3). */                        // | || [FC] INTF_REV   ||
-  uint8_t scheme_count;   /**< Canonical URI scheme count == 4 (byte 4). */                                          // | || [FC] SCHM_4     ||
-  uint8_t max_bytes;      /**< Resolved path byte ceiling [32..255] (byte 5). */                                     // | || [FC] MAX_BYTES  ||
-  uint8_t max_depth;      /**< Resolved path segment depth ceiling [2..64] (byte 6). */                              // | || [FC] MAX_DEPTH  ||
-  uint8_t mode_mask;      /**< Resolved Leaf 4 mode mask in [0x08..0x0F] (byte 7). */                                // | || [FC] MODE_MSK   ||
-  uint8_t upstream_mask;  /**< Active upstream Leaf 0..3 identity mask 0x0F (byte 8). */                             // | || [FC] UP_MASK    ||
-  uint8_t source;         /**< Provenance omnicode_scan_path_source_t (0..3, byte 9). */                             // | || [FC] SOURCE     ||
-  uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 10). */                          // | || [FC] COMMIT_OK  ||
-  uint8_t pad_zero;       /**< Explicit zero ABI padding byte (byte 11). */                                          // | || [FC] PAD_ZERO   ||
+  uint16_t max_bytes;     /**< Resolved path byte ceiling [32..4096] (bytes 4..5). */                                // | || [FC] MAX_BYTES  ||
+  uint8_t scheme_count;   /**< Canonical URI scheme count == 4 (byte 6). */                                          // | || [FC] SCHM_4     ||
+  uint8_t max_depth;      /**< Resolved path segment depth ceiling [2..64] (byte 7). */                              // | || [FC] MAX_DEPTH  ||
+  uint8_t mode_mask;      /**< Resolved Leaf 4 mode mask in [0x08..0x0F] (byte 8). */                                // | || [FC] MODE_MSK   ||
+  uint8_t upstream_mask;  /**< Active upstream Leaf 0..3 identity mask 0x0F (byte 9). */                             // | || [FC] UP_MASK    ||
+  uint8_t source;         /**< Provenance omnicode_scan_path_source_t (0..3, byte 10). */                            // | || [FC] SOURCE     ||
+  uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                          // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;     /**< Block 4 A.1 static & nominal path/URI verdict (byte 12). */                           // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;   /**< Block 4 A.2 fault-inversion & firewall verdict (byte 13). */                          // | || [FC] SEC2_VAL   ||
   int8_t sec3_triad;      /**< Block 4 A.3 live 4-Signal Quad triad_gate verdict (byte 14). */                       // | || [FC] SEC3_TRD   ||
@@ -393,29 +395,33 @@ typedef struct omnicode_scan_path_flight_card {                                 
 #define OMNI_SPT_R OMNI_SCAN_PATH_AXIOM_REV                                                                          // | || [O.4.3] SH_REV  ||
 /** @brief Internal narrowing-safe u8 alias for OMNI_SCAN_PATH_DEF_MODE_MASK. */                                     // | || [O.4.3] DOC_SR2 ||
 #define OMNI_SPT_M ((uint8_t)OMNI_SCAN_PATH_DEF_MODE_MASK)                                                           // | || [O.4.3] SH_MOD  ||
-/** @brief Internal narrowing-safe u8 alias for OMNI_SCAN_PATH_MAX_BYTES. */                                         // | || [O.4.3] DOC_SR3 ||
-#define OMNI_SPT_B ((uint8_t)OMNI_SCAN_PATH_MAX_BYTES)                                                               // | || [O.4.3] SH_BYT  ||
+/** @brief Internal narrowing-safe u16 alias for OMNI_SCAN_PATH_MAX_BYTES. */                                        // | || [O.4.3] DOC_SR3 ||
+#define OMNI_SPT_B ((uint16_t)OMNI_SCAN_PATH_MAX_BYTES)                                                              // | || [O.4.3] SH_BYT  ||
 /** @brief Internal narrowing-safe u8 alias for OMNI_SCAN_PATH_MAX_DEPTH. */                                         // | || [O.4.3] DOC_SR4 ||
 #define OMNI_SPT_D ((uint8_t)OMNI_SCAN_PATH_MAX_DEPTH)                                                               // | || [O.4.3] SH_DPT  ||
 /** @brief Internal narrowing-safe u8 alias for OMNI_SCAN_PATH_SCHEME_COUNT. */                                      // | || [O.4.3] DOC_SR5 ||
 #define OMNI_SPT_S ((uint8_t)OMNI_SCAN_PATH_SCHEME_COUNT)                                                            // | || [O.4.3] SH_SCH  ||
+/** @brief Internal explicit zero-padding array initializer for 12B omnicode_scan_path_cfg_t. */                     // | || [O.4.3] DOC_PZ  ||
+#define OMNI_SPT_Z {0U, 0U, 0U}                                                                                      // | || [O.4.3] SH_PAD  ||
+/** @brief Internal combined tail initializer (scheme_count_pin + 3B zero pad) for 12B POD. */                       // | || [O.4.3] DOC_TL  ||
+#define OMNI_SPT_T OMNI_SPT_S, OMNI_SPT_Z                                                                            // | || [O.4.3] SH_TAIL ||
 /** @brief Compiled active POD initializer built from O.3 rev & O.4 scan path policy valves. */                      // | || [O.4.3] DOC_INI ||
-#define OMNI_SCAN_PATH_DEFAULT_CFG {OMNI_SPT_R, OMNI_SPT_M, OMNI_SPT_B, OMNI_SPT_D, OMNI_SPT_S}                      // | || [O.4.3] DFLT_CF ||
+#define OMNI_SCAN_PATH_DEFAULT_CFG {OMNI_SPT_R, OMNI_SPT_B, OMNI_SPT_M, OMNI_SPT_D, OMNI_SPT_T}                      // | || [O.4.3] DFLT_CF ||
 /** @brief Internal baseline u8 alias for un-overridden survival fallback mode mask (0x0F). */                       // | || [O.4.3] DOC_FM  ||
 #define OMNI_SPT_FM ((uint8_t)OMNI_SCAN_PATH_MODE_ALL)                                                               // | || [O.4.3] FB_MOD  ||
-/** @brief Internal baseline u8 alias for un-overridden max_bytes fallback (255). */                                 // | || [O.4.3] DOC_FB  ||
-#define OMNI_SPT_FB ((uint8_t)OMNI_SCAN_PATH_DEF_BYTES_FALLBACK)                                                     // | || [O.4.3] FB_BYT  ||
-/** @brief Internal baseline u8 alias for un-overridden max_depth fallback (16). */                                  // | || [O.4.3] DOC_FD  ||
+/** @brief Internal baseline u16 alias for un-overridden max_bytes fallback (512). */                                // | || [O.4.3] DOC_FB  ||
+#define OMNI_SPT_FB ((uint16_t)OMNI_SCAN_PATH_DEF_BYTES_FALLBACK)                                                    // | || [O.4.3] FB_BYT  ||
+/** @brief Internal baseline u8 alias for un-overridden max_depth fallback (32). */                                  // | || [O.4.3] DOC_FD  ||
 #define OMNI_SPT_FD ((uint8_t)OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK)                                                     // | || [O.4.3] FB_DPT  ||
-/** @brief Pure baseline survival fallback Leaf 4 POD initializer (0x0F, 255B, depth=16, 4). */                      // | || [O.4.3] DOC_FBC ||
-#define OMNI_SCAN_PATH_FALLBACK_CFG {OMNI_SPT_R, OMNI_SPT_FM, OMNI_SPT_FB, OMNI_SPT_FD, OMNI_SPT_S}                  // | || [O.4.3] FLBK_CF ||
+/** @brief Pure baseline survival fallback Leaf 4 POD initializer (0x0F, 512B, depth=32, 4). */                      // | || [O.4.3] DOC_FBC ||
+#define OMNI_SCAN_PATH_FALLBACK_CFG {OMNI_SPT_R, OMNI_SPT_FB, OMNI_SPT_FM, OMNI_SPT_FD, OMNI_SPT_T}                  // | || [O.4.3] FLBK_CF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Acts like a straight-highway tollgate checking links, Track names, and verse labels    : || [O.5] HUMAN     ||
 // ||   :   before any file opens, refusing traversal tricks (`..`), backslashes, or broken bytes without side effects. : || [O.5] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 2B Leaf 4 (0x0F -> 0x1F) over   : || [O.5] ENGINE    ||
-// ||   :   identity.h: ASM-safe Rev 5/scheme/corridor pins, 3 clamped valves & 8B/20B Twin-Rail PODs ahead of scan.h.  : || [O.5] ENGINE+   ||
+// ||   :   identity.h: ASM-safe Rev 5/scheme/corridor pins, 3 clamped valves & 12B/20B Twin-Rail PODs ahead of scan.h. : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture class=c_header | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true           : || [O.6] POSTURE   ||
@@ -681,9 +687,18 @@ omni_scan_path_fallback_cfg(void) OMNI_NOEXCEPT {                               
 /** @brief Quad-state T4 lattice meet returning the stricter of two -SI path statuses. */                            // | || [B.2.1] DOC_MT  ||
 OMNI_NODISCARD static inline enum omnicode_scan_path_status omni_scan_path_t4_meet(                                  // | || [B.2.1] FN_MT1  ||
     enum omnicode_scan_path_status a, enum omnicode_scan_path_status b) OMNI_NOEXCEPT {                              // | || [B.2.1] FN_MT2  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.2.1] MT_RET  ||
+  if (((int)a <= (int)OMNI_SCAN_PATH_HALT) || ((int)b <= (int)OMNI_SCAN_PATH_HALT)) {                                // | || [B.2.1] MT_HLT  ||
+    return OMNI_SCAN_PATH_HALT;                                                                                      // | || [B.2.1] MT_RH   ||
+  }                                                                                                                  // | || [B.2.1] MT_EH   ||
+  if (((int)a == (int)OMNI_SCAN_PATH_ROLLBACK) || ((int)b == (int)OMNI_SCAN_PATH_ROLLBACK)) {                        // | || [B.2.1] MT_RBK  ||
+    return OMNI_SCAN_PATH_ROLLBACK;                                                                                  // | || [B.2.1] MT_RR   ||
+  }                                                                                                                  // | || [B.2.1] MT_ER   ||
+  if (((int)a == (int)OMNI_SCAN_PATH_AWAIT) || ((int)b == (int)OMNI_SCAN_PATH_AWAIT)) {                              // | || [B.2.1] MT_AWT  ||
+    return OMNI_SCAN_PATH_AWAIT;                                                                                     // | || [B.2.1] MT_RA   ||
+  }                                                                                                                  // | || [B.2.1] MT_EA   ||
+  return OMNI_SCAN_PATH_PROCEED;                                                                                   // ==| || [B.2.1] MT_RET  ||
 }                                                                                                                    // | || [B.2.1] END_MT  ||
-/** @brief Validate an 8B Leaf 4 policy card (+1 nominal, 0 narrow/tight, -1 RBK, -2 HALT). */                       // | || [B.2.1] DOC_VCF ||
+/** @brief Validate a 12B Leaf 4 policy card (+1 nominal, 0 narrow/tight, -1 RBK, -2 HALT). */                       // | || [B.2.1] DOC_VCF ||
 OMNI_NODISCARD static inline enum omnicode_scan_path_status                                                          // | || [B.2.1] RET_VCF ||
 omni_scan_path_validate_cfg(const omnicode_scan_path_cfg_t *cfg) OMNI_NOEXCEPT {                                     // | || [B.2.1] FN_VCF  ||
   const uint8_t void8 = (uint8_t)OMNI_SCAN_PATH_VOID_U8;                                                             // | || [B.2.1] VOID8   ||
@@ -692,19 +707,23 @@ omni_scan_path_validate_cfg(const omnicode_scan_path_cfg_t *cfg) OMNI_NOEXCEPT {
   bool nominal;                                                                                                      // | || [B.2.1] VAR_NM  ||
   OMNI_THROW_IF(cfg == OMNI_NULL, OMNI_SCAN_PATH_ROLLBACK);                                                          // | || [B.2.1] VCF_NUL ||
   healthy = (cfg->version_tag != 0U) && (cfg->version_tag != OMNI_SCAN_VOID_REV32)                                   // | || [B.2.1] VCF_VD0 ||
+      && (cfg->max_bytes != (uint16_t)OMNI_SCAN_TYPES_VOID_U16)                                                      // | || [B.2.1] VCF_VB  ||
       && (cfg->mode_mask != void8)                                                                                   // | || [B.2.1] VCF_VD1 ||
       && ((cfg->mode_mask & (uint8_t)OMNI_SCAN_PATH_MODE_WX_LOCK) != 0U)                                             // | || [B.2.1] VCF_WX0 ||
       && (cfg->max_depth != void8) && (cfg->scheme_count_pin != void8);                                              // | || [B.2.1] VCF_VD2 ||
   OMNI_TRIPWIRE_GATE(healthy, OMNI_SCAN_PATH_HALT);                                                                  // | || [B.2.1] VCF_HL2 ||
   corridor_ok = (cfg->version_tag == (uint32_t)OMNI_SCAN_PATH_INTERFACE_REV)                                         // | || [B.2.1] VCF_RV  ||
       && omni_scan_path_mode_mask_valid(cfg->mode_mask)                                                              // | || [B.2.1] VCF_MD  ||
-      && (cfg->max_bytes >= (uint8_t)OMNI_SCAN_PATH_MIN_BYTES_ABS)                                                   // | || [B.2.1] VCF_BL  ||
+      && (cfg->max_bytes >= (uint16_t)OMNI_SCAN_PATH_MIN_BYTES_ABS)                                                  // | || [B.2.1] VCF_BL  ||
+      && (cfg->max_bytes <= (uint16_t)OMNI_SCAN_PATH_MAX_BYTES_ABS)                                                  // | || [B.2.1] VCF_BH  ||
       && (cfg->max_depth >= (uint8_t)OMNI_SCAN_PATH_MIN_DEPTH_ABS)                                                   // | || [B.2.1] VCF_DL  ||
       && (cfg->max_depth <= (uint8_t)OMNI_SCAN_PATH_MAX_DEPTH_ABS)                                                   // | || [B.2.1] VCF_DH  ||
-      && (cfg->scheme_count_pin == (uint8_t)OMNI_SCAN_PATH_SCHEME_COUNT);                                            // | || [B.2.1] VCF_SC  ||
+      && (cfg->scheme_count_pin == (uint8_t)OMNI_SCAN_PATH_SCHEME_COUNT)                                             // | || [B.2.1] VCF_SC  ||
+      && (cfg->reserved_pad[0] == 0U) && (cfg->reserved_pad[1] == 0U)                                                // | || [B.2.1] VCF_PD1 ||
+      && (cfg->reserved_pad[OMNI_SCAN_PATH_PAD_IDX2] == 0U);                                                         // | || [B.2.1] VCF_PD2 ||
   OMNI_THROW_IF(!corridor_ok, OMNI_SCAN_PATH_ROLLBACK);                                                              // | || [B.2.1] VCF_RB  ||
   nominal = (cfg->mode_mask == (uint8_t)OMNI_SCAN_PATH_MODE_ALL)                                                     // | || [B.2.1] VCF_NM1 ||
-      && (cfg->max_bytes == (uint8_t)OMNI_SCAN_PATH_DEF_BYTES_FALLBACK)                                              // | || [B.2.1] VCF_NM2 ||
+      && (cfg->max_bytes == (uint16_t)OMNI_SCAN_PATH_DEF_BYTES_FALLBACK)                                             // | || [B.2.1] VCF_NM2 ||
       && (cfg->max_depth == (uint8_t)OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK);                                             // | || [B.2.1] VCF_NM3 ||
   OMNI_CLEAR_IF(nominal, OMNI_SCAN_PATH_PROCEED);                                                                    // | || [B.2.1] VCF_OK  ||
   return OMNI_SCAN_PATH_AWAIT;                                                                                     // ==| || [B.2.1] VCF_AW  ||
@@ -749,15 +768,19 @@ omni_scan_path_resolve_cfg_from(                                                
         omni_scan_path_validate_cfg(&chosen), OMNI_SCAN_PATH_AWAIT);                                                 // | || [B.2.2] RCF_AW2 ||
   } else {                                                                                                           // | || [B.2.2] RCF_EX  ||
     chosen = *cfg;                                                                                                   // | || [B.2.2] RCF_CP  ||
-    src = OMNI_CATCH_OR(                                                                                             // | || [B.2.2] RCF_DT1 ||
-        caller_src == OMNI_SCAN_PATH_SRC_FALLBACK,                                                                   // | || [B.2.2] RCF_DT2 ||
-        OMNI_SCAN_PATH_SRC_DATA, caller_src);                                                                        // | || [B.2.2] RCF_DT3 ||
     st = omni_scan_path_validate_cfg(&chosen);                                                                       // | || [B.2.2] RCF_VL  ||
   }                                                                                                                  // | || [B.2.2] RCF_E1  ||
   if ((out_cfg == OMNI_NULL) || !omni_scan_path_source_is_valid(caller_src)) {                                       // | || [B.2.2] RCF_ONL ||
     return omni_scan_path_t4_meet(st, OMNI_SCAN_PATH_ROLLBACK);                                                      // | || [B.2.2] RCF_ORB ||
   }                                                                                                                  // | || [B.2.2] RCF_E2  ||
   if (st < OMNI_SCAN_PATH_AWAIT) { return st; }                                                                      // | || [B.2.2] RCF_BAD ||
+  if (cfg != OMNI_NULL) {                                                                                            // | || [B.2.2] RCF_DT0 ||
+    if (caller_src == OMNI_SCAN_PATH_SRC_FALLBACK) {                                                                 // | || [B.2.2] RCF_DT1 ||
+      src = OMNI_SCAN_PATH_SRC_DATA;                                                                                 // | || [B.2.2] RCF_DT2 ||
+    } else {                                                                                                         // | || [B.2.2] RCF_DT3 ||
+      src = caller_src;                                                                                              // | || [B.2.2] RCF_DT4 ||
+    }                                                                                                                // | || [B.2.2] RCF_DT5 ||
+  }                                                                                                                  // | || [B.2.2] RCF_DT6 ||
   if ((cfg != OMNI_NULL) && omni_scan_path_source_has_config(src)) {                                                 // | || [B.2.2] RCF_CF1 ||
     st = omni_scan_path_t4_meet(st, OMNI_SCAN_PATH_AWAIT);                                                           // | || [B.2.2] RCF_CF2 ||
   }                                                                                                                  // | || [B.2.2] RCF_CFE ||
@@ -798,6 +821,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_path_status omni_scan_path_valid
   omni_slice_t seg = omni_slice_empty();                                                                             // | || [B.3.1] VAL_SEG ||
   size_t cur = 0U;                                                                                                   // | || [B.3.1] VAL_CUR ||
   uint8_t depth = 0U;                                                                                                // | || [B.3.1] VAL_DPT ||
+  unsigned int guard = 0U;                                                                                           // | || [B.3.1] VAL_GRD ||
   if (omni_scan_path_has_poison_bytes_(raw.ptr, raw.len)) { return OMNI_SCAN_PATH_HALT; }                            // | || [B.3.1] VAL_WX0 ||
   cst = omni_scan_path_resolve_cfg(cfg, &resolved, (omnicode_scan_path_source_t *)OMNI_NULL);                        // | || [B.3.1] VAL_RCF ||
   if (cst < OMNI_SCAN_PATH_AWAIT) { return cst; }                                                                    // | || [B.3.1] VAL_CB  ||
@@ -812,13 +836,14 @@ OMNI_NODISCARD static inline enum omnicode_scan_path_status omni_scan_path_valid
   if ((resolved.mode_mask & (uint8_t)OMNI_SCAN_PATH_MODE_SEG) == 0U) {                                               // | || [B.3.1] VAL_SOF ||
     return OMNI_SCAN_PATH_AWAIT;                                                                                     // | || [B.3.1] VAL_SAW ||
   }                                                                                                                  // | || [B.3.1] VAL_ESO ||
-  for (;;) {                                                                                                         // | || [B.3.1] VAL_LP  ||
+  for (guard = 0U; guard <= (unsigned int)OMNI_SCAN_PATH_MAX_DEPTH_ABS; ++guard) {                                   // | || [B.3.1] VAL_LP  ||
     sst = omni_scan_path_next_segment(body, &cur, &seg);                                                             // | || [B.3.1] VAL_NXT ||
     if (sst == OMNI_SCAN_PATH_AWAIT) { break; }                                                                      // | || [B.3.1] VAL_BRK ||
     if (sst < OMNI_SCAN_PATH_AWAIT) { return sst; }                                                                  // | || [B.3.1] VAL_ERR ||
     OMNI_THROW_IF(depth >= resolved.max_depth, OMNI_SCAN_PATH_ROLLBACK);                                             // | || [B.3.1] VAL_DLM ||
     depth = (uint8_t)(depth + 1U);                                                                                   // | || [B.3.1] VAL_INC ||
   }                                                                                                                  // | || [B.3.1] VAL_ELP ||
+  OMNI_THROW_IF(guard > (unsigned int)OMNI_SCAN_PATH_MAX_DEPTH_ABS, OMNI_SCAN_PATH_ROLLBACK);                        // | || [B.3.1] VAL_OVG ||
   OMNI_THROW_IF(depth == 0U, OMNI_SCAN_PATH_ROLLBACK);                                                               // | || [B.3.1] VAL_D0  ||
   if (out_depth != OMNI_NULL) { *out_depth = depth; }                                                                // | || [B.3.1] VAL_WR  ||
   return omni_scan_path_t4_meet(cst, ust);                                                                         // ==| || [B.3.1] VAL_RET ||
@@ -868,10 +893,10 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] P2_END  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] P3_OPN  ||
     (OMNI_SCAN_PATH_MIN_BYTES_ABS == OMNI_U_CONST(32))                                                               // | || [A.1.1] P3_A    ||
-        && (OMNI_SCAN_PATH_MAX_BYTES_ABS == OMNI_U_CONST(255))                                                       // | || [A.1.1] P3_B    ||
+        && (OMNI_SCAN_PATH_MAX_BYTES_ABS == OMNI_U_CONST(4096))                                                      // | || [A.1.1] P3_B    ||
         && (OMNI_SCAN_PATH_MIN_DEPTH_ABS == OMNI_U_CONST(2))                                                         // | || [A.1.1] P3_C    ||
         && (OMNI_SCAN_PATH_MAX_DEPTH_ABS == OMNI_U_CONST(64)),                                                       // | || [A.1.1] P3_D    ||
-    scan_path_corridor_pin, "Path corridors must pin bytes [32..255] and depth [2..64]"                              // | || [A.1.1] P3_MSG  ||
+    scan_path_corridor_pin, "Path corridors must pin bytes [32..4096] and depth [2..64]"                             // | || [A.1.1] P3_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] P3_END  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] P4_OPN  ||
     (OMNI_SCAN_PATH_MAX_BYTES >= OMNI_SCAN_PATH_MIN_BYTES_ABS)                                                       // | || [A.1.1] P4_A    ||
@@ -883,7 +908,7 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] P5_OPN  ||
     (sizeof(omnicode_scan_path_cfg_t) == OMNI_SCAN_PATH_CFG_BYTES)                                                   // | || [A.1.1] P5_A    ||
         && (OMNI_ALIGNOF(omnicode_scan_path_cfg_t) == OMNI_U_CONST(4)),                                              // | || [A.1.1] P5_B    ||
-    scan_path_cfg_pod_pin, "omnicode_scan_path_cfg_t must remain 8B size with 4B align"                              // | || [A.1.1] P5_MSG  ||
+    scan_path_cfg_pod_pin, "omnicode_scan_path_cfg_t must remain 12B size with 4B align"                             // | || [A.1.1] P5_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] P5_END  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] P6_OPN  ||
     (sizeof(omnicode_scan_path_flight_card_t) == OMNI_SCAN_PATH_FLIGHT_CARD_BYTES)                                   // | || [A.1.1] P6_A    ||
@@ -921,6 +946,8 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_NODISCARD static inline enum omnicode_scan_path_status                                                          // | || [A.1.2] RET_S1  ||
 omni_scan_path_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                         // | || [A.1.2] FN_S1   ||
   const omnicode_scan_path_cfg_t act = OMNI_SCAN_PATH_DEFAULT_CFG;                                                   // | || [A.1.2] S1_ACT  ||
+  const omnicode_scan_path_cfg_t flb = OMNI_SCAN_PATH_FALLBACK_CFG;                                                  // | || [A.1.2] S1_FLB  ||
+  const enum omnicode_scan_path_status vst = omni_scan_path_validate_cfg(&act);                                      // | || [A.1.2] S1_VST  ||
   omnicode_uri_scheme_t sch = OMNI_URI_NONE;                                                                         // | || [A.1.2] S1_SCH  ||
   omni_slice_t rest = omni_slice_empty();                                                                            // | || [A.1.2] S1_RST  ||
   omni_slice_t role = omni_slice_empty();                                                                            // | || [A.1.2] S1_ROL  ||
@@ -934,12 +961,11 @@ omni_scan_path_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {    
   bool is_num = false;                                                                                               // | || [A.1.2] S1_NUM  ||
   bool lex_ok;                                                                                                       // | || [A.1.2] S1_OK   ||
   OMNI_TRIPWIRE_GATE((uint32_t)OMNI_SCAN_IDENTITY_SEALED != 0U, OMNI_SCAN_PATH_HALT);                                // | || [A.1.2] S1_UP   ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.2] S1_CF1  ||
-      omni_scan_path_validate_cfg(&act) >= OMNI_SCAN_PATH_AWAIT, OMNI_SCAN_PATH_HALT);                               // | || [A.1.2] S1_CF2  ||
+  OMNI_TRIPWIRE_GATE(vst >= OMNI_SCAN_PATH_AWAIT, OMNI_SCAN_PATH_HALT);                                              // | || [A.1.2] S1_CF2  ||
   lex_ok = (omni_scan_path_classify_uri(OMNI_SLICE_LIT("vaultfs://tov/root.ofd"), &sch, &rest)                       // | || [A.1.2] LX_U1A  ||
             == OMNI_SCAN_PATH_PROCEED)                                                                               // | || [A.1.2] LX_U1B  ||
       && (sch == OMNI_URI_VAULTFS) && OMNI_SLICE_EQ_LIT(rest, "tov/root.ofd")                                        // | || [A.1.2] LX_U1C  ||
-      && (omni_scan_path_validate(&act, OMNI_SLICE_LIT("rom://vx02/C30/53"), &dpt)                                   // | || [A.1.2] LX_V1A  ||
+      && (omni_scan_path_validate(&flb, OMNI_SLICE_LIT("rom://vx02/C30/53"), &dpt)                                   // | || [A.1.2] LX_V1A  ||
           == OMNI_SCAN_PATH_PROCEED)                                                                                 // | || [A.1.2] LX_V1B  ||
       && (dpt == OMNI_SCAN_PATH_PROBE_DEPTH3)                                                                        // | || [A.1.2] LX_V2   ||
       && omni_scan_path_parse_track_dir(OMNI_SLICE_LIT("<TRACK 7> : {Ops}"), &trk, &role)                            // | || [A.1.2] LX_T1   ||
@@ -953,7 +979,7 @@ omni_scan_path_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {    
       && OMNI_SLICE_EQ_LIT(tri, "-0+++");                                                                            // | || [A.1.2] LX_C3   ||
   OMNI_THROW_IF(!lex_ok, OMNI_SCAN_PATH_ROLLBACK);                                                                   // | || [A.1.2] S1_RB   ||
   if ((OMNI_SCAN_PATH_CFG_INJECTED > 0) && !allow_injected_proceed) { return OMNI_SCAN_PATH_AWAIT; }                 // | || [A.1.2] S1_INJ  ||
-  return OMNI_SCAN_PATH_PROCEED;                                                                                   // ==| || [A.1.2] S1_RET  ||
+  return vst;                                                                                                      // ==| || [A.1.2] S1_RET  ||
 }                                                                                                                    // | || [A.1.2] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Poison, Traversal & Canary Non-Mutation Bench) | Z=0 BENCH ]--------+ || [A.2] VALIDATE  ||
@@ -1124,12 +1150,13 @@ OMNI_NODISCARD static inline enum omnicode_scan_path_status                     
 omni_scan_path_edge_probe(void) OMNI_NOEXCEPT {                                                                      // | || [A.4.1] FN_EDG  ||
   const omnicode_scan_path_cfg_t nom = OMNI_SCAN_PATH_FALLBACK_CFG;                                                  // | || [A.4.1] E_NOM   ||
   const omnicode_scan_path_cfg_t tight = {                                                                           // | || [A.4.1] E_TGT1  ||
-      OMNI_SCAN_PATH_INTERFACE_REV, OMNI_SCAN_PATH_MODE_ALL,                                                         // | || [A.4.1] E_TGT2  ||
-      OMNI_SCAN_PATH_TIGHT_BYTES, OMNI_SCAN_PATH_TIGHT_DEPTH, OMNI_SCAN_PATH_SCHEME_COUNT};                          // | || [A.4.1] E_TGT3  ||
+      OMNI_SCAN_PATH_INTERFACE_REV, OMNI_SCAN_PATH_TIGHT_BYTES,                                                      // | || [A.4.1] E_TGT2  ||
+      OMNI_SCAN_PATH_MODE_ALL, OMNI_SCAN_PATH_TIGHT_DEPTH,                                                           // | || [A.4.1] E_TGT3A ||
+      OMNI_SCAN_PATH_SCHEME_COUNT, {0U, 0U, 0U}};                                                                    // | || [A.4.1] E_TGT3B ||
   const omnicode_scan_path_cfg_t nrw = {                                                                             // | || [A.4.1] E_NRW1  ||
-      OMNI_SCAN_PATH_INTERFACE_REV, OMNI_SCAN_PATH_NARROWED_MODE,                                                    // | || [A.4.1] E_NRW2  ||
-      OMNI_SCAN_PATH_DEF_BYTES_FALLBACK, OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK,                                          // | || [A.4.1] E_NRW3  ||
-      OMNI_SCAN_PATH_SCHEME_COUNT};                                                                                  // | || [A.4.1] E_NRW4  ||
+      OMNI_SCAN_PATH_INTERFACE_REV, OMNI_SCAN_PATH_DEF_BYTES_FALLBACK,                                               // | || [A.4.1] E_NRW2  ||
+      OMNI_SCAN_PATH_NARROWED_MODE, OMNI_SCAN_PATH_DEF_DEPTH_FALLBACK,                                               // | || [A.4.1] E_NRW3  ||
+      OMNI_SCAN_PATH_SCHEME_COUNT, {0U, 0U, 0U}};                                                                    // | || [A.4.1] E_NRW4  ||
   const omnicode_scan_path_source_t d_src = OMNI_SCAN_PATH_SRC_DATA;                                                 // | || [A.4.1] E_DSRC  ||
   omnicode_scan_path_cfg_t *n_cfg = (omnicode_scan_path_cfg_t *)OMNI_NULL;                                           // | || [A.4.1] E_NCF   ||
   omnicode_scan_path_source_t *n_src = (omnicode_scan_path_source_t *)OMNI_NULL;                                     // | || [A.4.1] E_NSR   ||
@@ -1293,13 +1320,18 @@ omni_scan_path_flight_card_resolved_(                                           
   s3 = omni_scan_path_triad_gate_core_(                                                                              // | || [C.1.1] RUN_S3A ||
       cfg, caller_src, s2 == OMNI_SCAN_PATH_PROCEED, &res_cfg, &res_src);                                            // | || [C.1.1] RUN_S3B ||
   s4 = omni_scan_path_edge_probe();                                                                                  // | || [C.1.1] RUN_S4  ||
-  macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
-      up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
-      omni_scan_path_macro_from_ground(omni_scan_path_t4_meet(s1, omni_scan_path_t4_meet(s2, s4))),                  // | || [C.1.1] RUN_MC3 ||
-      OMNI_SCAN_PATH_CPI_TRIP);                                                                                      // | || [C.1.1] RUN_MC4 ||
+  if (up_ok) {                                                                                                       // | || [C.1.1] RUN_MC1 ||
+    macro_cpi = omni_scan_path_macro_from_ground(                                                                    // | || [C.1.1] RUN_MC2 ||
+        omni_scan_path_t4_meet(s1, omni_scan_path_t4_meet(s2, s4)));                                                 // | || [C.1.1] RUN_MC3 ||
+  } else {                                                                                                           // | || [C.1.1] RUN_MCE ||
+    macro_cpi = OMNI_SCAN_PATH_CPI_TRIP;                                                                             // | || [C.1.1] RUN_MC4 ||
+  }                                                                                                                  // | || [C.1.1] RUN_MC5 ||
   macro_st = omni_scan_path_cpi_to_si(macro_cpi);                                                                    // | || [C.1.1] C2S_MC  ||
-  final_st = OMNI_CATCH_OR(                                                                                          // | || [C.1.1] TWIN_M1 ||
-      up_ok, omni_scan_path_t4_meet(macro_st, s3), OMNI_SCAN_PATH_HALT);                                             // | || [C.1.1] TWIN_M2 ||
+  if (up_ok) {                                                                                                       // | || [C.1.1] TWIN_M1 ||
+    final_st = omni_scan_path_t4_meet(macro_st, s3);                                                                 // | || [C.1.1] TWIN_M2 ||
+  } else {                                                                                                           // | || [C.1.1] TWIN_EL ||
+    final_st = OMNI_SCAN_PATH_HALT;                                                                                  // | || [C.1.1] TWIN_HL ||
+  }                                                                                                                  // | || [C.1.1] TWIN_EN ||
   if (out_card == OMNI_NULL) { return omni_scan_path_t4_meet(final_st, OMNI_SCAN_PATH_ROLLBACK); }                   // | || [C.1.1] NUL_RB  ||
   if (up_ok && (final_st >= OMNI_SCAN_PATH_AWAIT)) {                                                                 // | || [C.1.1] OK_IF   ||
     commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
@@ -1308,14 +1340,13 @@ omni_scan_path_flight_card_resolved_(                                           
     if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_SCAN_PATH_INTERFACE_REV;                                                  // | || [C.1.1] ST_REV  ||
-  out_card->scheme_count = (uint8_t)OMNI_SCAN_PATH_SCHEME_COUNT;                                                     // | || [C.1.1] ST_SCH  ||
   out_card->max_bytes = res_cfg.max_bytes;                                                                           // | || [C.1.1] ST_BYT  ||
+  out_card->scheme_count = (uint8_t)OMNI_SCAN_PATH_SCHEME_COUNT;                                                     // | || [C.1.1] ST_SCH  ||
   out_card->max_depth = res_cfg.max_depth;                                                                           // | || [C.1.1] ST_DPT  ||
   out_card->mode_mask = res_cfg.mode_mask;                                                                           // | || [C.1.1] ST_MOD  ||
   out_card->upstream_mask = (uint8_t)OMNI_SCAN_PATH_UPSTREAM_IDENTITY_MASK;                                          // | || [C.1.1] ST_UP   ||
   out_card->source = (uint8_t)res_src;                                                                               // | || [C.1.1] ST_SRC  ||
   out_card->commit_ok = commit_ok;                                                                                   // | || [C.1.1] ST_CMT  ||
-  out_card->pad_zero = 0U;                                                                                           // | || [C.1.1] ST_PAD  ||
   out_card->sec1_verify = (int8_t)s1;                                                                                // | || [C.1.1] ST_S1   ||
   out_card->sec2_validate = (int8_t)s2;                                                                              // | || [C.1.1] ST_S2   ||
   out_card->sec3_triad = (int8_t)s3;                                                                                 // | || [C.1.1] ST_S3   ||

@@ -245,7 +245,7 @@ mod tests {                                                                     
         }                                                                                                            // | || [A.3] T3_ELP    ||
         assert_eq!(count, 4);                                                                                        // | || [A.3] T3_A1     ||
         assert_eq!(TABLET_VAULT_COLS, 143);                                                                          // | || [A.3] T3_A2     ||
-        assert_eq!(SCHEMA_STR_CAP, 64);                                                                              // | || [A.3] T3_A3     ||
+        assert_eq!(SCHEMA_STR_CAP, 96);                                                                              // | || [A.3] T3_A3     ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Composite Self-Audit & Hub Readiness)                                                   // | || [A.3] SEC4      ||
     #[test]                                                                                                          // | || [A.3] T4_ATT    ||

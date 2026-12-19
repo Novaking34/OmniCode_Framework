@@ -165,20 +165,20 @@ extern "C" {                                                                    
 #define OMNI_SCAN_SHEBANG_LEN OMNI_U_CONST(2)                                                                        // | || [PIN] SHB_LEN2  ||
 /** @brief Hard lower clamp bound (32 B) for schema id/name string capacity. */                                      // | || [O.3.1] DOC_SMN ||
 #define OMNI_SCHEMA_STR_CAP_MIN OMNI_U_CONST(32)                                                                     // | || [PIN] STR_MIN   ||
-/** @brief Canonical default capacity (64 B) for schema id/name string capacity. */                                  // | || [O.3.1] DOC_SID ||
-#define OMNI_SCHEMA_STR_CAP_IDEAL OMNI_U_CONST(64)                                                                   // | || [PIN] STR_IDL   ||
-/** @brief Hard upper clamp bound (128 B) for schema id/name string capacity. */                                     // | || [O.3.1] DOC_SMX ||
-#define OMNI_SCHEMA_STR_CAP_MAX OMNI_U_CONST(128)                                                                    // | || [PIN] STR_MAX   ||
+/** @brief Canonical default capacity (96 B) for schema id/name string capacity. */                                  // | || [O.3.1] DOC_SID ||
+#define OMNI_SCHEMA_STR_CAP_IDEAL OMNI_U_CONST(96)                                                                   // | || [PIN] STR_IDL   ||
+/** @brief Hard upper clamp bound (192 B) for schema id/name string capacity. */                                     // | || [O.3.1] DOC_SMX ||
+#define OMNI_SCHEMA_STR_CAP_MAX OMNI_U_CONST(192)                                                                    // | || [PIN] STR_MAX   ||
 /** @brief Hard lower clamp bound (16 B) for schema layer identifier capacity. */                                    // | || [O.3.1] DOC_L16 ||
 #define OMNI_SCHEMA_LAYER_CAP_MIN OMNI_U_CONST(16)                                                                   // | || [PIN] LYR_MIN   ||
-/** @brief Canonical default capacity (32 B) for schema layer identifier capacity. */                                // | || [O.3.1] DOC_L32 ||
-#define OMNI_SCHEMA_LAYER_CAP_IDEAL OMNI_U_CONST(32)                                                                 // | || [PIN] LYR_IDL   ||
-/** @brief Hard upper clamp bound (64 B) for schema layer identifier capacity. */                                    // | || [O.3.1] DOC_L64 ||
-#define OMNI_SCHEMA_LAYER_CAP_MAX OMNI_U_CONST(64)                                                                   // | || [PIN] LYR_MAX   ||
+/** @brief Canonical default capacity (48 B) for schema layer identifier capacity. */                                // | || [O.3.1] DOC_L32 ||
+#define OMNI_SCHEMA_LAYER_CAP_IDEAL OMNI_U_CONST(48)                                                                 // | || [PIN] LYR_IDL   ||
+/** @brief Hard upper clamp bound (96 B) for schema layer identifier capacity. */                                    // | || [O.3.1] DOC_L64 ||
+#define OMNI_SCHEMA_LAYER_CAP_MAX OMNI_U_CONST(96)                                                                   // | || [PIN] LYR_MAX   ||
 /** @brief Hard lower clamp bound (16 B) for schema semantic version capacity. */                                    // | || [O.3.1] DOC_V16 ||
 #define OMNI_SCHEMA_VER_CAP_MIN OMNI_U_CONST(16)                                                                     // | || [PIN] VER_MIN   ||
-/** @brief Canonical default capacity (24 B) for schema semantic version capacity. */                                // | || [O.3.1] DOC_V24 ||
-#define OMNI_SCHEMA_VER_CAP_IDEAL OMNI_U_CONST(24)                                                                   // | || [PIN] VER_IDL   ||
+/** @brief Canonical default capacity (32 B) for schema semantic version capacity. */                                // | || [O.3.1] DOC_V24 ||
+#define OMNI_SCHEMA_VER_CAP_IDEAL OMNI_U_CONST(32)                                                                   // | || [PIN] VER_IDL   ||
 /** @brief Hard upper clamp bound (64 B) for schema semantic version capacity. */                                    // | || [O.3.1] DOC_V64 ||
 #define OMNI_SCHEMA_VER_CAP_MAX OMNI_U_CONST(64)                                                                     // | || [PIN] VER_MAX   ||
 /** @brief ASM-safe scan.toml source format code for compiled fallback tables (0). */                                // | || [O.3.1] DOC_SF0 ||
@@ -253,11 +253,11 @@ enum omnicode_scan_types_axioms {                                               
 #define OMNI_SCAN_TYPES_POISON_NO_WX_MASK ((uint8_t)OMNI_U_CONST(0x07))                                              // | || [PIN] PSN_NOWX  ||
 /** @brief Out-of-corridor high-bit probe mask (0x1F > 0x0F -> -1:ROLLBACK). */                                      // | || [O.3.2] DOC_PHM ||
 #define OMNI_SCAN_TYPES_POISON_HIGH_MASK ((uint8_t)OMNI_U_CONST(0x1F))                                               // | || [PIN] PSN_HIGH  ||
-/** @brief Over-corridor schema_str_cap probe (129 > 128 -> -1:ROLLBACK). */                                         // | || [O.3.2] DOC_PSC ||
-#define OMNI_SCAN_TYPES_POISON_OVER_STR_CAP ((uint8_t)OMNI_U_CONST(129))                                             // | || [PIN] PSN_CAP   ||
+/** @brief Over-corridor schema_str_cap probe (193 > 192 -> -1:ROLLBACK). */                                         // | || [O.3.2] DOC_PSC ||
+#define OMNI_SCAN_TYPES_POISON_OVER_STR_CAP ((uint8_t)OMNI_U_CONST(193))                                             // | || [PIN] PSN_CAP   ||
 /** @brief Narrowed valid mode mask (0x0B: GEOM|ORIGIN|WX_LOCK without CAPS -> 0:AWAIT). */                          // | || [O.3.2] DOC_NMD ||
 #define OMNI_SCAN_TYPES_NARROWED_MODE ((uint8_t)OMNI_U_CONST(0x0B))                                                  // | || [PIN] NRW_MODE  ||
-/** @brief Narrowed valid schema_str_cap probe (48 inside [32..128], != 64 -> 0:AWAIT). */                           // | || [O.3.2] DOC_NSC ||
+/** @brief Narrowed valid schema_str_cap probe (48 inside [32..192], != 96 -> 0:AWAIT). */                           // | || [O.3.2] DOC_NSC ||
 #define OMNI_SCAN_TYPES_NARROWED_STR_CAP ((uint8_t)OMNI_U_CONST(48))                                                 // | || [PIN] NRW_CAP   ||
 /** @brief Canary revision stamp (0x5A) verifying rejected resolve_cfg leaves outputs intact. */                     // | || [O.3.2] DOC_CNY ||
 #define OMNI_SCAN_TYPES_PROBE_CANARY_REV ((uint32_t)OMNI_U_CONST(0x5A))                                              // | || [PIN] CANARY5A  ||
@@ -326,16 +326,16 @@ enum omnicode_scan_types_axioms {                                               
 #define OMNI_SCAN_TYPES_DEF_MODE_MASK OMNI_SCAN_TYPES_MODE_ALL                                                       // | || [DFLT] MOD=0X0F ||
 #endif /* OMNI_SCAN_TYPES_DEF_MODE_MASK */                                                                           // | || [O.4.2] END_MOD ||
 #ifndef OMNI_SCHEMA_STR_CAP                                                                                          // | || [O.4.2] IF_STR  ||
-/** @brief Fixed capacity (default 64 B, clamped [32..128]) for schema id and name POD arrays. */                    // | || [O.4.2] DOC_STR ||
-#define OMNI_SCHEMA_STR_CAP OMNI_SCHEMA_STR_CAP_IDEAL                                                                // | || [DFLT] SCAP=64  ||
+/** @brief Fixed capacity (default 96 B, clamped [32..192]) for schema id and name POD arrays. */                    // | || [O.4.2] DOC_STR ||
+#define OMNI_SCHEMA_STR_CAP OMNI_SCHEMA_STR_CAP_IDEAL                                                                // | || [DFLT] SCAP=96  ||
 #endif /* OMNI_SCHEMA_STR_CAP */                                                                                     // | || [O.4.2] END_STR ||
 #ifndef OMNI_SCHEMA_LAYER_CAP                                                                                        // | || [O.4.2] IF_LYR  ||
-/** @brief Fixed capacity (default 32 B, clamped [16..64]) for schema layer identifier strings. */                   // | || [O.4.2] DOC_LYR ||
-#define OMNI_SCHEMA_LAYER_CAP OMNI_SCHEMA_LAYER_CAP_IDEAL                                                            // | || [DFLT] LCAP=32  ||
+/** @brief Fixed capacity (default 48 B, clamped [16..96]) for schema layer identifier strings. */                   // | || [O.4.2] DOC_LYR ||
+#define OMNI_SCHEMA_LAYER_CAP OMNI_SCHEMA_LAYER_CAP_IDEAL                                                            // | || [DFLT] LCAP=48  ||
 #endif /* OMNI_SCHEMA_LAYER_CAP */                                                                                   // | || [O.4.2] END_LYR ||
 #ifndef OMNI_SCHEMA_VER_CAP                                                                                          // | || [O.4.2] IF_VER  ||
-/** @brief Fixed capacity (default 24 B, clamped [16..64]) for semantic version strings. */                          // | || [O.4.2] DOC_VER ||
-#define OMNI_SCHEMA_VER_CAP OMNI_SCHEMA_VER_CAP_IDEAL                                                                // | || [DFLT] VCAP=24  ||
+/** @brief Fixed capacity (default 32 B, clamped [16..64]) for semantic version strings. */                          // | || [O.4.2] DOC_VER ||
+#define OMNI_SCHEMA_VER_CAP OMNI_SCHEMA_VER_CAP_IDEAL                                                                // | || [DFLT] VCAP=32  ||
 #endif /* OMNI_SCHEMA_VER_CAP */                                                                                     // | || [O.4.2] END_VER ||
 #if (((OMNI_SCAN_TYPES_DEF_MODE_MASK) & OMNI_SCAN_TYPES_MODE_WX_LOCK) == OMNI_U_CONST(0))                            // | || [O.4.2] CLM_WX  ||
 #error "O.4 OMNI_SCAN_TYPES_DEF_MODE_MASK must keep bit 3 (0x08 WX_LOCK) armed"                                      // | || [O.4.2] ERR_WX  ||
@@ -347,13 +347,13 @@ enum omnicode_scan_types_axioms {                                               
 #error "O.4 OMNI_SCHEMA_STR_CAP fell below O.3 floor (32)"                                                           // | || [O.4.2] ERR_ST1 ||
 #endif                                                                                                               // | || [O.4.2] END_CS1 ||
 #if ((OMNI_SCHEMA_STR_CAP) > OMNI_SCHEMA_STR_CAP_MAX)                                                                // | || [O.4.2] CLM_ST2 ||
-#error "O.4 OMNI_SCHEMA_STR_CAP exceeded O.3 ceiling (128)"                                                          // | || [O.4.2] ERR_ST2 ||
+#error "O.4 OMNI_SCHEMA_STR_CAP exceeded O.3 ceiling (192)"                                                          // | || [O.4.2] ERR_ST2 ||
 #endif                                                                                                               // | || [O.4.2] END_CS2 ||
 #if ((OMNI_SCHEMA_LAYER_CAP) < OMNI_SCHEMA_LAYER_CAP_MIN)                                                            // | || [O.4.2] CLM_LY1 ||
 #error "O.4 OMNI_SCHEMA_LAYER_CAP fell below O.3 floor (16)"                                                         // | || [O.4.2] ERR_LY1 ||
 #endif                                                                                                               // | || [O.4.2] END_CL1 ||
 #if ((OMNI_SCHEMA_LAYER_CAP) > OMNI_SCHEMA_LAYER_CAP_MAX)                                                            // | || [O.4.2] CLM_LY2 ||
-#error "O.4 OMNI_SCHEMA_LAYER_CAP exceeded O.3 ceiling (64)"                                                         // | || [O.4.2] ERR_LY2 ||
+#error "O.4 OMNI_SCHEMA_LAYER_CAP exceeded O.3 ceiling (96)"                                                         // | || [O.4.2] ERR_LY2 ||
 #endif                                                                                                               // | || [O.4.2] END_CL2 ||
 #if ((OMNI_SCHEMA_VER_CAP) < OMNI_SCHEMA_VER_CAP_MIN)                                                                // | || [O.4.2] CLM_VR1 ||
 #error "O.4 OMNI_SCHEMA_VER_CAP fell below O.3 floor (16)"                                                           // | || [O.4.2] ERR_VR1 ||
@@ -541,6 +541,15 @@ omni_slice_sub(omni_slice_t s, size_t start, size_t end) OMNI_NOEXCEPT {        
 OMNI_NODISCARD static inline bool omni_slice_is_empty(omni_slice_t s) OMNI_NOEXCEPT {                                // | || [B.1.1] FN_SI   ||
   return (s.ptr == OMNI_NULL) || (s.len == 0U);                                                                    // ==| || [B.1.1] SI_RET  ||
 }                                                                                                                    // | || [B.1.1] END_SI  ||
+/** @brief Construct a null-safe borrowed slice from a NUL-terminated C string via omni_cstr_len. */                 // | || [B.1.1] DOC_FCS ||
+OMNI_NODISCARD static inline omni_slice_t omni_slice_from_cstr(const char *cstr) OMNI_NOEXCEPT {                     // | || [B.1.1] FN_FCS  ||
+  if (cstr == OMNI_NULL) { return omni_slice_empty(); }                                                              // | || [B.1.1] FCS_NUL ||
+  return omni_slice_from_parts(cstr, omni_cstr_len(cstr));                                                         // ==| || [B.1.1] FCS_RET ||
+}                                                                                                                    // | || [B.1.1] END_FCS ||
+/** @brief Deterministic 3-way byte comparator (-1, 0, +1) over two omni_slice_t views. */                           // | || [B.1.1] DOC_CMP ||
+OMNI_NODISCARD static inline int8_t omni_slice_cmp(omni_slice_t a, omni_slice_t b) OMNI_NOEXCEPT {                   // | || [B.1.1] FN_CMP  ||
+  return omni_span_bytes_cmp(a.ptr, a.len, b.ptr, b.len);                                                          // ==| || [B.1.1] CMP_RET ||
+}                                                                                                                    // | || [B.1.1] END_CMP ||
 /** @brief Return true when raw span begins with forbidden W^X "#!" shebang bytes (0x23, 0x21). */                   // | || [B.1.1] DOC_SHP ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.1] RET_SHP ||
 omni_span_has_shebang(const char *buf, size_t len) OMNI_NOEXCEPT {                                                   // | || [B.1.1] FN_SHP  ||
@@ -677,9 +686,9 @@ omni_scan_types_validate_cfg(const omnicode_scan_types_cfg_t *cfg) OMNI_NOEXCEPT
       && (cfg->schema_ver_cap <= (uint8_t)OMNI_SCHEMA_VER_CAP_MAX);                                                  // | || [B.2.1] CR_8    ||
   OMNI_THROW_IF(!corridor_ok, OMNI_SCAN_TYPES_ROLLBACK);                                                             // | || [B.2.1] CR_THW  ||
   nominal = (cfg->mode_mask == (uint8_t)OMNI_SCAN_TYPES_MODE_ALL)                                                    // | || [B.2.1] NOM_1   ||
-      && (cfg->schema_str_cap == (uint8_t)OMNI_SCHEMA_STR_CAP)                                                       // | || [B.2.1] NOM_2   ||
-      && (cfg->schema_layer_cap == (uint8_t)OMNI_SCHEMA_LAYER_CAP)                                                   // | || [B.2.1] NOM_3   ||
-      && (cfg->schema_ver_cap == (uint8_t)OMNI_SCHEMA_VER_CAP);                                                      // | || [B.2.1] NOM_4   ||
+      && (cfg->schema_str_cap == (uint8_t)OMNI_SCHEMA_STR_CAP_IDEAL)                                                 // | || [B.2.1] NOM_2   ||
+      && (cfg->schema_layer_cap == (uint8_t)OMNI_SCHEMA_LAYER_CAP_IDEAL)                                             // | || [B.2.1] NOM_3   ||
+      && (cfg->schema_ver_cap == (uint8_t)OMNI_SCHEMA_VER_CAP_IDEAL);                                                // | || [B.2.1] NOM_4   ||
   OMNI_CLEAR_IF(nominal, OMNI_SCAN_TYPES_PROCEED);                                                                   // | || [B.2.1] CLR_RET ||
   return OMNI_SCAN_TYPES_AWAIT;                                                                                    // ==| || [B.2.1] AWT_RET ||
 }                                                                                                                    // | || [B.2.1] END_VAL ||
@@ -785,7 +794,16 @@ omni_scan_types_fallback_cfg(void) OMNI_NOEXCEPT {                              
 OMNI_NODISCARD static inline enum omnicode_scan_types_status omni_scan_types_t4_meet(                                // | || [B.3.1] FN_MET1 ||
     enum omnicode_scan_types_status a, enum omnicode_scan_types_status b                                             // | || [B.3.1] FN_MET2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_MET3 ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_SCAN_TYPES_HALT) || ((int)b <= (int)OMNI_SCAN_TYPES_HALT)) {                              // | || [B.3.1] MT_HLT  ||
+    return OMNI_SCAN_TYPES_HALT;                                                                                     // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_SCAN_TYPES_ROLLBACK) || ((int)b == (int)OMNI_SCAN_TYPES_ROLLBACK)) {                      // | || [B.3.1] MT_RBK  ||
+    return OMNI_SCAN_TYPES_ROLLBACK;                                                                                 // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_SCAN_TYPES_AWAIT) || ((int)b == (int)OMNI_SCAN_TYPES_AWAIT)) {                            // | || [B.3.1] MT_AWT  ||
+    return OMNI_SCAN_TYPES_AWAIT;                                                                                    // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_SCAN_TYPES_PROCEED;                                                                                  // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /**
  * @brief Classify candidate .tablet vault row width across Option A 143 & legacy 140/100 ladder.
@@ -970,9 +988,9 @@ omni_scan_types_sec2_never_fail(void) OMNI_NOEXCEPT {                           
   bool cny_ok;                                                                                                       // | || [A.2.1] CNY_OK  ||
   base.version_tag = (uint32_t)OMNI_SCAN_TYPES_AXIOM_REV;                                                            // | || [A.2.1] BS_REV  ||
   base.mode_mask = (uint8_t)OMNI_SCAN_TYPES_MODE_ALL;                                                                // | || [A.2.1] BS_MOD  ||
-  base.schema_str_cap = (uint8_t)OMNI_SCHEMA_STR_CAP;                                                                // | || [A.2.1] BS_STR  ||
-  base.schema_layer_cap = (uint8_t)OMNI_SCHEMA_LAYER_CAP;                                                            // | || [A.2.1] BS_LYR  ||
-  base.schema_ver_cap = (uint8_t)OMNI_SCHEMA_VER_CAP;                                                                // | || [A.2.1] BS_VER  ||
+  base.schema_str_cap = (uint8_t)OMNI_SCHEMA_STR_CAP_IDEAL;                                                          // | || [A.2.1] BS_STR  ||
+  base.schema_layer_cap = (uint8_t)OMNI_SCHEMA_LAYER_CAP_IDEAL;                                                      // | || [A.2.1] BS_LYR  ||
+  base.schema_ver_cap = (uint8_t)OMNI_SCHEMA_VER_CAP_IDEAL;                                                          // | || [A.2.1] BS_VER  ||
   c_zero_rev = base; c_zero_rev.version_tag = 0U;                                                                    // | || [A.2.1] MK_ZRV  ||
   c_void_rev = base; c_void_rev.version_tag = OMNI_SCAN_VOID_REV32;                                                  // | || [A.2.1] MK_VRV  ||
   c_no_wx = base; c_no_wx.mode_mask = OMNI_SCAN_TYPES_POISON_NO_WX_MASK;                                             // | || [A.2.1] MK_NWX  ||
@@ -1036,7 +1054,10 @@ OMNI_NODISCARD static inline bool omni_scan_types_self_audit(void) OMNI_NOEXCEPT
       && (orig.line_end == (uint16_t)OMNI_SCAN_TYPES_PROBE_LINE_C)                                                   // | || [A.2.1] SA_OK3  ||
       && (tm.format == (uint8_t)OMNI_FMT_TOML)                                                                       // | || [A.2.1] SA_OK4  ||
       && (tm.line_start == (uint16_t)OMNI_SCAN_TYPES_PROBE_LINE_MIN)                                                 // | || [A.2.1] SA_OK5  ||
-      && (tm.line_end == (uint16_t)OMNI_ORIGIN_LINE_CLAMP);                                                        // ==| || [A.2.1] SA_OK6  ||
+      && (tm.line_end == (uint16_t)OMNI_ORIGIN_LINE_CLAMP)                                                           // | || [A.2.1] SA_OK6  ||
+      && omni_slice_is_empty(omni_slice_from_cstr((const char *)OMNI_NULL))                                          // | || [A.2.1] SA_CSN  ||
+      && (omni_slice_cmp(omni_slice_from_cstr("ab"), omni_slice_from_cstr("ac")) == (int8_t)-1)                      // | || [A.2.1] SA_CML  ||
+      && (omni_slice_cmp(omni_slice_from_cstr("ab"), omni_slice_from_cstr("ab")) == (int8_t)0);                    // ==| || [A.2.1] SA_CME  ||
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Provenance Gate, OMNI_TRIPWIRE & Preserved Status Triad | Z=0 ASSERTIONS ]----+ || [A.3] TRIAD     ||
@@ -1307,11 +1328,11 @@ omni_scan_types_macro_from_ground(enum omnicode_scan_types_status s_ground) OMNI
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & Floor 0 (0xFF) + Floor 2A (0x07). */                  // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_scan_types_cpi_signal                                                     // | || [A.5.1] RET_MAC ||
 omni_scan_types_macro_clarity(void) OMNI_NOEXCEPT {                                                                  // | || [A.5.1] FN_MAC  ||
+  const uint32_t snt_m = (uint32_t)OMNI_SENTINELS_ACTIVE_MASK;                                                       // | || [A.5.1] MAC_SNM ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] MAC_UP1 ||
       && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_PRELUDE_MASK)                     // | || [A.5.1] MAC_UP2 ||
       && ((uint32_t)OMNI_SENTINELS_SEALED != 0U)                                                                     // | || [A.5.1] MAC_UP3 ||
-      && ((uint32_t)OMNI_SENTINELS_ACTIVE_MASK == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK)                 // | || [A.5.1] MAC_UP4 ||
-      && omni_sentinels_is_ready();                                                                                  // | || [A.5.1] MAC_UP5 ||
+      && (snt_m == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK);                                               // | || [A.5.1] MAC_UP4 ||
   enum omnicode_scan_types_status s24;                                                                               // | || [A.5.1] MAC_24  ||
   enum omnicode_scan_types_status s_ground;                                                                          // | || [A.5.1] MAC_GND ||
   OMNI_TRIPWIRE_GATE(up_ok, OMNI_SCAN_TYPES_CPI_TRIP);                                                               // | || [A.5.1] MAC_TRP ||
@@ -1323,11 +1344,11 @@ omni_scan_types_macro_clarity(void) OMNI_NOEXCEPT {                             
 /** @brief Combine all 4 scan types proof sections & Twin-Rail ground via T4 meet-lattice. */                        // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_scan_types_status                                                         // | || [A.5.1] RET_VRD ||
 omni_scan_types_audit_verdict(const omnicode_scan_types_cfg_t *cfg) OMNI_NOEXCEPT {                                  // | || [A.5.1] FN_VRD  ||
+  const uint32_t snt_m = (uint32_t)OMNI_SENTINELS_ACTIVE_MASK;                                                       // | || [A.5.1] VRD_SNM ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
       && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_PRELUDE_MASK)                     // | || [A.5.1] VRD_UP2 ||
       && ((uint32_t)OMNI_SENTINELS_SEALED != 0U)                                                                     // | || [A.5.1] VRD_UP3 ||
-      && ((uint32_t)OMNI_SENTINELS_ACTIVE_MASK == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK)                 // | || [A.5.1] VRD_UP4 ||
-      && omni_sentinels_is_ready();                                                                                  // | || [A.5.1] VRD_UP5 ||
+      && (snt_m == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK);                                               // | || [A.5.1] VRD_UP4 ||
   enum omnicode_scan_types_status s1;                                                                                // | || [A.5.1] VAR_S1  ||
   enum omnicode_scan_types_status s2;                                                                                // | || [A.5.1] VAR_S2  ||
   enum omnicode_scan_types_status s3;                                                                                // | || [A.5.1] VAR_S3  ||
@@ -1397,8 +1418,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_types_status omni_scan_types_fli
   const bool up_ok = (pre_seal != 0U)                                                                                // | || [C.1.1] UP_OK1  ||
       && (pre_mask == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_PRELUDE_MASK)                                               // | || [C.1.1] UP_OK2  ||
       && (snt_seal != 0U)                                                                                            // | || [C.1.1] UP_OK3  ||
-      && (snt_mask == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK)                                             // | || [C.1.1] UP_OK4  ||
-      && omni_sentinels_is_ready();                                                                                  // | || [C.1.1] UP_OK5  ||
+      && (snt_mask == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK);                                            // | || [C.1.1] UP_OK4  ||
   enum omnicode_scan_types_status s1;                                                                                // | || [C.1.1] VAR_S1  ||
   enum omnicode_scan_types_status s2;                                                                                // | || [C.1.1] VAR_S2  ||
   enum omnicode_scan_types_status s3;                                                                                // | || [C.1.1] VAR_S3  ||

@@ -215,6 +215,10 @@ enum omnicode_bits_shift_consts {                                               
 #define OMNI_B_MSB64_ (((uint64_t)1U) << OMNI_BITS_SH_MASK63)                                                        // | || [PIN] B_MSB64   ||
 /** @brief Maximum representable size_t value (~(size_t)0) for overflow-checked alignment. */                        // | || [O.3.2] DOC_SZX ||
 #define OMNI_B_SIZE_MAX_ (~((size_t)0U))                                                                             // | || [PIN] SIZE_MAX  ||
+/** @brief Maximum signed 64-bit integer (2^63 - 1) computed portably without <limits.h>. */                         // | || [O.3.2] DOC_IX  ||
+#define OMNI_B_I64_MAX_ ((int64_t)(OMNI_B_F64_ >> 1U))                                                               // | || [PIN] I64_MAX   ||
+/** @brief Minimum signed 64-bit integer (-2^63) computed portably without C99 literal overflow. */                  // | || [O.3.2] DOC_IN  ||
+#define OMNI_B_I64_MIN_ (-OMNI_B_I64_MAX_ - (int64_t)1)                                                              // | || [PIN] I64_MIN   ||
 /** @brief Internal helper: true when bit width w >= 8. */                                                           // | || [O.3.2] DOC_G8  ||
 #define OMNI_B_GE8_(w) (((unsigned int)(w)) >= OMNI_BITS_MAX_SHIFT8)                                                 // | || [O.3.2] H_GE8   ||
 /** @brief Internal helper: true when bit width w >= 16. */                                                          // | || [O.3.2] DOC_G16 ||
@@ -329,11 +333,15 @@ enum omnicode_bits_shift_consts {                                               
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_BITS_HAS_GEN_CONFIG 0                                                                                   // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
-#if (OMNI_BITS_HAS_GEN_CONFIG > 0) || defined(OMNI_BITS_DEF_MODE)                                                    // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config or -D OMNI_BITS_DEF_MODE applied. */                     // | || [O.4.1] DOC_IN1 ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 0 Leaf 4A O.4.1 intake seam. */                             // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_BITS_HAS_GEN_CONFIG                                                         // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if (OMNI_BITS_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                              // | || [O.4.1] CHK_IN1 ||
+/** @brief Compile-time provenance: 1 when generated bedrock_config.gen.h was mounted. */                            // | || [O.4.1] DOC_IN1 ||
 #define OMNI_BITS_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON1 ||
-#elif defined(OMNI_BITS_MAX_ALIGN_POW2)                                                                              // | || [O.4.1] CHK_IN2 ||
-/** @brief Compile-time provenance: 1 when -D OMNI_BITS_MAX_ALIGN_POW2 override applied. */                          // | || [O.4.1] DOC_IN2 ||
+#elif defined(OMNI_BITS_DEF_MODE) || defined(OMNI_BITS_MAX_ALIGN_POW2)                                               // | || [O.4.1] CHK_IN2 ||
+/** @brief Compile-time provenance: 1 when -D DEF_MODE or MAX_ALIGN_POW2 override applied. */                        // | || [O.4.1] DOC_IN2 ||
 #define OMNI_BITS_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON2 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
 /** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 bit-corridor fallback valves apply. */                 // | || [O.4.1] DOC_IN0 ||
@@ -880,25 +888,100 @@ OMNI_NODISCARD static inline enum omnicode_bits_status omni_sub_u64_checked(    
   *out = a - b;                                                                                                      // | || [B.1.2] CS6_WR  ||
   return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] CS6_OK  ||
 }                                                                                                                    // | || [B.1.2] END_CS6 ||
-/** @brief Portable 32x32->64 checked uint64_t multiply (zero __int128, zero 64-bit division). */                    // | || [B.1.2] DOC_CM6 ||
+/** @brief Portable 32x32->128b widening uint64_t multiply (zero __int128, atomic on NULL). */                       // | || [B.1.2] DOC_MW6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_mul_u64_wide(                                            // | || [B.1.2] FN_MW61 ||
+    uint64_t a, uint64_t b, uint64_t *OMNI_RESTRICT out_hi,                                                          // | || [B.1.2] FN_MW62 ||
+    uint64_t *OMNI_RESTRICT out_lo) OMNI_NOEXCEPT {                                                                  // | || [B.1.2] FN_MW63 ||
+  const uint64_t a_lo = a & (uint64_t)OMNI_B_F32_;                                                                   // | || [B.1.2] MW6_AL  ||
+  const uint64_t a_hi = a >> OMNI_BITS_SH_32;                                                                        // | || [B.1.2] MW6_AH  ||
+  const uint64_t b_lo = b & (uint64_t)OMNI_B_F32_;                                                                   // | || [B.1.2] MW6_BL  ||
+  const uint64_t b_hi = b >> OMNI_BITS_SH_32;                                                                        // | || [B.1.2] MW6_BH  ||
+  const uint64_t p0 = a_lo * b_lo;                                                                                   // | || [B.1.2] MW6_P0  ||
+  const uint64_t p1 = a_lo * b_hi;                                                                                   // | || [B.1.2] MW6_P1  ||
+  const uint64_t p2 = a_hi * b_lo;                                                                                   // | || [B.1.2] MW6_P2  ||
+  const uint64_t p3 = a_hi * b_hi;                                                                                   // | || [B.1.2] MW6_P3  ||
+  const uint64_t mid = (p0 >> OMNI_BITS_SH_32)                                                                       // | || [B.1.2] MW6_MD1 ||
+      + (p1 & (uint64_t)OMNI_B_F32_) + (p2 & (uint64_t)OMNI_B_F32_);                                                 // | || [B.1.2] MW6_MD2 ||
+  OMNI_THROW_IF((out_hi == OMNI_NULL) || (out_lo == OMNI_NULL), OMNI_BITS_ROLLBACK);                                 // | || [B.1.2] MW6_NUL ||
+  *out_lo = (p0 & (uint64_t)OMNI_B_F32_) | (mid << OMNI_BITS_SH_32);                                                 // | || [B.1.2] MW6_WLO ||
+  *out_hi = p3 + (p1 >> OMNI_BITS_SH_32)                                                                             // | || [B.1.2] MW6_WH1 ||
+      + (p2 >> OMNI_BITS_SH_32) + (mid >> OMNI_BITS_SH_32);                                                          // | || [B.1.2] MW6_WH2 ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] MW6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_MW6 ||
+/** @brief Exact 128-bit by 64-bit unsigned restoring division (zero __int128, optional rem). */                     // | || [B.1.2] DOC_D12 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_div_u128_by_u64(                                         // | || [B.1.2] FN_D12A ||
+    uint64_t hi, uint64_t lo, uint64_t den, uint64_t *OMNI_RESTRICT out_quo,                                         // | || [B.1.2] FN_D12B ||
+    uint64_t *OMNI_RESTRICT out_rem) OMNI_NOEXCEPT {                                                                 // | || [B.1.2] FN_D12C ||
+  uint64_t rem = hi;                                                                                                 // | || [B.1.2] D12_RM  ||
+  uint64_t quo = 0U;                                                                                                 // | || [B.1.2] D12_QU  ||
+  unsigned int bit = 0U;                                                                                             // | || [B.1.2] D12_BT  ||
+  OMNI_THROW_IF((out_quo == OMNI_NULL) || (den == 0U) || (hi >= den), OMNI_BITS_ROLLBACK);                           // | || [B.1.2] D12_CHK ||
+  if (hi == 0U) {                                                                                                    // | || [B.1.2] D12_FST ||
+    *out_quo = lo / den;                                                                                             // | || [B.1.2] D12_FDV ||
+    if (out_rem != OMNI_NULL) { *out_rem = lo % den; }                                                               // | || [B.1.2] D12_FRM ||
+    return OMNI_BITS_PROCEED;                                                                                        // | || [B.1.2] D12_FOK ||
+  }                                                                                                                  // | || [B.1.2] D12_EFS ||
+  for (bit = 0U; bit < OMNI_BITS_MAX_SHIFT64; ++bit) {                                                               // | || [B.1.2] D12_LP  ||
+    const uint64_t carry = rem >> OMNI_BITS_SH_MASK63;                                                               // | || [B.1.2] D12_CRY ||
+    const uint64_t nxt = (lo >> (OMNI_BITS_SH_MASK63 - bit)) & (uint64_t)1U;                                         // | || [B.1.2] D12_NXT ||
+    rem = (rem << 1U) | nxt;                                                                                         // | || [B.1.2] D12_SHF ||
+    quo <<= 1U;                                                                                                      // | || [B.1.2] D12_QSH ||
+    if ((carry != 0U) || (rem >= den)) {                                                                             // | || [B.1.2] D12_CMP ||
+      rem -= den;                                                                                                    // | || [B.1.2] D12_SUB ||
+      quo |= (uint64_t)1U;                                                                                           // | || [B.1.2] D12_SET ||
+    }                                                                                                                // | || [B.1.2] D12_ECM ||
+  }                                                                                                                  // | || [B.1.2] D12_ELP ||
+  *out_quo = quo;                                                                                                    // | || [B.1.2] D12_WQ  ||
+  if (out_rem != OMNI_NULL) { *out_rem = rem; }                                                                      // | || [B.1.2] D12_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] D12_OK  ||
+}                                                                                                                    // | || [B.1.2] END_D12 ||
+/** @brief Portable 64-bit checked multiply via omni_mul_u64_wide (zero __int128, atomic). */                        // | || [B.1.2] DOC_CM6 ||
 OMNI_NODISCARD static inline enum omnicode_bits_status omni_mul_u64_checked(                                         // | || [B.1.2] FN_CM61 ||
     uint64_t a, uint64_t b, uint64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                             // | || [B.1.2] FN_CM62 ||
-  const uint64_t a_hi = a >> OMNI_BITS_SH_32;                                                                        // | || [B.1.2] CM6_AH  ||
-  const uint64_t a_lo = a & (uint64_t)OMNI_B_F32_;                                                                   // | || [B.1.2] CM6_AL  ||
-  const uint64_t b_hi = b >> OMNI_BITS_SH_32;                                                                        // | || [B.1.2] CM6_BH  ||
-  const uint64_t b_lo = b & (uint64_t)OMNI_B_F32_;                                                                   // | || [B.1.2] CM6_BL  ||
-  uint64_t cross;                                                                                                    // | || [B.1.2] CM6_CR  ||
-  uint64_t cross_hi;                                                                                                 // | || [B.1.2] CM6_CH  ||
-  uint64_t lo_prod;                                                                                                  // | || [B.1.2] CM6_LP  ||
-  OMNI_THROW_IF((out == OMNI_NULL) || ((a_hi != 0U) && (b_hi != 0U)), OMNI_BITS_ROLLBACK);                           // | || [B.1.2] CM6_CK1 ||
-  cross = (a_hi * b_lo) + (a_lo * b_hi);                                                                             // | || [B.1.2] CM6_X1  ||
-  OMNI_THROW_IF((cross >> OMNI_BITS_SH_32) != 0U, OMNI_BITS_ROLLBACK);                                               // | || [B.1.2] CM6_CK2 ||
-  cross_hi = cross << OMNI_BITS_SH_32;                                                                               // | || [B.1.2] CM6_X2  ||
-  lo_prod = a_lo * b_lo;                                                                                             // | || [B.1.2] CM6_X3  ||
-  OMNI_THROW_IF(lo_prod > (OMNI_B_F64_ - cross_hi), OMNI_BITS_ROLLBACK);                                             // | || [B.1.2] CM6_CK3 ||
-  *out = lo_prod + cross_hi;                                                                                         // | || [B.1.2] CM6_WR  ||
+  uint64_t hi = 0U;                                                                                                  // | || [B.1.2] CM6_HI  ||
+  uint64_t lo = 0U;                                                                                                  // | || [B.1.2] CM6_LO  ||
+  OMNI_THROW_IF(out == OMNI_NULL, OMNI_BITS_ROLLBACK);                                                               // | || [B.1.2] CM6_CK1 ||
+  OMNI_THROW_IF(omni_mul_u64_wide(a, b, &hi, &lo) != OMNI_BITS_PROCEED, OMNI_BITS_ROLLBACK);                         // | || [B.1.2] CM6_CK2 ||
+  OMNI_THROW_IF(hi != 0U, OMNI_BITS_ROLLBACK);                                                                       // | || [B.1.2] CM6_CK3 ||
+  *out = lo;                                                                                                         // | || [B.1.2] CM6_WR  ||
   return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] CM6_OK  ||
 }                                                                                                                    // | || [B.1.2] END_CM6 ||
+/** @brief Checked signed int64_t addition; zero UB, Validate-Before-Write (-1 on overflow). */                      // | || [B.1.2] DOC_AI6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_add_i64_checked(                                         // | || [B.1.2] FN_AI61 ||
+    int64_t a, int64_t b, int64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                                // | || [B.1.2] FN_AI62 ||
+  OMNI_THROW_IF(out == OMNI_NULL, OMNI_BITS_ROLLBACK);                                                               // | || [B.1.2] AI6_NUL ||
+  OMNI_THROW_IF(((b > (int64_t)0) && (a > (OMNI_B_I64_MAX_ - b)))                                                    // | || [B.1.2] AI6_OV1 ||
+      || ((b < (int64_t)0) && (a < (OMNI_B_I64_MIN_ - b))), OMNI_BITS_ROLLBACK);                                     // | || [B.1.2] AI6_OV2 ||
+  *out = a + b;                                                                                                      // | || [B.1.2] AI6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] AI6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_AI6 ||
+/** @brief Checked signed int64_t subtraction; zero UB, Validate-Before-Write (-1 on wrap). */                       // | || [B.1.2] DOC_SI6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_sub_i64_checked(                                         // | || [B.1.2] FN_SI61 ||
+    int64_t a, int64_t b, int64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                                // | || [B.1.2] FN_SI62 ||
+  OMNI_THROW_IF(out == OMNI_NULL, OMNI_BITS_ROLLBACK);                                                               // | || [B.1.2] SI6_NUL ||
+  OMNI_THROW_IF(((b < (int64_t)0) && (a > (OMNI_B_I64_MAX_ + b)))                                                    // | || [B.1.2] SI6_OV1 ||
+      || ((b > (int64_t)0) && (a < (OMNI_B_I64_MIN_ + b))), OMNI_BITS_ROLLBACK);                                     // | || [B.1.2] SI6_OV2 ||
+  *out = a - b;                                                                                                      // | || [B.1.2] SI6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] SI6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_SI6 ||
+/** @brief Euclidean floor division/mod for signed int64_t (den > 0 -> 0 <= rem < den, 0 UB). */                     // | || [B.1.2] DOC_EUC ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_divmod_floor_i64(                                        // | || [B.1.2] FN_EU1  ||
+    int64_t num, int64_t den, int64_t *OMNI_RESTRICT out_quo,                                                        // | || [B.1.2] FN_EU2  ||
+    int64_t *OMNI_RESTRICT out_rem) OMNI_NOEXCEPT {                                                                  // | || [B.1.2] FN_EU3  ||
+  int64_t q = 0;                                                                                                     // | || [B.1.2] EU_Q    ||
+  int64_t r = 0;                                                                                                     // | || [B.1.2] EU_R    ||
+  OMNI_THROW_IF((den <= (int64_t)0) || ((out_quo == OMNI_NULL) && (out_rem == OMNI_NULL)),                           // | || [B.1.2] EU_CHK1 ||
+      OMNI_BITS_ROLLBACK);                                                                                           // | || [B.1.2] EU_CHK2 ||
+  q = num / den;                                                                                                     // | || [B.1.2] EU_DIV  ||
+  r = num % den;                                                                                                     // | || [B.1.2] EU_MOD  ||
+  if (r < (int64_t)0) {                                                                                              // | || [B.1.2] EU_NEG  ||
+    r += den;                                                                                                        // | || [B.1.2] EU_RAD  ||
+    q -= (int64_t)1;                                                                                                 // | || [B.1.2] EU_QSB  ||
+  }                                                                                                                  // | || [B.1.2] EU_ENG  ||
+  if (out_quo != OMNI_NULL) { *out_quo = q; }                                                                        // | || [B.1.2] EU_WQ   ||
+  if (out_rem != OMNI_NULL) { *out_rem = r; }                                                                        // | || [B.1.2] EU_WR   ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] EU_OK   ||
+}                                                                                                                    // | || [B.1.2] END_EUC ||
 /** @brief Saturating uint64_t addition clamping at UINT64_MAX instead of wrapping. */                               // | || [B.1.2] DOC_SA6 ||
 OMNI_NODISCARD static inline uint64_t omni_add_u64_sat(uint64_t a, uint64_t b) OMNI_NOEXCEPT {                       // | || [B.1.2] FN_SA6  ||
   return (a > (OMNI_B_F64_ - b)) ? OMNI_B_F64_ : (a + b);                                                          // ==| || [B.1.2] SA6_RET ||
@@ -932,6 +1015,54 @@ OMNI_NODISCARD static inline enum omnicode_bits_status omni_div_ceil_u64(       
   *out = (num == 0U) ? 0U : (((num - 1U) / den) + 1U);                                                               // | || [B.1.2] DC6_WR  ||
   return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] DC6_OK  ||
 }                                                                                                                    // | || [B.1.2] END_DC6 ||
+/** @brief Return minimum of two uint64_t values without macro double-evaluation hazards. */                         // | || [B.1.2] DOC_MN6 ||
+OMNI_NODISCARD static inline uint64_t omni_min_u64(uint64_t a, uint64_t b) OMNI_NOEXCEPT {                           // | || [B.1.2] FN_MN6  ||
+  return (a < b) ? a : b;                                                                                          // ==| || [B.1.2] MN6_RET ||
+}                                                                                                                    // | || [B.1.2] END_MN6 ||
+/** @brief Return maximum of two uint64_t values without macro double-evaluation hazards. */                         // | || [B.1.2] DOC_MX6 ||
+OMNI_NODISCARD static inline uint64_t omni_max_u64(uint64_t a, uint64_t b) OMNI_NOEXCEPT {                           // | || [B.1.2] FN_MX6  ||
+  return (a > b) ? a : b;                                                                                          // ==| || [B.1.2] MX6_RET ||
+}                                                                                                                    // | || [B.1.2] END_MX6 ||
+/** @brief Clamp uint64_t val cleanly into [lo..hi] (if lo > hi, returns lo). */                                     // | || [B.1.2] DOC_CL6 ||
+OMNI_NODISCARD static inline uint64_t omni_clamp_u64(                                                                // | || [B.1.2] FN_CL61 ||
+    uint64_t val, uint64_t lo, uint64_t hi) OMNI_NOEXCEPT {                                                          // | || [B.1.2] FN_CL62 ||
+  if (val < lo) { return lo; }                                                                                       // | || [B.1.2] CL6_LO  ||
+  if (val > hi) { return (lo > hi) ? lo : hi; }                                                                      // | || [B.1.2] CL6_HI  ||
+  return val;                                                                                                      // ==| || [B.1.2] CL6_RET ||
+}                                                                                                                    // | || [B.1.2] END_CL6 ||
+/** @brief Saturating uint16_t addition clamping cleanly at 0xFFFF instead of wrapping. */                           // | || [B.1.2] DOC_S16 ||
+OMNI_NODISCARD static inline uint16_t omni_add_u16_sat(uint16_t a, uint16_t b) OMNI_NOEXCEPT {                       // | || [B.1.2] FN_S16  ||
+  const uint32_t sum = (uint32_t)a + (uint32_t)b;                                                                    // | || [B.1.2] S16_SUM ||
+  return (sum > (uint32_t)OMNI_B_F16_) ? (uint16_t)OMNI_B_F16_ : (uint16_t)sum;                                    // ==| || [B.1.2] S16_RET ||
+}                                                                                                                    // | || [B.1.2] END_S16 ||
+/** @brief Compute floor(log2(v)) in [0..63] via omni_clz64; zero-input safe (returns 0 on 0). */                    // | || [B.1.2] DOC_LG6 ||
+OMNI_NODISCARD static inline uint8_t omni_log2_floor_u64(uint64_t v) OMNI_NOEXCEPT {                                 // | || [B.1.2] FN_LG6  ||
+  if (v == 0U) { return 0U; }                                                                                        // | || [B.1.2] LG6_Z0  ||
+  return (uint8_t)((unsigned int)OMNI_BITS_SH_MASK63 - (unsigned int)omni_clz64(v));                               // ==| || [B.1.2] LG6_RET ||
+}                                                                                                                    // | || [B.1.2] END_LG6 ||
+/** @brief Checked next power of two >= v (0 -> 1; v > 2^63 -> -1:ROLLBACK, atomic). */                              // | || [B.1.2] DOC_NP6 ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_next_pow2_u64(                                           // | || [B.1.2] FN_NP61 ||
+    uint64_t v, uint64_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                                         // | || [B.1.2] FN_NP62 ||
+  OMNI_THROW_IF((out == OMNI_NULL) || (v > OMNI_B_MSB64_), OMNI_BITS_ROLLBACK);                                      // | || [B.1.2] NP6_CHK ||
+  if (v <= (uint64_t)1U) {                                                                                           // | || [B.1.2] NP6_ONE ||
+    *out = (uint64_t)1U;                                                                                             // | || [B.1.2] NP6_W1  ||
+    return OMNI_BITS_PROCEED;                                                                                        // | || [B.1.2] NP6_R1  ||
+  }                                                                                                                  // | || [B.1.2] NP6_E1  ||
+  const unsigned int sh = (unsigned int)OMNI_BITS_MAX_SHIFT64                                                        // | || [B.1.2] NP6_SH1 ||
+      - (unsigned int)omni_clz64(v - (uint64_t)1U);                                                                  // | || [B.1.2] NP6_SH2 ||
+  *out = ((uint64_t)1U) << sh;                                                                                       // | || [B.1.2] NP6_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] NP6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_NP6 ||
+/** @brief Checked size_t next power of two >= v via omni_next_pow2_u64 (32/64b safe, atomic). */                    // | || [B.1.2] DOC_NPS ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_next_pow2_size(                                          // | || [B.1.2] FN_NPS1 ||
+    size_t v, size_t *OMNI_RESTRICT out) OMNI_NOEXCEPT {                                                             // | || [B.1.2] FN_NPS2 ||
+  uint64_t p64 = 0U;                                                                                                 // | || [B.1.2] NPS_P64 ||
+  OMNI_THROW_IF(out == OMNI_NULL, OMNI_BITS_ROLLBACK);                                                               // | || [B.1.2] NPS_NUL ||
+  OMNI_THROW_IF(omni_next_pow2_u64((uint64_t)v, &p64) != OMNI_BITS_PROCEED, OMNI_BITS_ROLLBACK);                     // | || [B.1.2] NPS_RUN ||
+  OMNI_THROW_IF(p64 > (uint64_t)OMNI_B_SIZE_MAX_, OMNI_BITS_ROLLBACK);                                               // | || [B.1.2] NPS_RNG ||
+  *out = (size_t)p64;                                                                                                // | || [B.1.2] NPS_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] NPS_OK  ||
+}                                                                                                                    // | || [B.1.2] END_NPS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Stack-Only 8B Bit Policy Validator & Atomic Resolver | Z=0 POLICY SURFACE ]-----------------+ || [B.2] POLICY    ||
 // || | DOC: WHAT - Validates 8B bit-policy cards & resolves provenance into non-aliasing OMNI_RESTRICT stack sinks.    | || [B.2] DOC_WHAT  ||
@@ -1053,7 +1184,16 @@ OMNI_NODISCARD static inline enum omnicode_bits_status omni_bits_resolve_cfg(   
 /** @brief Combine two T4 bit states via meet-semilattice (-2 < -1 < 0 < +1). */                                     // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_bits_status                                                               // | || [B.3.1] RET_MET ||
 omni_bits_t4_meet(enum omnicode_bits_status a, enum omnicode_bits_status b) OMNI_NOEXCEPT {                          // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_BITS_HALT) || ((int)b <= (int)OMNI_BITS_HALT)) {                                          // | || [B.3.1] MT_HLT  ||
+    return OMNI_BITS_HALT;                                                                                           // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_BITS_ROLLBACK) || ((int)b == (int)OMNI_BITS_ROLLBACK)) {                                  // | || [B.3.1] MT_RBK  ||
+    return OMNI_BITS_ROLLBACK;                                                                                       // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_BITS_AWAIT) || ((int)b == (int)OMNI_BITS_AWAIT)) {                                        // | || [B.3.1] MT_AWT  ||
+    return OMNI_BITS_AWAIT;                                                                                          // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Evaluate pow2 align inside 1..MAX_ALIGN_POW2: +1 aligned, -1 non-pow2/cap/overflow. */                    // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_bits_status                                                               // | || [B.3.1] RET_EVL ||
@@ -1327,6 +1467,44 @@ omni_bits_sec2_never_fail(void) OMNI_NOEXCEPT {                                 
         && (omni_align_up_u64(pa_4g, 4096U, &u_out) == OMNI_BITS_PROCEED) && (u_out == pa_exp)                       // | || [A.2.1] EX_AU6  ||
         && omni_is_aligned_u64(pa_exp, 4096U)                                                                        // | || [A.2.1] EX_AD61 ||
         && (omni_align_down_u64(pa_4g, 4096U) == (pa_exp - 4096U));                                                  // | || [A.2.1] EX_AD62 ||
+    {                                                                                                                // | || [A.2.1] WD_OPN  ||
+      uint64_t w_hi = 7U;                                                                                            // | || [A.2.1] WD_HI   ||
+      uint64_t w_lo = 7U;                                                                                            // | || [A.2.1] WD_LO   ||
+      uint64_t q_out = 7U;                                                                                           // | || [A.2.1] WD_QO   ||
+      uint64_t r_out = 7U;                                                                                           // | || [A.2.1] WD_RO   ||
+      int64_t i_out = 7;                                                                                             // | || [A.2.1] WD_IO   ||
+      int64_t eq_out = 7;                                                                                            // | || [A.2.1] WD_EQ   ||
+      int64_t er_out = 7;                                                                                            // | || [A.2.1] WD_ER   ||
+      aln_ok = aln_ok                                                                                                // | || [A.2.1] WD_CK0  ||
+          && (omni_mul_u64_wide(OMNI_B_F64_, OMNI_B_F64_, &w_hi, &w_lo) == OMNI_BITS_PROCEED)                        // | || [A.2.1] WD_MW1  ||
+          && (w_hi == (OMNI_B_F64_ - (uint64_t)1U)) && (w_lo == (uint64_t)1U)                                        // | || [A.2.1] WD_MW2  ||
+          && (omni_div_u128_by_u64(w_hi, w_lo, OMNI_B_F64_, &q_out, &r_out) == OMNI_BITS_PROCEED)                    // | || [A.2.1] WD_DV1  ||
+          && (q_out == OMNI_B_F64_) && (r_out == 0U)                                                                 // | || [A.2.1] WD_DV2  ||
+          && (omni_div_u128_by_u64(5U, 0U, 5U, &q_out, &r_out) == OMNI_BITS_ROLLBACK)                                // | || [A.2.1] WD_DVO  ||
+          && (omni_div_u128_by_u64(0U, 10U, 0U, &q_out, &r_out) == OMNI_BITS_ROLLBACK)                               // | || [A.2.1] WD_DVZ  ||
+          && (omni_add_i64_checked(OMNI_B_I64_MAX_, 1, &i_out) == OMNI_BITS_ROLLBACK)                                // | || [A.2.1] WD_AO1  ||
+          && (omni_add_i64_checked(OMNI_B_I64_MIN_, -1, &i_out) == OMNI_BITS_ROLLBACK)                               // | || [A.2.1] WD_AO2  ||
+          && (omni_sub_i64_checked(OMNI_B_I64_MIN_, 1, &i_out) == OMNI_BITS_ROLLBACK)                                // | || [A.2.1] WD_SO1  ||
+          && (omni_sub_i64_checked(0, OMNI_B_I64_MIN_, &i_out) == OMNI_BITS_ROLLBACK)                                // | || [A.2.1] WD_SO2  ||
+          && (i_out == 7)                                                                                            // | || [A.2.1] WD_ICNY ||
+          && (omni_add_i64_checked(-50, 20, &i_out) == OMNI_BITS_PROCEED) && (i_out == -30)                          // | || [A.2.1] WD_AOK  ||
+          && (omni_sub_i64_checked(-1, OMNI_B_I64_MIN_, &i_out) == OMNI_BITS_PROCEED)                                // | || [A.2.1] WD_SOK1 ||
+          && (i_out == OMNI_B_I64_MAX_)                                                                              // | || [A.2.1] WD_SOK2 ||
+          && (omni_divmod_floor_i64(-1, 7, &eq_out, &er_out) == OMNI_BITS_PROCEED)                                   // | || [A.2.1] WD_EU1  ||
+          && (eq_out == -1) && (er_out == 6)                                                                         // | || [A.2.1] WD_EU2  ||
+          && (omni_divmod_floor_i64(OMNI_B_I64_MIN_, 2, &eq_out, &er_out) == OMNI_BITS_PROCEED)                      // | || [A.2.1] WD_EUM1 ||
+          && (er_out == 0) && (omni_divmod_floor_i64(5, 0, &eq_out, &er_out) == OMNI_BITS_ROLLBACK)                  // | || [A.2.1] WD_EUZ  ||
+          && (omni_min_u64(9U, 3U) == 3U) && (omni_max_u64(9U, 3U) == 9U)                                            // | || [A.2.1] WD_MNX  ||
+          && (omni_clamp_u64(20U, 5U, 10U) == 10U) && (omni_clamp_u64(2U, 5U, 10U) == 5U)                            // | || [A.2.1] WD_CLM  ||
+          && (omni_add_u16_sat(OMNI_B_F16_, 1U) == OMNI_B_F16_)                                                      // | || [A.2.1] WD_S16A ||
+          && (omni_add_u16_sat(10U, 5U) == 15U)                                                                      // | || [A.2.1] WD_S16B ||
+          && (omni_log2_floor_u64(0U) == 0U) && (omni_log2_floor_u64(1U) == 0U)                                      // | || [A.2.1] WD_LG1  ||
+          && (omni_log2_floor_u64(64U) == 6U) && (omni_log2_floor_u64(OMNI_B_MSB64_) == 63U)                         // | || [A.2.1] WD_LG2  ||
+          && (omni_next_pow2_u64(0U, &u_out) == OMNI_BITS_PROCEED) && (u_out == 1U)                                  // | || [A.2.1] WD_NP0  ||
+          && (omni_next_pow2_u64(5U, &u_out) == OMNI_BITS_PROCEED) && (u_out == 8U)                                  // | || [A.2.1] WD_NP5  ||
+          && (omni_next_pow2_u64(OMNI_B_MSB64_ + 1U, &u_out) == OMNI_BITS_ROLLBACK) && (u_out == 8U)                 // | || [A.2.1] WD_NPO  ||
+          && (omni_next_pow2_size(33U, &s_out) == OMNI_BITS_PROCEED) && (s_out == 64U);                              // | || [A.2.1] WD_NPS  ||
+    }                                                                                                                // | || [A.2.1] WD_CLS  ||
   }                                                                                                                  // | || [A.2.1] EXT_CLS ||
   sink_ok = (guard_cfg.version_tag == seed.version_tag)                                                              // | || [A.2.1] SNK_1   ||
       && (guard_cfg.max_align_pow2 == seed.max_align_pow2)                                                           // | || [A.2.1] SNK_2   ||

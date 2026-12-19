@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-11                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -72,7 +72,7 @@
 || +---[ O.3: LANDMARKS AXIOMS & O.4: FLOOR 4B SUB-HUB LEAF BITS | Z=0 SILICON BOUNDS ]---------------------------------+ || [O.3/O.4] Z=0   ||
 || | ROOM 2.2: LIMB 0x80 BOUNDS, ALIGNMENTS, FLIGHT RING, HANDOFF MAGIC & POD FOOTPRINT                                 | || [O.3] HEADER    ||
 || | interface_rev : 5 | limb_bit : 0x80 | leaf_count : 3 | sub_hub_mask : 0x07 | coherent : [0x00, 0x01, 0x03, 0x07]   | || [O.3] LIMB_MSK  ||
-|| | upstream_masks : prelude=0xFF | sentinels=0x07 | chassis=0x0F | regions : 6 | wx_perm_max : 0x05 (NEVER W+X)       | || [O.3] UP_MASKS  ||
+|| | upstream_masks : prelude=0xFF | sent=0x07 | chassis=0x0F | integrity=0x07 | regions : 6 | wx_perm_max : 0x05       | || [O.3] UP_MASKS  ||
 || | align_bytes : sector=512 | page=4096 | cacheline=64 | stage2_arena : 1488896B | handoff : 64B ("OMNI05LM")         | || [O.3] ALIGN     ||
 || | flight_ring : card=20B | slot=32B | slots_per_sector=16 | slots=[8..32..256] | handle_pod=8B                       | || [O.3] FLIGHT    ||
 || | traps : WX=243 (0xF3) | BUS=248 (0xF8) | BND=249 (0xF9) | PAR=251 (0xFB) | NULL=255 (0xFF) | bits : 1,2,4 -> 7     | || [O.4] TRP_BITS  ||
@@ -140,7 +140,7 @@
 || +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
 || | [S.1] Always Pass (S.1)  : regions=6 | header_entries=4 | slot=32B (16/512B) | handoff=64B | limb=0x80 hub=0x07    | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | forbid_wx_0x06_0x07=true        | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : pass1_headers_0b=true | up=0xFF/0x07/0x0F | policy_in_cfg=true | zero_ext_deps=true     | || [S.3] CALIPER   ||
+|| | [S.3] Invariants  (S.3)  : pass1_headers_0b=true | up=FF/07/0F/07 | policy_in_cfg=true | zero_ext_deps=true        | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
 || +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
 || | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | floor4b_below_floor5=true | T4 Catch/Throw/Trip=active  | || [S.4] PARITY    ||

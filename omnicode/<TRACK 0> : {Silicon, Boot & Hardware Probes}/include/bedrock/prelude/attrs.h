@@ -125,10 +125,10 @@ extern "C" {                                                                    
 #define OMNI_ATTRS_ALIGN_ABS_MIN OMNI_U_CONST(1)                                                                     // | || [PIN] ALN_MIN=1 ||
 /** @brief Canonical survival SIMD / stack alignment audit slot boundary (16 bytes). */                              // | || [O.3.1] DOC_SLT ||
 #define OMNI_ATTRS_ALIGN_STACK_SLOT OMNI_U_CONST(16)                                                                 // | || [PIN] SLOT=16B  ||
-/** @brief Unoverrideable zero-heap portable stack alignment ceiling wall (128 bytes). */                            // | || [O.3.1] DOC_AMX ||
-#define OMNI_ATTRS_ALIGN_ABS_MAX OMNI_U_CONST(128)                                                                   // | || [PIN] ALN_MAX   ||
-/** @brief Compile-time predicate matching valid power-of-two alignments in [1..128] bytes. */                       // | || [O.3.1] DOC_PW2 ||
-#define OMNI_ATTRS_IS_POW2_ALIGN(n) (((n) >= 1) && (((n) & ((n) - 1)) == 0) && ((n) <= 128))                         // | || [PIN] POW2_PRED ||
+/** @brief Unoverrideable zero-heap portable stack/page alignment ceiling wall (4096 bytes). */                      // | || [O.3.1] DOC_AMX ||
+#define OMNI_ATTRS_ALIGN_ABS_MAX OMNI_U_CONST(4096)                                                                  // | || [PIN] ALN_MAX   ||
+/** @brief Compile-time predicate matching valid power-of-two alignments in [1..4096] bytes. */                      // | || [O.3.1] DOC_PW2 ||
+#define OMNI_ATTRS_IS_POW2_ALIGN(n) (((n) >= 1) && (((n) & ((n) - 1)) == 0) && ((n) <= 4096))                        // | || [PIN] POW2_PRED ||
 /** @brief Full 4-lane compiler attribute capability bitmask ceiling (0x0F = 15). */                                 // | || [O.3.1] DOC_CAP ||
 #define OMNI_ATTRS_CAP_MASK_ALL OMNI_U_CONST(15)                                                                     // | || [PIN] CAP_0X0F  ||
 /** @brief Exact stack-only byte footprint of omnicode_attrs_cfg_t (8 bytes, 0 padding). */                          // | || [O.3.1] DOC_CFB ||
@@ -146,8 +146,8 @@ enum omnicode_prelude_attrs_axioms {                                            
   OMNI_ATTRS_AXIOM_REV = 5,            /**< Immutable Rev 5 ABI pin (OMNI_ATTRS_INTERFACE_REV). */                   // | || [O.3.2] AX_REV  ||
   OMNI_ATTRS_AXIOM_ALIGN_MIN = 1,      /**< Scalar alignment floor (OMNI_ATTRS_ALIGN_ABS_MIN). */                    // | || [O.3.2] AX_AMIN ||
   OMNI_ATTRS_AXIOM_ALIGN_SLOT = 16,    /**< Stack/SIMD audit slot (OMNI_ATTRS_ALIGN_STACK_SLOT). */                  // | || [O.3.2] AX_ASLT ||
-  OMNI_ATTRS_AXIOM_ALIGN_MAX = 64,     /**< Default cacheline-ready stack max alignment (64B). */                    // | || [O.3.2] AX_AMAX ||
-  OMNI_ATTRS_AXIOM_ALIGN_ABS_MAX = 128,/**< Absolute portable stack alignment wall (128B). */                        // | || [O.3.2] AX_AABS ||
+  OMNI_ATTRS_AXIOM_ALIGN_MAX = 4096,    /**< Default page-ready alignment ceiling (4096B). */                        // | || [O.3.2] AX_AMAX ||
+  OMNI_ATTRS_AXIOM_ALIGN_ABS_MAX = 4096, /**< Portable alignment wall (4096B = 4KiB page). */                        // | || [O.3.2] AX_AABS ||
   OMNI_ATTRS_AXIOM_CAP_ALL = 15,       /**< Full 4-lane capability mask ceiling (0x0F). */                           // | || [O.3.2] AX_CAP  ||
   OMNI_ATTRS_AXIOM_CFG_BYTES = 8,      /**< Stack-only attrs cfg POD byte size (8B, 0 pad). */                       // | || [O.3.2] AX_CFG8 ||
   OMNI_ATTRS_AXIOM_FC_BYTES = 20,      /**< Stack-only attrs Flight Card byte size (20B, 0 pad). */                  // | || [O.3.2] AX_FC20 ||
@@ -180,7 +180,14 @@ enum omnicode_prelude_attrs_axioms {                                            
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_ATTRS_HAS_GEN_CONFIG 0                                                                                  // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
-#if (OMNI_ATTRS_HAS_GEN_CONFIG > 0) || defined(OMNI_ATTRS_MIN_ALIGN)                                                 // | || [O.4.1] CHK_IN1 ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 0 Leaf 1 O.4.1 intake seam. */                              // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_ATTRS_HAS_GEN_CONFIG                                                        // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if (OMNI_ATTRS_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                             // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_ATTRS_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_ATTRS_MIN_ALIGN)                                                                                  // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or -D MIN_ALIGN override applied. */                     // | || [O.4.1] DOC_IN1 ||
 #define OMNI_ATTRS_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_ATTRS_IDEAL_ALIGN) || defined(OMNI_ATTRS_MAX_ALIGN)                                               // | || [O.4.1] CHK_IN2 ||
@@ -200,17 +207,17 @@ enum omnicode_prelude_attrs_axioms {                                            
 #define OMNI_ATTRS_IDEAL_ALIGN OMNI_U_CONST(16)                                                                      // | || [DFLT] IDEAL16  ||
 #endif /* OMNI_ATTRS_IDEAL_ALIGN */                                                                                  // | || [O.4.2] END_IDL ||
 #ifndef OMNI_ATTRS_MAX_ALIGN                                                                                         // | || [O.4.2] IF_MAX  ||
-/** @brief Quarantined upper stack alignment fallback (default 64B; clamped by O.3 128B wall). */                    // | || [O.4.2] DOC_MAX ||
-#define OMNI_ATTRS_MAX_ALIGN OMNI_U_CONST(64)                                                                        // | || [PIN] MAX_ALN   ||
+/** @brief Quarantined upper alignment fallback (default 4096B; clamped by O.3 4096B page wall). */                  // | || [O.4.2] DOC_MAX ||
+#define OMNI_ATTRS_MAX_ALIGN OMNI_U_CONST(4096)                                                                      // | || [PIN] MAX_ALN   ||
 #endif /* OMNI_ATTRS_MAX_ALIGN */                                                                                    // | || [O.4.2] END_MAX ||
 #if !OMNI_ATTRS_IS_POW2_ALIGN(OMNI_ATTRS_MIN_ALIGN)                                                                  // | || [O.4.2] CLM_MN  ||
-#error "O.4 OMNI_ATTRS_MIN_ALIGN must be a power of two within [1..128]"                                             // | || [O.4.2] ERR_MN  ||
+#error "O.4 OMNI_ATTRS_MIN_ALIGN must be a power of two within [1..4096]"                                            // | || [O.4.2] ERR_MN  ||
 #endif                                                                                                               // | || [O.4.2] END_CMN ||
 #if !OMNI_ATTRS_IS_POW2_ALIGN(OMNI_ATTRS_IDEAL_ALIGN)                                                                // | || [O.4.2] CLM_ID  ||
-#error "O.4 OMNI_ATTRS_IDEAL_ALIGN must be a power of two within [1..128]"                                           // | || [O.4.2] ERR_ID  ||
+#error "O.4 OMNI_ATTRS_IDEAL_ALIGN must be a power of two within [1..4096]"                                          // | || [O.4.2] ERR_ID  ||
 #endif                                                                                                               // | || [O.4.2] END_CID ||
 #if !OMNI_ATTRS_IS_POW2_ALIGN(OMNI_ATTRS_MAX_ALIGN)                                                                  // | || [O.4.2] CLM_MX  ||
-#error "O.4 OMNI_ATTRS_MAX_ALIGN must be a power of two within [1..128]"                                             // | || [O.4.2] ERR_MX  ||
+#error "O.4 OMNI_ATTRS_MAX_ALIGN must be a power of two within [1..4096]"                                            // | || [O.4.2] ERR_MX  ||
 #endif                                                                                                               // | || [O.4.2] END_CMX ||
 #if (OMNI_ATTRS_MIN_ALIGN > OMNI_ATTRS_IDEAL_ALIGN)                                                                  // | || [O.4.2] CLM_LO  ||
 #error "O.4 ordering violated: MIN_ALIGN must be <= IDEAL_ALIGN"                                                     // | || [O.4.2] ERR_LO  ||
@@ -820,7 +827,16 @@ OMNI_NODISCARD static inline enum omnicode_attrs_status omni_attrs_resolve_cfg( 
 /** @brief Combine two T4 attribute states via meet-semilattice (-2 < -1 < 0 < +1). */                               // | || [B.3.2] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_attrs_status                                                              // | || [B.3.2] RET_MET ||
 omni_attrs_t4_meet(enum omnicode_attrs_status a, enum omnicode_attrs_status b) OMNI_NOEXCEPT {                       // | || [B.3.2] FN_MET  ||
-  return (a < b) ? a : b;                                                                                          // ==| || [B.3.2] MET_MIN ||
+  if (((int)a <= (int)OMNI_ATTRS_HALT) || ((int)b <= (int)OMNI_ATTRS_HALT)) {                                        // | || [B.3.2] MT_HLT  ||
+    return OMNI_ATTRS_HALT;                                                                                          // | || [B.3.2] MT_RH   ||
+  }                                                                                                                  // | || [B.3.2] MT_EH   ||
+  if (((int)a == (int)OMNI_ATTRS_ROLLBACK) || ((int)b == (int)OMNI_ATTRS_ROLLBACK)) {                                // | || [B.3.2] MT_RBK  ||
+    return OMNI_ATTRS_ROLLBACK;                                                                                      // | || [B.3.2] MT_RR   ||
+  }                                                                                                                  // | || [B.3.2] MT_ER   ||
+  if (((int)a == (int)OMNI_ATTRS_AWAIT) || ((int)b == (int)OMNI_ATTRS_AWAIT)) {                                      // | || [B.3.2] MT_AWT  ||
+    return OMNI_ATTRS_AWAIT;                                                                                         // | || [B.3.2] MT_RA   ||
+  }                                                                                                                  // | || [B.3.2] MT_EA   ||
+  return OMNI_ATTRS_PROCEED;                                                                                       // ==| || [B.3.2] MET_MIN ||
 }                                                                                                                    // | || [B.3.2] END_MET ||
 /** @brief Evaluate pure quad-state T4 attribute status (+1/0/-1/-2) over optional cfg card. */                      // | || [B.3.2] DOC_PRO ||
 OMNI_NODISCARD static inline enum omnicode_attrs_status                                                              // | || [B.3.2] RET_PRO ||
@@ -884,7 +900,7 @@ OMNI_STATIC_ASSERT(                                                             
         && OMNI_ATTRS_IS_POW2_ALIGN((int)OMNI_ATTRS_AXIOM_ALIGN_SLOT)                                                // | || [A.1.1] PW2_SL  ||
         && (OMNI_ATTRS_MIN_ALIGN <= OMNI_ATTRS_IDEAL_ALIGN)                                                          // | || [A.1.1] PW2_D   ||
         && (OMNI_ATTRS_IDEAL_ALIGN <= OMNI_ATTRS_MAX_ALIGN),                                                         // | || [A.1.1] PW2_E   ||
-    prelude_attrs_rungs_pow2_pin, "Alignment rungs must be ordered powers of two within [1..128]"                    // | || [A.1.1] PW2_MSG ||
+    prelude_attrs_rungs_pow2_pin, "Alignment rungs must be ordered powers of two within [1..4096]"                   // | || [A.1.1] PW2_MSG ||
 );                                                                                                                 // ==| || [A.1.1] PW2_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] CAP_OPN ||
     ((unsigned int)OMNI_ATTRS_TIER_MASK <= (unsigned int)OMNI_ATTRS_CAP_MASK_ALL)                                    // | || [A.1.1] CAP_A   ||

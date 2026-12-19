@@ -103,6 +103,7 @@
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/chassis/cells.h"                                                                                   // | || [O.2] CELLS     ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
+#include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INTEGRITY ||
 #include "bedrock/capabilities/types.h"                                                                              // | || [O.2] CAP_TYPES ||
 #include "bedrock/capabilities/envelope.h"                                                                           // | || [O.2] CAP_ENV   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
@@ -1022,7 +1023,6 @@ OMNI_NODISCARD static inline bool omni_cap_bus_is_coherent(                     
     const omnicode_hal_bus_descriptor_t *bus                                                                         // | || [B.3.1] FN_COH2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_COH3 ||
   uint8_t sid;                                                                                                       // | || [B.3.1] CH_SID  ||
-  uint8_t pi;                                                                                                        // | || [B.3.1] CH_PI   ||
   if (bus == OMNI_NULL) {                                                                                            // | || [B.3.1] CH_NUL  ||
     return false;                                                                                                    // | || [B.3.1] CH_RNL  ||
   }                                                                                                                  // | || [B.3.1] CH_ENL  ||
@@ -1041,14 +1041,10 @@ OMNI_NODISCARD static inline bool omni_cap_bus_is_coherent(                     
       || !omni_cap_bus_source_is_valid((omnicode_cap_bus_source_t)bus->source)                                       // | || [B.3.1] CH_SR   ||
       || ((bus->guard_flags & ~((uint8_t)OMNI_HAL_BUS_GUARD_VALID_MASK)) != OMNI_CAP_BUS_ZERO_U8)                    // | || [B.3.1] CH_GF   ||
       || ((bus->sector_bytes != OMNI_CAP_BUS_ZERO_U32)                                                               // | || [B.3.1] CH_SC1  ||
-          && (bus->sector_bytes != (uint32_t)OMNI_HAL_SECTOR_BYTES_512))) {                                          // | || [B.3.1] CH_SC2  ||
+          && (bus->sector_bytes != (uint32_t)OMNI_HAL_SECTOR_BYTES_512))                                             // | || [B.3.1] CH_SC2  ||
+      || !omni_ct_is_zero(bus->reserved_pad, sizeof(bus->reserved_pad))) {                                           // | || [B.3.1] CH_PPD  ||
     return false;                                                                                                    // | || [B.3.1] CH_RF1  ||
   }                                                                                                                  // | || [B.3.1] CH_EF1  ||
-  for (pi = OMNI_CAP_BUS_ZERO_U8; pi < (uint8_t)sizeof(bus->reserved_pad); ++pi) {                                   // | || [B.3.1] CH_PLP  ||
-    if (bus->reserved_pad[pi] != OMNI_CAP_BUS_ZERO_U8) {                                                             // | || [B.3.1] CH_PPD  ||
-      return false;                                                                                                  // | || [B.3.1] CH_RPD  ||
-    }                                                                                                                // | || [B.3.1] CH_EPP  ||
-  }                                                                                                                  // | || [B.3.1] CH_EPD  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.1] CH_LP   ||
     const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.1] CH_SI   ||
     const uint8_t exp_t = omni_cap_bus_surface_tier_for_mask(                                                        // | || [B.3.1] CH_ET1  ||
@@ -1059,6 +1055,63 @@ OMNI_NODISCARD static inline bool omni_cap_bus_is_coherent(                     
   }                                                                                                                  // | || [B.3.1] CH_ELP  ||
   return true;                                                                                                     // ==| || [B.3.1] CH_RET  ||
 }                                                                                                                    // | || [B.3.1] END_COH ||
+/** @brief Canonical LE FNV-1a-64 + CRC32C attestation over a coherent 64B HalBusDescriptor. */                      // | || [B.3.1] DOC_ATT ||
+OMNI_NODISCARD static inline bool omni_cap_bus_attest(                                                               // | || [B.3.1] FN_ATT1 ||
+    const omnicode_hal_bus_descriptor_t *bus,                                                                        // | || [B.3.1] FN_ATT2 ||
+    uint64_t *OMNI_RESTRICT out_fnv64,                                                                               // | || [B.3.1] FN_ATT3 ||
+    uint32_t *OMNI_RESTRICT out_crc32c                                                                               // | || [B.3.1] FN_ATT4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_ATT5 ||
+  uint8_t wire[OMNI_HAL_BUS_DESC_BYTES];                                                                             // | || [B.3.1] AT_WR   ||
+  size_t pos = (size_t)0U;                                                                                           // | || [B.3.1] AT_POS  ||
+  uint8_t sid;                                                                                                       // | || [B.3.1] AT_SID  ||
+  if (!omni_cap_bus_is_coherent(bus) || ((out_fnv64 == OMNI_NULL) && (out_crc32c == OMNI_NULL))) {                   // | || [B.3.1] AT_BAD  ||
+    return false;                                                                                                    // | || [B.3.1] AT_RF   ||
+  }                                                                                                                  // | || [B.3.1] AT_EBD  ||
+  omni_zero_bytes(wire, sizeof(wire));                                                                               // | || [B.3.1] AT_ZRO  ||
+  omni_store_le64_unaligned(&wire[pos], bus->ready_mask64);                                                          // | || [B.3.1] AT_W00  ||
+  pos += sizeof(bus->ready_mask64);                                                                                  // | || [B.3.1] AT_P00  ||
+  omni_store_le64_unaligned(&wire[pos], bus->ext_ready_mask64);                                                      // | || [B.3.1] AT_W08  ||
+  pos += sizeof(bus->ext_ready_mask64);                                                                              // | || [B.3.1] AT_P08  ||
+  omni_store_le32_unaligned(&wire[pos], bus->interface_rev);                                                         // | || [B.3.1] AT_W16  ||
+  pos += sizeof(bus->interface_rev);                                                                                 // | || [B.3.1] AT_P16  ||
+  omni_store_le32_unaligned(&wire[pos], bus->audio_hz);                                                              // | || [B.3.1] AT_W20  ||
+  pos += sizeof(bus->audio_hz);                                                                                      // | || [B.3.1] AT_P20  ||
+  omni_store_le32_unaligned(&wire[pos], bus->usable_ram_mib);                                                        // | || [B.3.1] AT_W24  ||
+  pos += sizeof(bus->usable_ram_mib);                                                                                // | || [B.3.1] AT_P24  ||
+  omni_store_le32_unaligned(&wire[pos], bus->usable_vram_mib);                                                       // | || [B.3.1] AT_W28  ||
+  pos += sizeof(bus->usable_vram_mib);                                                                               // | || [B.3.1] AT_P28  ||
+  omni_store_le32_unaligned(&wire[pos], bus->sector_bytes);                                                          // | || [B.3.1] AT_W32  ||
+  pos += sizeof(bus->sector_bytes);                                                                                  // | || [B.3.1] AT_P32  ||
+  omni_store_le16_unaligned(&wire[pos], bus->clock_hz);                                                              // | || [B.3.1] AT_W36  ||
+  pos += sizeof(bus->clock_hz);                                                                                      // | || [B.3.1] AT_P36  ||
+  omni_store_le16_unaligned(&wire[pos], bus->max_delta_clamp_ms);                                                    // | || [B.3.1] AT_W38  ||
+  pos += sizeof(bus->max_delta_clamp_ms);                                                                            // | || [B.3.1] AT_P38  ||
+  omni_store_le16_unaligned(&wire[pos], bus->view_cols);                                                             // | || [B.3.1] AT_W40  ||
+  pos += sizeof(bus->view_cols);                                                                                     // | || [B.3.1] AT_P40  ||
+  omni_store_le16_unaligned(&wire[pos], bus->view_rows);                                                             // | || [B.3.1] AT_W42  ||
+  pos += sizeof(bus->view_rows);                                                                                     // | || [B.3.1] AT_P42  ||
+  for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.1] AT_LP   ||
+    const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.1] AT_SI   ||
+    wire[pos] = bus->surface_tiers[si];                                                                              // | || [B.3.1] AT_W44  ||
+    ++pos;                                                                                                           // | || [B.3.1] AT_P44  ||
+  }                                                                                                                  // | || [B.3.1] AT_ELP  ||
+  wire[pos++] = bus->active_tier;                                                                                    // | || [B.3.1] AT_W51  ||
+  wire[pos++] = bus->surface_mask;                                                                                   // | || [B.3.1] AT_W52  ||
+  wire[pos++] = bus->faithnet_max_rung;                                                                              // | || [B.3.1] AT_W53  ||
+  wire[pos++] = bus->allow_global_egress;                                                                            // | || [B.3.1] AT_W54  ||
+  wire[pos++] = bus->max_substeps;                                                                                   // | || [B.3.1] AT_W55  ||
+  wire[pos++] = bus->thermal_headroom_pct;                                                                           // | || [B.3.1] AT_W56  ||
+  wire[pos++] = (uint8_t)bus->csr_bus_slot;                                                                          // | || [B.3.1] AT_W57  ||
+  wire[pos++] = bus->source;                                                                                         // | || [B.3.1] AT_W58  ||
+  wire[pos++] = bus->guard_flags;                                                                                    // | || [B.3.1] AT_W59  ||
+  if (out_fnv64 != OMNI_NULL) {                                                                                      // | || [B.3.1] AT_FN1  ||
+    *out_fnv64 = omni_fnv1a64_update(omni_fnv1a64_init(), wire, sizeof(wire));                                       // | || [B.3.1] AT_FN2  ||
+  }                                                                                                                  // | || [B.3.1] AT_EFN  ||
+  if (out_crc32c != OMNI_NULL) {                                                                                     // | || [B.3.1] AT_CR1  ||
+    *out_crc32c = omni_crc32c_update(OMNI_CAP_BUS_ZERO_U32, wire, sizeof(wire));                                     // | || [B.3.1] AT_CR2  ||
+  }                                                                                                                  // | || [B.3.1] AT_ECR  ||
+  return true;                                                                                                     // ==| || [B.3.1] AT_RET  ||
+}                                                                                                                    // | || [B.3.1] END_ATT ||
 /** @brief Constant-time 64B HalBusDescriptor equality check via Floor 0 omni_ct_bytes_eq. */                        // | || [B.3.1] DOC_CEQ ||
 OMNI_NODISCARD static inline bool omni_cap_bus_ct_equal(                                                             // | || [B.3.1] FN_CEQ1 ||
     const omnicode_hal_bus_descriptor_t *a, const omnicode_hal_bus_descriptor_t *b                                   // | || [B.3.1] FN_CEQ2 ||
@@ -1246,15 +1299,13 @@ OMNI_NODISCARD static inline bool omni_cap_bus_table_is_valid(                  
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_TV3  ||
   uint16_t seen = OMNI_CAP_BUS_ZERO_U16;                                                                             // | || [B.3.2] TV_SN   ||
   uint8_t sid;                                                                                                       // | || [B.3.2] TV_SID  ||
-  uint8_t pi;                                                                                                        // | || [B.3.2] TV_PI   ||
   if (tbl == OMNI_NULL) {                                                                                            // | || [B.3.2] TV_NUL  ||
     return false;                                                                                                    // | || [B.3.2] TV_RNL  ||
   }                                                                                                                  // | || [B.3.2] TV_ENL  ||
   if ((tbl->interface_rev != (uint32_t)OMNI_CAP_BUS_INTERFACE_REV)                                                   // | || [B.3.2] TV_REV  ||
       || (tbl->row_count != (uint8_t)OMNI_HAL_SURFACE_COUNT)                                                         // | || [B.3.2] TV_CNT  ||
       || !omni_cap_bus_source_is_valid((omnicode_cap_bus_source_t)tbl->source)                                       // | || [B.3.2] TV_SRC  ||
-      || (tbl->reserved_pad[0] != OMNI_CAP_BUS_ZERO_U8)                                                              // | || [B.3.2] TV_PD0  ||
-      || (tbl->reserved_pad[1] != OMNI_CAP_BUS_ZERO_U8)) {                                                           // | || [B.3.2] TV_PD1  ||
+      || !omni_ct_is_zero(tbl->reserved_pad, sizeof(tbl->reserved_pad))) {                                           // | || [B.3.2] TV_PD0  ||
     return false;                                                                                                    // | || [B.3.2] TV_RF1  ||
   }                                                                                                                  // | || [B.3.2] TV_EF1  ||
   for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.2] TV_LP   ||
@@ -1264,18 +1315,37 @@ OMNI_NODISCARD static inline bool omni_cap_bus_table_is_valid(                  
         || ((r->min_cap_bit & r->cap_mask16) == OMNI_CAP_BUS_ZERO_U16)                                               // | || [B.3.2] TV_R2   ||
         || ((r->ideal_cap_bit & r->cap_mask16) == OMNI_CAP_BUS_ZERO_U16)                                             // | || [B.3.2] TV_R3   ||
         || (r->required_min > OMNI_CAP_BUS_ONE_U8) || !omni_cap_bus_rung_is_valid(r->max_rung)                       // | || [B.3.2] TV_R4   ||
-        || ((seen & r->cap_mask16) != OMNI_CAP_BUS_ZERO_U16)) {                                                      // | || [B.3.2] TV_R5   ||
+        || ((seen & r->cap_mask16) != OMNI_CAP_BUS_ZERO_U16)                                                         // | || [B.3.2] TV_R5   ||
+        || !omni_ct_is_zero(r->reserved_pad, sizeof(r->reserved_pad))) {                                             // | || [B.3.2] TV_PPD  ||
       return false;                                                                                                  // | || [B.3.2] TV_RF2  ||
     }                                                                                                                // | || [B.3.2] TV_EF2  ||
-    for (pi = OMNI_CAP_BUS_ZERO_U8; pi < (uint8_t)sizeof(r->reserved_pad); ++pi) {                                   // | || [B.3.2] TV_PLP  ||
-      if (r->reserved_pad[pi] != OMNI_CAP_BUS_ZERO_U8) {                                                             // | || [B.3.2] TV_PPD  ||
-        return false;                                                                                                // | || [B.3.2] TV_RPP  ||
-      }                                                                                                              // | || [B.3.2] TV_EPP  ||
-    }                                                                                                                // | || [B.3.2] TV_EPL  ||
     seen = (uint16_t)(seen | r->cap_mask16);                                                                         // | || [B.3.2] TV_OR   ||
   }                                                                                                                  // | || [B.3.2] TV_ELP  ||
   return seen == (uint16_t)OMNI_HAL_CAP_VALID_MASK16;                                                              // ==| || [B.3.2] TV_RET  ||
 }                                                                                                                    // | || [B.3.2] END_TV  ||
+/** @brief Canonical LE FNV-1a-64 attestation over a validated 120B 7-surface HAL bus table. */                      // | || [B.3.2] DOC_BFN ||
+OMNI_NODISCARD static inline uint64_t omni_cap_bus_table_fnv1a64(                                                    // | || [B.3.2] FN_BFN1 ||
+    const omnicode_cap_bus_table_t *tbl                                                                              // | || [B.3.2] FN_BFN2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_BFN3 ||
+  uint64_t h;                                                                                                        // | || [B.3.2] BFN_H   ||
+  uint8_t sid;                                                                                                       // | || [B.3.2] BFN_SID ||
+  if (!omni_cap_bus_table_is_valid(tbl)) { return OMNI_CAP_BUS_ZERO_U64; }                                           // | || [B.3.2] BFN_BAD ||
+  h = omni_fnv1a64_init();                                                                                           // | || [B.3.2] BFN_INI ||
+  h = omni_fnv1a64_u32_le(h, tbl->interface_rev);                                                                    // | || [B.3.2] BFN_RV  ||
+  h = omni_fnv1a64_u8(h, tbl->row_count);                                                                            // | || [B.3.2] BFN_CNT ||
+  h = omni_fnv1a64_u8(h, tbl->source);                                                                               // | || [B.3.2] BFN_SRC ||
+  for (sid = OMNI_CAP_BUS_ZERO_U8; sid < (uint8_t)OMNI_HAL_SURFACE_COUNT; ++sid) {                                   // | || [B.3.2] BFN_LP  ||
+    const size_t si = omni_index_nospec((size_t)sid, (size_t)OMNI_HAL_SURFACE_COUNT);                                // | || [B.3.2] BFN_SI  ||
+    const omnicode_hal_surface_row_t *r = &tbl->rows[si];                                                            // | || [B.3.2] BFN_ROW ||
+    h = omni_fnv1a64_u16_le(h, r->cap_mask16);                                                                       // | || [B.3.2] BFN_MK  ||
+    h = omni_fnv1a64_u16_le(h, r->min_cap_bit);                                                                      // | || [B.3.2] BFN_MN  ||
+    h = omni_fnv1a64_u16_le(h, r->ideal_cap_bit);                                                                    // | || [B.3.2] BFN_ID  ||
+    h = omni_fnv1a64_u8(h, r->surface_id);                                                                           // | || [B.3.2] BFN_SD  ||
+    h = omni_fnv1a64_u8(h, r->required_min);                                                                         // | || [B.3.2] BFN_RQ  ||
+    h = omni_fnv1a64_u8(h, r->max_rung);                                                                             // | || [B.3.2] BFN_RG  ||
+  }                                                                                                                  // | || [B.3.2] BFN_ELP ||
+  return h;                                                                                                        // ==| || [B.3.2] BFN_RET ||
+}                                                                                                                    // | || [B.3.2] END_BFN ||
 /** @brief Hydrate 64B HalBusDescriptor from validated 120B surface table, envelope & cfg. */                        // | || [B.3.2] DOC_IFT ||
 OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_init_from_table(                              // | || [B.3.2] FN_IFT1 ||
     const omnicode_cap_bus_table_t *tbl,                                                                             // | || [B.3.2] FN_IFT2 ||
@@ -1438,16 +1508,18 @@ OMNI_NODISCARD static inline enum omnicode_cap_bus_status omni_cap_bus_sec1_alwa
       map_ok = false;                                                                                                // | || [A.1.2] S1_F    ||
     }                                                                                                                // | || [A.1.2] S1_EB   ||
   }                                                                                                                  // | || [A.1.2] S1_ELP  ||
+  const enum omnicode_cap_bus_status v_df = omni_cap_bus_validate_cfg(&df);                                          // | || [A.1.2] S1_VDF  ||
   OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.2] S1_G1   ||
       map_ok && (oob_sid == OMNI_CAP_BUS_INVALID_U8)                                                                 // | || [A.1.2] S1_G2   ||
+          && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                                                                 // | || [A.1.2] S1_G2B  ||
           && (all_sm == (uint8_t)OMNI_HAL_SURFACE_MASK_ALL)                                                          // | || [A.1.2] S1_G3   ||
           && (omni_cap_bus_validate_cfg(&fb) == OMNI_CAP_BUS_PROCEED)                                                // | || [A.1.2] S1_G4   ||
-          && (omni_cap_bus_validate_cfg(&df) >= OMNI_CAP_BUS_AWAIT),                                                 // | || [A.1.2] S1_G4B  ||
+          && (v_df >= OMNI_CAP_BUS_AWAIT),                                                                           // | || [A.1.2] S1_G4B  ||
       OMNI_CAP_BUS_HALT);                                                                                            // | || [A.1.2] S1_G5   ||
   if (injected && !allow_injected_proceed) {                                                                         // | || [A.1.2] S1_AWT1 ||
     return OMNI_CAP_BUS_AWAIT;                                                                                       // | || [A.1.2] S1_AWT2 ||
   }                                                                                                                  // | || [A.1.2] S1_AWTE ||
-  return OMNI_CAP_BUS_PROCEED;                                                                                     // ==| || [A.1.2] S1_RET  ||
+  return v_df;                                                                                                     // ==| || [A.1.2] S1_RET  ||
 }                                                                                                                    // | || [A.1.2] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection & Non-Mutation) | Z=0 NEVER_FAIL ]------+ || [A.2] VALIDATE  ||
@@ -1485,6 +1557,8 @@ omni_cap_bus_sec2_never_fail(void) OMNI_NOEXCEPT {                              
   canary.interface_rev = OMNI_CAP_BUS_CANARY_REV;                                                                    // | || [A.2.1] ST_CN   ||
   omni_cap_bus_clear(&b_canary);                                                                                     // | || [A.2.1] CL_BC   ||
   b_canary.interface_rev = (uint32_t)OMNI_CAP_BUS_CANARY_REV;                                                        // | || [A.2.1] ST_BC   ||
+  omni_cap_envelope_clear(&env_ok);                                                                                  // | || [A.2.1] CL_EO   ||
+  omni_cap_envelope_clear(&env_flt);                                                                                 // | || [A.2.1] CL_EF   ||
   {                                                                                                                  // | || [A.2.1] EN_BLK  ||
     const omnicode_cap_envelope_cfg_t ecfg = omni_cap_envelope_fallback_cfg();                                       // | || [A.2.1] EN_CF   ||
     const enum omnicode_cap_envelope_status es1 =                                                                    // | || [A.2.1] EN_S1A  ||
@@ -1616,6 +1690,12 @@ omni_cap_bus_edge_probe(void) OMNI_NOEXCEPT {                                   
   bool syn_ok;                                                                                                       // | || [A.4.1] EP_SO   ||
   bool fnp_ok;                                                                                                       // | || [A.4.1] EP_FO   ||
   bool hyd_ok;                                                                                                       // | || [A.4.1] EP_HO   ||
+  omni_cap_envelope_clear(&e_idl);                                                                                   // | || [A.4.1] CL_E1   ||
+  omni_cap_envelope_clear(&e_min);                                                                                   // | || [A.4.1] CL_E0   ||
+  omni_cap_bus_clear(&b_idl);                                                                                        // | || [A.4.1] CL_B1   ||
+  omni_cap_bus_clear(&b_min);                                                                                        // | || [A.4.1] CL_B0   ||
+  omni_cap_bus_clear(&b_hyd);                                                                                        // | || [A.4.1] CL_BH   ||
+  omni_zero_bytes(&tbl, sizeof(tbl));                                                                                // | || [A.4.1] CL_TBL  ||
   {                                                                                                                  // | || [A.4.1] EV_BLK  ||
     const enum omnicode_cap_envelope_status st1 =                                                                    // | || [A.4.1] EV_S1A  ||
         omni_cap_envelope_init_tier((uint8_t)OMNI_CAP_ENV_BALANCED_IDEAL, &e_cfg, &e_idl);                           // | || [A.4.1] EV_S1B  ||
@@ -1623,20 +1703,25 @@ omni_cap_bus_edge_probe(void) OMNI_NOEXCEPT {                                   
         omni_cap_envelope_init_tier((uint8_t)OMNI_CAP_ENV_SURVIVAL_MIN, &e_cfg, &e_min);                             // | || [A.4.1] EV_S0B  ||
     env_ok = (st1 == OMNI_CAP_ENVELOPE_PROCEED) && (st0 == OMNI_CAP_ENVELOPE_AWAIT);                                 // | || [A.4.1] EV_OK   ||
   }                                                                                                                  // | || [A.4.1] EV_END  ||
+  OMNI_TRIPWIRE_GATE(env_ok, OMNI_CAP_BUS_HALT);                                                                     // | || [A.4.1] EV_TRP  ||
   {                                                                                                                  // | || [A.4.1] SY_BLK  ||
     omnicode_hal_bus_descriptor_t b_ext;                                                                             // | || [A.4.1] SY_BX   ||
     const uint64_t ext_pair = (uint64_t)OMNI_HAL_EXT_DMA | (uint64_t)OMNI_HAL_EXT_IOMMU;                             // | || [A.4.1] SY_EP   ||
-    const enum omnicode_cap_bus_status bs1 = omni_cap_bus_synthesize(                                                // | || [A.4.1] SY_1A   ||
+    enum omnicode_cap_bus_status bs1;                                                                                // | || [A.4.1] SY_S1   ||
+    enum omnicode_cap_bus_status bsx;                                                                                // | || [A.4.1] SY_SX   ||
+    enum omnicode_cap_bus_status bs0;                                                                                // | || [A.4.1] SY_S0   ||
+    omni_cap_bus_clear(&b_ext);                                                                                      // | || [A.4.1] SY_CBX  ||
+    bs1 = omni_cap_bus_synthesize(                                                                                   // | || [A.4.1] SY_1A   ||
         OMNI_CAP_BUS_PROBE_IDEAL_MASK64, OMNI_CAP_BUS_ZERO_U64, &e_idl,                                              // | || [A.4.1] SY_1B   ||
         OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                           // | || [A.4.1] SY_1C   ||
         (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                              // | || [A.4.1] SY_1D   ||
         &fb_cfg, &b_idl, &s_idl);                                                                                    // | || [A.4.1] SY_1E   ||
-    const enum omnicode_cap_bus_status bsx = omni_cap_bus_synthesize(                                                // | || [A.4.1] SY_XA   ||
+    bsx = omni_cap_bus_synthesize(                                                                                   // | || [A.4.1] SY_XA   ||
         OMNI_CAP_BUS_PROBE_IDEAL_MASK64, ext_pair, &e_idl,                                                           // | || [A.4.1] SY_XB   ||
         OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_RAM, OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                           // | || [A.4.1] SY_XC   ||
         (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                              // | || [A.4.1] SY_XD   ||
         &fb_cfg, &b_ext, (omnicode_cap_bus_source_t *)OMNI_NULL);                                                    // | || [A.4.1] SY_XE   ||
-    const enum omnicode_cap_bus_status bs0 = omni_cap_bus_synthesize(                                                // | || [A.4.1] SY_0A   ||
+    bs0 = omni_cap_bus_synthesize(                                                                                   // | || [A.4.1] SY_0A   ||
         OMNI_CAP_BUS_PROBE_MIN_MASK64, OMNI_CAP_BUS_ZERO_U64, &e_min,                                                // | || [A.4.1] SY_0B   ||
         (uint32_t)OMNI_CAP_ENV_RAM_HEADLESS_FLOOR_MIB, OMNI_CAP_BUS_ZERO_U32,                                        // | || [A.4.1] SY_0C   ||
         (uint16_t)OMNI_CAP_BUS_VIEW_COLS_MIN, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_MIN,                                  // | || [A.4.1] SY_0D   ||
@@ -1671,9 +1756,20 @@ omni_cap_bus_edge_probe(void) OMNI_NOEXCEPT {                                   
         OMNI_CAP_ENVELOPE_PROBE_HOST_USABLE_VRAM,                                                                    // | || [A.4.1] HY_IF2B ||
         (uint16_t)OMNI_CAP_BUS_VIEW_COLS_IDEAL, (uint16_t)OMNI_CAP_BUS_VIEW_ROWS_IDEAL,                              // | || [A.4.1] HY_IF3  ||
         &fb_cfg, OMNI_CAP_BUS_SRC_DATA, &b_hyd, &s_hyd);                                                             // | || [A.4.1] HY_IF4  ||
+    uint64_t f_idl = OMNI_CAP_BUS_ZERO_U64;                                                                          // | || [A.4.1] HY_FI   ||
+    uint64_t f_min = OMNI_CAP_BUS_ZERO_U64;                                                                          // | || [A.4.1] HY_FM   ||
+    uint32_t c_idl = OMNI_CAP_BUS_ZERO_U32;                                                                          // | || [A.4.1] HY_CI   ||
+    uint32_t c_min = OMNI_CAP_BUS_ZERO_U32;                                                                          // | || [A.4.1] HY_CM   ||
+    const bool at_ok = omni_cap_bus_attest(&b_idl, &f_idl, &c_idl)                                                   // | || [A.4.1] HY_AT1  ||
+        && omni_cap_bus_attest(&b_min, &f_min, &c_min) && (f_idl != OMNI_CAP_BUS_ZERO_U64)                           // | || [A.4.1] HY_AT2  ||
+        && (f_idl != f_min) && (c_idl != c_min)                                                                      // | || [A.4.1] HY_AT3  ||
+        && !omni_cap_bus_attest((const omnicode_hal_bus_descriptor_t *)OMNI_NULL, &f_idl, &c_idl)                    // | || [A.4.1] HY_AT4  ||
+        && (omni_cap_bus_table_fnv1a64(&tbl) != OMNI_CAP_BUS_ZERO_U64)                                               // | || [A.4.1] HY_AT5  ||
+        && (omni_cap_bus_table_fnv1a64((const omnicode_cap_bus_table_t *)OMNI_NULL)                                  // | || [A.4.1] HY_AT6A ||
+            == OMNI_CAP_BUS_ZERO_U64);                                                                               // | || [A.4.1] HY_AT6B ||
     hyd_ok = (ts == OMNI_CAP_BUS_AWAIT) && omni_cap_bus_source_is_fallback(s_tbl)                                    // | || [A.4.1] HY_OK1  ||
         && omni_cap_bus_table_is_valid(&tbl) && (hs == OMNI_CAP_BUS_AWAIT)                                           // | || [A.4.1] HY_OK2  ||
-        && (s_hyd == OMNI_CAP_BUS_SRC_DATA) && omni_cap_bus_ct_equal(&b_hyd, &b_idl);                                // | || [A.4.1] HY_OK3  ||
+        && (s_hyd == OMNI_CAP_BUS_SRC_DATA) && omni_cap_bus_ct_equal(&b_hyd, &b_idl) && at_ok;                       // | || [A.4.1] HY_OK3  ||
   }                                                                                                                  // | || [A.4.1] HY_END  ||
   OMNI_TRIPWIRE_GATE(env_ok && syn_ok && fnp_ok && hyd_ok, OMNI_CAP_BUS_HALT);                                       // | || [A.4.1] EP_TRP  ||
   return OMNI_CAP_BUS_PROCEED;                                                                                     // ==| || [A.4.1] EP_RET  ||
@@ -1728,6 +1824,7 @@ OMNI_NODISCARD static inline bool omni_cap_bus_upstreams_ready_(void) OMNI_NOEXC
       && ((uint32_t)OMNI_CODES_BATON_BIT == (uint32_t)OMNI_CAP_BUS_UPSTREAM_CODES_BIT)                               // | || [A.5.1] UPR_6   ||
       && ((uint32_t)OMNI_CAPABILITIES_ENVELOPE_SEALED != 0U)                                                         // | || [A.5.1] UPR_7   ||
       && ((uint32_t)OMNI_CAP_ENVELOPE_BATON_MASK == (uint32_t)OMNI_CAP_BUS_UPSTREAM_ENVELOPE_MASK)                   // | || [A.5.1] UPR_8   ||
+      && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                                                                     // | || [A.5.1] UPR_8B  ||
       && omni_cap_envelope_is_ready();                                                                             // ==| || [A.5.1] UPR_9   ||
 }                                                                                                                    // | || [A.5.1] END_UPR ||
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & frontier Leaf 1 live readiness. */                    // | || [A.5.1] DOC_MAC ||

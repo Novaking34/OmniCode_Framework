@@ -65,21 +65,31 @@
 #define OMNI_READERS_TABLET_HEADER_ID OMNI_TABLET_READER_HEADER_ID                                                   // | || [O.1] ALIAS_ID  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
-// || +---[ O.2: Assembly-Visible Generic Fallback Field & Record Bounds | Z=0 CONSTANTS ]------------------------------+ || [O.2] Z=0 BOX   ||
-/** @brief Fixed capacity (bytes incl. NUL) for parsed fallback section names. */                                    // | || [O.2] DOC_SCAP  ||
-#define OMNI_GENERIC_SEC_CAP 48U                                                                                     // | || [O.2] SEC_CAP   ||
-/** @brief Fixed capacity (bytes incl. NUL) for parsed fallback record keys. */                                      // | || [O.2] DOC_KCAP  ||
-#define OMNI_GENERIC_KEY_CAP 48U                                                                                     // | || [O.2] KEY_CAP   ||
-/** @brief Fixed capacity (bytes incl. NUL) for parsed fallback record values. */                                    // | || [O.2] DOC_VCAP  ||
-#define OMNI_GENERIC_VAL_CAP 96U                                                                                     // | || [O.2] VAL_CAP   ||
-/** @brief Max inline generic records stored inside @ref omnicode_generic_doc_t. */                                  // | || [O.2] DOC_MREC  ||
-#define OMNI_GENERIC_MAX_RECORDS 32U                                                                                 // | || [O.2] MAX_REC   ||
-/** @brief Maximum pipe-delimited columns scanned on one .tablet data row cleanly. */                                // | || [O.2] DOC_MCOL  ||
-#define OMNI_GENERIC_MAX_COLS 16U                                                                                    // | || [O.2] MAX_COL   ||
+// || +---[ O.2: Prelude Config Intake & Generic Fallback Field & Record Bounds | Z=0 CONSTANTS ]-----------------------+ || [O.2] Z=0 BOX   ||
+#include "bedrock/prelude.h"                                                                                         // | || [O.2] INC_PREL  ||
+#ifndef OMNI_GENERIC_SEC_CAP                                                                                         // | || [O.2] IF_SCAP   ||
+/** @brief Fixed capacity (bytes incl. NUL) for parsed fallback section names (default 64). */                       // | || [O.2] DOC_SCAP  ||
+#define OMNI_GENERIC_SEC_CAP 64U                                                                                     // | || [O.2] SEC_CAP   ||
+#endif /* OMNI_GENERIC_SEC_CAP */                                                                                    // | || [O.2] EN_SCAP   ||
+#ifndef OMNI_GENERIC_KEY_CAP                                                                                         // | || [O.2] IF_KCAP   ||
+/** @brief Fixed capacity (bytes incl. NUL) for parsed fallback record keys (default 64). */                         // | || [O.2] DOC_KCAP  ||
+#define OMNI_GENERIC_KEY_CAP 64U                                                                                     // | || [O.2] KEY_CAP   ||
+#endif /* OMNI_GENERIC_KEY_CAP */                                                                                    // | || [O.2] EN_KCAP   ||
+#ifndef OMNI_GENERIC_VAL_CAP                                                                                         // | || [O.2] IF_VCAP   ||
+/** @brief Fixed capacity (bytes incl. NUL) for parsed fallback record values (default 128). */                      // | || [O.2] DOC_VCAP  ||
+#define OMNI_GENERIC_VAL_CAP 128U                                                                                    // | || [O.2] VAL_CAP   ||
+#endif /* OMNI_GENERIC_VAL_CAP */                                                                                    // | || [O.2] EN_VCAP   ||
+#ifndef OMNI_GENERIC_MAX_RECORDS                                                                                     // | || [O.2] IF_MREC   ||
+/** @brief Max inline generic records stored inside @ref omnicode_generic_doc_t (default 64). */                     // | || [O.2] DOC_MREC  ||
+#define OMNI_GENERIC_MAX_RECORDS 64U                                                                                 // | || [O.2] MAX_REC   ||
+#endif /* OMNI_GENERIC_MAX_RECORDS */                                                                                // | || [O.2] EN_MREC   ||
+#ifndef OMNI_GENERIC_MAX_COLS                                                                                        // | || [O.2] IF_MCOL   ||
+/** @brief Maximum pipe-delimited columns scanned on one .tablet data row cleanly (default 24). */                   // | || [O.2] DOC_MCOL  ||
+#define OMNI_GENERIC_MAX_COLS 24U                                                                                    // | || [O.2] MAX_COL   ||
+#endif /* OMNI_GENERIC_MAX_COLS */                                                                                   // | || [O.2] EN_MCOL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Prelude & Floor 2B Scanner Intake (#ifndef __ASSEMBLER__) | Z=0 INTAKE ]-------------------------------+ || [O.3] Z=0 BOX   ||
-#include "bedrock/prelude.h"                                                                                         // | || [O.3] INC_PREL  ||
+// || +---[ O.3: Floor 2B Scanner Intake (#ifndef __ASSEMBLER__) | Z=0 INTAKE ]-----------------------------------------+ || [O.3] Z=0 BOX   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3] NOASM     ||
 #include "bedrock/scan/scan.h"                                                                                       // | || [O.3] INC_SCAN  ||
 #ifdef __cplusplus                                                                                                   // | || [O.3] CPP_IF    ||
@@ -805,23 +815,27 @@ OMNI_NODISCARD static inline const omnicode_generic_record_t *omni_generic_doc_f
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: [VERIFY] {Square} Compile-Time Generic Fallback & POD Layout Asserts | Z=0 RIGS ]----------------------+ || [A.1] Z=0 BOX   ||
-/** @brief Verifies inline fallback document record count matches 32 slots cleanly. */                               // | || [A.1] DOC_SA1   ||
+/** @brief Verifies inline fallback document record/column caps lie within O.3 corridor. */                          // | || [A.1] DOC_SA1   ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] SA1_OPEN  ||
-    OMNI_GENERIC_MAX_RECORDS == 32U && OMNI_GENERIC_MAX_COLS == 16U,                                                 // | || [A.1] SA1_COND  ||
+    (OMNI_GENERIC_MAX_RECORDS >= 8U) && (OMNI_GENERIC_MAX_RECORDS <= 128U)                                           // | || [A.1] SA1_CND1  ||
+        && (OMNI_GENERIC_MAX_COLS >= 4U) && (OMNI_GENERIC_MAX_COLS <= 32U),                                          // | || [A.1] SA1_COND  ||
     tablet_reader_record_cap_match,                                                                                  // | || [A.1] SA1_NAME  ||
-    "Generic fallback doc must store 32 inline records and scan up to 16 columns"                                    // | || [A.1] SA1_MSG   ||
+    "Generic fallback doc must store [8..128] inline records and scan [4..32] columns"                               // | || [A.1] SA1_MSG   ||
 );                                                                                                                   // | || [A.1] SA1_END   ||
-/** @brief Verifies fixed string field capacities fit aligned POD bounds cleanly. */                                 // | || [A.1] DOC_SA2   ||
+/** @brief Verifies fixed string field capacities fit aligned O.3 corridor bounds cleanly. */                        // | || [A.1] DOC_SA2   ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] SA2_OPEN  ||
-    OMNI_GENERIC_SEC_CAP == 48U && OMNI_GENERIC_KEY_CAP == 48U && OMNI_GENERIC_VAL_CAP == 96U,                       // | || [A.1] SA2_COND  ||
+    (OMNI_GENERIC_SEC_CAP >= 16U) && (OMNI_GENERIC_SEC_CAP <= 128U)                                                  // | || [A.1] SA2_CND1  ||
+        && (OMNI_GENERIC_KEY_CAP >= 16U) && (OMNI_GENERIC_KEY_CAP <= 128U)                                           // | || [A.1] SA2_CND2  ||
+        && (OMNI_GENERIC_VAL_CAP >= 32U) && (OMNI_GENERIC_VAL_CAP <= 255U),                                          // | || [A.1] SA2_COND  ||
     tablet_reader_field_caps_match,                                                                                  // | || [A.1] SA2_NAME  ||
-    "Generic fallback key/section caps must stay 48B and value cap 96B"                                              // | || [A.1] SA2_MSG   ||
+    "Generic fallback sec/key caps must stay [16..128]B and value cap [32..255]B"                                    // | || [A.1] SA2_MSG   ||
 );                                                                                                                   // | || [A.1] SA2_END   ||
-/** @brief Verifies generic document storage exceeds 32 inline record structs cleanly. */                            // | || [A.1] DOC_SA3   ||
+/** @brief Verifies generic document storage holds OMNI_GENERIC_MAX_RECORDS inline structs. */                       // | || [A.1] DOC_SA3   ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] SA3_OPEN  ||
-    sizeof(omnicode_generic_doc_t) >= (sizeof(omnicode_generic_record_t) * 32U),                                     // | || [A.1] SA3_COND  ||
+    sizeof(omnicode_generic_doc_t)                                                                                   // | || [A.1] SA3_CND1  ||
+        >= (sizeof(omnicode_generic_record_t) * OMNI_GENERIC_MAX_RECORDS),                                           // | || [A.1] SA3_COND  ||
     tablet_reader_doc_pod_size,                                                                                      // | || [A.1] SA3_NAME  ||
-    "Generic document struct must contain at least 32 record structs"                                                // | || [A.1] SA3_MSG   ||
+    "Generic document struct must contain OMNI_GENERIC_MAX_RECORDS record structs"                                   // | || [A.1] SA3_MSG   ||
 );                                                                                                                   // | || [A.1] SA3_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -865,9 +879,9 @@ OMNI_NODISCARD static inline bool omni_tablet_reader_self_audit(void) OMNI_NOEXC
 // ||   : Catch: OMNI_SCAN_OK (+1) | Await: unused (0) | Throw: PARITY/BOUNDS (-1) | Tripwire: WX_HALT/audit (-2)       : || [A.3] SIGNALS   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.3] TRD_FLR   ||
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3] WIRE_1    ||
-    OMNI_GENERIC_MAX_RECORDS == 32U && OMNI_GENERIC_VAL_CAP == 96U,                                                  // | || [A.3] WIRE_2    ||
+    (OMNI_GENERIC_MAX_RECORDS >= 8U) && (OMNI_GENERIC_VAL_CAP >= 32U),                                               // | || [A.3] WIRE_2    ||
     tablet_reader_caps_wire,                                                                                         // | || [A.3] WIRE_3    ||
-    "Tripwire: Floor 5 Leaf 0 surface caps (32 records, 96B value) must remain pinned"                               // | || [A.3] WIRE_4    ||
+    "Tripwire: Floor 5 Leaf 0 surface caps must remain inside O.3 corridor bounds"                                   // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
 /** @brief Evaluates fallback @ref omnicode_scan_status cleanly (+1, -1, -2). */                                     // | || [A.3] DOC_TRIAD ||
 OMNI_NODISCARD static inline int                                                                                     // | || [A.3] FN_TRD_A  ||

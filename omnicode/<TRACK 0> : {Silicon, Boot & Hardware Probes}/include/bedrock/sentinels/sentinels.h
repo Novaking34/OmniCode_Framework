@@ -208,7 +208,10 @@ enum omnicode_sentinels_hub_axioms {                                            
 /** @brief Bridge generated/CLI OMNI_SENTINELS_REQUIRE_ALL into _DEFAULT closure latch. */                           // | || [O.4.1] DOC_BRQ ||
 #define OMNI_SENTINELS_REQUIRE_ALL_DEFAULT OMNI_SENTINELS_REQUIRE_ALL                                                // | || [O.4.1] SET_BRQ ||
 #endif                                                                                                               // | || [O.4.1] END_BRQ ||
-#if (OMNI_SENTINELS_HAS_GEN_CONFIG > 0) || defined(OMNI_SENTINELS_DEF_MASK)                                          // | || [O.4.1] CHK_IN1 ||
+#if (OMNI_SENTINELS_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                         // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_SENTINELS_CFG_INJECTED 1                                                                                // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_SENTINELS_DEF_MASK)                                                                               // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or -D DEF_MASK override applied. */                      // | || [O.4.1] DOC_IN1 ||
 #define OMNI_SENTINELS_CFG_INJECTED 1                                                                                // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_SENTINELS_STAGE_EXPLICIT_DEFAULT) || defined(OMNI_SENTINELS_REQUIRE_ALL_DEFAULT)                  // | || [O.4.1] CHK_IN2 ||
@@ -763,7 +766,8 @@ omni_sentinels_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {
   OMNI_TRIPWIRE_GATE(seals_ok && abi_ok && dag_ok, OMNI_SENTINELS_HUB_HALT);                                         // | || [A.1.2] S1_HLT  ||
   if (((OMNI_SENTINELS_CFG_INJECTED > 0) && !allow_injected_proceed)                                                 // | || [A.1.2] S1_INJ  ||
       || (OMNI_SENTINELS_DEF_MASK != OMNI_SENTINELS_MASK_ALL)                                                        // | || [A.1.2] S1_PAR  ||
-      || (OMNI_SENTINELS_STAGE_EXPLICIT_DEFAULT != OMNI_SENTINELS_FLAG_OFF)) {                                       // | || [A.1.2] S1_EXP  ||
+      || (OMNI_SENTINELS_STAGE_EXPLICIT_DEFAULT != OMNI_SENTINELS_FLAG_OFF)                                          // | || [A.1.2] S1_EXP  ||
+      || (OMNI_SENTINELS_REQUIRE_ALL_DEFAULT != OMNI_SENTINELS_FLAG_ON)) {                                           // | || [A.1.2] S1_REQ  ||
     return OMNI_SENTINELS_HUB_AWAIT;                                                                                 // | || [A.1.2] S1_AWT  ||
   }                                                                                                                  // | || [A.1.2] S1_ENDI ||
   return OMNI_SENTINELS_HUB_PROCEED;                                                                               // ==| || [A.1.2] S1_OK   ||
@@ -796,12 +800,17 @@ omni_sentinels_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {
 #endif                                                                                                               // | || [A.2.1] E_HM    ||
 /** @brief True iff all bits in mask m are active in OMNI_SENTINELS_ACTIVE_MASK. */                                  // | || [A.2.1] DOC_HM  ||
 #define OMNI_SENTINELS_HAS_MASK(m) ((OMNI_SENTINELS_MASK_U & (unsigned)(m)) == (unsigned)(m))                        // | || [A.2.1] DEF_HM  ||
+#ifdef OMNI_SNT_PRE_OK_                                                                                              // | || [A.2.1] CLR_P0  ||
+#undef OMNI_SNT_PRE_OK_                                                                                              // | || [A.2.1] UN_P0   ||
+#endif                                                                                                               // | || [A.2.1] E_P0    ||
+/** @brief Internal Floor 0 O(1) active-mask latch keeping Stage-0 macro <= 98 code cols. */                         // | || [A.2.1] DOC_P0  ||
+#define OMNI_SNT_PRE_OK_ ((unsigned)OMNI_PRELUDE_ACTIVE_MASK == (unsigned)OMNI_PRELUDE_MASK_ALL)                     // | || [A.2.1] DEF_P0  ||
 #ifdef OMNI_SENTINELS_AUDIT_FLOOR0                                                                                   // | || [A.2.1] CLR_AF0 ||
 #undef OMNI_SENTINELS_AUDIT_FLOOR0                                                                                   // | || [A.2.1] UN_AF0  ||
 #endif                                                                                                               // | || [A.2.1] E_AF0   ||
 #if (OMNI_SENTINELS_ACTIVE_MASK == OMNI_SENTINELS_MASK_NONE)                                                         // | || [A.2.1] TIP_AF0 ||
-/** @brief Runs Floor 0 prelude readiness audit when Floor 2A is staged at 0x00 (NONE). */                           // | || [A.2.1] DOC_F01 ||
-#define OMNI_SENTINELS_AUDIT_FLOOR0() omni_prelude_is_ready()                                                        // | || [A.2.1] AF0_ON  ||
+/** @brief Checks Floor 0 O(1) sealed baton latch when Floor 2A is staged at 0x00 (NONE). */                         // | || [A.2.1] DOC_F01 ||
+#define OMNI_SENTINELS_AUDIT_FLOOR0() (((unsigned)OMNI_PRELUDE_SEALED != 0U) && OMNI_SNT_PRE_OK_)                    // | || [A.2.1] AF0_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_AF0  ||
 /** @brief Floor 0 audit already transitively covered by mounted Floor 2A leaf tip (no-op true). */                  // | || [A.2.1] DOC_F00 ||
 #define OMNI_SENTINELS_AUDIT_FLOOR0() (OMNI_SENTINELS_FLAG_ON != OMNI_SENTINELS_FLAG_OFF)                            // | || [A.2.1] AF0_OFF ||
@@ -870,7 +879,17 @@ omni_sentinels_hub_t4_meet(                                                     
     enum omnicode_sentinels_hub_status a,                                                                            // | || [A.2.2] FN_MT2  ||
     enum omnicode_sentinels_hub_status b                                                                             // | || [A.2.2] FN_MT3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_MT4  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [A.2.2] MT_MIN  ||
+  if (((int)a <= (int)OMNI_SENTINELS_HUB_HALT) || ((int)b <= (int)OMNI_SENTINELS_HUB_HALT)) {                        // | || [A.2.2] MT_HLT  ||
+    return OMNI_SENTINELS_HUB_HALT;                                                                                  // | || [A.2.2] MT_RH   ||
+  }                                                                                                                  // | || [A.2.2] MT_EH   ||
+  if (((int)a == (int)OMNI_SENTINELS_HUB_ROLLBACK)                                                                   // | || [A.2.2] MT_RBK1 ||
+      || ((int)b == (int)OMNI_SENTINELS_HUB_ROLLBACK)) {                                                             // | || [A.2.2] MT_RBK2 ||
+    return OMNI_SENTINELS_HUB_ROLLBACK;                                                                              // | || [A.2.2] MT_RR   ||
+  }                                                                                                                  // | || [A.2.2] MT_ER   ||
+  if (((int)a == (int)OMNI_SENTINELS_HUB_AWAIT) || ((int)b == (int)OMNI_SENTINELS_HUB_AWAIT)) {                      // | || [A.2.2] MT_AWT  ||
+    return OMNI_SENTINELS_HUB_AWAIT;                                                                                 // | || [A.2.2] MT_RA   ||
+  }                                                                                                                  // | || [A.2.2] MT_EA   ||
+  return OMNI_SENTINELS_HUB_PROCEED;                                                                               // ==| || [A.2.2] MT_MIN  ||
 }                                                                                                                    // | || [A.2.2] END_MT  ||
 /** @brief Validate 8B Hub card (NULL->-1, void/0xFFFF->-2, bad rev/mask/flag->-1, ok->+1/0). */                     // | || [A.2.2] DOC_VL  ||
 OMNI_NODISCARD static inline enum omnicode_sentinels_hub_status                                                      // | || [A.2.2] RET_VL  ||

@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-17                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -125,8 +125,8 @@ extern "C" {                                                                    
 #define OMNI_BYTES_SPAN_ABS_MIN OMNI_U_CONST(1)                                                                      // | || [PIN] S_MIN=1B  ||
 /** @brief Unoverrideable maximum uint8_t fixed-copy length return ceiling (255 bytes). */                           // | || [O.3.1] DOC_CMX ||
 #define OMNI_BYTES_COPY_ABS_MAX OMNI_U_CONST(255)                                                                    // | || [PIN] C_MAX=255 ||
-/** @brief Unoverrideable bounded stack-only span wall for constant-time compare & wipe (4096 B). */                 // | || [O.3.1] DOC_SMX ||
-#define OMNI_BYTES_SPAN_ABS_MAX OMNI_U_CONST(4096)                                                                   // | || [PIN] S_MAX=4K  ||
+/** @brief Unoverrideable bounded span wall for constant-time compare, freeze & hex (65536 B). */                    // | || [O.3.1] DOC_SMX ||
+#define OMNI_BYTES_SPAN_ABS_MAX OMNI_U_CONST(65536)                                                                  // | || [PIN] S_MAX=64K ||
 /** @brief Unoverrideable bulk memcpy/memmove byte ceiling wall (1 GiB = 1073741824 B). */                           // | || [O.3.1] DOC_BMX ||
 #define OMNI_BYTES_BULK_ABS_MAX OMNI_U_CONST(1073741824)                                                             // | || [PIN] B_MAX=1G  ||
 /** @brief ASCII horizontal tab byte (0x09) recognized by Floor 0 span whitespace trimmers. */                       // | || [O.3.1] DOC_TAB ||
@@ -137,6 +137,28 @@ extern "C" {                                                                    
 #define OMNI_BYTES_ASCII_CR OMNI_U_CONST(0x0D)                                                                       // | || [PIN] ASC_CR    ||
 /** @brief ASCII space byte (0x20) recognized by Floor 0 span whitespace trimmers. */                                // | || [O.3.1] DOC_SPC ||
 #define OMNI_BYTES_ASCII_SPACE OMNI_U_CONST(0x20)                                                                    // | || [PIN] ASC_SPC   ||
+/** @brief ASCII lowercase hex alphabet length (16 nibble glyphs '0'..'f'). */                                       // | || [O.3.1] DOC_HXL ||
+#define OMNI_BYTES_HEX_LUT_LEN OMNI_U_CONST(16)                                                                      // | || [PIN] HEX_16    ||
+/** @brief ASCII hex characters emitted/consumed per raw byte (2 nibbles/byte). */                                   // | || [O.3.1] DOC_HXB ||
+#define OMNI_BYTES_HEX_CHARS_PER_BYTE OMNI_U_CONST(2)                                                                // | || [PIN] HEX_2C    ||
+/** @brief Bit shift separating high and low 4-bit hex nibbles inside one byte (4). */                               // | || [O.3.1] DOC_HXS ||
+#define OMNI_BYTES_HEX_NIB_SHIFT OMNI_U_CONST(4)                                                                     // | || [PIN] HEX_SH4   ||
+/** @brief Low 4-bit mask selecting one hex nibble in [0..15] (0x0F). */                                             // | || [O.3.1] DOC_HXM ||
+#define OMNI_BYTES_HEX_NIB_MASK OMNI_U_CONST(0x0F)                                                                   // | || [PIN] HEX_M0F   ||
+/** @brief Decimal offset for hex alpha digits 'a'..'f' / 'A'..'F' (10). */                                          // | || [O.3.1] DOC_HXA ||
+#define OMNI_BYTES_HEX_ALPHA_BASE OMNI_U_CONST(10)                                                                   // | || [PIN] HEX_A10   ||
+/** @brief Sign-bit shift extracting top bit of a 32-bit unsigned difference (31). */                                // | || [O.3.1] DOC_S31 ||
+#define OMNI_BYTES_U32_SIGN_SHIFT OMNI_U_CONST(31)                                                                   // | || [PIN] U32_SH31  ||
+/** @brief Decimal radix base for freestanding ASCII integer codecs (10). */                                         // | || [O.3.1] DOC_DB  ||
+#define OMNI_BYTES_DEC_BASE OMNI_U_CONST(10)                                                                         // | || [PIN] DEC_10    ||
+/** @brief Maximum decimal digit count of uint32_t (4,294,967,295 -> 10 digits). */                                  // | || [O.3.1] DOC_D32 ||
+#define OMNI_BYTES_DEC_U32_MAX_DIGITS OMNI_U_CONST(10)                                                               // | || [PIN] DEC32_10  ||
+/** @brief Maximum decimal digit count of uint64_t (18,446,744,073,709,551,615 -> 20 digits). */                     // | || [O.3.1] DOC_D64 ||
+#define OMNI_BYTES_DEC_U64_MAX_DIGITS OMNI_U_CONST(20)                                                               // | || [PIN] DEC64_20  ||
+/** @brief Pre-multiply overflow threshold floor(UINT32_MAX / 10) = 429,496,729. */                                  // | || [O.3.1] DOC_DV1 ||
+#define OMNI_BYTES_U32_MAX_DIV10 OMNI_U_CONST(429496729)                                                             // | || [PIN] U32_DIV10 ||
+/** @brief Last-digit overflow threshold UINT32_MAX % 10 = 5. */                                                     // | || [O.3.1] DOC_MD1 ||
+#define OMNI_BYTES_U32_MAX_MOD10 OMNI_U_CONST(5)                                                                     // | || [PIN] U32_MOD10 ||
 /** @brief Byte primitive security lane bit 0 (0x01): bounded zero-padded copy. */                                   // | || [O.3.1] DOC_MCP ||
 #define OMNI_BYTES_MODE_COPY OMNI_U_CONST(1)                                                                         // | || [PIN] MD_COPY   ||
 /** @brief Byte primitive security lane bit 1 (0x02): bounded slice & literal equality. */                           // | || [O.3.1] DOC_MSL ||
@@ -167,7 +189,7 @@ enum omnicode_prelude_bytes_axioms {                                            
   OMNI_BYTES_AXIOM_CAP_MIN = 8,     /**< Default minimum tag/ID slot capacity (8B). */                               // | || [O.3.2] AX_CMN8 ||
   OMNI_BYTES_AXIOM_CAP_IDL = 64,    /**< Default ideal fixed ID/label capacity (64B). */                             // | || [O.3.2] AX_CI64 ||
   OMNI_BYTES_AXIOM_COPY_MAX = 255,  /**< Maximum uint8_t fixed-copy length return (255B). */                         // | || [O.3.2] AX_C255 ||
-  OMNI_BYTES_AXIOM_SPAN_MAX = 4096, /**< Stack-safe constant-time span wall (4096B). */                              // | || [O.3.2] AX_S4K  ||
+  OMNI_BYTES_AXIOM_SPAN_MAX = 65536, /**< Constant-time & freeze span wall (65536B = 64KiB). */                      // | || [O.3.2] AX_S64K ||
   OMNI_BYTES_AXIOM_BULK_MAX = 1073741824, /**< Bulk memcpy/memmove absolute ceiling wall (1 GiB). */                 // | || [O.3.2] AX_B1G  ||
   OMNI_BYTES_AXIOM_MODE_COPY = 1,   /**< Byte security bit 0: bounded zero-padded copy (0x01). */                    // | || [O.3.2] AX_MCP  ||
   OMNI_BYTES_AXIOM_MODE_SLICE = 2,  /**< Byte security bit 1: slice/literal equality (0x02). */                      // | || [O.3.2] AX_MSL  ||
@@ -192,8 +214,10 @@ enum omnicode_prelude_bytes_axioms {                                            
 #define OMNI_BYTES_NO_SCRUB_MASK7 ((uint16_t)OMNI_U_CONST(7))                                                        // | || [PIN] NO_SCRB7  ||
 /** @brief Out-of-range 5-bit mode probe mask (0x1F > 0x0F with SCRUB set -> ROLLBACK). */                           // | || [O.3.2] DOC_O31 ||
 #define OMNI_BYTES_OVER_MODE31 ((uint16_t)OMNI_U_CONST(31))                                                          // | || [PIN] OVER_M31  ||
-/** @brief Canonical over-wall stack span probe constant (4097B > 4096B span wall). */                               // | || [O.3.2] DOC_O4K ||
-#define OMNI_BYTES_OVER_SPAN4097 ((size_t)OMNI_U_CONST(4097))                                                        // | || [PIN] OVER_4097 ||
+/** @brief Canonical over-wall span probe constant (65537B > 65536B 64KiB span wall). */                             // | || [O.3.2] DOC_O64 ||
+#define OMNI_BYTES_OVER_SPAN65537 ((size_t)OMNI_U_CONST(65537))                                                      // | || [PIN] OVER_65K  ||
+/** @brief Legacy alias retaining 4097B constant name mapped to over-64KiB probe (65537B). */                        // | || [O.3.2] DOC_O4K ||
+#define OMNI_BYTES_OVER_SPAN4097 OMNI_BYTES_OVER_SPAN65537                                                           // | || [PIN] OVER_4097 ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Copy-Capacity Corridor, Scrub Lock & Byte Policy POD Ontology | Z=0 FALLBACK ]------------+ || [O.4] FALLBACK  ||
@@ -433,6 +457,41 @@ OMNI_NODISCARD static inline enum omnicode_bytes_status omni_memmove_bytes(     
   }                                                                                                                  // | || [B.1.1] MMV_END ||
   return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.1.1] MMV_OK  ||
 }                                                                                                                    // | || [B.1.1] END_MMV ||
+/** @brief Bounded bulk byte fill <= OMNI_BYTES_BULK_MAX_BYTES; -1 on NULL/cap, 0 on len==0. */                      // | || [B.1.1] DOC_MST ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_memset_bytes(                                           // | || [B.1.1] FN_MST1 ||
+    void *dst, uint8_t byte_val, size_t len) OMNI_NOEXCEPT {                                                         // | || [B.1.1] FN_MST2 ||
+  uint8_t *d = (uint8_t *)dst;                                                                                       // | || [B.1.1] MST_D   ||
+  const uintptr_t da = (uintptr_t)dst;                                                                               // | || [B.1.1] MST_DA  ||
+  const uintptr_t umax = ~((uintptr_t)0U);                                                                           // | || [B.1.1] MST_UM  ||
+  size_t i = 0U;                                                                                                     // | || [B.1.1] MST_I   ||
+  OMNI_THROW_IF(len > (size_t)OMNI_BYTES_BULK_MAX_BYTES, OMNI_BYTES_ROLLBACK);                                       // | || [B.1.1] MST_CAP ||
+  if (len == 0U) { return OMNI_BYTES_AWAIT; }                                                                        // | || [B.1.1] MST_Z0  ||
+  OMNI_THROW_IF((d == OMNI_NULL) || ((uintptr_t)len > (umax - da)), OMNI_BYTES_ROLLBACK);                            // | || [B.1.1] MST_NUL ||
+  for (i = 0U; i < len; ++i) { d[i] = byte_val; }                                                                    // | || [B.1.1] MST_LP  ||
+  return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.1.1] MST_OK  ||
+}                                                                                                                    // | || [B.1.1] END_MST ||
+/** @brief Checked lexicographical byte compare writing {-1, 0, +1} into *out_cmp (atomic). */                       // | || [B.1.1] DOC_MCM ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_memcmp_bytes(                                           // | || [B.1.1] FN_MCM1 ||
+    const void *a, const void *b, size_t len, int *OMNI_RESTRICT out_cmp) OMNI_NOEXCEPT {                            // | || [B.1.1] FN_MCM2 ||
+  const uint8_t *pa = (const uint8_t *)a;                                                                            // | || [B.1.1] MCM_PA  ||
+  const uint8_t *pb = (const uint8_t *)b;                                                                            // | || [B.1.1] MCM_PB  ||
+  size_t i = 0U;                                                                                                     // | || [B.1.1] MCM_I   ||
+  OMNI_THROW_IF((out_cmp == OMNI_NULL) || (len > (size_t)OMNI_BYTES_BULK_MAX_BYTES),                                 // | || [B.1.1] MCM_C1  ||
+      OMNI_BYTES_ROLLBACK);                                                                                          // | || [B.1.1] MCM_C2  ||
+  if (len == 0U) {                                                                                                   // | || [B.1.1] MCM_Z0  ||
+    *out_cmp = 0;                                                                                                    // | || [B.1.1] MCM_WZ0 ||
+    return OMNI_BYTES_PROCEED;                                                                                       // | || [B.1.1] MCM_RZ0 ||
+  }                                                                                                                  // | || [B.1.1] MCM_EZ0 ||
+  OMNI_THROW_IF((pa == OMNI_NULL) || (pb == OMNI_NULL), OMNI_BYTES_ROLLBACK);                                        // | || [B.1.1] MCM_NUL ||
+  for (i = 0U; i < len; ++i) {                                                                                       // | || [B.1.1] MCM_LP  ||
+    if (pa[i] != pb[i]) {                                                                                            // | || [B.1.1] MCM_DF  ||
+      *out_cmp = (pa[i] < pb[i]) ? -1 : 1;                                                                           // | || [B.1.1] MCM_WR  ||
+      return OMNI_BYTES_PROCEED;                                                                                     // | || [B.1.1] MCM_RET ||
+    }                                                                                                                // | || [B.1.1] MCM_EDF ||
+  }                                                                                                                  // | || [B.1.1] MCM_ELP ||
+  *out_cmp = 0;                                                                                                      // | || [B.1.1] MCM_EQ  ||
+  return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.1.1] MCM_OK  ||
+}                                                                                                                    // | || [B.1.1] END_MCM ||
 // || | ---[ B.1.2: General size_t Span Equality, Fixed Slice Eq & NUL-Terminated Literal Match ]---------------------- | || [B.1.2] CMP_FNS ||
 /** @brief Compare two arbitrary-size byte spans of len bytes without calling <string.h>. */                         // | || [B.1.2] DOC_SEQ ||
 OMNI_NODISCARD static inline bool omni_span_bytes_eq(                                                                // | || [B.1.2] FN_SEQ  ||
@@ -576,6 +635,73 @@ OMNI_NODISCARD static inline bool omni_trim_ascii_ws_span(                      
   *out_hi = hi;                                                                                                      // | || [B.1.2] TWS_WHI ||
   return true;                                                                                                     // ==| || [B.1.2] TWS_RET ||
 }                                                                                                                    // | || [B.1.2] END_TWS ||
+/** @brief Return true when ch is an ASCII decimal digit in ['0'..'9']. */                                           // | || [B.1.2] DOC_DIG ||
+OMNI_NODISCARD static inline bool omni_is_ascii_digit(char ch) OMNI_NOEXCEPT {                                       // | || [B.1.2] FN_DIG  ||
+  return (ch >= '0') && (ch <= '9');                                                                               // ==| || [B.1.2] DIG_RET ||
+}                                                                                                                    // | || [B.1.2] END_DIG ||
+/** @brief Write val as exact width [1..10] zero-padded ASCII digits; atomic on overflow/NULL. */                    // | || [B.1.2] DOC_DWF ||
+OMNI_NODISCARD static inline bool omni_dec_write_fixed_u32(                                                          // | || [B.1.2] FN_DWF1 ||
+    char *OMNI_RESTRICT dst, size_t width, uint32_t val) OMNI_NOEXCEPT {                                             // | || [B.1.2] FN_DWF2 ||
+  char tmp[OMNI_BYTES_DEC_U32_MAX_DIGITS];                                                                           // | || [B.1.2] DWF_TMP ||
+  size_t i = width;                                                                                                  // | || [B.1.2] DWF_I   ||
+  if ((dst == OMNI_NULL) || (width == 0U) || (width > (size_t)OMNI_BYTES_DEC_U32_MAX_DIGITS)) {                      // | || [B.1.2] DWF_CHK ||
+    return false;                                                                                                    // | || [B.1.2] DWF_BAD ||
+  }                                                                                                                  // | || [B.1.2] DWF_ECK ||
+  while (i > 0U) {                                                                                                   // | || [B.1.2] DWF_LP  ||
+    --i;                                                                                                             // | || [B.1.2] DWF_DEC ||
+    tmp[i] = (char)((unsigned int)'0' + (unsigned int)(val % (uint32_t)OMNI_BYTES_DEC_BASE));                        // | || [B.1.2] DWF_CH  ||
+    val /= (uint32_t)OMNI_BYTES_DEC_BASE;                                                                            // | || [B.1.2] DWF_DIV ||
+  }                                                                                                                  // | || [B.1.2] DWF_ELP ||
+  if (val != 0U) { return false; }                                                                                   // | || [B.1.2] DWF_OVF ||
+  for (i = 0U; i < width; ++i) { dst[i] = tmp[i]; }                                                                  // | || [B.1.2] DWF_CPY ||
+  return true;                                                                                                     // ==| || [B.1.2] DWF_OK  ||
+}                                                                                                                    // | || [B.1.2] END_DWF ||
+/** @brief Parse exact width [1..10] strict ASCII decimal digits into *out_val (atomic). */                          // | || [B.1.2] DOC_DPF ||
+OMNI_NODISCARD static inline bool omni_dec_parse_fixed_u32(                                                          // | || [B.1.2] FN_DPF1 ||
+    const char *src, size_t width, uint32_t *OMNI_RESTRICT out_val) OMNI_NOEXCEPT {                                  // | || [B.1.2] FN_DPF2 ||
+  uint32_t acc = 0U;                                                                                                 // | || [B.1.2] DPF_ACC ||
+  size_t i = 0U;                                                                                                     // | || [B.1.2] DPF_I   ||
+  if ((src == OMNI_NULL) || (out_val == OMNI_NULL) || (width == 0U)                                                  // | || [B.1.2] DPF_CK1 ||
+      || (width > (size_t)OMNI_BYTES_DEC_U32_MAX_DIGITS)) {                                                          // | || [B.1.2] DPF_CK2 ||
+    return false;                                                                                                    // | || [B.1.2] DPF_BAD ||
+  }                                                                                                                  // | || [B.1.2] DPF_ECK ||
+  for (i = 0U; i < width; ++i) {                                                                                     // | || [B.1.2] DPF_LP  ||
+    uint32_t dig = 0U;                                                                                               // | || [B.1.2] DPF_DIG ||
+    if (!omni_is_ascii_digit(src[i])) { return false; }                                                              // | || [B.1.2] DPF_DG  ||
+    dig = (uint32_t)((unsigned char)src[i] - (unsigned char)'0');                                                    // | || [B.1.2] DPF_SUB ||
+    if ((acc > (uint32_t)OMNI_BYTES_U32_MAX_DIV10)                                                                   // | || [B.1.2] DPF_OV1 ||
+        || ((acc == (uint32_t)OMNI_BYTES_U32_MAX_DIV10)                                                              // | || [B.1.2] DPF_OV2 ||
+            && (dig > (uint32_t)OMNI_BYTES_U32_MAX_MOD10))) {                                                        // | || [B.1.2] DPF_OV3 ||
+      return false;                                                                                                  // | || [B.1.2] DPF_OVR ||
+    }                                                                                                                // | || [B.1.2] DPF_EOV ||
+    acc = (acc * (uint32_t)OMNI_BYTES_DEC_BASE) + dig;                                                               // | || [B.1.2] DPF_MUL ||
+  }                                                                                                                  // | || [B.1.2] DPF_ELP ||
+  *out_val = acc;                                                                                                    // | || [B.1.2] DPF_WR  ||
+  return true;                                                                                                     // ==| || [B.1.2] DPF_OK  ||
+}                                                                                                                    // | || [B.1.2] END_DPF ||
+/** @brief Write uint64_t as 1..20 ASCII decimal digits into dst[0..cap) (zero NUL; atomic). */                      // | || [B.1.2] DOC_DW6 ||
+OMNI_NODISCARD static inline bool omni_dec_write_u64(                                                                // | || [B.1.2] FN_DW61 ||
+    char *OMNI_RESTRICT dst, size_t cap, uint64_t val,                                                               // | || [B.1.2] FN_DW62 ||
+    size_t *OMNI_RESTRICT out_len) OMNI_NOEXCEPT {                                                                   // | || [B.1.2] FN_DW63 ||
+  char rev[OMNI_BYTES_DEC_U64_MAX_DIGITS];                                                                           // | || [B.1.2] DW6_REV ||
+  size_t n = 0U;                                                                                                     // | || [B.1.2] DW6_N   ||
+  size_t i = 0U;                                                                                                     // | || [B.1.2] DW6_I   ||
+  if ((dst == OMNI_NULL) || (out_len == OMNI_NULL) || (cap == 0U)) { return false; }                                 // | || [B.1.2] DW6_NUL ||
+  if (val == 0U) {                                                                                                   // | || [B.1.2] DW6_Z0  ||
+    rev[0] = '0';                                                                                                    // | || [B.1.2] DW6_ZW  ||
+    n = 1U;                                                                                                          // | || [B.1.2] DW6_ZN  ||
+  } else {                                                                                                           // | || [B.1.2] DW6_EL  ||
+    while ((val > 0U) && (n < (size_t)OMNI_BYTES_DEC_U64_MAX_DIGITS)) {                                              // | || [B.1.2] DW6_LP  ||
+      rev[n] = (char)((unsigned int)'0' + (unsigned int)(val % (uint64_t)OMNI_BYTES_DEC_BASE));                      // | || [B.1.2] DW6_DG  ||
+      val /= (uint64_t)OMNI_BYTES_DEC_BASE;                                                                          // | || [B.1.2] DW6_DIV ||
+      n += 1U;                                                                                                       // | || [B.1.2] DW6_INC ||
+    }                                                                                                                // | || [B.1.2] DW6_ELP ||
+  }                                                                                                                  // | || [B.1.2] DW6_EZ  ||
+  if (n > cap) { return false; }                                                                                     // | || [B.1.2] DW6_CAP ||
+  for (i = 0U; i < n; ++i) { dst[i] = rev[(n - 1U) - i]; }                                                           // | || [B.1.2] DW6_CPY ||
+  *out_len = n;                                                                                                      // | || [B.1.2] DW6_WL  ||
+  return true;                                                                                                     // ==| || [B.1.2] DW6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_DW6 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Volatile Scrub, Constant-Time Compare & Policy Resolver | Z=0 SECURITY SURFACE ]------------+ || [B.2] SCRUB_CT  ||
 // || | DOC: WHAT - Wipes stack buffers via volatile stores & compares CT spans (B.2.1); resolves 8B policy cards (B22).| || [B.2] DOC_WHAT  ||
@@ -623,6 +749,167 @@ OMNI_NODISCARD static inline bool omni_ct_bytes_eq(                             
   omni_compiler_barrier();                                                                                           // | || [B.2.1] CT_BAR  ||
   return diff == 0U;                                                                                               // ==| || [B.2.1] CT_RET  ||
 }                                                                                                                    // | || [B.2.1] END_CT  ||
+/** @brief Constant-time all-zero check via read_once_u8 + order_launder_u8 (empty -> true). */                      // | || [B.2.1] DOC_CZ  ||
+OMNI_NODISCARD static inline bool omni_ct_is_zero(                                                                   // | || [B.2.1] FN_CZ1  ||
+    const void *buf, size_t len) OMNI_NOEXCEPT {                                                                     // | || [B.2.1] FN_CZ2  ||
+  const uint8_t *p = (const uint8_t *)buf;                                                                           // | || [B.2.1] CZ_PTR  ||
+  uint8_t acc = 0U;                                                                                                  // | || [B.2.1] CZ_ACC  ||
+  size_t i = 0U;                                                                                                     // | || [B.2.1] CZ_I    ||
+  if (len == 0U) {                                                                                                   // | || [B.2.1] CZ_Z0   ||
+    return true;                                                                                                     // | || [B.2.1] CZ_Z0R  ||
+  }                                                                                                                  // | || [B.2.1] CZ_EZ0  ||
+  if (p == OMNI_NULL) {                                                                                              // | || [B.2.1] CZ_NUL  ||
+    return false;                                                                                                    // | || [B.2.1] CZ_NR   ||
+  }                                                                                                                  // | || [B.2.1] CZ_ENL  ||
+  for (i = 0U; i < len; ++i) {                                                                                       // | || [B.2.1] CZ_LP   ||
+    acc = (uint8_t)(acc | omni_read_once_u8(&p[i]));                                                                 // | || [B.2.1] CZ_OR   ||
+  }                                                                                                                  // | || [B.2.1] CZ_ELP  ||
+  acc = omni_order_launder_u8(acc);                                                                                  // | || [B.2.1] CZ_LND  ||
+  omni_compiler_barrier();                                                                                           // | || [B.2.1] CZ_BAR  ||
+  return acc == 0U;                                                                                                // ==| || [B.2.1] CZ_RET  ||
+}                                                                                                                    // | || [B.2.1] END_CZ  ||
+/** @brief Branchless constant-time strict-lowercase hex nibble decode ('0'..'9','a'..'f'). */                       // | || [B.2.1] DOC_HL  ||
+OMNI_NODISCARD static inline bool omni_hex_decode_lower_nibble(                                                      // | || [B.2.1] FN_HL1  ||
+    uint8_t ch, uint8_t *OMNI_RESTRICT out_nib) OMNI_NOEXCEPT {                                                      // | || [B.2.1] FN_HL2  ||
+  const uint32_t c = (uint32_t)omni_order_launder_u8(ch);                                                            // | || [B.2.1] HL_C    ||
+  const unsigned int s31 = (unsigned int)OMNI_BYTES_U32_SIGN_SHIFT;                                                  // | || [B.2.1] HL_S31  ||
+  const uint32_t abase = (uint32_t)OMNI_BYTES_HEX_ALPHA_BASE;                                                        // | || [B.2.1] HL_A10  ||
+  const uint32_t in_d = (~((c - (uint32_t)'0') | ((uint32_t)'9' - c))) >> s31;                                       // | || [B.2.1] HL_ID   ||
+  const uint32_t in_lo = (~((c - (uint32_t)'a') | ((uint32_t)'f' - c))) >> s31;                                      // | || [B.2.1] HL_IL   ||
+  const uint8_t m_d = (uint8_t)((in_d ^ 1U) - 1U);                                                                   // | || [B.2.1] HL_MD   ||
+  const uint8_t m_lo = (uint8_t)((in_lo ^ 1U) - 1U);                                                                 // | || [B.2.1] HL_ML   ||
+  const uint8_t val = (uint8_t)((m_d & (uint8_t)(c - (uint32_t)'0'))                                                 // | || [B.2.1] HL_V1   ||
+      | (m_lo & (uint8_t)((c - (uint32_t)'a') + abase)));                                                            // | || [B.2.1] HL_V2   ||
+  const uint8_t valid = omni_order_launder_u8((uint8_t)((in_d | in_lo) & 1U));                                       // | || [B.2.1] HL_VLD  ||
+  if ((out_nib == OMNI_NULL) || (valid == 0U)) {                                                                     // | || [B.2.1] HL_BAD  ||
+    return false;                                                                                                    // | || [B.2.1] HL_BR   ||
+  }                                                                                                                  // | || [B.2.1] HL_EBD  ||
+  *out_nib = val;                                                                                                    // | || [B.2.1] HL_WR   ||
+  return true;                                                                                                     // ==| || [B.2.1] HL_OK   ||
+}                                                                                                                    // | || [B.2.1] END_HL  ||
+/** @brief Branchless constant-time hex nibble decode ('0'..'9', 'a'..'f', 'A'..'F'). */                             // | || [B.2.1] DOC_HD  ||
+OMNI_NODISCARD static inline bool omni_hex_decode_nibble(                                                            // | || [B.2.1] FN_HD1  ||
+    uint8_t ch, uint8_t *OMNI_RESTRICT out_nib) OMNI_NOEXCEPT {                                                      // | || [B.2.1] FN_HD2  ||
+  const uint32_t c = (uint32_t)omni_order_launder_u8(ch);                                                            // | || [B.2.1] HD_C    ||
+  const unsigned int s31 = (unsigned int)OMNI_BYTES_U32_SIGN_SHIFT;                                                  // | || [B.2.1] HD_S31  ||
+  const uint32_t abase = (uint32_t)OMNI_BYTES_HEX_ALPHA_BASE;                                                        // | || [B.2.1] HD_A10  ||
+  const uint32_t in_d = (~((c - (uint32_t)'0') | ((uint32_t)'9' - c))) >> s31;                                       // | || [B.2.1] HD_ID   ||
+  const uint32_t in_lo = (~((c - (uint32_t)'a') | ((uint32_t)'f' - c))) >> s31;                                      // | || [B.2.1] HD_IL   ||
+  const uint32_t in_hi = (~((c - (uint32_t)'A') | ((uint32_t)'F' - c))) >> s31;                                      // | || [B.2.1] HD_IH   ||
+  const uint8_t m_d = (uint8_t)((in_d ^ 1U) - 1U);                                                                   // | || [B.2.1] HD_MD   ||
+  const uint8_t m_lo = (uint8_t)((in_lo ^ 1U) - 1U);                                                                 // | || [B.2.1] HD_ML   ||
+  const uint8_t m_hi = (uint8_t)((in_hi ^ 1U) - 1U);                                                                 // | || [B.2.1] HD_MH   ||
+  const uint8_t val = (uint8_t)((m_d & (uint8_t)(c - (uint32_t)'0'))                                                 // | || [B.2.1] HD_V1   ||
+      | (m_lo & (uint8_t)((c - (uint32_t)'a') + abase))                                                              // | || [B.2.1] HD_V2   ||
+      | (m_hi & (uint8_t)((c - (uint32_t)'A') + abase)));                                                            // | || [B.2.1] HD_V3   ||
+  const uint8_t valid = omni_order_launder_u8((uint8_t)((in_d | in_lo | in_hi) & 1U));                               // | || [B.2.1] HD_VLD  ||
+  if ((out_nib == OMNI_NULL) || (valid == 0U)) {                                                                     // | || [B.2.1] HD_BAD  ||
+    return false;                                                                                                    // | || [B.2.1] HD_BR   ||
+  }                                                                                                                  // | || [B.2.1] HD_EBD  ||
+  *out_nib = val;                                                                                                    // | || [B.2.1] HD_WR   ||
+  return true;                                                                                                     // ==| || [B.2.1] HD_OK   ||
+}                                                                                                                    // | || [B.2.1] END_HD  ||
+/** @brief Encode one byte into 2 lowercase ASCII hex digits via omni_index_nospec(..., 16). */                      // | || [B.2.1] DOC_HE  ||
+OMNI_NODISCARD static inline bool omni_hex_encode_byte_lower(                                                        // | || [B.2.1] FN_HE1  ||
+    uint8_t byte_val, char *OMNI_RESTRICT out2) OMNI_NOEXCEPT {                                                      // | || [B.2.1] FN_HE2  ||
+  static const char k_hex[OMNI_BYTES_HEX_LUT_LEN] = {                                                                // | || [B.2.1] HE_LUT1 ||
+      '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};                               // | || [B.2.1] HE_LUT2 ||
+  const size_t hi_i = omni_index_nospec(                                                                             // | || [B.2.1] HE_HI1  ||
+      (size_t)((byte_val >> OMNI_BYTES_HEX_NIB_SHIFT) & OMNI_BYTES_HEX_NIB_MASK),                                    // | || [B.2.1] HE_HI2  ||
+      (size_t)OMNI_BYTES_HEX_LUT_LEN);                                                                               // | || [B.2.1] HE_HI3  ||
+  const size_t lo_i = omni_index_nospec(                                                                             // | || [B.2.1] HE_LO1  ||
+      (size_t)(byte_val & OMNI_BYTES_HEX_NIB_MASK), (size_t)OMNI_BYTES_HEX_LUT_LEN);                                 // | || [B.2.1] HE_LO2  ||
+  if (out2 == OMNI_NULL) {                                                                                           // | || [B.2.1] HE_NUL  ||
+    return false;                                                                                                    // | || [B.2.1] HE_NR   ||
+  }                                                                                                                  // | || [B.2.1] HE_ENL  ||
+  out2[0] = k_hex[hi_i];                                                                                             // | || [B.2.1] HE_W0   ||
+  out2[1] = k_hex[lo_i];                                                                                             // | || [B.2.1] HE_W1   ||
+  return true;                                                                                                     // ==| || [B.2.1] HE_OK   ||
+}                                                                                                                    // | || [B.2.1] END_HE  ||
+/** @brief Deterministic 3-way unsigned-byte comparator (-1, 0, +1) over two spans. */                               // | || [B.2.1] DOC_SCM ||
+OMNI_NODISCARD static inline int8_t omni_span_bytes_cmp(                                                             // | || [B.2.1] FN_SCM1 ||
+    const void *a, size_t a_len, const void *b, size_t b_len) OMNI_NOEXCEPT {                                        // | || [B.2.1] FN_SCM2 ||
+  const uint8_t *pa = (const uint8_t *)a;                                                                            // | || [B.2.1] SCM_PA  ||
+  const uint8_t *pb = (const uint8_t *)b;                                                                            // | || [B.2.1] SCM_PB  ||
+  const size_t n = (a_len < b_len) ? a_len : b_len;                                                                  // | || [B.2.1] SCM_N   ||
+  size_t i = 0U;                                                                                                     // | || [B.2.1] SCM_I   ||
+  if ((a_len == 0U) && (b_len == 0U)) { return (int8_t)0; }                                                          // | || [B.2.1] SCM_Z0  ||
+  if ((pa == OMNI_NULL) && (pb == OMNI_NULL)) {                                                                      // | || [B.2.1] SCM_NN  ||
+    if (a_len < b_len) { return (int8_t)-1; }                                                                        // | || [B.2.1] SCM_NL  ||
+    if (a_len > b_len) { return (int8_t)1; }                                                                         // | || [B.2.1] SCM_NG  ||
+    return (int8_t)0;                                                                                                // | || [B.2.1] SCM_NE  ||
+  }                                                                                                                  // | || [B.2.1] SCM_ENN ||
+  if ((pa == OMNI_NULL) && (a_len > 0U)) { return (int8_t)-1; }                                                      // | || [B.2.1] SCM_AN  ||
+  if ((pb == OMNI_NULL) && (b_len > 0U)) { return (int8_t)1; }                                                       // | || [B.2.1] SCM_BN  ||
+  for (i = 0U; i < n; ++i) {                                                                                         // | || [B.2.1] SCM_LP  ||
+    if (pa[i] < pb[i]) { return (int8_t)-1; }                                                                        // | || [B.2.1] SCM_LT  ||
+    if (pa[i] > pb[i]) { return (int8_t)1; }                                                                         // | || [B.2.1] SCM_GT  ||
+  }                                                                                                                  // | || [B.2.1] SCM_ELP ||
+  if (a_len < b_len) { return (int8_t)-1; }                                                                          // | || [B.2.1] SCM_LL  ||
+  if (a_len > b_len) { return (int8_t)1; }                                                                           // | || [B.2.1] SCM_LG  ||
+  return (int8_t)0;                                                                                                // ==| || [B.2.1] SCM_EQ  ||
+}                                                                                                                    // | || [B.2.1] END_SCM ||
+/** @brief Return true iff byte span [buf, buf_len) begins with prefix [pfx, pfx_len). */                            // | || [B.2.1] DOC_SW  ||
+OMNI_NODISCARD static inline bool omni_span_starts_with(                                                             // | || [B.2.1] FN_SW1  ||
+    const void *buf, size_t buf_len, const void *pfx, size_t pfx_len) OMNI_NOEXCEPT {                                // | || [B.2.1] FN_SW2  ||
+  if (pfx_len == 0U) { return (buf != OMNI_NULL) || (buf_len == 0U); }                                               // | || [B.2.1] SW_Z0   ||
+  if ((buf == OMNI_NULL) || (pfx == OMNI_NULL) || (pfx_len > buf_len)) { return false; }                             // | || [B.2.1] SW_BAD  ||
+  return omni_span_bytes_eq(buf, pfx, pfx_len);                                                                    // ==| || [B.2.1] SW_RET  ||
+}                                                                                                                    // | || [B.2.1] END_SW  ||
+/** @brief Return true iff byte span [buf, buf_len) ends with suffix [sfx, sfx_len). */                              // | || [B.2.1] DOC_EW  ||
+OMNI_NODISCARD static inline bool omni_span_ends_with(                                                               // | || [B.2.1] FN_EW1  ||
+    const void *buf, size_t buf_len, const void *sfx, size_t sfx_len) OMNI_NOEXCEPT {                                // | || [B.2.1] FN_EW2  ||
+  const uint8_t *p = (const uint8_t *)buf;                                                                           // | || [B.2.1] EW_P    ||
+  if (sfx_len == 0U) { return (buf != OMNI_NULL) || (buf_len == 0U); }                                               // | || [B.2.1] EW_Z0   ||
+  if ((buf == OMNI_NULL) || (sfx == OMNI_NULL) || (sfx_len > buf_len)) { return false; }                             // | || [B.2.1] EW_BAD  ||
+  return omni_span_bytes_eq(p + (buf_len - sfx_len), sfx, sfx_len);                                                // ==| || [B.2.1] EW_RET  ||
+}                                                                                                                    // | || [B.2.1] END_EW  ||
+/** @brief Encode src[0..src_len) into 2*src_len lowercase ASCII hex chars (no extra NUL). */                        // | || [B.2.1] DOC_HEB ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_hex_encode_bytes_lower(                                 // | || [B.2.1] FN_HEB1 ||
+    const uint8_t *src, size_t src_len, char *OMNI_RESTRICT dst, size_t dst_cap) OMNI_NOEXCEPT {                     // | || [B.2.1] FN_HEB2 ||
+  const size_t cpb = (size_t)OMNI_BYTES_HEX_CHARS_PER_BYTE;                                                          // | || [B.2.1] HEB_CPB ||
+  size_t i = 0U;                                                                                                     // | || [B.2.1] HEB_I   ||
+  if (src_len == 0U) { return OMNI_BYTES_PROCEED; }                                                                  // | || [B.2.1] HEB_Z0  ||
+  OMNI_TRIPWIRE_GATE((src != OMNI_NULL) && (dst != OMNI_NULL), OMNI_BYTES_HALT);                                     // | || [B.2.1] HEB_HLT ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.1] HEB_CK1 ||
+      (src_len > (size_t)OMNI_BYTES_SPAN_ABS_MAX) || (dst_cap < (src_len * cpb)),                                    // | || [B.2.1] HEB_CK2 ||
+      OMNI_BYTES_ROLLBACK);                                                                                          // | || [B.2.1] HEB_RBK ||
+  for (i = 0U; i < src_len; ++i) {                                                                                   // | || [B.2.1] HEB_LP  ||
+    if (!omni_hex_encode_byte_lower(src[i], dst + (i * cpb))) {                                                      // | || [B.2.1] HEB_WR  ||
+      return OMNI_BYTES_ROLLBACK;                                                                                    // | || [B.2.1] HEB_WRB ||
+    }                                                                                                                // | || [B.2.1] HEB_EWR ||
+  }                                                                                                                  // | || [B.2.1] HEB_ELP ||
+  return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.2.1] HEB_OK  ||
+}                                                                                                                    // | || [B.2.1] END_HEB ||
+/** @brief Validate-before-write lowercase hex decoder: 2*N ASCII hex chars -> N raw bytes. */                       // | || [B.2.1] DOC_HDB ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_hex_decode_bytes_lower(                                 // | || [B.2.1] FN_HDB1 ||
+    const char *src, size_t src_hex_len, uint8_t *OMNI_RESTRICT dst, size_t dst_cap) OMNI_NOEXCEPT {                 // | || [B.2.1] FN_HDB2 ||
+  const size_t cpb = (size_t)OMNI_BYTES_HEX_CHARS_PER_BYTE;                                                          // | || [B.2.1] HDB_CPB ||
+  size_t byte_len = 0U;                                                                                              // | || [B.2.1] HDB_BL  ||
+  size_t i = 0U;                                                                                                     // | || [B.2.1] HDB_I   ||
+  uint8_t hi = 0U;                                                                                                   // | || [B.2.1] HDB_HI  ||
+  uint8_t lo = 0U;                                                                                                   // | || [B.2.1] HDB_LO  ||
+  if (src_hex_len == 0U) { return OMNI_BYTES_PROCEED; }                                                              // | || [B.2.1] HDB_Z0  ||
+  OMNI_TRIPWIRE_GATE((src != OMNI_NULL) && (dst != OMNI_NULL), OMNI_BYTES_HALT);                                     // | || [B.2.1] HDB_HLT ||
+  byte_len = src_hex_len / cpb;                                                                                      // | || [B.2.1] HDB_LEN ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.1] HDB_CK1 ||
+      ((src_hex_len & 1U) != 0U) || (byte_len > (size_t)OMNI_BYTES_SPAN_ABS_MAX)                                     // | || [B.2.1] HDB_CK2 ||
+          || (dst_cap < byte_len),                                                                                   // | || [B.2.1] HDB_CK3 ||
+      OMNI_BYTES_ROLLBACK);                                                                                          // | || [B.2.1] HDB_RBK ||
+  for (i = 0U; i < src_hex_len; ++i) {                                                                               // | || [B.2.1] HDB_VP  ||
+    if (!omni_hex_decode_lower_nibble((uint8_t)src[i], &hi)) {                                                       // | || [B.2.1] HDB_VCK ||
+      return OMNI_BYTES_ROLLBACK;                                                                                    // | || [B.2.1] HDB_VRB ||
+    }                                                                                                                // | || [B.2.1] HDB_EV  ||
+  }                                                                                                                  // | || [B.2.1] HDB_EVP ||
+  for (i = 0U; i < byte_len; ++i) {                                                                                  // | || [B.2.1] HDB_WP  ||
+    if (!omni_hex_decode_lower_nibble((uint8_t)src[i * cpb], &hi)                                                    // | || [B.2.1] HDB_WH  ||
+        || !omni_hex_decode_lower_nibble((uint8_t)src[(i * cpb) + 1U], &lo)) {                                       // | || [B.2.1] HDB_WL  ||
+      return OMNI_BYTES_ROLLBACK;                                                                                    // | || [B.2.1] HDB_WRB ||
+    }                                                                                                                // | || [B.2.1] HDB_EWL ||
+    dst[i] = (uint8_t)((hi << OMNI_BYTES_HEX_NIB_SHIFT) | lo);                                                       // | || [B.2.1] HDB_WR  ||
+  }                                                                                                                  // | || [B.2.1] HDB_EWP ||
+  return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.2.1] HDB_OK  ||
+}                                                                                                                    // | || [B.2.1] END_HDB ||
 /** @brief Single-read volatile TOCTOU snapshot into dst with overlap guard & zero-tail pad. */                      // | || [B.2.1] DOC_FRZ ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status omni_freeze_span_once(                                       // | || [B.2.1] FN_FRZ1 ||
     void *dst,                                                                                                       // | || [B.2.1] FRZ_P1  ||
@@ -773,9 +1060,18 @@ OMNI_NODISCARD static inline enum omnicode_bytes_status omni_bytes_resolve_cfg( 
 /** @brief Combine two T4 byte states via meet-semilattice (-2 < -1 < 0 < +1). */                                    // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [B.3.1] RET_MET ||
 omni_bytes_t4_meet(enum omnicode_bytes_status a, enum omnicode_bytes_status b) OMNI_NOEXCEPT {                       // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_BYTES_HALT) || ((int)b <= (int)OMNI_BYTES_HALT)) {                                        // | || [B.3.1] MT_HLT  ||
+    return OMNI_BYTES_HALT;                                                                                          // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_BYTES_ROLLBACK) || ((int)b == (int)OMNI_BYTES_ROLLBACK)) {                                // | || [B.3.1] MT_RBK  ||
+    return OMNI_BYTES_ROLLBACK;                                                                                      // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_BYTES_AWAIT) || ((int)b == (int)OMNI_BYTES_AWAIT)) {                                      // | || [B.3.1] MT_AWT  ||
+    return OMNI_BYTES_AWAIT;                                                                                         // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
-/** @brief Evaluate CT byte spans: +1 match, 0 mismatch, -1 NULL pointer or len > 4096B wall. */                     // | || [B.3.1] DOC_EVL ||
+/** @brief Evaluate CT byte spans: +1 match, 0 mismatch, -1 NULL pointer or len > 65536B wall. */                    // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [B.3.1] RET_EVL ||
 omni_bytes_eval_span(const uint8_t *a, const uint8_t *b, size_t len) OMNI_NOEXCEPT {                                 // | || [B.3.1] FN_EVL  ||
   const bool bad = (a == OMNI_NULL) || (b == OMNI_NULL) || (len > (size_t)OMNI_BYTES_SPAN_ABS_MAX);                  // | || [B.3.1] EVL_BAD ||
@@ -834,11 +1130,11 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] WLL_OPN ||
     (OMNI_BYTES_EMPTY_LEN == OMNI_U_CONST(0)) && (OMNI_BYTES_SPAN_ABS_MIN == OMNI_U_CONST(1))                        // | || [A.1.1] WLL_A   ||
         && (OMNI_BYTES_COPY_ABS_MAX == OMNI_U_CONST(255))                                                            // | || [A.1.1] WLL_B   ||
-        && (OMNI_BYTES_SPAN_ABS_MAX == OMNI_U_CONST(4096))                                                           // | || [A.1.1] WLL_C   ||
+        && (OMNI_BYTES_SPAN_ABS_MAX == OMNI_U_CONST(65536))                                                          // | || [A.1.1] WLL_C   ||
         && (OMNI_BYTES_BULK_ABS_MAX == OMNI_U_CONST(1073741824))                                                     // | || [A.1.1] WLL_D   ||
         && (OMNI_BYTES_BULK_MAX_BYTES >= OMNI_BYTES_SPAN_ABS_MAX)                                                    // | || [A.1.1] WLL_E   ||
         && (OMNI_BYTES_BULK_MAX_BYTES <= OMNI_BYTES_BULK_ABS_MAX),                                                   // | || [A.1.1] WLL_F   ||
-    prelude_bytes_walls_pin, "Byte walls 0B/1B/255B/4096B/bulk 1GiB must stay pinned"                                // | || [A.1.1] WLL_MSG ||
+    prelude_bytes_walls_pin, "Byte walls 0B/1B/255B/65536B/bulk 1GiB must stay pinned"                               // | || [A.1.1] WLL_MSG ||
 );                                                                                                                 // ==| || [A.1.1] WLL_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] MOD_OPN ||
     (OMNI_BYTES_MODE_COPY == OMNI_U_CONST(1)) && (OMNI_BYTES_MODE_SLICE_EQ == OMNI_U_CONST(2))                       // | || [A.1.1] MOD_A   ||
@@ -1002,9 +1298,69 @@ omni_bytes_sec2_never_fail(void) OMNI_NOEXCEPT {                                
           && (omni_memmove_bytes(mv, mv + 2U, 4U) == OMNI_BYTES_PROCEED)                                             // | || [A.2.1] BLK_MF  ||
           && (mv[0] == 1U) && (mv[3] == 4U)                                                                          // | || [A.2.1] BLK_MFV ||
           && (omni_memmove_bytes(OMNI_NULL, mv, 4U) == OMNI_BYTES_ROLLBACK);                                         // | || [A.2.1] BLK_MNL ||
+      {                                                                                                              // | || [A.2.1] MC_OPN  ||
+        int cmp_v = 7;                                                                                               // | || [A.2.1] MC_V    ||
+        char dbuf[24];                                                                                               // | || [A.2.1] MC_DB   ||
+        uint32_t dval = 77U;                                                                                         // | || [A.2.1] MC_DV   ||
+        size_t dlen = 99U;                                                                                           // | || [A.2.1] MC_DL   ||
+        dbuf[0] = 'X';                                                                                               // | || [A.2.1] MC_CNY  ||
+        ops_a = ops_a                                                                                                // | || [A.2.1] MC_CK0  ||
+            && (omni_memset_bytes(cp, 0x5AU, 4U) == OMNI_BYTES_PROCEED)                                              // | || [A.2.1] MC_MS1  ||
+            && (cp[0] == 0x5AU) && (cp[3] == 0x5AU)                                                                  // | || [A.2.1] MC_MS1B ||
+            && (omni_memset_bytes(cp, 0U, 0U) == OMNI_BYTES_AWAIT)                                                   // | || [A.2.1] MC_MS0  ||
+            && (omni_memset_bytes(OMNI_NULL, 1U, 4U) == OMNI_BYTES_ROLLBACK)                                         // | || [A.2.1] MC_MSN  ||
+            && (omni_memcmp_bytes("ABC", "ABD", 3U, &cmp_v) == OMNI_BYTES_PROCEED) && (cmp_v == -1)                  // | || [A.2.1] MC_LT   ||
+            && (omni_memcmp_bytes("ABD", "ABC", 3U, &cmp_v) == OMNI_BYTES_PROCEED) && (cmp_v == 1)                   // | || [A.2.1] MC_GT   ||
+            && (omni_memcmp_bytes("ABC", "ABC", 3U, &cmp_v) == OMNI_BYTES_PROCEED) && (cmp_v == 0)                   // | || [A.2.1] MC_EQ   ||
+            && (omni_memcmp_bytes(OMNI_NULL, "A", 1U, &cmp_v) == OMNI_BYTES_ROLLBACK)                                // | || [A.2.1] MC_NL   ||
+            && (cmp_v == 0)                                                                                          // | || [A.2.1] MC_NLB  ||
+            && omni_is_ascii_digit('0') && omni_is_ascii_digit('9') && !omni_is_ascii_digit('a')                     // | || [A.2.1] MC_DG   ||
+            && !omni_dec_write_fixed_u32(dbuf, 2U, 100U) && (dbuf[0] == 'X')                                         // | || [A.2.1] MC_DFO  ||
+            && omni_dec_write_fixed_u32(dbuf, 4U, 42U) && omni_span_bytes_eq(dbuf, "0042", 4U)                       // | || [A.2.1] MC_DFW  ||
+            && omni_dec_parse_fixed_u32("0042", 4U, &dval) && (dval == 42U)                                          // | || [A.2.1] MC_DFP  ||
+            && !omni_dec_parse_fixed_u32("4294967296", 10U, &dval) && (dval == 42U)                                  // | || [A.2.1] MC_DPO  ||
+            && !omni_dec_parse_fixed_u32("12x4", 4U, &dval) && (dval == 42U)                                         // | || [A.2.1] MC_DPB  ||
+            && omni_dec_write_u64(dbuf, sizeof(dbuf), 0U, &dlen) && (dlen == 1U) && (dbuf[0] == '0')                 // | || [A.2.1] MC_D60  ||
+            && omni_dec_write_u64(dbuf, sizeof(dbuf), 123456U, &dlen) && (dlen == 6U)                                // | || [A.2.1] MC_D61  ||
+            && omni_span_bytes_eq(dbuf, "123456", 6U)                                                                // | || [A.2.1] MC_D62  ||
+            && !omni_dec_write_u64(dbuf, 2U, 100U, &dlen) && (dlen == 6U);                                           // | || [A.2.1] MC_D6O  ||
+      }                                                                                                              // | || [A.2.1] MC_CLS  ||
     }                                                                                                                // | || [A.2.1] BLK_CLS ||
     omni_zero_bytes(sp_buf, sizeof(sp_buf));                                                                         // | || [A.2.1] SP_ZRO  ||
-    ops_a = ops_a && (sp_buf[0] == '\0') && (sp_buf[3] == '\0');                                                     // | || [A.2.1] SP_ZCK  ||
+    ops_a = ops_a && (sp_buf[0] == '\0') && (sp_buf[3] == '\0')                                                      // | || [A.2.1] SP_ZCK  ||
+        && omni_ct_is_zero(sp_buf, sizeof(sp_buf)) && omni_ct_is_zero(OMNI_NULL, 0U)                                 // | || [A.2.1] CZ_OK   ||
+        && !omni_ct_is_zero(OMNI_NULL, 4U) && !omni_ct_is_zero(raw_a, sizeof(raw_a));                                // | || [A.2.1] CZ_BAD  ||
+    {                                                                                                                // | || [A.2.1] HX_OPN  ||
+      uint8_t nib = 0x5AU;                                                                                           // | || [A.2.1] HX_NIB  ||
+      char hx2[2] = {'?', '?'};                                                                                      // | || [A.2.1] HX_H2   ||
+      ops_a = ops_a && omni_hex_decode_nibble((uint8_t)'a', &nib) && (nib == 10U)                                    // | || [A.2.1] HX_D1   ||
+          && omni_hex_decode_nibble((uint8_t)'F', &nib) && (nib == 15U)                                              // | || [A.2.1] HX_D2   ||
+          && !omni_hex_decode_nibble((uint8_t)'g', &nib) && (nib == 15U)                                             // | || [A.2.1] HX_DB   ||
+          && omni_hex_decode_lower_nibble((uint8_t)'9', &nib) && (nib == 9U)                                         // | || [A.2.1] HX_DL   ||
+          && !omni_hex_decode_lower_nibble((uint8_t)'A', &nib) && (nib == 9U)                                        // | || [A.2.1] HX_DU   ||
+          && omni_hex_encode_byte_lower(0xA5U, hx2) && (hx2[0] == 'a') && (hx2[1] == '5')                            // | || [A.2.1] HX_EN   ||
+          && !omni_hex_encode_byte_lower(0xA5U, (char *)OMNI_NULL);                                                  // | || [A.2.1] HX_ENL  ||
+      {                                                                                                              // | || [A.2.1] HX_EX1  ||
+        const uint8_t hx_raw[2] = {0xDEU, 0xADU};                                                                    // | || [A.2.1] HX_RAW  ||
+        char hx_str[4] = {'?', '?', '?', '?'};                                                                       // | || [A.2.1] HX_STR  ||
+        uint8_t hx_out[2] = {0x11U, 0x22U};                                                                          // | || [A.2.1] HX_OUT  ||
+        ops_a = ops_a                                                                                                // | || [A.2.1] HX_B0   ||
+            && (omni_span_bytes_cmp("ab", 2U, "ac", 2U) == (int8_t)-1)                                               // | || [A.2.1] SC_LT   ||
+            && (omni_span_bytes_cmp("ab", 2U, "ab", 2U) == (int8_t)0)                                                // | || [A.2.1] SC_EQ   ||
+            && (omni_span_bytes_cmp("abc", 3U, "ab", 2U) == (int8_t)1)                                               // | || [A.2.1] SC_GT   ||
+            && omni_span_starts_with("vaultfs://a", 11U, "vaultfs://", 10U)                                          // | || [A.2.1] SW_OK   ||
+            && !omni_span_starts_with("rom://a", 7U, "vaultfs://", 10U)                                              // | || [A.2.1] SW_NO   ||
+            && omni_span_ends_with("std.tablet", 10U, ".tablet", 7U)                                                 // | || [A.2.1] EW_OK   ||
+            && !omni_span_ends_with("std.toml", 8U, ".tablet", 7U)                                                   // | || [A.2.1] EW_NO   ||
+            && (omni_hex_encode_bytes_lower(hx_raw, 2U, hx_str, 4U) == OMNI_BYTES_PROCEED)                           // | || [A.2.1] HEB_OK  ||
+            && omni_span_bytes_eq(hx_str, "dead", 4U)                                                                // | || [A.2.1] HEB_EQ  ||
+            && (omni_hex_encode_bytes_lower(hx_raw, 2U, hx_str, 3U) == OMNI_BYTES_ROLLBACK)                          // | || [A.2.1] HEB_SM  ||
+            && (omni_hex_decode_bytes_lower("dead", 4U, hx_out, 2U) == OMNI_BYTES_PROCEED)                           // | || [A.2.1] HDB_OK  ||
+            && (hx_out[0] == 0xDEU) && (hx_out[1] == 0xADU)                                                          // | || [A.2.1] HDB_EQ  ||
+            && (omni_hex_decode_bytes_lower("deAD", 4U, hx_out, 2U) == OMNI_BYTES_ROLLBACK)                          // | || [A.2.1] HDB_UP  ||
+            && (hx_out[0] == 0xDEU) && (hx_out[1] == 0xADU);                                                         // | || [A.2.1] HDB_AT  ||
+      }                                                                                                              // | || [A.2.1] HX_EX2  ||
+    }                                                                                                                // | || [A.2.1] HX_CLS  ||
     {                                                                                                                // | || [A.2.1] FRZ_OPN ||
       uint8_t fz_src[4];                                                                                             // | || [A.2.1] FZ_SRC  ||
       uint8_t fz_dst[8];                                                                                             // | || [A.2.1] FZ_DST  ||
@@ -1180,7 +1536,7 @@ omni_bytes_edge_probe(void) OMNI_NOEXCEPT {                                     
   raw_b[0] = 99U;                                                                                                    // | || [A.4.1] FLIP_B0 ||
   span_ok = span_ok                                                                                                  // | || [A.4.1] SP_C2   ||
       && (omni_bytes_eval_span(raw_a, raw_b, (size_t)OMNI_BYTES_SPAN_ABS_MIN) == OMNI_BYTES_AWAIT)                   // | || [A.4.1] SP_1DF  ||
-      && (omni_bytes_eval_span(raw_a, raw_a, OMNI_BYTES_OVER_SPAN4097) == OMNI_BYTES_ROLLBACK)                       // | || [A.4.1] SP_4097 ||
+      && (omni_bytes_eval_span(raw_a, raw_a, OMNI_BYTES_OVER_SPAN65537) == OMNI_BYTES_ROLLBACK)                      // | || [A.4.1] SP_65K  ||
       && (omni_bytes_eval_span((const uint8_t *)OMNI_NULL, raw_b, 1U) == OMNI_BYTES_ROLLBACK);                       // | || [A.4.1] SP_NUL  ||
   meet_ok = (omni_bytes_t4_meet(OMNI_BYTES_PROCEED, OMNI_BYTES_HALT) == OMNI_BYTES_HALT)                             // | || [A.4.1] M_HLT   ||
       && (omni_bytes_t4_meet(OMNI_BYTES_AWAIT, OMNI_BYTES_ROLLBACK) == OMNI_BYTES_ROLLBACK)                          // | || [A.4.1] M_RBK   ||

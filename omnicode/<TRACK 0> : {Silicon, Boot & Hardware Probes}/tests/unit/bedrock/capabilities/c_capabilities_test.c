@@ -1499,6 +1499,16 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
   if (omni_cap_set_is_coherent(&set_b)) {                                                                            // | || [B.4] INF_CK    ||
     return OMNI_CCAP_ROLLBACK;                                                                                       // | || [B.4] R_INF     ||
   }                                                                                                                  // | || [B.4] E_INF     ||
+  {                                                                                                                  // | || [B.4] TFN_BLK   ||
+    omnicode_cap_domain_table_t d_tbl;                                                                               // | || [B.4] TFN_DT    ||
+    omnicode_cap_types_source_t d_src = OMNI_CAP_TYPES_SRC_FALLBACK;                                                 // | || [B.4] TFN_DS    ||
+    if ((omni_cap_domain_table_fallback(&d_tbl, &d_src) != OMNI_CAP_TYPES_AWAIT)                                     // | || [B.4] TFN_1     ||
+        || (omni_cap_domain_table_fnv1a64(&d_tbl) == OMNI_C_CAP_ZERO64)                                              // | || [B.4] TFN_2     ||
+        || (omni_cap_set_fnv1a64(&set_a) == OMNI_C_CAP_ZERO64)                                                       // | || [B.4] TFN_3     ||
+        || (omni_cap_set_fnv1a64(&set_a) == omni_cap_set_fnv1a64(&set_os))) {                                        // | || [B.4] TFN_4     ||
+      return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_TFN     ||
+    }                                                                                                                // | || [B.4] E_TFN     ||
+  }                                                                                                                  // | || [B.4] END_TFN   ||
   omni_cap_set_clear(&set_a);                                                                                        // | || [B.4] CLR_SA    ||
   if ((set_a.compiled_mask48 != OMNI_C_CAP_ZERO64) || (set_a.probed_mask48 != OMNI_C_CAP_ZERO64)                     // | || [B.4] CLR_CK1   ||
       || (set_a.effective_mask48 != OMNI_C_CAP_ZERO64)                                                               // | || [B.4] CLR_CK2   ||
@@ -1571,6 +1581,16 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
       return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_EE      ||
     }                                                                                                                // | || [B.4] E_EE      ||
     omni_cap_envelope_clear(&e_dup);                                                                                 // | || [B.4] EE_CLR    ||
+    {                                                                                                                // | || [B.4] EFN_BLK   ||
+      omnicode_cap_envelope_table_t e_tbl;                                                                           // | || [B.4] EFN_ET    ||
+      omnicode_cap_envelope_source_t e_src = OMNI_CAP_ENVELOPE_SRC_FALLBACK;                                         // | || [B.4] EFN_ES    ||
+      if ((omni_cap_envelope_table_fallback(&e_tbl, &e_src) != OMNI_CAP_ENVELOPE_AWAIT)                              // | || [B.4] EFN_1     ||
+          || (omni_cap_envelope_table_fnv1a64(&e_tbl) == OMNI_C_CAP_ZERO64)                                          // | || [B.4] EFN_2     ||
+          || (omni_cap_envelope_fnv1a64(&e1) == OMNI_C_CAP_ZERO64)                                                   // | || [B.4] EFN_3     ||
+          || (omni_cap_envelope_fnv1a64(&e1) == omni_cap_envelope_fnv1a64(&e0))) {                                   // | || [B.4] EFN_4     ||
+        return OMNI_CCAP_ROLLBACK;                                                                                   // | || [B.4] R_EFN     ||
+      }                                                                                                              // | || [B.4] E_EFN     ||
+    }                                                                                                                // | || [B.4] END_EFN   ||
     if ((e_dup.tier_code != OMNI_C_CAP_FLAG_ZERO)                                                                    // | || [B.4] EE_CL1    ||
         || (e_dup.ram_reserve_mib != OMNI_CAP_ENV_ZERO_U16)) {                                                       // | || [B.4] EE_CL2    ||
       return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_ECL     ||
@@ -1625,6 +1645,21 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
       return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_BE      ||
     }                                                                                                                // | || [B.4] E_BE      ||
     b_dup.reserved_pad[0] = OMNI_C_CAP_FLAG_ONE;                                                                     // | || [B.4] BE_DRT    ||
+    {                                                                                                                // | || [B.4] BFN_BLK   ||
+      omnicode_cap_bus_table_t b_tbl;                                                                                // | || [B.4] BFN_BT    ||
+      omnicode_cap_bus_source_t bt_src = OMNI_CAP_BUS_SRC_FALLBACK;                                                  // | || [B.4] BFN_BS    ||
+      uint64_t f_bmax = OMNI_C_CAP_ZERO64;                                                                           // | || [B.4] BFN_F1    ||
+      uint64_t f_bmin = OMNI_C_CAP_ZERO64;                                                                           // | || [B.4] BFN_F2    ||
+      uint32_t c_bmax = OMNI_CAP_BUS_ZERO_U32;                                                                       // | || [B.4] BFN_C1    ||
+      uint32_t c_bmin = OMNI_CAP_BUS_ZERO_U32;                                                                       // | || [B.4] BFN_C2    ||
+      if ((omni_cap_bus_table_fallback(&b_tbl, &bt_src) != OMNI_CAP_BUS_AWAIT)                                       // | || [B.4] BFN_1     ||
+          || (omni_cap_bus_table_fnv1a64(&b_tbl) == OMNI_C_CAP_ZERO64)                                               // | || [B.4] BFN_2     ||
+          || !omni_cap_bus_attest(&b_max, &f_bmax, &c_bmax)                                                          // | || [B.4] BFN_3     ||
+          || !omni_cap_bus_attest(&b_min, &f_bmin, &c_bmin)                                                          // | || [B.4] BFN_4     ||
+          || (f_bmax == OMNI_C_CAP_ZERO64) || (f_bmax == f_bmin) || (c_bmax == c_bmin)) {                            // | || [B.4] BFN_5     ||
+        return OMNI_CCAP_ROLLBACK;                                                                                   // | || [B.4] R_BFN     ||
+      }                                                                                                              // | || [B.4] E_BFN     ||
+    }                                                                                                                // | || [B.4] END_BFN   ||
     if (omni_cap_bus_is_coherent(&b_dup)) {                                                                          // | || [B.4] BE_COH    ||
       return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_BCH     ||
     }                                                                                                                // | || [B.4] E_BCH     ||
@@ -1695,6 +1730,22 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
       return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_PE      ||
     }                                                                                                                // | || [B.4] E_PE      ||
     body_b.reserved_pad[0] = OMNI_C_CAP_FLAG_ONE;                                                                    // | || [B.4] PE_DRT    ||
+    {                                                                                                                // | || [B.4] PFN_BLK   ||
+      omnicode_cap_probe_table_t p_tbl;                                                                              // | || [B.4] PFN_PT    ||
+      omnicode_cap_probe_source_t pt_src = OMNI_CAP_PROBE_SRC_FALLBACK;                                              // | || [B.4] PFN_PS    ||
+      uint64_t f_ba = OMNI_C_CAP_ZERO64;                                                                             // | || [B.4] PFN_FA    ||
+      uint32_t c_ba = (uint32_t)0U;                                                                                  // | || [B.4] PFN_CA    ||
+      uint64_t h_acc = omni_fnv1a64_init();                                                                          // | || [B.4] PFN_HA    ||
+      uint8_t le8[OMNI_CAP_HANDOFF_EXPORT_BYTES];                                                                    // | || [B.4] PFN_L8    ||
+      if ((omni_cap_probe_table_fallback(&p_tbl, &pt_src) != OMNI_CAP_PROBE_AWAIT)                                   // | || [B.4] PFN_1     ||
+          || (omni_cap_probe_table_fnv1a64(&p_tbl) == OMNI_C_CAP_ZERO64)                                             // | || [B.4] PFN_2     ||
+          || !omni_cap_probe_body_attest(&body_a, &f_ba, &c_ba) || (f_ba == OMNI_C_CAP_ZERO64)                       // | || [B.4] PFN_3     ||
+          || (omni_cap_probe_export_handoff_le8(&body_a, le8, &h_acc) != OMNI_CAP_PROBE_PROCEED)                     // | || [B.4] PFN_4     ||
+          || (omni_load_le64_unaligned(le8) != OMNI_CAP_PROBE_INSPIRON_MASK48)                                       // | || [B.4] PFN_5     ||
+          || (h_acc == omni_fnv1a64_init())) {                                                                       // | || [B.4] PFN_6     ||
+        return OMNI_CCAP_ROLLBACK;                                                                                   // | || [B.4] R_PFN     ||
+      }                                                                                                              // | || [B.4] E_PFN     ||
+    }                                                                                                                // | || [B.4] END_PFN   ||
     if (omni_cap_probe_body_is_coherent(&body_b)) {                                                                  // | || [B.4] PE_COH    ||
       return OMNI_CCAP_ROLLBACK;                                                                                     // | || [B.4] R_PCH     ||
     }                                                                                                                // | || [B.4] E_PCH     ||
@@ -1749,6 +1800,11 @@ c_cap_sec4_emergence(void) OMNI_NOEXCEPT {                                      
                 &hnom, OMNI_CAPABILITIES_SRC_CONFIG_DATA, &h_out, &h_src, &h_crd)                                    // | || [B.4] HB_CF2    ||
             != OMNI_CAPABILITIES_HUB_AWAIT)                                                                          // | || [B.4] HB_CF3    ||
         || (h_src != OMNI_CAPABILITIES_SRC_CONFIG_DATA)                                                              // | || [B.4] HB_CF4    ||
+        || (omni_capabilities_execute_from(                                                                          // | || [B.4] HB_C1A    ||
+                &hnom, OMNI_CAPABILITIES_SRC_CONFIG, &h_out, &h_src, &h_crd)                                         // | || [B.4] HB_C1B    ||
+            != OMNI_CAPABILITIES_HUB_AWAIT)                                                                          // | || [B.4] HB_C1C    ||
+        || (h_src != OMNI_CAPABILITIES_SRC_CONFIG)                                                                   // | || [B.4] HB_C1D1   ||
+        || (h_crd.source != (uint8_t)OMNI_CAPABILITIES_SRC_CONFIG)                                                   // | || [B.4] HB_C1D2   ||
         || (omni_capabilities_execute_from(                                                                          // | || [B.4] HB_FL1    ||
                 (const omnicode_capabilities_cfg_t *)OMNI_NULL,                                                      // | || [B.4] HB_FL2    ||
                 OMNI_CAPABILITIES_SRC_DATA, &h_out, &h_src, &h_crd)                                                  // | || [B.4] HB_FL3    ||

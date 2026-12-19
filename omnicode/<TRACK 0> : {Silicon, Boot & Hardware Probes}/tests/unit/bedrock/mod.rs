@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -71,20 +71,26 @@ use omnicode_track0::{                                                          
 };                                                                                                                   // | || [O.2] USE_HBE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Canonical 36 Separated Track 0 Header Relpaths | Z=0 BOUNDS ]------------------------------------------+ || [O.3] Z=0 BOX   ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 36] = [                                                                       // | || [O.3] HDR_DEF   ||
+// || +---[ O.3: Canonical 55 Separated Track 0 Header Relpaths | Z=0 BOUNDS ]------------------------------------------+ || [O.3] Z=0 BOX   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 55] = [                                                                       // | || [O.3] HDR_DEF   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.3] HDR_0A    ||
     "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.3] HDR_0B    ||
     "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.3] HDR_0C    ||
     "chassis/target.h", "chassis/view.h", "chassis/cells.h", "chassis/probe.h",                                      // | || [O.3] HDR_1A    ||
     "chassis/chassis.h",                                                                                             // | || [O.3] HDR_1B    ||
     "bedrock.h",                                                                                                     // | || [O.3] HDR_1     ||
-    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan/identity.h", "scan/scan.h",                                // | || [O.3] HDR_2B    ||
-    "trit/types.h", "trit/codec.h", "trit/arith.h", "trit/trit.h",                                                   // | || [O.3] HDR_2C    ||
+    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan/identity.h",                                               // | || [O.3] HDR_2B    ||
+    "scan/path.h", "scan/scan.h",                                                                                    // | || [O.3] HDR_2B2   ||
+    "trit/types.h", "trit/codec.h", "trit/arith.h", "trit/cube.h", "trit/trit.h",                                    // | || [O.3] HDR_2C    ||
+    "integrity/fnv.h", "integrity/crc.h", "integrity/seal.h", "integrity/integrity.h",                               // | || [O.3] HDR_2D    ||
+    "time/ticks.h", "time/calendar.h", "time/pacer.h", "time/time.h",                                                // | || [O.3] HDR_2E    ||
+    "std/arena.h", "std/ring_bitset.h", "std/algo_fmt.h", "std/std.h",                                               // | || [O.3] HDR_2F    ||
     "sentinels/codes.h", "sentinels/dispatch.h", "sentinels/table.h",                                                // | || [O.3] HDR_2A    ||
     "sentinels/sentinels.h",                                                                                         // | || [O.3] HDR_2     ||
     "registers/types.h", "registers/bank.h", "registers/table.h",                                                    // | || [O.3] HDR_3L    ||
     "registers/registers.h",                                                                                         // | || [O.3] HDR_3     ||
+    "capabilities/types.h", "capabilities/envelope.h", "capabilities/bus.h",                                         // | || [O.3] HDR_4A1   ||
+    "capabilities/probe.h", "capabilities/capabilities.h",                                                           // | || [O.3] HDR_4A2   ||
     "readers/sentinels.h", "readers/registers.h", "readers/tablet.h", "readers/readers.h",                           // | || [O.3] HDR_5     ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -114,7 +120,7 @@ const BEDROCK_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock";      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Pure Child Bench & Header Inventory Helper | Z=0 COGS ]---------------------------------------+ || [B.1] Z=0 BOX   ||
-const UNIT_SUBBENCH_COUNT: usize = 5;                                                                                // | || [B.1] SUB_CNT   ||
+const UNIT_SUBBENCH_COUNT: usize = 6;                                                                                // | || [B.1] SUB_CNT   ||
 const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }                                         // | || [B.1] FN_HCNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
@@ -141,8 +147,8 @@ const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Subbench & Header Count Pins | Z=0 PINS ]-------------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(UNIT_SUBBENCH_COUNT == 5);                                                                     // | || [A.1] PIN_SB5   ||
-const _: () = assert!(expected_header_count() == 36);                                                                // | || [A.1] PIN_HD29  ||
+const _: () = assert!(UNIT_SUBBENCH_COUNT == 6);                                                                     // | || [A.1] PIN_SB6   ||
+const _: () = assert!(expected_header_count() == 55);                                                                // | || [A.1] PIN_HD55  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Unit Bedrock Umbrella Self-Audit Probe | Z=0 AUDIT ]---------------------------------------------------+ || [A.2] Z=0 BOX   ||

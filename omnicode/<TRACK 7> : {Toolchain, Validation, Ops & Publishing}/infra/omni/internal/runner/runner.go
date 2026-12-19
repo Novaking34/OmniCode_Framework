@@ -1,72 +1,89 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | TRACK 7 AUTONOMIC CONDUCTOR RUNNER (Option A 143+1 LF = 144 B Go)     | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 7 Autonomic Conductor Runner     | [Z:+1] METADATA || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | TRACK 7 CACHED CMAKE/NINJA, CARGO, GO & OMNICHECK GATE ORCHESTRATOR (GO 1.26) ]=============+ || [Z:+1] IDENTITY ||
-// ||                                                                                                                     ||                 ||
-// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
-// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/runner/runner.go       | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
-// || | @id            omnicode.track7.infra.omni.runner                                                                | ||                 ||
-// || | @group         track7.infra.omni                                                                                | ||                 ||
-// || | @layer         Track 7 Layer 3 - Toolchain Autonomic Nervous System Conductor                                   | ||                 ||
-// || | @archetype     operational | zero_dep_go_package                                                                | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
-// || | @version       0.1.3-dev                                                                                        | ||                 ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
-// || | @interface_rev Rev 5                                                                                            | ||                 ||
-// || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
-// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
-// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
+// || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, chassis, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+// || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
+// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 0-dep Go guarantees.    | || [M.0] ITEM_4    ||
+// || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/runner/runner.go       | || [M.1] FILE      ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
+// || | @id            omnicode.track7.infra.omni.runner                                                                | || [M.2] ID        ||
+// || | @group         track7.infra.omni                                                                                | || [M.2] GROUP     ||
+// || | @layer         Track 7 Layer 3 - Toolchain Autonomic Nervous System Conductor                                   | || [M.2] LAYER     ||
+// || | @archetype     operational | zero_dep_go_package                                                                | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> <conductor> [ go_runner_core ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-19                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                          | ||                 ||
-// || | @role          Dispatch Status, Alias, Cached CMake/Ninja, Cargo, Go, Format, Seal & Track Gate Commands        | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                           | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | ||                 ||
-// || | @scale         O(P + N) over command pipeline steps and discovered Track files                                  | ||                 ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                          | || [M.4] SYSTEM    ||
+// || | @role          Dispatch Status, Alias, Elastic CMake/Ninja, Cargo, Go, Analyze, Format, Seal & Gate Commands    | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
+// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | || [M.5] PROFILE   ||
+// || | @scale         O(P + N) over command pipeline steps and discovered Track files                                  | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
-// || | @tags          domain:toolchain lang:go pkg:runner ninja:cached cgo:false zero_deps:true                        | || [EXT] CUSTOM    ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: workspace + presets | out: cmd/omni + tests/unit                                             | ||                 ||
-// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | ||                 ||
-// || |                2. Injects `CARGO_TARGET_DIR=<wsRoot>/target` and `CGO_ENABLED=0` cleanly into subprocesses.     | ||                 ||
-// || |                3. Reconfigures CMake only on missing cache, `--reconfigure`, or colon-bearing `CMAKE_HOME`.     | ||                 ||
+// || | @tags          domain:toolchain lang:go pkg:runner ninja:cached ram_elastic:true cgo:false zero_deps:true       | || [EXT] CUSTOM    ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
+// || | @seams         in: workspace + presets + concurrency | out: cmd/omni + tests/unit                               | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | || [M.6] INVAR 1   ||
+// || |                2. Injects `CARGO_TARGET_DIR=<wsRoot>/target` and RAM-elastic `--parallel`/`-j` caps cleanly.    | || [M.6] INVAR 2   ||
+// || |                3. Reconfigures CMake only on missing cache, `--reconfigure`, or colon-bearing `CMAKE_HOME`.     | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// ||                                                                                                                     ||                 ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
 // ||   : @scripture_kjv Proverbs 25:13                                                                                 : || [KJV 0] ANCHOR  ||
-// ||   :   "As the cold of snow in the time of harvest, so is a faithful messenger to them that send him: for he       : ||                 ||
-// ||   :   refresheth the soul of his masters." [C70.116[00-++]]                                                       : ||                 ||
+// ||   :   "As the cold of snow in the time of harvest, so is a faithful messenger to them that send him: for he       : || [KJV 0] TXT     ||
+// ||   :   refresheth the soul of his masters." [C70.116[00-++]]                                                       : || [KJV 0] TXT+    ||
 // ||   : @scripture_web Proverbs 13:17                                                                                 : || [WEB +1] LIGHT  ||
-// ||   :   "A wicked messenger falls into trouble, but a trustworthy envoy gains healing." [C68.240[++++-]]            : ||                 ||
-// ||   :   Coordinates: [C70.116[00-++]] (Proverbs 25:13) | [C68.240[++++-]] (Proverbs 13:17) dual-witness anchor      : ||                 ||
-// ||   : @principle     A faithful runner dispatches exact cached steps with zero path drift or stale rebuilds.        : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:8e64de41ade9a3117e7b4372:5edb2459e792958755e8ef457d0ebb1c94d21338ce6aedb4      : || [SEAL] ALGO-02  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
+// ||   :   "A wicked messenger falls into trouble, but a trustworthy envoy gains healing." [C68.240[++++-]]            : || [WEB +1] TXT    ||
+// ||   :   Coordinates: [C70.116[00-++]] (Proverbs 25:13) | [C68.240[++++-]] (Proverbs 13:17) dual-witness anchor      : || [M.7] ANCHOR    ||
+// ||   : @principle     A faithful runner dispatches exact cached steps with zero path drift or stale rebuilds.        : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:86c3c8118f22efe3b4f8932b:4120dda25e13d9b1191ebcfe9161f476668891220f11dc97      : || [SEAL] ALGO-02  ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
-// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
-// ||   :   For Everyday Builders: Turns multi-line CMake, Cargo, Go, format, seal, and audit commands into short,      : || [M.8] HUMAN     ||
-// ||   :     predictable invocations (`omni status`, `omni build t0`, `omni gate t0`, `omni gate t7`).                 : ||                 ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+// ||   :   For Everyday Builders: Turns multi-line CMake, Cargo, Go, analyze, format, seal, and audit commands into    : || [M.8] HUMAN     ||
+// ||   :     short, predictable invocations (`omni status`, `omni build t0`, `omni analyze t0`, `omni gate t0`).       : || [M.8] HUMAN+    ||
 // ||   :   For Systems Programmers & Architects: Serves as the CPI-SI autonomic nerve across Track 0 and 7,            : || [M.8] ENGINE    ||
-// ||   :     eliminating Track 0 Ninja 62/62 rebuild loops via colon-free aliases and enforcing T4 fail-closed gates.  : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   :     eliminating Track 0 Ninja 62/62 rebuild loops via colon-free aliases and RAM-elastic baton staging.       : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=go_metadata | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true     : || [M.9] CONTRACT  ||
+// ||   : Identity, 0-dep Go boundary & ALGO-02 witness locked; yielding Static Hemisphere X to Block 2 Opening.        : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | IMPORTS, PINS & COMMAND TYPES | [Z:+1] THRESHOLD   || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Package/Imports | O.2 Status Constants | O.3 Pins | O.4 Corridor | O.5 Opts | O.6 Gate        || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | IMPORTS, PINS & COMMAND TYPES    | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Imports | O.2 Status | O.3 Pins | O.4 Corridor | O.5 Types | O.6 Gate           || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ O.1: Package Identity & Pure Go Stdlib Imports | Z=0 THRESHOLD ]--------------------------------------------+ || [O.1] IMPORTS   ||
-// Package runner executes cached Track build, test, format, seal, and gate workflows cleanly.                       // | || [O.1] DOC_PKG   ||
+// || +---[ O.0: Opening Index & Core Runner Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  go_pkg : Core `package runner` file parsing flags, caching CMake & dispatching Track 0/7 gates.      | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [REQ] Package & Imports  : Pure Go 1.26 stdlib + internal `presets` & `workspace` packages only.     | || [O.0] ITEM_1    ||
+// || | - [O.2]    [REQ] Status & Exits     : Quad-state `StatusCode` (-2..-1..0..+1) & POSIX exit constants (0/1/2).   | || [O.0] ITEM_2    ||
+// || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5 & bit/trit ladder constants matching sibling Go files.    | || [O.0] ITEM_3    ||
+// || | - [O.4]    Elastic Corridor         : MIN=16 / IDEAL=64 / MAX=256 bounds for Block 4 triad verification.        | || [O.0] ITEM_4    ||
+// || | - [O.5..6] Types, Model & Gate      : `Options` (incl. `Jobs`), `Context`, dual model & `@intake_posture` gate. | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Package Identity & Pure Go Stdlib Imports | Z=0 THRESHOLD ]--------------------------------------------+ || [REQ] O.1 IMPORT||
+// || | DOC: WHAT - Declares `package runner` with pure Go stdlib I/O, exec, strconv & internal preset/workspace pkgs.  | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Preserves zero-external-dependency & `CGO_ENABLED=0` static binary guarantees across all commands.  | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Imports only Go standard library packages and sibling internal packages from `infra/omni`.          | || [O.1] DOC_HOW   ||
+// Package runner executes cached Track build, test, analyze, format, seal & gate flows.                             // | || [O.1] DOC_PKG   ||
 package runner                                                                                                       // | || [O.1] PKG_DECL  ||
-                                                                                                                     // | || [O.1] SPACER    ||
 import (                                                                                                             // | || [O.1] IMP_OPEN  ||
     "bytes"                                                                                                          // | || [O.1] STD_BYT   ||
     "errors"                                                                                                         // | || [O.1] STD_ERR   ||
@@ -77,17 +94,18 @@ import (                                                                        
     "os/exec"                                                                                                        // | || [O.1] STD_EXEC  ||
     "path/filepath"                                                                                                  // | || [O.1] STD_PATH  ||
     "sort"                                                                                                           // | || [O.1] STD_SORT  ||
+    "strconv"                                                                                                        // | || [O.1] STD_SCV   ||
     "strings"                                                                                                        // | || [O.1] STD_STR   ||
-                                                                                                                     // | || [O.1] SP_IMP    ||
     "omnicode/track7/infra/omni/internal/presets"                                                                    // | || [O.1] INT_PRE   ||
     "omnicode/track7/infra/omni/internal/workspace"                                                                  // | || [O.1] INT_WS    ||
 )                                                                                                                    // | || [O.1] IMP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Quad-State Status Sentinels & CLI Exit Constants | Z=0 SENTINELS ]-------------------------------------+ || [O.2] CONSTS    ||
+// || | DOC: WHAT - Locks quad-state T4 `StatusCode`, POSIX exit constants (0/1/2) & `ErrUnknownCommand`.               | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Unifies CLI error routing and Block 4 DAR verdicts across `runner.go`, `commands_ext.go` & pools.   | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Declares typed int8 status sentinels, integer exit codes & exported sentinel error value.           | || [O.2] DOC_HOW   ||
 // StatusCode captures Block 4 DAR verdicts prior to runner command dispatch.                                        // | || [O.2] DOC_SC    ||
 type StatusCode int8                                                                                                 // | || [O.2] TYPE_SC   ||
-                                                                                                                     // | || [O.2] SP_2A     ||
 const (                                                                                                              // | || [O.2] CONST_B   ||
     StatusHalt     StatusCode = -2                                                                                   // | || [O.2] HALT      ||
     StatusRollback StatusCode = -1                                                                                   // | || [O.2] ROLLBACK  ||
@@ -97,11 +115,12 @@ const (                                                                         
     ExitRollback   int        = 1                                                                                    // | || [O.2] EX_RBK    ||
     ExitUsage      int        = 2                                                                                    // | || [O.2] EX_USE    ||
 )                                                                                                                    // | || [O.2] CONST_E   ||
-                                                                                                                     // | || [O.2] SP_2B     ||
 var ErrUnknownCommand = errors.New("unknown omni subcommand")                                                        // | || [O.2] ERR_CMD   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Option A Geometry & ABI Revision Pins | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Pins Rev 5 ABI revision and 16..64-bit <=> 8..32-trit width ladder constants.                       | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives Block 4 `VerifyRunnerCalipers()` exact compile-time anchors for drift detection.              | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Declares exported uint32 constants matching sibling `commands_ext.go` & `concurrency.go` pins.      | || [O.3] DOC_HOW   ||
 const (                                                                                                              // | || [O.3] PINS_B    ||
     RunnerInterfaceRev uint32 = 5                                                                                    // | || [O.3] REV5      ||
     RunnerWordMinBits  uint32 = 16                                                                                   // | || [O.3] BITS_MIN  ||
@@ -109,18 +128,22 @@ const (                                                                         
     RunnerTritMinLanes uint32 = 8                                                                                    // | || [O.3] TRIT_MIN  ||
     RunnerTritMaxLanes uint32 = 32                                                                                   // | || [O.3] TRIT_MAX  ||
 )                                                                                                                    // | || [O.3] PINS_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Elastic Fallback Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]-----------------------------------------+ || [O.4] ENVELOPE  ||
+// || | DOC: WHAT - Declares MIN=16, IDEAL=64, MAX=256 & buffer capacity corridor constants for Block 4 triad checks.   | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps runner audit corridor bounds uniform across every Track 7 `infra/omni` package file.          | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - Sets immutable corridor pins read directly by Block 4 `RunnerBoundsProbe()` & `RunnerTriadGate()`.  | || [O.4] DOC_HOW   ||
 const (                                                                                                              // | || [O.4] ENV_B     ||
     RunnerFallbackMinCap uint32 = 16                                                                                 // | || [O.4] MIN=16    ||
     RunnerIdealCap       uint32 = 64                                                                                 // | || [O.4] IDEAL=64  ||
     RunnerMaxCap         uint32 = 256                                                                                // | || [O.4] MAX=256   ||
     RunnerBufferCap      uint32 = 64                                                                                 // | || [O.4] BUF=64    ||
 )                                                                                                                    // | || [O.4] ENV_E     ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.5: Parsed Options, Context & Invocation Record | Z=0 TYPES ]----------------------------------------------+ || [O.5] TYPES     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// || +---[ O.5: Parsed Options, Context & Dual-Audience Projection | Z=0 TYPES ]---------------------------------------+ || [O.5] TYPES     ||
+// || | DOC: WHAT - Defines CLI `Options` (including RAM-capped `Jobs`) and discovered runtime `Context` struct.        | || [O.5] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps CLI flag state and discovered workspace handles strictly typed ahead of Block 3 dispatch.     | || [O.5] DOC_WHY   ||
+// || | DOC: HOW  - Exports `Options` and `Context` structs populated by `ParseArgs()` and `openContext()`.             | || [O.5] DOC_HOW   ||
 // Options configures CLI execution flags parsed across `omni` invocations.                                          // | || [O.5] DOC_OPT   ||
 type Options struct {                                                                                                // | || [O.5] TYPE_OPT  ||
     Command     string                                                                                               // | || [O.5] OPT_CMD   ||
@@ -129,6 +152,7 @@ type Options struct {                                                           
     Preset      string                                                                                               // | || [O.5] OPT_PRE   ||
     Label       string                                                                                               // | || [O.5] OPT_LBL   ||
     StartDir    string                                                                                               // | || [O.5] OPT_DIR   ||
+    Jobs        int                                                                                                  // | || [O.5] OPT_JOBS  ||
     DryRun      bool                                                                                                 // | || [O.5] OPT_DRY   ||
     Verbose     bool                                                                                                 // | || [O.5] OPT_VRB   ||
     Reconfigure bool                                                                                                 // | || [O.5] OPT_REC   ||
@@ -136,7 +160,6 @@ type Options struct {                                                           
     Release     bool                                                                                                 // | || [O.5] OPT_REL   ||
     NoTools     bool                                                                                                 // | || [O.5] OPT_NOTL  ||
 }                                                                                                                    // | || [O.5] OPT_END   ||
-                                                                                                                     // | || [O.5] SP_5A     ||
 // Context bundles discovered workspace state, manifest, stdout/stderr, and CLI options.                             // | || [O.5] DOC_CTX   ||
 type Context struct {                                                                                                // | || [O.5] TYPE_CTX  ||
     Root     string                                                                                                  // | || [O.5] CTX_ROOT  ||
@@ -146,32 +169,32 @@ type Context struct {                                                           
     Out      io.Writer                                                                                               // | || [O.5] CTX_OUT   ||
     ErrOut   io.Writer                                                                                               // | || [O.5] CTX_ERR   ||
 }                                                                                                                    // | || [O.5] CTX_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.5] END       ||
 // ||   + - [ O.5b: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
-// ||   : For Everyday Builders: Sets pure stdlib imports, constants, and data structs upfront before code runs.        : || [O.5] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Isolates Static Hemisphere X contracts ahead of Block 3 logic.          : || [O.5] ENGINE    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
+// ||   : For Everyday Builders: Sets pure stdlib imports, exit codes, and CLI flags upfront before any tool runs.      : || [O.5] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Isolates Static Hemisphere X contracts ahead of Block 3 orchestration.  : || [O.5] ENGINE    ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
-// ||   : @intake_posture archetype=go_opening | wx_safe=true | zero_deps=true | cgo=false                              : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144                                          : || [O.6] POSTURE+  ||
+// ||   : @intake_posture class=go_pkg | archetype=operational | wx_safe=true | zero_deps=true | cgo=false              : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                           : || [O.6] POSTURE+  ||
 // ||   : Equilibrium Confirmed: All runner option flags, exit codes, and pure stdlib imports locked at t = 0.          : || [O.6] READY     ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Subcommand Engine & Cache Controller | [Z:+1] BODY         || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Subcommand Engine & Cache Controller     | [Z:+1] BODY     || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Org | [B.1] Args & Context | [B.2] Cache & Exec | [B.3] Commands | [B.4] WHY & Contract         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Org Chart & Structural Flow (B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   Args & Context : `ParseArgs()`, `openContext()`, `resolveTargets()`, usage help printer.     | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Cache & Exec   : `NeedsCMakeConfigure()`, `runCMakeBuild()`, `runCmd()`, Cargo & Go helpers. | || [B.0] ITEM_2    ||
-// || | - [B.3] <Triangle> Subcommands    : `cmdStatus`, `cmdAlias`, `cmdBuild`, `cmdTest`, `cmdLint`, `cmdFmt`, `Gate`.| || [B.0] ITEM_3    ||
+// || +---[ B.0: Internal Org Chart & Structural Flow (class=go_pkg | B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]-----------+ || [B.0] ORG CHART ||
+// || | - [B.1] [Square]   Args & Context : `ParseArgs()` (incl. `-j`/`--jobs`), `openContext()`, `resolveTargets()`.   | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> Cache & Exec   : `NeedsCMakeConfigure()`, elastic `runCMakeBuild()`, `runCmd()` helpers.     | || [B.0] ITEM_2    ||
+// || | - [B.3] <Triangle> Subcommands    : `cmdStatus` (headroom), `cmdAlias`, `build`, `test`, `lint`, `fmt`, `gate`. | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   WHY & Contract : Zero-rebuild cache discipline & `@body_contract` yielding cleanly to Audit. | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Argument Parsing, Help Text & Context Resolution | Z=0 PARSE ]--------------------------------+ || [B.1] ARGS      ||
+// || | DOC: WHAT - Prints usage help, parses POSIX CLI flags (incl. `-j`/`--jobs`) & discovers workspace/presets.      | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Rejects malformed flags or non-positive job counts before touching any filesystem or build tool.    | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Scans `args` deterministically in `ParseArgs()` and resolves Track dirs + manifest in `openContext`.| || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Help Printer, Positive-Job Validator & POSIX Argument Parser ]------------------------------------- | || [B.1.1] PARSE   ||
 func writeHelp(out io.Writer) {                                                                                      // | || [B.1] FN_HLP    ||
     _, _ = fmt.Fprintln(out, "omni -- Track 7 Autonomic Toolchain Conductor (0-dep Go 1.26)")                        // | || [B.1] HLP_1     ||
     _, _ = fmt.Fprintln(out, "Usage: omni [flags] <command> [target]")                                               // | || [B.1] HLP_2     ||
@@ -191,10 +214,18 @@ func writeHelp(out io.Writer) {                                                 
     _, _ = fmt.Fprintln(out, "  ctest [label]         Build & run Track 0 CTest (optional label)")                   // | || [B.1] HLP_13C   ||
     _, _ = fmt.Fprintln(out, "  cmake [audit|gcc|clang|release] Audit CMake House or run preset")                    // | || [B.1] HLP_13D   ||
     _, _ = fmt.Fprintln(out, "  bios [audit|sync]     Audit CPI-SI BIOS or sync ![.agents] mirror")                  // | || [B.1] HLP_13E   ||
+    _, _ = fmt.Fprintln(out, "  analyze [t0]          Run baton-staged gcc -fanalyzer + clang-tidy")                 // | || [B.1] HLP_13F   ||
     _, _ = fmt.Fprintln(out, "  gate [t0|t7|all]      Run full build+test+lint+track+fmt+seal")                      // | || [B.1] HLP_14    ||
     _, _ = fmt.Fprintln(out, "Flags: --dry-run --release -v --preset <n> --reconfigure --write")                     // | || [B.1] HLP_15    ||
-    _, _ = fmt.Fprintln(out, "       --no-tools -L|--label <label>")                                                 // | || [B.1] HLP_16    ||
+    _, _ = fmt.Fprintln(out, "       --no-tools -L|--label <label> -j|--jobs <n>")                                   // | || [B.1] HLP_16    ||
 }                                                                                                                    // | || [B.1] HLP_END   ||
+func parsePositiveJobs(raw string) (int, error) {                                                                    // | || [B.1] FN_PJ     ||
+    v, err := strconv.Atoi(strings.TrimSpace(raw))                                                                   // | || [B.1] PJ_ATOI   ||
+    if err != nil || v < 1 {                                                                                         // | || [B.1] PJ_CHK    ||
+        return 0, fmt.Errorf("--jobs requires an integer >= 1, got %q", raw)                                         // | || [B.1] PJ_ERR    ||
+    }                                                                                                                // | || [B.1] PJ_END    ||
+    return v, nil                                                                                                    // | || [B.1] PJ_OK     ||
+}                                                                                                                    // | || [B.1] END_PJ    ||
                                                                                                                      // | || [B.1] SP_B1A    ||
 // ParseArgs validates POSIX flags and subcommand arguments deterministically.                                       // | || [B.1] DOC_PA    ||
 func ParseArgs(args []string) (Options, error) {                                                                     // | || [B.1] FN_PA     ||
@@ -227,6 +258,16 @@ func ParseArgs(args []string) (Options, error) {                                
             }                                                                                                        // | || [B.1] END_LV    ||
             i++                                                                                                      // | || [B.1] INC_LBL   ||
             opts.Label = args[i]                                                                                     // | || [B.1] SET_LBL   ||
+        case "-j", "--jobs":                                                                                         // | || [B.1] FL_JOBS   ||
+            if i+1 >= len(args) {                                                                                    // | || [B.1] CHK_JV    ||
+                return opts, errors.New("--jobs requires a value")                                                   // | || [B.1] ERR_JV    ||
+            }                                                                                                        // | || [B.1] END_JV    ||
+            i++                                                                                                      // | || [B.1] INC_JB    ||
+            jVal, jErr := parsePositiveJobs(args[i])                                                                 // | || [B.1] PRS_JB    ||
+            if jErr != nil {                                                                                         // | || [B.1] CHK_JE    ||
+                return opts, jErr                                                                                    // | || [B.1] RET_JE    ||
+            }                                                                                                        // | || [B.1] END_JE    ||
+            opts.Jobs = jVal                                                                                         // | || [B.1] SET_JB    ||
         case "--preset":                                                                                             // | || [B.1] FL_PRE    ||
             if i+1 >= len(args) {                                                                                    // | || [B.1] CHK_PV    ||
                 return opts, errors.New("--preset requires a value")                                                 // | || [B.1] ERR_PV    ||
@@ -242,6 +283,14 @@ func ParseArgs(args []string) (Options, error) {                                
                 opts.Label = strings.TrimPrefix(a, "--label=")                                                       // | || [B.1] SET_EQL   ||
                 continue                                                                                             // | || [B.1] CONT_EQL  ||
             }                                                                                                        // | || [B.1] END_EQL   ||
+            if strings.HasPrefix(a, "--jobs=") {                                                                     // | || [B.1] EQ_JOB    ||
+                jVal, jErr := parsePositiveJobs(strings.TrimPrefix(a, "--jobs="))                                    // | || [B.1] PRS_EQJ   ||
+                if jErr != nil {                                                                                     // | || [B.1] CHK_EQJ   ||
+                    return opts, jErr                                                                                // | || [B.1] RET_EQJ   ||
+                }                                                                                                    // | || [B.1] END_EQJE  ||
+                opts.Jobs = jVal                                                                                     // | || [B.1] SET_EQJ   ||
+                continue                                                                                             // | || [B.1] CONT_EQJ  ||
+            }                                                                                                        // | || [B.1] END_EQJ   ||
             if strings.HasPrefix(a, "-") {                                                                           // | || [B.1] UNK_FLG   ||
                 return opts, fmt.Errorf("unknown flag: %s", a)                                                       // | || [B.1] ERR_FLG   ||
             }                                                                                                        // | || [B.1] END_UNK   ||
@@ -300,9 +349,12 @@ func resolveTargets(target string) ([]string, error) {                          
         return nil, fmt.Errorf("unknown track target %q (expected t0, t7, or all)", target)                          // | || [B.1] ERR_RTGT  ||
     }                                                                                                                // | || [B.1] END_SWRT  ||
 }                                                                                                                    // | || [B.1] RTGT_END  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.2: <Triangle> Subprocess Execution, Cache Inspection & CMake Wrapper | Z=0 CACHE ]------------------------+ || [B.2] CACHE_EX  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// || +---[ B.2: <Triangle> Subprocess Execution, Cache Inspection & Elastic CMake Build | Z=0 CACHE ]------------------+ || [B.2] CACHE_EX  ||
+// || | DOC: WHAT - Checks CMakeCache warmth, manages colon-free aliases & runs RAM-bounded CMake/Ninja builds.         | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps incremental Ninja builds warm and caps `--parallel` safely above the 3072 MiB host reserve.   | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Parses `CMAKE_HOME_DIRECTORY` + `CMAKE_BUILD_TYPE` and injects `CARGO_TARGET_DIR` into subprocesses.| || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: CMakeCache Warmth Inspector, Alias Guard & Elastic CMake Runner ]---------------------------------- | || [B.2.1] CACHE   ||
 func parseCacheKey(cacheText, keyPrefix string) string {                                                             // | || [B.2] FN_PCKEY  ||
     for _, line := range strings.Split(cacheText, "\n") {                                                            // | || [B.2] LP_CL     ||
         line = strings.TrimRight(line, "\r")                                                                         // | || [B.2] TRM_CR    ||
@@ -445,11 +497,16 @@ func (c *Context) runCMakeBuild(ts presets.TrackSpec, td workspace.TrackDir) err
             return err                                                                                               // | || [B.2] RET_CFGE  ||
         }                                                                                                            // | || [B.2] END_CFG   ||
     }                                                                                                                // | || [B.2] END_NCC   ||
-    return c.runCmd(c.Root, nil, "cmake", "--build", buildDir)                                                       // | || [B.2] RUN_BLD   ||
+    h := ProbeHostHeadroom(c.Opts.Jobs)                                                                              // | || [B.2] PRB_H     ||
+    return c.runCmd(c.Root, nil, "cmake", "--build", buildDir,                                                       // | || [B.2] RUN_BLD   ||
+        "--parallel", strconv.Itoa(h.BuildJobs))                                                                     // | || [B.2] RUN_BLD2  ||
 }                                                                                                                    // | || [B.2] CMB_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: <Triangle> Subcommand Implementations (Status, Alias, Build, Test, Fmt, Seal, Gate) | Z=0 COMMANDS ]---+ || [B.3] COMMANDS  ||
+// || | DOC: WHAT - Implements `status`, `alias`, `env`, `build`, `test`, `lint`, `fmt`, `seal`, `track` & `gate`.      | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Centralizes Track 0 and Track 7 lifecycle gates under one deterministic, RAM-aware Go conductor.    | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Dispatches cached CMake/CTest (`-j`), Cargo, Go `-race`, Clippy & `omnicheck` cleanly per track.    | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Status/Headroom, Alias, Build, Test, Lint, Format, Seal & Gate Handlers ]-------------------------- | || [B.3.1] CMDS    ||
 func (c *Context) cmdStatus() error {                                                                                // | || [B.3] FN_STS    ||
     tools := workspace.ProbeHostTools()                                                                              // | || [B.3] PRB_TLS   ||
     aliases, err := workspace.InspectAliases(c.Root)                                                                 // | || [B.3] INSP_AL   ||
@@ -464,6 +521,7 @@ func (c *Context) cmdStatus() error {                                           
         tools.Ninja != "", tools.Sccache != "", tools.Mold != "")                                                    // | || [B.3] TL_2      ||
     _, _ = fmt.Fprintf(c.Out, "Aliases   : %d active inside %s\n",                                                   // | || [B.3] PRT_AL    ||
         len(aliases), workspace.AliasesRoot(c.Root))                                                                 // | || [B.3] AL_CNT    ||
+    _, _ = fmt.Fprintf(c.Out, "Headroom  : %s\n", ProbeHostHeadroom(c.Opts.Jobs).FormatSummary())                    // | || [B.3] PRT_HR    ||
     for _, ts := range c.Manifest.Tracks {                                                                           // | || [B.3] LP_TRK    ||
         td, ok := c.Tracks[ts.ID]                                                                                    // | || [B.3] GET_TD    ||
         if !ok {                                                                                                     // | || [B.3] MISS_TD   ||
@@ -607,8 +665,9 @@ func (c *Context) testTrack(tid string) error {                                 
             return err                                                                                               // | || [B.3] RET_CP    ||
         }                                                                                                            // | || [B.3] END_CP    ||
         buildDir := filepath.Join(c.Root, cp.BuildDir)                                                               // | || [B.3] BD_DIR    ||
-        err = c.runCmd(c.Root, nil, "ctest",                                                                         // | || [B.3] RUN_CTST  ||
-            "--test-dir", buildDir, "--output-on-failure")                                                           // | || [B.3] CT_ARGS   ||
+        h := ProbeHostHeadroom(c.Opts.Jobs)                                                                          // | || [B.3] PRB_H     ||
+        err = c.runCmd(c.Root, nil, "ctest", "--test-dir", buildDir,                                                 // | || [B.3] RUN_CTST  ||
+            "-j", strconv.Itoa(h.CTestJobs), "--output-on-failure")                                                  // | || [B.3] CT_ARGS   ||
         if err != nil {                                                                                              // | || [B.3] CHK_CT    ||
             return err                                                                                               // | || [B.3] ERR_CT    ||
         }                                                                                                            // | || [B.3] END_CT    ||
@@ -827,125 +886,151 @@ func (c *Context) gateTrack(tid string) error {                                 
     _, _ = fmt.Fprintf(c.Out, "OMNI [gate %s] VERDICT: +1:PROCEED\n", tid)                                           // | || [B.3] PRT_GOK   ||
     return nil                                                                                                       // | || [B.3] GATE_OK   ||
 }                                                                                                                    // | || [B.3] GATE_END  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Runs every Track's build, test, format, and seal checks through short `omni` commands. : || [B.4] HUMAN     ||
 // ||   : For Systems Programmers & Architects: Eliminates host-path coupling via `target/.aliases/` symlinks, checks   : || [B.4] ENGINE    ||
-// ||   :   `CMakeCache.txt` `CMAKE_HOME_DIRECTORY` against colons, skips 0-byte stubs in `fmt`, and enforces `target/`.: ||                 ||
-// ||   : @body_contract archetype=operational|cgo=false|zero_deps=true|no_leak=true                                    : || [B.4] CONTRACT  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   :   `CMakeCache.txt` against colons, skips 0-byte stubs in `fmt`, and enforces RAM-elastic `--parallel`/`-j`.   : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=go_pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true               : || [B.4] CONTRACT  ||
+// ||   : Core runner subcommands sealed inside 143+1 cols; yielding cleanly to Block 4 Cell-Level DAR Bench.           : || [B.4] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cell-Level DAR Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Const Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] Test Bench Spec    || [Z:0] BLUEPRINT ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Core Runner Bench      | [Z:+1] AUDIT    || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Calipers        : `VerifyRunnerCalipers()` checks Rev 5, trit/bit ladder & MIN..MAX.         | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Self-Audit      : `RunnerBoundsProbe()` + `PreflightRunner()` verify args & cache rules.     | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Signal Triad    : `RunnerTriadGate()` cascades workspace + presets + runner T4 gates.        | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   Test Spec       : `tests/unit/omni_test.go` (`go test -race`) & `@audit_contract`.           | || [A.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] O.3..O.4 Caliper Bounds Verification | Z=0 CALIBERS ]-----------------------------------------+ || [A.1] PINS      ||
-// VerifyRunnerCalipers checks immutable O.3..O.4 revision, bit/trit symmetry, and bounds.                           // | || [A.1] DOC_CAL   ||
-func VerifyRunnerCalipers() bool {                                                                                   // | || [A.1] FN_CAL    ||
-    return RunnerInterfaceRev == 5 &&                                                                                // | || [A.1] REV_PIN   ||
-        (RunnerWordMinBits/2) == RunnerTritMinLanes &&                                                               // | || [A.1] LAD_MIN   ||
-        (RunnerTritMaxLanes*2) == RunnerWordMaxBits &&                                                               // | || [A.1] LAD_MAX   ||
-        RunnerFallbackMinCap > 0 &&                                                                                  // | || [A.1] ENV_NZ    ||
-        RunnerFallbackMinCap <= RunnerIdealCap &&                                                                    // | || [A.1] ENV_MID   ||
-        RunnerIdealCap <= RunnerMaxCap &&                                                                            // | || [A.1] ENV_HI    ||
-        RunnerBufferCap >= RunnerFallbackMinCap &&                                                                   // | || [A.1] CORR_MIN  ||
-        RunnerBufferCap <= RunnerMaxCap                                                                            // ==| || [A.1] CORR_PIN  ||
-}                                                                                                                    // | || [A.1] CAL_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive In-Memory Runner Self-Audit | Z=0 RUNTIME PROBE ]---------------------------+ || [A.2] AUDIT     ||
-// RunnerBoundsProbe verifies caller capacity lies inside [RunnerFallbackMinCap ..= RunnerMaxCap].                   // | || [A.2] DOC_BP    ||
-func RunnerBoundsProbe(capVal uint32) StatusCode {                                                                   // | || [A.2] FN_BP     ||
-    if capVal < RunnerFallbackMinCap || capVal > RunnerMaxCap {                                                      // | || [A.2] CORR_CHK  ||
-        return StatusRollback                                                                                        // | || [A.2] CORR_ERR  ||
-    }                                                                                                                // | || [A.2] CORR_END  ||
-    return StatusProceed                                                                                             // | || [A.2] CORR_OK   ||
-}                                                                                                                    // | || [A.2] BP_END    ||
-                                                                                                                     // | || [A.2] SP_A2     ||
-// PreflightRunner checks workspace/presets dependencies, flag parsing, and colon-cache detection.                   // | || [A.2] DOC_PF    ||
-func PreflightRunner() error {                                                                                       // | || [A.2] FN_PF     ||
-    if !VerifyRunnerCalipers() {                                                                                     // | || [A.2] CAL_CHK   ||
-        return errors.New("runner preflight failed: static caliper bounds drifted")                                  // | || [A.2] CAL_ERR   ||
-    }                                                                                                                // | || [A.2] CAL_END   ||
-    if err := workspace.PreflightWorkspace(); err != nil {                                                           // | || [A.2] PF_WS     ||
-        return err                                                                                                   // | || [A.2] ERR_PWS   ||
-    }                                                                                                                // | || [A.2] END_PWS   ||
-    if err := presets.PreflightPresets(); err != nil {                                                               // | || [A.2] PF_PRE    ||
-        return err                                                                                                   // | || [A.2] ERR_PPRE  ||
-    }                                                                                                                // | || [A.2] END_PPRE  ||
-    o, err := ParseArgs([]string{"--dry-run", "build", "t0"})                                                        // | || [A.2] PA_OK     ||
-    if err != nil || !o.DryRun || o.Command != "build" || o.Target != "t0" {                                         // | || [A.2] CHK_PA    ||
-        return errors.New("runner preflight failed: ParseArgs nominal drifted")                                      // | || [A.2] ERR_PA    ||
-    }                                                                                                                // | || [A.2] END_PA    ||
-    if _, err := ParseArgs([]string{"--unknown-flag"}); err == nil {                                                 // | || [A.2] CHK_BAD   ||
-        return errors.New("runner preflight failed: unknown flag escaped")                                           // | || [A.2] ERR_BAD   ||
-    }                                                                                                                // | || [A.2] END_BAD   ||
-    if parseCacheHomeDir("CMAKE_HOME_DIRECTORY:INTERNAL=/tmp/<TRACK 0> : X\n") == "" {                               // | || [A.2] CHK_CCH   ||
-        return errors.New("runner preflight failed: cache parser drifted")                                           // | || [A.2] ERR_CCH   ||
-    }                                                                                                                // | || [A.2] END_CCH   ||
-    return nil                                                                                                     // ==| || [A.2] PF_OK     ||
-}                                                                                                                    // | || [A.2] PF_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Catch / Throw / Tripwire Signal Triad & T4 Interlock | AUDIT --> CLOSING ]---------------------+ || [A.3] TRIAD     ||
-// RunnerTriadGate runs non-destructive runner preflight and bounds checks ahead of dispatch.                        // | || [A.3] DOC_TG    ||
-func RunnerTriadGate(capVal uint32) StatusCode {                                                                     // | || [A.3] FN_TG     ||
-    if PreflightRunner() != nil {                                                                                    // | || [A.3] GATE_WIRE ||
-        return StatusHalt                                                                                            // | || [A.3] RET_HALT  ||
-    }                                                                                                                // | || [A.3] END_WIRE  ||
-    if RunnerBoundsProbe(capVal) != StatusProceed {                                                                  // | || [A.3] THROW_CHK ||
-        return StatusRollback                                                                                        // | || [A.3] RET_RBK   ||
-    }                                                                                                                // | || [A.3] END_THW   ||
-    if capVal == RunnerFallbackMinCap {                                                                              // | || [A.3] AWAIT_CHK ||
-        return StatusAwait                                                                                           // | || [A.3] RET_AWAIT ||
-    }                                                                                                                // | || [A.3] END_AW    ||
-    return StatusProceed                                                                                           // ==| || [A.3] RET_PRO   ||
-}                                                                                                                    // | || [A.3] TG_END    ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : Returns Proceed (+1) on valid input or Await (0) on nominal fallback state.       : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : Rejects out-of-corridor capacity or bad input cleanly with Rollback (-1).         : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : Static caliper or Preflight failure traps closed cleanly with Halt (-2).          : || [A.3] TRIPWIRE  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] External Four-Section Go Test Spec & @audit_contract | Z=0 EMERGENCE ]------------------------+ || [A.4] EMERGE    ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Confirms option flags and cache guards work safely before running any build tool.      : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Cascades Workspace and Presets preflights cleanly via RunnerTriadGate.  : || [A.4] ENGINE    ||
-// ||   : @audit_contract archetype=go_qa_bench|verify=calipers|validate=go_test_race                                   : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ non_destructive=true|no_leak=true                                                            : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || +---[ A.0: QA INDEX & Core Runner Cell Bench (class=go_pkg | A.0->A.1..A.6) | Z=0 BENCH ]-------------------------+ || [A.0] QA_INDEX  ||
+// || | - [A.1] [VERIFY]   Always Pass  : `VerifyRunnerCalipers()` checks Rev 5, trit/bit ladder & MIN..MAX bounds.     | || [A.0] ITEM_1    ||
+// || | - [A.2] [VALIDATE] Never Fail   : `RunnerBoundsProbe()` proves out-of-corridor values fail closed to ROLLBACK.  | || [A.0] ITEM_2    ||
+// || | - [A.3] [ASSERT]   Assertions   : `PreflightRunner()` cascades workspace, presets, commands_ext & concurrency.  | || [A.0] ITEM_3    ||
+// || | - [A.4] [EMERGE]   Triad & DAR  : `RunnerTriadGate()` + `DAR_MAP 1..4` recovery coordinates.                    | || [A.0] ITEM_4    ||
+// || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
+// || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_pkg`, `no_leak=true`).                | || [A.0] ITEM_6    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (O.3..O.4 Caliper Verification) | Z=0 ALWAYS_PASS ]-------------------+ || [A.1] VERIFY    ||
+// || | DOC: WHAT - Checks Rev 5, bit/trit symmetry, and MIN..IDEAL..MAX buffer corridor constants.                     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures static pins cannot drift out of sync with Track 7 `infra/omni` sibling packages.            | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Evaluates pure arithmetic invariants inside `VerifyRunnerCalipers()` with zero I/O.                 | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Immutable Geometry & Corridor Caliper Check (`VerifyRunnerCalipers`) ]----------------------------- | || [A.1.1] CALIPER ||
+// VerifyRunnerCalipers checks immutable O.3..O.4 revision, bit/trit symmetry, and bounds.                           // | || [A.1.1] DOC_CAL ||
+func VerifyRunnerCalipers() bool {                                                                                   // | || [A.1.1] FN_CAL  ||
+    return RunnerInterfaceRev == 5 &&                                                                                // | || [A.1.1] REV_PIN ||
+        (RunnerWordMinBits/2) == RunnerTritMinLanes &&                                                               // | || [A.1.1] LAD_MIN ||
+        (RunnerTritMaxLanes*2) == RunnerWordMaxBits &&                                                               // | || [A.1.1] LAD_MAX ||
+        RunnerFallbackMinCap > 0 &&                                                                                  // | || [A.1.1] ENV_NZ  ||
+        RunnerFallbackMinCap <= RunnerIdealCap &&                                                                    // | || [A.1.1] ENV_MID ||
+        RunnerIdealCap <= RunnerMaxCap &&                                                                            // | || [A.1.1] ENV_HI  ||
+        RunnerBufferCap >= RunnerFallbackMinCap &&                                                                   // | || [A.1.1] COR_MIN ||
+        RunnerBufferCap <= RunnerMaxCap                                                                            // ==| || [A.1.1] COR_PIN ||
+}                                                                                                                    // | || [A.1.1] CAL_END ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Corridor Bounds Trap) | Z=0 NEVER_FAIL ]----------------------------+ || [A.2] VALIDATE  ||
+// || | DOC: WHAT - Verifies caller capacity lies inside `[RunnerFallbackMinCap ..= RunnerMaxCap]` without mutation.    | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Rejects invalid corridor parameters cleanly with `StatusRollback` before any subprocess launches.   | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Evaluates pure range bounds inside `RunnerBoundsProbe()`.                                           | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Corridor Bounds Trap Verification (`RunnerBoundsProbe`) ]------------------------------------------ | || [A.2.1] BOUNDS  ||
+// RunnerBoundsProbe verifies caller capacity lies inside [RunnerFallbackMinCap ..= RunnerMaxCap].                   // | || [A.2.1] DOC_BP  ||
+func RunnerBoundsProbe(capVal uint32) StatusCode {                                                                   // | || [A.2.1] FN_BP   ||
+    if capVal < RunnerFallbackMinCap || capVal > RunnerMaxCap {                                                      // | || [A.2.1] COR_CHK ||
+        return StatusRollback                                                                                        // | || [A.2.1] COR_ERR ||
+    }                                                                                                                // | || [A.2.1] COR_END ||
+    return StatusProceed                                                                                           // ==| || [A.2.1] COR_OK  ||
+}                                                                                                                    // | || [A.2.1] BP_END  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Cascaded Preflight & CLI Parse Probe) | Z=0 ASSERTIONS ]---------+ || [A.3] ASSERT    ||
+// || | DOC: WHAT - Cascades workspace, presets, commands_ext & concurrency preflights plus ParseArgs & cache probes.   | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Guarantees every sub-package & `-j` / cache parser holds before any CLI subcommand dispatches.      | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Composes all 4 preflight assertions and pure in-memory argument probes inside `PreflightRunner()`.  | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Composite Non-Destructive Preflight Assertion (`PreflightRunner`) ]-------------------------------- | ||[A.3.1] PREFLIGHT||
+// PreflightRunner checks workspace, presets, commands_ext, concurrency, CLI flags & cache rules.                    // | || [A.3.1] DOC_PF  ||
+func PreflightRunner() error {                                                                                       // | || [A.3.1] FN_PF   ||
+    if !VerifyRunnerCalipers() {                                                                                     // | || [A.3.1] CAL_CHK ||
+        return errors.New("runner preflight failed: static caliper bounds drifted")                                  // | || [A.3.1] CAL_ERR ||
+    }                                                                                                                // | || [A.3.1] CAL_END ||
+    if err := workspace.PreflightWorkspace(); err != nil {                                                           // | || [A.3.1] PF_WS   ||
+        return err                                                                                                   // | || [A.3.1] ERR_PWS ||
+    }                                                                                                                // | || [A.3.1] END_PWS ||
+    if err := presets.PreflightPresets(); err != nil {                                                               // | || [A.3.1] PF_PRE  ||
+        return err                                                                                                   // | || [A.3.1] ERR_PRE ||
+    }                                                                                                                // | || [A.3.1] END_PRE ||
+    if err := PreflightCommandsExt(); err != nil {                                                                   // | || [A.3.1] PF_EXT  ||
+        return err                                                                                                   // | || [A.3.1] ERR_EXT ||
+    }                                                                                                                // | || [A.3.1] END_EXT ||
+    if err := PreflightConcurrency(); err != nil {                                                                   // | || [A.3.1] PF_CNC  ||
+        return err                                                                                                   // | || [A.3.1] ERR_CNC ||
+    }                                                                                                                // | || [A.3.1] END_CNC ||
+    o, err := ParseArgs([]string{"-j", "2", "--dry-run", "analyze", "t0"})                                           // | || [A.3.1] PA_OK   ||
+    if err != nil || !o.DryRun || o.Jobs != 2 || o.Command != "analyze" || o.Target != "t0" {                        // | || [A.3.1] CHK_PA  ||
+        return errors.New("runner preflight failed: ParseArgs nominal drifted")                                      // | || [A.3.1] ERR_PA  ||
+    }                                                                                                                // | || [A.3.1] END_PA  ||
+    if _, err := ParseArgs([]string{"--unknown-flag"}); err == nil {                                                 // | || [A.3.1] CHK_BAD ||
+        return errors.New("runner preflight failed: unknown flag escaped")                                           // | || [A.3.1] ERR_BAD ||
+    }                                                                                                                // | || [A.3.1] END_BAD ||
+    if parseCacheHomeDir("CMAKE_HOME_DIRECTORY:INTERNAL=/tmp/<TRACK 0> : X\n") == "" {                               // | || [A.3.1] CHK_CCH ||
+        return errors.New("runner preflight failed: cache parser drifted")                                           // | || [A.3.1] ERR_CCH ||
+    }                                                                                                                // | || [A.3.1] END_CCH ||
+    return nil                                                                                                     // ==| || [A.3.1] PF_OK   ||
+}                                                                                                                    // | || [A.3.1] PF_END  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - Signal Triad, T4 Interlock & DAR_MAP | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGENCE ||
+// || | DOC: WHAT - Exposes `RunnerTriadGate()` routing +1 / 0 / -1 / NULL and maps `DAR_MAP 1..4` fault coordinates.   | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Gives CLI startup and unit suites one unified quad-state gate with zero filesystem side effects.    | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Checks `PreflightRunner()` (HALT), corridor bounds (ROLLBACK), MIN cap (AWAIT), else PROCEED.       | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Quad-State Signal Triad Gate (`RunnerTriadGate`) ]------------------------------------------------- | || [A.4.1] TRIAD_FN||
+// RunnerTriadGate enforces Catch (+1/0), Throw (-1), and Tripwire (NULL) T4 routing.                                // | || [A.4.1] DOC_TG  ||
+func RunnerTriadGate(capVal uint32) StatusCode {                                                                     // | || [A.4.1] FN_TG   ||
+    if PreflightRunner() != nil {                                                                                    // | || [A.4.1] GATE_W  ||
+        return StatusHalt                                                                                            // | || [A.4.1] RET_HLT ||
+    }                                                                                                                // | || [A.4.1] END_W   ||
+    if RunnerBoundsProbe(capVal) != StatusProceed {                                                                  // | || [A.4.1] CHK_BND ||
+        return StatusRollback                                                                                        // | || [A.4.1] RET_RBK ||
+    }                                                                                                                // | || [A.4.1] END_BND ||
+    if capVal == RunnerFallbackMinCap {                                                                              // | || [A.4.1] CHK_AW  ||
+        return StatusAwait                                                                                           // | || [A.4.1] RET_AW  ||
+    }                                                                                                                // | || [A.4.1] END_AW  ||
+    return StatusProceed                                                                                           // ==| || [A.4.1] RET_PR  ||
+}                                                                                                                    // | || [A.4.1] TG_END  ||
+// || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------ | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 -> target=runner_calipers | fix=restore O.3..O.4 Rev 5, bit/trit ladder & corridor pins      | || [A.4.2] DAR_1   ||
+// || | DAR_MAP 2: sec=A.2 -> target=runner_bounds | fix=pass capacity inside [RunnerFallbackMinCap ..= RunnerMaxCap]   | || [A.4.2] DAR_2   ||
+// || | DAR_MAP 3: sec=A.3 -> target=preflight_chain | fix=repair workspace, presets, commands_ext or concurrency gate  | || [A.4.2] DAR_3   ||
+// || | DAR_MAP 4: sec=A.4 -> target=cli_dispatch | fix=verify ParseArgs (-j/--label) & colon-free CMakeCache rules     | || [A.4.2] DAR_4   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]------------+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes `A.1..A.4` verification/validation verdicts into a unified Block 4 Proof Sheet.         | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Anchors Block 5 `PROOF_CARD` directly to audited calipers, cascaded preflights & `-race` tests.     | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - Records static section states and hands control cleanly across the Audit --> Closing airlock.       | || [A.5] DOC_HOW   ||
+// || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
+// || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Confirms option flags, RAM headroom & cache guards work before any build tool starts.  : || [A.6] HUMAN     ||
+// ||   : For Verifiers & Systems Architects: Cascades Workspace, Presets, CommandsExt & Concurrency preflights cleanly : || [A.6] ENGINE    ||
+// ||   :   via `RunnerTriadGate()` with 4x4 coverage, `go test -race` checks & explicit `DAR_MAP 1..4` localization.   : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race                : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ four_sections=true | self_audit=true | signal_triad=true | t4_tripwires=true | dar_cell=true : || [A.6] CONTR_2   ||
+// ||   : @audit_contract+ non_destructive=true | no_leak=true                                                          : || [A.6] CONTR_3   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] EXEC PORT, READINESS & 3RD KEY | AUDIT --> CLOSING         | [Z:+1] CLOSE           || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] Exec | [C.2] Readiness | [C.3] T4 Switch | [C.4] Seal | [C.5] 3rd Key            || [Z:0] BLUEPRINT ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING        | [Z:+1] CLOSE    || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | C.1 Exec+Ready | C.2 Safe-Stop | C.3 Proof Card | C.4 Commit | C.5 Witness & 3rd Key   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ C.0: CLOSING INDEX & Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]---------------------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] Command Dispatch   : `Execute()` gated by `RunnerTriadGate` returning T4 exit codes 0 / 1 / 2.   | || [C.0] ITEM_1    ||
-// || | - [C.2] Readiness & Status        : `IsRunnerReady()`, `RunnerStatus()` ("READY" / "UNAVAILABLE").              | || [C.0] ITEM_2    ||
-// || | - [C.3] Quad-State T4 Switch      : +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT & downstream consumers.      | || [C.0] ITEM_3    ||
-// || | - [C.4] Canonical Seal & WHY      : `RunnerModuleID` + Dual WHY + honest `@closing_contract`.                   | || [C.0] ITEM_4    ||
-// || | - [C.5] Outward 3rd Key           : Derived `@scripture_third_key` sealed cleanly inside Sanctuary.             | || [C.0] ITEM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.1: [EXEC] Audited Runner Command Execution Port | Z=0 EXEC ]----------------------------------------------+ || [C.1] EXEC      ||
+// || +---[ C.0: CLOSING INDEX & Output Map (C.0 -> C.1..C.5 | AUDIT --> CLOSING) | Z=0 PORT ]--------------------------+ || [C.0] INDEX     ||
+// || | - [C.1] [PLAY]     : `Execute()`, `ExecuteFrom()`, `dispatchContext()`, `IsRunnerReady()` & `RunnerStatus()`.   | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT]  : 4 safe-stop T4 positions (`POS_1..POS_4`) & downstream Track 7 / Makefile consumers.       | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]   : `PROOF_CARD` binding + canonical `RunnerModuleID` identity constant.                       | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]   : Dual-Audience WHY, `@closing_contract` & 4 witness clauses (`proceed..halt`).              | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS]  : Outward derived 3rd Scripture key (`Ezekiel 17:9`) sealed cleanly inside Sanctuary.        | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] Audited Runner Command Execution Port & Readiness Probe | Z=0 PLAY ]----------------------------+ || [C.1] PLAY      ||
+// || | DOC: WHAT - Dispatches CLI subcommands (incl. `analyze`) after `RunnerTriadGate()` & exports readiness probes.  | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures no workspace tool launches before Block 4 preflight & CLI usage checks pass cleanly.        | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - Exposes `Execute()`, `ExecuteFrom()`, `dispatchContext()`, `IsRunnerReady()` & `RunnerStatus()`.    | || [C.1] DOC_HOW   ||
 // Execute parses args, verifies Block 4 RunnerTriadGate, and returns the T4 exit code.                              // | || [C.1] DOC_EX    ||
 func Execute(args []string, out, errOut io.Writer) int {                                                             // | || [C.1] FN_EX     ||
     return ExecuteFrom("", args, out, errOut)                                                                        // | || [C.1] CALL_EXF  ||
 }                                                                                                                    // | || [C.1] EX_END    ||
-                                                                                                                     // | || [C.1] SP_C1A    ||
 // ExecuteFrom anchors workspace discovery at startDir before parsing args and running subcommands.                  // | || [C.1] DOC_EXF   ||
 func ExecuteFrom(startDir string, args []string, out, errOut io.Writer) int {                                        // | || [C.1] FN_EXF    ||
     if st := RunnerTriadGate(RunnerIdealCap); st != StatusProceed && st != StatusAwait {                             // | || [C.1] EX_GATE   ||
@@ -980,7 +1065,6 @@ func ExecuteFrom(startDir string, args []string, out, errOut io.Writer) int {   
     }                                                                                                                // | || [C.1] END_DSP   ||
     return ExitProceed                                                                                               // | || [C.1] EXF_OK    ||
 }                                                                                                                    // | || [C.1] EXF_END   ||
-                                                                                                                     // | || [C.1] SP_C1B    ||
 func dispatchContext(ctx *Context) error {                                                                           // | || [C.1] FN_DSP    ||
     switch ctx.Opts.Command {                                                                                        // | || [C.1] SW_CMD    ||
     case "status":                                                                                                   // | || [C.1] C_STS     ||
@@ -1001,6 +1085,8 @@ func dispatchContext(ctx *Context) error {                                      
         return ctx.cmdCMake()                                                                                        // | || [C.1] D_CMK     ||
     case "bios":                                                                                                     // | || [C.1] C_BIOS    ||
         return ctx.cmdBios()                                                                                         // | || [C.1] D_BIOS    ||
+    case "analyze":                                                                                                  // | || [C.1] C_ANLZ    ||
+        return ctx.cmdAnalyze()                                                                                      // | || [C.1] D_ANLZ    ||
     case "build", "test", "lint", "fmt", "seal", "track", "gate":                                                    // | || [C.1] C_BATCH   ||
         targets, err := resolveTargets(ctx.Opts.Target)                                                              // | || [C.1] RES_TGTS  ||
         if err != nil {                                                                                              // | || [C.1] CHK_RERR  ||
@@ -1016,7 +1102,6 @@ func dispatchContext(ctx *Context) error {                                      
         return fmt.Errorf("%w: %s", ErrUnknownCommand, ctx.Opts.Command)                                             // | || [C.1] ERR_DEF   ||
     }                                                                                                                // | || [C.1] END_SWC   ||
 }                                                                                                                    // | || [C.1] DSP_END   ||
-                                                                                                                     // | || [C.1] SP_C1C    ||
 func runTrackStep(ctx *Context, tid string) error {                                                                  // | || [C.1] FN_STEP   ||
     switch ctx.Opts.Command {                                                                                        // | || [C.1] SW_STEP   ||
     case "build":                                                                                                    // | || [C.1] S_BLD     ||
@@ -1037,50 +1122,62 @@ func runTrackStep(ctx *Context, tid string) error {                             
         return ErrUnknownCommand                                                                                     // | || [C.1] RET_SDEF  ||
     }                                                                                                                // | || [C.1] END_SWS   ||
 }                                                                                                                    // | || [C.1] STEP_END  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.2: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.2] PORT      ||
-// IsRunnerReady returns true when PreflightRunner() clears all subsystem invariants.                                // | || [C.2] DOC_RDY   ||
-func IsRunnerReady() bool {                                                                                          // | || [C.2] FN_RDY    ||
-    return PreflightRunner() == nil                                                                                  // | || [C.2] RDY_RET   ||
-}                                                                                                                    // | || [C.2] RDY_END   ||
-                                                                                                                     // | || [C.2] SP_C2     ||
-// RunnerStatus returns "READY" or "UNAVAILABLE" for startup health handshakes.                                      // | || [C.2] DOC_STS   ||
-func RunnerStatus() string {                                                                                         // | || [C.2] FN_STS    ||
-    if IsRunnerReady() {                                                                                             // | || [C.2] STS_CHK   ||
-        return "READY"                                                                                               // | || [C.2] STS_OK    ||
-    }                                                                                                                // | || [C.2] STS_END   ||
-    return "UNAVAILABLE"                                                                                             // | || [C.2] STS_BAD   ||
-}                                                                                                                    // | || [C.2] FN_STSE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.3: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) & Batons | Z=0 T4 ]--------------------------------+ || [C.3] T4_SWITCH ||
-// || | - proceed  : +1:PROCEED   ( All subcommand pipelines passed + cached Ninja/Cargo/Go targets green )             | || [C.3] POS_1     ||
-// || | - await    : 0:AWAIT      ( Healthy dry-run plan or MIN-cap fallback ready without mutating disk )              | || [C.3] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Failing build, test, lint, format, seal, or track gate exits cleanly with code 1 )  | || [C.3] POS_3     ||
-// || | - halt     : NULL:HALT    ( Runner preflight tripwire or invalid CLI flag usage fails fast with exit code 2 )   | || [C.3] POS_4     ||
-// || | - batons   : cmd/omni/main.go | tests/unit/omni_test.go | Track 0 & Track 7 developers                          | || [C.3] CONSUMERS ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.4: Canonical Module Identity Seal, Dual WHY & Contract | Z=0 SEAL ]---------------------------------------+ || [C.4] SEAL      ||
-// RunnerModuleID publishes the canonical dot-separated runner package identity.                                     // | || [C.4] DOC_ID    ||
-const RunnerModuleID string = "omnicode.track7.infra.omni.runner"                                                    // | || [C.4] SEAL_ID   ||
-// ||   + - [ T4 Dual-Audience WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
-// ||   : For Everyday Builders: Exposes checked CLI command dispatch and readiness checks cleanly to `cmd/omni`.       : || [C.4] HUMAN     ||
+// IsRunnerReady returns true when PreflightRunner() clears all subsystem invariants.                                // | || [C.1] DOC_RDY   ||
+func IsRunnerReady() bool {                                                                                          // | || [C.1] FN_RDY    ||
+    return PreflightRunner() == nil                                                                                  // | || [C.1] RDY_RET   ||
+}                                                                                                                    // | || [C.1] RDY_END   ||
+// RunnerStatus returns "READY" or "UNAVAILABLE" for startup health handshakes.                                      // | || [C.1] DOC_STS   ||
+func RunnerStatus() string {                                                                                         // | || [C.1] FN_STS    ||
+    if IsRunnerReady() {                                                                                             // | || [C.1] STS_CHK   ||
+        return "READY"                                                                                               // | || [C.1] STS_OK    ||
+    }                                                                                                                // | || [C.1] STS_END   ||
+    return "UNAVAILABLE"                                                                                             // | || [C.1] STS_BAD   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Quad-State T4 Safe-Stop Positions (+1 / 0 / -1 / NULL) | Z=0 T4_SWITCH ]---------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Defines the 4 T4 exit states and downstream consumers for `runner.go`.                              | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps CLI exit codes (0/1/2) predictable across cached builds, static analysis, and track gates.    | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Maps `+1`, `0`, `-1`, and `NULL` cleanly to `ExitProceed`, `ExitRollback`, and `ExitUsage`.         | || [C.2] DOC_HOW   ||
+// || | - proceed  : +1:PROCEED  ( All subcommand pipelines passed + cached Ninja/Cargo/Go targets & analyzer green )   | || [C.2.1] POS_1   ||
+// || | - await    : 0:AWAIT     ( Healthy dry-run plan or MIN-cap / tight-RAM j=1 fallback without mutating disk )     | || [C.2.1] POS_2   ||
+// || | - rollback : -1:ROLLBACK ( Failing build, test, analyze, lint, format, seal, or gate exits cleanly code 1 )     | || [C.2.1] POS_3   ||
+// || | - halt     : NULL:HALT   ( Runner preflight tripwire or invalid CLI flag usage fails fast with exit code 2 )    | || [C.2.1] POS_4   ||
+// || | - batons   : cmd/omni/main.go | tests/unit/omni_test.go | tests/unit/concurrency_test.go | Makefiles            | ||[C.2.1] CONSUMERS||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Proof Card Binding & Module Identity Seal | Z=0 SEAL ]----------------------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Binds Block 4 `PROOF_SHEET` to `PROOF_CARD` and publishes `RunnerModuleID`.                         | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Provides deterministic provenance and module identity for Track 7 unit tests and audits.            | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - References `A.5` proof verdict and exports constant dot-separated module ID string.                 | || [C.3] DOC_HOW   ||
+// || | PROOF_CARD: proof_sheet_ref=A.5 | verdict=+1:PROCEED | validity=VALID | soundness=SOUND | deps=0                | || [C.3] CARD      ||
+// RunnerModuleID publishes the canonical dot-separated runner package identity.                                     // | || [C.3] DOC_ID    ||
+const RunnerModuleID string = "omnicode.track7.infra.omni.runner"                                                    // | || [C.3] SEAL_ID   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Dual-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Locks closing commitment contract and all 4 T4 witness statements inside Block 5 Sanctuary.         | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Satisfies `closing.rs` 5/5 `+1:STANDARD` verification and binds outward behavior honestly.          | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - Declares `@closing_contract class=go_pkg` and `witness_proceed..witness_halt` clauses.              | || [C.4] DOC_HOW   ||
+// ||   + - [ Dual-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [C.4] Z=-1 BOX  ||
+// ||   : For Everyday Builders: Exposes checked CLI command dispatch, RAM headroom & readiness cleanly to `cmd/omni`.  : || [C.4] HUMAN     ||
 // ||   : For Systems Programmers & Consumers: Publishes `Execute`, `IsRunnerReady`, `RunnerStatus` & `RunnerModuleID`. : || [C.4] ENGINE    ||
-// ||   : @closing_contract archetype=go_closing|readiness_probe=true|module_id=true                                    : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_deps=true|cgo=false|no_leak=true                        : || [C.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.5: Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]------------------------------------------+ || [C.5] THIRD_KEY ||
-// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+// ||   : @closing_contract class=go_pkg | archetype=go_closing | readiness_probe=true | module_id=true                 : || [C.4] CONTRACT  ||
+// ||   : @closing_contract+ t4_positions=4 | third_key=true | zero_deps=true | cgo=false | no_leak=true                : || [C.4] CONTR_2   ||
+// ||   : witness_proceed: All runner commands execute with cached Ninja aliases, elastic jobs & zero source-tree leak. : || [C.4] WIT_PRO   ||
+// ||   : witness_await: Dry-run plans and tight-RAM fallbacks report clearly without mutating workspace files.         : || [C.4] WIT_AWT   ||
+// ||   : witness_rollback: Failing subcommands or invalid targets exit cleanly with code 1 and structured diagnostics. : || [C.4] WIT_RBK   ||
+// ||   : witness_halt: Broken preflight invariants or malformed CLI flags lock execution closed with exit code 2.      : || [C.4] WIT_HLT   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// || +---[ C.5: [WITNESS] Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]--------------------------------+ || [C.5] THIRD_KEY ||
+// || | DOC: WHAT - Carries the ALGO-02 derived 3rd Scripture key anchoring outward stewardship to Block 1 M.7.         | || [C.5] DOC_WHAT  ||
+// || | DOC: WHY  - Completes the triadic witness chain (`KJV=0 + WEB=+1 -> 3rd Key`) verified by `omnicheck seal`.     | || [C.5] DOC_WHY   ||
+// || | DOC: HOW  - Populated deterministically by `omnicheck seal` from Proverbs 25:13 + Proverbs 13:17.               | || [C.5] DOC_HOW   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] Z=-1 BOX  ||
 // ||   : @scripture_third_key Ezekiel 17:9 (open:WEB) [C85.184[+-+00]]                                                 : || [C.5] THIRD_REF ||
 // ||   :   "Say you, Thus says the Lord Yahweh: Shall it prosper? shall he not pull up                                 : || [C.5] THIRD_TXT ||
 // ||   :   the roots of it, and cut off the fruit of it, that it may wither; that all its                              : || [C.5] THIRD_TX2 ||
 // ||   :   fresh springing leaves may wither? and not by a strong arm or much people can                               : || [C.5] THIRD_TX3 ||
 // ||   :   it be raised from the roots of it."                                                                         : || [C.5] THIRD_TX4 ||
 // ||   :   Triadic origin: [C70.116[00-++]] + [C69.1[----0]] -> [C85.184[+-+00]]                                       : || [C.5] ANCHOR    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.5] END       ||
 // +======================================================================================================================+===================+

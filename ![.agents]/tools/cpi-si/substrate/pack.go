@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-14
+// @updated       2026-12-18
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -118,6 +118,23 @@ type PackOptions struct {
 	MaxPacketBytes int
 }
 
+// SourceDigest records the SHA-256 digest and normalized UTF-8 byte length of
+// one individual source file packed inside a PacketRecord.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Tracks each source document's exact fingerprint inside a packet so delta
+// sync bridges can spot which single file changed without re-uploading the
+// whole bundle.
+//
+// ### For Systems Programmers & Engine Architects:
+// Computed over LF-normalized, right-trimmed UTF-8 source text matching exact
+// serialized entry bodies; zero wall-clock metadata preserves determinism.
+type SourceDigest struct {
+	Path     string `json:"path"`
+	SHA256   string `json:"sha256"`
+	ByteSize int64  `json:"byte_size"`
+}
+
 // PacketRecord summarizes one generated Markdown packet and its SHA-256 digest.
 //
 // ### For Architects, Operators & Non-Programmers:
@@ -126,14 +143,15 @@ type PackOptions struct {
 //
 // ### For Systems Programmers & Engine Architects:
 // All `Sources` entries use portable forward-slash paths relative to their
-// logical root (`agents/...` or `repo/...`).
+// logical root (`agents/...` or `repo/...`), paired 1:1 with `SourceDigests`.
 type PacketRecord struct {
-	Name        string   `json:"name"`
-	Category    string   `json:"category"`
-	SourceCount int      `json:"source_count"`
-	ByteSize    int64    `json:"byte_size"`
-	SHA256      string   `json:"sha256"`
-	Sources     []string `json:"sources"`
+	Name          string         `json:"name"`
+	Category      string         `json:"category"`
+	SourceCount   int            `json:"source_count"`
+	ByteSize      int64          `json:"byte_size"`
+	SHA256        string         `json:"sha256"`
+	Sources       []string       `json:"sources"`
+	SourceDigests []SourceDigest `json:"source_digests,omitempty"`
 }
 
 // PackManifest inventories every packet emitted by one BuildPack run.
@@ -345,7 +363,6 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 	if err := os.MkdirAll(absOut, 0o755); err != nil {
 		return nil, fmt.Errorf("create OutDir: %w", err)
 	}
-	cleanStalePackOutputs(absOut)
 
 	specs := []packBucketSpec{
 		{prefix: "01_bios_identity_and_host", category: "bios_identity_and_host", title: "BIOS Identity, Voice & Host Calibration"},
@@ -365,6 +382,10 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		Packets:       []PacketRecord{},
 	}
 
+	emittedNames := map[string]bool{
+		PackManifestName: true,
+	}
+
 	for _, spec := range specs {
 		if spec.repoWide && absRepo == "" {
 			continue
@@ -379,6 +400,7 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		}
 		manifest.DeniedSkipped += skipped
 		for _, r := range recs {
+			emittedNames[r.Name] = true
 			manifest.Packets = append(manifest.Packets, r)
 			manifest.TotalSources += r.SourceCount
 			manifest.TotalBytes += r.ByteSize
@@ -390,9 +412,10 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		return nil, fmt.Errorf("marshal pack manifest: %w", err)
 	}
 	manifestBytes = append(manifestBytes, '\n')
-	if err := os.WriteFile(filepath.Join(absOut, PackManifestName), manifestBytes, 0o644); err != nil {
+	if _, err := writeFileIfChangedAtomic(filepath.Join(absOut, PackManifestName), manifestBytes); err != nil {
 		return nil, fmt.Errorf("write pack manifest: %w", err)
 	}
+	sweepOrphanPackOutputs(absOut, emittedNames)
 	return manifest, nil
 }
 
@@ -434,7 +457,26 @@ func countQuarantinedAgentsEntries(absAgents string) int {
 	return skipped
 }
 
-func cleanStalePackOutputs(absOut string) {
+// writeFileIfChangedAtomic skips writing identical bytes and atomically swaps
+// changed files via `.tmp -> os.Rename` so unchanged packets preserve mtime.
+func writeFileIfChangedAtomic(path string, data []byte) (bool, error) {
+	if existing, err := os.ReadFile(path); err == nil && bytes.Equal(existing, data) {
+		return false, nil
+	}
+	tmpPath := path + ".tmp"
+	if err := os.WriteFile(tmpPath, data, 0o644); err != nil {
+		return false, err
+	}
+	if err := os.Rename(tmpPath, path); err != nil {
+		_ = os.Remove(tmpPath)
+		return false, err
+	}
+	return true, nil
+}
+
+// sweepOrphanPackOutputs removes only stale 0*.md / manifest files that are no
+// longer in the current emitted packet set.
+func sweepOrphanPackOutputs(absOut string, emitted map[string]bool) {
 	entries, err := os.ReadDir(absOut)
 	if err != nil {
 		return
@@ -444,6 +486,9 @@ func cleanStalePackOutputs(absOut string) {
 			continue
 		}
 		name := e.Name()
+		if emitted[name] {
+			continue
+		}
 		if name == PackManifestName || (strings.HasPrefix(name, "0") && strings.HasSuffix(name, ".md")) {
 			_ = os.Remove(filepath.Join(absOut, name))
 		}
@@ -588,10 +633,12 @@ func collectBucketSources(prefix, absAgents, absRepo string) []packSourceItem {
 func emitBucketPackets(spec packBucketSpec, items []packSourceItem, absOut string, maxBytes int) ([]PacketRecord, int, error) {
 	type builtChunk struct {
 		sources []string
+		digests []SourceDigest
 		body    []byte
 	}
 	var chunks []builtChunk
 	var curSources []string
+	var curDigests []SourceDigest
 	var curBuf bytes.Buffer
 	skipped := 0
 
@@ -614,8 +661,11 @@ func emitBucketPackets(spec packBucketSpec, items []packSourceItem, absOut strin
 		copy(copied, curBuf.Bytes())
 		srcs := make([]string, len(curSources))
 		copy(srcs, curSources)
-		chunks = append(chunks, builtChunk{sources: srcs, body: copied})
+		digs := make([]SourceDigest, len(curDigests))
+		copy(digs, curDigests)
+		chunks = append(chunks, builtChunk{sources: srcs, digests: digs, body: copied})
 		curSources = nil
+		curDigests = nil
 		curBuf.Reset()
 		startHeader(&curBuf)
 	}
@@ -632,6 +682,7 @@ func emitBucketPackets(spec packBucketSpec, items []packSourceItem, absOut strin
 		}
 		clean := strings.ReplaceAll(string(raw), "\r\n", "\n")
 		clean = strings.TrimRight(clean, "\n")
+		srcSum := sha256.Sum256([]byte(clean))
 
 		var entry bytes.Buffer
 		entry.WriteString("## Source: `")
@@ -645,6 +696,11 @@ func emitBucketPackets(spec packBucketSpec, items []packSourceItem, absOut strin
 		}
 		curBuf.Write(entry.Bytes())
 		curSources = append(curSources, it.logicalPath)
+		curDigests = append(curDigests, SourceDigest{
+			Path:     it.logicalPath,
+			SHA256:   hex.EncodeToString(srcSum[:]),
+			ByteSize: int64(len(clean)),
+		})
 	}
 	flushChunk()
 
@@ -656,17 +712,18 @@ func emitBucketPackets(spec packBucketSpec, items []packSourceItem, absOut strin
 			filename = fmt.Sprintf("%s_part%02d.md", spec.prefix, i+1)
 		}
 		outPath := filepath.Join(absOut, filename)
-		if err := os.WriteFile(outPath, ch.body, 0o644); err != nil {
+		if _, err := writeFileIfChangedAtomic(outPath, ch.body); err != nil {
 			return nil, skipped, fmt.Errorf("write packet %s: %w", filename, err)
 		}
 		sum := sha256.Sum256(ch.body)
 		records = append(records, PacketRecord{
-			Name:        filename,
-			Category:    spec.category,
-			SourceCount: len(ch.sources),
-			ByteSize:    int64(len(ch.body)),
-			SHA256:      hex.EncodeToString(sum[:]),
-			Sources:     ch.sources,
+			Name:          filename,
+			Category:      spec.category,
+			SourceCount:   len(ch.sources),
+			ByteSize:      int64(len(ch.body)),
+			SHA256:        hex.EncodeToString(sum[:]),
+			Sources:       ch.sources,
+			SourceDigests: ch.digests,
 		})
 	}
 	return records, skipped, nil
@@ -727,10 +784,14 @@ func PreflightPack() CheckResult {
 		return CheckFail(SeverityCritical, ModuleIDPack, check, fmt.Sprintf("Sec 2 quarantine bypass: skipped=%d err=%v", m1.DeniedSkipped, err))
 	}
 
-	// Micro Check 3 (Invariants & Limits): Deterministic SHA-256 + chunk split.
+	// Micro Check 3 (Invariants & Limits): Deterministic SHA-256, per-source
+	// digests, skip-unchanged atomic stability & chunk split.
 	m2, err := BuildPack(PackOptions{AgentsDir: agents, OutDir: out})
 	if err != nil || len(m2.Packets) != len(m1.Packets) || m2.Packets[0].SHA256 != m1.Packets[0].SHA256 {
 		return CheckFail(SeverityCritical, ModuleIDPack, check, "Sec 3 SHA-256 determinism check failed")
+	}
+	if len(m2.Packets[0].SourceDigests) != m2.Packets[0].SourceCount || len(m2.Packets[0].SourceDigests) == 0 || len(m2.Packets[0].SourceDigests[0].SHA256) != 64 {
+		return CheckFail(SeverityCritical, ModuleIDPack, check, "Sec 3 per-source SourceDigests parity failed")
 	}
 	_ = os.MkdirAll(filepath.Join(agents, "plans", "active"), 0o755)
 	bigText := strings.Repeat("Sovereign deterministic telemetry line.\n", 260)

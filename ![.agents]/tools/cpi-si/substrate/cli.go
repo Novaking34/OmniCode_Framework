@@ -10,14 +10,14 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-12
+// @updated       2026-12-18
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Dispatch boot|host|reel|signal|hook|tail|bench|skills|games|audit|pack|preflight|version
+// @role          Dispatch boot|host|reel|signal|hook|tail|bench|skills|games|audit|pack|sandbox|airlock|mcp|preflight|version
 // @maturity      Rev 5 Operational Baseline | Scene A Self-Owned Tooling
 // @chassis       zero-external-deps | Pure stdlib flag.ContinueOnError router
-// @scale         O(1) subcommand dispatch + 14-gate preflight orchestration
+// @scale         O(1) subcommand dispatch + 17-gate preflight orchestration
 // @seams         in: all substrate cogs | used_by: cmd/cpi-si/main.go
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Deterministic exit codes: 0 ok, 1 runtime/audit fail, 2
@@ -158,6 +158,12 @@ func RunCLIWithStdin(args []string, stdin io.Reader, stdout, stderr io.Writer) i
 		return runAuditCmd(rest, stdout, stderr)
 	case "pack":
 		return runPackCmd(rest, stdout, stderr)
+	case "sandbox":
+		return runSandboxCmd(rest, stdin, stdout, stderr)
+	case "airlock":
+		return runAirlockCmd(rest, stdout, stderr)
+	case "mcp":
+		return runMCPCmd(rest, stdin, stdout, stderr)
 	case "preflight":
 		return RunPreflightCmd(rest, stdout, stderr)
 	default:
@@ -188,6 +194,9 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "  cpi-si games     [--agents-dir PATH] [--list] [--card SLUG] [--play SLUG|all] [--subject TEXT] [--sense TEXT|--sense-file PATH] [--scan-session ID|--scan-latest] [--proof-sheet SLUG] [--scale DIR] [--check]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si pack      [--agents-dir PATH] [--repo-root PATH] [--out DIR] [--max-kb 512]")
+	_, _ = fmt.Fprintln(w, "  cpi-si sandbox   [--agents-dir PATH] [--root PATH] [--cwd DIR] [--maint] [--isolated-env] [--init|--status|--advise|--check-path PATH|--reset|--log|--shell|--exec -- CMD]")
+	_, _ = fmt.Fprintln(w, "  cpi-si airlock   [--agents-dir PATH] [--root PATH] [--review-dir PATH] [--init|--status|--token [--reveal|--rotate]|--ping-phone|--ingest-md PATH|--send|--inbox|--outbox|--submit-phone|--gates|--approve-gate ID|--reject-gate ID|--staged|--show-staged ID|--verify-staged ID|--apply-staged ID|--reject-staged ID|--live-token [--dry-run]|--serve [--lan|--bind ADDR]]")
+	_, _ = fmt.Fprintln(w, "  cpi-si mcp       [--stdio] [--agents-dir PATH] [--root PATH] [--remote-scope]")
 	_, _ = fmt.Fprintln(w, "  cpi-si preflight")
 	_, _ = fmt.Fprintln(w, "  cpi-si version | help")
 }
@@ -662,12 +671,263 @@ func runGamesCmd(args []string, stdout, stderr io.Writer) int {
 	return ExitOK
 }
 
-// RunPreflightCmd executes all 14 substrate Block 4 self-audit cogs cleanly.
+func runSandboxCmd(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	// Split optional `-- CMD [ARGS...]` before flag parsing so child flags pass untouched.
+	flagArgs := args
+	var cmdArgs []string
+	for i, a := range args {
+		if a == "--" {
+			flagArgs = args[:i]
+			cmdArgs = args[i+1:]
+			break
+		}
+	}
+
+	fs := flag.NewFlagSet("sandbox", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	rootFlag := fs.String("root", "", "Override scratch root directory (must satisfy quarantine rules)")
+	cwdFlag := fs.String("cwd", "", "Working directory for --exec or --shell (default: scratch work/ or repo root)")
+	hostRootFS := fs.String("host-rootfs", "", "Optional /proc root dir override for RAM headroom checks")
+	minRAM := fs.Int64("min-ram-mib", DefaultSandboxMinRAMMiB, "Minimum MemAvailable MiB floor (default 3072)")
+	timeoutSec := fs.Int("timeout-sec", DefaultSandboxTimeoutSec, "Wall-clock timeout in seconds for --exec (1..600)")
+	maintFlag := fs.Bool("maint", false, "Confirm deliberate read-first host maintenance stewardship (enables sudo mutations)")
+	isolatedEnvFlag := fs.Bool("isolated-env", false, "Opt-in clean-room trial env (scrubs credentials & isolates HOME/TMPDIR)")
+	initFlag := fs.Bool("init", false, "Initialize Level 2 Zero-Brick Stewardship Workbench directories & manifest")
+	statusFlag := fs.Bool("status", false, "Show Level 2 workbench posture, 3 Wisdom Pillars & RAM headroom")
+	adviseFlag := fs.Bool("advise", false, "Evaluate a command via Pillars 1 & 2 (Zero-Brick + Tool-vs-Shell wisdom)")
+	checkPathFlag := fs.String("check-path", "", "Evaluate a filesystem path via Pillar 3 (Read-First vs Wise-Write compass)")
+	intentFlag := fs.String("intent", "read", "Intent for --check-path (read|write)")
+	resetFlag := fs.Bool("reset", false, "Wipe disposable work/tmp/cache while keeping notes/ & flight_recorder.jsonl")
+	logFlag := fs.Bool("log", false, "Display recent redacted flight_recorder.jsonl entries")
+	logLimit := fs.Int("limit", DefaultSandboxLogLimit, "Max flight_recorder.jsonl lines for --log")
+	shellFlag := fs.Bool("shell", false, "Open interactive Level 2 Stewardship Workbench shell")
+	execFlag := fs.Bool("exec", false, "Run one bounded command under the 3 Zero-Brick Wisdom Pillars")
+	if err := fs.Parse(flagArgs); err != nil {
+		return ExitUsageError
+	}
+	if len(cmdArgs) == 0 && len(fs.Args()) > 0 {
+		cmdArgs = fs.Args()
+	}
+
+	var agentsDir string
+	if !*adviseFlag && strings.TrimSpace(*checkPathFlag) == "" && strings.TrimSpace(*rootFlag) == "" {
+		resolved, err := ResolveAgentsDir(*agentsDirFlag)
+		if err != nil {
+			_, _ = fmt.Fprintf(stderr, "sandbox error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		agentsDir = resolved
+	} else if strings.TrimSpace(*agentsDirFlag) != "" {
+		agentsDir = *agentsDirFlag
+	}
+
+	code, err := RunSandbox(agentsDir, SandboxOptions{
+		Root:        *rootFlag,
+		Cwd:         *cwdFlag,
+		HostRootFS:  *hostRootFS,
+		MinRAMMiB:   *minRAM,
+		TimeoutSec:  *timeoutSec,
+		Maint:       *maintFlag,
+		IsolatedEnv: *isolatedEnvFlag,
+		Init:        *initFlag,
+		Status:      *statusFlag,
+		Advise:      *adviseFlag,
+		CheckPath:   *checkPathFlag,
+		Intent:      *intentFlag,
+		Reset:       *resetFlag,
+		Log:         *logFlag,
+		LogLimit:    *logLimit,
+		Shell:       *shellFlag,
+		Exec:        *execFlag,
+		CmdArgs:     cmdArgs,
+		Stdin:       stdin,
+	}, stdout, stderr)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "sandbox error: %v\n", err)
+		if code == ExitOK {
+			return ExitRuntimeFail
+		}
+		return code
+	}
+	return code
+}
+
+func runAirlockCmd(args []string, stdout, stderr io.Writer) int {
+	flagArgs := args
+	var cmdArgs []string
+	for i, a := range args {
+		if a == "--" {
+			flagArgs = args[:i]
+			cmdArgs = args[i+1:]
+			break
+		}
+	}
+
+	fs := flag.NewFlagSet("airlock", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	repoRootFlag := fs.String("repo-root", "", "Explicit path to workspace repository root")
+	rootFlag := fs.String("root", "", "Override companion_airlock runtime directory")
+	reviewDirFlag := fs.String("review-dir", "", "Override unified _PHONE_REVIEW/ overlay directory")
+	sandboxRootFlag := fs.String("sandbox-root", "", "Override Level 2 sandbox directory")
+	hostRootFS := fs.String("host-rootfs", "", "Optional /proc root dir override")
+	initFlag := fs.Bool("init", false, "Initialize companion airlock directories, token & outbox sheet")
+	statusFlag := fs.Bool("status", false, "Show bidirectional Phone <-> PC airlock status")
+	jsonFlag := fs.Bool("json", false, "Emit structured JSON output")
+	tokenFlag := fs.Bool("token", false, "Show masked pairing token fingerprint")
+	revealFlag := fs.Bool("reveal", false, "Reveal raw pairing token locally for phone setup")
+	rotateFlag := fs.Bool("rotate", false, "Rotate pairing token secret")
+	sendFlag := fs.Bool("send", false, "Send a PC -> Phone card into the outbox")
+	inboxFlag := fs.Bool("inbox", false, "List recent Phone -> PC inbox entries")
+	outboxFlag := fs.Bool("outbox", false, "List recent PC -> Phone outbox cards")
+	unackedFlag := fs.Bool("unacked", false, "Filter --outbox to unacknowledged cards only")
+	submitPhoneFlag := fs.Bool("submit-phone", false, "Submit a simulated/scripted Phone -> PC request")
+	ingestMDFlag := fs.String("ingest-md", "", "Extract fenced script/file blocks from Drive Mobile_Inbox markdown into _PHONE_REVIEW/")
+	gatesFlag := fs.Bool("gates", false, "List Tier-2B pending & historical gate tickets")
+	approveGate := fs.String("approve-gate", "", "PC-FINAL: approve and execute gate ticket ID via Level 2 sandbox")
+	rejectGate := fs.String("reject-gate", "", "PC-FINAL: reject pending gate ticket ID")
+	stagedFlag := fs.Bool("staged", false, "List Tier-3 staged incoming phone changes")
+	showStaged := fs.String("show-staged", "", "Inspect staged change manifest, base_sha256 drift & content")
+	verifyStaged := fs.String("verify-staged", "", "PC-ONLY: verify staged _PHONE_REVIEW/ copy syntax & conflict markers")
+	applyStaged := fs.String("apply-staged", "", "PC-FINAL: apply staged change ID to disk (verified + base_sha256 locked)")
+	rejectStaged := fs.String("reject-staged", "", "PC-FINAL: reject staged change ID")
+	forceFlag := fs.Bool("force", false, "PC-FINAL override for base_sha256 drift on --apply-staged")
+	liveTokenFlag := fs.Bool("live-token", false, "Mint single-use Gemini 4 Live ephemeral token server-side")
+	pingPhoneFlag := fs.Bool("ping-phone", false, "Probe FaithNet Rung 1 peer RTT and queue a Light-IDE ping card")
+	dryRunFlag := fs.Bool("dry-run", false, "Offline dry-run check for --live-token")
+	serveFlag := fs.Bool("serve", false, "Serve bidirectional HTTP REST API, Mobile HUD & remote /mcp")
+	bindAddr := fs.String("bind", "", "Explicit listen address (default 127.0.0.1:8777 or 0.0.0.0:8777 with --lan)")
+	lanFlag := fs.Bool("lan", false, "Bind 0.0.0.0:8777 for FaithNet-HomeRoom LAN (faithnet.lan:8777)")
+	limit := fs.Int("limit", airlockDefaultLimit, "Max entries for --inbox / --outbox")
+	kind := fs.String("kind", "", "Request/card kind (note|query|ack|action|stage or chat_message|status_update|gate_prompt|build_receipt)")
+	title := fs.String("title", "", "Title or headline")
+	body := fs.String("body", "", "Message body text")
+	t4State := fs.String("t4", "", "Explicit T4 state tag for --send")
+	priority := fs.String("priority", "normal", "Outbox priority (normal|high)")
+	actionVerb := fs.String("verb", "", "Action verb for --submit-phone --kind action")
+	targetPath := fs.String("target-path", "", "Repo-relative target path for --submit-phone --kind stage")
+	content := fs.String("content", "", "Inline proposed file content for --kind stage")
+	contentFile := fs.String("content-file", "", "Read proposed file content from local file")
+	rationale := fs.String("rationale", "", "Rationale for gated action or staged change")
+	deviceID := fs.String("device-id", "cli-phone", "Device label for --submit-phone")
+	outboxID := fs.String("outbox-id", "", "Outbox message ID for --kind ack")
+	reason := fs.String("reason", "", "Decision rationale for approve/reject/apply")
+	if err := fs.Parse(flagArgs); err != nil {
+		return ExitUsageError
+	}
+	if len(cmdArgs) == 0 && len(fs.Args()) > 0 {
+		cmdArgs = fs.Args()
+	}
+
+	agentsDir := strings.TrimSpace(*agentsDirFlag)
+	if agentsDir == "" {
+		if resolved, err := ResolveAgentsDir(""); err == nil {
+			agentsDir = resolved
+		}
+	}
+
+	code, err := RunAirlock(AirlockCLIOptions{
+		AgentsDir:    agentsDir,
+		RepoRoot:     *repoRootFlag,
+		AirlockRoot:  *rootFlag,
+		ReviewDir:    *reviewDirFlag,
+		SandboxRoot:  *sandboxRootFlag,
+		HostRootFS:   *hostRootFS,
+		Init:         *initFlag,
+		Status:       *statusFlag,
+		JSONOut:      *jsonFlag,
+		Token:        *tokenFlag,
+		RevealToken:  *revealFlag,
+		RotateToken:  *rotateFlag,
+		Send:         *sendFlag,
+		Inbox:        *inboxFlag,
+		Outbox:       *outboxFlag,
+		UnackedOnly:  *unackedFlag,
+		SubmitPhone:  *submitPhoneFlag,
+		IngestMD:     *ingestMDFlag,
+		Gates:        *gatesFlag,
+		ApproveGate:  *approveGate,
+		RejectGate:   *rejectGate,
+		Staged:       *stagedFlag,
+		ShowStaged:   *showStaged,
+		VerifyStaged: *verifyStaged,
+		ApplyStaged:  *applyStaged,
+		RejectStage:  *rejectStaged,
+		Force:        *forceFlag,
+		LiveToken:    *liveTokenFlag,
+		PingPhone:    *pingPhoneFlag,
+		DryRun:       *dryRunFlag,
+		Serve:        *serveFlag,
+		BindAddr:     *bindAddr,
+		LAN:          *lanFlag,
+		Limit:        *limit,
+		Kind:         *kind,
+		Title:        *title,
+		Body:         *body,
+		T4State:      *t4State,
+		Priority:     *priority,
+		ActionVerb:   *actionVerb,
+		TargetPath:   *targetPath,
+		Content:      *content,
+		ContentFile:  *contentFile,
+		Rationale:    *rationale,
+		DeviceID:     *deviceID,
+		OutboxID:     *outboxID,
+		Reason:       *reason,
+		CmdArgs:      cmdArgs,
+	}, stdout, stderr)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "airlock error: %v\n", err)
+		if code == ExitOK {
+			return ExitRuntimeFail
+		}
+		return code
+	}
+	return code
+}
+
+func runMCPCmd(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("mcp", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	stdioFlag := fs.Bool("stdio", true, "Serve MCP JSON-RPC 2.0 over stdin/stdout")
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	repoRootFlag := fs.String("repo-root", "", "Explicit path to repository root")
+	rootFlag := fs.String("root", "", "Override companion_airlock runtime directory")
+	remoteScope := fs.Bool("remote-scope", false, "Run Stdio server restricted to remote_phone MCP scope (7 tools)")
+	if err := fs.Parse(args); err != nil {
+		return ExitUsageError
+	}
+	_ = *stdioFlag
+	agentsDir := strings.TrimSpace(*agentsDirFlag)
+	if agentsDir == "" {
+		if resolved, err := ResolveAgentsDir(""); err == nil {
+			agentsDir = resolved
+		}
+	}
+	cfg, err := ResolveAirlockConfig(agentsDir, *repoRootFlag, *rootFlag)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "mcp error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	origin := OriginLocalPC
+	if *remoteScope {
+		origin = OriginRemotePhone
+	}
+	if err := ServeMCPStdio(cfg, origin, stdin, stdout); err != nil {
+		_, _ = fmt.Fprintf(stderr, "mcp error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	return ExitOK
+}
+
+// RunPreflightCmd executes all 17 substrate Block 4 self-audit cogs cleanly.
 //
 // ### For Architects, Operators & Non-Programmers:
 // Runs every module's built-in 4-section self-audit (`types`, `paths`, `host`,
 // `signals`, `reel`, `hooks`, `tail`, `bench`, `skills`, `games`, `boot`,
-// `audit`, `pack`, `cli`) in under a second and prints a clear 14/14 summary.
+// `audit`, `pack`, `sandbox`, `airlock`, `bridge_mcp`, `cli`) in under a second
+// and prints a clear 17/17 summary.
 //
 // ### For Systems Programmers & Engine Architects:
 // Rejects extraneous flags via FlagSet cleanly, invokes every Block 4 gate
@@ -693,6 +953,9 @@ func RunPreflightCmd(args []string, stdout, stderr io.Writer) int {
 		PreflightBoot,
 		PreflightAudit,
 		PreflightPack,
+		PreflightSandbox,
+		PreflightAirlock,
+		PreflightBridgeMCP,
 		PreflightCLI,
 	}
 
@@ -766,7 +1029,7 @@ func PreflightCLI() CheckResult {
 	out.Reset()
 	PrintUsage(&out)
 	usage := out.String()
-	for _, verb := range []string{"boot", "host", "reel", "signal", "hook", "tail", "bench", "skills", "games", "audit", "pack", "preflight", "version"} {
+	for _, verb := range []string{"boot", "host", "reel", "signal", "hook", "tail", "bench", "skills", "games", "audit", "pack", "sandbox", "airlock", "mcp", "preflight", "version"} {
 		if !strings.Contains(usage, verb) {
 			return CheckFail(SeverityCritical, ModuleIDCLI, check, fmt.Sprintf("Sec 4 PrintUsage missing verb %q", verb))
 		}

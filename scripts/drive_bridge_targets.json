@@ -1,0 +1,440 @@
+{
+  "_metadata": {
+    "project": "OmniCode Framework / Big House Ecosystem",
+    "file": "scripts/drive_bridge_targets.json",
+    "id": "scripts.drive_bridge_targets",
+    "layer": "Layer 2: Sovereign Workspace-to-Google-Drive Living Bridge Manifest",
+    "archetype": "bridge_manifest | sha256_wal_registry",
+    "version": "0.1.3-dev",
+    "interface_rev": "Rev 5",
+    "created": "2026-12-16",
+    "updated": "2026-12-16",
+    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
+    "repository": "https://github.com/Novaking34/OmniCode_Framework",
+    "role": "Canonical 50-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference & .links/ mirrors.",
+    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 50 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating) are tracked here."
+  },
+  "gcp_project_id": "gen-lang-client-0301097218",
+  "wal_rel_path": "omnicode/target/drive_bridge_wal.json",
+  "folders": {
+    "bridge_root": "1Uwd8C7IKhxcXe92EiboYFiknplrDk2L_",
+    "knowledge_docs": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+    "knowledge_raw": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh",
+    "lang_ref": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+    "links_root": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV",
+    "links_batches": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+  },
+  "targets": [
+    {
+      "id": "kp_doc_01",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/01_bios_identity_and_host.md",
+      "drive_id": "1kJ027XoMX9OLm17yq1Xaxx5q8tKfh274u7DBObKvr8Y",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "01 - BIOS Identity, Voice & Host Calibration"
+    },
+    {
+      "id": "kp_doc_02",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/02_silas_workshop_journals.md",
+      "drive_id": "1w_b2rPwpap8s71W6DhFEi6tAbNn6w1eyAJM9ArF8gcE",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "02 - Silas Oren Reflective & Architecture Journals"
+    },
+    {
+      "id": "kp_doc_03",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/03_living_grammar_and_lineage.md",
+      "drive_id": "1T1f8M_ZirLvXAYNCy-ERzWizRWwwhRT1XCE0KMVQ0Y8",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "03 - OmniCode Living Grammar & Provenance Lineage"
+    },
+    {
+      "id": "kp_doc_04",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/04_plans_and_offshoots.md",
+      "drive_id": "1xdH2htBy6vc8Jtnwo022AZU1cX7PoZAhCHqLuK-BkUM",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "04 - Active Runway, Vision & Offshoot Plans"
+    },
+    {
+      "id": "kp_doc_05",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/05_empirical_reports_and_skills.md",
+      "drive_id": "1DWdzWlN7IxgceEpj6SGyYbId77Cc-A5z5QrfdzhPMY4",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "05 - Empirical Dissertation Reports & Operational Skills"
+    },
+    {
+      "id": "kp_doc_06",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs.md",
+      "drive_id": "1yg1yczXYi4FT0_KiYUM7ua7drX02idrkt5lJMVF1uCw",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "06 - OmniCode Language Specs & Track Architecture"
+    },
+    {
+      "id": "kp_doc_08",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/08_visual_repo_atlas.md",
+      "drive_id": "13dJofgzAKYJy364TH9dHdE5ctahGbWwUCQ-KeGlnwn4",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "08 - Big House Visual Repo Atlas & Static GitHub Links"
+    },
+    {
+      "id": "kp_raw_01",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/01_bios_identity_and_host.md",
+      "drive_id": "1eE03CUpEDZJudwkB-vFl1VM7ONXWYAAU",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_02",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/02_silas_workshop_journals.md",
+      "drive_id": "1CtDN2vupKppYCzqOHzo73UneFTpsIM4m",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_03",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/03_living_grammar_and_lineage.md",
+      "drive_id": "1shrYDQBO_Kup_mM5WnNr5u_nd0uECk1N",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_04",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/04_plans_and_offshoots.md",
+      "drive_id": "18iQtfnx2lJzrygj9veMoa-2un87X7TxO",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_05",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/05_empirical_reports_and_skills.md",
+      "drive_id": "13iRzUjL6gfLzGDxljscoe2IWiQcV0F0H",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_06",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs.md",
+      "drive_id": "1tMuutuYwVaB6rX7FyQmlE03G7rheYmOX",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_08",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/08_visual_repo_atlas.md",
+      "drive_id": "1Ur5fL2kVHDekg_vjR2eL2PXa5q8Di4Gv",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_manifest",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/KNOWLEDGE_PACK_MANIFEST.json",
+      "drive_id": "1CZsQY5rzsE9MpUid2pZgvyqEUf7v_Xbg",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "lang_doc_syntax",
+      "group": "lang_ref_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/.agents/language/reference/SYNTAX.md",
+      "drive_id": "1uqbLkZSUI521K8mDoRgxsHXDKZDiEDWANchfWDuJgMU",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+      "title": "SYNTAX"
+    },
+    {
+      "id": "lang_doc_keyword",
+      "group": "lang_ref_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/.agents/language/reference/KEYWORD.md",
+      "drive_id": "11HhBUwIMzWwygCG3G8tq-qWp6pmKkqd-oezL8WdRrqg",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+      "title": "KEYWORD"
+    },
+    {
+      "id": "lang_doc_terminology",
+      "group": "lang_ref_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/.agents/language/reference/TERMINOLOGY.md",
+      "drive_id": "1tVf1wECpeFvSabr1kUeUsIhqUmJexsVMKuQB5VUpk_A",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+      "title": "TERMINOLOGY"
+    },
+    {
+      "id": "lang_doc_grammar",
+      "group": "lang_ref_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/.agents/language/reference/GRAMMAR.md",
+      "drive_id": "11coasptDsIWsWoQiMQnH4-K30iAvQEmesSefwJ0_Jm4",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+      "title": "GRAMMAR"
+    },
+    {
+      "id": "lang_raw_syntax",
+      "group": "lang_ref_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/.agents/language/reference/SYNTAX.md",
+      "drive_id": "1oHBwSRIVA3-CT6kX1cuB9BFzoQcddTmE",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+    },
+    {
+      "id": "lang_raw_keyword",
+      "group": "lang_ref_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/.agents/language/reference/KEYWORD.md",
+      "drive_id": "1L4PNLJc2Ein2uODrE3Aprc1wVffFtEFv",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+    },
+    {
+      "id": "lang_raw_terminology",
+      "group": "lang_ref_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/.agents/language/reference/TERMINOLOGY.md",
+      "drive_id": "1KVlfjyqMZp4ctPvQAzBpIZ9a2g03Z0or",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+    },
+    {
+      "id": "lang_raw_grammar",
+      "group": "lang_ref_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/.agents/language/reference/GRAMMAR.md",
+      "drive_id": "1D3swk_URKLdYo_7Ryj7gFWTSA4xSBpWk",
+      "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+    },
+    {
+      "id": "links_root_01",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/01_clean_room_track0_bedrock.md",
+      "drive_id": "1tNXYesSnXCAmPXbOjx2JcKm7HEqghmKz",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_02",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/02_clean_room_track7_and_build_house.md",
+      "drive_id": "1pk6HepQeLsS6ZCYLvBDyTIt4eomIvwIA",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_03",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/03_portable_bios_and_living_language.md",
+      "drive_id": "11UXxVLa36njSac-Ri_Y906yWkmzs9BsV",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_04",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/04_legacy_root_tracks_and_manuals.md",
+      "drive_id": "12b84m_z3rIBjpfFlrC3ShvuvqU4EWS5H",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_05",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/05_sovereign_submodules_faithnet_and_tenebris.md",
+      "drive_id": "1tb7WoqqAIMFCHleBE8LUSX7IMq8t2dLl",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_cleanroom_urls",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/ALL_CLEANROOM_RAW_URLS.txt",
+      "drive_id": "1TirFcPhA3u-lDGZDqng7WPJCJJcfC3Fi",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_tracked_urls",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/ALL_TRACKED_RAW_URLS.txt",
+      "drive_id": "1JgOKxdlAXOKiZHaaysWCo20kfOmNzdrV",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_manifest",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/MANIFEST.json",
+      "drive_id": "1R9-8_ct0eDS5cUi4E-npwKMWzaCo-qDF",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_root_readme",
+      "group": "links_root",
+      "kind": "gdrive_raw",
+      "local_path": ".links/README.md",
+      "drive_id": "1zJjCIVV61blUqs4wUkpDMWWyBYLuSh47",
+      "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    {
+      "id": "links_batch_00",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_00_golden_core_40.txt",
+      "drive_id": "19HKo7W2C96rsItHw4Iu7icshjn2IElXu",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_01",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_01_track0_manifests_data_config.txt",
+      "drive_id": "1ga9JXh3bzVWgj_IEUdE_-_YaeTmw37su",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_02",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_02_track0_headers_floors_0_to_2.txt",
+      "drive_id": "1PKuOWkWrIJoR0yW7UmoH438cEFe56cqz",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_03",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify.txt",
+      "drive_id": "1g10Ne2hpxM0zzKubKz6Y_bygV-pNYPVP",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_04_p1",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_04_track0_rust_mirrors_p1.txt",
+      "drive_id": "1ladWUaUIGMwaTPMYj2T-oy4kPNLHbBet",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_04_p2",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_04_track0_rust_mirrors_p2.txt",
+      "drive_id": "1C2lYSWZjpfDP0Wwx9OBS0csY0bLusXSu",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_05_p1",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p1.txt",
+      "drive_id": "1g_Y86YHdI10pGx-2gGsSIA0rHviRfb1q",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_05_p2",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p2.txt",
+      "drive_id": "1tMx33KZWKj3FehZs2-LynYBCwsokxq3x",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_05_p3",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p3.txt",
+      "drive_id": "17QKtuxNAsgItsYeXUB0LFbQuYum2O9kH",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_06",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_06_omnicode_library_docs.txt",
+      "drive_id": "1YffEX0tFjWJw-bO-K8UToPr7vkxe6by4",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_07_p1",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p1.txt",
+      "drive_id": "13U33bed3YY9A1Go1PwSIbUZWbbqsl6wf",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_07_p2",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p2.txt",
+      "drive_id": "1wUJpHgK1uuq_3ZGfFIZTKRMeyFOT0Tho",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_07_p3",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p3.txt",
+      "drive_id": "1mNUA63534pTeLwqhIYkbQ_el6tNaaynj",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_07_p4",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p4.txt",
+      "drive_id": "1QZwqZhomWvzHJBloCUbR-qPnwRa9uzvN",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_07_p5",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p5.txt",
+      "drive_id": "1CM4ORHHqkMBwrbeq35UB8TBgRlVXYEtk",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_07_p6",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p6.txt",
+      "drive_id": "11pMWyJlJATp3VU2TWUKBkK0RLj7EjhwT",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_08_p1",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt",
+      "drive_id": "1sNj_FCpTO18GNkcLZ9y0hq1lJEVw7AMu",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_08_p2",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p2.txt",
+      "drive_id": "1w3rQg7KBKYDtxmHvmL1lm-O2W9scr7y1",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    }
+  ]
+}

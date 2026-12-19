@@ -216,9 +216,12 @@ enum omnicode_trit_hub_axioms {                                                 
 /** @brief Bridge generated/CLI OMNI_TRIT_REQUIRE_ALL into _DEFAULT closure latch. */                                // | || [O.4.1] DOC_BRQ ||
 #define OMNI_TRIT_REQUIRE_ALL_DEFAULT OMNI_TRIT_REQUIRE_ALL                                                          // | || [O.4.1] SET_BRQ ||
 #endif                                                                                                               // | || [O.4.1] END_BRQ ||
-#if (OMNI_TRIT_HAS_GEN_CONFIG > 0) || defined(OMNI_TRIT_DEF_MASK)                                                    // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config or -D DEF_MASK override applied. */                      // | || [O.4.1] DOC_IN1 ||
+#if (OMNI_TRIT_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                              // | || [O.4.1] CHK_IN1 ||
+/** @brief Compile-time provenance: 1 when generated bedrock_config.gen.h was mounted. */                            // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TRIT_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON1 ||
+#elif defined(OMNI_TRIT_DEF_MASK)                                                                                    // | || [O.4.1] CHK_INM ||
+/** @brief Compile-time provenance: 1 when -D DEF_MASK override applied. */                                          // | || [O.4.1] DOC_INM ||
+#define OMNI_TRIT_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ONM ||
 #elif defined(OMNI_TRIT_STAGE_EXPLICIT_DEFAULT) || defined(OMNI_TRIT_REQUIRE_ALL_DEFAULT)                            // | || [O.4.1] CHK_IN2 ||
 /** @brief Compile-time provenance: 1 when -D STAGE_EXPLICIT or REQUIRE_ALL override applied. */                     // | || [O.4.1] DOC_IN2 ||
 #define OMNI_TRIT_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON2 ||
@@ -851,7 +854,8 @@ omni_trit_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
   OMNI_TRIPWIRE_GATE(seals_ok && abi_ok && dag_ok, OMNI_TRIT_HUB_HALT);                                              // | || [A.1.2] S1_HLT  ||
   if (((OMNI_TRIT_CFG_INJECTED > 0) && !allow_injected_proceed)                                                      // | || [A.1.2] S1_INJ  ||
       || (OMNI_TRIT_DEF_MASK != OMNI_TRIT_MASK_ALL)                                                                  // | || [A.1.2] S1_PAR  ||
-      || (OMNI_TRIT_STAGE_EXPLICIT_DEFAULT != OMNI_TRIT_FLAG_OFF)) {                                                 // | || [A.1.2] S1_EXP  ||
+      || (OMNI_TRIT_STAGE_EXPLICIT_DEFAULT != OMNI_TRIT_FLAG_OFF)                                                    // | || [A.1.2] S1_EXP  ||
+      || (OMNI_TRIT_REQUIRE_ALL_DEFAULT != OMNI_TRIT_FLAG_ON)) {                                                     // | || [A.1.2] S1_REQ  ||
     return OMNI_TRIT_HUB_AWAIT;                                                                                      // | || [A.1.2] S1_AWT  ||
   }                                                                                                                  // | || [A.1.2] S1_ENDI ||
   return OMNI_TRIT_HUB_PROCEED;                                                                                    // ==| || [A.1.2] S1_OK   ||
@@ -884,12 +888,17 @@ omni_trit_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
 #endif                                                                                                               // | || [A.2.1] E_HM    ||
 /** @brief True iff all bits in mask m are active in OMNI_TRIT_ACTIVE_MASK. */                                       // | || [A.2.1] DOC_HM  ||
 #define OMNI_TRIT_HAS_MASK(m) ((OMNI_TRIT_MASK_U & (unsigned)(m)) == (unsigned)(m))                                  // | || [A.2.1] DEF_HM  ||
+#ifdef OMNI_TRT_F0_OK_                                                                                               // | || [A.2.1] CLR_F0  ||
+#undef OMNI_TRT_F0_OK_                                                                                               // | || [A.2.1] UN_F0   ||
+#endif                                                                                                               // | || [A.2.1] E_F0    ||
+/** @brief Internal Floor 2A codes O(1) seal latch keeping Stage-0 macro <= 98 code cols. */                         // | || [A.2.1] DOC_F0  ||
+#define OMNI_TRT_F0_OK_ ((unsigned)OMNI_SENTINELS_CODES_SEALED != 0U)                                                // | || [A.2.1] DEF_F0  ||
 #ifdef OMNI_TRIT_AUDIT_FLOOR0                                                                                        // | || [A.2.1] CLR_AF0 ||
 #undef OMNI_TRIT_AUDIT_FLOOR0                                                                                        // | || [A.2.1] UN_AF0  ||
 #endif                                                                                                               // | || [A.2.1] E_AF0   ||
 #if (OMNI_TRIT_ACTIVE_MASK == OMNI_TRIT_MASK_NONE)                                                                   // | || [A.2.1] TIP_AF0 ||
-/** @brief Runs Floor 2A codes.h readiness (covering Floor 0) when Floor 2C is staged at 0x00. */                    // | || [A.2.1] DOC_F01 ||
-#define OMNI_TRIT_AUDIT_FLOOR0() omni_codes_is_ready()                                                               // | || [A.2.1] AF0_ON  ||
+/** @brief Checks Floor 0/2A O(1) sealed baton latches when Floor 2C is staged at 0x00. */                           // | || [A.2.1] DOC_F01 ||
+#define OMNI_TRIT_AUDIT_FLOOR0() (((unsigned)OMNI_PRELUDE_SEALED != 0U) && OMNI_TRT_F0_OK_)                          // | || [A.2.1] AF0_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_AF0  ||
 /** @brief Floor 0/2A audit transitively covered by mounted Floor 2C leaf tip (no-op true). */                       // | || [A.2.1] DOC_F00 ||
 #define OMNI_TRIT_AUDIT_FLOOR0() (OMNI_TRIT_FLAG_ON != OMNI_TRIT_FLAG_OFF)                                           // | || [A.2.1] AF0_OFF ||
@@ -992,7 +1001,16 @@ omni_trit_hub_t4_meet(                                                          
     enum omnicode_trit_hub_status a,                                                                                 // | || [A.2.2] FN_MT2  ||
     enum omnicode_trit_hub_status b                                                                                  // | || [A.2.2] FN_MT3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_MT4  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [A.2.2] MT_MIN  ||
+  if ((a <= OMNI_TRIT_HUB_HALT) || (b <= OMNI_TRIT_HUB_HALT)) {                                                      // | || [A.2.2] MT_HLT  ||
+    return OMNI_TRIT_HUB_HALT;                                                                                       // | || [A.2.2] MT_HR   ||
+  }                                                                                                                  // | || [A.2.2] MT_HE   ||
+  if ((a <= OMNI_TRIT_HUB_ROLLBACK) || (b <= OMNI_TRIT_HUB_ROLLBACK)) {                                              // | || [A.2.2] MT_RBK  ||
+    return OMNI_TRIT_HUB_ROLLBACK;                                                                                   // | || [A.2.2] MT_RR   ||
+  }                                                                                                                  // | || [A.2.2] MT_RE   ||
+  if ((a <= OMNI_TRIT_HUB_AWAIT) || (b <= OMNI_TRIT_HUB_AWAIT)) {                                                    // | || [A.2.2] MT_AWT  ||
+    return OMNI_TRIT_HUB_AWAIT;                                                                                      // | || [A.2.2] MT_AR   ||
+  }                                                                                                                  // | || [A.2.2] MT_AE   ||
+  return OMNI_TRIT_HUB_PROCEED;                                                                                    // ==| || [A.2.2] MT_MIN  ||
 }                                                                                                                    // | || [A.2.2] END_MT  ||
 /** @brief Validate 8B Hub card (NULL->-1, void/0xFFFF->-2, bad rev/mask/flag->-1, ok->+1/0). */                     // | || [A.2.2] DOC_VL  ||
 OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_VL  ||
@@ -1036,13 +1054,15 @@ omni_trit_resolve_cfg_from(                                                     
   const omnicode_trit_cfg_t *const chosen = (cfg != OMNI_NULL) ? cfg : &def_cfg;                                     // | || [A.2.2] RS_CHS  ||
   const omnicode_trit_hub_source_t flb_src = OMNI_CATCH_OR(                                                          // | || [A.2.2] RS_FS1  ||
       OMNI_TRIT_CFG_INJECTED > 0, OMNI_TRIT_SRC_CONFIG, OMNI_TRIT_SRC_FALLBACK);                                     // | || [A.2.2] RS_FS2  ||
-  const omnicode_trit_hub_source_t eff_src = (cfg == OMNI_NULL) ? flb_src                                            // | || [A.2.2] RS_ES1  ||
-      : ((caller_src == OMNI_TRIT_SRC_FALLBACK) ? OMNI_TRIT_SRC_DATA : caller_src);                                  // | || [A.2.2] RS_ES2  ||
+  omnicode_trit_hub_source_t eff_src = flb_src;                                                                      // | || [A.2.2] RS_ES1  ||
   enum omnicode_trit_hub_status st = omni_trit_validate_cfg(chosen);                                                 // | || [A.2.2] RS_VAL  ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_HUB_HALT, OMNI_TRIT_HUB_HALT);                                                  // | || [A.2.2] RS_HLT  ||
   OMNI_THROW_IF(st == OMNI_TRIT_HUB_ROLLBACK, OMNI_TRIT_HUB_ROLLBACK);                                               // | || [A.2.2] RS_RBK  ||
   OMNI_THROW_IF((out_cfg == OMNI_NULL) || !omni_trit_source_is_valid(caller_src),                                    // | || [A.2.2] RS_NL1  ||
       OMNI_TRIT_HUB_ROLLBACK);                                                                                       // | || [A.2.2] RS_NUL  ||
+  if (cfg != OMNI_NULL) {                                                                                            // | || [A.2.2] RS_ES2  ||
+    eff_src = (caller_src == OMNI_TRIT_SRC_FALLBACK) ? OMNI_TRIT_SRC_DATA : caller_src;                              // | || [A.2.2] RS_ES3  ||
+  }                                                                                                                  // | || [A.2.2] RS_ES4  ||
   if ((cfg == OMNI_NULL) || omni_trit_source_has_config(eff_src)) {                                                  // | || [A.2.2] RS_CFG  ||
     st = omni_trit_hub_t4_meet(st, OMNI_TRIT_HUB_AWAIT);                                                             // | || [A.2.2] RS_CAW  ||
   }                                                                                                                  // | || [A.2.2] RS_ECF  ||
@@ -1194,8 +1214,6 @@ omni_trit_hub_triad_gate_core_(                                                 
   const bool injected = (OMNI_TRIT_CFG_INJECTED > 0);                                                                // | || [A.3.2] INJ_FLG ||
   const omnicode_trit_hub_source_t exp_flb = OMNI_CATCH_OR(                                                          // | || [A.3.2] EXP_F1  ||
       injected, OMNI_TRIT_SRC_CONFIG, OMNI_TRIT_SRC_FALLBACK);                                                       // | || [A.3.2] EXP_F2  ||
-  const omnicode_trit_hub_source_t exp_dat =                                                                         // | || [A.3.2] EXP_D1  ||
-      (caller_src == OMNI_TRIT_SRC_FALLBACK) ? OMNI_TRIT_SRC_DATA : caller_src;                                      // | || [A.3.2] EXP_D2  ||
   omnicode_trit_cfg_t resolved;                                                                                      // | || [A.3.2] RES_CF  ||
   omnicode_trit_hub_source_t src = OMNI_TRIT_SRC_FALLBACK;                                                           // | || [A.3.2] RES_SR  ||
   enum omnicode_trit_hub_status st;                                                                                  // | || [A.3.2] ST_VAR  ||
@@ -1205,6 +1223,8 @@ omni_trit_hub_triad_gate_core_(                                                 
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_HUB_HALT, OMNI_TRIT_HUB_HALT);                                                  // | || [A.3.2] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIT_HUB_ROLLBACK, OMNI_TRIT_HUB_ROLLBACK);                                               // | || [A.3.2] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.2] EXP_IF  ||
+    const omnicode_trit_hub_source_t exp_dat =                                                                       // | || [A.3.2] EXP_D1  ||
+        (caller_src == OMNI_TRIT_SRC_FALLBACK) ? OMNI_TRIT_SRC_DATA : caller_src;                                    // | || [A.3.2] EXP_D2  ||
     prov_ok = (src == exp_dat)                                                                                       // | || [A.3.2] PRV_D1  ||
         && (resolved.interface_rev == probe_cfg->interface_rev)                                                      // | || [A.3.2] PRV_D2  ||
         && (resolved.def_mask == probe_cfg->def_mask)                                                                // | || [A.3.2] PRV_D3  ||
@@ -1322,7 +1342,8 @@ omni_trit_hub_edge_probe_core_(bool sa_ok) OMNI_NOEXCEPT {                      
   leaf_ok = ((unsigned int)OMNI_TRIT_ARITH_SEALED != 0U)                                                             // | || [A.4.1] LF_AR1  ||
       && ((unsigned int)OMNI_TRIT_CUBE_SEALED != 0U);                                                                // | || [A.4.1] LF_CB1  ||
   all_ok = dag_ok && meet_ok && gate_ok && leaf_ok;                                                                  // | || [A.4.1] CHK_ALL ||
-  return OMNI_CATCH_OR(all_ok, OMNI_TRIT_HUB_PROCEED, OMNI_TRIT_HUB_ROLLBACK);                                     // ==| || [A.4.1] EPC_RET ||
+  OMNI_CLEAR_IF(all_ok, OMNI_TRIT_HUB_PROCEED);                                                                      // | || [A.4.1] EPC_OK  ||
+  return OMNI_TRIT_HUB_ROLLBACK;                                                                                   // ==| || [A.4.1] EPC_RET ||
 }                                                                                                                    // | || [A.4.1] END_EPC ||
 /** @brief Probe 5/16 linear DAG masks, t4_meet laws, 4-state gate & cube.h tip emergence. */                        // | || [A.4.1] DOC_HEP ||
 OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.4.1] RET_HEP ||

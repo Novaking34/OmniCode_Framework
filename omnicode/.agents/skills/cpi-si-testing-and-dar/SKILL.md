@@ -21,7 +21,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-06
-@updated       2026-12-13
+@updated       2026-12-19
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -246,6 +246,7 @@ Strict verification in OmniCode is **not a gatekeeper**; it is a two-way diagnos
 1. **Two-Way Diagnosis (`Code Instability` vs. `Coverage Gap` / `Outdated Test`):** When upgrading code or data vaults safely, tests answer two distinct questions -- whether the upgraded artifact became *unstable* (broken dialect portability, mutated caller sinks, twin drift) OR whether the *test coverage* itself had a blind spot or outdated pre-standard assumption (such as `c_dual_reader_parity.c` missing `tb_doc.truncated` streaming parity against `playtest_abi.rs`). Always run [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md) before deciding which side moves.
 2. **Design *Knowing* Testing Awaits (Never Teach to the Test):** Author Blocks `1 -> 2 -> 3` to satisfy the complete 4-state `T4` + provenance geometry upfront rather than writing narrow patches shaped around today's external assertions. That cures agentic Goodhart reward-hacking before tests even run.
 3. **Physical Proof-of-Work -> Sub-Millisecond Background Immunity:** Seeing longer unpruned runtime numbers first (e.g., `2.57s -- 3.61s` `-O0` header suites) proves live Block 4 instructions are genuinely firing in silicon rather than being dead-code-eliminated or stripped by `NDEBUG`. Once Ladder-and-Baton frontier pruning aligns the gears (`0.23s` across `43` polyglot probes with zero weakened assertions), those exact Flight Cards cross from stop-the-world build gates into permanently armed, sub-millisecond background DAR heartbeat checks.
+4. **Railway-Interlocked, Host-RAM-Elastic Concurrency ([`cpi-si-ladder-and-baton`](../cpi-si-ladder-and-baton/SKILL.md)):** Concurrency is not the enemy -- unbudgeted cross-ladder flooding and circular contention are. Under the Railway Interlocking mental model, **multiple batons can run in parallel and pipeline across crossing `(Ladder, Rung)` tracks** whenever their prerequisites are cleared and their route fits inside live `/proc/meminfo` RAM-reserved berths (`floor((MemAvailable - 3,072 MiB) / perWorkerMiB)` via Track 7 `omni analyze t0` / `make analyze`, clamping explicit `-j` overrides to the live RAM ceiling and stepping down to `j=1` `0:AWAIT` whenever host memory tightens). Guard shared diamond junctions cleanly (never firing unbudgeted shell `&` floods across multi-GB tools and never feeding a whole-umbrella `55`-header TU into exponential IPA `-fanalyzer`), keeping non-ready or conflicting routes parked at `0:AWAIT` behind the signal rather than fouling the switch.
 
 ---
 
@@ -304,12 +305,12 @@ BLOCK 5: CLOSING BLOCK
 
 * Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md)
 * Test Mirror & Deliberation Evidence: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md), [`06_paired_coding_vs_vibe_coding_and_surprises.md`](../../lineage/methodology/06_paired_coding_vs_vibe_coding_and_surprises.md)
-* Sibling Core & Domain Skills: [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md)
+* Sibling Core & Domain Skills: [`cpi-si-ladder-and-baton`](../cpi-si-ladder-and-baton/SKILL.md), [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md)
 * Track 0 & Track 7 Canonical Specs (Outside `.agents/`): `<TRACK 0>/data/abi/sentinels/sentinels.toml`, `<TRACK 0>/data/abi/registers/registers.toml`, `<TRACK 7>/validator/rules/audit_standard/audit_standard.toml`
 
 ### `COMMIT` -- Closing Seal
 
 * **Receptor-Specific Immunity Outlasts Anxious Noise:** Every file defends itself at the cellular level (`Block 4`), external `4x4` stages prove soundness across altitudes, the 13 Tryte5 sentinels split hierarchically from Macro silicon reality to Micro cognitive sharpness, and DAR turns tests into living self-healing circuits.
-* **Status:** `@created 2026-12-06` / `@updated 2026-12-13`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-06` / `@updated 2026-12-19`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-11                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-17                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -123,6 +123,7 @@ bus_upstream_chassis_hex = "0x04"                                               
 upstream_sentinels_mask_hex = "0x07"                                                                                  # | || [O.3] UP_SNT    ||
 leaf_upstream_sentinels_hex = "0x01"                                                                                  # | || [O.3] UP_LF_S   ||
 upstream_registers_mask_hex = "0x07"                                                                                  # | || [O.3] UP_REG    ||
+upstream_integrity_mask_hex = "0x07"                                                                                  # | || [O.3] UP_INTG   ||
 csr_rights_slot_signed = -8                                                                                           # | || [O.3] CSR_RGT   ||
 csr_bus_slot_signed = -7                                                                                              # | || [O.3] CSR_BUS   ||
 csr_dma_slot_signed = -10                                                                                             # | || [O.3] CSR_DMA   ||
@@ -212,7 +213,7 @@ mask_all = 15                                                                   
 # ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Think of this sheet like a machine's nameplate and temperature gauge: it defines every  : || [O.5] HUMAN     ||
 # ||   :   silicon skill bit and safe operating envelope before any probe runs on live hardware.                        : || [O.5] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Rank-0 `{ ]` SSOT for Pass 2 Floor 4A `capabilities/` (`0x40`) in CSR    : || [O.5] ENGINE    ||
+# ||   : For Systems Programmers & Architects: Rank-0 `{ ]` SSOT for Floor 4A `capabilities/` (5/5, `0x40`) in CSR      : || [O.5] ENGINE    ||
 # ||   :   `@-8 whose/rights` (`48b`, `48..63==0`); Floor 5 `readers/tablet.h` reads downward (`Floor 4A < Floor 5`).   : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
@@ -544,12 +545,12 @@ relational_invariant = "capabilities.toml (6 domains, 48 bits, 4 envs, 5 entries
 below_clear_action = "flag Capability Mask / Thermal Envelope / Twin Desync (< +1:CLEAR)"                             # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
-# || | DOC: WHAT - Models 1-layer-up Pass 2 Floor 4A `capabilities/` consumption, 4-Signal Quad & DAR repair pointers.  | || [A.4] DOC_WHAT  ||
+# || | DOC: WHAT - Models 1-layer-up active Floor 4A `capabilities/` consumption, 4-Signal Quad & DAR repair pointers.  | || [A.4] DOC_WHAT  ||
 # || | DOC: WHY  - Preserves strict downward DAG (`Floor 5 readers/ -> Floor 4A/3/2/1/0`; `Floor 4A` never goes up).    | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every domain or envelope fault.      | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
-rung_layer = "Track 0 Rank 0 Data -> Floor 4A include/bedrock/capabilities/* (Pass 2) 1 layer up"                     # | || [A.4.1] RUNG    ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 4A include/bedrock/capabilities/* (5/5) 1 layer up"                        # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_floor4a_below_floor5_readers"                                              # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if reserved bits 48..63 unlock or thermal fault 0xF3/0xFF bypasses"                     # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
@@ -567,7 +568,7 @@ check_emergence = "sec=A.4 | target=capabilities/ | res=R5 | restore=sync 0x40 h
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
-# || | DOC: WHY  - Distinguishes staged Pass-2 data soundness (`+1:PROCEED`) from Pass-2 C header holds (`0:AWAIT`).    | || [A.5] DOC_WHY   ||
+# || | DOC: WHY  - Distinguishes active Floor 4A data/headers (`+1:PROCEED`) from Pass-2 `bedrock.h` mount (`0:AWAIT`). | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` locks final readiness before Block 5 executes.                | || [A.5] DOC_HOW   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
@@ -653,10 +654,10 @@ status = "TRACK_0_DATA_CAPABILITIES_TOML_SEALED"                                
 # ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Confirms every silicon feature domain and thermal tier stands ready for Pass 2 probes.  : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms every silicon feature domain and thermal tier backs active Floor 4A headers.   : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 4A capabilities ABI baton.       : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : Pass-2 `.h` placeholders rest cleanly at 0B until Pass 2 gates open.        : || [C.5] WIT_0     ||
+# ||   : - witness_await    (0:AWAIT)     : Floor 4A 5/5 headers active while bedrock.h Wave D mount awaits cleanly.    : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints domain bit overlap, reserved bit, or tier drift.     : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, thermal bypass, or Double HALT locks promotion.        : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Proverbs 28:18 (open:WEB) [C70.208[+0+-0]]                                                : || [C.5] 3RD_KEY   ||

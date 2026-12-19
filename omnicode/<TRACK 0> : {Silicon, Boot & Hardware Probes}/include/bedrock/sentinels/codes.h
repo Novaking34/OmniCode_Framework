@@ -717,7 +717,16 @@ OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_resolve_cfg( 
 /** @brief Combine two T4 codes states via meet-semilattice (-2 < -1 < 0 < +1). */                                   // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_codes_status                                                              // | || [B.3.1] RET_MET ||
 omni_codes_t4_meet(enum omnicode_codes_status a, enum omnicode_codes_status b) OMNI_NOEXCEPT {                       // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_CODES_HALT) || ((int)b <= (int)OMNI_CODES_HALT)) {                                        // | || [B.3.1] MT_HLT  ||
+    return OMNI_CODES_HALT;                                                                                          // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_CODES_ROLLBACK) || ((int)b == (int)OMNI_CODES_ROLLBACK)) {                                // | || [B.3.1] MT_RBK  ||
+    return OMNI_CODES_ROLLBACK;                                                                                      // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_CODES_AWAIT) || ((int)b == (int)OMNI_CODES_AWAIT)) {                                      // | || [B.3.1] MT_AWT  ||
+    return OMNI_CODES_AWAIT;                                                                                         // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_CODES_PROCEED;                                                                                       // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Classify octet (0..255) in O(1) assuming caller policy card eff is already validated. */                  // | || [B.3.1] DOC_EVV ||
 OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_eval_byte_valid_(                                 // | || [B.3.1] FN_EVV  ||
@@ -1195,7 +1204,8 @@ omni_codes_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_codes_eval_byte((uint8_t)OMNI_SENTINEL_NULL, &soft_nul) == OMNI_CODES_AWAIT)                          // | || [A.4.1] VL_NL0  ||
       && (omni_codes_eval_byte(OMNI_CODES_MID_DATA_120, &no_pay) == OMNI_CODES_ROLLBACK)                             // | || [A.4.1] VL_NPY  ||
       && (omni_codes_eval_byte((uint8_t)OMNI_SENTINEL_PROCEED, &no_ctl) == OMNI_CODES_ROLLBACK)                      // | || [A.4.1] VL_NCT  ||
-      && (omni_codes_eval_byte((uint8_t)OMNI_SENTINEL_PROCEED, OMNI_NULL) == OMNI_CODES_PROCEED)                     // | || [A.4.1] VL_DEF  ||
+      && (omni_codes_eval_byte((uint8_t)OMNI_SENTINEL_PROCEED, &strict_cfg) == OMNI_CODES_PROCEED)                   // | || [A.4.1] VL_STC  ||
+      && (omni_codes_eval_byte((uint8_t)OMNI_SENTINEL_PROCEED, OMNI_NULL) >= OMNI_CODES_AWAIT)                       // | || [A.4.1] VL_DEF  ||
       && (omni_codes_eval_byte(0U, &psn_cfg) == OMNI_CODES_HALT)                                                     // | || [A.4.1] VL_PSN  ||
       && (omni_codes_eval_byte(0U, &bad_cfg) == OMNI_CODES_ROLLBACK);                                                // | || [A.4.1] VL_BAD  ||
   meet_ok = (omni_codes_t4_meet(OMNI_CODES_PROCEED, OMNI_CODES_HALT) == OMNI_CODES_HALT)                             // | || [A.4.1] M_HLT   ||
@@ -1266,8 +1276,7 @@ omni_codes_macro_from_ground(enum omnicode_codes_status s_ground) OMNI_NOEXCEPT 
 OMNI_NODISCARD static inline enum omnicode_codes_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_codes_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] MAC_UP1 ||
-      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CODES_UPSTREAM_PRELUDE_MASK)                          // | || [A.5.1] MAC_UP2 ||
-      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] MAC_UP3 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CODES_UPSTREAM_PRELUDE_MASK);                         // | || [A.5.1] MAC_UP2 ||
   enum omnicode_codes_status s24;                                                                                    // | || [A.5.1] MAC_24  ||
   enum omnicode_codes_status s_ground;                                                                               // | || [A.5.1] MAC_GND ||
   OMNI_TRIPWIRE_GATE(up_ok, OMNI_CODES_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
@@ -1279,8 +1288,7 @@ omni_codes_macro_clarity(void) OMNI_NOEXCEPT {                                  
 OMNI_NODISCARD static inline enum omnicode_codes_status                                                              // | || [A.5.1] RET_VRD ||
 omni_codes_audit_verdict(const omnicode_codes_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
-      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CODES_UPSTREAM_PRELUDE_MASK)                          // | || [A.5.1] VRD_UP2 ||
-      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] VRD_UP3 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CODES_UPSTREAM_PRELUDE_MASK);                         // | || [A.5.1] VRD_UP2 ||
   enum omnicode_codes_status s1;                                                                                     // | || [A.5.1] VAR_S1  ||
   enum omnicode_codes_status s2;                                                                                     // | || [A.5.1] VAR_S2  ||
   enum omnicode_codes_status s3;                                                                                     // | || [A.5.1] VAR_S3  ||
@@ -1346,8 +1354,7 @@ OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_flight_card_r
   const uint32_t pre_seal = (uint32_t)OMNI_PRELUDE_SEALED;                                                           // | || [C.1.1] PRE_SL  ||
   const uint32_t pre_mask = (uint32_t)OMNI_PRELUDE_ACTIVE_MASK;                                                      // | || [C.1.1] PRE_MK  ||
   const bool up_ok = (pre_seal != 0U)                                                                                // | || [C.1.1] UP_OK1  ||
-      && (pre_mask == (uint32_t)OMNI_CODES_UPSTREAM_PRELUDE_MASK)                                                    // | || [C.1.1] UP_OK2  ||
-      && omni_prelude_is_ready();                                                                                    // | || [C.1.1] UP_OK3  ||
+      && (pre_mask == (uint32_t)OMNI_CODES_UPSTREAM_PRELUDE_MASK);                                                   // | || [C.1.1] UP_OK2  ||
   enum omnicode_codes_status s1;                                                                                     // | || [C.1.1] VAR_S1  ||
   enum omnicode_codes_status s2;                                                                                     // | || [C.1.1] VAR_S2  ||
   enum omnicode_codes_status s3;                                                                                     // | || [C.1.1] VAR_S3  ||

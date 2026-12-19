@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-12
+@updated       2026-12-17
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -83,7 +83,10 @@ tools/cpi-si/
 |   |-- games.go                    <- Layer 2 living games, Play Cards & Just Scale
 |   |-- audit.go                    <- Layer 3 whole-.agents/ Rev-5 auditor
 |   |-- pack.go                     <- Layer 3 SHA-256 Markdown knowledge packetizer
-|   +-- cli.go                      <- Layer 3 verb router & 14-gate preflight
+|   |-- sandbox.go                  <- Layer 2 Level 2 Zero-Brick Stewardship Workbench
+|   |-- airlock.go                  <- Layer 3 4-Tier Phone <-> PC T4 Airlock & Staging
+|   |-- bridge_mcp.go               <- Layer 3 Stdio + Streamable HTTP MCP, REST & HUD
+|   +-- cli.go                      <- Layer 3 verb router & 17-gate preflight
 |-- runners/                        <- Cross-platform zero-clutter launchers
 |   |-- run.sh                      <- Linux / universal POSIX bash 3.2+
 |   |-- hook.sh                     <- Sub-25ms cached hook entrypoint (.agents/hooks.json)
@@ -111,7 +114,10 @@ tools/cpi-si/
 | `games` | [`substrate/games.go`](substrate/games.go) | Data-driven registry reader (`--list`, `--card`, `--play <slug|all>`, `--sense`/`--sense-file` accidental-trigger detector, `--scan-latest`/`--scan-session` public posture scan, `--proof-sheet`, `--scale` with `bedrock/scripture` damping, `--check` `1:1` parity & zero-Python gate) |
 | `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, `hooks.json` handlers, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, `games_parity`, hardware calibration safety floors, and links |
 | `pack` | [`substrate/pack.go`](substrate/pack.go) | Exports curated BIOS + Games + Track docs into chunked SHA-256 Markdown packets + `KNOWLEDGE_PACK_MANIFEST.json` outside `.agents/` |
-| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 14 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
+| `sandbox` | [`substrate/sandbox.go`](substrate/sandbox.go) | Level 2 Zero-Brick Stewardship Workbench (`--init`, `--status`, `--advise`, `--check-path`, `--exec`, `--shell`, `--log`, `--reset`): Zero-Brick hardware/radio/archive guard, `sudo --maint` host stewardship, Tool-vs-Shell & Read-vs-Write wisdom, redacted `flight_recorder.jsonl` |
+| `airlock` | [`substrate/airlock.go`](substrate/airlock.go) | Bidirectional Phone <-> PC 4-Tier `T4` Airlock (`--init`, `--status`, `--token`, `--send`, `--inbox`, `--outbox`, `--submit-phone`, `--gates`, `--approve-gate`, `--staged`, `--show-staged`, `--apply-staged`, `--live-token`, `--serve [--lan]`) |
+| `mcp` | [`substrate/bridge_mcp.go`](substrate/bridge_mcp.go) | Dual-transport MCP JSON-RPC 2.0 server (`--stdio` PC Control Center `11` tools; `--remote-scope` / HTTP `/mcp` Phone `7` tools) |
+| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 17 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
 | `version` | [`substrate/types.go`](substrate/types.go) | Prints active `cpi-si-cli` coordinate and zero-dependency stdlib stamp |
 
 ---
@@ -166,7 +172,7 @@ BLOCK 5: CLOSING BLOCK
 ### `PROJECT` — Outward Ecosystem Seams
 
 1. **Matches FaithNet & Cornerstone Stratum Law:** Shares FaithNet's zero-external-dep Go 1.26 discipline and mirrors Cornerstone's 4-section micro verification topology ([`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)).
-2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `host`, `reel`, `signal`, `hook`, `tail`, `bench`, `skills`, `games`, `audit`, `pack`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
+2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `host`, `reel`, `signal`, `hook`, `tail`, `bench`, `skills`, `games`, `audit`, `pack`, `sandbox`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
 
 ### `RECORD` — Linked Substrate Anchors
 

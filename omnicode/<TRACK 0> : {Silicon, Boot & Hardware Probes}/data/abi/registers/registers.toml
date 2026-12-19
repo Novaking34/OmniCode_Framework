@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-17                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -39,7 +39,7 @@
 # || | @scale         O(1) 27 signed slots (-13..0..+13) x 54 tokens (pronoun+alias); 26x8B = 208B (half 512B sector)   | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
-# || | @seams         pairs: ./registers.tablet | out: include/bedrock/registers/, bedrock/registers/, Track 1          | || [M.6] WIRING    ||
+# || | @seams         pairs: ./registers.tablet | in: bedrock/integrity/ | out: bedrock/registers/, Track 1             | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).   | || [M.6] INVAR 1   ||
 # || |                2. 100% pure 7-bit printable ASCII; zero executable code (`W^X` pure data).                       | || [M.6] INVAR 2   ||
 # || |                3. 27 signed tribble slots (-13..0..+13); `@` selects address, `%` reserved for RATIO.            | || [M.6] INVAR 3   ||
@@ -138,6 +138,7 @@ pod_flight_card_bytes = 20                                                      
 upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
 upstream_codes_bit_hex = "0x01"                                                                                       # | || [O.3] UP_COD    ||
 upstream_trit_mask_hex = "0x0F"                                                                                       # | || [O.3] UP_TRI    ||
+upstream_integrity_mask_hex = "0x07"                                                                                  # | || [O.3] UP_INTG   ||
 types_baton_bit_hex = "0x01"                                                                                          # | || [O.3] BIT_TYP   ||
 bank_baton_bit_hex = "0x02"                                                                                           # | || [O.3] BIT_BNK   ||
 table_baton_bit_hex = "0x04"                                                                                          # | || [O.3] BIT_TBL   ||

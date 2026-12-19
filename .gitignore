@@ -227,6 +227,8 @@ Desktop.ini
 # remain local outside public Git history.
 /_INCOMING/
 **/_INCOMING/
+/_PHONE_REVIEW/
+**/_PHONE_REVIEW/
 omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture.rs
 
 # ==============================================================================

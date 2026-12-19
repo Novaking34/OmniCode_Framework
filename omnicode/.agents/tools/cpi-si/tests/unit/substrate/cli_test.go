@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-12
+// @updated       2026-12-18
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -63,8 +63,8 @@ func TestCLIUnit_Sec1_HelpVersionAndPreflight(t *testing.T) {
 		t.Fatalf("[SEC 1] version failed: code=%d out=%s", code, out.String())
 	}
 	out.Reset()
-	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "14/14 Block 4 gates passed") {
-		t.Fatalf("[SEC 1] preflight expected 14/14 PASS, got code=%d out=\n%s", code, out.String())
+	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "17/17 Block 4 gates passed") {
+		t.Fatalf("[SEC 1] preflight expected 17/17 PASS, got code=%d out=\n%s", code, out.String())
 	}
 }
 
@@ -140,6 +140,22 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 		t.Fatalf("[SEC 4] expected runtime fail for missing games registry/card, got %d", code)
 	}
 
+	var sbOut, sbErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"sandbox", "--root", t.TempDir() + "/level2_sandbox", "--status"}, &sbOut, &sbErr); code != substrate.ExitOK || !strings.Contains(sbOut.String(), "Zero-Brick Stewardship Workbench Status") {
+		t.Fatalf("[SEC 4] verb \"sandbox --status\" failed code=%d stdout=%s stderr=%s", code, sbOut.String(), sbErr.String())
+	}
+
+	var alOut, alErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"airlock", "--agents-dir", agents, "--root", t.TempDir() + "/companion_airlock", "--status"}, &alOut, &alErr); code != substrate.ExitOK || !strings.Contains(alOut.String(), "CPI-SI Light-IDE <-> Full-IDE T4 Airlock Status") {
+		t.Fatalf("[SEC 4] verb \"airlock --status\" failed code=%d stdout=%s stderr=%s", code, alOut.String(), alErr.String())
+	}
+
+	var mcpOut, mcpErr bytes.Buffer
+	mcpIn := strings.NewReader("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}\n")
+	if code := substrate.RunCLIWithStdin([]string{"mcp", "--stdio", "--agents-dir", agents, "--root", t.TempDir() + "/companion_airlock"}, mcpIn, &mcpOut, &mcpErr); code != substrate.ExitOK || !strings.Contains(mcpOut.String(), `"result":{}`) {
+		t.Fatalf("[SEC 4] verb \"mcp --stdio\" failed code=%d stdout=%s stderr=%s", code, mcpOut.String(), mcpErr.String())
+	}
+
 	common.AssertCheckPass(t, substrate.PreflightCLI(), "PreflightCLI")
 	if !substrate.IsCLIReady() {
 		t.Fatalf("[SEC 4] IsCLIReady returned false")
@@ -164,7 +180,7 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 // =============================================================================
 
 func TestCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: 14/14 preflight runner, exit codes (0/1/2) & sandbox verbs incl. host/reel/signal/hook/games/pack verified.", cliUnitSuiteName)
+	t.Logf("%s: 17/17 preflight runner, exit codes (0/1/2) & substrate verbs incl. airlock/mcp verified.", cliUnitSuiteName)
 }
 
 // =============================================================================

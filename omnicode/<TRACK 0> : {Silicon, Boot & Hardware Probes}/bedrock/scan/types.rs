@@ -83,12 +83,12 @@ pub const TABLET_LEGACY_PILLAR_IDX: usize = 76;                                 
 pub const TABLET_LEGACY_ROOM_LEFT_IDX: usize = 2;                                                                    // | || [O.2] L100_IDX  ||
 /** Legacy 100-col `.tablet` inner room right wall index (`74`). */                                                  // | || [O.2] DOC_R100  ||
 pub const TABLET_LEGACY_ROOM_RIGHT_IDX: usize = 74;                                                                  // | || [O.2] R100_IDX  ||
-/** Fixed capacity (`64` B) for `[schema]` id and name fields (`OMNI_SCHEMA_STR_CAP`). */                            // | || [O.2] DOC_SCAP  ||
-pub const SCHEMA_STR_CAP: usize = 64;                                                                                // | || [O.2] SCAP      ||
-/** Fixed capacity (`32` B) for `[schema]` layer fields (`OMNI_SCHEMA_LAYER_CAP`). */                                // | || [O.2] DOC_LCAP  ||
-pub const SCHEMA_LAYER_CAP: usize = 32;                                                                              // | || [O.2] LCAP      ||
-/** Fixed capacity (`24` B) for `[schema]` version strings (`OMNI_SCHEMA_VER_CAP`). */                               // | || [O.2] DOC_VCAP  ||
-pub const SCHEMA_VER_CAP: usize = 24;                                                                                // | || [O.2] VCAP      ||
+/** Fixed capacity (`96` B) for `[schema]` id and name fields (`OMNI_SCHEMA_STR_CAP`). */                            // | || [O.2] DOC_SCAP  ||
+pub const SCHEMA_STR_CAP: usize = 96;                                                                                // | || [O.2] SCAP      ||
+/** Fixed capacity (`48` B) for `[schema]` layer fields (`OMNI_SCHEMA_LAYER_CAP`). */                                // | || [O.2] DOC_LCAP  ||
+pub const SCHEMA_LAYER_CAP: usize = 48;                                                                              // | || [O.2] LCAP      ||
+/** Fixed capacity (`32` B) for `[schema]` version strings (`OMNI_SCHEMA_VER_CAP`). */                               // | || [O.2] DOC_VCAP  ||
+pub const SCHEMA_VER_CAP: usize = 32;                                                                                // | || [O.2] VCAP      ||
 /** Sentinel rank value (`255`) indicating `[schema]` rank has not yet been decoded. */                              // | || [O.2] DOC_RKUN  ||
 pub const SCHEMA_RANK_UNSET: u8 = 255;                                                                               // | || [O.2] RKUN      ||
 /** Tryte5 `HALT` sentinel byte (`243` / `0xF3`) for unrecoverable W^X breaches. */                                  // | || [O.2] DOC_TH    ||

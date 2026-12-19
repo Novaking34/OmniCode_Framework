@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-14
+// @updated       2026-12-18
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -37,6 +37,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // --- Tier 2: External Library Dependencies (None - 100% Go Stdlib) ---
@@ -197,6 +198,14 @@ func TestPackUnit_Sec3_DeterminismClampsAndChunkSplitting(t *testing.T) {
 		if m1.Packets[i].SHA256 != m2.Packets[i].SHA256 || m1.Packets[i].Name != m2.Packets[i].Name {
 			t.Fatalf("[SEC 3] non-deterministic hash/name at %d: %+v vs %+v", i, m1.Packets[i], m2.Packets[i])
 		}
+		if len(m1.Packets[i].SourceDigests) != m1.Packets[i].SourceCount || len(m1.Packets[i].SourceDigests) != len(m1.Packets[i].Sources) {
+			t.Fatalf("[SEC 3] SourceDigests count mismatch at %s: %d vs %d", m1.Packets[i].Name, len(m1.Packets[i].SourceDigests), m1.Packets[i].SourceCount)
+		}
+		for j, dig := range m1.Packets[i].SourceDigests {
+			if dig.Path != m1.Packets[i].Sources[j] || len(dig.SHA256) != 64 {
+				t.Fatalf("[SEC 3] SourceDigest entry invalid at %s[%d]: %+v", m1.Packets[i].Name, j, dig)
+			}
+		}
 		if strings.Contains(m1.Packets[i].Name, "04_plans_and_offshoots_part02.md") {
 			hasPart02 = true
 		}
@@ -219,6 +228,22 @@ func TestPackUnit_Sec4_CleansStalePacketsPreflightAndReadiness(t *testing.T) {
 	}
 	if substrate.FileExists(stale) {
 		t.Fatalf("[SEC 4] stale packet %s should have been cleared when bucket was empty", stale)
+	}
+	// Verify repeat BuildPack skips rewriting unchanged packets on disk (preserves mtime).
+	pkt01 := filepath.Join(out, "01_bios_identity_and_host.md")
+	pastTime := time.Date(2025, 1, 2, 3, 4, 5, 0, time.UTC)
+	if err := os.Chtimes(pkt01, pastTime, pastTime); err != nil {
+		t.Fatalf("[SEC 4] chtimes %s: %v", pkt01, err)
+	}
+	if _, err := substrate.BuildPack(substrate.PackOptions{AgentsDir: agents, OutDir: out}); err != nil {
+		t.Fatal(err)
+	}
+	fi, err := os.Stat(pkt01)
+	if err != nil {
+		t.Fatalf("[SEC 4] stat %s: %v", pkt01, err)
+	}
+	if !fi.ModTime().Equal(pastTime) {
+		t.Fatalf("[SEC 4] unchanged packet %s was unexpectedly rewritten (mtime=%v want=%v)", pkt01, fi.ModTime(), pastTime)
 	}
 	common.AssertCheckPass(t, substrate.PreflightPack(), "PreflightPack")
 	if !substrate.IsPackReady() {

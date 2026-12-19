@@ -330,6 +330,10 @@ enum omnicode_trit_codec_axioms {                                               
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_TRIT_CODEC_HAS_GEN_CONFIG 0                                                                             // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 2C Leaf 1 O.4.1 intake seam. */                             // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_TRIT_CODEC_HAS_GEN_CONFIG                                                   // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
 #if (OMNI_TRIT_CODEC_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                        // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated bedrock_config.gen.h was mounted. */                            // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TRIT_CODEC_CFG_INJECTED 1                                                                               // | || [O.4.1] INJ_ON1 ||
@@ -1177,7 +1181,16 @@ omni_dual_rail64_get(omnicode_dual_rail64_t w, uint8_t lane) OMNI_NOEXCEPT {    
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_t4_meet(                                // | || [B.4.2] FN_MT1  ||
     enum omnicode_trit_codec_status a, enum omnicode_trit_codec_status b                                             // | || [B.4.2] FN_MT2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.2] FN_MT3  ||
-  return ((int)a < (int)b) ? a : b;                                                                                // ==| || [B.4.2] MT_RET  ||
+  if ((a <= OMNI_TRIT_CODEC_HALT) || (b <= OMNI_TRIT_CODEC_HALT)) {                                                  // | || [B.4.2] MT_HLT  ||
+    return OMNI_TRIT_CODEC_HALT;                                                                                     // | || [B.4.2] MT_HR   ||
+  }                                                                                                                  // | || [B.4.2] MT_HE   ||
+  if ((a <= OMNI_TRIT_CODEC_ROLLBACK) || (b <= OMNI_TRIT_CODEC_ROLLBACK)) {                                          // | || [B.4.2] MT_RBK  ||
+    return OMNI_TRIT_CODEC_ROLLBACK;                                                                                 // | || [B.4.2] MT_RR   ||
+  }                                                                                                                  // | || [B.4.2] MT_RE   ||
+  if ((a <= OMNI_TRIT_CODEC_AWAIT) || (b <= OMNI_TRIT_CODEC_AWAIT)) {                                                // | || [B.4.2] MT_AWT  ||
+    return OMNI_TRIT_CODEC_AWAIT;                                                                                    // | || [B.4.2] MT_AR   ||
+  }                                                                                                                  // | || [B.4.2] MT_AE   ||
+  return OMNI_TRIT_CODEC_PROCEED;                                                                                  // ==| || [B.4.2] MT_RET  ||
 }                                                                                                                    // | || [B.4.2] END_MT  ||
 /** @brief True iff provenance tag lies within the 2-bit bitmask corridor [0..3]. */                                 // | || [B.4.2] DOC_SV  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.2] RET_SV  ||
@@ -1242,7 +1255,6 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_res
     v_st = omni_trit_codec_t4_meet(omni_trit_codec_validate_cfg(&chosen), OMNI_TRIT_CODEC_AWAIT);                    // | || [B.4.2] FLB_VAL ||
   } else {                                                                                                           // | || [B.4.2] DAT_ELS ||
     chosen = *raw_cfg;                                                                                               // | || [B.4.2] DAT_CPY ||
-    src = (caller_src == OMNI_TRIT_CODEC_SRC_FALLBACK) ? OMNI_TRIT_CODEC_SRC_DATA : caller_src;                      // | || [B.4.2] DAT_SDT ||
     v_st = omni_trit_codec_validate_cfg(&chosen);                                                                    // | || [B.4.2] DAT_VAL ||
   }                                                                                                                  // | || [B.4.2] FLB_END ||
   if ((out_cfg == OMNI_NULL) || !omni_trit_codec_source_is_valid(caller_src)) {                                      // | || [B.4.2] SINK_IF ||
@@ -1250,6 +1262,9 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_res
   }                                                                                                                  // | || [B.4.2] SINK_EN ||
   OMNI_TRIPWIRE_GATE(v_st != OMNI_TRIT_CODEC_HALT, OMNI_TRIT_CODEC_HALT);                                            // | || [B.4.2] DAT_HLT ||
   OMNI_THROW_IF(v_st == OMNI_TRIT_CODEC_ROLLBACK, OMNI_TRIT_CODEC_ROLLBACK);                                         // | || [B.4.2] DAT_RBK ||
+  if (raw_cfg != OMNI_NULL) {                                                                                        // | || [B.4.2] DAT_US1 ||
+    src = (caller_src == OMNI_TRIT_CODEC_SRC_FALLBACK) ? OMNI_TRIT_CODEC_SRC_DATA : caller_src;                      // | || [B.4.2] DAT_SDT ||
+  }                                                                                                                  // | || [B.4.2] DAT_US2 ||
   if (omni_trit_codec_source_has_config(src)) {                                                                      // | || [B.4.2] DAT_CFG ||
     v_st = omni_trit_codec_t4_meet(v_st, OMNI_TRIT_CODEC_AWAIT);                                                     // | || [B.4.2] DAT_CAW ||
   }                                                                                                                  // | || [B.4.2] DAT_ECF ||

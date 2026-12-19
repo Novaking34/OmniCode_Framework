@@ -927,6 +927,9 @@ c_reg_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                    
       || (omni_registers_execute_from(                                                                               // | || [B.4] PV_H2A    ||
               &h_fb, OMNI_REG_SRC_CONFIG_DATA, &h_out, &h_src, &h_fc) != OMNI_REG_HUB_AWAIT)                         // | || [B.4] PV_H2B    ||
       || (h_src != OMNI_REG_SRC_CONFIG_DATA) || (h_fc.source != (uint8_t)OMNI_REG_SRC_CONFIG_DATA)                   // | || [B.4] PV_H2C    ||
+      || (omni_registers_execute_from(                                                                               // | || [B.4] PV_H2D    ||
+              &h_fb, OMNI_REG_SRC_CONFIG, &h_out, &h_src, &h_fc) != OMNI_REG_HUB_AWAIT)                              // | || [B.4] PV_H2E    ||
+      || (h_src != OMNI_REG_SRC_CONFIG) || (h_fc.source != (uint8_t)OMNI_REG_SRC_CONFIG)                             // | || [B.4] PV_H2F    ||
       || (omni_registers_resolve_cfg_from(                                                                           // | || [B.4] PV_H3A    ||
               &h_fb, (omnicode_registers_hub_source_t)bad_raw, &h_out, &h_src)                                       // | || [B.4] PV_H3B    ||
           != OMNI_REG_HUB_ROLLBACK)) {                                                                               // | || [B.4] PV_H3C    ||
@@ -1021,6 +1024,24 @@ c_reg_sec4_emergence(void) OMNI_NOEXCEPT {                                      
     return OMNI_CREG_ROLLBACK;                                                                                       // | || [B.4] S4_RCP    ||
   }                                                                                                                  // | || [B.4] S4_ECP    ||
   omni_reg_table_canonical(&t_em);                                                                                   // | || [B.4] S4_TCN    ||
+  {                                                                                                                  // | || [B.4] S4_INT_O  ||
+    uint8_t fp0[OMNI_SHA256_DIGEST_BYTES];                                                                           // | || [B.4] S4_FP0    ||
+    uint8_t fp1[OMNI_SHA256_DIGEST_BYTES];                                                                           // | || [B.4] S4_FP1    ||
+    const uint64_t f_b1 = omni_regbank_fnv1a64(&bank);                                                               // | || [B.4] S4_FB1    ||
+    const uint64_t f_b2 = omni_regbank_fnv1a64(&bank2);                                                              // | || [B.4] S4_FB2    ||
+    const uint32_t c_b1 = omni_regbank_crc32c(&bank);                                                                // | || [B.4] S4_CB1    ||
+    const uint32_t c_b2 = omni_regbank_crc32c(&bank2);                                                               // | || [B.4] S4_CB2    ||
+    if ((f_b1 == (uint64_t)0U) || (f_b1 == f_b2) || (c_b1 == c_b2)                                                   // | || [B.4] S4_ID1    ||
+        || !omni_regbank_fingerprint(&bank2, fp0) || !omni_regbank_fingerprint(&bank, fp1)                           // | || [B.4] S4_ID2    ||
+        || omni_ct_is_zero(fp0, sizeof(fp0)) || omni_ct_memeq(fp0, fp1, sizeof(fp0))                                 // | || [B.4] S4_ID3    ||
+        || !omni_aligned_regbank_pad_is_zero(&abank)                                                                 // | || [B.4] S4_ID4    ||
+        || (omni_reg_table_fnv1a64(&t_em) != OMNI_REG_TABLE_CANONICAL_FNV1A64)                                       // | || [B.4] S4_ID5    ||
+        || (omni_reg_table_crc32c(&t_em) != OMNI_REG_TABLE_CANONICAL_CRC32C)) {                                      // | || [B.4] S4_ID6    ||
+      return OMNI_CREG_ROLLBACK;                                                                                     // | || [B.4] S4_RID    ||
+    }                                                                                                                // | || [B.4] S4_EID    ||
+    abank.pad[0] = (uint8_t)1U;                                                                                      // | || [B.4] S4_PDRT   ||
+    if (omni_aligned_regbank_pad_is_zero(&abank)) { return OMNI_CREG_ROLLBACK; }                                     // | || [B.4] S4_PCHK   ||
+  }                                                                                                                  // | || [B.4] S4_INT_C  ||
   if ((omni_reg_types_triad_gate((int8_t)OMNI_REG_NONE) != 0)                                                        // | || [B.4] S4_TG0    ||
       || (omni_reg_types_triad_gate((int8_t)OMNI_REG_IT) != 1)                                                       // | || [B.4] S4_TG1    ||
       || (omni_reg_types_triad_gate(OMNI_REG_TYPES_OOB_POS14) != -1)                                                 // | || [B.4] S4_TGO    ||
@@ -1048,6 +1069,8 @@ c_reg_sec4_emergence(void) OMNI_NOEXCEPT {                                      
   omni_regbank_scrub(&bank);                                                                                         // | || [B.4] S4_SCR1   ||
   omni_aligned_regbank_reset(&abank);                                                                                // | || [B.4] S4_SCR2   ||
   if (!omni_regbank_ct_equal(&bank, &bank2)                                                                          // | || [B.4] S4_CT3    ||
+      || !omni_aligned_regbank_pad_is_zero(&abank)                                                                   // | || [B.4] S4_PZ2    ||
+      || (omni_regbank_fnv1a64(&bank) != omni_regbank_fnv1a64(&bank2))                                               // | || [B.4] S4_FNEQ   ||
       || !omni_regbank_read(&bank, (int8_t)OMNI_REG_IT, &val) || (val != (uint64_t)0U)                               // | || [B.4] S4_SCV1   ||
       || !omni_aligned_regbank_read(&abank, (int8_t)OMNI_REG_THIS, &val)                                             // | || [B.4] S4_SCV2   ||
       || (val != (uint64_t)0U)                                                                                       // | || [B.4] S4_SCV3   ||

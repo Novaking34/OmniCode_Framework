@@ -12,7 +12,7 @@
     // @coordinate    13% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-10-07
-    // @updated       2026-12-14
+    // @updated       2026-12-16
     // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
@@ -92,6 +92,18 @@
     "editor.folding": true,
     "terminal.integrated.fontFamily": "'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace",
     "terminal.integrated.fontSize": 12,
+    "terminal.integrated.profiles.linux": {
+        "CPI-SI Level 2 Sandbox": {
+            "path": "${workspaceFolder}/omnicode/.agents/tools/cpi-si/runners/run.sh",
+            "args": ["sandbox", "--shell"],
+            "icon": "shield"
+        },
+        "CPI-SI Zellij Agent Workbench": {
+            "path": "${workspaceFolder}/scripts/cpi_si_tui.sh",
+            "args": ["--launch"],
+            "icon": "layout"
+        }
+    },
 
     // --- Track-Specific & Submodule Language Profiles ---
     "[omnicode]": {

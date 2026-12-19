@@ -927,7 +927,16 @@ omni_scan_vault_fallback_cfg(void) OMNI_NOEXCEPT {                              
 /** @brief Quad-state T4 lattice meet returning the stricter of two -SI vault statuses. */                           // | || [B.3.1] DOC_MT  ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_t4_meet(                                // | || [B.3.1] FN_MT1  ||
     enum omnicode_scan_vault_status a, enum omnicode_scan_vault_status b) OMNI_NOEXCEPT {                            // | || [B.3.1] FN_MT2  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MT_RET  ||
+  if (((int)a <= (int)OMNI_SCAN_VAULT_HALT) || ((int)b <= (int)OMNI_SCAN_VAULT_HALT)) {                              // | || [B.3.1] MT_HLT  ||
+    return OMNI_SCAN_VAULT_HALT;                                                                                     // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_SCAN_VAULT_ROLLBACK) || ((int)b == (int)OMNI_SCAN_VAULT_ROLLBACK)) {                      // | || [B.3.1] MT_RBK  ||
+    return OMNI_SCAN_VAULT_ROLLBACK;                                                                                 // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_SCAN_VAULT_AWAIT) || ((int)b == (int)OMNI_SCAN_VAULT_AWAIT)) {                            // | || [B.3.1] MT_AWT  ||
+    return OMNI_SCAN_VAULT_AWAIT;                                                                                    // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_SCAN_VAULT_PROCEED;                                                                                  // ==| || [B.3.1] MT_RET  ||
 }                                                                                                                    // | || [B.3.1] END_MT  ||
 /** @brief Validate an 8B Leaf 2 policy card (+1 strict-143, 0 narrow/legacy, -1/-2 reject). */                      // | || [B.3.1] DOC_VCF ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status                                                         // | || [B.3.1] RET_VCF ||
@@ -992,8 +1001,6 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_res
     st = omni_scan_vault_t4_meet(omni_scan_vault_validate_cfg(&chosen), OMNI_SCAN_VAULT_AWAIT);                      // | || [B.3.2] RCF_AW  ||
   } else {                                                                                                           // | || [B.3.2] RCF_EX  ||
     chosen = *cfg;                                                                                                   // | || [B.3.2] RCF_CP  ||
-    src = OMNI_CATCH_OR(                                                                                             // | || [B.3.2] RCF_DT1 ||
-        caller_src == OMNI_SCAN_VAULT_SRC_FALLBACK, OMNI_SCAN_VAULT_SRC_DATA, caller_src);                           // | || [B.3.2] RCF_DT2 ||
     st = omni_scan_vault_validate_cfg(&chosen);                                                                      // | || [B.3.2] RCF_VL  ||
   }                                                                                                                  // | || [B.3.2] RCF_E1  ||
   if ((out_cfg == OMNI_NULL) || !omni_scan_vault_source_is_valid(caller_src)) {                                      // | || [B.3.2] RCF_ONL ||
@@ -1002,6 +1009,13 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_res
   if (st < OMNI_SCAN_VAULT_AWAIT) {                                                                                  // | || [B.3.2] RCF_BAD ||
     return st;                                                                                                       // | || [B.3.2] RCF_BRT ||
   }                                                                                                                  // | || [B.3.2] RCF_E3  ||
+  if (cfg != OMNI_NULL) {                                                                                            // | || [B.3.2] RCF_DT0 ||
+    if (caller_src == OMNI_SCAN_VAULT_SRC_FALLBACK) {                                                                // | || [B.3.2] RCF_DT1 ||
+      src = OMNI_SCAN_VAULT_SRC_DATA;                                                                                // | || [B.3.2] RCF_DT2 ||
+    } else {                                                                                                         // | || [B.3.2] RCF_DT3 ||
+      src = caller_src;                                                                                              // | || [B.3.2] RCF_DT4 ||
+    }                                                                                                                // | || [B.3.2] RCF_DT5 ||
+  }                                                                                                                  // | || [B.3.2] RCF_DT6 ||
   if ((cfg != OMNI_NULL) && omni_scan_vault_source_has_config(src)) {                                                // | || [B.3.2] RCF_CF1 ||
     st = omni_scan_vault_t4_meet(st, OMNI_SCAN_VAULT_AWAIT);                                                         // | || [B.3.2] RCF_CF2 ||
   }                                                                                                                  // | || [B.3.2] RCF_CFE ||

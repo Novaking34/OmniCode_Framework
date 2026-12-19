@@ -103,6 +103,7 @@
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/chassis/cells.h"                                                                                   // | || [O.2] CELLS     ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
+#include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INTEGRITY ||
 #include "bedrock/capabilities/types.h"                                                                              // | || [O.2] CAP_TYPES ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
@@ -1075,14 +1076,15 @@ omni_cap_envelope_table_fallback(                                               
   out_tbl->row_count = (uint8_t)OMNI_CAP_ENVELOPE_COUNT;                                                             // | || [B.3.2] ETF_CNT ||
   out_tbl->source = (uint8_t)OMNI_CAP_ENVELOPE_SRC_FALLBACK;                                                         // | || [B.3.2] ETF_SRC ||
   for (idx = OMNI_CAP_ENV_ZERO_U8; idx < (uint8_t)OMNI_CAP_ENVELOPE_COUNT; ++idx) {                                  // | || [B.3.2] ETF_LP  ||
-    const uint8_t tc = tiers[idx];                                                                                   // | || [B.3.2] ETF_TC  ||
-    out_tbl->rows[idx].shed_mask64 = omni_cap_envelope_shed_mask_for_tier(tc);                                       // | || [B.3.2] ETF_SH  ||
-    out_tbl->rows[idx].audio_hz = omni_cap_envelope_audio_hz_for_tier(tc);                                           // | || [B.3.2] ETF_AD  ||
-    out_tbl->rows[idx].clock_hz = omni_cap_envelope_clock_hz_for_tier(tc);                                           // | || [B.3.2] ETF_CK  ||
-    out_tbl->rows[idx].tier_code = tc;                                                                               // | || [B.3.2] ETF_TD  ||
-    out_tbl->rows[idx].thermal_floor_pct = omni_cap_envelope_floor_pct_for_tier(tc);                                 // | || [B.3.2] ETF_FL  ||
-    out_tbl->rows[idx].simd_max_bytes = omni_cap_envelope_simd_max_for_tier(tc);                                     // | || [B.3.2] ETF_SM  ||
-    out_tbl->rows[idx].cacheline_bytes = omni_cap_envelope_cacheline_for_tier(tc);                                   // | || [B.3.2] ETF_CL  ||
+    const size_t ri = omni_index_nospec((size_t)idx, (size_t)OMNI_CAP_ENVELOPE_COUNT);                               // | || [B.3.2] ETF_RI  ||
+    const uint8_t tc = tiers[ri];                                                                                    // | || [B.3.2] ETF_TC  ||
+    out_tbl->rows[ri].shed_mask64 = omni_cap_envelope_shed_mask_for_tier(tc);                                        // | || [B.3.2] ETF_SH  ||
+    out_tbl->rows[ri].audio_hz = omni_cap_envelope_audio_hz_for_tier(tc);                                            // | || [B.3.2] ETF_AD  ||
+    out_tbl->rows[ri].clock_hz = omni_cap_envelope_clock_hz_for_tier(tc);                                            // | || [B.3.2] ETF_CK  ||
+    out_tbl->rows[ri].tier_code = tc;                                                                                // | || [B.3.2] ETF_TD  ||
+    out_tbl->rows[ri].thermal_floor_pct = omni_cap_envelope_floor_pct_for_tier(tc);                                  // | || [B.3.2] ETF_FL  ||
+    out_tbl->rows[ri].simd_max_bytes = omni_cap_envelope_simd_max_for_tier(tc);                                      // | || [B.3.2] ETF_SM  ||
+    out_tbl->rows[ri].cacheline_bytes = omni_cap_envelope_cacheline_for_tier(tc);                                    // | || [B.3.2] ETF_CL  ||
   }                                                                                                                  // | || [B.3.2] ETF_ELP ||
   if (out_src != OMNI_NULL) {                                                                                        // | || [B.3.2] ETF_OS1 ||
     *out_src = OMNI_CAP_ENVELOPE_SRC_FALLBACK;                                                                       // | || [B.3.2] ETF_OS2 ||
@@ -1099,34 +1101,68 @@ OMNI_NODISCARD static inline bool omni_cap_envelope_table_is_valid(             
       (uint8_t)OMNI_CAP_ENV_WORKSTATION_MAX,                                                                         // | || [B.3.2] ETV_TA4 ||
       (uint8_t)OMNI_CAP_ENV_THERMAL_FAULT_NULL};                                                                     // | || [B.3.2] ETV_TA5 ||
   uint8_t idx;                                                                                                       // | || [B.3.2] ETV_IX  ||
-  uint8_t pad_i;                                                                                                     // | || [B.3.2] ETV_PI  ||
   if ((tbl == OMNI_NULL) || (tbl->interface_rev != (uint32_t)OMNI_CAP_ENVELOPE_INTERFACE_REV)                        // | || [B.3.2] ETV_H1  ||
       || (tbl->row_count != (uint8_t)OMNI_CAP_ENVELOPE_COUNT)                                                        // | || [B.3.2] ETV_H2  ||
       || !omni_cap_envelope_source_is_valid((omnicode_cap_envelope_source_t)tbl->source)                             // | || [B.3.2] ETV_H3  ||
-      || (tbl->reserved_pad[0] != OMNI_CAP_ENV_ZERO_U8)                                                              // | || [B.3.2] ETV_H4A ||
-      || (tbl->reserved_pad[1] != OMNI_CAP_ENV_ZERO_U8)) {                                                           // | || [B.3.2] ETV_H4B ||
+      || !omni_ct_is_zero(tbl->reserved_pad, sizeof(tbl->reserved_pad))) {                                           // | || [B.3.2] ETV_H4A ||
     return false;                                                                                                    // | || [B.3.2] ETV_RF1 ||
   }                                                                                                                  // | || [B.3.2] ETV_EH  ||
   for (idx = OMNI_CAP_ENV_ZERO_U8; idx < (uint8_t)OMNI_CAP_ENVELOPE_COUNT; ++idx) {                                  // | || [B.3.2] ETV_LP  ||
-    const omnicode_cap_envelope_row_t *rw = &tbl->rows[idx];                                                         // | || [B.3.2] ETV_RW  ||
-    const uint8_t tc = tiers[idx];                                                                                   // | || [B.3.2] ETV_TC  ||
+    const size_t ri = omni_index_nospec((size_t)idx, (size_t)OMNI_CAP_ENVELOPE_COUNT);                               // | || [B.3.2] ETV_RI  ||
+    const omnicode_cap_envelope_row_t *rw = &tbl->rows[ri];                                                          // | || [B.3.2] ETV_RW  ||
+    const uint8_t tc = tiers[ri];                                                                                    // | || [B.3.2] ETV_TC  ||
     if ((rw->tier_code != tc)                                                                                        // | || [B.3.2] ETV_C1  ||
         || (rw->thermal_floor_pct != omni_cap_envelope_floor_pct_for_tier(tc))                                       // | || [B.3.2] ETV_C2  ||
         || (rw->simd_max_bytes != omni_cap_envelope_simd_max_for_tier(tc))                                           // | || [B.3.2] ETV_C3  ||
         || (rw->clock_hz != omni_cap_envelope_clock_hz_for_tier(tc))                                                 // | || [B.3.2] ETV_C4  ||
         || (rw->audio_hz != omni_cap_envelope_audio_hz_for_tier(tc))                                                 // | || [B.3.2] ETV_C5  ||
         || (rw->cacheline_bytes != omni_cap_envelope_cacheline_for_tier(tc))                                         // | || [B.3.2] ETV_C6  ||
-        || (rw->shed_mask64 != omni_cap_envelope_shed_mask_for_tier(tc))) {                                          // | || [B.3.2] ETV_C7  ||
+        || (rw->shed_mask64 != omni_cap_envelope_shed_mask_for_tier(tc))                                             // | || [B.3.2] ETV_C7  ||
+        || !omni_ct_is_zero(rw->reserved_pad, sizeof(rw->reserved_pad))) {                                           // | || [B.3.2] ETV_C8  ||
       return false;                                                                                                  // | || [B.3.2] ETV_RF2 ||
     }                                                                                                                // | || [B.3.2] ETV_EC  ||
-    for (pad_i = OMNI_CAP_ENV_ZERO_U8; pad_i < (uint8_t)6U; ++pad_i) {                                               // | || [B.3.2] ETV_PL  ||
-      if (rw->reserved_pad[pad_i] != OMNI_CAP_ENV_ZERO_U8) {                                                         // | || [B.3.2] ETV_PC  ||
-        return false;                                                                                                // | || [B.3.2] ETV_RF3 ||
-      }                                                                                                              // | || [B.3.2] ETV_EP  ||
-    }                                                                                                                // | || [B.3.2] ETV_EPL ||
   }                                                                                                                  // | || [B.3.2] ETV_ELP ||
   return true;                                                                                                     // ==| || [B.3.2] ETV_RET ||
 }                                                                                                                    // | || [B.3.2] END_ETV ||
+/** @brief Canonical LE FNV-1a-64 attestation over a validated 104B operating envelope table. */                     // | || [B.3.2] DOC_EFN ||
+OMNI_NODISCARD static inline uint64_t omni_cap_envelope_table_fnv1a64(                                               // | || [B.3.2] FN_EFN1 ||
+    const omnicode_cap_envelope_table_t *tbl                                                                         // | || [B.3.2] FN_EFN2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_EFN3 ||
+  uint64_t h;                                                                                                        // | || [B.3.2] EFN_H   ||
+  uint8_t idx;                                                                                                       // | || [B.3.2] EFN_IX  ||
+  if (!omni_cap_envelope_table_is_valid(tbl)) { return OMNI_CAP_ENV_ZERO_U64; }                                      // | || [B.3.2] EFN_BAD ||
+  h = omni_fnv1a64_init();                                                                                           // | || [B.3.2] EFN_INI ||
+  h = omni_fnv1a64_u32_le(h, tbl->interface_rev);                                                                    // | || [B.3.2] EFN_RV  ||
+  h = omni_fnv1a64_u8(h, tbl->row_count);                                                                            // | || [B.3.2] EFN_CNT ||
+  h = omni_fnv1a64_u8(h, tbl->source);                                                                               // | || [B.3.2] EFN_SRC ||
+  for (idx = OMNI_CAP_ENV_ZERO_U8; idx < (uint8_t)OMNI_CAP_ENVELOPE_COUNT; ++idx) {                                  // | || [B.3.2] EFN_LP  ||
+    const size_t ri = omni_index_nospec((size_t)idx, (size_t)OMNI_CAP_ENVELOPE_COUNT);                               // | || [B.3.2] EFN_RI  ||
+    const omnicode_cap_envelope_row_t *rw = &tbl->rows[ri];                                                          // | || [B.3.2] EFN_RW  ||
+    h = omni_fnv1a64_u64_le(h, rw->shed_mask64);                                                                     // | || [B.3.2] EFN_SH  ||
+    h = omni_fnv1a64_u32_le(h, rw->audio_hz);                                                                        // | || [B.3.2] EFN_AD  ||
+    h = omni_fnv1a64_u16_le(h, rw->clock_hz);                                                                        // | || [B.3.2] EFN_CK  ||
+    h = omni_fnv1a64_u8(h, rw->tier_code);                                                                           // | || [B.3.2] EFN_TD  ||
+    h = omni_fnv1a64_u8(h, rw->thermal_floor_pct);                                                                   // | || [B.3.2] EFN_FL  ||
+    h = omni_fnv1a64_u8(h, rw->simd_max_bytes);                                                                      // | || [B.3.2] EFN_SM  ||
+    h = omni_fnv1a64_u8(h, rw->cacheline_bytes);                                                                     // | || [B.3.2] EFN_CL  ||
+  }                                                                                                                  // | || [B.3.2] EFN_ELP ||
+  return h;                                                                                                        // ==| || [B.3.2] EFN_RET ||
+}                                                                                                                    // | || [B.3.2] END_EFN ||
+/** @brief Compute canonical LE FNV-1a-64 attestation over a coherent 8B operating envelope POD. */                  // | || [B.3.2] DOC_OFN ||
+OMNI_NODISCARD static inline uint64_t omni_cap_envelope_fnv1a64(                                                     // | || [B.3.2] FN_OFN1 ||
+    const omnicode_cap_envelope_t *env                                                                               // | || [B.3.2] FN_OFN2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_OFN3 ||
+  uint64_t h;                                                                                                        // | || [B.3.2] OFN_H   ||
+  if ((env == OMNI_NULL) || !omni_cap_envelope_is_coherent(env)) { return OMNI_CAP_ENV_ZERO_U64; }                   // | || [B.3.2] OFN_BAD ||
+  h = omni_fnv1a64_init();                                                                                           // | || [B.3.2] OFN_INI ||
+  h = omni_fnv1a64_u8(h, env->tier_code);                                                                            // | || [B.3.2] OFN_TR  ||
+  h = omni_fnv1a64_u8(h, env->thermal_headroom_pct);                                                                 // | || [B.3.2] OFN_HR  ||
+  h = omni_fnv1a64_u8(h, env->thermal_floor_pct);                                                                    // | || [B.3.2] OFN_FL  ||
+  h = omni_fnv1a64_u8(h, env->simd_max_bytes);                                                                       // | || [B.3.2] OFN_SM  ||
+  h = omni_fnv1a64_u16_le(h, env->ram_reserve_mib);                                                                  // | || [B.3.2] OFN_RM  ||
+  h = omni_fnv1a64_u16_le(h, env->vram_reserve_mib);                                                                 // | || [B.3.2] OFN_VM  ||
+  return h;                                                                                                        // ==| || [B.3.2] OFN_RET ||
+}                                                                                                                    // | || [B.3.2] END_OFN ||
 /** @brief Materialize 8B envelope from hydrated 104B table + cfg, joining 2-bit provenance. */                      // | || [B.3.2] DOC_IFT ||
 OMNI_NODISCARD static inline enum omnicode_cap_envelope_status                                                       // | || [B.3.2] RET_IFT ||
 omni_cap_envelope_init_from_table(                                                                                   // | || [B.3.2] FN_IFT1 ||
@@ -1155,7 +1191,7 @@ omni_cap_envelope_init_from_table(                                              
     return OMNI_CAP_ENVELOPE_ROLLBACK;                                                                               // | || [B.3.2] IF_RRB  ||
   }                                                                                                                  // | || [B.3.2] IF_ERB  ||
   row_idx = (tier_code == (uint8_t)OMNI_CAP_ENV_THERMAL_FAULT_NULL)                                                  // | || [B.3.2] IF_IX1  ||
-      ? (uint8_t)3U : tier_code;                                                                                     // | || [B.3.2] IF_IX2  ||
+      ? (uint8_t)(OMNI_CAP_ENVELOPE_COUNT - OMNI_CAP_ENV_ONE_U8) : tier_code;                                        // | || [B.3.2] IF_IX2  ||
   rw = &tbl->rows[omni_index_nospec((size_t)row_idx, (size_t)OMNI_CAP_ENVELOPE_COUNT)];                              // | || [B.3.2] IF_GRW  ||
   tbl_src = (omnicode_cap_envelope_source_t)tbl->source;                                                             // | || [B.3.2] IF_GTS  ||
   comb_src = (omnicode_cap_envelope_source_t)((unsigned)tbl_src | (unsigned)res_src);                                // | || [B.3.2] IF_OR   ||
@@ -1337,17 +1373,18 @@ omni_cap_envelope_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT { 
       && ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                               // | || [A.1.1] S1_UP5  ||
       && ((uint32_t)OMNI_CODES_BATON_BIT == (uint32_t)OMNI_CAP_ENVELOPE_UPSTREAM_CODES_BIT)                          // | || [A.1.1] S1_UP6  ||
       && ((uint32_t)OMNI_CAPABILITIES_TYPES_SEALED != 0U)                                                            // | || [A.1.1] S1_UP7  ||
-      && ((uint32_t)OMNI_CAP_TYPES_BATON_MASK == (uint32_t)OMNI_CAP_ENVELOPE_UPSTREAM_TYPES_MASK);                   // | || [A.1.1] S1_UP8  ||
+      && ((uint32_t)OMNI_CAP_TYPES_BATON_MASK == (uint32_t)OMNI_CAP_ENVELOPE_UPSTREAM_TYPES_MASK)                    // | || [A.1.1] S1_UP8  ||
+      && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U);                                                                    // | || [A.1.1] S1_UP9  ||
   const bool pod_ok = (sizeof(omnicode_cap_envelope_t) == (size_t)OMNI_CAP_ENVELOPE_BYTES)                           // | || [A.1.1] S1_PD1  ||
       && (sizeof(omnicode_cap_envelope_cfg_t) == (size_t)OMNI_CAP_ENVELOPE_CFG_BYTES)                                // | || [A.1.1] S1_PD2  ||
       && (sizeof(omnicode_cap_envelope_flight_card_t)                                                                // | || [A.1.1] S1_PD3A ||
           == (size_t)OMNI_CAP_ENVELOPE_FLIGHT_CARD_BYTES);                                                           // | || [A.1.1] S1_PD3B ||
-  const bool def_ok = (omni_cap_envelope_validate_cfg(&def_c) >= OMNI_CAP_ENVELOPE_AWAIT);                           // | || [A.1.1] S1_DOK  ||
-  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && def_ok, OMNI_CAP_ENVELOPE_HALT);                                             // | || [A.1.1] S1_TRP  ||
+  const enum omnicode_cap_envelope_status v_st = omni_cap_envelope_validate_cfg(&def_c);                             // | || [A.1.1] S1_DOK  ||
+  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && (v_st >= OMNI_CAP_ENVELOPE_AWAIT), OMNI_CAP_ENVELOPE_HALT);                  // | || [A.1.1] S1_TRP  ||
   if (!allow_injected_proceed && (OMNI_CAP_ENVELOPE_CFG_INJECTED > 0)) {                                             // | || [A.1.1] S1_INJ  ||
     return OMNI_CAP_ENVELOPE_AWAIT;                                                                                  // | || [A.1.1] S1_AWT  ||
   }                                                                                                                  // | || [A.1.1] S1_EIN  ||
-  return OMNI_CAP_ENVELOPE_PROCEED;                                                                                // ==| || [A.1.1] S1_RET  ||
+  return v_st;                                                                                                     // ==| || [A.1.1] S1_RET  ||
 }                                                                                                                    // | || [A.1.1] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion, Reserves & Shedding Audit) | Z=0 NEVER_FAIL ]------+ || [A.2] VALIDATE  ||
@@ -1450,6 +1487,12 @@ omni_cap_envelope_sec2_never_fail(void) OMNI_NOEXCEPT {                         
               (const omnicode_cap_envelope_cfg_t *)OMNI_NULL, &sink, &src)                                           // | || [A.2.1] S_FB2A  ||
           == OMNI_CAP_ENVELOPE_AWAIT)                                                                                // | || [A.2.1] S_FB2B  ||
       && (src == exp_src);                                                                                           // | || [A.2.1] S_FB3   ||
+  omni_cap_envelope_clear(&env_a);                                                                                   // | || [A.2.1] CL_EA   ||
+  omni_cap_envelope_clear(&env_b);                                                                                   // | || [A.2.1] CL_EB   ||
+  omni_cap_envelope_clear(&env_c);                                                                                   // | || [A.2.1] CL_EC   ||
+  omni_cap_envelope_clear(&env_flt);                                                                                 // | || [A.2.1] CL_EF   ||
+  omni_cap_set_clear(&set_in);                                                                                       // | || [A.2.1] CL_SI   ||
+  omni_cap_set_clear(&set_out);                                                                                      // | || [A.2.1] CL_SO   ||
   env_cny.tier_code = OMNI_CAP_ENVELOPE_CANARY_U8;                                                                   // | || [A.2.1] EC_CN1  ||
   env_cny.thermal_headroom_pct = OMNI_CAP_ENVELOPE_CANARY_U8;                                                        // | || [A.2.1] EC_CN2  ||
   env_cny.thermal_floor_pct = OMNI_CAP_ENVELOPE_CANARY_U8;                                                           // | || [A.2.1] EC_CN3  ||
@@ -1493,6 +1536,10 @@ omni_cap_envelope_sec2_never_fail(void) OMNI_NOEXCEPT {                         
           == OMNI_CAP_ENVELOPE_HALT)                                                                                 // | || [A.2.1] E_IF2   ||
       && omni_cap_envelope_is_coherent(&env_flt)                                                                     // | || [A.2.1] E_IF3   ||
       && omni_cap_envelope_ct_equal(&env_a, &env_a) && !omni_cap_envelope_ct_equal(&env_a, &env_b)                   // | || [A.2.1] E_CEQ   ||
+      && (omni_cap_envelope_fnv1a64(&env_b) != OMNI_CAP_ENV_ZERO_U64)                                                // | || [A.2.1] E_FN1   ||
+      && (omni_cap_envelope_fnv1a64(&env_b) != omni_cap_envelope_fnv1a64(&env_c))                                    // | || [A.2.1] E_FN2   ||
+      && (omni_cap_envelope_fnv1a64((const omnicode_cap_envelope_t *)OMNI_NULL)                                      // | || [A.2.1] E_FNL1  ||
+          == OMNI_CAP_ENV_ZERO_U64)                                                                                  // | || [A.2.1] E_FNL2  ||
       && !omni_cap_envelope_is_coherent((const omnicode_cap_envelope_t *)OMNI_NULL);                                 // | || [A.2.1] E_CNL   ||
   omni_cap_envelope_clear(&env_a);                                                                                   // | || [A.2.1] E_CLR   ||
   set_cny.compiled_mask48 = OMNI_CAP_TYPES_CANARY_U64;                                                               // | || [A.2.1] SC_CN1  ||
@@ -1619,6 +1666,9 @@ omni_cap_envelope_edge_probe(void) OMNI_NOEXCEPT {                              
   nrw_c.mode_mask = OMNI_CAP_ENVELOPE_NARROWED_MODE;                                                                 // | || [A.4.1] MK_NRW  ||
   bad_c.ram_reserve_mib = OMNI_CAP_ENVELOPE_BAD_RAM_LO;                                                              // | || [A.4.1] MK_BAD  ||
   psn_c.mode_mask = OMNI_CAP_ENVELOPE_POISON_NO_LOCK;                                                                // | || [A.4.1] MK_PSN  ||
+  omni_cap_envelope_clear(&e0);                                                                                      // | || [A.4.1] CL_E0   ||
+  omni_cap_envelope_clear(&e1);                                                                                      // | || [A.4.1] CL_E1   ||
+  omni_cap_envelope_clear(&e2);                                                                                      // | || [A.4.1] CL_E2   ||
   tbl_ok = omni_cap_envelope_tier_is_active((uint8_t)OMNI_CAP_ENV_SURVIVAL_MIN)                                      // | || [A.4.1] T_A0    ||
       && omni_cap_envelope_tier_is_active((uint8_t)OMNI_CAP_ENV_BALANCED_IDEAL)                                      // | || [A.4.1] T_A1    ||
       && omni_cap_envelope_tier_is_active((uint8_t)OMNI_CAP_ENV_WORKSTATION_MAX)                                     // | || [A.4.1] T_A2    ||
@@ -1695,9 +1745,12 @@ omni_cap_envelope_edge_probe(void) OMNI_NOEXCEPT {                              
     const enum omnicode_cap_envelope_status s_psn =                                                                  // | || [A.4.1] RUN_PS1 ||
         omni_cap_envelope_triad_gate_core_(                                                                          // | || [A.4.1] RUN_PS2 ||
             &psn_c, OMNI_CAP_ENVELOPE_SRC_DATA, true, n_cfg, n_src);                                                 // | || [A.4.1] RUN_PS3 ||
-    const enum omnicode_cap_envelope_status s_etf =                                                                  // | || [A.4.1] RUN_ET1 ||
-        omni_cap_envelope_table_fallback(&e_tbl, &t_src);                                                            // | || [A.4.1] RUN_ET2 ||
-    const enum omnicode_cap_envelope_status s_ift = omni_cap_envelope_init_from_table(                               // | || [A.4.1] RUN_IF1 ||
+    enum omnicode_cap_envelope_status s_etf;                                                                         // | || [A.4.1] RUN_ET0 ||
+    enum omnicode_cap_envelope_status s_ift;                                                                         // | || [A.4.1] RUN_IF0 ||
+    omni_zero_bytes(&e_tbl, sizeof(e_tbl));                                                                          // | || [A.4.1] CL_ETB  ||
+    omni_cap_envelope_clear(&e_hyd);                                                                                 // | || [A.4.1] CL_EHY  ||
+    s_etf = omni_cap_envelope_table_fallback(&e_tbl, &t_src);                                                        // | || [A.4.1] RUN_ET2 ||
+    s_ift = omni_cap_envelope_init_from_table(                                                                       // | || [A.4.1] RUN_IF1 ||
         &e_tbl, (uint8_t)OMNI_CAP_ENV_BALANCED_IDEAL, &flb_c,                                                        // | || [A.4.1] RUN_IF2 ||
         OMNI_CAP_ENVELOPE_SRC_DATA, &e_hyd, &c_src);                                                                 // | || [A.4.1] RUN_IF3 ||
     gate_ok = (s_nom == OMNI_CAP_ENVELOPE_PROCEED) && (s_nrw == OMNI_CAP_ENVELOPE_AWAIT)                             // | || [A.4.1] GT_OK1  ||
@@ -1707,6 +1760,9 @@ omni_cap_envelope_edge_probe(void) OMNI_NOEXCEPT {                              
         && omni_cap_envelope_table_is_valid(&e_tbl)                                                                  // | || [A.4.1] GT_OK5  ||
         && (s_ift == OMNI_CAP_ENVELOPE_AWAIT)                                                                        // | || [A.4.1] GT_OK6  ||
         && (c_src == OMNI_CAP_ENVELOPE_SRC_DATA)                                                                     // | || [A.4.1] GT_OK7  ||
+        && (omni_cap_envelope_table_fnv1a64(&e_tbl) != OMNI_CAP_ENV_ZERO_U64)                                        // | || [A.4.1] GT_FN1  ||
+        && (omni_cap_envelope_table_fnv1a64((const omnicode_cap_envelope_table_t *)OMNI_NULL)                        // | || [A.4.1] GT_FNL1 ||
+            == OMNI_CAP_ENV_ZERO_U64)                                                                                // | || [A.4.1] GT_FNL2 ||
         && omni_cap_envelope_ct_equal(&e_hyd, &e1);                                                                  // | || [A.4.1] GT_OK8  ||
   }                                                                                                                  // | || [A.4.1] GT_END  ||
   OMNI_TRIPWIRE_GATE(tbl_ok && alg_ok && gate_ok, OMNI_CAP_ENVELOPE_HALT);                                           // | || [A.4.1] EP_TRP  ||
@@ -1762,6 +1818,7 @@ OMNI_NODISCARD static inline bool omni_cap_envelope_upstreams_ready_(void) OMNI_
       && ((uint32_t)OMNI_CODES_BATON_BIT == (uint32_t)OMNI_CAP_ENVELOPE_UPSTREAM_CODES_BIT)                          // | || [A.5.1] UPR_6   ||
       && ((uint32_t)OMNI_CAPABILITIES_TYPES_SEALED != 0U)                                                            // | || [A.5.1] UPR_7   ||
       && ((uint32_t)OMNI_CAP_TYPES_BATON_MASK == (uint32_t)OMNI_CAP_ENVELOPE_UPSTREAM_TYPES_MASK)                    // | || [A.5.1] UPR_8   ||
+      && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                                                                     // | || [A.5.1] UPR_8B  ||
       && omni_cap_types_is_ready();                                                                                // ==| || [A.5.1] UPR_9   ||
 }                                                                                                                    // | || [A.5.1] END_UPR ||
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & frontier Leaf 0 live readiness. */                    // | || [A.5.1] DOC_MAC ||

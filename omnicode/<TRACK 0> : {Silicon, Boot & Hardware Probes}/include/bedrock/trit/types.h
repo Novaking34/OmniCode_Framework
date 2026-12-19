@@ -448,6 +448,16 @@ struct omnicode_dual_rail64 {                                                   
   uint64_t neg; /**< -1 bitplane across 64 trit lanes (C99 portable, zero __int128). */                              // | || [O.4.3] D64_NEG ||
 };                                                                                                                   // | || [O.4.3] E_DR64  ||
 typedef struct omnicode_dual_rail64 omnicode_dual_rail64_t;                                                          // | || [O.4.3] TD_DR64 ||
+/** @brief Named indices for the 6-rung DualRail ladder table & 3B pad slot (zero magic). */                         // | || [O.4.3] DOC_RIX ||
+enum omnicode_trit_rung_index {                                                                                      // | || [O.4.3] RIX_ENM ||
+  OMNI_TRIT_RUNG_IDX_DR2 = 0,  /**< Rung 0: DualRail2 (4b active / 2t). */                                           // | || [O.4.3] RIX_DR2 ||
+  OMNI_TRIT_RUNG_IDX_DR4 = 1,  /**< Rung 1: DualRail4 (8b / 4t). */                                                  // | || [O.4.3] RIX_DR4 ||
+  OMNI_TRIT_RUNG_IDX_DR8 = 2,  /**< Rung 2: DualRail8 (16b / 8t). */                                                 // | || [O.4.3] RIX_DR8 ||
+  OMNI_TRIT_RUNG_IDX_DR16 = 3, /**< Rung 3: DualRail16 (32b / 16t). */                                               // | || [O.4.3] RIX_D16 ||
+  OMNI_TRIT_RUNG_IDX_DR32 = 4, /**< Rung 4: DualRail32 (64b / 32t). */                                               // | || [O.4.3] RIX_D32 ||
+  OMNI_TRIT_RUNG_IDX_DR64 = 5, /**< Rung 5: DualRail64 (128b / 64t). */                                              // | || [O.4.3] RIX_D64 ||
+  OMNI_TRIT_RUNG_PAD_IDX2 = 2  /**< Third zero-pad slot index inside reserved_pad[3]. */                             // | || [O.4.3] RIX_PD2 ||
+};                                                                                                                   // | || [O.4.3] RIX_END ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_trit_types_source {                                                                            // | || [O.4.3] SRC_ENM ||
   OMNI_TRIT_TYPES_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                               // | || [O.4.3] SRC_FLB ||
@@ -846,7 +856,16 @@ OMNI_NODISCARD static inline omnicode_dual_rail64_t omni_dual_rail64_null(void) 
 OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_t4_meet(                                // | || [B.2.1] FN_MT1  ||
     enum omnicode_trit_types_status a, enum omnicode_trit_types_status b                                             // | || [B.2.1] FN_MT2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_MT3  ||
-  return ((int)a < (int)b) ? a : b;                                                                                // ==| || [B.2.1] MT_RET  ||
+  if ((a <= OMNI_TRIT_TYPES_HALT) || (b <= OMNI_TRIT_TYPES_HALT)) {                                                  // | || [B.2.1] MT_HLT  ||
+    return OMNI_TRIT_TYPES_HALT;                                                                                     // | || [B.2.1] MT_HR   ||
+  }                                                                                                                  // | || [B.2.1] MT_HE   ||
+  if ((a <= OMNI_TRIT_TYPES_ROLLBACK) || (b <= OMNI_TRIT_TYPES_ROLLBACK)) {                                          // | || [B.2.1] MT_RBK  ||
+    return OMNI_TRIT_TYPES_ROLLBACK;                                                                                 // | || [B.2.1] MT_RR   ||
+  }                                                                                                                  // | || [B.2.1] MT_RE   ||
+  if ((a <= OMNI_TRIT_TYPES_AWAIT) || (b <= OMNI_TRIT_TYPES_AWAIT)) {                                                // | || [B.2.1] MT_AWT  ||
+    return OMNI_TRIT_TYPES_AWAIT;                                                                                    // | || [B.2.1] MT_AR   ||
+  }                                                                                                                  // | || [B.2.1] MT_AE   ||
+  return OMNI_TRIT_TYPES_PROCEED;                                                                                  // ==| || [B.2.1] MT_RET  ||
 }                                                                                                                    // | || [B.2.1] END_MT  ||
 /** @brief True iff provenance tag lies within the 2-bit bitmask corridor [0..3]. */                                 // | || [B.2.1] DOC_SV  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.1] RET_SV  ||
@@ -914,7 +933,6 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_res
     st = omni_trit_types_t4_meet(omni_trit_types_validate_cfg(&chosen), OMNI_TRIT_TYPES_AWAIT);                      // | || [B.2.2] RES_VDF ||
   } else {                                                                                                           // | || [B.2.2] RES_ELS ||
     chosen = *user_cfg;                                                                                              // | || [B.2.2] RES_CPY ||
-    src = (caller_src == OMNI_TRIT_TYPES_SRC_FALLBACK) ? OMNI_TRIT_TYPES_SRC_DATA : caller_src;                      // | || [B.2.2] RES_SDT ||
     st = omni_trit_types_validate_cfg(&chosen);                                                                      // | || [B.2.2] RES_VAL ||
   }                                                                                                                  // | || [B.2.2] RES_ENL ||
   if ((out_resolved == OMNI_NULL) || !omni_trit_types_source_is_valid(caller_src)) {                                 // | || [B.2.2] RES_DSK ||
@@ -923,6 +941,9 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_res
   if (st < OMNI_TRIT_TYPES_AWAIT) {                                                                                  // | || [B.2.2] RES_FLT ||
     return st;                                                                                                       // | || [B.2.2] RES_FRT ||
   }                                                                                                                  // | || [B.2.2] RES_EFL ||
+  if (user_cfg != OMNI_NULL) {                                                                                       // | || [B.2.2] RES_US1 ||
+    src = (caller_src == OMNI_TRIT_TYPES_SRC_FALLBACK) ? OMNI_TRIT_TYPES_SRC_DATA : caller_src;                      // | || [B.2.2] RES_SDT ||
+  }                                                                                                                  // | || [B.2.2] RES_US2 ||
   if (omni_trit_types_source_has_config(src)) {                                                                      // | || [B.2.2] RES_CFG ||
     st = omni_trit_types_t4_meet(st, OMNI_TRIT_TYPES_AWAIT);                                                         // | || [B.2.2] RES_CAW ||
   }                                                                                                                  // | || [B.2.2] RES_ECF ||
@@ -985,67 +1006,42 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_rung_tabl
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_RTF4 ||
   omnicode_trit_rung_table_t t;                                                                                      // | || [B.3.1] RTF_T   ||
   if (out_tbl == OMNI_NULL) { return OMNI_TRIT_TYPES_ROLLBACK; }                                                     // | || [B.3.1] RTF_NUL ||
+  omni_zero_bytes(&t, sizeof(t));                                                                                    // | || [B.3.1] RTF_ZR  ||
   t.word27_states = OMNI_WORD27_STATES;                                                                              // | || [B.3.1] RTF_W2S ||
   t.word27_max_signed = OMNI_WORD27_SIGNED_MAX;                                                                      // | || [B.3.1] RTF_W2M ||
-  t.rungs[0].radix_states = (uint64_t)OMNI_DUAL_RAIL2_STATES;                                                        // | || [B.3.1] RTF_0S  ||
-  t.rungs[0].max_signed = (int64_t)OMNI_DUAL_RAIL2_SIGNED_MAX;                                                       // | || [B.3.1] RTF_0M  ||
-  t.rungs[0].bits = (uint16_t)OMNI_DUAL_RAIL2_BITS;                                                                  // | || [B.3.1] RTF_0B  ||
-  t.rungs[0].trits = (uint8_t)OMNI_DUAL_RAIL2_TRITS;                                                                 // | || [B.3.1] RTF_0T  ||
-  t.rungs[0].storage_bytes = (uint8_t)OMNI_DUAL_RAIL2_BYTES;                                                         // | || [B.3.1] RTF_0Y  ||
-  t.rungs[0].is_subword = 1U;                                                                                        // | || [B.3.1] RTF_0W  ||
-  t.rungs[0].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_0P0 ||
-  t.rungs[0].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_0P1 ||
-  t.rungs[0].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_0P2 ||
-  t.rungs[1].radix_states = (uint64_t)OMNI_DUAL_RAIL4_STATES;                                                        // | || [B.3.1] RTF_1S  ||
-  t.rungs[1].max_signed = (int64_t)OMNI_DUAL_RAIL4_SIGNED_MAX;                                                       // | || [B.3.1] RTF_1M  ||
-  t.rungs[1].bits = (uint16_t)OMNI_DUAL_RAIL4_BITS;                                                                  // | || [B.3.1] RTF_1B  ||
-  t.rungs[1].trits = (uint8_t)OMNI_DUAL_RAIL4_TRITS;                                                                 // | || [B.3.1] RTF_1T  ||
-  t.rungs[1].storage_bytes = (uint8_t)OMNI_DUAL_RAIL4_BYTES;                                                         // | || [B.3.1] RTF_1Y  ||
-  t.rungs[1].is_subword = 1U;                                                                                        // | || [B.3.1] RTF_1W  ||
-  t.rungs[1].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_1P0 ||
-  t.rungs[1].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_1P1 ||
-  t.rungs[1].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_1P2 ||
-  t.rungs[2].radix_states = OMNI_DUAL_RAIL8_STATES;                                                                  // | || [B.3.1] RTF_2S  ||
-  t.rungs[2].max_signed = (int64_t)OMNI_DUAL_RAIL8_SIGNED_MAX;                                                       // | || [B.3.1] RTF_2M  ||
-  t.rungs[2].bits = (uint16_t)OMNI_DUAL_RAIL8_BITS;                                                                  // | || [B.3.1] RTF_2B  ||
-  t.rungs[2].trits = (uint8_t)OMNI_DUAL_RAIL8_TRITS;                                                                 // | || [B.3.1] RTF_2T  ||
-  t.rungs[2].storage_bytes = (uint8_t)OMNI_DUAL_RAIL8_BYTES;                                                         // | || [B.3.1] RTF_2Y  ||
-  t.rungs[2].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_2W  ||
-  t.rungs[2].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_2P0 ||
-  t.rungs[2].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_2P1 ||
-  t.rungs[2].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_2P2 ||
-  t.rungs[3].radix_states = OMNI_DUAL_RAIL16_STATES;                                                                 // | || [B.3.1] RTF_3S  ||
-  t.rungs[3].max_signed = (int64_t)OMNI_DUAL_RAIL16_SIGNED_MAX;                                                      // | || [B.3.1] RTF_3M  ||
-  t.rungs[3].bits = (uint16_t)OMNI_DUAL_RAIL16_BITS;                                                                 // | || [B.3.1] RTF_3B  ||
-  t.rungs[3].trits = (uint8_t)OMNI_DUAL_RAIL16_TRITS;                                                                // | || [B.3.1] RTF_3T  ||
-  t.rungs[3].storage_bytes = (uint8_t)OMNI_DUAL_RAIL16_BYTES;                                                        // | || [B.3.1] RTF_3Y  ||
-  t.rungs[3].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_3W  ||
-  t.rungs[3].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_3P0 ||
-  t.rungs[3].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_3P1 ||
-  t.rungs[3].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_3P2 ||
-  t.rungs[4].radix_states = OMNI_DUAL_RAIL32_STATES;                                                                 // | || [B.3.1] RTF_4S  ||
-  t.rungs[4].max_signed = OMNI_DUAL_RAIL32_SIGNED_MAX;                                                               // | || [B.3.1] RTF_4M  ||
-  t.rungs[4].bits = (uint16_t)OMNI_DUAL_RAIL32_BITS;                                                                 // | || [B.3.1] RTF_4B  ||
-  t.rungs[4].trits = (uint8_t)OMNI_DUAL_RAIL32_TRITS;                                                                // | || [B.3.1] RTF_4T  ||
-  t.rungs[4].storage_bytes = (uint8_t)OMNI_DUAL_RAIL32_BYTES;                                                        // | || [B.3.1] RTF_4Y  ||
-  t.rungs[4].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_4W  ||
-  t.rungs[4].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_4P0 ||
-  t.rungs[4].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_4P1 ||
-  t.rungs[4].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_4P2 ||
-  t.rungs[5].radix_states = 0ULL;                                                                                    // | || [B.3.1] RTF_5S  ||
-  t.rungs[5].max_signed = 0LL;                                                                                       // | || [B.3.1] RTF_5M  ||
-  t.rungs[5].bits = (uint16_t)OMNI_DUAL_RAIL64_BITS;                                                                 // | || [B.3.1] RTF_5B  ||
-  t.rungs[5].trits = (uint8_t)OMNI_DUAL_RAIL64_TRITS;                                                                // | || [B.3.1] RTF_5T  ||
-  t.rungs[5].storage_bytes = (uint8_t)OMNI_DUAL_RAIL64_BYTES;                                                        // | || [B.3.1] RTF_5Y  ||
-  t.rungs[5].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_5W  ||
-  t.rungs[5].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_5P0 ||
-  t.rungs[5].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_5P1 ||
-  t.rungs[5].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_5P2 ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR2].radix_states = (uint64_t)OMNI_DUAL_RAIL2_STATES;                                   // | || [B.3.1] RTF_0S  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR2].max_signed = (int64_t)OMNI_DUAL_RAIL2_SIGNED_MAX;                                  // | || [B.3.1] RTF_0M  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR2].bits = (uint16_t)OMNI_DUAL_RAIL2_BITS;                                             // | || [B.3.1] RTF_0B  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR2].trits = (uint8_t)OMNI_DUAL_RAIL2_TRITS;                                            // | || [B.3.1] RTF_0T  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR2].storage_bytes = (uint8_t)OMNI_DUAL_RAIL2_BYTES;                                    // | || [B.3.1] RTF_0Y  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR2].is_subword = 1U;                                                                   // | || [B.3.1] RTF_0W  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR4].radix_states = (uint64_t)OMNI_DUAL_RAIL4_STATES;                                   // | || [B.3.1] RTF_1S  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR4].max_signed = (int64_t)OMNI_DUAL_RAIL4_SIGNED_MAX;                                  // | || [B.3.1] RTF_1M  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR4].bits = (uint16_t)OMNI_DUAL_RAIL4_BITS;                                             // | || [B.3.1] RTF_1B  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR4].trits = (uint8_t)OMNI_DUAL_RAIL4_TRITS;                                            // | || [B.3.1] RTF_1T  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR4].storage_bytes = (uint8_t)OMNI_DUAL_RAIL4_BYTES;                                    // | || [B.3.1] RTF_1Y  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR4].is_subword = 1U;                                                                   // | || [B.3.1] RTF_1W  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR8].radix_states = OMNI_DUAL_RAIL8_STATES;                                             // | || [B.3.1] RTF_2S  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR8].max_signed = (int64_t)OMNI_DUAL_RAIL8_SIGNED_MAX;                                  // | || [B.3.1] RTF_2M  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR8].bits = (uint16_t)OMNI_DUAL_RAIL8_BITS;                                             // | || [B.3.1] RTF_2B  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR8].trits = (uint8_t)OMNI_DUAL_RAIL8_TRITS;                                            // | || [B.3.1] RTF_2T  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR8].storage_bytes = (uint8_t)OMNI_DUAL_RAIL8_BYTES;                                    // | || [B.3.1] RTF_2Y  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR16].radix_states = OMNI_DUAL_RAIL16_STATES;                                           // | || [B.3.1] RTF_3S  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR16].max_signed = (int64_t)OMNI_DUAL_RAIL16_SIGNED_MAX;                                // | || [B.3.1] RTF_3M  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR16].bits = (uint16_t)OMNI_DUAL_RAIL16_BITS;                                           // | || [B.3.1] RTF_3B  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR16].trits = (uint8_t)OMNI_DUAL_RAIL16_TRITS;                                          // | || [B.3.1] RTF_3T  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR16].storage_bytes = (uint8_t)OMNI_DUAL_RAIL16_BYTES;                                  // | || [B.3.1] RTF_3Y  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR32].radix_states = OMNI_DUAL_RAIL32_STATES;                                           // | || [B.3.1] RTF_4S  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR32].max_signed = OMNI_DUAL_RAIL32_SIGNED_MAX;                                         // | || [B.3.1] RTF_4M  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR32].bits = (uint16_t)OMNI_DUAL_RAIL32_BITS;                                           // | || [B.3.1] RTF_4B  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR32].trits = (uint8_t)OMNI_DUAL_RAIL32_TRITS;                                          // | || [B.3.1] RTF_4T  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR32].storage_bytes = (uint8_t)OMNI_DUAL_RAIL32_BYTES;                                  // | || [B.3.1] RTF_4Y  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR64].bits = (uint16_t)OMNI_DUAL_RAIL64_BITS;                                           // | || [B.3.1] RTF_5B  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR64].trits = (uint8_t)OMNI_DUAL_RAIL64_TRITS;                                          // | || [B.3.1] RTF_5T  ||
+  t.rungs[OMNI_TRIT_RUNG_IDX_DR64].storage_bytes = (uint8_t)OMNI_DUAL_RAIL64_BYTES;                                  // | || [B.3.1] RTF_5Y  ||
   t.interface_rev = (uint32_t)OMNI_TRIT_TYPES_INTERFACE_REV;                                                         // | || [B.3.1] RTF_RV  ||
   t.rung_count = (uint8_t)OMNI_TRIT_DUAL_RAIL_RUNG_COUNT;                                                            // | || [B.3.1] RTF_RC  ||
   t.source = (uint8_t)OMNI_TRIT_TYPES_SRC_FALLBACK;                                                                  // | || [B.3.1] RTF_SR  ||
-  t.reserved_pad[0] = 0U;                                                                                            // | || [B.3.1] RTF_P0  ||
-  t.reserved_pad[1] = 0U;                                                                                            // | || [B.3.1] RTF_P1  ||
   *out_tbl = t;                                                                                                      // | || [B.3.1] RTF_WR  ||
   if (out_src != OMNI_NULL) { *out_src = OMNI_TRIT_TYPES_SRC_FALLBACK; }                                             // | || [B.3.1] RTF_WS  ||
   return OMNI_TRIT_TYPES_AWAIT;                                                                                    // ==| || [B.3.1] RTF_RET ||
@@ -1081,7 +1077,7 @@ omni_trit_rung_table_validate(const omnicode_trit_rung_table_t *tbl) OMNI_NOEXCE
         || (tbl->rungs[i].storage_bytes != ref.rungs[i].storage_bytes)                                               // | || [B.3.1] RTV_C5  ||
         || (tbl->rungs[i].is_subword != ref.rungs[i].is_subword)                                                     // | || [B.3.1] RTV_C6  ||
         || (tbl->rungs[i].reserved_pad[0] != 0U) || (tbl->rungs[i].reserved_pad[1] != 0U)                            // | || [B.3.1] RTV_C7  ||
-        || (tbl->rungs[i].reserved_pad[2] != 0U)) {                                                                  // | || [B.3.1] RTV_C8  ||
+        || (tbl->rungs[i].reserved_pad[OMNI_TRIT_RUNG_PAD_IDX2] != 0U)) {                                            // | || [B.3.1] RTV_C8  ||
       return OMNI_TRIT_TYPES_ROLLBACK;                                                                               // | || [B.3.1] RTV_CRB ||
     }                                                                                                                // | || [B.3.1] RTV_EC  ||
   }                                                                                                                  // | || [B.3.1] RTV_ELP ||
@@ -1243,12 +1239,12 @@ omni_trit_types_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {   
       && (sizeof(omnicode_dual_rail2_t) == (size_t)OMNI_DUAL_RAIL2_BYTES)                                            // | || [A.1.1] S1_PD3  ||
       && (sizeof(omnicode_dual_rail4_t) == (size_t)OMNI_DUAL_RAIL4_BYTES)                                            // | || [A.1.1] S1_PD4  ||
       && (sizeof(omnicode_dual_rail64_t) == (size_t)OMNI_DUAL_RAIL64_BYTES);                                         // | || [A.1.1] S1_PD5  ||
-  const bool def_ok = (omni_trit_types_validate_cfg(&def_c) >= OMNI_TRIT_TYPES_AWAIT);                               // | || [A.1.1] S1_DOK  ||
-  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && def_ok, OMNI_TRIT_TYPES_HALT);                                               // | || [A.1.1] S1_TRP  ||
+  const enum omnicode_trit_types_status v = omni_trit_types_validate_cfg(&def_c);                                    // | || [A.1.1] S1_DOK  ||
+  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && (v >= OMNI_TRIT_TYPES_AWAIT), OMNI_TRIT_TYPES_HALT);                         // | || [A.1.1] S1_TRP  ||
   if (!allow_injected_proceed && (OMNI_TRIT_TYPES_CFG_INJECTED > 0)) {                                               // | || [A.1.1] S1_INJ  ||
     return OMNI_TRIT_TYPES_AWAIT;                                                                                    // | || [A.1.1] S1_AWT  ||
   }                                                                                                                  // | || [A.1.1] S1_EIN  ||
-  return OMNI_TRIT_TYPES_PROCEED;                                                                                  // ==| || [A.1.1] S1_RET  ||
+  return v;                                                                                                        // ==| || [A.1.1] S1_RET  ||
 }                                                                                                                    // | || [A.1.1] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion & DualRail2..64 Audit) | Z=0 NEVER_FAIL ]-----------+ || [A.2] VALIDATE  ||
@@ -1542,13 +1538,12 @@ omni_trit_types_macro_from_ground(enum omnicode_trit_types_status s_ground) OMNI
   }                                                                                                                  // | || [A.5.1] MFG_EIF ||
   return omni_trit_types_si_to_cpi(s_ground);                                                                      // ==| || [A.5.1] MFG_RET ||
 }                                                                                                                    // | || [A.5.1] END_MFG ||
-/** @brief Internal live frontier gate covering Floor 0 (0xFF) & Floor 2A codes tip (0x01). */                       // | || [A.5.1] DOC_UPR ||
+/** @brief Internal O(1) cross-ladder baton gate covering Floor 0 (0xFF) & Floor 2A codes (0x01). */                 // | || [A.5.1] DOC_UPR ||
 OMNI_NODISCARD static inline bool omni_trit_types_upstreams_ready_(void) OMNI_NOEXCEPT {                             // | || [A.5.1] FN_UPR  ||
   return ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                                       // | || [A.5.1] UPR_1   ||
       && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_TRIT_TYPES_UPSTREAM_PRELUDE_MASK)                     // | || [A.5.1] UPR_2   ||
       && ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                               // | || [A.5.1] UPR_4   ||
-      && ((uint32_t)OMNI_CODES_BATON_BIT == (uint32_t)OMNI_TRIT_TYPES_UPSTREAM_CODES_BIT)                            // | || [A.5.1] UPR_5   ||
-      && omni_codes_is_ready();                                                                                    // ==| || [A.5.1] UPR_6   ||
+      && ((uint32_t)OMNI_CODES_BATON_BIT == (uint32_t)OMNI_TRIT_TYPES_UPSTREAM_CODES_BIT);                         // ==| || [A.5.1] UPR_5   ||
 }                                                                                                                    // | || [A.5.1] END_UPR ||
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & prelude (0xFF) + codes (0x01). */                     // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_trit_types_cpi_signal                                                     // | || [A.5.1] RET_MAC ||

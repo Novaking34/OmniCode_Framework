@@ -100,6 +100,7 @@
 // || | DOC: HOW  - Includes prelude.h, codes.h & trit.h inside CORE_H once-guard so re-entrant passes never re-walk.   | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
+#include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INTEGR_H  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Rev 5, 3-Leaf Bit Masks, 4/8 DAG & Fault-Probe Axioms | Z=0 AXIOMS ]--------------------+ || [REQ] O.3 AXIOMS||
 // || | DOC: WHAT - Locks Rev 5, flag/mask primitives, 3 leaf bits, 0x03 upstream, 4/8 DAG, 8B/20B PODs & fault tokens. | || [O.3] DOC_WHAT  ||
@@ -752,6 +753,7 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_REG_CPI_CATCH == 0) && (OMNI_REG_CPI_CLEAR == 1)                                                    // | || [A.1.1] CPI_POS ||
         && (OMNI_PRELUDE_SEALED == OMNI_U_CONST(1))                                                                  // | || [A.1.1] PRE_SL  ||
         && (OMNI_SENTINELS_CODES_SEALED == OMNI_U_CONST(1))                                                          // | || [A.1.1] CDS_SL  ||
+        && (OMNI_INTEGRITY_SEALED == OMNI_U_CONST(1))                                                                // | || [A.1.1] INT_SL  ||
         && ((int)OMNI_REG_SRC_FALLBACK == 0) && ((int)OMNI_REG_SRC_CONFIG == 1)                                      // | || [A.1.1] SRC_01  ||
         && ((int)OMNI_REG_SRC_DATA == 2) && ((int)OMNI_REG_SRC_CONFIG_DATA == 3),                                    // | || [A.1.1] SRC_23  ||
     reg_hub_cpi_seal_pin, "CPI- T4 lattice & Floor 0/2A seals must hold"                                             // | || [A.1.1] CPI_MSG ||
@@ -779,6 +781,7 @@ omni_registers_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {
   const bool seals_ok = ((unsigned int)OMNI_PRELUDE_SEALED != 0U)                                                    // | || [A.1.2] SL_PRE  ||
       && ((unsigned int)OMNI_SENTINELS_CODES_SEALED != 0U)                                                           // | || [A.1.2] SL_CDS  ||
       && ((unsigned int)OMNI_TRIT_SEALED != 0U)                                                                      // | || [A.1.2] SL_TRT  ||
+      && ((unsigned int)OMNI_INTEGRITY_SEALED != 0U)                                                                 // | || [A.1.2] SL_INT  ||
       && ((unsigned int)OMNI_REGISTERS_TYPES_SEALED != 0U)                                                           // | || [A.1.2] SL_TYP  ||
       && ((unsigned int)OMNI_REGISTERS_BANK_SEALED != 0U)                                                            // | || [A.1.2] SL_BNK  ||
       && ((unsigned int)OMNI_REGISTERS_TABLE_SEALED != 0U);                                                          // | || [A.1.2] SL_TBL  ||
@@ -831,10 +834,22 @@ omni_registers_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {
 #ifdef OMNI_REG_AUDIT_FLOOR2C                                                                                        // | || [A.2.1] CLR_AF2 ||
 #undef OMNI_REG_AUDIT_FLOOR2C                                                                                        // | || [A.2.1] UN_AF2  ||
 #endif                                                                                                               // | || [A.2.1] E_AF2   ||
+#ifdef OMNI_RGH_PRE_                                                                                                 // | || [A.2.1] CLR_PRE ||
+#undef OMNI_RGH_PRE_                                                                                                 // | || [A.2.1] UN_PRE  ||
+#endif                                                                                                               // | || [A.2.1] E_PRE   ||
+/** @brief Internal Floor 0 O(1) seal latch keeping Stage-0 macro <= 98 code cols. */                                // | || [A.2.1] DOC_PRE ||
+#define OMNI_RGH_PRE_ ((unsigned)OMNI_PRELUDE_SEALED != 0U)                                                          // | || [A.2.1] DEF_PRE ||
+#ifdef OMNI_RGH_F0D_                                                                                                 // | || [A.2.1] CLR_F0D ||
+#undef OMNI_RGH_F0D_                                                                                                 // | || [A.2.1] UN_F0D  ||
+#endif                                                                                                               // | || [A.2.1] E_F0D   ||
 #if (OMNI_REG_ACTIVE_MASK == OMNI_REG_MASK_NONE)                                                                     // | || [A.2.1] TIP_AF2 ||
-/** @brief Runs Floor 0/2A readiness when Floor 3 is staged at 0x00 (NEED_NONE firewall pure). */                    // | || [A.2.1] DOC_F21 ||
-#define OMNI_REG_AUDIT_FLOOR2C() (omni_prelude_is_ready() && omni_codes_is_ready())                                  // | || [A.2.1] AF2_ON  ||
+/** @brief Internal Floor 0+2D O(1) seal latch helper keeping Stage-0 macro <= 98 cols. */                           // | || [A.2.1] DOC_F0D ||
+#define OMNI_RGH_F0D_() (OMNI_RGH_PRE_ && ((unsigned)OMNI_INTEGRITY_SEALED != 0U))                                   // | || [A.2.1] F0D_ON  ||
+/** @brief Checks Floor 0/2A/2D O(1) sealed batons when Floor 3 is staged at 0x00 (NONE). */                         // | || [A.2.1] DOC_F21 ||
+#define OMNI_REG_AUDIT_FLOOR2C() (OMNI_RGH_F0D_() && ((unsigned)OMNI_SENTINELS_CODES_SEALED != 0U))                  // | || [A.2.1] AF2_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_AF2  ||
+/** @brief Internal Floor 0+2D no-op helper when a Floor 3 leaf tip covers lower floors. */                          // | || [A.2.1] DOC_F00 ||
+#define OMNI_RGH_F0D_() (OMNI_REG_FLAG_ON != OMNI_REG_FLAG_OFF)                                                      // | || [A.2.1] F0D_OFF ||
 /** @brief Floor 0/2A/2C audit transitively covered by mounted Floor 3 leaf tip (no-op true). */                     // | || [A.2.1] DOC_F20 ||
 #define OMNI_REG_AUDIT_FLOOR2C() (OMNI_REG_FLAG_ON != OMNI_REG_FLAG_OFF)                                             // | || [A.2.1] AF2_OFF ||
 #endif                                                                                                               // | || [A.2.1] END_AF2 ||

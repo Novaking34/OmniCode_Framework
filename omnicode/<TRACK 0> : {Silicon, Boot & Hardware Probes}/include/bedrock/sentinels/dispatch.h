@@ -754,7 +754,16 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status                      
 omni_dispatch_t4_meet(                                                                                               // | || [B.3.1] FN_MET1 ||
     enum omnicode_dispatch_status a, enum omnicode_dispatch_status b                                                 // | || [B.3.1] FN_MET2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_MET3 ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_DISPATCH_HALT) || ((int)b <= (int)OMNI_DISPATCH_HALT)) {                                  // | || [B.3.1] MT_HLT  ||
+    return OMNI_DISPATCH_HALT;                                                                                       // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_DISPATCH_ROLLBACK) || ((int)b == (int)OMNI_DISPATCH_ROLLBACK)) {                          // | || [B.3.1] MT_RBK  ||
+    return OMNI_DISPATCH_ROLLBACK;                                                                                   // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_DISPATCH_AWAIT) || ((int)b == (int)OMNI_DISPATCH_AWAIT)) {                                // | || [B.3.1] MT_AWT  ||
+    return OMNI_DISPATCH_AWAIT;                                                                                      // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_DISPATCH_PROCEED;                                                                                    // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Route octet (0..255) in O(1) assuming caller dispatch policy card eff is validated. */                    // | || [B.3.1] DOC_EVV ||
 OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_eval_byte_valid_(                           // | || [B.3.1] FN_EVV  ||
@@ -1051,7 +1060,7 @@ OMNI_NODISCARD static inline bool omni_sentinels_dispatch_self_audit(void) OMNI_
   unsigned int code;                                                                                                 // | || [A.2.1] LG_CD   ||
   uint8_t dec_t4 = 0U;                                                                                               // | || [A.2.1] LG_T4   ||
   uint8_t dec_bd = 0U;                                                                                               // | || [A.2.1] LG_BD   ||
-  if (omni_dispatch_self_audit() != OMNI_DISPATCH_PROCEED) {                                                         // | || [A.2.1] LG_SA   ||
+  if (omni_dispatch_self_audit() < OMNI_DISPATCH_AWAIT) {                                                            // | || [A.2.1] LG_SA   ||
     return false;                                                                                                    // | || [A.2.1] LG_RF1  ||
   }                                                                                                                  // | || [A.2.1] LG_ESA  ||
   for (code = (unsigned int)OMNI_TRYTE5_SENTINEL_MIN;                                                                // | || [A.2.1] LG_LP1  ||
@@ -1286,7 +1295,8 @@ omni_dispatch_edge_probe(void) OMNI_NOEXCEPT {                                  
         && (omni_dispatch_eval_byte(b_f9, &trp_off) == p_hl)                                                         // | || [A.4.1] VL_TR0  ||
         && (omni_dispatch_eval_byte(b_f7, &narrow_cfg) == p_aw)                                                      // | || [A.4.1] VL_ESC  ||
         && (omni_dispatch_eval_byte((uint8_t)OMNI_TRYTE5_DATA_MAX, &pay_soft) == p_aw)                               // | || [A.4.1] VL_PAY  ||
-        && (omni_dispatch_eval_byte(b_f6, OMNI_NULL) == p_ok)                                                        // | || [A.4.1] VL_DF6  ||
+        && (omni_dispatch_eval_byte(b_f6, &strict_cfg) == p_ok)                                                      // | || [A.4.1] VL_SF6  ||
+        && (omni_dispatch_eval_byte(b_f6, OMNI_NULL) >= p_aw)                                                        // | || [A.4.1] VL_DF6  ||
         && (omni_dispatch_eval_byte(b_ff, OMNI_NULL) == p_hl)                                                        // | || [A.4.1] VL_DFF  ||
         && (omni_dispatch_eval_byte(b_f6, &psn_cfg) == p_hl)                                                         // | || [A.4.1] VL_PSN  ||
         && (omni_dispatch_eval_byte(b_f6, &bad_cfg) == p_rb)                                                         // | || [A.4.1] VL_BAD  ||

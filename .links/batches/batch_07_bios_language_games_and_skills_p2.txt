@@ -30,6 +30,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_032_moral_bedrock_embodiment_free_will_and_five_block_identity.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_033_interrupted_sync_wal_ratchet_bridge_hardening_and_level2_sandbox.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -42,4 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_004_step4_toml_body_block_classes_subsections_and_ledger_grouping.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_005_step5_toml_audit_block_4x4_signals_and_dar_localization.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_006_step6_toml_closing_block_double_rail_and_full_5_block_completion.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md

@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -32,7 +32,7 @@
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rust/C99/C++23 Dual Read)                         | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
 || | @scale          O(1) 27 signed slots x 54 tokens (pronoun+alias); 26x8B = 208B (Option 4 -8/-7 & zero-upper)       | || [M.5] SCALE     ||
-|| | @seams          pairs: ./registers.toml | slate: ../../cargo.slate | out: bedrock/registers/, Track 1              | || [M.6] SEAMS     ||
+|| | @seams          pairs: ./registers.toml | in: bedrock/integrity/ | out: bedrock/registers/, Track 1                | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. 27 tribble slots (-13..0..+13); `@` selects register address, `%` stays RATIO.                  | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -74,7 +74,7 @@
 || | address_prefix : @                             | retired_prefix : % (ABOUT/RATIO) | heap : 0 (ZERO)                | || [ALLOC_ZERO]    ||
 || | registers_interface_rev : 5 | leaf_count : 3   | coherent_dag_states : 4 | stage_mask_all : 0x07                   | || [F3: 3 LEAVES]  ||
 || | pod_cfg_bytes : 8           | pod_card : 20 B  | batons : types=0x01 / bank=0x02 / table=0x04                      | || [POD: 8B/20B]   ||
-|| | upstream_prelude : 0xFF     | codes_bit : 0x01 | upstream_trit : 0x0F | subword_default : zero_upper               | || [UP: F0/2A/2C]  ||
+|| | upstream_prelude : 0xFF | codes:0x01 | trit:0x0F | integrity:0x07 | subword_default : zero_upper                   | || [UP: F0/2A-2D]  ||
 || | privilege_modes : 2         | subword_modes : 2| hal_bus_ptr_slot : -7 (@them) | cap_rights_slot : -8 (@whose)     | || [OPT4: -7/-8]   ||
 || | cap_rights_bits : 48 (hi 16b == 0)             | lane_rungs_bits : [4, 8, 16, 32, 64, 128]                         | || [LANES: 4..128] ||
 || | aligned_regbank : 256 B (align 64B, pad 48B)   | stride_min_32b : 224 B | lines : [7, 4, 2]                        | || [ALIGN: 256/64B]||

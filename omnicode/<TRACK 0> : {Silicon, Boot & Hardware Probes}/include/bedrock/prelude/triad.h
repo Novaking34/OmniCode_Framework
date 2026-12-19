@@ -201,7 +201,14 @@ enum omnicode_prelude_triad_axioms {                                            
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_TRIAD_HAS_GEN_CONFIG 0                                                                                  // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
-#if (OMNI_TRIAD_HAS_GEN_CONFIG > 0) || defined(OMNI_TRIAD_MIN_CATCH)                                                 // | || [O.4.1] CHK_IN1 ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 0 Leaf 2 O.4.1 intake seam. */                              // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_TRIAD_HAS_GEN_CONFIG                                                        // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if (OMNI_TRIAD_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                             // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_TRIAD_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_TRIAD_MIN_CATCH)                                                                                  // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or -D MIN_CATCH override applied. */                     // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TRIAD_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_TRIAD_IDEAL_CATCH) || defined(OMNI_TRIAD_MAX_CATCH)                                               // | || [O.4.1] CHK_IN2 ||
@@ -511,7 +518,16 @@ OMNI_NODISCARD static inline enum omnicode_triad_status omni_triad_resolve_cfg( 
 /** @brief Combine two T4 triad states via meet-semilattice (-2 < -1 < 0 < +1). */                                   // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [B.3.1] RET_MET ||
 omni_triad_t4_meet(enum omnicode_triad_status a, enum omnicode_triad_status b) OMNI_NOEXCEPT {                       // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_TRIAD_HALT) || ((int)b <= (int)OMNI_TRIAD_HALT)) {                                        // | || [B.3.1] MT_HLT  ||
+    return OMNI_TRIAD_HALT;                                                                                          // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_TRIAD_ROLLBACK) || ((int)b == (int)OMNI_TRIAD_ROLLBACK)) {                                // | || [B.3.1] MT_RBK  ||
+    return OMNI_TRIAD_ROLLBACK;                                                                                      // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_TRIAD_AWAIT) || ((int)b == (int)OMNI_TRIAD_AWAIT)) {                                      // | || [B.3.1] MT_AWT  ||
+    return OMNI_TRIAD_AWAIT;                                                                                         // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_TRIAD_PROCEED;                                                                                       // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Run strict 4-Signal Quad order: TRIP (-2) -> THROW (-1) -> CLEAR (+1) -> CATCH (0). */                    // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [B.3.1] RET_EVL ||

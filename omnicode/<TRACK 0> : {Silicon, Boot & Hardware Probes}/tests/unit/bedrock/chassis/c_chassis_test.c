@@ -186,6 +186,11 @@ enum {                                                                          
 #define OMNI_CCHS_EXPECT_2 ((uint64_t)OMNI_U_CONST(2))                                                               // | || [O.3] EXP_2     ||
 #define OMNI_CCHS_EXPECT_8 ((uint64_t)OMNI_U_CONST(8))                                                               // | || [O.3] EXP_8     ||
 #define OMNI_CCHS_CANARY_U64 ((uint64_t)OMNI_U_CONST(0x55AA))                                                        // | || [O.3] CAN_U64   ||
+#define OMNI_CCHS_PAGE_4097 ((uint64_t)OMNI_U_CONST(4097))                                                           // | || [O.3] PG_4097   ||
+#define OMNI_CCHS_VREC_144 ((uint64_t)OMNI_U_CONST(144))                                                             // | || [O.3] VR_144    ||
+#define OMNI_CCHS_VREC_145 ((uint64_t)OMNI_U_CONST(145))                                                             // | || [O.3] VR_145    ||
+#define OMNI_CCHS_VREC_576 ((uint64_t)OMNI_U_CONST(576))                                                             // | || [O.3] VR_576    ||
+#define OMNI_CCHS_EXPECT_4 ((uint64_t)OMNI_U_CONST(4))                                                               // | || [O.3] EXP_4     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 16-mask coherence sweep (9 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).    | || [O.4] DOC_WHAT  ||
@@ -425,7 +430,22 @@ static int omni_cchs_section2_view_and_cells(void) OMNI_NOEXCEPT {              
         || (sects != OMNI_CCHS_EXPECT_8)                                                                             // | || [B.2] S2_S4KB   ||
         || !omni_cell_bytes_to_sectors_ceil(u64_max, &sects)                                                         // | || [B.2] S2_SMXA   ||
         || (sects != ((u64_max / OMNI_CCHS_SECT_512) + 1U))                                                          // | || [B.2] S2_SMXB   ||
-        || omni_cell_bytes_to_sectors_ceil(OMNI_CCHS_SECT_512, (uint64_t *)OMNI_NULL)) {                             // | || [B.2] S2_SNUL   ||
+        || omni_cell_bytes_to_sectors_ceil(OMNI_CCHS_SECT_512, (uint64_t *)OMNI_NULL)                                // | || [B.2] S2_SNUL   ||
+        || !omni_cell_bytes_to_pages_4k_ceil(0U, &sects) || (sects != 0U)                                            // | || [B.2] S2_P0     ||
+        || !omni_cell_bytes_to_pages_4k_ceil(1U, &sects) || (sects != 1U)                                            // | || [B.2] S2_P1     ||
+        || !omni_cell_bytes_to_pages_4k_ceil((uint64_t)OMNI_PAGE_SIZE_BYTES, &sects)                                 // | || [B.2] S2_P4KA   ||
+        || (sects != 1U)                                                                                             // | || [B.2] S2_P4KB   ||
+        || !omni_cell_bytes_to_pages_4k_ceil(OMNI_CCHS_PAGE_4097, &sects)                                            // | || [B.2] S2_P4097A ||
+        || (sects != OMNI_CCHS_EXPECT_2)                                                                             // | || [B.2] S2_P4097B ||
+        || omni_cell_bytes_to_pages_4k_ceil(OMNI_CCHS_PAGE_4097, (uint64_t *)OMNI_NULL)                              // | || [B.2] S2_PNUL   ||
+        || !omni_cell_bytes_to_vault_records_ceil(0U, &sects) || (sects != 0U)                                       // | || [B.2] S2_V0     ||
+        || !omni_cell_bytes_to_vault_records_ceil(1U, &sects) || (sects != 1U)                                       // | || [B.2] S2_V1     ||
+        || !omni_cell_bytes_to_vault_records_ceil(OMNI_CCHS_VREC_144, &sects) || (sects != 1U)                       // | || [B.2] S2_V144   ||
+        || !omni_cell_bytes_to_vault_records_ceil(OMNI_CCHS_VREC_145, &sects)                                        // | || [B.2] S2_V145A  ||
+        || (sects != OMNI_CCHS_EXPECT_2)                                                                             // | || [B.2] S2_V145B  ||
+        || !omni_cell_bytes_to_vault_records_ceil(OMNI_CCHS_VREC_576, &sects)                                        // | || [B.2] S2_V576A  ||
+        || (sects != OMNI_CCHS_EXPECT_4)                                                                             // | || [B.2] S2_V576B  ||
+        || omni_cell_bytes_to_vault_records_ceil(OMNI_CCHS_VREC_144, (uint64_t *)OMNI_NULL)) {                       // | || [B.2] S2_VNUL   ||
       return 1;                                                                                                      // | || [B.2] S2_F9     ||
     }                                                                                                                // | || [B.2] S2_EF9    ||
   }                                                                                                                  // | || [B.2] S2_GR_C   ||

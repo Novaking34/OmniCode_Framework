@@ -701,24 +701,9 @@ OMNI_NODISCARD static inline bool omni_next_line(                               
   *cursor = (i < len) ? (i + 1U) : (len + 1U);                                                                       // | || [B.2.1] LN_ADV  ||
   return true;                                                                                                     // ==| || [B.2.1] LN_RET  ||
 }                                                                                                                    // | || [B.2.1] END_LN  ||
-/** @brief Decode one hexadecimal nibble '0'..'9', 'a'..'f', or 'A'..'F' into *out_nib. */                           // | || [B.2.1] DOC_NIB ||
+/** @brief Decode one hexadecimal nibble '0'..'9', 'a'..'f', or 'A'..'F' via bytes.h CT decoder. */                  // | || [B.2.1] DOC_NIB ||
 OMNI_NODISCARD static inline bool omni_hex_nibble(char ch, uint8_t *out_nib) OMNI_NOEXCEPT {                         // | || [B.2.1] FN_NIB  ||
-  if (out_nib == OMNI_NULL) {                                                                                        // | || [B.2.1] NIB_NUL ||
-    return false;                                                                                                    // | || [B.2.1] NIB_F1  ||
-  }                                                                                                                  // | || [B.2.1] NIB_E1  ||
-  if ((ch >= '0') && (ch <= '9')) {                                                                                  // | || [B.2.1] NIB_09  ||
-    *out_nib = (uint8_t)(ch - '0');                                                                                  // | || [B.2.1] NIB_S1  ||
-    return true;                                                                                                     // | || [B.2.1] NIB_T1  ||
-  }                                                                                                                  // | || [B.2.1] NIB_E2  ||
-  if ((ch >= 'a') && (ch <= 'f')) {                                                                                  // | || [B.2.1] NIB_AF  ||
-    *out_nib = (uint8_t)((unsigned int)(ch - 'a') + (unsigned int)OMNI_SCAN_PARSE_HEX_ALPHA_BASE);                   // | || [B.2.1] NIB_S2  ||
-    return true;                                                                                                     // | || [B.2.1] NIB_T2  ||
-  }                                                                                                                  // | || [B.2.1] NIB_E3  ||
-  if ((ch >= 'A') && (ch <= 'F')) {                                                                                  // | || [B.2.1] NIB_UP  ||
-    *out_nib = (uint8_t)((unsigned int)(ch - 'A') + (unsigned int)OMNI_SCAN_PARSE_HEX_ALPHA_BASE);                   // | || [B.2.1] NIB_S3  ||
-    return true;                                                                                                     // | || [B.2.1] NIB_T3  ||
-  }                                                                                                                  // | || [B.2.1] NIB_E4  ||
-  return false;                                                                                                    // ==| || [B.2.1] NIB_RET ||
+  return omni_hex_decode_nibble((uint8_t)ch, out_nib);                                                             // ==| || [B.2.1] NIB_RET ||
 }                                                                                                                    // | || [B.2.1] END_NIB ||
 // || | ---[ B.2.2: Overflow-Checked Decimal, Signed, Range, Hex, Bool & Fixed-Copy Decoders (12 Helpers) ]-----------  | || [B.2.2] RADIX   ||
 /** @brief Parse unsigned 64-bit decimal ASCII slice into *out_val with overflow rejection. */                       // | || [B.2.2] DOC_U64 ||
@@ -737,7 +722,7 @@ omni_parse_u64_slice(omni_slice_t s, uint64_t *out_val) OMNI_NOEXCEPT {         
   for (i = 0U; i < s.len; ++i) {                                                                                     // | || [B.2.2] U64_LP  ||
     const char ch = s.ptr[i];                                                                                        // | || [B.2.2] U64_CH  ||
     uint64_t digit;                                                                                                  // | || [B.2.2] U64_DIG ||
-    if ((ch < '0') || (ch > '9')) {                                                                                  // | || [B.2.2] U64_BAD ||
+    if (!omni_is_ascii_digit(ch)) {                                                                                  // | || [B.2.2] U64_BAD ||
       return false;                                                                                                  // | || [B.2.2] U64_F3  ||
     }                                                                                                                // | || [B.2.2] U64_E3  ||
     digit = (uint64_t)(ch - '0');                                                                                    // | || [B.2.2] U64_CVT ||
@@ -1040,7 +1025,7 @@ omni_scan_parse_validate_cfg(const omnicode_scan_parse_cfg_t *cfg) OMNI_NOEXCEPT
       && (cfg->ascii_max_pin == (uint8_t)OMNI_SCAN_ASCII_MAX);                                                       // | || [B.3.1] CR_5    ||
   OMNI_THROW_IF(!corridor_ok, OMNI_SCAN_PARSE_ROLLBACK);                                                             // | || [B.3.1] CR_THW  ||
   nominal = (cfg->mode_mask == (uint8_t)OMNI_SCAN_PARSE_MODE_ALL)                                                    // | || [B.3.1] NOM_1   ||
-      && (cfg->allow_tab_cr == (uint8_t)OMNI_SCAN_PARSE_ALLOW_TAB_CR);                                               // | || [B.3.1] NOM_2   ||
+      && (cfg->allow_tab_cr != 0U);                                                                                  // | || [B.3.1] NOM_2   ||
   OMNI_CLEAR_IF(nominal, OMNI_SCAN_PARSE_PROCEED);                                                                   // | || [B.3.1] CLR_RET ||
   return OMNI_SCAN_PARSE_AWAIT;                                                                                    // ==| || [B.3.1] AWT_RET ||
 }                                                                                                                    // | || [B.3.1] END_VAL ||
@@ -1128,7 +1113,16 @@ OMNI_NODISCARD static inline enum omnicode_scan_parse_status omni_scan_parse_res
 OMNI_NODISCARD static inline enum omnicode_scan_parse_status omni_scan_parse_t4_meet(                                // | || [B.3.2] FN_MET1 ||
     enum omnicode_scan_parse_status a, enum omnicode_scan_parse_status b                                             // | || [B.3.2] FN_MET2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_MET3 ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.2] MET_MIN ||
+  if (((int)a <= (int)OMNI_SCAN_PARSE_HALT) || ((int)b <= (int)OMNI_SCAN_PARSE_HALT)) {                              // | || [B.3.2] MT_HLT  ||
+    return OMNI_SCAN_PARSE_HALT;                                                                                     // | || [B.3.2] MT_RH   ||
+  }                                                                                                                  // | || [B.3.2] MT_EH   ||
+  if (((int)a == (int)OMNI_SCAN_PARSE_ROLLBACK) || ((int)b == (int)OMNI_SCAN_PARSE_ROLLBACK)) {                      // | || [B.3.2] MT_RBK  ||
+    return OMNI_SCAN_PARSE_ROLLBACK;                                                                                 // | || [B.3.2] MT_RR   ||
+  }                                                                                                                  // | || [B.3.2] MT_ER   ||
+  if (((int)a == (int)OMNI_SCAN_PARSE_AWAIT) || ((int)b == (int)OMNI_SCAN_PARSE_AWAIT)) {                            // | || [B.3.2] MT_AWT  ||
+    return OMNI_SCAN_PARSE_AWAIT;                                                                                    // | || [B.3.2] MT_RA   ||
+  }                                                                                                                  // | || [B.3.2] MT_EA   ||
+  return OMNI_SCAN_PARSE_PROCEED;                                                                                  // ==| || [B.3.2] MET_MIN ||
 }                                                                                                                    // | || [B.3.2] END_MET ||
 /**
  * @brief Evaluate raw buffer under Leaf 1 ASCII, W^X shebang & TAB/CR policy (+1/0/-1/-2).

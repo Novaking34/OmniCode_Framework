@@ -347,7 +347,10 @@ enum omnicode_cells_shift_axioms {                                              
 /** @brief Shared bedrock generated-config latch mirrored from OMNI_CELLS_HAS_GEN_CONFIG. */                         // | || [O.4.1] DOC_BG  ||
 #define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_CELLS_HAS_GEN_CONFIG                                                        // | || [O.4.1] SET_BG  ||
 #endif                                                                                                               // | || [O.4.1] END_BG  ||
-#if (OMNI_CELLS_HAS_GEN_CONFIG > 0) || defined(OMNI_CHASSIS_IDEAL_CACHELINE)                                         // | || [O.4.1] CHK_IN1 ||
+#if (OMNI_CELLS_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                             // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_CELLS_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_CHASSIS_IDEAL_CACHELINE)                                                                          // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or IDEAL_CACHELINE override applied. */                  // | || [O.4.1] DOC_IN1 ||
 #define OMNI_CELLS_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_CHASSIS_IDEAL_SIMD) || defined(OMNI_CHASSIS_ELASTIC_TIER)                                         // | || [O.4.1] CHK_IN2 ||
@@ -646,6 +649,20 @@ OMNI_NODISCARD static inline bool omni_cell_bytes_to_sectors_ceil(              
   return omni_div_ceil_u64(                                                                                          // | || [B.1.2] B2S_R1  ||
       bytes, (uint64_t)OMNI_SECTOR_SIZE_BYTES, out_sectors) == OMNI_BITS_PROCEED;                                  // ==| || [B.1.2] B2S_RET ||
 }                                                                                                                    // | || [B.1.2] END_B2S ||
+/** @brief Compute ceiling 4 KiB page count via overflow-free Floor 0 omni_div_ceil_u64. */                          // | || [B.1.2] DOC_B2P ||
+OMNI_NODISCARD static inline bool omni_cell_bytes_to_pages_4k_ceil(                                                  // | || [B.1.2] FN_B2P1 ||
+    uint64_t bytes, uint64_t *OMNI_RESTRICT out_pages                                                                // | || [B.1.2] FN_B2P2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_B2P3 ||
+  return omni_div_ceil_u64(                                                                                          // | || [B.1.2] B2P_R1  ||
+      bytes, (uint64_t)OMNI_CELL_PAGE_4K, out_pages) == OMNI_BITS_PROCEED;                                         // ==| || [B.1.2] B2P_RET ||
+}                                                                                                                    // | || [B.1.2] END_B2P ||
+/** @brief Compute ceiling Option A 144 B Vault record count via Floor 0 omni_div_ceil_u64. */                       // | || [B.1.2] DOC_B2V ||
+OMNI_NODISCARD static inline bool omni_cell_bytes_to_vault_records_ceil(                                             // | || [B.1.2] FN_B2V1 ||
+    uint64_t bytes, uint64_t *OMNI_RESTRICT out_records                                                              // | || [B.1.2] FN_B2V2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_B2V3 ||
+  return omni_div_ceil_u64(                                                                                          // | || [B.1.2] B2V_R1  ||
+      bytes, (uint64_t)OMNI_CELLS_VAULT_RECORD_BYTES, out_records) == OMNI_BITS_PROCEED;                           // ==| || [B.1.2] B2V_RET ||
+}                                                                                                                    // | || [B.1.2] END_B2V ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Silicon-Cells Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]-------+ || [B.2] RESOLVE   ||
 // || | DOC: WHAT - Validates 8B cells policy cards (B.2.1) and resolves stack sinks atomically (B.2.2).                | || [B.2] DOC_WHAT  ||
@@ -752,7 +769,16 @@ OMNI_NODISCARD static inline enum omnicode_cells_status omni_cells_resolve_cfg( 
 /** @brief Combine two T4 silicon-cell states via meet-semilattice (-2 < -1 < 0 < +1). */                            // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [B.3.1] RET_MET ||
 omni_cells_t4_meet(enum omnicode_cells_status a, enum omnicode_cells_status b) OMNI_NOEXCEPT {                       // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_CELLS_HALT) || ((int)b <= (int)OMNI_CELLS_HALT)) {                                        // | || [B.3.1] MT_HLT  ||
+    return OMNI_CELLS_HALT;                                                                                          // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_CELLS_ROLLBACK) || ((int)b == (int)OMNI_CELLS_ROLLBACK)) {                                // | || [B.3.1] MT_RBK  ||
+    return OMNI_CELLS_ROLLBACK;                                                                                      // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_CELLS_AWAIT) || ((int)b == (int)OMNI_CELLS_AWAIT)) {                                      // | || [B.3.1] MT_AWT  ||
+    return OMNI_CELLS_AWAIT;                                                                                         // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_CELLS_PROCEED;                                                                                       // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Evaluate cacheline width: +1 ideal 64B, 0 32/128B elastic, -1 non-rung, -2 void. */                       // | || [B.3.1] DOC_EVC ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [B.3.1] RET_EVC ||
@@ -1103,11 +1129,13 @@ omni_cells_self_audit(void) OMNI_NOEXCEPT {                                     
 /**
  * @brief Legacy bool self-audit bridge for Floor 1 probe.h, chassis.h & unit tests.
  * @note Everyday: Confirms Floor 0 and cacheline/SIMD/slab/stride rules hold cleanly before mount.
- * @note Systems: Requires prelude self-audit, sec2=+1 PROCEED and sec1 >= 0 AWAIT.
+ * @note Systems: Requires Floor 0 sealed baton, sec2=+1 PROCEED and sec1 >= 0 AWAIT.
  * @return True when silicon-cell bounds and poison-trap audits hold cleanly; false on fault/halt.
  */                                                                                                                  // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_chassis_cells_self_audit(void) OMNI_NOEXCEPT {                                // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_self_audit()                                                                                   // | || [A.2.1] LEG_PRE ||
+  const uint32_t pre_m = (uint32_t)OMNI_PRELUDE_ACTIVE_MASK;                                                         // | || [A.2.1] LEG_PM  ||
+  return ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                                       // | || [A.2.1] LEG_PRE ||
+      && (pre_m == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                                                       // | || [A.2.1] LEG_PMK ||
       && (omni_cells_sec2_never_fail() == OMNI_CELLS_PROCEED)                                                        // | || [A.2.1] LEG_S2  ||
       && (omni_cells_sec1_always_pass(true) >= OMNI_CELLS_AWAIT);                                                  // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
@@ -1294,7 +1322,11 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
       && omni_cell_bytes_to_sectors_ceil(OMNI_CELLS_PROBE_513, &sect_out)                                            // | || [A.4.1] GR_513  ||
       && (sect_out == OMNI_CELLS_EXPECT_2_SECTORS)                                                                   // | || [A.4.1] GR_SC2  ||
       && !omni_cell_bytes_to_sectors_ceil(                                                                           // | || [A.4.1] GR_NL1  ||
-          (uint64_t)OMNI_SECTOR_SIZE_BYTES, (uint64_t *)OMNI_NULL);                                                  // | || [A.4.1] GR_NL2  ||
+          (uint64_t)OMNI_SECTOR_SIZE_BYTES, (uint64_t *)OMNI_NULL)                                                   // | || [A.4.1] GR_NL2  ||
+      && omni_cell_bytes_to_pages_4k_ceil((uint64_t)OMNI_CELL_PAGE_4K + 1U, &sect_out)                               // | || [A.4.1] GR_PG1  ||
+      && (sect_out == OMNI_CELLS_EXPECT_2_SECTORS)                                                                   // | || [A.4.1] GR_PG2  ||
+      && omni_cell_bytes_to_vault_records_ceil((uint64_t)OMNI_CELLS_AXIOM_SLAB_IDEAL, &sect_out)                     // | || [A.4.1] GR_VR1  ||
+      && (sect_out == (uint64_t)OMNI_VAULT_SLAB_RECORDS_IDEAL);                                                      // | || [A.4.1] GR_VR2  ||
   meet_ok = (omni_cells_t4_meet(OMNI_CELLS_PROCEED, OMNI_CELLS_HALT) == OMNI_CELLS_HALT)                             // | || [A.4.1] M_HLT   ||
       && (omni_cells_t4_meet(OMNI_CELLS_AWAIT, OMNI_CELLS_ROLLBACK) == OMNI_CELLS_ROLLBACK)                          // | || [A.4.1] M_RBK   ||
       && (omni_cells_t4_meet(OMNI_CELLS_PROCEED, OMNI_CELLS_AWAIT) == OMNI_CELLS_AWAIT)                              // | || [A.4.1] M_AWT   ||
@@ -1368,8 +1400,7 @@ omni_cells_macro_from_ground(enum omnicode_cells_status s_ground) OMNI_NOEXCEPT 
 OMNI_NODISCARD static inline enum omnicode_cells_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_cells_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] MAC_UP1 ||
-      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                          // | || [A.5.1] MAC_UP2 ||
-      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] MAC_UP3 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK);                         // | || [A.5.1] MAC_UP2 ||
   enum omnicode_cells_status s24;                                                                                    // | || [A.5.1] MAC_24  ||
   enum omnicode_cells_status s_ground;                                                                               // | || [A.5.1] MAC_GND ||
   OMNI_TRIPWIRE_GATE(up_ok, OMNI_CELLS_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
@@ -1381,8 +1412,7 @@ omni_cells_macro_clarity(void) OMNI_NOEXCEPT {                                  
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.5.1] RET_VRD ||
 omni_cells_audit_verdict(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
-      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                          // | || [A.5.1] VRD_UP2 ||
-      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] VRD_UP3 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK);                         // | || [A.5.1] VRD_UP2 ||
   const enum omnicode_cells_status s1 =                                                                              // | || [A.5.1] RUN_S1A ||
       OMNI_CATCH_OR(up_ok, omni_cells_sec1_always_pass(true), OMNI_CELLS_HALT);                                      // | || [A.5.1] RUN_S1B ||
   const enum omnicode_cells_status s2 = omni_cells_sec2_never_fail();                                                // | || [A.5.1] RUN_S2  ||
@@ -1445,8 +1475,7 @@ OMNI_NODISCARD static inline enum omnicode_cells_status omni_cells_flight_card_r
   const uint32_t pre_seal = (uint32_t)OMNI_PRELUDE_SEALED;                                                           // | || [C.1.1] PRE_SL  ||
   const uint32_t pre_mask = (uint32_t)OMNI_PRELUDE_ACTIVE_MASK;                                                      // | || [C.1.1] PRE_MK  ||
   const bool up_ok = (pre_seal != 0U)                                                                                // | || [C.1.1] UP_OK1  ||
-      && (pre_mask == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                                                    // | || [C.1.1] UP_OK2  ||
-      && omni_prelude_is_ready();                                                                                    // | || [C.1.1] UP_OK3  ||
+      && (pre_mask == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK);                                                   // | || [C.1.1] UP_OK2  ||
   enum omnicode_cells_status s1;                                                                                     // | || [C.1.1] VAR_S1  ||
   enum omnicode_cells_status s2;                                                                                     // | || [C.1.1] VAR_S2  ||
   enum omnicode_cells_status s3;                                                                                     // | || [C.1.1] VAR_S3  ||

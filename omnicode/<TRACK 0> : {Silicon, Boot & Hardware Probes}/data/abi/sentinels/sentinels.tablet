@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -32,7 +32,7 @@
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rust/C99/FaithNet Dual Read)                      | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
 || | @scale          O(1) 13 contiguous control slots (`243..255`); zero overlap with `0..242` Tryte5 payload           | || [M.5] SCALE     ||
-|| | @seams          pairs: ./sentinels.toml, FaithNet/engine/trit.go | out: bedrock/sentinels/, Track 1/3/4            | || [M.6] SEAMS     ||
+|| | @seams          pairs: ./sentinels.toml, FaithNet/engine/trit.go | out: sentinels/, integrity/, Track 1/3/4        | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Payload `0..242` (`3^5`), sentinels `243..255`, `0xFF` = FaithNet `TritNullSentinel`.           | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -137,7 +137,7 @@
 || | 248 | 0xF8 | TRAP_BUS           | OMNI_TRAP_BUS               | true  | MMIO, PCI, UART bus align/ack fault        | || [-1:ROLLBACK]   ||
 || | 249 | 0xF9 | TRAP_BOUNDS        | OMNI_TRAP_BOUNDS            | true  | Arena, ring, or register ceiling trip      | || [-1:ROLLBACK]   ||
 || | 250 | 0xFA | TRAP_IRQ_PREEMPT   | OMNI_TRAP_IRQ_PREEMPT       | true  | Async hardware IRQ or coop yield           | || [0:AWAIT]       ||
-|| | 251 | 0xFB | TRAP_PARITY_CRC    | OMNI_TRAP_PARITY_CRC        | true  | FNV-1a checksum or ECC verify fault        | || [-1:ROLLBACK]   ||
+|| | 251 | 0xFB | TRAP_PARITY_CRC    | OMNI_TRAP_PARITY_CRC        | true  | FNV-1a/CRC/SHA256/SealV2 or ECC fault      | || [-1:ROLLBACK]   ||
 || | 252 | 0xFC | TRAP_WATCHDOG      | OMNI_TRAP_WATCHDOG          | false | Monotonic clock stall watchdog trip        | || [NULL:HALT]     ||
 || | 253 | 0xFD | TRAP_THERMAL_POWER | OMNI_TRAP_THERMAL_POWER     | true  | Battery/thermal ceiling throttle trap      | || [0:AWAIT]       ||
 || | 254 | 0xFE | TRAP_RESERVED      | OMNI_TRAP_RESERVED          | true  | Reserved slot preventing ad-hoc bytes      | || [0:AWAIT]       ||

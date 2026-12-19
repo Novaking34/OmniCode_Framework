@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-11                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-17                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -104,7 +104,7 @@ tablet_pair = "landmarks.tablet"                                                
 # || | DOC: HOW  - Audited by Track 7 `omnicheck` and verified by Floor 5 `readers/tablet.h` generic streaming visitor. | || [O.2] DOC_HOW   ||
 # || |   - Tier 1 (Compiler Builtins): Freestanding C99..C23, C++20..23 & Rust `core` (no heap, no libc, zero brick).   | || [O.2] TIER_1    ||
 # || |   - Tier 2 (External Third-Party): NONE (strictly empty supply-chain surface; python_allowed = false).           | || [O.2] TIER_2    ||
-# || |   - Tier 3 (Upstream Anchors): `landmarks.tablet` + `chassis.toml` + `sentinels.toml` + `readers/tablet.h`.      | || [O.2] TIER_3    ||
+# || |   - Tier 3 (Upstream Anchors): `landmarks.tablet` + `chassis.toml` + `sentinels.toml` + `integrity.toml`.        | || [O.2] TIER_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Floor 4B Landmarks & Flight Axioms ([landmarks_axioms]) | Z=0 BOUNDS ]----------------------------------+ || [REQ] O.3 AXIOMS||
 # || | DOC: WHAT - Pins limb `0x80`, sub-hub `0x07`, 512B/4KB/64B aligns, 1488896B arena, 32B slot & 64B handoff magic. | || [O.3] DOC_WHAT  ||
@@ -119,6 +119,7 @@ coherent_masks_hex = ["0x00", "0x01", "0x03", "0x07"]                           
 upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
 upstream_sentinels_mask_hex = "0x07"                                                                                  # | || [O.3] UP_SNT    ||
 upstream_chassis_mask_hex = "0x0F"                                                                                    # | || [O.3] UP_CHS    ||
+upstream_integrity_mask_hex = "0x07"                                                                                  # | || [O.3] UP_INTG   ||
 region_kind_count = 6                                                                                                 # | || [O.3] REG_CNT   ||
 sector_align_bytes = 512                                                                                              # | || [O.3] SEC_ALN   ||
 page_align_bytes = 4096                                                                                               # | || [O.3] PAG_ALN   ||
@@ -362,7 +363,7 @@ halting_gate = "NULL:TRIPWIRE if W+X permission slips in or 64B handoff padding 
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> 6 W^X regions, 32B flight slot, 64B handoff & 4 entries match stone"                        # | || [A.4.2] SIG_P1  ||
-catch_0 = "0:CATCH -> Pass-2 Floor 4B headers held at 0B standby while Pass 1 Floor 2..3 completes"                   # | || [A.4.2] SIG_0   ||
+catch_0 = "0:CATCH -> Wave C landmarks headers held at 0B standby while Wave B floor upgrades seal"                   # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> alignment, slot count, or byte-sum skew routed via [audit.dar]"                             # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> W+X perm, missing landmarks.tablet, or corrupt seal -> Operator"                    # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
@@ -426,7 +427,7 @@ baton_consumers = ["track_0:landmarks", "track_0:readers", "track_0:playtest", "
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> 6 W^X regions, 32B flight slot & 64B handoff match stone twin"                          # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> Pass-2 Floor 4B headers held cleanly at 0B while Pass 1 Floor 2..3 seals"                       # | || [C.2.1] POS_2   ||
+await_0 = "0:AWAIT -> Wave C landmarks headers held cleanly at 0B while Wave B floor upgrades seal"                   # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches byte-sum or align skew"                        # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 4B ABI"                    # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||

@@ -99,6 +99,7 @@
 // || | DOC: WHY  - Keeps Floor 3 Leaf 1 isolated above types.h with zero chassis/, scan/, readers/, or libc coupling.  | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Includes bedrock/registers/types.h first, then opens C++ extern "C" fence closed cleanly in C.3.    | || [O.2] DOC_HOW   ||
 #include "bedrock/registers/types.h"                                                                                 // | || [O.2] TYPES_H   ||
+#include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INTEGR_H  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] EXTERN_IF ||
 extern "C" {                                                                                                         // | || [C++] LINKAGE   ||
@@ -333,7 +334,7 @@ typedef struct omnicode_reg_bank_flight_card {                                  
   uint16_t aligned_bytes; /**< Cache-isolated AlignedRegBank span == 256 bytes (bytes 6..7). */                      // | || [FC] ALN_256    ||
   uint8_t mode_mask;      /**< Resolved Leaf 1 mode mask in [0x08..0x0F] (byte 8). */                                // | || [FC] MODE_MSK   ||
   uint8_t upstream_mask;  /**< Active upstream Leaf 0 types baton 0x01 (byte 9). */                                  // | || [FC] UP_MASK    ||
-  uint8_t source;         /**< Provenance omnicode_reg_bank_source_t (0/1/2, byte 10). */                            // | || [FC] SOURCE     ||
+  uint8_t source;         /**< Provenance omnicode_reg_bank_source_t (0..3, byte 10). */                             // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                          // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;     /**< Block 4 A.1 static/geometry caliber verdict (byte 12). */                             // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;   /**< Block 4 A.2 fault-inversion & sink-guard verdict (byte 13). */                        // | || [FC] SEC2_VAL   ||
@@ -424,8 +425,72 @@ OMNI_NODISCARD static inline bool omni_regbank_ct_equal(                        
   if ((a == OMNI_NULL) || (b == OMNI_NULL)) {                                                                        // | || [B.1.1] CEQ_NUL ||
     return false;                                                                                                    // | || [B.1.1] CEQ_RF  ||
   }                                                                                                                  // | || [B.1.1] CEQ_ENL ||
-  return omni_ct_bytes_eq((const uint8_t *)a, (const uint8_t *)b, sizeof(*a));                                     // ==| || [B.1.1] CEQ_RET ||
+  return omni_ct_bytes_eq(                                                                                           // | || [B.1.1] CEQ_R1  ||
+      (const uint8_t *)(const void *)a, (const uint8_t *)(const void *)b, sizeof(*a));                             // ==| || [B.1.1] CEQ_RET ||
 }                                                                                                                    // | || [B.1.1] END_CEQ ||
+/** @brief Compute endian-independent LE FNV-1a64 digest over all 26 backed RegBank slots. */                        // | || [B.1.1] DOC_FNV ||
+OMNI_NODISCARD static inline uint64_t                                                                                // | || [B.1.1] RET_FNV ||
+omni_regbank_fnv1a64(const omnicode_regbank_t *bank) OMNI_NOEXCEPT {                                                 // | || [B.1.1] FN_FNV  ||
+  uint64_t h = omni_fnv1a64_init();                                                                                  // | || [B.1.1] FNV_ST  ||
+  size_t i;                                                                                                          // | || [B.1.1] FNV_I   ||
+  if (bank == OMNI_NULL) { return (uint64_t)0U; }                                                                    // | || [B.1.1] FNV_NUL ||
+  for (i = 0U; i < (size_t)OMNI_REG_EXEC_COUNT; ++i) { h = omni_fnv1a64_u64_le(h, bank->exec[i]); }                  // | || [B.1.1] FNV_EX  ||
+  for (i = 0U; i < (size_t)OMNI_REG_CSR_COUNT; ++i) { h = omni_fnv1a64_u64_le(h, bank->csr[i]); }                    // | || [B.1.1] FNV_CS  ||
+  for (i = 0U; i < (size_t)OMNI_REG_EXT_COUNT; ++i) { h = omni_fnv1a64_u64_le(h, bank->ext[i]); }                    // | || [B.1.1] FNV_XT  ||
+  return h;                                                                                                        // ==| || [B.1.1] FNV_RET ||
+}                                                                                                                    // | || [B.1.1] END_FNV ||
+/** @brief Compute endian-independent LE CRC32C (Castagnoli) checksum over 26 RegBank slots. */                      // | || [B.1.1] DOC_CRC ||
+OMNI_NODISCARD static inline uint32_t                                                                                // | || [B.1.1] RET_CRC ||
+omni_regbank_crc32c(const omnicode_regbank_t *bank) OMNI_NOEXCEPT {                                                  // | || [B.1.1] FN_CRC  ||
+  uint32_t crc = (uint32_t)0U;                                                                                       // | || [B.1.1] CRC_ST  ||
+  uint8_t le8[OMNI_REG_WORD_BYTES];                                                                                  // | || [B.1.1] CRC_BUF ||
+  size_t i;                                                                                                          // | || [B.1.1] CRC_I   ||
+  if (bank == OMNI_NULL) { return (uint32_t)0U; }                                                                    // | || [B.1.1] CRC_NUL ||
+  for (i = 0U; i < (size_t)OMNI_REG_EXEC_COUNT; ++i) {                                                               // | || [B.1.1] CRC_ELP ||
+    omni_store_le64_unaligned(le8, bank->exec[i]);                                                                   // | || [B.1.1] CRC_EST ||
+    crc = omni_crc32c_update(crc, le8, sizeof(le8));                                                                 // | || [B.1.1] CRC_EUP ||
+  }                                                                                                                  // | || [B.1.1] CRC_EEL ||
+  for (i = 0U; i < (size_t)OMNI_REG_CSR_COUNT; ++i) {                                                                // | || [B.1.1] CRC_CLP ||
+    omni_store_le64_unaligned(le8, bank->csr[i]);                                                                    // | || [B.1.1] CRC_CST ||
+    crc = omni_crc32c_update(crc, le8, sizeof(le8));                                                                 // | || [B.1.1] CRC_CUP ||
+  }                                                                                                                  // | || [B.1.1] CRC_ECL ||
+  for (i = 0U; i < (size_t)OMNI_REG_EXT_COUNT; ++i) {                                                                // | || [B.1.1] CRC_XLP ||
+    omni_store_le64_unaligned(le8, bank->ext[i]);                                                                    // | || [B.1.1] CRC_XST ||
+    crc = omni_crc32c_update(crc, le8, sizeof(le8));                                                                 // | || [B.1.1] CRC_XUP ||
+  }                                                                                                                  // | || [B.1.1] CRC_EXL ||
+  return crc;                                                                                                      // ==| || [B.1.1] CRC_RET ||
+}                                                                                                                    // | || [B.1.1] END_CRC ||
+/** @brief Compute canonical LE SHA-256 fingerprint over all 26 RegBank slots & scrub locals. */                     // | || [B.1.1] DOC_FP  ||
+OMNI_NODISCARD static inline bool omni_regbank_fingerprint(                                                          // | || [B.1.1] FN_FP1  ||
+    const omnicode_regbank_t *bank,                                                                                  // | || [B.1.1] FN_FP2  ||
+    uint8_t out_sha256[OMNI_SHA256_DIGEST_BYTES]                                                                     // | || [B.1.1] FN_FP3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.1] FN_FP4  ||
+  omnicode_sha256_ctx_t ctx;                                                                                         // | || [B.1.1] FP_CTX  ||
+  omnicode_sha256_digest_t dig;                                                                                      // | || [B.1.1] FP_DIG  ||
+  uint8_t le8[OMNI_REG_WORD_BYTES];                                                                                  // | || [B.1.1] FP_BUF  ||
+  size_t i;                                                                                                          // | || [B.1.1] FP_I    ||
+  bool ok = true;                                                                                                    // | || [B.1.1] FP_OK   ||
+  if ((bank == OMNI_NULL) || (out_sha256 == OMNI_NULL)) { return false; }                                            // | || [B.1.1] FP_NUL  ||
+  if (omni_sha256_init(&ctx) != OMNI_SEAL_PROCEED) { return false; }                                                 // | || [B.1.1] FP_INI  ||
+  for (i = 0U; ok && (i < (size_t)OMNI_REG_EXEC_COUNT); ++i) {                                                       // | || [B.1.1] FP_ELP  ||
+    omni_store_le64_unaligned(le8, bank->exec[i]);                                                                   // | || [B.1.1] FP_EST  ||
+    ok = (omni_sha256_update(&ctx, le8, sizeof(le8)) == OMNI_SEAL_PROCEED);                                          // | || [B.1.1] FP_EUP  ||
+  }                                                                                                                  // | || [B.1.1] FP_EEL  ||
+  for (i = 0U; ok && (i < (size_t)OMNI_REG_CSR_COUNT); ++i) {                                                        // | || [B.1.1] FP_CLP  ||
+    omni_store_le64_unaligned(le8, bank->csr[i]);                                                                    // | || [B.1.1] FP_CST  ||
+    ok = (omni_sha256_update(&ctx, le8, sizeof(le8)) == OMNI_SEAL_PROCEED);                                          // | || [B.1.1] FP_CUP  ||
+  }                                                                                                                  // | || [B.1.1] FP_ECL  ||
+  for (i = 0U; ok && (i < (size_t)OMNI_REG_EXT_COUNT); ++i) {                                                        // | || [B.1.1] FP_XLP  ||
+    omni_store_le64_unaligned(le8, bank->ext[i]);                                                                    // | || [B.1.1] FP_XST  ||
+    ok = (omni_sha256_update(&ctx, le8, sizeof(le8)) == OMNI_SEAL_PROCEED);                                          // | || [B.1.1] FP_XUP  ||
+  }                                                                                                                  // | || [B.1.1] FP_EXL  ||
+  ok = ok && (omni_sha256_finalize(&ctx, &dig) == OMNI_SEAL_PROCEED);                                                // | || [B.1.1] FP_FIN  ||
+  ok = ok && (omni_memcpy_bytes(out_sha256, dig.bytes, sizeof(dig.bytes)) == OMNI_BYTES_PROCEED);                    // | || [B.1.1] FP_CPY  ||
+  omni_sha256_ctx_scrub(&ctx);                                                                                       // | || [B.1.1] FP_SC1  ||
+  omni_memzero_fixed(&dig, sizeof(dig));                                                                             // | || [B.1.1] FP_SC3  ||
+  omni_memzero_fixed(le8, sizeof(le8));                                                                              // | || [B.1.1] FP_SC2  ||
+  return ok;                                                                                                       // ==| || [B.1.1] FP_RET  ||
+}                                                                                                                    // | || [B.1.1] END_FP  ||
 /** @brief Read slot (-13..+13) with nospec clamp; Z0 reads 0, OOB or NULL returns false cleanly. */                 // | || [B.1.1] DOC_RD  ||
 OMNI_NODISCARD static inline bool omni_regbank_read(                                                                 // | || [B.1.1] FN_RD1  ||
     const omnicode_regbank_t *bank,                                                                                  // | || [B.1.1] FN_RD2  ||
@@ -530,6 +595,12 @@ OMNI_NODISCARD static inline bool omni_aligned_regbank_write(                   
   }                                                                                                                  // | || [B.1.2] AW_ENL  ||
   return omni_regbank_write(&abank->bank, index, value);                                                           // ==| || [B.1.2] AW_DLG  ||
 }                                                                                                                    // | || [B.1.2] END_AW  ||
+/** @brief Constant-time check proving all 48 tail pad bytes of AlignedRegBank stay zero. */                         // | || [B.1.2] DOC_PZ  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.2] RET_PZ  ||
+omni_aligned_regbank_pad_is_zero(const omnicode_aligned_regbank_t *abank) OMNI_NOEXCEPT {                            // | || [B.1.2] FN_PZ   ||
+  if (abank == OMNI_NULL) { return false; }                                                                          // | || [B.1.2] PZ_NUL  ||
+  return omni_ct_is_zero(abank->pad, sizeof(abank->pad));                                                          // ==| || [B.1.2] PZ_RET  ||
+}                                                                                                                    // | || [B.1.2] END_PZ  ||
 /** @brief Internal cacheline-tier classifier (32->0, 64->1, 128->2, else 3) for bank LUTs. */                       // | || [B.1.2] DOC_CSL ||
 OMNI_NODISCARD static inline uint8_t                                                                                 // | || [B.1.2] RET_CSL ||
 omni_regbank_cacheline_slot_(uint16_t cacheline_bytes) OMNI_NOEXCEPT {                                               // | || [B.1.2] FN_CSL  ||
@@ -1035,7 +1106,8 @@ omni_reg_bank_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
   const bool injected = (OMNI_REG_BANK_CFG_INJECTED > 0);                                                            // | || [A.1.1] S1_INJ  ||
   const enum omnicode_reg_bank_status v_st = omni_reg_bank_validate_cfg(&def_c);                                     // | || [A.1.1] S1_VAL  ||
   OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.1] S1_TRP1 ||
-      ((uint32_t)OMNI_PRELUDE_SEALED != 0U) && ((uint32_t)OMNI_REGISTERS_TYPES_SEALED != 0U)                         // | || [A.1.1] S1_TRP1B||
+      ((uint32_t)OMNI_PRELUDE_SEALED != 0U) && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                               // | || [A.1.1] S1_TRP1A||
+          && ((uint32_t)OMNI_REGISTERS_TYPES_SEALED != 0U)                                                           // | || [A.1.1] S1_TRP1B||
           && (v_st >= OMNI_REG_BANK_AWAIT)                                                                           // | || [A.1.1] S1_TRP2 ||
           && (sizeof(omnicode_regbank_t) == OMNI_REGBANK_SIZE_BYTES)                                                 // | || [A.1.1] S1_TRP3 ||
           && (sizeof(omnicode_aligned_regbank_t) == OMNI_REG_BANK_ALIGNED_BYTES),                                    // | || [A.1.1] S1_TRP4 ||
@@ -1043,7 +1115,7 @@ omni_reg_bank_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
   if (injected && !allow_injected_proceed) {                                                                         // | || [A.1.1] S1_AWT1 ||
     return OMNI_REG_BANK_AWAIT;                                                                                      // | || [A.1.1] S1_AWT2 ||
   }                                                                                                                  // | || [A.1.1] S1_AWTE ||
-  return OMNI_REG_BANK_PROCEED;                                                                                    // ==| || [A.1.1] S1_OK   ||
+  return v_st;                                                                                                     // ==| || [A.1.1] S1_OK   ||
 }                                                                                                                    // | || [A.1.1] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion, Opt4, Atomic Pair128 & Scrub) | Z=0 VALIDATE ]-----+ || [A.2] VALIDATE  ||
@@ -1172,13 +1244,31 @@ omni_reg_bank_sec2_never_fail(void) OMNI_NOEXCEPT {                             
   adv_ok = adv_ok && omni_regbank_read(&bank, (int8_t)OMNI_REG_IT, &val) && (val == (uint64_t)0U)                    // | || [A.2.1] SCR_C1  ||
       && omni_aligned_regbank_read(&abank, (int8_t)OMNI_REG_THIS, &val) && (val == (uint64_t)0U)                     // | || [A.2.1] SCR_C2  ||
       && omni_regbank_ct_equal(&bank, &abank.bank)                                                                   // | || [A.2.1] SCR_EQ1 ||
-      && !omni_regbank_ct_equal(&bank, (const omnicode_regbank_t *)OMNI_NULL);                                       // | || [A.2.1] SCR_EQ2 ||
+      && !omni_regbank_ct_equal(&bank, (const omnicode_regbank_t *)OMNI_NULL)                                        // | || [A.2.1] SCR_EQ2 ||
+      && omni_aligned_regbank_pad_is_zero(&abank)                                                                    // | || [A.2.1] SCR_PZ1 ||
+      && !omni_aligned_regbank_pad_is_zero((const omnicode_aligned_regbank_t *)OMNI_NULL);                           // | || [A.2.1] SCR_PZ2 ||
+  {                                                                                                                  // | || [A.2.1] ATT_OPN ||
+    uint8_t fp_a[OMNI_SHA256_DIGEST_BYTES];                                                                          // | || [A.2.1] ATT_FPA ||
+    uint8_t fp_b[OMNI_SHA256_DIGEST_BYTES];                                                                          // | || [A.2.1] ATT_FPB ||
+    const uint64_t h0 = omni_regbank_fnv1a64(&bank);                                                                 // | || [A.2.1] ATT_H0  ||
+    const uint32_t c0 = omni_regbank_crc32c(&bank);                                                                  // | || [A.2.1] ATT_C0  ||
+    abank.pad[0] = (uint8_t)1U;                                                                                      // | || [A.2.1] ATT_PD1 ||
+    adv_ok = adv_ok && !omni_aligned_regbank_pad_is_zero(&abank)                                                     // | || [A.2.1] ATT_PD2 ||
+        && (h0 != (uint64_t)0U) && (h0 == omni_regbank_fnv1a64(&abank.bank))                                         // | || [A.2.1] ATT_FNV ||
+        && (omni_regbank_fnv1a64((const omnicode_regbank_t *)OMNI_NULL) == (uint64_t)0U)                             // | || [A.2.1] ATT_FNL ||
+        && (c0 != (uint32_t)0U) && (c0 == omni_regbank_crc32c(&abank.bank))                                          // | || [A.2.1] ATT_CRC ||
+        && (omni_regbank_crc32c((const omnicode_regbank_t *)OMNI_NULL) == (uint32_t)0U)                              // | || [A.2.1] ATT_CNL ||
+        && omni_regbank_fingerprint(&bank, fp_a) && omni_regbank_fingerprint(&abank.bank, fp_b)                      // | || [A.2.1] ATT_FP1 ||
+        && omni_ct_bytes_eq(fp_a, fp_b, sizeof(fp_a))                                                                // | || [A.2.1] ATT_FP2 ||
+        && !omni_regbank_fingerprint((const omnicode_regbank_t *)OMNI_NULL, fp_a);                                   // | || [A.2.1] ATT_FPN ||
+    omni_aligned_regbank_scrub(&abank);                                                                              // | || [A.2.1] ATT_SCB ||
+  }                                                                                                                  // | || [A.2.1] ATT_END ||
   OMNI_TRIPWIRE_GATE(cfg_ok && raw_ok && pol_ok && adv_ok, OMNI_REG_BANK_HALT);                                      // | || [A.2.1] S2_TRP  ||
   return OMNI_REG_BANK_PROCEED;                                                                                    // ==| || [A.2.1] S2_RET  ||
 }                                                                                                                    // | || [A.2.1] END_S2  ||
 /** @brief Preserved Leaf 1 RegBank self-audit uniting Sec 1 pins & Sec 2 inversion checks. */                       // | || [A.2.1] DOC_SA  ||
 OMNI_NODISCARD static inline bool omni_reg_bank_self_audit(void) OMNI_NOEXCEPT {                                     // | || [A.2.1] FN_SA   ||
-  return (omni_reg_bank_sec1_always_pass(true) == OMNI_REG_BANK_PROCEED)                                             // | || [A.2.1] SA_1    ||
+  return (omni_reg_bank_sec1_always_pass(true) >= OMNI_REG_BANK_AWAIT)                                               // | || [A.2.1] SA_1    ||
       && (omni_reg_bank_sec2_never_fail() == OMNI_REG_BANK_PROCEED);                                               // ==| || [A.2.1] SA_2    ||
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -1369,6 +1459,8 @@ OMNI_NODISCARD static inline bool omni_reg_bank_upstreams_ready_(void) OMNI_NOEX
       && ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                               // | || [A.5.1] UPR_3   ||
       && ((uint32_t)OMNI_TRIT_SEALED != 0U)                                                                          // | || [A.5.1] UPR_4   ||
       && ((uint32_t)OMNI_TRIT_ACTIVE_MASK == (uint32_t)OMNI_REG_TYPES_UPSTREAM_TRIT_MASK)                            // | || [A.5.1] UPR_5   ||
+      && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                                                                     // | || [A.5.1] UPR_5B  ||
+      && ((uint32_t)OMNI_INTEGRITY_ACTIVE_MASK == (uint32_t)OMNI_INTEGRITY_MASK_ALL)                                 // | || [A.5.1] UPR_5C  ||
       && ((uint32_t)OMNI_REGISTERS_TYPES_SEALED == OMNI_U_CONST(1))                                                  // | || [A.5.1] UPR_6   ||
       && ((uint32_t)OMNI_REG_TYPES_BATON_MASK == (uint32_t)OMNI_REG_BANK_UPSTREAM_TYPES_MASK)                        // | || [A.5.1] UPR_7   ||
       && omni_reg_types_is_ready();                                                                                // ==| || [A.5.1] UPR_8   ||

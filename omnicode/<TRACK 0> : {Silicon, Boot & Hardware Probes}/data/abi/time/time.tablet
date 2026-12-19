@@ -1,0 +1,190 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 2E Traditional & Biblical Time [Option A]           || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/time/time.tablet                            | || [M.1] FILE      ||
+|| | @id             omnicode.track0.data.abi.time.tablet                                                               | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric Traditional & Biblical Time ABI Vault (Truth Source)         | || [M.2] LAYER     ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Limb 0x0010 (0x00..0x07)        | || [M.2] ONTOLOGY  ||
+|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | @created        2026-12-18                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-12-18                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: TIME ABI ROLE, CHASSIS, SEAMS & INVARIANTS                                                               | || [ROOM 1.2] INVAR||
+|| | @system         OmniCode Track 0 Floor 2E Time Substrate (Monotonic Ticks, Civil+Biblical Calendar & Pacer)        | || [M.4] SYSTEM    ||
+|| | @role           Stone Reference Table for 128b Scaling, Hinnant Civil, Chalakim Biblical Lunisolar & 64B Pacer     | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.2 Twin)                             | || [M.4] MATURITY  ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_float | zero_exec | 143+1 LF = 144 B Sovereign Stone          | || [M.5] CHASSIS   ||
+|| | @scale          3 leaves + hub (0x07), Limb 0x0010, 24B chronos, 16B civil, 16B biblical, 24B era, 64B pacer       | || [M.5] SCALE     ||
+|| | @seams          pairs: ./time.toml | out: time/, registers(@-6), capabilities(bus), sabbath/, fs/, cornerstone     | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
+|| |                 2. Exact 128b mul_div, Hinnant Gregorian, 1080-chalakim lunisolar, Moedim & 64B Kairos pacer.      | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Genesis 1:14                                                                                      : || [Z:-1] KJV (0)  ||
+||   :   "And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let    : || [Z:-1] ANCHOR   ||
+||   :    them be for signs, and for seasons, and for days, and years:"                                                 : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Daniel 2:21                                                                                       : || [Z:-1] WEB (+1) ||
+||   :   "He changes the times and the seasons; he removes kings, and sets up kings; he gives wisdom to the wise, and   : || [Z:-1] LIGHT    ||
+||   :    knowledge to those who have understanding;"                                                                   : || [Z:-1] LIGHT+   ||
+||   : @principle     Measured days, Sabbaths, moons, and steady rhythms engraved on passive stone anchor Track 0 time  : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:7e52d351a6e546b5fcc890e4:f98ab4dc4a816435c26093459e8c643d88afa2000d5e21cb         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Sculpted <stone> blueprint showing civil UTC, biblical Sabbaths/feasts & frame pacing.  : || [Z:-1] HUMAN    ||
+||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `time.toml`.                : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Floor 2E Time Ladder | [Z:+1] OPN   || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Time Bounds | O.4 DAG Ladder | O.5 Model | O.6 Gate    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & FLOOR 2E TIME MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `time.toml`.               | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2..2.3 Floor 2E POD geometry (`8/8/16/8/20/24/16/16/24/64/128 B`) & 3-leaf DAG (`0x00..0x07`). | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | id : omnicode.track0.data.abi.time | name : floor2e_time_ticks_calendar_pacer_abi | toml_pair : time.toml          | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_b2        | || [O.1] MODE      ||
+|| | python_allowed : false | allow_global_egress : false | zero_float : true | zero_int128 : true | O.2 Firewall OK    | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: FLOOR 2E TIME BOUNDS & POD GEOMETRY | Z=0 RULER ]---------------------------------------------------------+ || [O.3] BOUNDS    ||
+|| | ROOM 2.2: FLOOR 2E TIME POD GEOMETRY, @-6 CSR & SUB-HUB CORRIDOR                                                   | || [O.3] HEADER    ||
+|| | rev : 5 | limb_bit : 0x0010 (Wave D) | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4 (00, 01, 03, 07)   | || [O.3] BASE      ||
+|| | csr_slot : @-6 (yourself/clock) | hal_surface : 0 (clock_entropy) | cap_mono : 0x0001 | ext_rtc : 0x04             | || [O.3] CSR_HAL   ||
+|| | ticks : cfg=8 B | chronos=24 B | kHz=[1..10000000] def=1000000 | 128b limb mul_div | [0..now] horizon + 9 lenses   | || [O.3] TICKS     ||
+|| | calendar : cfg=8 B (sunset_hr=18) | civil=16 B | biblical=16 B | era_span=24 B | ISO-8601 21B/31B + Chalakim 1080  | || [O.3] CALENDAR  ||
+|| | pacer : cfg=16 B | state=64 B (1 cacheline, Sabbath <still>) | hub : cfg=8 B | fc=20 B | spec_tbl=128 B | heap : 0 | || [O.3] PACER_HUB ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: THREE-LEAF FLOOR 2E TIME DAG LADDER (0x00 -> 0x07) | Z=0 PARTITION ]--------------------------------------+ || [O.4] LADDER    ||
+|| | ROOM 2.3: FLOOR 2E TIME LINEAR LEAF PROGRESSION                                                                    | || [O.4] HEADER    ||
+|| | LEAF | BIT  | CUMUL | HEADER                          | REALM & PRIMARY ROLE                                       | || [HDR] LADDER    ||
+|| +------+------+-------+---------------------------------+------------------------------------------------------------+ || [DIV] LADDER    ||
+|| |   L0 | 0x01 |  0x01 | bedrock/time/ticks.h            | 128b mul_div, ticks<->ns, @-6, <chronos>, horizon & 9 lens | || [LEAF 0] TICKS  ||
+|| |   L1 | 0x02 |  0x03 | bedrock/time/calendar.h         | Hinnant UTC/ISO-8601 + Genesis 1:5 Chalakim Biblical & Era | || [LEAF 1] CAL    ||
+|| |   L2 | 0x04 |  0x07 | bedrock/time/pacer.h            | 64B ns fixed-step, alpha Q16, Sabbath <still>, ARINC & 0xFC| || [LEAF 2] PACER  ||
+|| |  HUB | 0x07 |  0x07 | bedrock/time/time.h             | Re-entrant Split-Guard Floor 2E Sub-Hub (Limb 0x0010)      | || [HUB] TIME      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
+||   : O.5: Everyday: One clock projected into UTC dates, biblical Sabbaths & pacing; Systems: 100% pure-integer ABI.   : || [O.5] WHY       ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Ticks, Civil+Biblical, Pacer & Golden Vectors  | [Z:+1] BODY  || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Diagram | [B.1] Ticks+Civil | [B.2] Biblical Lunisolar | [B.3] Pacer | [B.4] Vectors | [B.5] WHY   || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: TIME PIPELINE SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]-----------------------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 2E TIME STACK (PRELUDE/CODES -> TICKS -> CIVIL+BIBLICAL CALENDAR -> PACER -> TIME HUB)             | || [B.0] MAP       ||
+|| |  [prelude + codes + @-6] => [0x01 ticks.h] => [0x03 calendar.h] => [0x07 pacer.h] => [time.h Limb 0x0010]          | || [VIS] LADDER    ||
+|| |  For Everyday Builders: Ticks to UTC, Sabbaths & pacing. For Systems Architects: 0 float, 0 heap, 0 libc.          | || [B.0] WHY       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: MONOTONIC TICKS (<chronos>) & TRADITIONAL GREGORIAN / REALM 1 <era> | Z=0 CHAMBER ]-----------------------+ || [B.1] TCK_CIV   ||
+|| | ROOM 3.1: PURE-INTEGER RATIONAL TICK SCALING, HORIZON, 9 LENSES, HINNANT GREGORIAN & ISO-8601                      | || [B.1] HEADER    ||
+|| | - Rational MulDiv  : 64x64->128b via 32-bit limbs (zero __int128); rejects den==0 & hi>=den quotient overflow      | || [MULDIV_128]    ||
+|| | - Chronos & Horizon: 24 B POD (local_tick + world_offset_ns); [0..now] (-1/0) vs >now (+1 unborn) + 9 Lenses (3x3) | || [CHRONOS_24]    ||
+|| | - Hinnant Civil    : 86400 s/day | epoch_shift=719468 | 400y era=146097 days | 16 B civil POD | 21B/31B ISO-8601   | || [HINNANT_CAL]   ||
+|| | - Realm 1 Era Span : 24 B omnicode_era_span_t ([start_day..end_day], era_id, flags) for braided overlap history    | || [ERA_24B]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: BIBLICAL CREATION-WEEK, CHALAKIM LUNISOLAR, MOEDIM, SHEMITAH & PROPHETIC TIME | Z=0 CHAMBER ]-------------+ || [B.2] BIBLICAL  ||
+|| | ROOM 3.2: GENESIS 1:5 EVENING DAY, WATCHES, 1080-CHALAKIM METONIC LUNISOLAR, LEV 23 MOEDIM & LEV 25 JUBILEE        | || [B.2] HEADER    ||
+|| | - Evening-to-Morn  : Gen 1:5 sunset rollover (def 18:00=64800s, [14..22]h); Fri sunset->Sat sunset = Day 7 Sabbath | || [EVE_MORN]      ||
+|| | - Hours & Watches  : 12 daytime seasonal hours (3rd/6th/9th); OT 3 night watches (4h); NT 4 night watches (3h)     | || [WATCHES]       ||
+|| | - Chalakim Molad   : 1080 parts/h (25920/day); lunation=765433p (29d 12h 793p); Beharad=5604p; AM 1=-2092590 unix  | || [CHALAKIM]      ||
+|| | - Metonic & Months : 19y cycle (7 leaps: 3,6,8,11,14,17,19); Sacred 1=Nisan..13=AdarII | Civil 1=Tishrei; 353..385d| || [METONIC_19]    ||
+|| | - Moedim & Cycles  : 11 Lev 23 Moed IDs; Shemitah 7y (AM%7==0); Jubilee 49/50y; Prophetic 30d/360d/1260d/2520d     | || [MOED_SHEM]     ||
+|| | - 16 B Biblical POD: am_year(4)+doy(2)+sacred+civil+dom+wkday+hour+watches+moed+shemitah+jubilee+flags = 16 B exact| || [BIB_POD16]     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: 64B FIXED-STEP PACER, ARINC 653, <kairos> DEADBAND, SABBATH <still> & 0xFC WATCHDOG | Z=0 CHAMBER ]-------+ || [B.3] PACER     ||
+|| | ROOM 3.3: NANOSECOND FIXED-STEP ACCUMULATOR, KAIROS [-100..+100], SABBATH REST/RESUME & BUS.H PARITY               | || [B.3] HEADER    ||
+|| | - Step Corridor    : step_us [250..1000000] def=16667 (60Hz=16666667ns) | max_delta_ms [16..1000] def=100 (bus.h)  | || [STEP_RAIL]     ||
+|| | - Substeps & Alpha : max_substeps [1..16] def=3 (bus.h) | alpha_permille [0..1000] | alpha_q16 [0..65536]          | || [ALPHA_Q16]     ||
+|| | - Kairos & Still   : [-100..+100] (def +/-50): drag->0xFD | steady->0xF6 | overspeed->0xF5 | Sabbath rest -> 0:AWT | || [KAIROS_DB]     ||
+|| | - Watchdog & ARINC : consecutive spiral clamps >= limit [1..3600] (def 120) -> 0xFC HALT | ARINC653 budget check   | || [WATCHDOG_FC]   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.4: CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]-------------------------------------------------+ || [B.4] VECTORS   ||
+|| | ROOM 3.4: PUBLISHED GROUND-TRUTH RATIONAL, CIVIL, BIBLICAL LUNISOLAR & PACER WITNESSES                             | || [B.4] HEADER    ||
+|| | DOMAIN      | INPUT / SPEC                                             | EXPECTED INTEGER / ISO-8601 / AM WITNESS  | || [HDR]           ||
+|| +-------------+----------------------------------------------------------+-------------------------------------------+ || [DIV]           ||
+|| | MulDiv 128b | 10^12 * 10^9 / 10^9 (overflows raw u64 product)          | 1000000000000 exact (+1:PROCEED)          | || [VEC_MD]        ||
+|| | Unix Epoch  | days=0, epoch_ns=0                                       | 1970-01-01T00:00:00Z (Thu, yday=0)        | || [VEC_1970]      ||
+|| | Pre-Epoch   | epoch_ns=-876543211 (floor div into 1969-12-31)          | 1969-12-31T23:59:59.123456789Z            | || [VEC_1969]      ||
+|| | Leap 2000   | days=11016 + 12:34:56.789012345 UTC (1900-02-29 reject)  | 2000-02-29T12:34:56.789012345Z (Tue)      | || [VEC_2000]      ||
+|| | AM 5786 RH  | 2025-09-23T12:00:00Z (days=20354, Molad Zaken postpone)  | AM 5786 Tishrei 1 (Yom Teruah, 354d)      | || [VEC_5786]      ||
+|| | AM 5786 Pes | 2026-04-01T12:00:00Z (days=20544, 164d before 5787 RH)   | AM 5786 Nisan 14 (Pesach, Sacred Mo 1)    | || [VEC_PES]       ||
+|| | AM 5787 RH  | 2026-09-12T12:00:00Z (days=20708, 13-mo Metonic leap)    | AM 5787 Tishrei 1 (Yom Teruah, 385d leap) | || [VEC_5787]      ||
+|| | Sunset Roll | Fri 2026-12-18 17:59:59 -> 18:00:00Z (Gen 1:5 rollover)  | Day 6 (12th hr) -> Day 7 Sabbath (W1)     | || [VEC_SHAB]      ||
+|| | Shemitah    | AM 5782 (5782 % 7 == 0) | Prophetic 1260d = 42x30d       | shemitah_year=7 | 42 prophetic months     | || [VEC_SHEM]      ||
+|| | Pacer 60Hz  | step=16666667ns, max=100ms, sub=3 + 24h Sabbath rest     | clamp/0xFC ok; Sabbath resume = 0 clamps  | || [VEC_PCR]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @body_contract archetype=data_contract|subsystems=4|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   : Ticks 128b, Hinnant civil, Chalakim biblical lunisolar, 64B Kairos pacer & 18 witnesses locked for Audit.        : || [Z:-1] HANDOFF  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | ROOM 4.1: S.1..S.4 FLOOR 2E TIME ABI VERIFICATION & VALIDATION BENCH                                               | || [A.0] HEADER    ||
+|| | WHY Everyday: Confirms ticks, civil dates, biblical Sabbaths/feasts, and pacer clamps match time.toml 1:1.         | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verify (3 leaves, 0x07, Limb 0x0010, 24/16/16/24/64/128 B) + Validate (C99..C23/C++20..23 Floor 2E).  | || [A.0] SYS WHY   ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=3 | hdrs=4 | coherent=4 | limb=0x0010 | civil=16B | biblical=16B | pacer=64B     | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_float=true | zero_i128=true| || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : iso_21_31_exact=true | chalakim_1080=true | bus_h_pacer_aligned=true | vectors=18       | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | c_time_test=active | T4 triad Catch/Throw/Trip=ready    | || [S.4] PARITY    ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/time/time.{tablet,toml} | track0_playtest                            | || [A.2] COMMANDS  ||
+|| | proceed : +1:PROCEED -> 18 vectors ok | await : 0:AWAIT -> Flr 2E live | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
+|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
+|| | C.1: proceed  : +1:PROCEED -> civil+biblical time exact | await : 0:AWAIT -> Flr 2E live; Wave B.8/B.6/D queued    | || [POS +1/0]      ||
+|| | C.1: rollback : -1:ROLLBACK -> scaling/date/chalakim/POD skew | halt : NULL:HALT -> 0xFC watchdog or broken seal   | || [POS -1/NULL]   ||
+|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : time.toml | status : TRACK_0_DATA_TIME_SEALED                  | || [C.1] STATE     ||
+|| | C.1: Baton    | downstream_consumers : [track_0:time, track_0:sabbath, track_0:fs, track_6:pacer, track_7]         | || [C.1] BATON=5   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
+||   : For Everyday Builders: Shipping sign-off confirming civil & biblical time rules are ready for Track 0.           : || [C.2] HUMAN WHY ||
+||   : For Systems Programmers & Consumers: Delivers checked Floor 2E Time ABI across 5 consumers & T4 gates.           : || [C.2] SYS WHY   ||
+||   : @closing_contract archetype=data_contract_closing | baton_consumers=5 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
+||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key 2 Kings 4:13 (open:WEB) [C39.140[0+-0+]]                                                    : || [Z:-1] 3RD KEY  ||
+||   :   "He said to him, Say now to her, Behold, you have been careful for us with all this care; what is to be done   : || [Z:-1] VERSE    ||
+||   :    for you? would you be spoken for to the king, or to the captain of the army? She answered, I dwell among my   : || [Z:-1] VERSE+   ||
+||   :    own people."                                                                                                  : || [Z:-1] VERSE++  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

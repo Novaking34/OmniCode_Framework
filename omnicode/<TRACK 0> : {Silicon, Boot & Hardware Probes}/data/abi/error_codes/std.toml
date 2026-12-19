@@ -1,0 +1,536 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Floor 2F Std Rank-0 Error Codes ABI                       || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8..M.9] Purpose & Contract    : Everyday/Systems brief + `@metadata_contract` handoff lock.                 | || [M.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/error_codes/std.toml                       | || [M.1] FILE      ||
+# || | @id            omnicode.track0.data.abi.error_codes.std                                                          | || [M.2] ID        ||
+# || | @group         track0.data.abi.error_codes                                                                       | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 2F Std Rank-0 File-Derived Error Codes ABI                                | || [M.2] LAYER     ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 4 .h Rooms -> 25 Codes              | || [M.2] ONTOLOGY  ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-18                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-18                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                            | || [M.4] SYSTEM    ||
+# || | @role          Define Floor 2F Std per-header error sections (4 .h -> 25 atomic codes 0x06A1..0x06B9)            | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of std.tablet)                          | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
+# || | @scale         4 per-.h sections (0 staged) -> 25 file-derived codes (0 on 0xF6 PROCEED)                         | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @seams         pair: ./std.tablet | trunks: ../sentinels/sentinels.toml | reg: include/error_codes.toml          | || [M.6] WIRING    ||
+# || | @invariants    1. Strict 1:1 per-.h section geometry ([B.1..B.4] <-> ROOM 3.1..3.4) in 143+1 LF Option A.        | || [M.6] INVAR 1   ||
+# || |                2. Strict T4 weight bijection: code.t4_weight == trunk.t4_weight; 0 codes on +1:PROCEED.          | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Proverbs 11:1                                                                                   : || [Z:-1] KJV (0)  ||
+# ||   :   "A false balance is abomination to the LORD: but a just weight is his delight."                              : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Proverbs 20:10                                                                                  : || [Z:-1] WEB (+1) ||
+# ||   :   "Differing weights and differing measures, both of them are alike an abomination to Yahweh."                 : || [Z:-1] LIGHT    ||
+# ||   : @principle     Exact Floor 2F error codes isolate arena exhaustion, double-free, ring full & fmt truncation    : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:76fa9e386fdf8e2395c2a5b1:7cbe56517f40f8a32493b7150b03a431f7c79cb13ec9a386       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 4 Floor 2F arena, ring/bitset & algo/fmt headers.     : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 2F shard with 4 per-header sections paired 1:1 with stone twin.           : || [M.8] ENGINE    ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 2F Error Shard Intake                         || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Shard Bounds | O.4 Per-Header Counts | O.5..O.6        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 2F Error Shard Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
+# || | - [O.1..O.2] [schema] paired 1:1 with std.tablet ROOM 2.1 + [opening.policy] (c_branch_exact).                   | || [O.0] ITEM_1    ||
+# || | - [O.3..O.4] [error_shard_bounds] (4 .h rooms, 25 codes, 0x06A1..0x06B9) + [header_code_counts].                 | || [O.0] ITEM_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks shard schema id, name, layer (data/abi/error_codes), rank 0 & stone twin pair.                 | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors Rank-0 error definitions cleanly before Rank-1 register and C headers bind them.             | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against tablet ROOM 2.1 by omnicheck and track0_playtest.                                | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.error_codes.std"                                                                       # | || [O.1] ID        ||
+name = "bedrock_std_error_codes_abi"                                                                                  # | || [O.1] NAME      ||
+layer = "data/abi/error_codes"                                                                                        # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_standard"                                                                                            # | || [O.1] STATUS    ||
+tablet_pair = "std.tablet"                                                                                            # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & FILE-DERIVED T4 WEIGHT FIREWALL ([opening.policy]) | Z=0 CHAMBER ]------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks pure passive W^X policy, zero Python/heap/egress & c_branch_exact derivation.                  | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees every error count is derived from C branches with strict T4 weight bijection.             | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Cross-checked against @intake_posture and Rank-0 Tryte5 sentinels.toml.                              | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_libc = true                                                                                                      # | || [O.2] ZERO LIBC ||
+zero_heap = true                                                                                                      # | || [O.2] ZERO HEAP ||
+derivation = "c_branch_exact"                                                                                         # | || [O.2] DERIVATN  ||
+strict_t4_weight_bijection = true                                                                                     # | || [O.2] T4_BIJECT ||
+wiring_registry = "include/error_codes.toml"                                                                          # | || [O.2] REG_REF   ||
+trunk_source = "data/abi/sentinels/sentinels.toml"                                                                    # | || [O.2] TRK_REF   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: FLOOR 2F ERROR SHARD BOUNDS ([error_shard_bounds]) | Z=0 CHAMBER ]--------------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Pins Floor 2F subcode band (0x06A1..0x06B9 in 0x06A1..0x06DF), 4 rooms, 25 codes & 0 on +1.          | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures Rank-0 shard bounds reconcile 1:1 with include/error_codes.toml and stone twin.              | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Static [error_shard_bounds] scalars govern Block 3 rooms & Block 4 invariants.                       | || [O.3] DOC_HOW   ||
+[error_shard_bounds]                                                                                                  # | || [O.3] TABLE     ||
+floor = "Floor 2F Std"                                                                                                # | || [O.3] FLOOR     ||
+subcode_min_hex = "0x06A1"                                                                                            # | || [O.3] MIN_HEX   ||
+subcode_max_hex = "0x06B9"                                                                                            # | || [O.3] MAX_HEX   ||
+reserved_band_hex = "0x06A1..0x06DF"                                                                                  # | || [O.3] RSV_BAND  ||
+covered_modules = 4                                                                                                   # | || [O.3] MODS      ||
+staged_pass2_stubs = 0                                                                                                # | || [O.3] STAGED    ||
+total_error_codes = 25                                                                                                # | || [O.3] CODES     ||
+proceed_error_codes = 0                                                                                               # | || [O.3] PRD_ZERO  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [O.3] TRUNKS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: PER-HEADER FILE-DERIVED COUNTS ([header_code_counts]) | Z=0 CHAMBER ]-----------------------------------+ || [O.4] COUNTS    ||
+# || | DOC: WHAT - Declares exact file-derived error code count for each active .h file on Floor 2F.                    | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Zero broad-swept quotas: each header carries only the count dictated by its C code.                  | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Sum of [header_code_counts] equals total_error_codes and matches Block 3 B.1..B.4.                   | || [O.4] DOC_HOW   ||
+[header_code_counts]                                                                                                  # | || [O.4] TABLE     ||
+arena_h = 6                                                                                                           # | || [O.4] H01       ||
+ring_bitset_h = 6                                                                                                     # | || [O.4] H02       ||
+algo_fmt_h = 7                                                                                                        # | || [O.4] H03       ||
+std_h = 6                                                                                                             # | || [O.4] H04       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 4 Floor 2F arena, ring/bitset & algo/fmt headers.     : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 2F shard with 4 per-header sections paired 1:1 with stone twin.           : || [O.5] ENGINE    ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ derivation=c_branch_exact | rooms=4 | codes=25 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 2F 4 Per-Header Sections (25 Codes)                   || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1..B.4] One Chamber Per Active .h File | [B.5] WHY & Contract                          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.4) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
+# || | - [B.1] [Square] bedrock/std/arena.h            :  6 codes (0x06A1..0x06A6) | ROOM 3.1                           | || [B.0] H01       ||
+# || | - [B.2] [Square] bedrock/std/ring_bitset.h      :  6 codes (0x06A7..0x06AC) | ROOM 3.2                           | || [B.0] H02       ||
+# || | - [B.3] [Square] bedrock/std/algo_fmt.h         :  7 codes (0x06AD..0x06B3) | ROOM 3.3                           | || [B.0] H03       ||
+# || | - [B.4] [Square] bedrock/std/std.h              :  6 codes (0x06B4..0x06B9) | ROOM 3.4                           | || [B.0] H04       ||
+# || | - [B.5] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] bedrock/std/arena.h (6 Codes | 0x06A1..0x06A6) | Z=0 SECTION ]---------------------------------+ || [B.1] HEADER    ||
+# || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/std/arena.h.                      | || [B.1] DOC_W     ||
+# || | DOC: WHY  - Keeps bump arena & slab pool traps isolated with strict T4 weight bijection.                         | || [B.1] DOC_Y     ||
+# || | DOC: HOW  - Mirrors std.tablet ROOM 3.1 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                             | || [B.1] DOC_H     ||
+# || | ---[ B.1.1: Atomic C-Branch Error Codes for arena.h (0x06A1..0x06A6) ]------------------------------------------ | || [B.1.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.1] 06A1      ||
+code_id = "T0.F2F.ARENA.VOID_REV"                                                                                     # | || [B.1] ID        ||
+subcode_hex = "0x06A1"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/std/arena.h"                                                                                        # | || [B.1] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.1] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.1] T4        ||
+recoverable = false                                                                                                   # | || [B.1] REC       ||
+summary = "Void 0/0xFFFF interface_rev or 0xFF poison arena cfg."                                                     # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 06A2      ||
+code_id = "T0.F2F.ARENA.ZERO_HEAP_LOCK_BREACH"                                                                        # | || [B.1] ID        ||
+subcode_hex = "0x06A2"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/std/arena.h"                                                                                        # | || [B.1] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.1] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.1] T4        ||
+recoverable = false                                                                                                   # | || [B.1] REC       ||
+summary = "Mandatory 0x08 ZERO_HEAP_LOCK off or Floor 0/2A breach."                                                   # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 06A3      ||
+code_id = "T0.F2F.ARENA.EXHAUSTED_OR_ALIGN_TRAP"                                                                      # | || [B.1] ID        ||
+subcode_hex = "0x06A3"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/std/arena.h"                                                                                        # | || [B.1] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "Bump arena/slab exhausted, non-pow2 align, or size ovf."                                                   # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 06A4      ||
+code_id = "T0.F2F.ARENA.SLAB_DOUBLE_FREE_OR_PARITY"                                                                   # | || [B.1] ID        ||
+subcode_hex = "0x06A4"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/std/arena.h"                                                                                        # | || [B.1] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "Slab double-free, stale arena mark gen, or stale rev."                                                     # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 06A5      ||
+code_id = "T0.F2F.ARENA.CFG_OUT_OF_CORRIDOR"                                                                          # | || [B.1] ID        ||
+subcode_hex = "0x06A5"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/std/arena.h"                                                                                        # | || [B.1] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "NULL buffer/sink or arena cfg outside [64..1G]/[1..65534]."                                                # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 06A6      ||
+code_id = "T0.F2F.ARENA.NARROWED_OR_INJECTED_AWAIT"                                                                   # | || [B.1] ID        ||
+subcode_hex = "0x06A6"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/std/arena.h"                                                                                        # | || [B.1] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.1] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.1] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "Fallback/config hold or narrowed Leaf 0 arena mode lane."                                                  # | || [B.1] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [Square] bedrock/std/ring_bitset.h (6 Codes | 0x06A7..0x06AC) | Z=0 SECTION ]---------------------------+ || [B.2] HEADER    ||
+# || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/std/ring_bitset.h.                | || [B.2] DOC_W     ||
+# || | DOC: WHY  - Isolates pow2 ring, SeqLatch, doorbell & bitset bounds cleanly from arena.h.                         | || [B.2] DOC_Y     ||
+# || | DOC: HOW  - Mirrors std.tablet ROOM 3.2 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                             | || [B.2] DOC_H     ||
+# || | ---[ B.2.1: Atomic C-Branch Error Codes for ring_bitset.h (0x06A7..0x06AC) ]------------------------------------ | || [B.2.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.2] 06A7      ||
+code_id = "T0.F2F.RING_BITSET.VOID_REV"                                                                               # | || [B.2] ID        ||
+subcode_hex = "0x06A7"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/std/ring_bitset.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.2] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2] T4        ||
+recoverable = false                                                                                                   # | || [B.2] REC       ||
+summary = "Void 0/0xFFFF interface_rev or 0xFF poison ring cfg."                                                      # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 06A8      ||
+code_id = "T0.F2F.RING_BITSET.ORDER_LOCK_BREACH"                                                                      # | || [B.2] ID        ||
+subcode_hex = "0x06A8"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/std/ring_bitset.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.2] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2] T4        ||
+recoverable = false                                                                                                   # | || [B.2] REC       ||
+summary = "Mandatory 0x08 ORDER_LOCK off or Leaf 0 arena seal breach."                                                # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 06A9      ||
+code_id = "T0.F2F.RING_BITSET.CAPACITY_OR_BIT_BOUNDS"                                                                 # | || [B.2] ID        ||
+subcode_hex = "0x06A9"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/std/ring_bitset.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.2] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "Non-pow2 ring cap, full ring push, or bit index OOB."                                                      # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 06AA      ||
+code_id = "T0.F2F.RING_BITSET.SEQLATCH_CONTENTION_OR_SKEW"                                                            # | || [B.2] ID        ||
+subcode_hex = "0x06AA"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/std/ring_bitset.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.2] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "SeqLatch retry exhausted, torn snapshot, or stale rev."                                                    # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 06AB      ||
+code_id = "T0.F2F.RING_BITSET.CFG_OUT_OF_CORRIDOR"                                                                    # | || [B.2] ID        ||
+subcode_hex = "0x06AB"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/std/ring_bitset.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.2] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "NULL pointer/sink or ring/bitset cfg outside corridor."                                                    # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 06AC      ||
+code_id = "T0.F2F.RING_BITSET.EMPTY_OR_INJECTED_AWAIT"                                                                # | || [B.2] ID        ||
+subcode_hex = "0x06AC"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/std/ring_bitset.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.2] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.2] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "Empty SPSC pop, zero bit found, or narrowed mode lane."                                                    # | || [B.2] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [Square] bedrock/std/algo_fmt.h (7 Codes | 0x06AD..0x06B3) | Z=0 SECTION ]------------------------------+ || [B.3] HEADER    ||
+# || | DOC: WHAT - Exact 7 non-PROCEED error codes derived from C branches in bedrock/std/algo_fmt.h.                   | || [B.3] DOC_W     ||
+# || | DOC: WHY  - Separates sort bounds, fmt truncation rollback & not-found holds across Tryte5 macro trunks.         | || [B.3] DOC_Y     ||
+# || | DOC: HOW  - Mirrors std.tablet ROOM 3.3 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                             | || [B.3] DOC_H     ||
+# || | ---[ B.3.1: Atomic C-Branch Error Codes for algo_fmt.h (0x06AD..0x06B3) ]--------------------------------------- | || [B.3.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.3] 06AD      ||
+code_id = "T0.F2F.ALGO_FMT.VOID_REV"                                                                                  # | || [B.3] ID        ||
+subcode_hex = "0x06AD"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.3] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.3] T4        ||
+recoverable = false                                                                                                   # | || [B.3] REC       ||
+summary = "Void 0/0xFFFF interface_rev or 0xFF poison algo_fmt cfg."                                                  # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 06AE      ||
+code_id = "T0.F2F.ALGO_FMT.BOUND_LOCK_BREACH"                                                                         # | || [B.3] ID        ||
+subcode_hex = "0x06AE"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.3] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.3] T4        ||
+recoverable = false                                                                                                   # | || [B.3] REC       ||
+summary = "Mandatory 0x08 BOUND_LOCK off or Leaf 1 ring seal breach."                                                 # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 06AF      ||
+code_id = "T0.F2F.ALGO_FMT.SORT_SPAN_OR_ELEM_OVERFLOW"                                                                # | || [B.3] ID        ||
+subcode_hex = "0x06AF"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "Sort elem_size==0, elem count > limit, or PRNG bound==0."                                                  # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 06B0      ||
+code_id = "T0.F2F.ALGO_FMT.FMT_BUFFER_TRUNCATED"                                                                      # | || [B.3] ID        ||
+subcode_hex = "0x06B0"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "Format write exceeds buffer cap; rolled back to prior len."                                                # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 06B1      ||
+code_id = "T0.F2F.ALGO_FMT.CMP_OR_ASCII_PARITY_TRAP"                                                                  # | || [B.3] ID        ||
+subcode_hex = "0x06B1"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "Stale rev != 5, bad comparator, or fmt len/cap corruption."                                                # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 06B2      ||
+code_id = "T0.F2F.ALGO_FMT.CFG_OUT_OF_CORRIDOR"                                                                       # | || [B.3] ID        ||
+subcode_hex = "0x06B2"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "NULL slice/cmp/sink or algo_fmt cfg outside corridor."                                                     # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 06B3      ||
+code_id = "T0.F2F.ALGO_FMT.NOT_FOUND_OR_INJECTED_AWAIT"                                                               # | || [B.3] ID        ||
+subcode_hex = "0x06B3"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/std/algo_fmt.h"                                                                                     # | || [B.3] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.3] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.3] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "Binary search key not found, fallback, or narrowed lane."                                                  # | || [B.3] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: [Square] bedrock/std/std.h (6 Codes | 0x06B4..0x06B9) | Z=0 SECTION ]-----------------------------------+ || [B.4] HEADER    ||
+# || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/std/std.h.                        | || [B.4] DOC_W     ||
+# || | DOC: WHY  - Isolates Floor 2F sub-orchestrator mask, table & provenance traps from individual leaves.            | || [B.4] DOC_Y     ||
+# || | DOC: HOW  - Mirrors std.tablet ROOM 3.4 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                             | || [B.4] DOC_H     ||
+# || | ---[ B.4.1: Atomic C-Branch Error Codes for std.h (0x06B4..0x06B9) ]-------------------------------------------- | || [B.4.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.4] 06B4      ||
+code_id = "T0.F2F.STD.VOID_REV"                                                                                       # | || [B.4] ID        ||
+subcode_hex = "0x06B4"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/std/std.h"                                                                                          # | || [B.4] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.4] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.4] T4        ||
+recoverable = false                                                                                                   # | || [B.4] REC       ||
+summary = "Void 0/0xFFFF hub interface_rev or poisoned Floor 2F table."                                               # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 06B5      ||
+code_id = "T0.F2F.STD.UPSTREAM_OR_FRONTIER_FAULT"                                                                     # | || [B.4] ID        ||
+subcode_hex = "0x06B5"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/std/std.h"                                                                                          # | || [B.4] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.4] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.4] T4        ||
+recoverable = false                                                                                                   # | || [B.4] REC       ||
+summary = "Floor 2F hub seal, prelude 0xFF, or leaf baton breach."                                                    # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 06B6      ||
+code_id = "T0.F2F.STD.INCOHERENT_STAGE_MASK"                                                                          # | || [B.4] ID        ||
+subcode_hex = "0x06B6"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/std/std.h"                                                                                          # | || [B.4] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "Incoherent Floor 2F mask (0x02/04/05/06) or mask > 0x07."                                                  # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 06B7      ||
+code_id = "T0.F2F.STD.SPEC_TABLE_PARITY_DRIFT"                                                                        # | || [B.4] ID        ||
+subcode_hex = "0x06B7"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/std/std.h"                                                                                          # | || [B.4] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "Stale hub rev != 5, bad STD5 magic/table, or bad flag > 1."                                                # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 06B8      ||
+code_id = "T0.F2F.STD.CFG_OUT_OF_CORRIDOR"                                                                            # | || [B.4] ID        ||
+subcode_hex = "0x06B8"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/std/std.h"                                                                                          # | || [B.4] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.4] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "NULL hub output cfg/card/table sink pointer passed."                                                       # | || [B.4] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.4] 06B9      ||
+code_id = "T0.F2F.STD.PARTIAL_STAGE_OR_INJECTED_AWAIT"                                                                # | || [B.4] ID        ||
+subcode_hex = "0x06B9"                                                                                                # | || [B.4] HEX       ||
+module = "bedrock/std/std.h"                                                                                          # | || [B.4] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.4] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.4] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.4] T4        ||
+recoverable = true                                                                                                    # | || [B.4] REC       ||
+summary = "Stage-0 0x00, partial coherent prefix, or fallback hold."                                                  # | || [B.4] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.5] WHY       ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 4 Floor 2F arena, ring/bitset & algo/fmt headers.     : || [B.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 2F shard with 4 per-header sections paired 1:1 with stone twin.           : || [B.5] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | rooms=4 | codes=25 | no_leak=true                   : || [B.5] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Floor 2F Error Shard Proof Bench    || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | A.1 Verify | A.2 Validate | A.3 Assertions | A.4 Emerge+DAR | A.5 Proof | A.6 WHY       || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Floor 2F Error Shard Proof Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 INDEX ]----------+ || [A.0] QA_INDEX  ||
+# || | - [A.1..A.2] `[audit.invariants]` (4 rooms, 25 codes, 0x06A1..0x06B9) & `[audit.never_fail]` traps.              | || [A.0] ITEM_1    ||
+# || | - [A.3..A.4] `[audit.assertions]` omnicheck commands & `[audit.emergence]`, `[.signals]`, `[.dar]`.              | || [A.0] ITEM_2    ||
+# || | - [A.5..A.6] `[audit.proof_sheet]` (`VALID+SOUND -> +1:PROCEED`) & Dual-Audience `@audit_contract`.              | || [A.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Shard Invariants) | Z=0 VERIFY ]-------------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks module count (4), total codes (25), hex band (0x06A1..0x06B9), 0 on +1 & T4 weight bijection.  | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Halts immediately on broken shard sums, weight inversion, or missing stone twin.                     | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Machine-checked [audit.invariants] verified against Block 2, Block 3 & stone twin.                   | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1] INV_SEC   ||
+expected_modules = 4                                                                                                  # | || [A.1] MODS      ||
+expected_error_codes = 25                                                                                             # | || [A.1] CODES     ||
+subcode_min_hex = "0x06A1"                                                                                            # | || [A.1] MIN_HEX   ||
+subcode_max_hex = "0x06B9"                                                                                            # | || [A.1] MAX_HEX   ||
+proceed_error_codes = 0                                                                                               # | || [A.1] PRD_ZERO  ||
+strict_t4_weight_bijection = true                                                                                     # | || [A.1] T4_BIJECT ||
+per_header_rooms_1to1 = true                                                                                          # | || [A.1] ROOMS_1T1 ||
+require_tablet_pair = true                                                                                            # | || [A.1] PAIR_RQ   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Never Fail ([audit.never_fail]) | Z=0 NEVER_FAIL ]-------------------------------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Declares adversarial rejection tripwires for weight skew, dup hex & twin drift.                      | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents conflated fatal/recoverable weights from ever entering C or Rust headers.                   | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Evaluated read-only by playtest_abi.rs without mutating disk files.                                  | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2] NF_TB     ||
+reject_weight_inversion = "returns -1:ROLLBACK if code.t4_weight != trunk.t4_weight or 0xF6 used"                     # | || [A.2] NO_INV    ||
+reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 2F subcode repeats in 0x06A1..0x06B9"                      # | || [A.2] NO_DUP    ||
+reject_unpaired_twin = "triggers NULL:HALT if std.tablet ROOM 3.1..3.4 drifts"                                        # | || [A.2] NO_DRFT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Lists omnicheck TOML, tablet, V2 seal & 1:1 relational parity commands.                              | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps TOML and stone twins locked across C, Rust, and Track 7 scanners.                              | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Run non-destructively via omnicheck and track0_playtest.                                             | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3] AS_TB     ||
+omnicheck_toml = "omnicheck toml -v data/abi/error_codes/std.toml"                                                    # | || [A.3] TOML      ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/error_codes/std.tablet"                                              # | || [A.3] TABLET    ||
+omnicheck_seal = "omnicheck seal --verify data/abi/error_codes/std.*"                                                 # | || [A.3] SEAL      ||
+relational_invariant = "std.toml (4 .h rooms, 25 codes) == std.tablet"                                                # | || [A.3] REL_INV   ||
+below_clear_action = "flag Floor 2F Error Code / T4 Weight / Twin Desync (< +1:CLEAR)"                                # | || [A.3] FLAG      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models Rank-0 -> Rank-1 register consumption, 4-Signal Quad & DAR coordinates.                       | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Localizes any error-code, T4 weight, or twin drift in one DAR hop.                                   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Binds [audit.emergence], [audit.signals] and [audit.dar] cleanly.                                    | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4] EM_TB     ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 2F C headers & include/error_codes.toml"                                   # | || [A.4] RUNG      ||
+dag_direction = "forward_only_rank0_error_shard_to_rank1_register_and_headers"                                        # | || [A.4] DAG       ||
+halting_gate = "NULL:TRIPWIRE if Floor 2F count != 25, weight inverts, or seal breaks"                                # | || [A.4] HALT_GT   ||
+[audit.signals]                                                                                                       # | || [A.4] SIG_TB    ||
+clear_pos1 = "+1:CLEAR -> 4 Floor 2F .h rooms (25 codes 0x06A1..0x06B9) match stone 1:1"                              # | || [A.4] SIG_P1    ||
+catch_0 = "0:CATCH -> Floor 2F C headers aligned while Wave D bedrock mount awaits promotion"                         # | || [A.4] SIG_0     ||
+throw_neg1 = "-1:THROW -> subcode gap, T4 weight skew, or room drift routed via DAR"                                  # | || [A.4] SIG_N1    ||
+tripwire_null = "NULL:TRIPWIRE -> missing std.tablet, corrupt V2 seal, or W^X breach"                                 # | || [A.4] SIG_NL    ||
+[audit.dar]                                                                                                           # | || [A.4] DAR_TB    ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 4-room 25-code"                          # | || [A.4] DAR_VFY   ||
+check_validate = "sec=A.2 | target=[[error_codes]] | res=R10 | restore=enforce T4 weight"                             # | || [A.4] DAR_VAL   ||
+check_assertions = "sec=A.3 | target=std.tablet | res=R15 | restore=align ROOM 3.1..3.4"                              # | || [A.4] DAR_ASR   ||
+check_emergence = "sec=A.4 | target=include/error_codes.toml | res=R5 | restore=sync shard"                           # | || [A.4] DAR_EMR   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]-------------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 verdicts, Valid/Sound state & Block 5 handoff status.                            | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Rank-0 error shard soundness (+1:PROCEED) before Block 5 emits batons.                        | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Bound directly by Block 5 [closing.seal] proof_sheet_ref.                                            | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid vs Sound Summary ([audit.proof_sheet]) ]------------------------------------------------------ | || [A.5.1] PROOF   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms all 25 Floor 2F file-derived alarms match stone with exact T4 weights.         : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A toml_audit locking per-.h error shard ABI.         : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING                           || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [C.1..C.5] [PLAY] handoff, [PROJECT] 4 exits/rails, [RECORD] seal, [COMMIT] contract & [WITNESS] 3rd key.      | || [C.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+[closing.handoff]                                                                                                     # | || [C.1] TABLE     ||
+role = "data_contract"                                                                                                # | || [C.1] ROLE      ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1] LIFE      ||
+orchestrator = "track_0:include/error_codes.toml"                                                                     # | || [C.1] ORCHEST   ||
+source_of_truth_pair = "data/abi/error_codes/std.tablet"                                                              # | || [C.1] PAIR      ||
+baton_consumers = [                                                                                                   # | || [C.1] BATONS    ||
+    "track_0:std", "track_0:error_register", "track_0:playtest", "track_7:omnicheck",                                 # | || [C.1] BAT_1     ||
+]                                                                                                                     # | || [C.1] BAT_E     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
+[closing.positions]                                                                                                   # | || [C.2] POS_TB    ||
+proceed_pos1 = "+1:PROCEED -> 4 Floor 2F .h rooms (25 codes 0x06A1..0x06B9) match stone 1:1"                          # | || [C.2] POS_1     ||
+await_0 = "0:AWAIT -> Floor 2F shard aligned for C headers ahead of Wave D bedrock mount"                             # | || [C.2] POS_2     ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes weight or room drift"                        # | || [C.2] POS_3     ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT locks Floor 2F shard"                            # | || [C.2] POS_4     ||
+[closing.rails]                                                                                                       # | || [C.2] RAIL_TB   ||
+rail_mode = "double_rail"                                                                                             # | || [C.2] R_MODE    ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Floor 2F error shard proof)"                          # | || [C.2] R_FWD     ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1)"                             # | || [C.2] R_REV     ||
+single_halt_recovery = "Single HALT isolates shard drift; stays awake & shifts to 0:AWAIT"                            # | || [C.2] R_1HALT   ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2] R_2HALT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+[closing.seal]                                                                                                        # | || [C.3] SEAL_TB   ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PROOF     ||
+body_ref = "Block 3 B.1..B.4 (4 Floor 2F .h sections | 25 codes 0x06A1..0x06B9)"                                      # | || [C.3] BODY      ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3] T4STATE   ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||
+status = "TRACK_0_DATA_ERROR_CODES_STD_SEALED"                                                                        # | || [C.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=data_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every Floor 2F file-derived alarm stands verified and paired to stone.         : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 4 batons, t4_state=+1:PROCEED, Double Rails & W^X compliance.     : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 2F error shard baton cleanly.    : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Floor 2F error shard ready at Rank 0 while Wave D bedrock mount rests.      : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints subcode gap, T4 weight skew, or room drift.          : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X violation, or Double HALT locks promotion.         : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Romans 16:17 (open:WEB) [C116.173[+-0-+]]                                                 : || [C.5] 3RD_KEY   ||
+# ||   :   "Now I beg you, brothers, look out for those who are causing the divisions and occasions of stumbling,       : || [C.5] 3RD_TXT   ||
+# ||   :    contrary to the doctrine which you learned, and turn away from them."                                       : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

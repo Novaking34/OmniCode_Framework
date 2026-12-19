@@ -3,16 +3,19 @@
 # Sheet 3: Candidate Affirmations & Cross-Concept Associations
 # =======================================================
 # CANDIDATE|term|domain|category|subdomain|affirmations|status
+CANDIDATE|add|AnalyticalLogical|ComputerArchitectureSilicon|TernaryLogicVerification|1|Affirmed(1)
 CANDIDATE|alpha|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|9|Affirmed(9)
-CANDIDATE|arithmetic|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|10|Affirmed(10)
+CANDIDATE|apples|AnalyticalLogical|ComputerArchitectureSilicon|TernaryLogicVerification|1|Affirmed(1)
+CANDIDATE|arithmetic|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|11|Affirmed(11)
 CANDIDATE|examine|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|9|Affirmed(9)
 CANDIDATE|fruit|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|1|Affirmed(1)
 CANDIDATE|help|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|9|Affirmed(9)
 CANDIDATE|law_property|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|0|Vetoed
-CANDIDATE|order|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|15|Affirmed(15)
+CANDIDATE|order|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|16|Affirmed(16)
 CANDIDATE|steal|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|9|Affirmed(9)
-CANDIDATE|truth|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|25|Affirmed(25)
+CANDIDATE|truth|Quantitative|ComputerArchitectureSilicon|TernaryLogicVerification|26|Affirmed(26)
 # ASSOCIATION|concept|anchor|quad_state|relation
+ASSOCIATION|Add|Proverbs 11:1 - A false balance is abomination; but a just weight is his delight.|PROCEED|SVO: 2 -> apples
 ASSOCIATION|attractor|Proverbs 27:19 - 'As in water face answereth to face, \ so the heart of man to man.'|PROCEED|The cognitive basin of convergence in neural memory, \ anchoring volatile thoughts into stable truth.
 ASSOCIATION|boundary|Job 38:10-11 - 'And brake up for it my decreed place, \ and set bars and doors' / Proverbs 22:28|PROCEED|The decreed perimeter and invariant limit establishing \ order, preventing chaos, and guarding state.
 ASSOCIATION|cell|Proverbs 24:3-4|PROCEED|Through wisdom is an house builded; fundamental unit of memory

@@ -21,22 +21,22 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Verification Floor (Rank 4 Tripwires)                                           | || [M.4] SYSTEM    ||
-// || | @role          Classify Diff-to-Ring Scope (All 9 Floor Hubs = Ring 2), Reconcile Policy & Guard Axioms         | || [M.4] ROLE      ||
+// || | @role          Classify Diff-to-Ring Scope (All 12 Floor Hubs = Ring 2), Reconcile Policy & Guard Axioms        | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Live-Policy CPI-SI Watchman Binary)               | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 Edition (std hosted binary over omnicode_track0)                           | || [M.5] CHASSIS   ||
-// || | @scale         O(F) over touched Track 0 git paths + O(H) 42-header wiring caps + O(1) policy hash              | || [M.5] SCALE     ||
+// || | @scale         O(F) over touched Track 0 git paths + O(H) 54-header wiring caps + O(1) policy hash              | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
 // || | @tags          domain:verify class:rust_bin wx_safe:false watchman:rings live_policy:true                       | || [M.5] TAGS      ||
 // || | @seams         in: verify/registry.toml, include/error_codes.toml, git | out: target/tripwires_state.toml       | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body; zero blank gutters). | || [M.6] INVAR 1   ||
 // || |                2. Zero external crates; [watchman_policy] owns ceilings; rejects legacy [stale_policy].         | || [M.6] INVAR 2   ||
-// || |                3. Escalates all 9 Floor C hubs to Ring 2, clamps per-header caps & enforces axiom touch.        | || [M.6] INVAR 3   ||
+// || |                3. Escalates all 12 Floor C hubs to Ring 2, clamps per-header caps & enforces axiom touch.       | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv 2 Kings 9:17                                                                                   : || [Z:-1] KJV (0)  ||
@@ -52,7 +52,7 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Watches changed files and updates its own rules cleanly whenever policy shifts so    : || [Z:-1] HUMAN    ||
 // ||   :     neither stale rules nor over/under-active test suites sneak past.                                         : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Reads [watchman_policy] from verify/registry.toml & 42 header caps    : || [Z:-1] ENGINE   ||
+// ||   :   For Systems Programmers & Architects: Reads [watchman_policy] from verify/registry.toml & 54 header caps    : || [Z:-1] ENGINE   ||
 // ||   :     from include/error_codes.toml, reconciles FNV-1a policy hashes in ../target/, & enforces axiom touches.   : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.9] GATE      ||
@@ -223,16 +223,16 @@ enum TripwireAlert {                                                            
 // || Level 2 Cogs: [B.0] Org Map | [B.1] Pure Ring Classifier & Card | [B.2] Live Policy, Ledger & CLI | [B.3] Contract  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Org Chart & Watchman Subsystems (class=rust_bin | B.0 -> B.1..B.3) | Z=0 MAP ]----------------+ || [B.0] Z=0 BOX   ||
-// || | - [class]  rust_bin  : Hosted CPI-SI outside watchman (all 9 Floor C hubs -> Ring 2; colon-free target ledger). | || [B.0] HOST_CLS  ||
+// || | - [class]  rust_bin  : Hosted CPI-SI outside watchman (all 10 Floor C hubs -> Ring 2; colon-free target ledger).| || [B.0] HOST_CLS  ||
 // || | - [B.1]    [Square]  : Pure Ring Classifier (classify_path_ring, evaluate_tripwire & 62-Col Watchman Card).     | || [B.0] COG_1     ||
 // || | - [B.2]    <Triangle>: Live Git Porcelain Reader, error_codes.toml Parser, Target Stale Ledger & CLI Driver.    | || [B.0] COG_2     ||
 // || | - [B.3]    {Circle}  : Dual-Audience WHY & @body_contract Sanctuary yielding cleanly to Block 4 QA bench.       | || [B.0] COG_3     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Pure Diff-to-Ring Classifier, Evaluation & 62-Col Card | Z=0 COGS ]---------------------------+ || [B.1] Z=0 BOX   ||
-// || | DOC: WHAT - Classifies touched paths into Ring 0..4 (all 9 Floor C hubs -> Ring 2) & renders 62-col alerts.     | || [B.1] DOC_WHAT  ||
+// || | DOC: WHAT - Classifies touched paths into Ring 0..4 (all 10 Floor C hubs -> Ring 2) & renders 62-col alerts.    | || [B.1] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Track 0 deterministic pure-Rust ring math that catches both over-testing and under-testing.   | || [B.1] DOC_WHY   ||
 // || | DOC: HOW  - B.1.1 maps paths & stale ceilings into TripwireAlert; B.1.2 formats fixed 62-col ASCII cards.       | || [B.1] DOC_HOW   ||
-// || | ---[ B.1.1: Proportional Diff-to-Ring Classifier (All 9 Floor C Hubs -> Ring 2) & Tripwire Evaluator ]--------- | || [B.1.1] CLASS   ||
+// || | ---[ B.1.1: Proportional Diff-to-Ring Classifier (All 10 Floor C Hubs -> Ring 2) & Tripwire Evaluator ]-------- | || [B.1.1] CLASS   ||
 /** Returns the human-readable label for a Track 0 verification ring (`0..=4`). */                                   // | || [B.1] DOC_RNM   ||
 #[must_use]                                                                                                          // | || [B.1] MU_RNM    ||
 pub const fn ring_name(ring: u8) -> &'static str {                                                                   // | || [B.1] FN_RNM    ||
@@ -306,6 +306,9 @@ pub fn classify_path_ring(rel_path: &str) -> u8 {                               
         || p == "include/bedrock/sentinels/sentinels.h"                                                              // | || [B.1] CPR_N6C   ||
         || p == "include/bedrock/scan/scan.h"                                                                        // | || [B.1] CPR_N6D   ||
         || p == "include/bedrock/trit/trit.h"                                                                        // | || [B.1] CPR_N6E   ||
+        || p == "include/bedrock/integrity/integrity.h"                                                              // | || [B.1] CPR_N6E2  ||
+        || p == "include/bedrock/time/time.h"                                                                        // | || [B.1] CPR_N6E3  ||
+        || p == "include/bedrock/std/std.h"                                                                          // | || [B.1] CPR_N6E4  ||
         || p == "include/bedrock/registers/registers.h"                                                              // | || [B.1] CPR_N6F   ||
         || p == "include/bedrock/capabilities/capabilities.h"                                                        // | || [B.1] CPR_N6G   ||
         || p == "include/bedrock/landmarks/landmarks.h"                                                              // | || [B.1] CPR_N6H   ||
@@ -463,7 +466,7 @@ fn evaluate_tripwire(                                                           
 }                                                                                                                    // | || [B.1] FN_EVLE   ||
 // || | ---[ B.1.2: Alert Message & Fixed 62-Column Watchman Card Renderers ]------------------------------------------ | || [B.1.2] CARDS   ||
 fn format_watchman_alert(alert: TripwireAlert) -> String {                                                           // | || [B.1] FN_FMA    ||
-    let mut b = StackBuf::<192>::new();                                                                              // | || [B.1] FMA_BUF   ||
+    let mut b = StackBuf::<384>::new();                                                                              // | || [B.1] FMA_BUF   ||
     match alert {                                                                                                    // | || [B.1] FMA_MT    ||
         TripwireAlert::Clear { required_ring } => {                                                                  // | || [B.1] FMA_C1    ||
             let lbl = ring_name(required_ring);                                                                      // | || [B.1] FMA_C2A   ||
@@ -544,7 +547,7 @@ fn format_watchman_card(                                                        
         policy.policy_rev, ledger.policy_hash_fnv1a,                                                                 // | || [B.1] CRD_L4D   ||
         if ledger.policy_reconciled { "RECONCILED" } else { "ALIGNED" },                                             // | || [B.1] CRD_L4E   ||
     );                                                                                                               // | || [B.1] CRD_L4F   ||
-    let mut out = StackBuf::<448>::new();                                                                            // | || [B.1] CRD_OUT   ||
+    let mut out = StackBuf::<640>::new();                                                                            // | || [B.1] CRD_OUT   ||
     let _ = writeln!(out, "{WATCHMAN_BORDER}");                                                                      // | || [B.1] CRD_W1    ||
     write_card_line(&mut out, &l1.into_string());                                                                    // | || [B.1] CRD_W2    ||
     write_card_line(&mut out, &l2.into_string());                                                                    // | || [B.1] CRD_W3    ||
@@ -715,7 +718,7 @@ fn rewrite_toml_vault_kv(orig_line: &str, new_kv: &str) -> Result<String, String
     if new_kv.len() > 100 || new_kv.len() > idx {                                                                    // | || [B.2] RKV_LN    ||
         return Err("rewritten policy key=val exceeds vault width".to_owned());                                       // | || [B.2] RKV_LE    ||
     }                                                                                                                // | || [B.2] RKV_LX    ||
-    let mut buf = StackBuf::<160>::new();                                                                            // | || [B.2] RKV_OT    ||
+    let mut buf = StackBuf::<256>::new();                                                                            // | || [B.2] RKV_OT    ||
     let _ = buf.write_str(new_kv);                                                                                   // | || [B.2] RKV_P1    ||
     for _ in new_kv.len()..idx { let _ = buf.write_str(" "); }                                                       // | || [B.2] RKV_PD    ||
     let _ = buf.write_str(suffix);                                                                                   // | || [B.2] RKV_P2    ||
@@ -737,7 +740,7 @@ fn rewrite_registry_watchman_policy(raw: &str, next: &WatchmanPolicy) -> Result<
             continue;                                                                                                // | || [B.2] RRP_H4    ||
         }                                                                                                            // | || [B.2] RRP_HE    ||
         if in_wp {                                                                                                   // | || [B.2] RRP_WP    ||
-            let mut buf = StackBuf::<96>::new();                                                                     // | || [B.2] RRP_BF    ||
+            let mut buf = StackBuf::<192>::new();                                                                    // | || [B.2] RRP_BF    ||
             let repl = if clean.starts_with("policy_rev") {                                                          // | || [B.2] RRP_K1    ||
                 updated_rev = true;                                                                                  // | || [B.2] RRP_K1A   ||
                 let _ = write!(buf, "policy_rev = {}", next.policy_rev);                                             // | || [B.2] RRP_K1B   ||
@@ -1004,8 +1007,8 @@ fn run_watchman(track_root: &Path, args: &[String]) -> ExitCode {               
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.3] WHY       ||
 // ||   : For Everyday Builders: Gives Silas an honest outside mirror that updates live when policy rules change.       : || [B.3] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Pure Diff-to-Ring math (all 9 Floor C hubs -> Ring 2), FNV-1a policy    : || [B.3] ENGINE    ||
-// ||   :   reconciliation, 42-header skip caps & colon-free ../target/tripwires_state.toml with 0 external crates.     : || [B.3] ENGINE+   ||
+// ||   : For Systems Programmers & Architects: Pure Diff-to-Ring math (all 10 Floor C hubs -> Ring 2), FNV-1a policy   : || [B.3] ENGINE    ||
+// ||   :   reconciliation, 46-header skip caps & colon-free ../target/tripwires_state.toml with 0 external crates.     : || [B.3] ENGINE+   ||
 // ||   : @body_contract class=rust_bin | archetype=operational | subsystems=2 | zero_unsafe=true | no_leak=true        : || [B.3] CONTRACT  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -1082,6 +1085,15 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
     if classify_path_ring("include/bedrock/chassis/chassis.h") != RING_MINOR {                                       // | || [A.2] SA_R2B    ||
         return Err("watchman self-audit: chassis.h hub must be Ring 2");                                             // | || [A.2] SA_R2BE   ||
     }                                                                                                                // | || [A.2] SA_R2BX   ||
+    if classify_path_ring("include/bedrock/integrity/integrity.h") != RING_MINOR {                                   // | || [A.2] SA_R2I    ||
+        return Err("watchman self-audit: integrity.h hub must be Ring 2");                                           // | || [A.2] SA_R2IE   ||
+    }                                                                                                                // | || [A.2] SA_R2IX   ||
+    if classify_path_ring("include/bedrock/time/time.h") != RING_MINOR {                                             // | || [A.2] SA_R2T    ||
+        return Err("watchman self-audit: time.h hub must be Ring 2");                                                // | || [A.2] SA_R2TE   ||
+    }                                                                                                                // | || [A.2] SA_R2TX   ||
+    if classify_path_ring("include/bedrock/std/std.h") != RING_MINOR {                                               // | || [A.2] SA_R2S    ||
+        return Err("watchman self-audit: std.h hub must be Ring 2");                                                 // | || [A.2] SA_R2SE   ||
+    }                                                                                                                // | || [A.2] SA_R2SX   ||
     if classify_path_ring("include/bedrock/readers/sentinels.h") != RING_MICRO {                                     // | || [A.2] SA_R1C    ||
         return Err("watchman self-audit: readers/sentinels.h must be Ring 1");                                       // | || [A.2] SA_R1CE   ||
     }                                                                                                                // | || [A.2] SA_R1CX   ||
@@ -1121,7 +1133,7 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
 }                                                                                                                    // | || [A.2] FN_SAE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [ASSERT] Section 3 - Four-Section Ontological Unit Tests | AUDIT --> CLOSING ]-------------------------+ || [A.3] Z=0 BOX   ||
-// || | DOC: WHAT - Runs all 4 ontological unit sections covering Ring 0..4, 9 Floor C hubs, traps & readiness.         | || [A.3] DOC_WHAT  ||
+// || | DOC: WHAT - Runs all 4 ontological unit sections covering Ring 0..4, 12 Floor C hubs, traps & readiness.        | || [A.3] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms single-leaf Ring 1 vs hub Ring 2 vs umbrella Ring 3 escalation never drifts silently.      | || [A.3] DOC_WHY   ||
 // || | DOC: HOW  - Executes 4 #[test] functions inside #[cfg(test)] mod tests without mutating ../target/ state.       | || [A.3] DOC_HOW   ||
 // || | T4_COND A.3: +1=PROCEED (4/4 tests pass) | 0=AWAIT (filtered run) | -1=ROLLBACK (assert fail) | NULL=HALT (Wire)| || [A.3] T4_COND   ||
@@ -1145,6 +1157,12 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("verify/tripwires/watchman.rs"), RING_MICRO);                                  // | || [A.3] T1_A2     ||
         assert_eq!(classify_path_ring("include/bedrock/prelude.h"), RING_MINOR);                                     // | || [A.3] T1_A2B    ||
         assert_eq!(classify_path_ring("include/bedrock/chassis/chassis.h"), RING_MINOR);                             // | || [A.3] T1_A2C    ||
+        assert_eq!(classify_path_ring("include/bedrock/integrity/fnv.h"), RING_MICRO);                               // | || [A.3] T1_A2I0   ||
+        assert_eq!(classify_path_ring("include/bedrock/integrity/integrity.h"), RING_MINOR);                         // | || [A.3] T1_A2I    ||
+        assert_eq!(classify_path_ring("include/bedrock/time/ticks.h"), RING_MICRO);                                  // | || [A.3] T1_A2T0   ||
+        assert_eq!(classify_path_ring("include/bedrock/time/time.h"), RING_MINOR);                                   // | || [A.3] T1_A2T    ||
+        assert_eq!(classify_path_ring("include/bedrock/std/arena.h"), RING_MICRO);                                   // | || [A.3] T1_A2S0   ||
+        assert_eq!(classify_path_ring("include/bedrock/std/std.h"), RING_MINOR);                                     // | || [A.3] T1_A2S    ||
         assert_eq!(classify_path_ring("include/bedrock/readers/sentinels.h"), RING_MICRO);                           // | || [A.3] T1_A2D    ||
         assert_eq!(classify_path_ring("include/bedrock/registers/registers.h"), RING_MINOR);                         // | || [A.3] T1_A2E    ||
         assert_eq!(classify_path_ring("include/bedrock/capabilities/capabilities.h"), RING_MINOR);                   // | || [A.3] T1_A2F    ||
@@ -1158,7 +1176,7 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("boot/uefi/main.rs"), RING_MACRO);                                             // | || [A.3] T1_A5     ||
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));                                                        // | || [A.3] T1_L1     ||
         let (pol, wiring, reg_ok) = load_live_policy_and_wiring(&root).expect("live policy");                        // | || [A.3] T1_L2     ||
-        assert!(reg_ok && wiring.len() == 42 && pol.macro_max_skips == 0);                                           // | || [A.3] T1_L3     ||
+        assert!(reg_ok && wiring.len() == 54 && pol.macro_max_skips == 0);                                           // | || [A.3] T1_L3     ||
         assert_eq!(compute_policy_hash(&pol, &wiring), compute_policy_hash(&pol, &wiring));                          // | || [A.3] T1_L4     ||
         let led = StaleLedger::default();                                                                            // | || [A.3] T1_A6A    ||
         let clear = evaluate_tripwire(RING_MINOR, Some(RING_MINOR), &pol, led, false);                               // | || [A.3] T1_A6     ||
@@ -1346,7 +1364,7 @@ pub const WATCHMAN_MODULE_ID: &str = "omnicode.track0.verify.watchman";         
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
 // ||   : WHY Everyday Builders: Runs the outside observer check and clearly prints whether the ring fits what changed. : || [C.5] HUMAN     ||
 // ||   : WHY Systems Programmers & Consumers: Exposes is_watchman_ready(), watchman_status(), WATCHMAN_MODULE_ID &     : || [C.5] ENGINE    ||
-// ||   :   main() -> ExitCode(0..4) enforcing 9-hub Ring 2 escalation, FNV-1a policy sync & 42-header skip caps.       : || [C.5] ENGINE+   ||
+// ||   :   main() -> ExitCode(0..4) enforcing 12-hub Ring 2 escalation, FNV-1a policy sync & 54-header skip caps.      : || [C.5] ENGINE+   ||
 // ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; proposed ring matches touched paths & stale under cap -> 0.  : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; over-active immune (2) or stale expiry (4) pauses run.   : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; under-active immune ring requests wider check -> exit 3.    : || [C.5] WIT_RBK   ||

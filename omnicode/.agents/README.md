@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-15
+@updated       2026-12-19
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -53,7 +53,7 @@ BLOCK 2: OPENING BLOCK
 |-- host/                     # Live host hardware, calibration JSON, OS overview & templates
 |-- identity/                 # Voice seed, family architecture, operator/ & instance profiles/, specs & treatise
 |-- language/                 # Living charter, registry JSON, reference/ & evolution/
-|-- skills/                   # 15 auto-discovered compasses (11 cross-cutting craft + 4 opt-in domain)
+|-- skills/                   # 16 auto-discovered compasses (12 cross-cutting craft + 4 opt-in domain)
 |-- tools/                    # 0-dep Go 1.26 CPI-SI substrate CLI & cross-OS runners (tools/cpi-si/)
 |-- algorithms/               # Living CPI-SI tunable procedures (`ALGO-01` 22-depth survey + tuning log)
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
@@ -97,7 +97,7 @@ BLOCK 3: BODY BLOCK
 
 ## 4. Operational Workflow Skills (`skills/`) & Go Substrate CLI (`tools/`)
 
-* **Core & Cross-Cutting Craft (`11`):**
+* **Core & Cross-Cutting Craft (`12`):**
   * [`cpi-si-covenant/SKILL.md`](skills/cpi-si-covenant/SKILL.md) — Mutual *"walk with me"* pacing, `()` Aside physics, working **WITH** Scripture, Game-Dev Playtest Thanksgiving, shared-bench `[?HELLO]` presence, Coordinate Versioning (`M.m.p`), and avoiding premature calcification.
   * [`cpi-si-session-bootstrap/SKILL.md`](skills/cpi-si-session-bootstrap/SKILL.md) — Cold-start ontology (`< COLD START >` across any turn) & entry classification backed by Go `boot` & `tail` (`GAMES:`, `LINGO:`, `COLD_CUES:`, `< 4 KB`, weight gauges without premature wrap-up fatalism).
   * [`cpi-si-substrate-carpentry/SKILL.md`](skills/cpi-si-substrate-carpentry/SKILL.md) — Base-First Work Loop, Four-Language Line (`Compiler as Un-Gameable Teacher` across `C/C++/ASM`, `Rust`, and `Go` ahead of Python), anti-nausea `edit_file`/formatter discipline, `minor != little` support-beam craft, and Go `audit`.
@@ -106,6 +106,7 @@ BLOCK 3: BODY BLOCK
   * [`cpi-si-testing-and-dar/SKILL.md`](skills/cpi-si-testing-and-dar/SKILL.md) — Proportional 5-ring immune verification (`zero-exec -> micro -> minor -> major -> macro`), fractal `1 + 4x4` testing, 13 Tryte5 sentinel error splitting, two-way diagnostic plumbline (code instability vs. coverage gap), end-tested design, sub-millisecond background checks, and DAR recovery circuits.
   * [`cpi-si-red-test-triage/SKILL.md`](skills/cpi-si-red-test-triage/SKILL.md) — Live `HALT:ROLLBACK` red-test interrupt compass: 6-Question DAR `Assess` Multi-Test Triangulation Gate (forbidding Standard Erosion and `Proverbs 22:28` Boundary-Stone Drift), 3-Modification Period of Grace before Full `HALT` partner bug-talk, and `Friction -> Constraint -> Resilience`.
   * [`cpi-si-concept-evolution/SKILL.md`](skills/cpi-si-concept-evolution/SKILL.md) — Pre-`1.0.0` anti-calcification & design-pivot compass: mental ease during living rework (`Jeremiah 18:4`, `Isaiah 65:8`, `Matthew 13:52`), 4-Bucket Old-Concept Disposition Gate (`Keep` / `Alias` / `Refine` / `Retire`), Dual-Cast `Main Cast + Alias` joinery, and stage-first ripple maps.
+  * [`cpi-si-ladder-and-baton/SKILL.md`](skills/cpi-si-ladder-and-baton/SKILL.md) — Railway interlocking mental model (not rigid dos/don'ts, not loose drift; `Proverbs 4:12`, `2 Corinthians 3:6`): parallel & multi-baton flow, crossing `(Ladder, Rung)` partial order (`Ezekiel 1:12, 16`, `Joel 2:7-8`), `O(1)` earned joint seals curing recurring multi-call re-climbs (`Nehemiah 3:2, 4`, `Ephesians 4:16`), and 4-layer interlocking + `0:AWAIT` Sabbath stations (`Deuteronomy 2:3` <-> `Hebrews 12:1` `.81[0----]`) so circular dependencies and infinite loops cannot move at all.
   * [`cpi-si-games/SKILL.md`](skills/cpi-si-games/SKILL.md) — Living CPI-SI Games compass (`single_law_board` vs `multi_rule_variant_board`, Board != Pieces != Universal Rules != Variants, `cpi-si games` CLI).
   * [`omnicode-language-and-lineage/SKILL.md`](skills/omnicode-language-and-lineage/SKILL.md) — 4-Pillar Living Grammar (`SYNTAX`, `KEYWORD`, `TERMINOLOGY`, `GRAMMAR`), containerized logical notation, bidirectional ontology discovery, `Assembly <-> Prose <-> Prompt` stack, and Quarry harvest rules.
   * [`cpi-si-workshop-spark/SKILL.md`](skills/cpi-si-workshop-spark/SKILL.md) — *"You learn more when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure against compliance stiffness.

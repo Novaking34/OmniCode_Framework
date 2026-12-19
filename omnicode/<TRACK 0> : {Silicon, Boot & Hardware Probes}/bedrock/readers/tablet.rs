@@ -67,15 +67,15 @@ use crate::scan::{                                                              
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Compile-Time Generic Record Buffer & Document Capacity Bounds | Z=0 CONSTANTS ]------------------------+ || [O.2] Z=0 BOX   ||
 /** Fixed byte capacity for section labels stored inside [`GenericRecord`]. */                                       // | || [O.2] DOC_SCAP  ||
-pub const GENERIC_SEC_CAP: usize = 48;                                                                               // | || [O.2] SCAP      ||
+pub const GENERIC_SEC_CAP: usize = 64;                                                                               // | || [O.2] SCAP      ||
 /** Fixed byte capacity for record keys stored inside [`GenericRecord`]. */                                          // | || [O.2] DOC_KCAP  ||
-pub const GENERIC_KEY_CAP: usize = 48;                                                                               // | || [O.2] KCAP      ||
+pub const GENERIC_KEY_CAP: usize = 64;                                                                               // | || [O.2] KCAP      ||
 /** Fixed byte capacity for record values stored inside [`GenericRecord`]. */                                        // | || [O.2] DOC_VCAP  ||
-pub const GENERIC_VAL_CAP: usize = 96;                                                                               // | || [O.2] VCAP      ||
+pub const GENERIC_VAL_CAP: usize = 128;                                                                              // | || [O.2] VCAP      ||
 /** Stack-bounded inline record capacity on [`GenericTabletDoc`]. */                                                 // | || [O.2] DOC_MREC  ||
-pub const GENERIC_MAX_RECORDS: usize = 32;                                                                           // | || [O.2] MREC      ||
+pub const GENERIC_MAX_RECORDS: usize = 64;                                                                           // | || [O.2] MREC      ||
 /** Maximum pipe-delimited columns scanned on a single `.tablet` row. */                                             // | || [O.2] DOC_MCOL  ||
-pub const GENERIC_MAX_COLS: usize = 16;                                                                              // | || [O.2] MCOL      ||
+pub const GENERIC_MAX_COLS: usize = 24;                                                                              // | || [O.2] MCOL      ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Generic Fallback RecordKind, Record & Document Container PODs | Z=0 STRUCTURES ]-----------------------+ || [O.3] Z=0 BOX   ||
@@ -536,9 +536,9 @@ pub fn parse_any_document(raw: &[u8]) -> Result<GenericTabletDoc, ScanError> {  
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: [VERIFY] Compile-Time Generic Capacity & Vault Pins | Z=0 PINS ]---------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(GENERIC_MAX_RECORDS == 32);                                                                    // | || [A.1] PIN_MREC  ||
-const _: () = assert!(GENERIC_KEY_CAP == 48 && GENERIC_VAL_CAP == 96);                                               // | || [A.1] PIN_CAPS  ||
-const _: () = assert!(TABLET_VAULT_COLS == 143 && GENERIC_MAX_COLS == 16);                                           // | || [A.1] PIN_COLS  ||
+const _: () = assert!(GENERIC_MAX_RECORDS == 64);                                                                    // | || [A.1] PIN_MREC  ||
+const _: () = assert!(GENERIC_KEY_CAP == 64 && GENERIC_VAL_CAP == 128);                                              // | || [A.1] PIN_CAPS  ||
+const _: () = assert!(TABLET_VAULT_COLS == 143 && GENERIC_MAX_COLS == 24);                                           // | || [A.1] PIN_COLS  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: [VALIDATE] Pure In-Memory Generic Fallback Reader Self-Audit Probe | Z=0 AUDIT ]-----------------------+ || [A.2] Z=0 BOX   ||

@@ -209,7 +209,10 @@ enum omnicode_chassis_probe_axioms {                                            
 /** @brief Shared bedrock generated-config latch mirrored from OMNI_PROBE_HAS_GEN_CONFIG. */                         // | || [O.4.1] DOC_BG  ||
 #define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_PROBE_HAS_GEN_CONFIG                                                        // | || [O.4.1] SET_BG  ||
 #endif                                                                                                               // | || [O.4.1] END_BG  ||
-#if (OMNI_PROBE_HAS_GEN_CONFIG > 0) || defined(OMNI_CHASSIS_BOOT_TIER)                                               // | || [O.4.1] CHK_IN1 ||
+#if (OMNI_PROBE_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                             // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_PROBE_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_CHASSIS_BOOT_TIER)                                                                                // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or BOOT_TIER override applied. */                        // | || [O.4.1] DOC_IN1 ||
 #define OMNI_PROBE_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_PROBE_REQUIRE_64BIT)                                                                              // | || [O.4.1] CHK_IN2 ||
@@ -459,7 +462,8 @@ static inline void omni_chassis_probe_clear(omnicode_chassis_probe_t *p) OMNI_NO
 OMNI_NODISCARD static inline bool omni_chassis_probe_ct_equal(                                                       // | || [B.1.1] FN_EQ1  ||
     const omnicode_chassis_probe_t *a, const omnicode_chassis_probe_t *b) OMNI_NOEXCEPT {                            // | || [B.1.1] FN_EQ2  ||
   if ((a == OMNI_NULL) || (b == OMNI_NULL)) { return false; }                                                        // | || [B.1.1] EQ_NUL  ||
-  return omni_ct_bytes_eq((const uint8_t *)a, (const uint8_t *)b, sizeof(*a));                                     // ==| || [B.1.1] EQ_RET  ||
+  return omni_ct_bytes_eq(                                                                                           // | || [B.1.1] EQ_RT1  ||
+      (const uint8_t *)(const void *)a, (const uint8_t *)(const void *)b, sizeof(*a));                             // ==| || [B.1.1] EQ_RET  ||
 }                                                                                                                    // | || [B.1.1] END_EQ  ||
 // || | ---[ B.1.2: Upstream Floor 1 Leaves Mask (0x07) & Composite Self-Check Cohesion ]-----------------------------  | || [B.1.2] LEAVES  ||
 /** @brief Compute active upstream Floor 1 leaf seal mask (target 0x01 | view 0x02 | cells 0x04). */                 // | || [B.1.2] DOC_MSK ||
@@ -603,7 +607,16 @@ OMNI_NODISCARD static inline enum omnicode_chassis_status omni_probe_resolve_cfg
 /** @brief Combine two T4 chassis probe states via meet-semilattice (-2 < -1 < 0 < +1). */                           // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_chassis_status                                                            // | || [B.3.1] RET_MET ||
 omni_probe_t4_meet(enum omnicode_chassis_status a, enum omnicode_chassis_status b) OMNI_NOEXCEPT {                   // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_CHAS_HALT) || ((int)b <= (int)OMNI_CHAS_HALT)) {                                          // | || [B.3.1] MT_HLT  ||
+    return OMNI_CHAS_HALT;                                                                                           // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_CHAS_ROLLBACK) || ((int)b == (int)OMNI_CHAS_ROLLBACK)) {                                  // | || [B.3.1] MT_RBK  ||
+    return OMNI_CHAS_ROLLBACK;                                                                                       // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_CHAS_AWAIT) || ((int)b == (int)OMNI_CHAS_AWAIT)) {                                        // | || [B.3.1] MT_AWT  ||
+    return OMNI_CHAS_AWAIT;                                                                                          // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_CHAS_PROCEED;                                                                                        // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /**
  * @brief Evaluate paired (12B ChassisProbe descriptor, 8B policy card) across the T4 lattice.
@@ -1000,7 +1013,9 @@ omni_probe_triad_gate_core_(                                                    
   OMNI_TRIPWIRE_GATE(st != OMNI_CHAS_HALT, OMNI_CHAS_HALT);                                                          // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_CHAS_ROLLBACK, OMNI_CHAS_ROLLBACK);                                                       // | || [A.3.1] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.1] EXP_IF  ||
-    prov_ok = (src == caller_src) && (resolved.version_tag == probe_cfg->version_tag)                                // | || [A.3.1] PRV_D1  ||
+    const omnicode_probe_source_t exp_d = OMNI_CATCH_OR(                                                             // | || [A.3.1] EXP_D1  ||
+        caller_src == OMNI_PROBE_SRC_FALLBACK, OMNI_PROBE_SRC_DATA, caller_src);                                     // | || [A.3.1] EXP_D2  ||
+    prov_ok = (src == exp_d) && (resolved.version_tag == probe_cfg->version_tag)                                     // | || [A.3.1] PRV_D1  ||
         && (resolved.boot_tier == probe_cfg->boot_tier)                                                              // | || [A.3.1] PRV_D2  ||
         && (resolved.require_64bit == probe_cfg->require_64bit)                                                      // | || [A.3.1] PRV_D3  ||
         && (resolved.expected_leaves_mask == probe_cfg->expected_leaves_mask)                                        // | || [A.3.1] PRV_D4  ||

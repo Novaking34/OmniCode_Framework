@@ -193,7 +193,7 @@ enum omnicode_scan_hub_axioms {                                                 
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Coherent DEF_MASK Clamps, 8B/20B Hub PODs & CORE_H Closure | Z=0 FALLBACK ]---------------+ || [O.4] FALLBACK  ||
-// || | DOC: WHAT - Probes config, clamps DEF_MASK inside 5 coherent DAG states, defines 8B/20B PODs & closes CORE_H.   | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Probes config, clamps DEF_MASK inside 6 coherent DAG states, defines 8B/20B PODs & closes CORE_H.   | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Anchors Hub defaults & pure C99 coherence check once while letting Block 3..5 re-enter per stage.   | || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - O.4.1 probes config; O.4.2 clamps linear DAG; O.4.3 emits PODs, coherence fn & closes CORE_H.       | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: External Config Intake Seam (__has_include & Scanner Hub Override Latch) ]------------------------- | || [O.4.1] CFGSEAM ||
@@ -220,9 +220,12 @@ enum omnicode_scan_hub_axioms {                                                 
 /** @brief Bridge generated/CLI OMNI_SCAN_REQUIRE_ALL into _DEFAULT closure latch. */                                // | || [O.4.1] DOC_BRQ ||
 #define OMNI_SCAN_REQUIRE_ALL_DEFAULT OMNI_SCAN_REQUIRE_ALL                                                          // | || [O.4.1] SET_BRQ ||
 #endif                                                                                                               // | || [O.4.1] END_BRQ ||
-#if (OMNI_SCAN_HAS_GEN_CONFIG > 0) || defined(OMNI_SCAN_DEF_MASK)                                                    // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config or -D DEF_MASK override applied. */                      // | || [O.4.1] DOC_IN1 ||
+#if (OMNI_SCAN_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                              // | || [O.4.1] CHK_IN1 ||
+/** @brief Compile-time provenance: 1 when generated bedrock_config.gen.h was mounted. */                            // | || [O.4.1] DOC_IN1 ||
 #define OMNI_SCAN_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON1 ||
+#elif defined(OMNI_SCAN_DEF_MASK)                                                                                    // | || [O.4.1] CHK_INM ||
+/** @brief Compile-time provenance: 1 when -D DEF_MASK override applied. */                                          // | || [O.4.1] DOC_INM ||
+#define OMNI_SCAN_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ONM ||
 #elif defined(OMNI_SCAN_STAGE_EXPLICIT_DEFAULT) || defined(OMNI_SCAN_REQUIRE_ALL_DEFAULT)                            // | || [O.4.1] CHK_IN2 ||
 /** @brief Compile-time provenance: 1 when -D STAGE_EXPLICIT or REQUIRE_ALL override applied. */                     // | || [O.4.1] DOC_IN2 ||
 #define OMNI_SCAN_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON2 ||
@@ -298,14 +301,14 @@ typedef enum omnicode_scan_hub_source {                                         
 } omnicode_scan_hub_source_t;                                                                                        // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI status for Floor 2B Hub resolution & stage gates (+1/0/-1/-2). */                          // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_scan_hub_status {                                                                              // | || [O.4.3] ST_ENUM ||
-  OMNI_SCAN_HUB_PROCEED = 1,   /**< +1:PROCEED: 0x0F ALL loaded, identity tip & Rev 5 ok. */                         // | || [+1] PROCEED    ||
-  OMNI_SCAN_HUB_AWAIT = 0,     /**< 0:AWAIT: fallback or partial DAG 0x00/0x01/0x03/0x07. */                         // | || [0] AWAIT       ||
+  OMNI_SCAN_HUB_PROCEED = 1,   /**< +1:PROCEED: 0x1F ALL loaded, path.h tip & Rev 5 ok. */                           // | || [+1] PROCEED    ||
+  OMNI_SCAN_HUB_AWAIT = 0,     /**< 0:AWAIT: fallback or partial DAG 0x00/0x01/0x03/0x07/0x0F. */                    // | || [0] AWAIT       ||
   OMNI_SCAN_HUB_ROLLBACK = -1, /**< Reject -1:ROLLBACK: bad mask, stale rev or flag. */                              // | || [-1] ROLLBACK   ||
   OMNI_SCAN_HUB_HALT = -2      /**< Fail-closed NULL:HALT (-2): void/poison/seal breach. */                          // | || [NULL] HALT     ||
 } omnicode_scan_hub_status_t;                                                                                        // | || [O.4.3] ST_END  ||
 /** @brief Quad-state CPI- perceptual rail (CLEAR +1 / CATCH 0 / THROW -1 / TRIP NULL). */                           // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_scan_hub_cpi_signal {                                                                          // | || [O.4.3] CPI_ENM ||
-  OMNI_SCAN_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed 0x0F Floor 2B ground clear. */                               // | || [+1] CPI_CLEAR  ||
+  OMNI_SCAN_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed 0x1F Floor 2B ground clear. */                               // | || [+1] CPI_CLEAR  ||
   OMNI_SCAN_CPI_CATCH = 0,  /**< 0:CATCH: Conscious hold on override or partial linear DAG. */                       // | || [0] CPI_CATCH   ||
   OMNI_SCAN_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on incoherent stage mask. */                      // | || [-1] CPI_THROW  ||
   OMNI_SCAN_CPI_TRIP = -2   /**< NULL:TRIP (-2): Fail-closed tripwire on void/seal breach. */                        // | || [NULL] CPI_TRIP ||
@@ -313,31 +316,31 @@ typedef enum omnicode_scan_hub_cpi_signal {                                     
 /** @brief Stack-only 8B POD Floor 2B Hub policy card (2B align, 0 pad, #[repr(C)] ABI ready). */                    // | || [O.4.3] DOC_CFG ||
 typedef struct omnicode_scan_cfg {                                                                                   // | || [O.4.3] CFG_STR ||
   uint16_t interface_rev;        /**< Interface rev pinned to HUB_INTERFACE_REV (bytes 0..1). */                     // | || [POD] REV       ||
-  uint8_t def_mask;              /**< Coherent 4-bit Floor 2B target mask in 0x00..0x0F (byte 2). */                 // | || [POD] DEF_MASK  ||
+  uint8_t def_mask;              /**< Coherent 5-bit Floor 2B target mask in 0x00..0x1F (byte 2). */                 // | || [POD] DEF_MASK  ||
   uint8_t stage_explicit;        /**< Stage switch (0=auto DEF_MASK, 1=explicit only, byte 3). */                    // | || [POD] STG_EXP   ||
-  uint8_t upstream_leaves_mask;  /**< Required upstream leaves types|parse|vault = 0x07 (byte 4). */                 // | || [POD] UPS_MSK   ||
-  uint8_t coherent_states;       /**< Coherent Floor 2B DAG states pinned at 5 (byte 5). */                          // | || [POD] COH_ST    ||
-  uint8_t require_all;           /**< 0x0F closure latch (1=full 0x0F, 0=partial rest, byte 6). */                   // | || [POD] REQ_ALL   ||
+  uint8_t upstream_leaves_mask;  /**< Required upstream leaves types..identity = 0x0F (byte 4). */                   // | || [POD] UPS_MSK   ||
+  uint8_t coherent_states;       /**< Coherent Floor 2B DAG states pinned at 6 (byte 5). */                          // | || [POD] COH_ST    ||
+  uint8_t require_all;           /**< 0x1F closure latch (1=full 0x1F, 0=partial rest, byte 6). */                   // | || [POD] REQ_ALL   ||
   uint8_t reserved_pad;          /**< Zero-initialized ABI pad byte (must stay 0, byte 7). */                        // | || [POD] PAD_ZERO  ||
 } omnicode_scan_cfg_t;                                                                                             // ==| || [POD] END_CF    ||
-/** @brief Stack-only 20B POD Flight Card carrying Floor 2B Hub posture & 0x0F scanner baton. */                     // | || [O.4.3] DOC_FC  ||
+/** @brief Stack-only 20B POD Flight Card carrying Floor 2B Hub posture & 0x1F scanner baton. */                     // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_scan_flight_card {                                                                           // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev;   /**< Interface rev (OMNI_SCAN_HUB_INTERFACE_REV, bytes 0..3). */                         // | || [FC] INTF_REV   ||
-  uint16_t coherent_states; /**< Verified coherent Floor 2B DAG state count (5, bytes 4..5). */                      // | || [FC] COH_ST     ||
-  uint8_t active_mask;      /**< Live Floor 2B mounted leaf mask (0x00..0x0F, byte 6). */                            // | || [FC] ACT_MASK   ||
-  uint8_t leaf_count;       /**< Floor 2B governed leaf count (4, byte 7). */                                        // | || [FC] LEAF_CNT   ||
-  uint8_t tip_mask;         /**< Maximal single frontier audit tip mask (0x08 at 0x0F, byte 8). */                   // | || [FC] TIP_MASK   ||
+  uint16_t coherent_states; /**< Verified coherent Floor 2B DAG state count (6, bytes 4..5). */                      // | || [FC] COH_ST     ||
+  uint8_t active_mask;      /**< Live Floor 2B mounted leaf mask (0x00..0x1F, byte 6). */                            // | || [FC] ACT_MASK   ||
+  uint8_t leaf_count;       /**< Floor 2B governed leaf count (5, byte 7). */                                        // | || [FC] LEAF_CNT   ||
+  uint8_t tip_mask;         /**< Maximal single frontier audit tip mask (0x10 at 0x1F, byte 8). */                   // | || [FC] TIP_MASK   ||
   uint8_t require_all;      /**< Resolved require_all latch (0/1, byte 9). */                                        // | || [FC] REQ_ALL    ||
   uint8_t source;           /**< Provenance omnicode_scan_hub_source_t (0..3, byte 10). */                           // | || [FC] SOURCE     ||
   uint8_t commit_ok;        /**< Commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                        // | || [FC] COMMIT_OK  ||
-  int8_t sec1_verify;       /**< Block 4 A.1 4-leaf seal & Hub verdict {-2,+1} (byte 12). */                         // | || [FC] SEC1_VFY   ||
-  int8_t sec2_validate;     /**< Block 4 A.2 16-mask sweep & fault-inversion verdict (byte 13). */                   // | || [FC] SEC2_VAL   ||
+  int8_t sec1_verify;       /**< Block 4 A.1 5-leaf seal & Hub verdict {-2,+1} (byte 12). */                         // | || [FC] SEC1_VFY   ||
+  int8_t sec2_validate;     /**< Block 4 A.2 32-mask sweep & fault-inversion verdict (byte 13). */                   // | || [FC] SEC2_VAL   ||
   int8_t sec3_triad;        /**< Block 4 A.3 live 4-Signal Quad hub_triad_gate verdict (byte 14). */                 // | || [FC] SEC3_TRD   ||
-  int8_t sec4_emerge;       /**< Block 4 A.4 5-state DAG & identity emergence verdict (byte 15). */                  // | || [FC] SEC4_EMR   ||
+  int8_t sec4_emerge;       /**< Block 4 A.4 6-state DAG & path.h emergence verdict (byte 15). */                    // | || [FC] SEC4_EMR   ||
   int8_t macro_cpi;         /**< Macro CPI- perceptual ground clarity (+1/0/-1/-2, byte 16). */                      // | || [FC] MACRO_CPI  ||
   int8_t micro_si;          /**< Micro -SI execution control state (+1/0/-1/-2, byte 17). */                         // | || [FC] MICRO_SI   ||
   int8_t final_t4;          /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                    // | || [FC] FINAL_T4   ||
-  uint8_t baton_mask;       /**< Cumulative Floor 2B baton (0x0F on commit_ok=1, byte 19). */                        // | || [FC] BATON_MSK  ||
+  uint8_t baton_mask;       /**< Cumulative Floor 2B baton (0x1F on commit_ok=1, byte 19). */                        // | || [FC] BATON_MSK  ||
 } omnicode_scan_flight_card_t;                                                                                     // ==| || [FC] END_FC     ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_SCAN_DEFAULT_CFG. */                                   // | || [O.4.3] DOC_DRV ||
 #define OMNI_SCN_DFLT_REV ((uint16_t)OMNI_SCAN_AXIOM_REV)                                                            // | || [O.4.3] D_REV   ||
@@ -357,13 +360,13 @@ typedef struct omnicode_scan_flight_card {                                      
 #define OMNI_SCN_DFLT_HI OMNI_SCN_DFLT_REV, OMNI_SCN_DFLT_MSK, OMNI_SCN_DFLT_STG, OMNI_SCN_DFLT_UPS                  // | || [O.4.3] DFLT_HI ||
 /** @brief Last three fields of OMNI_SCAN_DEFAULT_CFG avoiding backslash continuation. */                            // | || [O.4.3] DOC_DLO ||
 #define OMNI_SCN_DFLT_LO OMNI_SCN_DFLT_COH, OMNI_SCN_DFLT_REQ, OMNI_SCN_DFLT_PAD                                     // | || [O.4.3] DFLT_LO ||
-/** @brief Compiled active Floor 2B Hub POD initializer (Rev 5, DEF_MASK, 0x07, 5, pad=0). */                        // | || [O.4.3] DOC_INI ||
+/** @brief Compiled active Floor 2B Hub POD initializer (Rev 5, DEF_MASK, 0x0F, 6, pad=0). */                        // | || [O.4.3] DOC_INI ||
 #define OMNI_SCAN_DEFAULT_CFG {OMNI_SCN_DFLT_HI, OMNI_SCN_DFLT_LO}                                                   // | || [O.4.3] DFLT_CF ||
 /** @brief Short internal u8 alias for OMNI_SCAN_MASK_ALL inside fallback initializer. */                            // | || [O.4.3] DOC_FM  ||
 #define OMNI_SCN_FM ((uint8_t)OMNI_SCAN_MASK_ALL)                                                                    // | || [O.4.3] FLB_M   ||
-/** @brief Pure baseline survival fallback high-half fields (Rev 5, 0x0F, auto=0, up=0x07). */                       // | || [O.4.3] DOC_FHI ||
+/** @brief Pure baseline survival fallback high-half fields (Rev 5, 0x1F, auto=0, up=0x0F). */                       // | || [O.4.3] DOC_FHI ||
 #define OMNI_SCN_FLB_HI OMNI_SCN_DFLT_REV, OMNI_SCN_FM, ((uint8_t)0U), OMNI_SCN_DFLT_UPS                             // | || [O.4.3] FLB_HI  ||
-/** @brief Pure baseline survival fallback low-half fields (coherent=5, req_all=1, pad=0). */                        // | || [O.4.3] DOC_FLO ||
+/** @brief Pure baseline survival fallback low-half fields (coherent=6, req_all=1, pad=0). */                        // | || [O.4.3] DOC_FLO ||
 #define OMNI_SCN_FLB_LO OMNI_SCN_DFLT_COH, ((uint8_t)1U), OMNI_SCN_DFLT_PAD                                          // | || [O.4.3] FLB_LO  ||
 /** @brief Pure baseline survival fallback Floor 2B Hub POD initializer (O.3 ideal baseline). */                     // | || [O.4.3] DOC_FBC ||
 #define OMNI_SCAN_FALLBACK_CFG {OMNI_SCN_FLB_HI, OMNI_SCN_FLB_LO}                                                    // | || [O.4.3] FLBK_CF ||
@@ -431,35 +434,35 @@ OMNI_NODISCARD static inline bool omni_scan_mask_is_coherent(unsigned int mask) 
 #endif /* OMNICODE_TRACK0_BEDROCK_SCAN_CORE_H */                                                                   // ==| || [PIN] CORE_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
-// ||   : For Everyday Builders: Loads all four Floor 2B scanner pieces automatically on a normal include, while        : || [O.5] HUMAN     ||
+// ||   : For Everyday Builders: Loads all five Floor 2B scanner pieces automatically on a normal include, while        : || [O.5] HUMAN     ||
 // ||   :   keeping staged step-by-step tests safe by locking core pins once and re-running only the router below.      : || [O.5] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Closes OMNICODE_TRACK0_BEDROCK_SCAN_CORE_H before Block 3 after Rev 5   : || [O.5] ENGINE    ||
-// ||   :   pins, coherent DEF_MASK clamps, 8B/20B Hub PODs & 5/16 linear DAG coherence; Block 3..5 stay re-entrant.    : || [O.5] ENGINE+   ||
+// ||   :   pins, coherent DEF_MASK clamps, 8B/20B Hub PODs & 6/32 linear DAG coherence; Block 3..5 stay re-entrant.    : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture class=c_sub_orchestrator | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ polyglot=true | extern_c=true | asm_safe=true | width_ceiling=143 | record_bytes=144         : || [O.6] POSTURE+  ||
 // ||   : @intake_posture+ no_leak=true                                                                                 : || [O.6] POSTURE++ ||
-// ||   : Core once-guard settled (Floor 2B Hub); yielding across OPENING --> BODY to re-entrant 4-leaf facade router.  : || [O.6] READY     ||
+// ||   : Core once-guard settled (Floor 2B Hub); yielding across OPENING --> BODY to re-entrant 5-leaf facade router.  : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant 4-Leaf DAG & Frontier Router   | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant 5-Leaf DAG & Frontier Router   | [Z:+1] BODY    || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Org Map | [B.1] Stage Selector | [B.2] Bottom-Up Includes | [B.3] Mask & Tips | [B.4] Contract  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Routing Cog Map (class=c_sub_orchestrator | B.0 -> B.1..B.3 -> B.4) | Z=0 MAP ]-------+ || [B.0] ORG CHART ||
 // || | - [class]  c_sub_orchestrator : Pure preprocessor facade_umbrella (0 inline C fns; 0 bare literals; re-entrant).| || [B.0] HOST_CLS  ||
-// || | - [topo]   Linear 4-Bit Chain : [0x01 types]->[0x02 parse]->[0x04 vault]->[0x08 identity] ==> 0x0F (5/16 coh).  | || [B.0] TOPOLOGY  ||
+// || | - [topo]   Linear 5-Bit Chain : [0x01 types]->..->[0x08 identity]->[0x10 path] ==> 0x1F (6/32 coherent).        | || [B.0] TOPOLOGY  ||
 // || | - [B.1] [Square]   Stage & DAG Closure : Resolves NEED_* / DEF_MASK into transient downward-closed INC_* flags. | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Bottom-Up Inclusion : Includes types..identity & wipes transient + one-shot NEED_* macros.   | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Mask & Frontier Tips: Computes OMNI_SCAN_ACTIVE_MASK (0x00..0x0F) & single TIP_MASK flag.    | || [B.0] ITEM_3    ||
+// || | - [B.2] <Triangle> Bottom-Up Inclusion : Includes types..path & wipes transient + one-shot NEED_* macros.       | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Mask & Frontier Tips: Computes OMNI_SCAN_ACTIVE_MASK (0x00..0x1F) & single TIP_MASK flag.    | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Dual WHY & Contract : Pure Y-Space facade boundary yielding cleanly to Block 4 Hub QA bench. | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Re-Entrant Stage Selector & Transient Downward DAG Closure | Z=0 ROUTER ]---------------------+ || [B.1] SELECTOR  ||
 // || | DOC: WHAT - Resolves explicit NEED_* requests or bare DEF_MASK posture into transient OMNI_SCN_INC_* switches.  | || [B.1] DOC_WHAT  ||
-// || | DOC: WHY  - Guarantees every staged include lands on one of 5 coherent chain states cleanly across re-entry.    | || [B.1] DOC_WHY   ||
-// || | DOC: HOW  - B.1.1 detects explicit vs auto; B.1.2 closes IDENTITY -> VAULT -> PARSE -> TYPES downward cleanly.  | || [B.1] DOC_HOW   ||
+// || | DOC: WHY  - Guarantees every staged include lands on one of 6 coherent chain states cleanly across re-entry.    | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - B.1.1 detects explicit vs auto; B.1.2 closes PATH -> IDENTITY -> VAULT -> PARSE -> TYPES downward.  | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Stage Posture Detection (Explicit NEED_* vs Bare AUTO_ALL) ]--------------------------------------- | || [B.1.1] POSTURE ||
 #ifdef OMNI_SCAN_STAGE_EXPLICIT                                                                                      // | || [B.1.1] IF_EXP  ||
 #undef OMNI_SCAN_STAGE_EXPLICIT                                                                                      // | || [B.1.1] CLR_EXP ||
@@ -529,7 +532,7 @@ OMNI_NODISCARD static inline bool omni_scan_mask_is_coherent(unsigned int mask) 
 #endif                                                                                                               // | || [B.1.1] ENDF_DX ||
 #endif                                                                                                               // | || [B.1.1] END_DFX ||
 #ifndef OMNI_SCAN_STAGE_EXPLICIT                                                                                     // | || [B.1.1] NDF_AUT ||
-/** @brief Internal transient flag selecting bare-include OMNI_SCAN_DEF_MASK (default 0x0F). */                      // | || [B.1.1] DOC_AUT ||
+/** @brief Internal transient flag selecting bare-include OMNI_SCAN_DEF_MASK (default 0x1F). */                      // | || [B.1.1] DOC_AUT ||
 #define OMNI_SCAN_AUTO_ALL OMNI_SCAN_FLAG_ON                                                                         // | || [B.1.1] SET_AUT ||
 #endif                                                                                                               // | || [B.1.1] END_NAU ||
 // || | ---[ B.1.2: Transient Downward Linear-Chain DAG Closure (OMNI_SCN_INC_TYP .. OMNI_SCN_INC_PTH) ]--------------  | || [B.1.2] CLOSURE ||
@@ -573,11 +576,11 @@ OMNI_NODISCARD static inline bool omni_scan_mask_is_coherent(unsigned int mask) 
 #endif                                                                                                               // | || [B.1.2] E_CTYP  ||
 #endif                                                                                                               // | || [B.1.2] END_BR  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Topological Leaf Inclusion & One-Shot Macro Hygiene (types..identity) | Z=0 COGS ]----------+ || [B.2] INCLUDE   ||
+// || +---[ B.2: <Triangle> Topological Leaf Inclusion & One-Shot Macro Hygiene (types..path) | Z=0 COGS ]--------------+ || [B.2] INCLUDE   ||
 // || | DOC: WHAT - Mounts selected Floor 2B leaves in strict bottom-up chain order & wipes transient + NEED_* macros.  | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Preserves linear dependency order (types->parse->vault->identity) so bare re-include advances 0x0F. | || [B.2] DOC_WHY   ||
+// || | DOC: WHY  - Preserves linear dependency order (types->..->identity->path) so bare re-include advances to 0x1F.  | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - B.2.1 includes active OMNI_SCN_INC_* leaves; B.2.2 clears INC_*, STAGE_EXPLICIT, AUTO_ALL & NEED_*. | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Strict Bottom-Up Leaf Inclusion Order (types.h -> parse.h -> vault.h -> identity.h) ]-------------- | || [B.2.1] LEAVES  ||
+// || | ---[ B.2.1: Strict Bottom-Up Leaf Inclusion Order (types -> parse -> vault -> identity -> path) ]-------------- | || [B.2.1] LEAVES  ||
 #ifdef OMNI_SCN_INC_TYP                                                                                              // | || [B.2.1] SW_TYP  ||
 #include "bedrock/scan/types.h"                                                                                      // | || [B.2.1] INC_TYP ||
 #endif                                                                                                               // | || [B.2.1] END_TYP ||
@@ -637,11 +640,11 @@ OMNI_NODISCARD static inline bool omni_scan_mask_is_coherent(unsigned int mask) 
 #undef OMNI_SCAN_NEED_PATH                                                                                           // | || [B.2.2] UN_NPT  ||
 #endif                                                                                                               // | || [B.2.2] E_CNPT  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-// || +---[ B.3: {Circle} Re-Entrant 4-Bit Active Mask & Single Frontier-Tip Audit Telemetry | Z=0 TELEMETRY ]----------+ || [B.3] MASK_COMP ||
-// || | DOC: WHAT - Synthesizes live OMNI_SCAN_ACTIVE_MASK (0x00..0x0F) and single frontier tip flags OMNI_SCN_TIP_*.   | || [B.3] DOC_WHAT  ||
+// || +---[ B.3: {Circle} Re-Entrant 5-Bit Active Mask & Single Frontier-Tip Audit Telemetry | Z=0 TELEMETRY ]----------+ || [B.3] MASK_COMP ||
+// || | DOC: WHAT - Synthesizes live OMNI_SCAN_ACTIVE_MASK (0x00..0x1F) and single frontier tip flags OMNI_SCN_TIP_*.   | || [B.3] DOC_WHAT  ||
 // || | DOC: WHY  - Lets Block 4 audit only the unique maximal loaded leaf (frontier<=1 everywhere -> 0 duplicate walks)| || [B.3] DOC_WHY   ||
 // || | DOC: HOW  - B.3.1 folds loaded leaf guards into ACTIVE_MASK; B.3.2 computes mutually exclusive TIP_* & TIP_MASK.| || [B.3] DOC_HOW   ||
-// || | ---[ B.3.1: Re-Entrant 4-Bit Active Leaf Mask Computation (OMNI_SCAN_ACTIVE_MASK) ]---------------------------- | || [B.3.1] MASK    ||
+// || | ---[ B.3.1: Re-Entrant 5-Bit Active Leaf Mask Computation (OMNI_SCAN_ACTIVE_MASK) ]---------------------------- | || [B.3.1] MASK    ||
 #ifdef OMNI_SCAN_HAS_TYPES                                                                                           // | || [B.3.1] IF_HT0  ||
 #undef OMNI_SCAN_HAS_TYPES                                                                                           // | || [B.3.1] CLR_HT0 ||
 #endif                                                                                                               // | || [B.3.1] END_HT0 ||
@@ -921,7 +924,8 @@ omni_scan_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
   OMNI_TRIPWIRE_GATE(seals_ok && abi_ok && dag_ok, OMNI_SCAN_HUB_HALT);                                              // | || [A.1.2] S1_HLT  ||
   if (((OMNI_SCAN_CFG_INJECTED > 0) && !allow_injected_proceed)                                                      // | || [A.1.2] S1_INJ  ||
       || (OMNI_SCAN_DEF_MASK != OMNI_SCAN_MASK_ALL)                                                                  // | || [A.1.2] S1_PAR  ||
-      || (OMNI_SCAN_STAGE_EXPLICIT_DEFAULT != OMNI_SCAN_FLAG_OFF)) {                                                 // | || [A.1.2] S1_EXP  ||
+      || (OMNI_SCAN_STAGE_EXPLICIT_DEFAULT != OMNI_SCAN_FLAG_OFF)                                                    // | || [A.1.2] S1_EXP  ||
+      || (OMNI_SCAN_REQUIRE_ALL_DEFAULT != OMNI_SCAN_FLAG_ON)) {                                                     // | || [A.1.2] S1_REQ  ||
     return OMNI_SCAN_HUB_AWAIT;                                                                                      // | || [A.1.2] S1_AWT  ||
   }                                                                                                                  // | || [A.1.2] S1_ENDI ||
   return OMNI_SCAN_HUB_PROCEED;                                                                                    // ==| || [A.1.2] S1_OK   ||
@@ -932,11 +936,11 @@ omni_scan_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
 #endif /* OMNICODE_TRACK0_BEDROCK_SCAN_HUB_S1_DONE */                                                                // | || [A.1.2] END_S1D ||
 #endif /* OMNICODE_TRACK0_BEDROCK_SCAN_PATH_H */                                                                     // | || [A.1.2] END_PTH ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
-// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Single-Tip Dispatch, 16-Mask Sweep & Fault Bench) | Z=0 BENCH ]-----+ || [A.2] VALIDATE  ||
-// || | DOC: WHAT - Dispatches active audits strictly at the single maximal DAG tip & validates 16-mask fault traps.    | || [A.2] DOC_WHAT  ||
-// || | DOC: WHY  - Eliminates duplicate leaf audits at 0x03/0x07/0x0F (identity.h covers 0x07+0x07+0xFF) cleanly.      | || [A.2] DOC_WHY   ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Single-Tip Dispatch, 32-Mask Sweep & Fault Bench) | Z=0 BENCH ]-----+ || [A.2] VALIDATE  ||
+// || | DOC: WHAT - Dispatches active audits strictly at the single maximal DAG tip & validates 32-mask fault traps.    | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Eliminates duplicate leaf audits at 0x03..0x1F (path.h covers 0x0F+0x07+0xFF) cleanly.              | || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - A.2.1 re-enters per stage on OMNI_SCN_TIP_*; A.2.2 mounts t4_meet, validate/resolve & self_audit(). | || [A.2] DOC_HOW   ||
-// || | T4_COND A.2: +1=PROCEED (5/16 coherent + all HALT/ROLLBACK traps + 0 sink mutation) | 0=AWAIT (partial/NULL)    | || [A.2] T4_COND1  ||
+// || | T4_COND A.2: +1=PROCEED (6/32 coherent + all HALT/ROLLBACK traps + 0 sink mutation) | 0=AWAIT (partial/NULL)    | || [A.2] T4_COND1  ||
 // || | T4_COND A.2+ -1=ROLLBACK (incoherent mask, stale rev, flag>1 or null sink) | NULL=HALT (void/0xFFFF/mutation)   | || [A.2] T4_COND2  ||
 // || | ---[ A.2.1: Re-Entrant Single-Tip Frontier Leaf Audit Dispatchers & Compat omni_scan_self_audit() ]------------ | || [A.2.1] FRONT   ||
 #ifdef OMNI_SCAN_MASK_U                                                                                              // | || [A.2.1] CLR_MU  ||
@@ -947,19 +951,24 @@ omni_scan_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
 #ifdef OMNI_SCAN_MASK_OK                                                                                             // | || [A.2.1] CLR_MOK ||
 #undef OMNI_SCAN_MASK_OK                                                                                             // | || [A.2.1] UN_MOK  ||
 #endif                                                                                                               // | || [A.2.1] E_MOK   ||
-/** @brief Re-entrant check that OMNI_SCAN_ACTIVE_MASK is one of 5 coherent chain states. */                         // | || [A.2.1] DOC_MOK ||
+/** @brief Re-entrant check that OMNI_SCAN_ACTIVE_MASK is one of 6 coherent chain states. */                         // | || [A.2.1] DOC_MOK ||
 #define OMNI_SCAN_MASK_OK() omni_scan_mask_is_coherent(OMNI_SCAN_MASK_U)                                             // | || [A.2.1] DEF_MOK ||
 #ifdef OMNI_SCAN_HAS_MASK                                                                                            // | || [A.2.1] CLR_HM  ||
 #undef OMNI_SCAN_HAS_MASK                                                                                            // | || [A.2.1] UN_HM   ||
 #endif                                                                                                               // | || [A.2.1] E_HM    ||
 /** @brief True iff all bits in mask m are active in OMNI_SCAN_ACTIVE_MASK. */                                       // | || [A.2.1] DOC_HM  ||
 #define OMNI_SCAN_HAS_MASK(m) ((OMNI_SCAN_MASK_U & (unsigned)(m)) == (unsigned)(m))                                  // | || [A.2.1] DEF_HM  ||
+#ifdef OMNI_SCN_PRE_OK_                                                                                              // | || [A.2.1] CLR_P0  ||
+#undef OMNI_SCN_PRE_OK_                                                                                              // | || [A.2.1] UN_P0   ||
+#endif                                                                                                               // | || [A.2.1] E_P0    ||
+/** @brief Internal Floor 0 O(1) active-mask latch keeping Stage-0 macro <= 98 code cols. */                         // | || [A.2.1] DOC_P0  ||
+#define OMNI_SCN_PRE_OK_ ((unsigned)OMNI_PRELUDE_ACTIVE_MASK == (unsigned)OMNI_PRELUDE_MASK_ALL)                     // | || [A.2.1] DEF_P0  ||
 #ifdef OMNI_SCAN_AUDIT_FLOOR0                                                                                        // | || [A.2.1] CLR_AF0 ||
 #undef OMNI_SCAN_AUDIT_FLOOR0                                                                                        // | || [A.2.1] UN_AF0  ||
 #endif                                                                                                               // | || [A.2.1] E_AF0   ||
 #if (OMNI_SCAN_ACTIVE_MASK == OMNI_SCAN_MASK_NONE)                                                                   // | || [A.2.1] TIP_AF0 ||
-/** @brief Runs Floor 0 prelude readiness audit when Floor 2B is staged at 0x00 (NONE). */                           // | || [A.2.1] DOC_F01 ||
-#define OMNI_SCAN_AUDIT_FLOOR0() omni_prelude_is_ready()                                                             // | || [A.2.1] AF0_ON  ||
+/** @brief Checks Floor 0 O(1) sealed baton latch when Floor 2B is staged at 0x00 (NONE). */                         // | || [A.2.1] DOC_F01 ||
+#define OMNI_SCAN_AUDIT_FLOOR0() (((unsigned)OMNI_PRELUDE_SEALED != 0U) && OMNI_SCN_PRE_OK_)                         // | || [A.2.1] AF0_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_AF0  ||
 /** @brief Floor 0 audit already transitively covered by mounted Floor 2B leaf tip (no-op true). */                  // | || [A.2.1] DOC_F00 ||
 #define OMNI_SCAN_AUDIT_FLOOR0() (OMNI_SCAN_FLAG_ON != OMNI_SCAN_FLAG_OFF)                                           // | || [A.2.1] AF0_OFF ||
@@ -971,7 +980,7 @@ omni_scan_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
 /** @brief Runs types.h readiness only when types.h is the unique maximal tip (0x01). */                             // | || [A.2.1] DOC_AT1 ||
 #define OMNI_SCAN_AUDIT_TYPES() omni_scan_types_is_ready()                                                           // | || [A.2.1] AT_ON   ||
 #else                                                                                                                // | || [A.2.1] EL_AT   ||
-/** @brief Types audit folded into parse..identity tip or absent (no-op true). */                                    // | || [A.2.1] DOC_AT0 ||
+/** @brief Types audit folded into parse..path tip or absent (no-op true). */                                        // | || [A.2.1] DOC_AT0 ||
 #define OMNI_SCAN_AUDIT_TYPES() (OMNI_SCAN_FLAG_ON != OMNI_SCAN_FLAG_OFF)                                            // | || [A.2.1] AT_OFF  ||
 #endif                                                                                                               // | || [A.2.1] END_AT  ||
 #ifdef OMNI_SCAN_AUDIT_PARSE                                                                                         // | || [A.2.1] CLR_AP  ||
@@ -981,7 +990,7 @@ omni_scan_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
 /** @brief Runs parse.h readiness only when parse.h is the unique maximal tip (0x03). */                             // | || [A.2.1] DOC_AP1 ||
 #define OMNI_SCAN_AUDIT_PARSE() omni_scan_parse_is_ready()                                                           // | || [A.2.1] AP_ON   ||
 #else                                                                                                                // | || [A.2.1] EL_AP   ||
-/** @brief Parse audit folded into vault.h/identity.h tip or absent (no-op true). */                                 // | || [A.2.1] DOC_AP0 ||
+/** @brief Parse audit folded into vault..path tip or absent (no-op true). */                                        // | || [A.2.1] DOC_AP0 ||
 #define OMNI_SCAN_AUDIT_PARSE() (OMNI_SCAN_FLAG_ON != OMNI_SCAN_FLAG_OFF)                                            // | || [A.2.1] AP_OFF  ||
 #endif                                                                                                               // | || [A.2.1] END_AP  ||
 #ifdef OMNI_SCAN_AUDIT_VAULT                                                                                         // | || [A.2.1] CLR_AV  ||
@@ -991,7 +1000,7 @@ omni_scan_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {     
 /** @brief Runs vault.h readiness only when vault.h is the unique maximal tip (0x07). */                             // | || [A.2.1] DOC_AV1 ||
 #define OMNI_SCAN_AUDIT_VAULT() omni_scan_vault_is_ready()                                                           // | || [A.2.1] AV_ON   ||
 #else                                                                                                                // | || [A.2.1] EL_AV   ||
-/** @brief Vault audit folded into identity.h tip at 0x0F or absent (no-op true). */                                 // | || [A.2.1] DOC_AV0 ||
+/** @brief Vault audit folded into identity/path tip or absent (no-op true). */                                      // | || [A.2.1] DOC_AV0 ||
 #define OMNI_SCAN_AUDIT_VAULT() (OMNI_SCAN_FLAG_ON != OMNI_SCAN_FLAG_OFF)                                            // | || [A.2.1] AV_OFF  ||
 #endif                                                                                                               // | || [A.2.1] END_AV  ||
 #ifdef OMNI_SCAN_AUDIT_IDENTITY                                                                                      // | || [A.2.1] CLR_AI  ||
@@ -1078,7 +1087,16 @@ omni_scan_hub_t4_meet(                                                          
     enum omnicode_scan_hub_status a,                                                                                 // | || [A.2.2] FN_MT2  ||
     enum omnicode_scan_hub_status b                                                                                  // | || [A.2.2] FN_MT3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_MT4  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [A.2.2] MT_MIN  ||
+  if ((a <= OMNI_SCAN_HUB_HALT) || (b <= OMNI_SCAN_HUB_HALT)) {                                                      // | || [A.2.2] MT_HLT  ||
+    return OMNI_SCAN_HUB_HALT;                                                                                       // | || [A.2.2] MT_HR   ||
+  }                                                                                                                  // | || [A.2.2] MT_HE   ||
+  if ((a <= OMNI_SCAN_HUB_ROLLBACK) || (b <= OMNI_SCAN_HUB_ROLLBACK)) {                                              // | || [A.2.2] MT_RBK  ||
+    return OMNI_SCAN_HUB_ROLLBACK;                                                                                   // | || [A.2.2] MT_RR   ||
+  }                                                                                                                  // | || [A.2.2] MT_RE   ||
+  if ((a <= OMNI_SCAN_HUB_AWAIT) || (b <= OMNI_SCAN_HUB_AWAIT)) {                                                    // | || [A.2.2] MT_AWT  ||
+    return OMNI_SCAN_HUB_AWAIT;                                                                                      // | || [A.2.2] MT_AR   ||
+  }                                                                                                                  // | || [A.2.2] MT_AE   ||
+  return OMNI_SCAN_HUB_PROCEED;                                                                                    // ==| || [A.2.2] MT_MIN  ||
 }                                                                                                                    // | || [A.2.2] END_MT  ||
 /** @brief Validate 8B Hub card (NULL->-1, void/0xFFFF->-2, bad rev/mask/flag->-1, ok->+1/0). */                     // | || [A.2.2] DOC_VL  ||
 OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.2.2] RET_VL  ||
@@ -1122,14 +1140,16 @@ omni_scan_resolve_cfg_from(                                                     
   const omnicode_scan_cfg_t *const chosen = (cfg != OMNI_NULL) ? cfg : &def_cfg;                                     // | || [A.2.2] RS_CHS  ||
   const omnicode_scan_hub_source_t flb_src = OMNI_CATCH_OR(                                                          // | || [A.2.2] RS_FS1  ||
       OMNI_SCAN_CFG_INJECTED > 0, OMNI_SCAN_SRC_CONFIG, OMNI_SCAN_SRC_FALLBACK);                                     // | || [A.2.2] RS_FS2  ||
-  const omnicode_scan_hub_source_t eff_src = (cfg == OMNI_NULL) ? flb_src                                            // | || [A.2.2] RS_ES1  ||
-      : ((caller_src == OMNI_SCAN_SRC_FALLBACK) ? OMNI_SCAN_SRC_DATA : caller_src);                                  // | || [A.2.2] RS_ES2  ||
+  omnicode_scan_hub_source_t eff_src = flb_src;                                                                      // | || [A.2.2] RS_ES1  ||
   enum omnicode_scan_hub_status st = omni_scan_validate_cfg(chosen);                                                 // | || [A.2.2] RS_VAL  ||
   OMNI_TRIPWIRE_GATE(st != OMNI_SCAN_HUB_HALT, OMNI_SCAN_HUB_HALT);                                                  // | || [A.2.2] RS_HLT  ||
   OMNI_THROW_IF(st == OMNI_SCAN_HUB_ROLLBACK, OMNI_SCAN_HUB_ROLLBACK);                                               // | || [A.2.2] RS_RBK  ||
   OMNI_THROW_IF(                                                                                                     // | || [A.2.2] RS_EN1  ||
       (out_cfg == OMNI_NULL) || !omni_scan_source_is_valid(caller_src),                                              // | || [A.2.2] RS_EN2  ||
       OMNI_SCAN_HUB_ROLLBACK);                                                                                       // | || [A.2.2] RS_EN3  ||
+  if (cfg != OMNI_NULL) {                                                                                            // | || [A.2.2] RS_ES2  ||
+    eff_src = (caller_src == OMNI_SCAN_SRC_FALLBACK) ? OMNI_SCAN_SRC_DATA : caller_src;                              // | || [A.2.2] RS_ES3  ||
+  }                                                                                                                  // | || [A.2.2] RS_ES4  ||
   if ((cfg == OMNI_NULL) || omni_scan_source_has_config(eff_src)) {                                                  // | || [A.2.2] RS_CFG1 ||
     st = omni_scan_hub_t4_meet(st, OMNI_SCAN_HUB_AWAIT);                                                             // | || [A.2.2] RS_CFG2 ||
   }                                                                                                                  // | || [A.2.2] RS_CFGE ||
@@ -1153,7 +1173,7 @@ omni_scan_protocol_status(const omnicode_scan_cfg_t *cfg) OMNI_NOEXCEPT {       
   omnicode_scan_hub_source_t src = OMNI_SCAN_SRC_FALLBACK;                                                           // | || [A.2.2] PRO_SR  ||
   return omni_scan_resolve_cfg(cfg, &res, &src);                                                                   // ==| || [A.2.2] PRO_RET ||
 }                                                                                                                    // | || [A.2.2] END_PRO ||
-/** @brief Sweep all 16 Floor 2B masks, verify 5 coherent states, fault traps & canary safety. */                    // | || [A.2.2] DOC_S2  ||
+/** @brief Sweep all 32 Floor 2B masks, verify 6 coherent states, fault traps & canary safety. */                    // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.2.2] RET_S2  ||
 omni_scan_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                                  // | || [A.2.2] FN_S2   ||
   const omnicode_scan_cfg_t nom_cfg = OMNI_SCAN_DEFAULT_CFG;                                                         // | || [A.2.2] S2_NOM  ||
@@ -1248,7 +1268,7 @@ OMNI_NODISCARD static inline int omni_scan_orch_triad_gate(unsigned int mask) OM
 #ifdef OMNI_SCAN_ALL_MOUNTED                                                                                         // | || [A.3.1] CLR_ALL ||
 #undef OMNI_SCAN_ALL_MOUNTED                                                                                         // | || [A.3.1] UN_ALL  ||
 #endif                                                                                                               // | || [A.3.1] E_ALL   ||
-/** @brief Re-entrant predicate true iff all 4 Floor 2B scanner leaves (0x0F) are mounted. */                        // | || [A.3.1] DOC_AM  ||
+/** @brief Re-entrant predicate true iff all 5 Floor 2B scanner leaves (0x1F) are mounted. */                        // | || [A.3.1] DOC_AM  ||
 #define OMNI_SCAN_ALL_MOUNTED() OMNI_SCAN_HAS_MASK(OMNI_SCAN_MASK_ALL)                                               // | || [A.3.1] ALL_MNT ||
 #ifdef OMNI_SCN_AUDIT_                                                                                               // | || [A.3.1] CLR_SA  ||
 #undef OMNI_SCN_AUDIT_                                                                                               // | || [A.3.1] UN_SA   ||
@@ -1258,7 +1278,7 @@ OMNI_NODISCARD static inline int omni_scan_orch_triad_gate(unsigned int mask) OM
 #ifdef omni_scan_all_stages_ready                                                                                    // | || [A.3.1] CLR_ASR ||
 #undef omni_scan_all_stages_ready                                                                                    // | || [A.3.1] UN_ASR  ||
 #endif                                                                                                               // | || [A.3.1] E_ASR   ||
-/** @brief Compat predicate: all 4 Floor 2B leaves mounted & frontier audit passes cleanly. */                       // | || [A.3.1] DOC_ASR ||
+/** @brief Compat predicate: all 5 Floor 2B leaves mounted & frontier audit passes cleanly. */                       // | || [A.3.1] DOC_ASR ||
 #define omni_scan_all_stages_ready() (OMNI_SCAN_ALL_MOUNTED() && OMNI_SCN_AUDIT_())                                  // | || [A.3.1] ASR_API ||
 #ifdef OMNICODE_TRACK0_BEDROCK_SCAN_PATH_H                                                                           // | || [A.3.1] IF_STG  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_SCAN_STATUS_TRIAD_DONE                                                               // | || [A.3.1] GRD_STG ||
@@ -1298,8 +1318,6 @@ omni_scan_hub_triad_gate_core_(                                                 
   const bool injected = (OMNI_SCAN_CFG_INJECTED > 0);                                                                // | || [A.3.2] INJ_FLG ||
   const omnicode_scan_hub_source_t exp_flb = OMNI_CATCH_OR(                                                          // | || [A.3.2] EXP_F1  ||
       injected, OMNI_SCAN_SRC_CONFIG, OMNI_SCAN_SRC_FALLBACK);                                                       // | || [A.3.2] EXP_F2  ||
-  const omnicode_scan_hub_source_t exp_src = OMNI_CATCH_OR(                                                          // | || [A.3.2] EXP_S1  ||
-      caller_src == OMNI_SCAN_SRC_FALLBACK, OMNI_SCAN_SRC_DATA, caller_src);                                         // | || [A.3.2] EXP_S2  ||
   omnicode_scan_cfg_t resolved;                                                                                      // | || [A.3.2] RES_CF  ||
   omnicode_scan_hub_source_t src = OMNI_SCAN_SRC_FALLBACK;                                                           // | || [A.3.2] RES_SR  ||
   enum omnicode_scan_hub_status st;                                                                                  // | || [A.3.2] ST_VAR  ||
@@ -1309,6 +1327,8 @@ omni_scan_hub_triad_gate_core_(                                                 
   OMNI_TRIPWIRE_GATE(st != OMNI_SCAN_HUB_HALT, OMNI_SCAN_HUB_HALT);                                                  // | || [A.3.2] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_SCAN_HUB_ROLLBACK, OMNI_SCAN_HUB_ROLLBACK);                                               // | || [A.3.2] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.2] EXP_IF  ||
+    const omnicode_scan_hub_source_t exp_src = (caller_src == OMNI_SCAN_SRC_FALLBACK)                                // | || [A.3.2] EXP_S1  ||
+        ? OMNI_SCAN_SRC_DATA : caller_src;                                                                           // | || [A.3.2] EXP_S2  ||
     prov_ok = (src == exp_src)                                                                                       // | || [A.3.2] PRV_D1  ||
         && (resolved.interface_rev == probe_cfg->interface_rev)                                                      // | || [A.3.2] PRV_D2  ||
         && (resolved.def_mask == probe_cfg->def_mask)                                                                // | || [A.3.2] PRV_D3  ||
@@ -1333,7 +1353,7 @@ omni_scan_hub_triad_gate_core_(                                                 
 /**
  * @brief Run live Floor 2B Hub provenance assertions through the 4-Signal Quad interlock gate.
  * @param[in] probe_cfg Optional borrowed Hub policy card (OMNI_NULL selects fallback rung).
- * @return PROCEED (+1 full 0x0F), AWAIT (0 fallback/partial/explicit), ROLLBACK (-1), HALT (-2).
+ * @return PROCEED (+1 full 0x1F), AWAIT (0 fallback/partial/explicit), ROLLBACK (-1), HALT (-2).
  */                                                                                                                  // | || [A.3.2] DOC_HTG ||
 OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.3.2] RET_HTG ||
 omni_scan_hub_triad_gate(const omnicode_scan_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                       // | || [A.3.2] FN_HTG  ||
@@ -1429,7 +1449,8 @@ omni_scan_hub_edge_probe_core_(bool sa_ok) OMNI_NOEXCEPT {                      
   leaf_ok = ((unsigned int)OMNI_SCAN_IDENTITY_SEALED != 0U)                                                          // | || [A.4.1] LF_ID1  ||
       && ((unsigned int)OMNI_SCAN_PATH_SEALED != 0U);                                                                // | || [A.4.1] LF_PT1  ||
   all_ok = dag_ok && meet_ok && gate_ok && leaf_ok;                                                                  // | || [A.4.1] CHK_ALL ||
-  return OMNI_CATCH_OR(all_ok, OMNI_SCAN_HUB_PROCEED, OMNI_SCAN_HUB_ROLLBACK);                                     // ==| || [A.4.1] EPC_RET ||
+  OMNI_CLEAR_IF(all_ok, OMNI_SCAN_HUB_PROCEED);                                                                      // | || [A.4.1] EPC_OK  ||
+  return OMNI_SCAN_HUB_ROLLBACK;                                                                                   // ==| || [A.4.1] EPC_RET ||
 }                                                                                                                    // | || [A.4.1] END_EPC ||
 /** @brief Probe 6/32 linear DAG masks, t4_meet laws, 4-state gate & path.h tip emergence. */                        // | || [A.4.1] DOC_HEP ||
 OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.4.1] RET_HEP ||

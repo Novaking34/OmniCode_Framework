@@ -220,11 +220,15 @@ enum omnicode_prelude_order_axioms {                                            
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_ORDER_HAS_GEN_CONFIG 0                                                                                  // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
-#if (OMNI_ORDER_HAS_GEN_CONFIG > 0) || defined(OMNI_ORDER_DEF_MODE)                                                  // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config or -D OMNI_ORDER_DEF_MODE applied. */                    // | || [O.4.1] DOC_IN1 ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 0 Leaf 3B O.4.1 intake seam. */                             // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_ORDER_HAS_GEN_CONFIG                                                        // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if (OMNI_ORDER_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                             // | || [O.4.1] CHK_IN1 ||
+/** @brief Compile-time provenance: 1 when generated bedrock_config.gen.h was mounted. */                            // | || [O.4.1] DOC_IN1 ||
 #define OMNI_ORDER_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON1 ||
-#elif defined(OMNI_ORDER_STRICT_HW_FENCE)                                                                            // | || [O.4.1] CHK_IN2 ||
-/** @brief Compile-time provenance: 1 when -D OMNI_ORDER_STRICT_HW_FENCE override applied. */                        // | || [O.4.1] DOC_IN2 ||
+#elif defined(OMNI_ORDER_DEF_MODE) || defined(OMNI_ORDER_STRICT_HW_FENCE)                                            // | || [O.4.1] CHK_IN2 ||
+/** @brief Compile-time provenance: 1 when -D DEF_MODE or STRICT_HW_FENCE override applied. */                       // | || [O.4.1] DOC_IN2 ||
 #define OMNI_ORDER_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON2 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
 /** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 ordering fallback valves apply. */                     // | || [O.4.1] DOC_IN0 ||
@@ -272,7 +276,7 @@ enum omnicode_prelude_order_axioms {                                            
 /** @brief Toolchain probe: 0 when hardware atomic fences are absent (compiler barrier await). */                    // | || [O.4.2] DOC_AF0 ||
 #define OMNI_ORDER_HAS_ATOMIC_FENCE OMNI_U_CONST(0)                                                                  // | || [PIN] HWFNC=0   ||
 #endif                                                                                                               // | || [O.4.2] END_ATF ||
-#if defined(__ATOMIC_ACQUIRE) && defined(__ATOMIC_RELEASE)                                                           // | || [O.4.2] PRB_AT1 ||
+#if defined(__ATOMIC_RELAXED) && defined(__ATOMIC_ACQUIRE) && defined(__ATOMIC_RELEASE)                              // | || [O.4.2] PRB_AT1 ||
 #if defined(__ATOMIC_ACQ_REL) && (OMNI_COMPILER_GNU_LIKE > 0)                                                        // | || [O.4.2] PRB_AT2 ||
 /** @brief Toolchain probe: 1 when zero-<stdatomic.h> __atomic_* builtins are available. */                          // | || [O.4.2] DOC_AO1 ||
 #define OMNI_ORDER_HAS_ATOMIC_OPS OMNI_U_CONST(1)                                                                    // | || [PIN] HWATO=1   ||
@@ -703,6 +707,64 @@ OMNI_NODISCARD static inline bool omni_atomic_cas_acq_rel_u64(                  
     *expected = cur; omni_compiler_barrier(); return false; }                                                        // | || [B.1.2] AC6_FB3 ||
 #endif                                                                                                               // | || [B.1.2] AC6_EN  ||
 }                                                                                                                    // | || [B.1.2] END_AC6 ||
+/** @brief Freestanding relaxed load of uint32_t without <stdatomic.h>; returns 0 on OMNI_NULL. */                   // | || [B.1.2] DOC_LR3 ||
+OMNI_NODISCARD static inline uint32_t omni_atomic_load_rlx_u32(const uint32_t *ptr) OMNI_NOEXCEPT {                  // | || [B.1.2] FN_LR3  ||
+  if (ptr == OMNI_NULL) { return 0U; }                                                                               // | || [B.1.2] LR3_NUL ||
+#if (OMNI_ORDER_HAS_ATOMIC_OPS > 0)                                                                                  // | || [B.1.2] LR3_HW  ||
+  return __atomic_load_n(ptr, __ATOMIC_RELAXED);                                                                   // ==| || [B.1.2] LR3_RET ||
+#else                                                                                                                // | || [B.1.2] LR3_EL  ||
+  return omni_read_once_u32(ptr);                                                                                  // ==| || [B.1.2] LR3_FB  ||
+#endif                                                                                                               // | || [B.1.2] LR3_EN  ||
+}                                                                                                                    // | || [B.1.2] END_LR3 ||
+/** @brief Freestanding relaxed store of uint32_t without <stdatomic.h>; no-op on OMNI_NULL. */                      // | || [B.1.2] DOC_SR3 ||
+static inline void omni_atomic_store_rlx_u32(uint32_t *ptr, uint32_t val) OMNI_NOEXCEPT {                            // | || [B.1.2] FN_SR3  ||
+  if (ptr == OMNI_NULL) { return; }                                                                                  // | || [B.1.2] SR3_NUL ||
+#if (OMNI_ORDER_HAS_ATOMIC_OPS > 0)                                                                                  // | || [B.1.2] SR3_HW  ||
+  __atomic_store_n(ptr, val, __ATOMIC_RELAXED);                                                                      // | || [B.1.2] SR3_ST  ||
+#else                                                                                                                // | || [B.1.2] SR3_EL  ||
+  omni_write_once_u32(ptr, val);                                                                                     // | || [B.1.2] SR3_FB  ||
+#endif                                                                                                               // | || [B.1.2] SR3_EN  ||
+}                                                                                                                    // | || [B.1.2] END_SR3 ||
+/** @brief Freestanding acq_rel atomic exchange of uint32_t returning previous value; 0 on NULL. */                  // | || [B.1.2] DOC_AX3 ||
+OMNI_NODISCARD static inline uint32_t                                                                                // | || [B.1.2] RT_AX3  ||
+omni_atomic_exchange_acq_rel_u32(uint32_t *ptr, uint32_t val) OMNI_NOEXCEPT {                                        // | || [B.1.2] FN_AX3  ||
+  if (ptr == OMNI_NULL) { return 0U; }                                                                               // | || [B.1.2] AX3_NUL ||
+#if (OMNI_ORDER_HAS_ATOMIC_OPS > 0)                                                                                  // | || [B.1.2] AX3_HW  ||
+  return __atomic_exchange_n(ptr, val, __ATOMIC_ACQ_REL);                                                          // ==| || [B.1.2] AX3_RET ||
+#else                                                                                                                // | || [B.1.2] AX3_EL  ||
+  { uint32_t old = omni_read_once_u32(ptr); omni_write_once_u32(ptr, val);                                           // | || [B.1.2] AX3_FB1 ||
+    omni_compiler_barrier(); return old; }                                                                           // | || [B.1.2] AX3_FB2 ||
+#endif                                                                                                               // | || [B.1.2] AX3_EN  ||
+}                                                                                                                    // | || [B.1.2] END_AX3 ||
+/** @brief Freestanding relaxed load of uint64_t without <stdatomic.h>; returns 0 on OMNI_NULL. */                   // | || [B.1.2] DOC_LR6 ||
+OMNI_NODISCARD static inline uint64_t omni_atomic_load_rlx_u64(const uint64_t *ptr) OMNI_NOEXCEPT {                  // | || [B.1.2] FN_LR6  ||
+  if (ptr == OMNI_NULL) { return 0U; }                                                                               // | || [B.1.2] LR6_NUL ||
+#if (OMNI_ORDER_HAS_ATOMIC_OPS > 0)                                                                                  // | || [B.1.2] LR6_HW  ||
+  return __atomic_load_n(ptr, __ATOMIC_RELAXED);                                                                   // ==| || [B.1.2] LR6_RET ||
+#else                                                                                                                // | || [B.1.2] LR6_EL  ||
+  return omni_read_once_u64(ptr);                                                                                  // ==| || [B.1.2] LR6_FB  ||
+#endif                                                                                                               // | || [B.1.2] LR6_EN  ||
+}                                                                                                                    // | || [B.1.2] END_LR6 ||
+/** @brief Freestanding relaxed store of uint64_t without <stdatomic.h>; no-op on OMNI_NULL. */                      // | || [B.1.2] DOC_SR6 ||
+static inline void omni_atomic_store_rlx_u64(uint64_t *ptr, uint64_t val) OMNI_NOEXCEPT {                            // | || [B.1.2] FN_SR6  ||
+  if (ptr == OMNI_NULL) { return; }                                                                                  // | || [B.1.2] SR6_NUL ||
+#if (OMNI_ORDER_HAS_ATOMIC_OPS > 0)                                                                                  // | || [B.1.2] SR6_HW  ||
+  __atomic_store_n(ptr, val, __ATOMIC_RELAXED);                                                                      // | || [B.1.2] SR6_ST  ||
+#else                                                                                                                // | || [B.1.2] SR6_EL  ||
+  omni_write_once_u64(ptr, val);                                                                                     // | || [B.1.2] SR6_FB  ||
+#endif                                                                                                               // | || [B.1.2] SR6_EN  ||
+}                                                                                                                    // | || [B.1.2] END_SR6 ||
+/** @brief Freestanding acq_rel atomic exchange of uint64_t returning previous value; 0 on NULL. */                  // | || [B.1.2] DOC_AX6 ||
+OMNI_NODISCARD static inline uint64_t                                                                                // | || [B.1.2] RT_AX6  ||
+omni_atomic_exchange_acq_rel_u64(uint64_t *ptr, uint64_t val) OMNI_NOEXCEPT {                                        // | || [B.1.2] FN_AX6  ||
+  if (ptr == OMNI_NULL) { return 0U; }                                                                               // | || [B.1.2] AX6_NUL ||
+#if (OMNI_ORDER_HAS_ATOMIC_OPS > 0)                                                                                  // | || [B.1.2] AX6_HW  ||
+  return __atomic_exchange_n(ptr, val, __ATOMIC_ACQ_REL);                                                          // ==| || [B.1.2] AX6_RET ||
+#else                                                                                                                // | || [B.1.2] AX6_EL  ||
+  { uint64_t old = omni_read_once_u64(ptr); omni_write_once_u64(ptr, val);                                           // | || [B.1.2] AX6_FB1 ||
+    omni_compiler_barrier(); return old; }                                                                           // | || [B.1.2] AX6_FB2 ||
+#endif                                                                                                               // | || [B.1.2] AX6_EN  ||
+}                                                                                                                    // | || [B.1.2] END_AX6 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Stack-Only 8B Ordering Policy Validator & Atomic Resolver | Z=0 POLICY SURFACE ]------------+ || [B.2] POLICY    ||
 // || | DOC: WHAT - Validates 8B ordering policy cards & resolves provenance into non-aliasing OMNI_RESTRICT sinks.     | || [B.2] DOC_WHAT  ||
@@ -824,7 +886,16 @@ OMNI_NODISCARD static inline enum omnicode_order_status omni_order_resolve_cfg( 
 /** @brief Combine two T4 ordering states via meet-semilattice (-2 < -1 < 0 < +1). */                                // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_order_status                                                              // | || [B.3.1] RET_MET ||
 omni_order_t4_meet(enum omnicode_order_status a, enum omnicode_order_status b) OMNI_NOEXCEPT {                       // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_ORDER_HALT) || ((int)b <= (int)OMNI_ORDER_HALT)) {                                        // | || [B.3.1] MT_HLT  ||
+    return OMNI_ORDER_HALT;                                                                                          // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_ORDER_ROLLBACK) || ((int)b == (int)OMNI_ORDER_ROLLBACK)) {                                // | || [B.3.1] MT_RBK  ||
+    return OMNI_ORDER_ROLLBACK;                                                                                      // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_ORDER_AWAIT) || ((int)b == (int)OMNI_ORDER_AWAIT)) {                                      // | || [B.3.1] MT_AWT  ||
+    return OMNI_ORDER_AWAIT;                                                                                         // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_ORDER_PROCEED;                                                                                       // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Evaluate memory order token & execute fence: +1 hw fence, 0 compiler fallback, -1 bad. */                 // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_order_status                                                              // | || [B.3.1] RET_EVL ||
@@ -1063,6 +1134,20 @@ omni_order_sec2_never_fail(void) OMNI_NOEXCEPT {                                
         && omni_atomic_cas_acq_rel_u64(&a64, &e64, vec64)                                                            // | || [A.2.1] ATO_C6A ||
         && (omni_atomic_load_acq_u64(&a64) == vec64)                                                                 // | || [A.2.1] ATO_C6B ||
         && !omni_atomic_cas_acq_rel_u64((uint64_t *)OMNI_NULL, &e64, 1U);                                            // | || [A.2.1] ATO_C6N ||
+    omni_atomic_store_rlx_u32((uint32_t *)OMNI_NULL, 1U);                                                            // | || [A.2.1] ATO_RN3 ||
+    omni_atomic_store_rlx_u64((uint64_t *)OMNI_NULL, 1U);                                                            // | || [A.2.1] ATO_RN6 ||
+    omni_atomic_store_rlx_u32(&a32, 0x55U);                                                                          // | || [A.2.1] ATO_RS3 ||
+    omni_atomic_store_rlx_u64(&a64, 0xAA55U);                                                                        // | || [A.2.1] ATO_RS6 ||
+    io_ok = io_ok && (omni_atomic_load_rlx_u32((const uint32_t *)OMNI_NULL) == 0U)                                   // | || [A.2.1] ATO_RLN ||
+        && (omni_atomic_load_rlx_u64((const uint64_t *)OMNI_NULL) == 0U)                                             // | || [A.2.1] ATO_R6N ||
+        && (omni_atomic_load_rlx_u32(&a32) == 0x55U)                                                                 // | || [A.2.1] ATO_RL3 ||
+        && (omni_atomic_load_rlx_u64(&a64) == 0xAA55U)                                                               // | || [A.2.1] ATO_RL6 ||
+        && (omni_atomic_exchange_acq_rel_u32((uint32_t *)OMNI_NULL, 1U) == 0U)                                       // | || [A.2.1] ATO_XN3 ||
+        && (omni_atomic_exchange_acq_rel_u64((uint64_t *)OMNI_NULL, 1U) == 0U)                                       // | || [A.2.1] ATO_XN6 ||
+        && (omni_atomic_exchange_acq_rel_u32(&a32, 0U) == 0x55U)                                                     // | || [A.2.1] ATO_EX3 ||
+        && (omni_atomic_load_rlx_u32(&a32) == 0U)                                                                    // | || [A.2.1] ATO_EZ3 ||
+        && (omni_atomic_exchange_acq_rel_u64(&a64, 0U) == 0xAA55U)                                                   // | || [A.2.1] ATO_EX6 ||
+        && (omni_atomic_load_rlx_u64(&a64) == 0U);                                                                   // | || [A.2.1] ATO_EZ6 ||
   }                                                                                                                  // | || [A.2.1] ATO_CLS ||
   sink_ok = (guard_cfg.version_tag == seed.version_tag) && (guard_cfg.mode_mask == seed.mode_mask)                   // | || [A.2.1] SNK_1   ||
       && (guard_cfg.strict_hw_fence == seed.strict_hw_fence)                                                         // | || [A.2.1] SNK_2A  ||

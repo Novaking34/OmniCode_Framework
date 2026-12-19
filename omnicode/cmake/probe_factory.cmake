@@ -188,21 +188,26 @@ function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_
         set(OMNI_FACTORY_LAST_DAR "B.1.2:missing_source:${source_rel}" PARENT_SCOPE)                                  # | || [B.1.2] DAR_EXT ||
         return()                                                                                                      # | || [B.1.2] RET_EXT ||
     endif()                                                                                                           # | || [B.1.2] END_EXT ||
-    if(lang_kind STREQUAL "CXX" OR lang_kind STREQUAL "ASM")                                                          # | || [B.1.2] IF_STG  ||
-        set(_pf_ext "cpp")                                                                                            # | || [B.1.2] EXT_CPP ||
-        if(lang_kind STREQUAL "ASM")                                                                                  # | || [B.1.2] IF_AEXT ||
-            set(_pf_ext "S")                                                                                          # | || [B.1.2] EXT_ASM ||
-        endif()                                                                                                       # | || [B.1.2] END_AE  ||
-        set(_pf_gen "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.${_pf_ext}")                                         # | || [B.1.2] STG_GEN ||
-        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_pf_src_abs}")                              # | || [B.1.2] CFG_DEP ||
-        file(READ "${_pf_src_abs}" _pf_src_txt)                                                                       # | || [B.1.2] RD_SRC  ||
-        omnicode_write_if_changed("${_pf_gen}" "${_pf_src_txt}" _pf_did_write)                                        # | || [B.1.2] WIC_CPY ||
+    if(lang_kind STREQUAL "CXX")                                                                                      # | || [B.1.2] IF_CXX  ||
+        set(_pf_gen "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.cpp")                                                # | || [B.1.2] STG_CPP ||
+        omnicode_write_if_changed("${_pf_gen}" "#include \"${_pf_src_abs}\"\n" _pf_did_write)                         # | || [B.1.2] WIC_INC ||
         if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                              # | || [B.1.2] CHK_WIC ||
             set(OMNI_FACTORY_LAST_T4 "${OMNI_FACTORY_LAST_T4}" PARENT_SCOPE)                                          # | || [B.1.2] PRG_WT4 ||
             set(OMNI_FACTORY_LAST_DAR "${OMNI_FACTORY_LAST_DAR}" PARENT_SCOPE)                                        # | || [B.1.2] PRG_WDR ||
             return()                                                                                                  # | || [B.1.2] RET_WIC ||
         endif()                                                                                                       # | || [B.1.2] END_WCK ||
         set("${out_src_var}" "${_pf_gen}" PARENT_SCOPE)                                                               # | || [B.1.2] STG_OUT ||
+    elseif(lang_kind STREQUAL "ASM")                                                                                  # | || [B.1.2] IF_ASM  ||
+        set(_pf_gen "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.S")                                                  # | || [B.1.2] STG_ASM ||
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_pf_src_abs}")                              # | || [B.1.2] CFG_DEP ||
+        file(READ "${_pf_src_abs}" _pf_src_txt)                                                                       # | || [B.1.2] RD_SRC  ||
+        omnicode_write_if_changed("${_pf_gen}" "${_pf_src_txt}" _pf_did_write)                                        # | || [B.1.2] WIC_CPY ||
+        if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                              # | || [B.1.2] CHK_AW  ||
+            set(OMNI_FACTORY_LAST_T4 "${OMNI_FACTORY_LAST_T4}" PARENT_SCOPE)                                          # | || [B.1.2] PRG_AT4 ||
+            set(OMNI_FACTORY_LAST_DAR "${OMNI_FACTORY_LAST_DAR}" PARENT_SCOPE)                                        # | || [B.1.2] PRG_ADR ||
+            return()                                                                                                  # | || [B.1.2] RET_AW  ||
+        endif()                                                                                                       # | || [B.1.2] END_AW  ||
+        set("${out_src_var}" "${_pf_gen}" PARENT_SCOPE)                                                               # | || [B.1.2] ASM_OUT ||
     else()                                                                                                            # | || [B.1.2] ELSE_C  ||
         set("${out_src_var}" "${_pf_src_abs}" PARENT_SCOPE)                                                           # | || [B.1.2] C_OUT   ||
     endif()                                                                                                           # | || [B.1.2] END_SW  ||

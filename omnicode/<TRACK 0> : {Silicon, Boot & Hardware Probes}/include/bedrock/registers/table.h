@@ -101,6 +101,7 @@
 #include "bedrock/prelude/bytes.h"                                                                                   // | || [O.2] BYTES_H   ||
 #include "bedrock/registers/types.h"                                                                                 // | || [O.2] TYPES_H   ||
 #include "bedrock/registers/bank.h"                                                                                  // | || [O.2] BANK_H    ||
+#include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INTEGR_H  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] EXTERN_IF ||
 extern "C" {                                                                                                         // | || [C++] LINKAGE   ||
@@ -210,6 +211,9 @@ enum omnicode_reg_table_axioms {                                                
 /** @brief Expected storage byte offsets for Option 4 @-8 whose (160) & @-7 them (152). */                           // | || [O.3.2] DOC_O4O ||
 #define OMNI_REG_TABLE_PROBE_OFF_WHOSE 160                                                                           // | || [PIN] OFF_160   ||
 #define OMNI_REG_TABLE_PROBE_OFF_THEM 152                                                                            // | || [PIN] OFF_152   ||
+/** @brief Canonical 27-slot register table LE FNV-1a-64 & CRC32C attestation pins. */                               // | || [O.3.2] DOC_AT  ||
+#define OMNI_REG_TABLE_CANONICAL_FNV1A64 ((uint64_t)0xA62303E74101BD44ULL)                                           // | || [PIN] FNV_CAN   ||
+#define OMNI_REG_TABLE_CANONICAL_CRC32C ((uint32_t)0x445BC228UL)                                                     // | || [PIN] CRC_CAN   ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Clamped Table Policy Valves, Preserved Table PODs & 8B/20B Cards | Z=0 FALLBACK ]---------+ || [O.4] FALLBACK  ||
@@ -1035,6 +1039,104 @@ OMNI_NODISCARD static inline bool omni_reg_tables_equal(                        
   }                                                                                                                  // | || [B.3.2] TEQ_ERL ||
   return true;                                                                                                     // ==| || [B.3.2] TEQ_OK  ||
 }                                                                                                                    // | || [B.3.2] END_TEQ ||
+/** @brief Internal bounded string feeder into FNV-1a64 (1B clamped len + active bytes). */                          // | || [B.3.2] DOC_FSF ||
+OMNI_NODISCARD static inline uint64_t omni_reg_table_feed_str_fnv_(                                                  // | || [B.3.2] FN_FSF1 ||
+    uint64_t h, const char *s, uint8_t len, uint8_t max_len                                                          // | || [B.3.2] FN_FSF2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_FSF3 ||
+  const uint8_t eff = (len <= max_len) ? len : max_len;                                                              // | || [B.3.2] FSF_EFF ||
+  h = omni_fnv1a64_u8(h, eff);                                                                                       // | || [B.3.2] FSF_LN  ||
+  return (eff > 0U) ? omni_fnv1a64_update(h, s, (size_t)eff) : h;                                                  // ==| || [B.3.2] FSF_BY  ||
+}                                                                                                                    // | || [B.3.2] END_FSF ||
+/** @brief Internal bounded string feeder into CRC32C (1B clamped len + active bytes). */                            // | || [B.3.2] DOC_FSC ||
+OMNI_NODISCARD static inline uint32_t omni_reg_table_feed_str_crc_(                                                  // | || [B.3.2] FN_FSC1 ||
+    uint32_t crc, const char *s, uint8_t len, uint8_t max_len                                                        // | || [B.3.2] FN_FSC2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.2] FN_FSC3 ||
+  const uint8_t eff = (len <= max_len) ? len : max_len;                                                              // | || [B.3.2] FSC_EFF ||
+  crc = omni_crc32c_update(crc, &eff, (size_t)1U);                                                                   // | || [B.3.2] FSC_LN  ||
+  return (eff > 0U) ? omni_crc32c_update(crc, s, (size_t)eff) : crc;                                               // ==| || [B.3.2] FSC_BY  ||
+}                                                                                                                    // | || [B.3.2] END_FSC ||
+/** @brief Compute canonical LE FNV-1a64 digest over full 27-slot RegisterTable contract. */                         // | || [B.3.2] DOC_TFV ||
+OMNI_NODISCARD static inline uint64_t                                                                                // | || [B.3.2] RET_TFV ||
+omni_reg_table_fnv1a64(const omnicode_reg_table_t *t) OMNI_NOEXCEPT {                                                // | || [B.3.2] FN_TFV  ||
+  uint64_t h = omni_fnv1a64_init();                                                                                  // | || [B.3.2] TFV_ST  ||
+  size_t i;                                                                                                          // | || [B.3.2] TFV_I   ||
+  const uint8_t cmx = (uint8_t)OMNI_REG_CODE_MAX_LEN;                                                                // | || [B.3.2] TFV_CMX ||
+  const uint8_t lmx = (uint8_t)OMNI_REG_LABEL_MAX_LEN;                                                               // | || [B.3.2] TFV_LMX ||
+  if (t == OMNI_NULL) { return (uint64_t)0U; }                                                                       // | || [B.3.2] TFV_NUL ||
+  h = omni_fnv1a64_u8(h, (uint8_t)t->address_min);                                                                   // | || [B.3.2] TFV_H1  ||
+  h = omni_fnv1a64_u8(h, (uint8_t)t->address_max);                                                                   // | || [B.3.2] TFV_H2  ||
+  h = omni_fnv1a64_u8(h, t->slots_total);                                                                            // | || [B.3.2] TFV_H3  ||
+  h = omni_fnv1a64_u8(h, t->stored_slots);                                                                           // | || [B.3.2] TFV_H4  ||
+  h = omni_fnv1a64_u8(h, t->word_bytes);                                                                             // | || [B.3.2] TFV_H5  ||
+  h = omni_fnv1a64_u16_le(h, t->regbank_size_bytes);                                                                 // | || [B.3.2] TFV_H6  ||
+  for (i = 0U; i < (size_t)OMNI_REG_PLANE_COUNT; ++i) {                                                              // | || [B.3.2] TFV_PLP ||
+    h = omni_fnv1a64_u8(h, t->planes[i].plane);                                                                      // | || [B.3.2] TFV_P1  ||
+    h = omni_fnv1a64_u8(h, (uint8_t)t->planes[i].polarity);                                                          // | || [B.3.2] TFV_P2  ||
+    h = omni_fnv1a64_u8(h, (uint8_t)t->planes[i].index_min);                                                         // | || [B.3.2] TFV_P3  ||
+    h = omni_fnv1a64_u8(h, (uint8_t)t->planes[i].index_max);                                                         // | || [B.3.2] TFV_P4  ||
+  }                                                                                                                  // | || [B.3.2] TFV_EPL ||
+  for (i = 0U; i < (size_t)OMNI_REG_SLOTS_TOTAL; ++i) {                                                              // | || [B.3.2] TFV_ELP ||
+    const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.2] TFV_E   ||
+    h = omni_fnv1a64_u8(h, (uint8_t)e->index);                                                                       // | || [B.3.2] TFV_E1  ||
+    h = omni_fnv1a64_update(h, e->tribble, (size_t)OMNI_REG_TRIBBLE_LEN);                                            // | || [B.3.2] TFV_E2  ||
+    h = omni_fnv1a64_u8(h, e->plane);                                                                                // | || [B.3.2] TFV_E3  ||
+    h = omni_fnv1a64_u16_le(h, (uint16_t)e->storage_offset_bytes);                                                   // | || [B.3.2] TFV_E4  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->code, e->code_len, cmx);                                                  // | || [B.3.2] TFV_S1  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->name, e->name_len, lmx);                                                  // | || [B.3.2] TFV_S2  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->alias, e->alias_len, lmx);                                                // | || [B.3.2] TFV_S3  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->group, e->group_len, lmx);                                                // | || [B.3.2] TFV_S4  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->x86_64, e->x86_64_len, lmx);                                              // | || [B.3.2] TFV_S5  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->arm64, e->arm64_len, lmx);                                                // | || [B.3.2] TFV_S6  ||
+    h = omni_reg_table_feed_str_fnv_(h, e->riscv64, e->riscv64_len, lmx);                                            // | || [B.3.2] TFV_S7  ||
+  }                                                                                                                  // | || [B.3.2] TFV_EEL ||
+  return h;                                                                                                        // ==| || [B.3.2] TFV_RET ||
+}                                                                                                                    // | || [B.3.2] END_TFV ||
+/** @brief Compute canonical LE CRC32C checksum over full 27-slot RegisterTable contract. */                         // | || [B.3.2] DOC_TCR ||
+OMNI_NODISCARD static inline uint32_t                                                                                // | || [B.3.2] RET_TCR ||
+omni_reg_table_crc32c(const omnicode_reg_table_t *t) OMNI_NOEXCEPT {                                                 // | || [B.3.2] FN_TCR  ||
+  uint32_t crc = (uint32_t)0U;                                                                                       // | || [B.3.2] TCR_ST  ||
+  uint8_t hdr[sizeof(omnicode_plane_spec_t) + sizeof(uint16_t) + sizeof(uint8_t)];                                   // | || [B.3.2] TCR_HD  ||
+  uint8_t p4[sizeof(omnicode_plane_spec_t)];                                                                         // | || [B.3.2] TCR_P4  ||
+  uint8_t le2[sizeof(uint16_t)];                                                                                     // | || [B.3.2] TCR_L2  ||
+  size_t pos;                                                                                                        // | || [B.3.2] TCR_POS ||
+  size_t i;                                                                                                          // | || [B.3.2] TCR_I   ||
+  const uint8_t cmx = (uint8_t)OMNI_REG_CODE_MAX_LEN;                                                                // | || [B.3.2] TCR_CMX ||
+  const uint8_t lmx = (uint8_t)OMNI_REG_LABEL_MAX_LEN;                                                               // | || [B.3.2] TCR_LMX ||
+  if (t == OMNI_NULL) { return (uint32_t)0U; }                                                                       // | || [B.3.2] TCR_NUL ||
+  pos = 0U;                                                                                                          // | || [B.3.2] TCR_PZ  ||
+  hdr[pos++] = (uint8_t)t->address_min;                                                                              // | || [B.3.2] TCR_H0  ||
+  hdr[pos++] = (uint8_t)t->address_max;                                                                              // | || [B.3.2] TCR_H1  ||
+  hdr[pos++] = t->slots_total;                                                                                       // | || [B.3.2] TCR_H2  ||
+  hdr[pos++] = t->stored_slots;                                                                                      // | || [B.3.2] TCR_H3  ||
+  hdr[pos++] = t->word_bytes;                                                                                        // | || [B.3.2] TCR_H4  ||
+  omni_store_le16_unaligned(&hdr[pos], t->regbank_size_bytes);                                                       // | || [B.3.2] TCR_H5  ||
+  crc = omni_crc32c_update(crc, hdr, sizeof(hdr));                                                                   // | || [B.3.2] TCR_HU  ||
+  for (i = 0U; i < (size_t)OMNI_REG_PLANE_COUNT; ++i) {                                                              // | || [B.3.2] TCR_PLP ||
+    pos = 0U;                                                                                                        // | || [B.3.2] TCR_PPZ ||
+    p4[pos++] = t->planes[i].plane;                                                                                  // | || [B.3.2] TCR_P0  ||
+    p4[pos++] = (uint8_t)t->planes[i].polarity;                                                                      // | || [B.3.2] TCR_P1  ||
+    p4[pos++] = (uint8_t)t->planes[i].index_min;                                                                     // | || [B.3.2] TCR_P2  ||
+    p4[pos++] = (uint8_t)t->planes[i].index_max;                                                                     // | || [B.3.2] TCR_P3  ||
+    crc = omni_crc32c_update(crc, p4, sizeof(p4));                                                                   // | || [B.3.2] TCR_PU  ||
+  }                                                                                                                  // | || [B.3.2] TCR_EPL ||
+  for (i = 0U; i < (size_t)OMNI_REG_SLOTS_TOTAL; ++i) {                                                              // | || [B.3.2] TCR_ELP ||
+    const omnicode_reg_spec_t *e = &t->entries[i];                                                                   // | || [B.3.2] TCR_E   ||
+    const uint8_t idx_b = (uint8_t)e->index;                                                                         // | || [B.3.2] TCR_IX  ||
+    crc = omni_crc32c_update(crc, &idx_b, (size_t)1U);                                                               // | || [B.3.2] TCR_E1  ||
+    crc = omni_crc32c_update(crc, e->tribble, (size_t)OMNI_REG_TRIBBLE_LEN);                                         // | || [B.3.2] TCR_E2  ||
+    crc = omni_crc32c_update(crc, &e->plane, (size_t)1U);                                                            // | || [B.3.2] TCR_E3  ||
+    omni_store_le16_unaligned(le2, (uint16_t)e->storage_offset_bytes);                                               // | || [B.3.2] TCR_E4A ||
+    crc = omni_crc32c_update(crc, le2, sizeof(le2));                                                                 // | || [B.3.2] TCR_E4B ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->code, e->code_len, cmx);                                              // | || [B.3.2] TCR_S1  ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->name, e->name_len, lmx);                                              // | || [B.3.2] TCR_S2  ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->alias, e->alias_len, lmx);                                            // | || [B.3.2] TCR_S3  ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->group, e->group_len, lmx);                                            // | || [B.3.2] TCR_S4  ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->x86_64, e->x86_64_len, lmx);                                          // | || [B.3.2] TCR_S5  ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->arm64, e->arm64_len, lmx);                                            // | || [B.3.2] TCR_S6  ||
+    crc = omni_reg_table_feed_str_crc_(crc, e->riscv64, e->riscv64_len, lmx);                                        // | || [B.3.2] TCR_S7  ||
+  }                                                                                                                  // | || [B.3.2] TCR_EEL ||
+  return crc;                                                                                                      // ==| || [B.3.2] TCR_RET ||
+}                                                                                                                    // | || [B.3.2] END_TCR ||
 /** @brief Evaluate non-mutating Leaf 2 RegisterTable protocol status for caller or default cfg. */                  // | || [B.3.2] DOC_PST ||
 OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_protocol_status(                          // | || [B.3.2] FN_PST1 ||
     const omnicode_reg_table_cfg_t *probe_cfg                                                                        // | || [B.3.2] FN_PST2 ||
@@ -1159,6 +1261,7 @@ OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_sec1_
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.1.1] S1_UP1  ||
       && ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                               // | || [A.1.1] S1_UP2  ||
       && ((uint32_t)OMNI_TRIT_SEALED != 0U)                                                                          // | || [A.1.1] S1_UP3  ||
+      && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                                                                     // | || [A.1.1] S1_UP3B ||
       && ((uint32_t)OMNI_REGISTERS_TYPES_SEALED == OMNI_U_CONST(1))                                                  // | || [A.1.1] S1_UP4  ||
       && ((uint32_t)OMNI_REGISTERS_BANK_SEALED == OMNI_U_CONST(1))                                                   // | || [A.1.1] S1_UP5  ||
       && ((uint32_t)OMNI_REG_BANK_BATON_MASK == (uint32_t)OMNI_REG_TABLE_UPSTREAM_BANK_MASK);                        // | || [A.1.1] S1_UP6  ||
@@ -1167,12 +1270,13 @@ OMNI_NODISCARD static inline enum omnicode_reg_table_status omni_reg_table_sec1_
       && (sizeof(omnicode_reg_table_t) == (size_t)OMNI_REG_TABLE_BYTES)                                              // | || [A.1.1] S1_PD3  ||
       && (sizeof(omnicode_reg_table_cfg_t) == (size_t)OMNI_REG_TABLE_CFG_BYTES)                                      // | || [A.1.1] S1_PD4  ||
       && (sizeof(omnicode_reg_table_flight_card_t) == (size_t)OMNI_REG_TABLE_FLIGHT_CARD_BYTES);                     // | || [A.1.1] S1_PD5  ||
-  const bool def_ok = (omni_reg_table_validate_cfg(&def_c) >= OMNI_REG_TABLE_STATUS_AWAIT);                          // | || [A.1.1] S1_DOK  ||
-  OMNI_TRIPWIRE_GATE(up_ok && pod_ok && def_ok, OMNI_REG_TABLE_STATUS_HALT);                                         // | || [A.1.1] S1_TRP  ||
+  const enum omnicode_reg_table_status v_st = omni_reg_table_validate_cfg(&def_c);                                   // | || [A.1.1] S1_DOK  ||
+  OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.1] S1_TR1  ||
+      up_ok && pod_ok && (v_st >= OMNI_REG_TABLE_STATUS_AWAIT), OMNI_REG_TABLE_STATUS_HALT);                         // | || [A.1.1] S1_TRP  ||
   if (!allow_injected_proceed && (OMNI_REG_TABLE_CFG_INJECTED > 0)) {                                                // | || [A.1.1] S1_INJ  ||
     return OMNI_REG_TABLE_STATUS_AWAIT;                                                                              // | || [A.1.1] S1_AWT  ||
   }                                                                                                                  // | || [A.1.1] S1_EIN  ||
-  return OMNI_REG_TABLE_STATUS_PROCEED;                                                                            // ==| || [A.1.1] S1_RET  ||
+  return v_st;                                                                                                     // ==| || [A.1.1] S1_RET  ||
 }                                                                                                                    // | || [A.1.1] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion, 3^3 Bijection & OOB Guard) | Z=0 NEVER_FAIL ]------+ || [A.2] VALIDATE  ||
@@ -1236,11 +1340,17 @@ omni_reg_table_sec2_never_fail(void) OMNI_NOEXCEPT {                            
       && !omni_reg_tables_equal(&a, &b)                                                                              // | || [A.2.1] T_NEQ   ||
       && !omni_reg_tables_equal(&a, (const omnicode_reg_table_t *)OMNI_NULL);                                        // | || [A.2.1] T_ENL   ||
   omni_reg_table_canonical(&b);                                                                                      // | || [A.2.1] T_CAN2  ||
-  tbl_ok = tbl_ok && omni_reg_tables_equal(&a, &b);                                                                  // | || [A.2.1] T_EQAB  ||
+  tbl_ok = tbl_ok && omni_reg_tables_equal(&a, &b)                                                                   // | || [A.2.1] T_EQAB  ||
+      && (omni_reg_table_fnv1a64(&a) == OMNI_REG_TABLE_CANONICAL_FNV1A64)                                            // | || [A.2.1] T_FNV   ||
+      && (omni_reg_table_crc32c(&a) == OMNI_REG_TABLE_CANONICAL_CRC32C)                                              // | || [A.2.1] T_CRC   ||
+      && (omni_reg_table_fnv1a64((const omnicode_reg_table_t *)OMNI_NULL) == (uint64_t)0U)                           // | || [A.2.1] T_FNVL  ||
+      && (omni_reg_table_crc32c((const omnicode_reg_table_t *)OMNI_NULL) == (uint32_t)0U);                           // | || [A.2.1] T_CRCL  ||
   b.entries[OMNI_REG_TABLE_PROBE_SLOT_NEG1].tribble[0] = '+';                                                        // | || [A.2.1] A_BRK0  ||
   b.entries[OMNI_REG_TABLE_PROBE_SLOT_NEG1].tribble[1] = '+';                                                        // | || [A.2.1] A_BRK1  ||
   b.entries[OMNI_REG_TABLE_PROBE_SLOT_NEG1].tribble[2] = '+';                                                        // | || [A.2.1] A_BRK2  ||
-  adv_ok = !omni_reg_table_is_valid(&b) && !omni_reg_tables_equal(&a, &b);                                           // | || [A.2.1] A_BRKC  ||
+  adv_ok = !omni_reg_table_is_valid(&b) && !omni_reg_tables_equal(&a, &b)                                            // | || [A.2.1] A_BRKC  ||
+      && (omni_reg_table_fnv1a64(&b) != OMNI_REG_TABLE_CANONICAL_FNV1A64)                                            // | || [A.2.1] A_FNVD  ||
+      && (omni_reg_table_crc32c(&b) != OMNI_REG_TABLE_CANONICAL_CRC32C);                                             // | || [A.2.1] A_CRCD  ||
   omni_reg_table_canonical(&b);                                                                                      // | || [A.2.1] A_RST1  ||
   b.entries[1].tribble[0] = '0';                                                                                     // | || [A.2.1] A_D0P0  ||
   b.entries[1].tribble[1] = '0';                                                                                     // | || [A.2.1] A_D0P1  ||
@@ -1268,7 +1378,7 @@ omni_reg_table_sec2_never_fail(void) OMNI_NOEXCEPT {                            
 }                                                                                                                    // | || [A.2.1] END_S2  ||
 /** @brief Preserved Leaf 2 RegisterTable self-audit uniting Sec 1 pins & Sec 2 tamper checks. */                    // | || [A.2.1] DOC_SA  ||
 OMNI_NODISCARD static inline bool omni_reg_table_self_audit(void) OMNI_NOEXCEPT {                                    // | || [A.2.1] FN_SA   ||
-  return (omni_reg_table_sec1_always_pass(true) == OMNI_REG_TABLE_STATUS_PROCEED)                                    // | || [A.2.1] SA_1    ||
+  return (omni_reg_table_sec1_always_pass(true) >= OMNI_REG_TABLE_STATUS_AWAIT)                                      // | || [A.2.1] SA_1    ||
       && (omni_reg_table_sec2_never_fail() == OMNI_REG_TABLE_STATUS_PROCEED);                                      // ==| || [A.2.1] SA_2    ||
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -1444,6 +1554,7 @@ OMNI_NODISCARD static inline bool omni_reg_table_upstreams_ready_(void) OMNI_NOE
   return ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                                       // | || [A.5.1] UPR_1   ||
       && ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                               // | || [A.5.1] UPR_2   ||
       && ((uint32_t)OMNI_TRIT_SEALED != 0U)                                                                          // | || [A.5.1] UPR_3   ||
+      && ((uint32_t)OMNI_INTEGRITY_SEALED != 0U)                                                                     // | || [A.5.1] UPR_3B  ||
       && ((uint32_t)OMNI_REGISTERS_TYPES_SEALED == OMNI_U_CONST(1))                                                  // | || [A.5.1] UPR_4   ||
       && ((uint32_t)OMNI_REGISTERS_BANK_SEALED == OMNI_U_CONST(1))                                                   // | || [A.5.1] UPR_5   ||
       && ((uint32_t)OMNI_REG_BANK_BATON_MASK == (uint32_t)OMNI_REG_TABLE_UPSTREAM_BANK_MASK)                         // | || [A.5.1] UPR_6   ||

@@ -1535,15 +1535,14 @@ omni_reg_types_macro_from_ground(enum omnicode_reg_types_status s_ground) OMNI_N
   }                                                                                                                  // | || [A.5.1] MFG_EIF ||
   return omni_reg_types_si_to_cpi(s_ground);                                                                       // ==| || [A.5.1] MFG_RET ||
 }                                                                                                                    // | || [A.5.1] END_MFG ||
-/** @brief Internal live frontier gate covering Floor 0 (0xFF), codes (0x01) & trit (0x0F). */                       // | || [A.5.1] DOC_UPR ||
+/** @brief Internal O(1) cross-ladder baton gate covering Floor 0 (0xFF), codes & trit (0x0F). */                    // | || [A.5.1] DOC_UPR ||
 OMNI_NODISCARD static inline bool omni_reg_types_upstreams_ready_(void) OMNI_NOEXCEPT {                              // | || [A.5.1] FN_UPR  ||
   return ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                                       // | || [A.5.1] UPR_1   ||
       && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_REG_TYPES_UPSTREAM_PRELUDE_MASK)                      // | || [A.5.1] UPR_2   ||
       && ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                               // | || [A.5.1] UPR_3   ||
       && ((uint32_t)OMNI_CODES_BATON_BIT == (uint32_t)OMNI_REG_TYPES_UPSTREAM_CODES_BIT)                             // | || [A.5.1] UPR_4   ||
       && ((uint32_t)OMNI_TRIT_SEALED != 0U)                                                                          // | || [A.5.1] UPR_6   ||
-      && ((uint32_t)OMNI_TRIT_ACTIVE_MASK == (uint32_t)OMNI_REG_TYPES_UPSTREAM_TRIT_MASK)                            // | || [A.5.1] UPR_7   ||
-      && omni_trit_is_ready();                                                                                     // ==| || [A.5.1] UPR_8   ||
+      && ((uint32_t)OMNI_TRIT_ACTIVE_MASK == (uint32_t)OMNI_REG_TYPES_UPSTREAM_TRIT_MASK);                         // ==| || [A.5.1] UPR_7   ||
 }                                                                                                                    // | || [A.5.1] END_UPR ||
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & prelude/codes/trit upstreams. */                      // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_reg_types_cpi_signal                                                      // | || [A.5.1] RET_MAC ||

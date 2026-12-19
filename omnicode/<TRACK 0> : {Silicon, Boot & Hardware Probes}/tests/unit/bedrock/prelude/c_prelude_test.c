@@ -228,6 +228,11 @@ enum {                                                                          
 #define OMNI_CPRE_MUL_FAC ((uint64_t)OMNI_U_CONST(70000))                                                            // | || [O.3] MUL_70K   ||
 #define OMNI_CPRE_ATO_SEED ((uint32_t)OMNI_U_CONST(10))                                                              // | || [O.3] ATO_10    ||
 #define OMNI_CPRE_ATO_ADD ((uint32_t)OMNI_U_CONST(5))                                                                // | || [O.3] ATO_5     ||
+#define OMNI_CPRE_HEX_A5 ((uint8_t)OMNI_U_CONST(0xA5))                                                               // | || [O.3] HEX_A5    ||
+#define OMNI_CPRE_HEX_NIB_A ((uint8_t)OMNI_U_CONST(10))                                                              // | || [O.3] HEX_10    ||
+#define OMNI_CPRE_HEX_NIB_F ((uint8_t)OMNI_U_CONST(15))                                                              // | || [O.3] HEX_15    ||
+#define OMNI_CPRE_HEX_NIB_9 ((uint8_t)OMNI_U_CONST(9))                                                               // | || [O.3] HEX_9     ||
+#define OMNI_CPRE_HEX_PAIR_LEN ((size_t)OMNI_U_CONST(2))                                                             // | || [O.3] HEX_LEN2  ||
 #define OMNI_CPRE_ATO_OR ((uint32_t)OMNI_U_CONST(0x20))                                                              // | || [O.3] ATO_OR    ||
 #define OMNI_CPRE_ATO_AND ((uint32_t)OMNI_U_CONST(0x0F))                                                             // | || [O.3] ATO_AND   ||
 #define OMNI_CPRE_ATO_FIN ((uint32_t)OMNI_U_CONST(99))                                                               // | || [O.3] ATO_99    ||
@@ -238,6 +243,27 @@ enum {                                                                          
 #define OMNI_CPRE_MV_OFF ((size_t)OMNI_U_CONST(2))                                                                   // | || [O.3] MV_OFF2   ||
 #define OMNI_CPRE_OVER_BULK ((size_t)OMNI_BYTES_BULK_MAX_BYTES + (size_t)1U)                                         // | || [O.3] OVR_BLK   ||
 #define OMNI_CPRE_BAD_SRC 99                                                                                         // | || [O.3] BAD_SRC   ||
+#define OMNI_CPRE_WB3_DB_CAP ((size_t)OMNI_U_CONST(24))                                                              // | || [O.3] WB3_DBC   ||
+#define OMNI_CPRE_WB3_EUC_DEN ((int64_t)7)                                                                           // | || [O.3] WB3_ED7   ||
+#define OMNI_CPRE_WB3_EUC_REM ((int64_t)6)                                                                           // | || [O.3] WB3_ER6   ||
+#define OMNI_CPRE_WB3_CLM_V ((uint64_t)OMNI_U_CONST(99))                                                             // | || [O.3] WB3_CV    ||
+#define OMNI_CPRE_WB3_CLM_LO ((uint64_t)OMNI_U_CONST(10))                                                            // | || [O.3] WB3_CLO   ||
+#define OMNI_CPRE_WB3_CLM_HI ((uint64_t)OMNI_U_CONST(50))                                                            // | || [O.3] WB3_CHI   ||
+#define OMNI_CPRE_WB3_SAT_ADD ((uint16_t)OMNI_U_CONST(9))                                                            // | || [O.3] WB3_S16   ||
+#define OMNI_CPRE_WB3_NP_IN ((size_t)OMNI_U_CONST(33))                                                               // | || [O.3] WB3_NPI   ||
+#define OMNI_CPRE_WB3_NP_OUT ((size_t)OMNI_U_CONST(64))                                                              // | || [O.3] WB3_NPO   ||
+#define OMNI_CPRE_WB3_DEC_W ((size_t)OMNI_U_CONST(4))                                                                // | || [O.3] WB3_DW4   ||
+#define OMNI_CPRE_WB3_DEC_YR ((uint32_t)OMNI_U_CONST(2026))                                                          // | || [O.3] WB3_YR    ||
+#define OMNI_CPRE_EXP_ALN_4K OMNI_U_CONST(4096)                                                                      // | || [O.3] ALN_4K    ||
+#define OMNI_CPRE_EXP_SPN_64K OMNI_U_CONST(65536)                                                                    // | || [O.3] SPN_64K   ||
+#define OMNI_CPRE_HX_RAW_LEN ((size_t)OMNI_U_CONST(3))                                                               // | || [O.3] HXR_3     ||
+#define OMNI_CPRE_HX_STR_LEN ((size_t)OMNI_U_CONST(6))                                                               // | || [O.3] HXS_6     ||
+#define OMNI_CPRE_HX_ODD_LEN ((size_t)OMNI_U_CONST(5))                                                               // | || [O.3] HXO_5     ||
+#define OMNI_CPRE_HX_B0 ((uint8_t)OMNI_U_CONST(0x0F))                                                                // | || [O.3] HXB_0F    ||
+#define OMNI_CPRE_HX_B1 ((uint8_t)OMNI_U_CONST(0xA5))                                                                // | || [O.3] HXB_A5    ||
+#define OMNI_CPRE_HX_B2 ((uint8_t)OMNI_U_CONST(0x90))                                                                // | || [O.3] HXB_90    ||
+#define OMNI_CPRE_PFX_LEN ((size_t)OMNI_U_CONST(3))                                                                  // | || [O.3] PFX_3     ||
+#define OMNI_CPRE_SFX_LEN ((size_t)OMNI_U_CONST(4))                                                                  // | || [O.3] SFX_4     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 256-mask coherence sweep (15 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).  | || [O.4] DOC_WHAT  ||
@@ -457,9 +483,73 @@ static int omni_cpre_section2_bytes_and_attrs(void) OMNI_NOEXCEPT {             
       return 1;                                                                                                      // | || [B.2] S2_F5B    ||
     }                                                                                                                // | || [B.2] S2_ESP    ||
     omni_zero_bytes(sp_buf, sizeof(sp_buf));                                                                         // | || [B.2] S2_ZBY    ||
-    if ((sp_buf[0] != '\0') || (sp_buf[OMNI_CPRE_BUF_LAST] != '\0')) {                                               // | || [B.2] S2_ZCK    ||
+    if ((sp_buf[0] != '\0') || (sp_buf[OMNI_CPRE_BUF_LAST] != '\0')                                                  // | || [B.2] S2_ZCK    ||
+        || !omni_ct_is_zero(sp_buf, sizeof(sp_buf)) || omni_ct_is_zero(other, sizeof(other))                         // | || [B.2] S2_CTZ1   ||
+        || !omni_ct_is_zero((const void *)OMNI_NULL, 0U)                                                             // | || [B.2] S2_CTZ2   ||
+        || omni_ct_is_zero((const void *)OMNI_NULL, 1U)) {                                                           // | || [B.2] S2_CTZ3   ||
       return 1;                                                                                                      // | || [B.2] S2_F5C    ||
     }                                                                                                                // | || [B.2] S2_EZB    ||
+    {                                                                                                                // | || [B.2] S2_HX_O   ||
+      uint8_t h_nib = 0U;                                                                                            // | || [B.2] S2_HNIB   ||
+      char h_out[OMNI_CPRE_HEX_PAIR_LEN];                                                                            // | || [B.2] S2_HOUT   ||
+      const uint8_t h_raw[OMNI_CPRE_HX_RAW_LEN] = {                                                                  // | || [B.2] S2_HRAW1  ||
+          OMNI_CPRE_HX_B0, OMNI_CPRE_HX_B1, OMNI_CPRE_HX_B2};                                                        // | || [B.2] S2_HRAW2  ||
+      char h_enc[OMNI_CPRE_HX_STR_LEN];                                                                              // | || [B.2] S2_HENC   ||
+      uint8_t h_dec[OMNI_CPRE_HX_RAW_LEN];                                                                           // | || [B.2] S2_HDEC   ||
+      h_dec[0] = OMNI_CPRE_FLIP_BYTE;                                                                                // | || [B.2] S2_HCNY   ||
+      if ((OMNI_ATTRS_ALIGN_ABS_MAX != OMNI_CPRE_EXP_ALN_4K)                                                         // | || [B.2] S2_A4K    ||
+          || (OMNI_BYTES_SPAN_ABS_MAX != OMNI_CPRE_EXP_SPN_64K)                                                      // | || [B.2] S2_S64K   ||
+          || !omni_hex_decode_nibble((uint8_t)'a', &h_nib) || (h_nib != OMNI_CPRE_HEX_NIB_A)                         // | || [B.2] S2_HD1    ||
+          || !omni_hex_decode_nibble((uint8_t)'F', &h_nib) || (h_nib != OMNI_CPRE_HEX_NIB_F)                         // | || [B.2] S2_HD2    ||
+          || omni_hex_decode_nibble((uint8_t)'g', &h_nib) || (h_nib != OMNI_CPRE_HEX_NIB_F)                          // | || [B.2] S2_HD3    ||
+          || !omni_hex_decode_lower_nibble((uint8_t)'9', &h_nib) || (h_nib != OMNI_CPRE_HEX_NIB_9)                   // | || [B.2] S2_HL1    ||
+          || omni_hex_decode_lower_nibble((uint8_t)'A', &h_nib) || (h_nib != OMNI_CPRE_HEX_NIB_9)                    // | || [B.2] S2_HL2    ||
+          || omni_hex_decode_lower_nibble((uint8_t)'0', (uint8_t *)OMNI_NULL)                                        // | || [B.2] S2_HLN    ||
+          || !omni_hex_encode_byte_lower(OMNI_CPRE_HEX_A5, h_out)                                                    // | || [B.2] S2_HE1    ||
+          || (h_out[0] != 'a') || (h_out[1] != '5')                                                                  // | || [B.2] S2_HE2    ||
+          || omni_hex_encode_byte_lower(OMNI_CPRE_HEX_A5, (char *)OMNI_NULL)                                         // | || [B.2] S2_HEN    ||
+          || (omni_span_bytes_cmp("abc", OMNI_CPRE_PFX_LEN, "abd", OMNI_CPRE_PFX_LEN) != -1)                         // | || [B.2] S2_SC1    ||
+          || (omni_span_bytes_cmp("abd", OMNI_CPRE_PFX_LEN, "abc", OMNI_CPRE_PFX_LEN) != 1)                          // | || [B.2] S2_SC2    ||
+          || (omni_span_bytes_cmp("abc", OMNI_CPRE_PFX_LEN, "abc", OMNI_CPRE_PFX_LEN) != 0)                          // | || [B.2] S2_SC3    ||
+          || (omni_span_bytes_cmp("ab", OMNI_CPRE_HEX_PAIR_LEN, "abc", OMNI_CPRE_PFX_LEN) != -1)                     // | || [B.2] S2_SC4    ||
+          || (omni_span_bytes_cmp(OMNI_NULL, 0U, OMNI_NULL, 0U) != 0)                                                // | || [B.2] S2_SC5    ||
+          || !omni_span_starts_with("BEDROCK", (size_t)OMNI_CPRE_BEDROCK_LEN, "BED",                                 // | || [B.2] S2_SW1A   ||
+                                    OMNI_CPRE_PFX_LEN)                                                               // | || [B.2] S2_SW1B   ||
+          || omni_span_starts_with("BEDROCK", (size_t)OMNI_CPRE_BEDROCK_LEN, "ROCK",                                 // | || [B.2] S2_SW2A   ||
+                                   OMNI_CPRE_SFX_LEN)                                                                // | || [B.2] S2_SW2B   ||
+          || !omni_span_ends_with("BEDROCK", (size_t)OMNI_CPRE_BEDROCK_LEN, "ROCK",                                  // | || [B.2] S2_EW1A   ||
+                                  OMNI_CPRE_SFX_LEN)                                                                 // | || [B.2] S2_EW1B   ||
+          || omni_span_ends_with("BEDROCK", (size_t)OMNI_CPRE_BEDROCK_LEN, "BED",                                    // | || [B.2] S2_EW2A   ||
+                                 OMNI_CPRE_PFX_LEN)                                                                  // | || [B.2] S2_EW2B   ||
+          || omni_span_starts_with("BED", OMNI_CPRE_PFX_LEN, "BEDROCK",                                              // | || [B.2] S2_SW3A   ||
+                                   (size_t)OMNI_CPRE_BEDROCK_LEN)                                                    // | || [B.2] S2_SW3B   ||
+          || (omni_hex_encode_bytes_lower(h_raw, OMNI_CPRE_HX_RAW_LEN, h_enc,                                        // | || [B.2] S2_HEB1A  ||
+                                          OMNI_CPRE_HX_STR_LEN) != OMNI_BYTES_PROCEED)                               // | || [B.2] S2_HEB1B  ||
+          || !omni_span_bytes_eq(h_enc, "0fa590", OMNI_CPRE_HX_STR_LEN)                                              // | || [B.2] S2_HEB2   ||
+          || (omni_hex_encode_bytes_lower(h_raw, OMNI_CPRE_HX_RAW_LEN, h_enc,                                        // | || [B.2] S2_HEB3A  ||
+                                          OMNI_CPRE_HX_ODD_LEN) != OMNI_BYTES_ROLLBACK)                              // | || [B.2] S2_HEB3B  ||
+          || (omni_hex_encode_bytes_lower((const uint8_t *)OMNI_NULL, OMNI_CPRE_HX_RAW_LEN,                          // | || [B.2] S2_HEB4A  ||
+                                          h_enc, OMNI_CPRE_HX_STR_LEN) != OMNI_BYTES_HALT)                           // | || [B.2] S2_HEB4B  ||
+          || (omni_hex_decode_bytes_lower("0fa5ZZ", OMNI_CPRE_HX_STR_LEN, h_dec,                                     // | || [B.2] S2_HDB1A  ||
+                                          OMNI_CPRE_HX_RAW_LEN) != OMNI_BYTES_ROLLBACK)                              // | || [B.2] S2_HDB1B  ||
+          || (h_dec[0] != OMNI_CPRE_FLIP_BYTE)                                                                       // | || [B.2] S2_HDB2   ||
+          || (omni_hex_decode_bytes_lower("0FA590", OMNI_CPRE_HX_STR_LEN, h_dec,                                     // | || [B.2] S2_HDB3A  ||
+                                          OMNI_CPRE_HX_RAW_LEN) != OMNI_BYTES_ROLLBACK)                              // | || [B.2] S2_HDB3B  ||
+          || (h_dec[0] != OMNI_CPRE_FLIP_BYTE)                                                                       // | || [B.2] S2_HDB4   ||
+          || (omni_hex_decode_bytes_lower("0fa59", OMNI_CPRE_HX_ODD_LEN, h_dec,                                      // | || [B.2] S2_HDB5A  ||
+                                          OMNI_CPRE_HX_RAW_LEN) != OMNI_BYTES_ROLLBACK)                              // | || [B.2] S2_HDB5B  ||
+          || (omni_hex_decode_bytes_lower((const char *)OMNI_NULL, OMNI_CPRE_HX_STR_LEN,                             // | || [B.2] S2_HDB6A  ||
+                                          h_dec, OMNI_CPRE_HX_RAW_LEN) != OMNI_BYTES_HALT)                           // | || [B.2] S2_HDB6B  ||
+          || (omni_hex_decode_bytes_lower("0fa590", OMNI_CPRE_HX_STR_LEN, h_dec,                                     // | || [B.2] S2_HDB7A  ||
+                                          OMNI_CPRE_HX_RAW_LEN) != OMNI_BYTES_PROCEED)                               // | || [B.2] S2_HDB7B  ||
+          || !omni_span_bytes_eq(h_dec, h_raw, OMNI_CPRE_HX_RAW_LEN)                                                 // | || [B.2] S2_HDB8   ||
+          || (omni_hex_encode_bytes_lower((const uint8_t *)OMNI_NULL, 0U,                                            // | || [B.2] S2_HEZ1   ||
+                                          (char *)OMNI_NULL, 0U) != OMNI_BYTES_PROCEED)                              // | || [B.2] S2_HEZ2   ||
+          || (omni_hex_decode_bytes_lower((const char *)OMNI_NULL, 0U,                                               // | || [B.2] S2_HDZ1   ||
+                                          (uint8_t *)OMNI_NULL, 0U) != OMNI_BYTES_PROCEED)) {                        // | || [B.2] S2_HDZ2   ||
+        return 1;                                                                                                    // | || [B.2] S2_FHX    ||
+      }                                                                                                              // | || [B.2] S2_EHX    ||
+    }                                                                                                                // | || [B.2] S2_HX_C   ||
     {                                                                                                                // | || [B.2] S2_FRZ_O  ||
       uint8_t fz_dst[OMNI_CPRE_BUF_LEN];                                                                             // | || [B.2] S2_FZDST  ||
       omnicode_bytes_cfg_t void_bcfg = OMNI_BYTES_DEFAULT_CFG;                                                       // | || [B.2] S2_VBCFG  ||
@@ -964,6 +1054,53 @@ static int omni_cpre_section4_wave_a0_primitives(void) OMNI_NOEXCEPT {          
       || (tlo != OMNI_CPRE_WS_LO) || (thi != OMNI_CPRE_WS_HI)) {                                                     // | || [B.3] WA0_TWV   ||
     return 1;                                                                                                        // | || [B.3] WA0_F4    ||
   }                                                                                                                  // | || [B.3] WA0_E4    ||
+  {                                                                                                                  // | || [B.3] WB3_OPN   ||
+    uint64_t wh = 0U;                                                                                                // | || [B.3] WB3_WH    ||
+    uint64_t wl = 0U;                                                                                                // | || [B.3] WB3_WL    ||
+    uint64_t qv = 0U;                                                                                                // | || [B.3] WB3_QV    ||
+    uint64_t rv = 0U;                                                                                                // | || [B.3] WB3_RV    ||
+    int64_t io = 0;                                                                                                  // | || [B.3] WB3_IO    ||
+    int64_t eq = 0;                                                                                                  // | || [B.3] WB3_EQ    ||
+    int64_t er = 0;                                                                                                  // | || [B.3] WB3_ER    ||
+    int cv = 0;                                                                                                      // | || [B.3] WB3_CV    ||
+    char db[OMNI_CPRE_WB3_DB_CAP];                                                                                   // | || [B.3] WB3_DB    ||
+    uint32_t dv = 0U;                                                                                                // | || [B.3] WB3_DV    ||
+    size_t dl = 0U;                                                                                                  // | || [B.3] WB3_DL    ||
+    omni_atomic_store_rlx_u32(&a32, OMNI_CPRE_ATO_SEED);                                                             // | || [B.3] WB3_SR3   ||
+    omni_atomic_store_rlx_u64(&a64, vec64);                                                                          // | || [B.3] WB3_SR6   ||
+    if ((omni_atomic_load_rlx_u32(&a32) != OMNI_CPRE_ATO_SEED)                                                       // | || [B.3] WB3_LR3   ||
+        || (omni_atomic_exchange_acq_rel_u32(&a32, 0U) != OMNI_CPRE_ATO_SEED)                                        // | || [B.3] WB3_EX3   ||
+        || (omni_atomic_load_rlx_u32(&a32) != 0U)                                                                    // | || [B.3] WB3_EZ3   ||
+        || (omni_atomic_load_rlx_u64(&a64) != vec64)                                                                 // | || [B.3] WB3_LR6   ||
+        || (omni_atomic_exchange_acq_rel_u64(&a64, 0U) != vec64)                                                     // | || [B.3] WB3_EX6   ||
+        || (omni_atomic_load_rlx_u64(&a64) != 0U)                                                                    // | || [B.3] WB3_EZ6   ||
+        || (omni_mul_u64_wide(OMNI_B_F64_, OMNI_B_F64_, &wh, &wl) != OMNI_BITS_PROCEED)                              // | || [B.3] WB3_MW    ||
+        || (wh != (OMNI_B_F64_ - 1U)) || (wl != 1U)                                                                  // | || [B.3] WB3_MWV   ||
+        || (omni_div_u128_by_u64(wh, wl, OMNI_B_F64_, &qv, &rv) != OMNI_BITS_PROCEED)                                // | || [B.3] WB3_DV    ||
+        || (qv != OMNI_B_F64_) || (rv != 0U)                                                                         // | || [B.3] WB3_DVV   ||
+        || (omni_add_i64_checked(OMNI_B_I64_MAX_, 1, &io) != OMNI_BITS_ROLLBACK)                                     // | || [B.3] WB3_AIX   ||
+        || (omni_sub_i64_checked(OMNI_B_I64_MIN_, 1, &io) != OMNI_BITS_ROLLBACK)                                     // | || [B.3] WB3_SIN   ||
+        || (omni_divmod_floor_i64(-1, OMNI_CPRE_WB3_EUC_DEN, &eq, &er) != OMNI_BITS_PROCEED)                         // | || [B.3] WB3_EUC   ||
+        || (eq != -1) || (er != OMNI_CPRE_WB3_EUC_REM)                                                               // | || [B.3] WB3_EUV   ||
+        || (omni_clamp_u64(OMNI_CPRE_WB3_CLM_V, OMNI_CPRE_WB3_CLM_LO, OMNI_CPRE_WB3_CLM_HI)                          // | || [B.3] WB3_CLM   ||
+            != OMNI_CPRE_WB3_CLM_HI)                                                                                 // | || [B.3] WB3_CLV   ||
+        || (omni_add_u16_sat(OMNI_B_F16_, OMNI_CPRE_WB3_SAT_ADD) != OMNI_B_F16_)                                     // | || [B.3] WB3_S16   ||
+        || (omni_log2_floor_u64(OMNI_B_MSB64_) != OMNI_BITS_SH_MASK63)                                               // | || [B.3] WB3_LG2   ||
+        || (omni_next_pow2_size(OMNI_CPRE_WB3_NP_IN, &s_out) != OMNI_BITS_PROCEED)                                   // | || [B.3] WB3_NP2   ||
+        || (s_out != OMNI_CPRE_WB3_NP_OUT)                                                                           // | || [B.3] WB3_NPV   ||
+        || (omni_memset_bytes(mv, OMNI_CPRE_BULK_TAG, OMNI_CPRE_MV_LEN) != OMNI_BYTES_PROCEED)                       // | || [B.3] WB3_MST   ||
+        || (mv[0] != OMNI_CPRE_BULK_TAG)                                                                             // | || [B.3] WB3_MSV   ||
+        || (omni_memcmp_bytes("OMNA", "OMNI", OMNI_CPRE_MV_LEN, &cv) != OMNI_BYTES_PROCEED)                          // | || [B.3] WB3_MCM   ||
+        || (cv != -1)                                                                                                // | || [B.3] WB3_MCV   ||
+        || !omni_is_ascii_digit('7')                                                                                 // | || [B.3] WB3_DIG   ||
+        || !omni_dec_write_fixed_u32(db, OMNI_CPRE_WB3_DEC_W, OMNI_CPRE_WB3_DEC_YR)                                  // | || [B.3] WB3_DWF   ||
+        || !omni_dec_parse_fixed_u32(db, OMNI_CPRE_WB3_DEC_W, &dv)                                                   // | || [B.3] WB3_DPF   ||
+        || (dv != OMNI_CPRE_WB3_DEC_YR)                                                                              // | || [B.3] WB3_DPV   ||
+        || !omni_dec_write_u64(db, sizeof(db), OMNI_B_F64_, &dl)                                                     // | || [B.3] WB3_DW6   ||
+        || (dl != OMNI_BYTES_DEC_U64_MAX_DIGITS)) {                                                                  // | || [B.3] WB3_DWV   ||
+      return 1;                                                                                                      // | || [B.3] WB3_F5    ||
+    }                                                                                                                // | || [B.3] WB3_E5    ||
+  }                                                                                                                  // | || [B.3] WB3_CLS   ||
   return 0;                                                                                                          // | || [B.3] WA0_OK    ||
 }                                                                                                                    // | || [B.3] END_WA0   ||
 /** @brief Orchestrates all 4 standalone Floor 0 exercise suites returning 0 pass or 1..5 fail. */                   // | || [B.3] DOC_RUN4  ||

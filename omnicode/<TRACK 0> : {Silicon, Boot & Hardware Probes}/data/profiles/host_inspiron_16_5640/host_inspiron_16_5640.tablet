@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-05                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -111,7 +111,7 @@
 || | cacheline_bytes : 64 | isa_features : [avx2, aes, sha_ni] | avx512_supported : false                               | || [ISA/CACHE]     ||
 || | per_core_cache : P(48K/32K/1280K) | E(32K/64K/2048K clstr) | clflush=64B | addr=39p/48v | node=Intel-7 10nm        | || [CELLS/NODE]    ||
 || | simd_sram : simd_width=32B (AVX2) | 6T_SRAM_per_cacheline=3072 transistors | slab=4x144=576B (9 cachelines)        | || [SIMD/SRAM]     ||
-|| | cap48_ref : 0x00005767F3B7FFCF (no AVX-512) | envelope_tier : ENV_BALANCED_IDEAL (capabilities/{types,envelope}.h) | || [CAP48/ENV]     ||
+|| | cap48_ref : 0x00005767F3B7FFCF (no AVX-512) | envelope_tier : ENV_BALANCED_IDEAL (capabilities/{types..probe}.h)   | || [CAP48/ENV]     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: SYSTEM RAM RESERVE & PRIORITY-ORDERED SWAP | Z=0 CHAMBER ]------------------------------------------------+ || [B.2] RAM/SWAP  ||
 || | ROOM 3.2: SYSTEM RAM RESERVE & PRIORITY-ORDERED SWAP                                                               | || [B.2] HEADER    ||

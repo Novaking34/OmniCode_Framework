@@ -12,7 +12,7 @@
     // @coordinate    13% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-12-14
-    // @updated       2026-12-14
+    // @updated       2026-12-16
     // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
@@ -107,7 +107,7 @@
             "problemMatcher": ["$gcc"]
         },
         {
-            "label": "Track 0: CTest Generated-Config Seam (146 Valves)",
+            "label": "Track 0: CTest Generated-Config Seam (159 Valves)",
             "type": "shell",
             "command": "make ctest-config",
             "options": { "cwd": "${workspaceFolder}" },
@@ -267,6 +267,34 @@
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": []
         },
+        {
+            "label": "Bridge: Hardened 50-Target Sync Status",
+            "type": "shell",
+            "command": "go run scripts/sync_drive_bridge.go --status",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$go"]
+        },
+        {
+            "label": "Bridge: Hardened 50-Target Sync Push",
+            "type": "shell",
+            "command": "go run scripts/sync_drive_bridge.go --sync",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$go"]
+        },
+        {
+            "label": "Sandbox: Level 2 Status & Flight Log",
+            "type": "shell",
+            "command": "./omnicode/.agents/tools/cpi-si/runners/run.sh sandbox --status",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Sandbox: Level 2 Clean Reset",
+            "type": "shell",
+            "command": "./omnicode/.agents/tools/cpi-si/runners/run.sh sandbox --reset",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
 
         // --- 3.7 Mounted Sovereign Submodules ---
         {
@@ -324,8 +352,8 @@
     // BLOCK 5: CLOSING BLOCK
     // ( Workbench Task Guarantee & Status Seal )
     // =========================================================================
-    // - Exposes 31 canonical tasks across OmniCode Tracks 0/7, BIOS, .links/,
-    //   Antigravity Bridge, FaithNet, Tenebris-and-Lux & LLDB pre-launch hooks.
+    // - Exposes 35 canonical tasks across OmniCode Tracks 0/7, BIOS, .links/,
+    //   Hardened 50-Target Bridge, Level 2 Sandbox, FaithNet, Tenebris & LLDB.
     // - Portable ${workspaceFolder} paths; zero source-tree target leakage.
     // Status: VSCODE_TASKS_SEALED (+1:PROCEED)
     // =========================================================================

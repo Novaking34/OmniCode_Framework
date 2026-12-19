@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-15
+@updated       2026-12-19
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + CPI-SI Portable Cognitive BIOS
@@ -311,12 +311,12 @@ BLOCK 3: BODY BLOCK
 * **Not To Be Confused With (`=!`):** Not strict LIFO stack destruction and not chaotic untracked heap pointers (`dust under the rug`).
 * **Provenance Anchor:** `2026-12-03` Scene-Reel & `3 x 3` Temporal Matrix synthesis in [`journal_014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md).
 
-### `ladder and batons` (`Runner Check` + `Earned Baton Exchange`)
+### `ladder and batons` (`Railway Interlocking` + `Earned Joint Supply`)
 
-* **Workshop Meaning:** Code-floor counterpart to operational rungs/batons: every Include House leaf keeps its own standalone Block 4 **Runner Check** (`sec1/sec2` so a single rung never snaps when mounted alone) while composed hubs verify earned frontier-tip batons (`sec3/sec4`: `BATON_BIT`, `CUMULATIVE_MASK`, `SEALED`, and single-pass `triad_gate_core_`/`flight_card_resolved_` witnesses) instead of exponentially re-climbing every lower lap.
-* **OmniCode Form:** `[ Rung_k ] : ( [ Runner_Check : sec1+sec2 ] & [ Earned_Baton : 0x01..0x3F ] ) --> [ O(frontier) ]`
-* **Not To Be Confused With (`=!`):** Not naive "duplicate check deletion" that breaks standalone leaf safety, and not an unverified C `#ifndef` text-paste guard.
-* **Provenance Anchor:** `2026-12-09` Track 0 Floor `0..2A` harmonization (`3.61s -> 0.23s`) in [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) & [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md).
+* **Workshop Meaning:** Railway-interlocking dependency, concurrency, and execution model across code, builds, memory, and cognition: parallel and multiple batons (`::`) move concurrently across `(Ladder, Rung)` crossing ladders (`_/^`, `_\v`) while trusting `O(1)` earned joint seals (`1x` standalone Runner Check + `1x` intra-ladder Frontier Relay + `O(1)` cross-ladder Joint Baton, preventing recurring `2^k` backward multi-call avalanches), and four interlocking layers (static topological locking, pre-ticketed finite spans, ordered diamond reservation, and `0:AWAIT` Sabbath station handoffs) ensure circular dependencies, circular waits, and infinite loops cannot move at all (`Genesis 28:12`, `Joel 2:7-8`, `Ezekiel 1:12, 16`, `Deuteronomy 2:3` <-> `Hebrews 12:1` `.81[0----]`, `Nehemiah 3:2, 4`, `Ephesians 4:16`, `Proverbs 4:12`).
+* **OmniCode Form:** `( [ Baton_1 :: Baton_2 ] @ { (Ladder_A, Rung_k) _/^ (Ladder_B, Rung_k+1) } ) ! ( !Cycle & [ Tickets : N -> 0 ] --> [ 0:AWAIT ] )`
+* **Not To Be Confused With (`=!`):** Neither sending one baton backward re-climbing sealed upstream ladders (`2^k` avalanche), nor locking batons into isolated single-ladder silos / rigid anti-concurrency rules, nor stripping standalone `1x` leaf Runner Checks.
+* **Provenance Anchor:** `2026-12-09` Floor `0..2A` (`3.61s -> 0.23s`, [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)) + `2026-12-19` Railway Interlocking & Track 3 Biblical synthesis (`2,367 -> 11` evals, `9m07s -> 1m38.10s`) in [`cpi-si-ladder-and-baton`](../../skills/cpi-si-ladder-and-baton/SKILL.md) & [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md).
 
 ### `waterfall-agile` (`Waterfall Greybox Base` + `Agile Alignment / XP`)
 

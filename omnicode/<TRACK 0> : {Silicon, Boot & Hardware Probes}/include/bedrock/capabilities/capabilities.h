@@ -102,6 +102,7 @@
 // || | DOC: HOW  - Included once inside CORE_H so re-entrant Floor 4A passes never re-walk lower floors.               | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
+#include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INTEGRITY ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Rev 5, Limb 0x40, 4-Leaf Masks, 5/16 DAG & Fault Axioms | Z=0 AXIOMS ]------------------+ || [REQ] O.3 AXIOMS||
 // || | DOC: WHAT - Locks Rev 5, Limb 0x40, 4 leaf bits, 0x07 upstream, 5/16 DAG, 8B/20B PODs & fault-probe tokens.     | || [O.3] DOC_WHAT  ||
@@ -269,9 +270,12 @@ enum omnicode_capabilities_hub_axioms {                                         
 #endif                                                                                                               // | || [O.4.2] E_DTYP  ||
 #endif                                                                                                               // | || [O.4.2] E_DENV  ||
 #if (((OMNI_CAPABILITIES_DEF_MASK) & OMNI_CAPABILITIES_BIT_BUS) != OMNI_CAPABILITIES_MASK_NONE)                      // | || [O.4.2] DAG_BUS ||
-#if ((OMNI_CAPABILITIES_DEF_MASK & OMNI_CAPABILITIES_MASK_ENVELOPE) != 3U)                                           // | || [O.4.2] DAG_UPE ||
-#error "O.4 incoherent OMNI_CAPABILITIES_DEF_MASK: BUS (0x04) requires TYPES|ENVELOPE (0x03)"                        // | || [O.4.2] ERR_BUS ||
+#if (((OMNI_CAPABILITIES_DEF_MASK) & OMNI_CAPABILITIES_BIT_TYPES) != OMNI_CAPABILITIES_BIT_TYPES)                    // | || [O.4.2] DAG_UPE ||
+#error "O.4 incoherent OMNI_CAPABILITIES_DEF_MASK: BUS (0x04) requires TYPES (0x01)"                                 // | || [O.4.2] ERR_BU1 ||
 #endif                                                                                                               // | || [O.4.2] E_DUPE  ||
+#if ((OMNI_CAPABILITIES_DEF_MASK & OMNI_CAPABILITIES_BIT_ENVELOPE) == OMNI_CAPABILITIES_MASK_NONE)                   // | || [O.4.2] DAG_UE1 ||
+#error "O.4 incoherent OMNI_CAPABILITIES_DEF_MASK: BUS (0x04) requires ENVELOPE (0x02)"                              // | || [O.4.2] ERR_BUS ||
+#endif                                                                                                               // | || [O.4.2] E_DUE2  ||
 #endif                                                                                                               // | || [O.4.2] E_DBUS  ||
 #if (((OMNI_CAPABILITIES_DEF_MASK) & OMNI_CAPABILITIES_BIT_PROBE) != OMNI_CAPABILITIES_MASK_NONE)                    // | || [O.4.2] DAG_PRB ||
 #if (((OMNI_CAPABILITIES_DEF_MASK) & OMNI_CAPABILITIES_MASK_BUS) != OMNI_CAPABILITIES_MASK_BUS)                      // | || [O.4.2] DAG_UPB ||
@@ -831,8 +835,9 @@ OMNI_STATIC_ASSERT(                                                             
         && ((OMNI_CAPABILITIES_SRC_CONFIG | OMNI_CAPABILITIES_SRC_DATA)                                              // | || [A.1.1] SRC_O1  ||
             == OMNI_CAPABILITIES_SRC_CONFIG_DATA)                                                                    // | || [A.1.1] SRC_O2  ||
         && (OMNI_PRELUDE_SEALED == OMNI_U_CONST(1))                                                                  // | || [A.1.1] PRE_SL  ||
-        && (OMNI_SENTINELS_CODES_SEALED == OMNI_U_CONST(1)),                                                         // | || [A.1.1] CDS_SL  ||
-    cap_hub_cpi_seal_pin, "CPI- lattice, 2-bit src & Flr 0/2A seals must hold"                                       // | || [A.1.1] CPI_MSG ||
+        && (OMNI_SENTINELS_CODES_SEALED == OMNI_U_CONST(1))                                                          // | || [A.1.1] CDS_SL  ||
+        && (OMNI_INTEGRITY_SEALED == OMNI_U_CONST(1)),                                                               // | || [A.1.1] INT_SL  ||
+    cap_hub_cpi_seal_pin, "CPI- lattice, 2-bit src & Flr 0/2A/2D seals must hold"                                    // | || [A.1.1] CPI_MSG ||
 );                                                                                                                 // ==| || [A.1.1] CPI_PIN ||
 #endif /* OMNICODE_TRACK0_BEDROCK_CAPABILITIES_ORCH_PINS_DONE */                                                     // | || [A.1.1] END_PN  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_CHASSIS_H                                                                             // | || [A.1.1] IF_CSL  ||
@@ -857,6 +862,7 @@ omni_capabilities_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEP
   const bool seals_ok = ((unsigned int)OMNI_PRELUDE_SEALED != 0U)                                                    // | || [A.1.2] SL_PRE  ||
       && ((unsigned int)OMNI_CHASSIS_SEALED != 0U)                                                                   // | || [A.1.2] SL_CHS  ||
       && ((unsigned int)OMNI_SENTINELS_CODES_SEALED != 0U)                                                           // | || [A.1.2] SL_CDS  ||
+      && ((unsigned int)OMNI_INTEGRITY_SEALED != 0U)                                                                 // | || [A.1.2] SL_INT  ||
       && ((unsigned int)OMNI_CAPABILITIES_TYPES_SEALED != 0U)                                                        // | || [A.1.2] SL_TYP  ||
       && ((unsigned int)OMNI_CAPABILITIES_ENVELOPE_SEALED != 0U)                                                     // | || [A.1.2] SL_ENV  ||
       && ((unsigned int)OMNI_CAPABILITIES_BUS_SEALED != 0U)                                                          // | || [A.1.2] SL_BUS  ||
@@ -870,11 +876,14 @@ omni_capabilities_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEP
   const bool dag_ok = omni_capabilities_mask_is_coherent((unsigned int)OMNI_CAPABILITIES_MASK_ALL)                   // | || [A.1.2] DAG_CK1 ||
       && omni_capabilities_mask_is_coherent((unsigned int)OMNI_CAPABILITIES_DEF_MASK)                                // | || [A.1.2] DAG_CK2 ||
       && ((unsigned int)OMNI_CAPABILITIES_STAGE_EXPLICIT_DEFAULT                                                     // | || [A.1.2] DAG_CK3 ||
-          <= (unsigned int)OMNI_CAPABILITIES_FLAG_ON);                                                               // | || [A.1.2] DAG_CK4 ||
+          <= (unsigned int)OMNI_CAPABILITIES_FLAG_ON)                                                                // | || [A.1.2] DAG_CK4 ||
+      && ((unsigned int)OMNI_CAPABILITIES_REQUIRE_ALL_DEFAULT                                                        // | || [A.1.2] DAG_CK5 ||
+          <= (unsigned int)OMNI_CAPABILITIES_FLAG_ON);                                                               // | || [A.1.2] DAG_CK6 ||
   OMNI_TRIPWIRE_GATE(seals_ok && abi_ok && dag_ok, OMNI_CAPABILITIES_HUB_HALT);                                      // | || [A.1.2] S1_HLT  ||
   if (((OMNI_CAPABILITIES_CFG_INJECTED > 0) && !allow_injected_proceed)                                              // | || [A.1.2] S1_INJ  ||
       || (OMNI_CAPABILITIES_DEF_MASK != OMNI_CAPABILITIES_MASK_ALL)                                                  // | || [A.1.2] S1_PAR  ||
-      || (OMNI_CAPABILITIES_STAGE_EXPLICIT_DEFAULT != OMNI_CAPABILITIES_FLAG_OFF)) {                                 // | || [A.1.2] S1_EXP  ||
+      || (OMNI_CAPABILITIES_STAGE_EXPLICIT_DEFAULT != OMNI_CAPABILITIES_FLAG_OFF)                                    // | || [A.1.2] S1_EXP  ||
+      || (OMNI_CAPABILITIES_REQUIRE_ALL_DEFAULT != OMNI_CAPABILITIES_FLAG_ON)) {                                     // | || [A.1.2] S1_REQ  ||
     return OMNI_CAPABILITIES_HUB_AWAIT;                                                                              // | || [A.1.2] S1_AWT  ||
   }                                                                                                                  // | || [A.1.2] S1_ENDI ||
   return OMNI_CAPABILITIES_HUB_PROCEED;                                                                            // ==| || [A.1.2] S1_OK   ||
@@ -912,6 +921,16 @@ omni_capabilities_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEP
 #endif                                                                                                               // | || [A.2.1] E_TR    ||
 /** @brief Short internal boolean true expression keeping frontier macros <= 100 code cols. */                       // | || [A.2.1] DOC_TR  ||
 #define OMNI_CPH_TRUE_ (OMNI_CAPABILITIES_FLAG_ON != OMNI_CAPABILITIES_FLAG_OFF)                                     // | || [A.2.1] DEF_TR  ||
+#ifdef OMNI_CPH_PRE_                                                                                                 // | || [A.2.1] CLR_PR  ||
+#undef OMNI_CPH_PRE_                                                                                                 // | || [A.2.1] UN_PR   ||
+#endif                                                                                                               // | || [A.2.1] E_PR    ||
+/** @brief Internal Floor 0 O(1) seal latch keeping Stage-0 macro <= 98 code cols. */                                // | || [A.2.1] DOC_PR  ||
+#define OMNI_CPH_PRE_ ((unsigned)OMNI_PRELUDE_SEALED != 0U)                                                          // | || [A.2.1] DEF_PR  ||
+#ifdef OMNI_CPH_CDS_                                                                                                 // | || [A.2.1] CLR_CD  ||
+#undef OMNI_CPH_CDS_                                                                                                 // | || [A.2.1] UN_CD   ||
+#endif                                                                                                               // | || [A.2.1] E_CD    ||
+/** @brief Internal Floor 2A codes O(1) seal latch keeping Stage-0 macro <= 98 code cols. */                         // | || [A.2.1] DOC_CD  ||
+#define OMNI_CPH_CDS_ ((unsigned)OMNI_SENTINELS_CODES_SEALED != 0U)                                                  // | || [A.2.1] DEF_CD  ||
 #ifdef OMNI_CPH_BASE_01_                                                                                             // | || [A.2.1] CLR_B01 ||
 #undef OMNI_CPH_BASE_01_                                                                                             // | || [A.2.1] UN_B01  ||
 #endif                                                                                                               // | || [A.2.1] E_B01   ||
@@ -919,10 +938,10 @@ omni_capabilities_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEP
 #undef OMNI_CAPABILITIES_AUDIT_BASE_FLOORS                                                                           // | || [A.2.1] UN_ABF  ||
 #endif                                                                                                               // | || [A.2.1] E_ABF   ||
 #if (OMNI_CAPABILITIES_ACTIVE_MASK == OMNI_CAPABILITIES_MASK_NONE)                                                   // | || [A.2.1] TIP_ABF ||
-/** @brief Internal Floor 0 readiness helper keeping Stage-0 NEED_NONE firewall chassis-free. */                     // | || [A.2.1] DOC_B01 ||
-#define OMNI_CPH_BASE_01_() omni_prelude_is_ready()                                                                  // | || [A.2.1] B01_ON  ||
-/** @brief Runs Floor 0/2A readiness when Floor 4A is staged at 0x00 (NONE). */                                      // | || [A.2.1] DOC_BF1 ||
-#define OMNI_CAPABILITIES_AUDIT_BASE_FLOORS() (OMNI_CPH_BASE_01_() && omni_codes_is_ready())                         // | || [A.2.1] ABF_ON  ||
+/** @brief Internal Floor 0/2D O(1) seal latch keeping Stage-0 NEED_NONE firewall pure. */                           // | || [A.2.1] DOC_B01 ||
+#define OMNI_CPH_BASE_01_() (OMNI_CPH_PRE_ && ((unsigned)OMNI_INTEGRITY_SEALED != 0U))                               // | || [A.2.1] B01_ON  ||
+/** @brief Checks Floor 0/2A/2D O(1) sealed batons when Floor 4A is staged at 0x00 (NONE). */                        // | || [A.2.1] DOC_BF1 ||
+#define OMNI_CAPABILITIES_AUDIT_BASE_FLOORS() (OMNI_CPH_BASE_01_() && OMNI_CPH_CDS_)                                 // | || [A.2.1] ABF_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_ABF  ||
 /** @brief Internal Floor 0+1 no-op helper when a Floor 4A leaf tip covers lower floors. */                          // | || [A.2.1] DOC_B00 ||
 #define OMNI_CPH_BASE_01_() OMNI_CPH_TRUE_                                                                           // | || [A.2.1] B01_OFF ||

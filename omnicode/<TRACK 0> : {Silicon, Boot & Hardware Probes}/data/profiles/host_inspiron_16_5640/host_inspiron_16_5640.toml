@@ -26,7 +26,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-17                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -413,6 +413,10 @@ active_parity_targets = [                                                       
     "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                               # | || [A.3.1] PAIRTAB ||
     "include/bedrock/capabilities/types.h",                                                                           # | || [A.3.1] CAP_TYP ||
     "include/bedrock/capabilities/envelope.h",                                                                        # | || [A.3.1] CAP_ENV ||
+    "include/bedrock/capabilities/bus.h",                                                                             # | || [A.3.1] CAP_BUS ||
+    "include/bedrock/capabilities/probe.h",                                                                           # | || [A.3.1] CAP_PRB ||
+    "include/bedrock/capabilities/capabilities.h",                                                                    # | || [A.3.1] CAP_HUB ||
+    "include/bedrock/integrity/seal.h",                                                                               # | || [A.3.1] INTG_SL ||
 ]                                                                                                                     # | || [A.3.1] END_ACT ||
 planned_parity_targets = [                                                                                            # | || [A.3.1] PLANNED ||
     "hal/probes/cpu/",                                                                                                # | || [A.3.1] PRB_CPU ||

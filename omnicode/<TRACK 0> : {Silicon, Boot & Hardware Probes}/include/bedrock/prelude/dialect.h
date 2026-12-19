@@ -236,9 +236,12 @@ enum omnicode_prelude_dialect_axioms {                                          
 /** @brief Root bedrock config latch mirrored from Floor 0 Leaf 0 O.4.1 intake seam. */                              // | || [O.4.1] DOC_BDK ||
 #define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_DIALECT_HAS_GEN_CONFIG                                                      // | || [O.4.1] BDK_GEN ||
 #endif                                                                                                               // | || [O.4.1] END_BDK ||
-#if (OMNI_DIALECT_HAS_GEN_CONFIG > 0) || defined(OMNI_C_STD_TIER) || defined(OMNI_CXX_STD_TIER)                      // | || [O.4.1] CHK_INJ ||
-/** @brief Compile-time provenance: 1 when generated config header or -D tier override applied. */                   // | || [O.4.1] DOC_IN1 ||
+#if (OMNI_DIALECT_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                           // | || [O.4.1] CHK_INJ ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN1 ||
 #define OMNI_DIALECT_CFG_INJECTED 1                                                                                  // | || [O.4.1] INJ_ON  ||
+#elif defined(OMNI_C_STD_TIER) || defined(OMNI_CXX_STD_TIER)                                                         // | || [O.4.1] CHK_IN2 ||
+/** @brief Compile-time provenance: 1 when -D C/C++ tier override applied. */                                        // | || [O.4.1] DOC_IN2 ||
+#define OMNI_DIALECT_CFG_INJECTED 1                                                                                  // | || [O.4.1] INJ_ON2 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
 /** @brief Compile-time provenance: 0 when pure Block 2 compiler-probed fallback rungs apply. */                     // | || [O.4.1] DOC_IN0 ||
 #define OMNI_DIALECT_CFG_INJECTED 0                                                                                  // | || [O.4.1] INJ_OFF ||
@@ -623,7 +626,16 @@ omni_dialect_t4_meet(                                                           
     enum omnicode_dialect_status a,                                                                                  // | || [B.3.1] MT_A    ||
     enum omnicode_dialect_status b                                                                                   // | || [B.3.1] MT_B    ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] MT_BODY ||
-  return (a < b) ? a : b;                                                                                          // ==| || [B.3.1] MT_MIN  ||
+  if (((int)a <= (int)OMNI_DIALECT_HALT) || ((int)b <= (int)OMNI_DIALECT_HALT)) {                                    // | || [B.3.1] MT_HLT  ||
+    return OMNI_DIALECT_HALT;                                                                                        // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_DIALECT_ROLLBACK) || ((int)b == (int)OMNI_DIALECT_ROLLBACK)) {                            // | || [B.3.1] MT_RBK  ||
+    return OMNI_DIALECT_ROLLBACK;                                                                                    // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_DIALECT_AWAIT) || ((int)b == (int)OMNI_DIALECT_AWAIT)) {                                  // | || [B.3.1] MT_AWT  ||
+    return OMNI_DIALECT_AWAIT;                                                                                       // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_DIALECT_PROCEED;                                                                                     // ==| || [B.3.1] MT_MIN  ||
 }                                                                                                                    // | || [B.3.1] MT_END  ||
 /** @brief Evaluate T4 verdict over optional dialect cfg. @return +1, 0, -1, or -2. */                               // | || [B.3.1] DOC_PRO ||
 static inline enum omnicode_dialect_status                                                                           // | || [B.3.1] RET_PRO ||

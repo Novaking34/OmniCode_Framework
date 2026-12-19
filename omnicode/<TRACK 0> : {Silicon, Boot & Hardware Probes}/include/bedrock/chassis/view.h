@@ -259,7 +259,10 @@ enum omnicode_chassis_view_axioms {                                             
 /** @brief Shared bedrock generated-config latch mirrored from OMNI_VIEW_HAS_GEN_CONFIG. */                          // | || [O.4.1] DOC_BG  ||
 #define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_VIEW_HAS_GEN_CONFIG                                                         // | || [O.4.1] SET_BG  ||
 #endif                                                                                                               // | || [O.4.1] END_BG  ||
-#if (OMNI_VIEW_HAS_GEN_CONFIG > 0) || defined(OMNI_VIEW_DEFAULT_COLS)                                                // | || [O.4.1] CHK_IN1 ||
+#if (OMNI_VIEW_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                              // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_VIEW_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_VIEW_DEFAULT_COLS)                                                                                // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or DEFAULT_COLS override applied. */                     // | || [O.4.1] DOC_IN1 ||
 #define OMNI_VIEW_CFG_INJECTED 1                                                                                     // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_VIEW_DEFAULT_ROWS) || defined(OMNI_VIEW_IDEAL_COLS)                                               // | || [O.4.1] CHK_IN2 ||
@@ -682,7 +685,16 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_resolve_cfg(   
 /** @brief Combine two T4 viewport states via meet-semilattice (-2 < -1 < 0 < +1). */                                // | || [B.3.1] DOC_MET ||
 OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [B.3.1] RET_MET ||
 omni_view_t4_meet(enum omnicode_view_status a, enum omnicode_view_status b) OMNI_NOEXCEPT {                          // | || [B.3.1] FN_MET  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_VIEW_HALT) || ((int)b <= (int)OMNI_VIEW_HALT)) {                                          // | || [B.3.1] MT_HLT  ||
+    return OMNI_VIEW_HALT;                                                                                           // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_VIEW_ROLLBACK) || ((int)b == (int)OMNI_VIEW_ROLLBACK)) {                                  // | || [B.3.1] MT_RBK  ||
+    return OMNI_VIEW_ROLLBACK;                                                                                       // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_VIEW_AWAIT) || ((int)b == (int)OMNI_VIEW_AWAIT)) {                                        // | || [B.3.1] MT_AWT  ||
+    return OMNI_VIEW_AWAIT;                                                                                          // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_VIEW_PROCEED;                                                                                        // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Evaluate column corridor: +1 Sovereign, 0 rescue..content, -1 out-of-range, -2 void. */                   // | || [B.3.1] DOC_EVC ||
 OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [B.3.1] RET_EVC ||
@@ -1012,11 +1024,13 @@ omni_view_self_audit(void) OMNI_NOEXCEPT {                                      
 /**
  * @brief Legacy bool self-audit bridge for Floor 1 probe.h, chassis.h & unit tests.
  * @note Everyday: Confirms Floor 0 and viewport/row/mode rules hold cleanly before mount.
- * @note Systems: Requires prelude self-audit, sec2=+1 PROCEED and sec1 >= 0 AWAIT.
+ * @note Systems: Requires Floor 0 sealed baton, sec2=+1 PROCEED and sec1 >= 0 AWAIT.
  * @return True when viewport bounds and poison-trap audits hold cleanly; false on fault/halt.
  */                                                                                                                  // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_chassis_view_self_audit(void) OMNI_NOEXCEPT {                                 // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_self_audit()                                                                                   // | || [A.2.1] LEG_PRE ||
+  const uint32_t pre_m = (uint32_t)OMNI_PRELUDE_ACTIVE_MASK;                                                         // | || [A.2.1] LEG_PM  ||
+  return ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                                       // | || [A.2.1] LEG_PRE ||
+      && (pre_m == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK)                                                        // | || [A.2.1] LEG_PMK ||
       && (omni_view_sec2_never_fail() == OMNI_VIEW_PROCEED)                                                          // | || [A.2.1] LEG_S2  ||
       && (omni_view_sec1_always_pass(true) >= OMNI_VIEW_AWAIT);                                                    // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
@@ -1248,8 +1262,7 @@ omni_view_macro_from_ground(enum omnicode_view_status s_ground) OMNI_NOEXCEPT { 
 OMNI_NODISCARD static inline enum omnicode_view_cpi_signal                                                           // | || [A.5.1] RET_MAC ||
 omni_view_macro_clarity(void) OMNI_NOEXCEPT {                                                                        // | || [A.5.1] FN_MAC  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] MAC_UP1 ||
-      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK)                           // | || [A.5.1] MAC_UP2 ||
-      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] MAC_UP3 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK);                          // | || [A.5.1] MAC_UP2 ||
   enum omnicode_view_status s24;                                                                                     // | || [A.5.1] MAC_24  ||
   enum omnicode_view_status s_ground;                                                                                // | || [A.5.1] MAC_GND ||
   OMNI_TRIPWIRE_GATE(up_ok, OMNI_VIEW_CPI_TRIP);                                                                     // | || [A.5.1] MAC_TRP ||
@@ -1261,8 +1274,7 @@ omni_view_macro_clarity(void) OMNI_NOEXCEPT {                                   
 OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [A.5.1] RET_VRD ||
 omni_view_audit_verdict(const omnicode_view_cfg_t *cfg) OMNI_NOEXCEPT {                                              // | || [A.5.1] FN_VRD  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
-      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK)                           // | || [A.5.1] VRD_UP2 ||
-      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] VRD_UP3 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK);                          // | || [A.5.1] VRD_UP2 ||
   const enum omnicode_view_status s1 =                                                                               // | || [A.5.1] RUN_S1A ||
       OMNI_CATCH_OR(up_ok, omni_view_sec1_always_pass(true), OMNI_VIEW_HALT);                                        // | || [A.5.1] RUN_S1B ||
   const enum omnicode_view_status s2 = omni_view_sec2_never_fail();                                                  // | || [A.5.1] RUN_S2  ||
@@ -1325,8 +1337,7 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_flight_card_res
   const uint32_t pre_seal = (uint32_t)OMNI_PRELUDE_SEALED;                                                           // | || [C.1.1] PRE_SL  ||
   const uint32_t pre_mask = (uint32_t)OMNI_PRELUDE_ACTIVE_MASK;                                                      // | || [C.1.1] PRE_MK  ||
   const bool up_ok = (pre_seal != 0U)                                                                                // | || [C.1.1] UP_OK1  ||
-      && (pre_mask == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK)                                                     // | || [C.1.1] UP_OK2  ||
-      && omni_prelude_is_ready();                                                                                    // | || [C.1.1] UP_OK3  ||
+      && (pre_mask == (uint32_t)OMNI_VIEW_UPSTREAM_PRELUDE_MASK);                                                    // | || [C.1.1] UP_OK2  ||
   enum omnicode_view_status s1;                                                                                      // | || [C.1.1] VAR_S1  ||
   enum omnicode_view_status s2;                                                                                      // | || [C.1.1] VAR_S2  ||
   enum omnicode_view_status s3;                                                                                      // | || [C.1.1] VAR_S3  ||

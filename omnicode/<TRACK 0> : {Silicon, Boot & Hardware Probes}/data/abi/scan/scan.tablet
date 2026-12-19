@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-05                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -74,9 +74,9 @@
 || | upstream_masks: prelude=0xFF (8 Floor 0 leaves) | sentinels=0x07 (3 Floor 2A leaves)                               | || [O.3] UP_MASKS  ||
 || | schema_anchors: core=5 | toml=[schema] | primary=B2/R2.1 | fallback=B1/R1.1                                        | || [O.3] SCH_ANCH  ||
 || | scan_hub      : leaves=5 | mask_space=32 | dag=6 | tip=0x10 | cfg=8B | fc=20B | omnicode_scan_{cfg,flight_card}_t  | || [HUB: CFG/CARD] ||
-|| | leaf_axioms   : blocks=5 (0x1F) | caps=[32..128]/[16..64]/[16..64] | fmts=[0:CMP,1:TOML,2:TAB] | mode=0x0F/0x08    | || [O.3] LEAF_AX   ||
+|| | leaf_axioms   : blocks=5 (0x1F) | caps=[32..192]/[16..96]/[16..64] | fmts=[0:CMP,1:TOML,2:TAB] | mode=0x0F/0x08    | || [O.3] LEAF_AX   ||
 || | parse_bounds  : hex_nibbles=[2,4,8,16] | hex_len=[3..18] | dec_digits=[1..20] | active_c_mask=0x1F (rust=0x07)     | || [O.3] PARSE_AX  ||
-|| | path_axioms   : schemes=[NONE,ROM,FAITHNET,VAULTFS] | bytes=[32..255] | depth=[2..64] | mode=0x0F/0x08             | || [O.3] PATH_AX   ||
+|| | path_axioms   : schemes=[NONE,ROM,FAITHNET,VAULTFS] | bytes=[32..4096] | depth=[2..64] | cfg=12B | mode=0x0F/0x08  | || [O.3] PATH_AX   ||
 || | GEOMETRY         | COLS | REC_B | PILLAR | ROOM     | WALL | STATUS                                                | || [O.4] HDR       ||
 || +------------------+------+-------+--------+----------+------+-------------------------------------------------------+ || [O.4] DIV       ||
 || | sovereign_143    |  143 |   144 |    122 |  3..120  | ||   | +1:STANDARD                                           | || [O.4] GEO_143   ||
@@ -104,9 +104,9 @@
 || | ROOM 3.1: FLOOR 2B SCANNER ENUM DISCRIMINANTS (`include/bedrock/scan/types.h`)                                     | || [B.1] HEADER    ||
 || | KIND       | CODE | CANONICAL SYMBOL              | ARCHITECTURAL ROLE                                             | || [HDR]           ||
 || +------------+------+-------------------------------+----------------------------------------------------------------+ || [DIV]           ||
-|| | FORMAT     |    0 | OMNI_SRC_COMPILED             | Built-in fallback table compiled directly into binary          | || [FMT 0]         ||
-|| | FORMAT     |    1 | OMNI_SRC_TOML                 | Passive Option A 143-col TOML data or config contract          | || [FMT 1]         ||
-|| | FORMAT     |    2 | OMNI_SRC_TABLET               | Passive Option A 143-col stone .tablet schematic twin          | || [FMT 2]         ||
+|| | FORMAT     |    0 | OMNI_FMT_COMPILED             | Built-in fallback table compiled directly into binary          | || [FMT 0]         ||
+|| | FORMAT     |    1 | OMNI_FMT_TOML                 | Passive Option A 143-col TOML data or config contract          | || [FMT 1]         ||
+|| | FORMAT     |    2 | OMNI_FMT_TABLET               | Passive Option A 143-col stone .tablet schematic twin          | || [FMT 2]         ||
 || | ZONE       |    0 | OMNI_ZONE_WHOLE_FILE          | Full-buffer byte scan spanning Block 1 through Block 5         | || [ZONE 0]        ||
 || | ZONE       |    1 | OMNI_ZONE_TOML_SECTION        | Bounded `[table]` or `[[array]]` TOML section span             | || [ZONE 1]        ||
 || | ZONE       |    2 | OMNI_ZONE_TABLET_INNER        | Tablet inner room payload inside left..right wall (3..120)     | || [ZONE 2]        ||

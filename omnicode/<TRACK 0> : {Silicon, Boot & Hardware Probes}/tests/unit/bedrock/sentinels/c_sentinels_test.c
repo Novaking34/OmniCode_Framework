@@ -1134,7 +1134,7 @@ c_sentinels_edge_probe(void) OMNI_NOEXCEPT {                                    
 }                                                                                                                    // | || [A.4.1] END_EG  ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.1] SIG_QUD ||
 // || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (data/abi/error_codes/sentinels.toml 0x0201..0x0218) ]-----  | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=c_sentinels:O.2..O.3 | res=R20 | code=T0.F2A.CODES.ERR_VOID_OR_NULL_BYTE | 0xF3     | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 1: sec=A.1 | target=c_sentinels:O.2..O.3 | res=R20 | code=T0.F2A.CODES.ERR_VOID_OR_NULL_BYTE | 0xFF     | || [A.4.2] DAR_VFY ||
 // || | DAR_MAP 2: sec=A.2 | target=c_sentinels:B.1..B.2 | res=R10 | code=T0.F2A.DISPATCH.ERR_DISARMED_BAND_LOCK |0xF3  | || [A.4.2] DAR_VAL ||
 // || | DAR_MAP 3: sec=A.3 | target=sentinels:hub+dag | res=R15 | code=T0.F2A.SENTINELS.ERR_INCOHERENT_MASK | 0xF9      | || [A.4.2] DAR_ASR ||
 // || | DAR_MAP 4: sec=A.4 | target=sentinels+readers | res=R5  | code=T0.F2A.SENTINELS.ERR_FLOOR2A_SEAL | 0xF3         | || [A.4.2] DAR_EMR ||

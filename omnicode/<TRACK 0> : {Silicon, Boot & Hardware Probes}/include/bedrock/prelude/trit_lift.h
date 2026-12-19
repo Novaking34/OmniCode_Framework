@@ -278,7 +278,14 @@ enum omnicode_prelude_trit_lift_axioms {                                        
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_TRIT_LIFT_HAS_GEN_CONFIG 0                                                                              // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
-#if (OMNI_TRIT_LIFT_HAS_GEN_CONFIG > 0) || defined(OMNI_TRIT_LIFT_MIN_LO5)                                           // | || [O.4.1] CHK_IN1 ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 0 Leaf 5 O.4.1 intake seam. */                              // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_TRIT_LIFT_HAS_GEN_CONFIG                                                    // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if (OMNI_TRIT_LIFT_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                         // | || [O.4.1] CHK_IN0 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN0 ||
+#define OMNI_TRIT_LIFT_CFG_INJECTED 1                                                                                // | || [O.4.1] INJ_ON0 ||
+#elif defined(OMNI_TRIT_LIFT_MIN_LO5)                                                                                // | || [O.4.1] CHK_IN1 ||
 /** @brief Compile-time provenance: 1 when generated config or -D MIN_LO5 override applied. */                       // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TRIT_LIFT_CFG_INJECTED 1                                                                                // | || [O.4.1] INJ_ON1 ||
 #elif defined(OMNI_TRIT_LIFT_IDEAL_LO5) || defined(OMNI_TRIT_LIFT_MAX_LO5)                                           // | || [O.4.1] CHK_IN2 ||
@@ -640,7 +647,16 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resol
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_t4_meet(                                  // | || [B.3.1] FN_MET  ||
     enum omnicode_trit_lift_status a,                                                                                // | || [B.3.1] MET_P1  ||
     enum omnicode_trit_lift_status b) OMNI_NOEXCEPT {                                                                // | || [B.3.1] MET_P2  ||
-  return OMNI_CATCH_OR(a < b, a, b);                                                                               // ==| || [B.3.1] MET_MIN ||
+  if (((int)a <= (int)OMNI_TRIT_LIFT_HALT) || ((int)b <= (int)OMNI_TRIT_LIFT_HALT)) {                                // | || [B.3.1] MT_HLT  ||
+    return OMNI_TRIT_LIFT_HALT;                                                                                      // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_TRIT_LIFT_ROLLBACK) || ((int)b == (int)OMNI_TRIT_LIFT_ROLLBACK)) {                        // | || [B.3.1] MT_RBK  ||
+    return OMNI_TRIT_LIFT_ROLLBACK;                                                                                  // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_TRIT_LIFT_AWAIT) || ((int)b == (int)OMNI_TRIT_LIFT_AWAIT)) {                              // | || [B.3.1] MT_AWT  ||
+    return OMNI_TRIT_LIFT_AWAIT;                                                                                     // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_TRIT_LIFT_PROCEED;                                                                                   // ==| || [B.3.1] MET_MIN ||
 }                                                                                                                    // | || [B.3.1] END_MET ||
 /** @brief Classify [d|b1 b0] packet: +1 FWD +/-1, 0 REV/Flux, -1 NULL rail or >7. */                                // | || [B.3.1] DOC_EVL ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [B.3.1] RET_EVL ||

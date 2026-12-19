@@ -672,7 +672,16 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_sentinel_table_zero
 /** @brief Monotone T4 meet: HALT(-2) < ROLLBACK(-1) < AWAIT(0) < PROCEED(+1). */                                    // | || [B.3.1] DOC_MT  ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_t4_meet(                                          // | || [B.3.1] FN_MT   ||
     enum omnicode_table_status a, enum omnicode_table_status b) OMNI_NOEXCEPT {                                      // | || [B.3.1] MT_P    ||
-  return OMNI_CATCH_OR((int)a < (int)b, a, b);                                                                     // ==| || [B.3.1] MT_PRD  ||
+  if (((int)a <= (int)OMNI_TABLE_HALT) || ((int)b <= (int)OMNI_TABLE_HALT)) {                                        // | || [B.3.1] MT_HLT  ||
+    return OMNI_TABLE_HALT;                                                                                          // | || [B.3.1] MT_RH   ||
+  }                                                                                                                  // | || [B.3.1] MT_EH   ||
+  if (((int)a == (int)OMNI_TABLE_ROLLBACK) || ((int)b == (int)OMNI_TABLE_ROLLBACK)) {                                // | || [B.3.1] MT_RBK  ||
+    return OMNI_TABLE_ROLLBACK;                                                                                      // | || [B.3.1] MT_RR   ||
+  }                                                                                                                  // | || [B.3.1] MT_ER   ||
+  if (((int)a == (int)OMNI_TABLE_AWAIT) || ((int)b == (int)OMNI_TABLE_AWAIT)) {                                      // | || [B.3.1] MT_AWT  ||
+    return OMNI_TABLE_AWAIT;                                                                                         // | || [B.3.1] MT_RA   ||
+  }                                                                                                                  // | || [B.3.1] MT_EA   ||
+  return OMNI_TABLE_PROCEED;                                                                                       // ==| || [B.3.1] MT_PRD  ||
 }                                                                                                                    // | || [B.3.1] END_MT  ||
 /** @brief O(1) 0xFF NULL anchor invariant check on populated SentinelTable (false = -2:HALT). */                    // | || [B.3.1] DOC_ANC ||
 OMNI_NODISCARD static inline bool omni_table_null_anchor_ok_(                                                        // | || [B.3.1] FN_ANC1 ||

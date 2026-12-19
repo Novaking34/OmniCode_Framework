@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-16
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -101,7 +101,7 @@ func TestCmdCLIUnit_Sec1_CompiledBinaryNominalVerbs(t *testing.T) {
 	}
 
 	preOut, err := exec.Command(bin, "preflight").CombinedOutput()
-	if err != nil || !strings.Contains(string(preOut), "14/14 Block 4 gates passed") {
+	if err != nil || !strings.Contains(string(preOut), "17/17 Block 4 gates passed") {
 		t.Fatalf("[SEC 1] binary preflight failed: err=%v out=%s", err, string(preOut))
 	}
 }
@@ -163,7 +163,7 @@ func TestCmdCLIUnit_Sec4_CleanSandboxEndToEndFromBinary(t *testing.T) {
 // =============================================================================
 
 func TestCmdCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: real compiled binary exit codes (0/1/2), clean tree & 14/14 preflight verified.", cmdCLIUnitSuiteName)
+	t.Logf("%s: real compiled binary exit codes (0/1/2), clean tree & 15/15 preflight verified.", cmdCLIUnitSuiteName)
 }
 
 // =============================================================================

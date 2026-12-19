@@ -91,6 +91,7 @@ import (                                                                        
     "os"                                                                                                             // | || [O.1] STD_OS    ||
     "path/filepath"                                                                                                  // | || [O.1] STD_PATH  ||
     "sort"                                                                                                           // | || [O.1] STD_SORT  ||
+    "strconv"                                                                                                        // | || [O.1] STD_SCV   ||
     "strings"                                                                                                        // | || [O.1] STD_STR   ||
     "omnicode/track7/infra/omni/internal/presets"                                                                    // | || [O.1] INT_PRE   ||
     "omnicode/track7/infra/omni/internal/workspace"                                                                  // | || [O.1] INT_WS    ||
@@ -175,7 +176,8 @@ func (c *Context) cmdCTest() error {                                            
         return err                                                                                                   // | || [B.1.1] RET_BLD ||
     }                                                                                                                // | || [B.1.1] END_BLD ||
     buildDir := filepath.Join(c.Root, cp.BuildDir)                                                                   // | || [B.1.1] BDIR    ||
-    args := []string{"--test-dir", buildDir, "--output-on-failure"}                                                  // | || [B.1.1] CT_ARGS ||
+    h := ProbeHostHeadroom(c.Opts.Jobs)                                                                              // | || [B.1.1] PRB_H   ||
+    args := []string{"--test-dir", buildDir, "-j", strconv.Itoa(h.CTestJobs), "--output-on-failure"}                 // | || [B.1.1] CT_ARGS ||
     lbl := strings.TrimSpace(c.Opts.Label)                                                                           // | || [B.1.1] LBL_OPT ||
     if lbl == "" && c.Opts.SubArg != "" && c.Opts.SubArg != "list" && c.Opts.SubArg != "all" {                       // | || [B.1.1] CHK_SUB ||
         lbl = c.Opts.SubArg                                                                                          // | || [B.1.1] LBL_SUB ||
@@ -284,10 +286,14 @@ func (c *Context) runCMakePresetAndTest(presetName string) error {              
             return cfgErr                                                                                            // | || [B.2.1] RET_CFG ||
         }                                                                                                            // | || [B.2.1] END_CFG ||
     }                                                                                                                // | || [B.2.1] END_NCC ||
-    if err := c.runCmd(c.Root, nil, "cmake", "--build", buildDir); err != nil {                                      // | || [B.2.1] DO_BLD  ||
+    h := ProbeHostHeadroom(c.Opts.Jobs)                                                                              // | || [B.2.1] PRB_H   ||
+    if err := c.runCmd(c.Root, nil, "cmake", "--build", buildDir,                                                    // | || [B.2.1] DO_BLD  ||
+        "--parallel", strconv.Itoa(h.BuildJobs)); err != nil {                                                       // | || [B.2.1] DO_BLD2 ||
         return err                                                                                                   // | || [B.2.1] RET_BLD ||
     }                                                                                                                // | || [B.2.1] END_BLD ||
-    ctArgs := []string{"--test-dir", buildDir, "--output-on-failure"}                                                // | || [B.2.1] CT_ARG  ||
+    ctArgs := []string{                                                                                              // | || [B.2.1] CT_ARG  ||
+        "--test-dir", buildDir, "-j", strconv.Itoa(h.CTestJobs), "--output-on-failure",                              // | || [B.2.1] CT_ARG2 ||
+    }                                                                                                                // | || [B.2.1] CT_ARGE ||
     if lbl := strings.TrimSpace(c.Opts.Label); lbl != "" {                                                           // | || [B.2.1] CHK_LB  ||
         ctArgs = append(ctArgs, "-L", lbl)                                                                           // | || [B.2.1] ADD_LB  ||
     }                                                                                                                // | || [B.2.1] END_LB  ||

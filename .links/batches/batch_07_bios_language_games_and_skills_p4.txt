@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/spike_and_feasibility_plan.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/track_or_subsystem_sprint_plan.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plans_charter.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plans_registry.json
@@ -17,6 +18,9 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/faithnet_day1_field_reflections_and_synthesis.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/gemini_agents_tui_workbench_and_gated_continuous_loop_report.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/interrupted_bridge_sync_wal_ratchet_and_level2_sandbox_report.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/light_ide_overlay_three_rung_continuity_and_phone_ping_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/omnicode_v0_1_3_track7_tablet_and_modular_reflections.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/report-templates/architecture_and_verification_report.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/report-templates/field_reflection_and_incident_report.template.md
@@ -39,7 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-01_omnicode_docs_pull_posture_and_handoff.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-03_scene_abc_compiled.tape
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-04_doc_pull_gap_survey_and_library_map.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-15_pre_readers_bedrock_expansion_and_vaultfs_plan.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/active_reel.json
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/active_signals.json
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/scripture_os_check_and_v2_hash_alignment_note.md

@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -66,8 +66,8 @@ use omnicode_track0::scan::validate_ascii;                                      
 // || +---[ O.3: Canonical Four Data Schema Pairs, Six Omni Envelopes & Probe Counter | Z=0 BOUNDS ]--------------------+ || [O.3] Z=0 BOX   ||
 /** Monotonic sequence suffix preventing temporary C binary collisions. */                                           // | || [O.3] DOC_SEQ   ||
 static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
-/** All twenty Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                                // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 20] = [                                                           // | || [O.3] PAIRS_1   ||
+/** All twenty-six Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                            // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 26] = [                                                           // | || [O.3] PAIRS_1   ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
@@ -75,6 +75,9 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 20] = [                      
     ("data/abi/asm_codes/asm_codes.toml", "data/abi/asm_codes/asm_codes.tablet"),                                    // | || [O.3] PAIRS_3D  ||
     ("data/abi/prelude/prelude.toml", "data/abi/prelude/prelude.tablet"),                                            // | || [O.3] PAIRS_3E  ||
     ("data/abi/scan/scan.toml", "data/abi/scan/scan.tablet"),                                                        // | || [O.3] PAIRS_3F  ||
+    ("data/abi/integrity/integrity.toml", "data/abi/integrity/integrity.tablet"),                                    // | || [O.3] PAIRS_3FB ||
+    ("data/abi/time/time.toml", "data/abi/time/time.tablet"),                                                        // | || [O.3] PAIRS_3FC ||
+    ("data/abi/std/std.toml", "data/abi/std/std.tablet"),                                                            // | || [O.3] PAIRS_3FD ||
     (                                                                                                                // | || [O.3] PAIRS_3G1 ||
         "data/abi/capabilities/capabilities.toml",                                                                   // | || [O.3] PAIRS_3G2 ||
         "data/abi/capabilities/capabilities.tablet",                                                                 // | || [O.3] PAIRS_3G3 ||
@@ -100,6 +103,12 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 20] = [                      
     ),                                                                                                               // | || [O.3] PAIRS_7C4 ||
     ("data/abi/error_codes/scan.toml", "data/abi/error_codes/scan.tablet"),                                          // | || [O.3] PAIRS_7D  ||
     ("data/abi/error_codes/trit.toml", "data/abi/error_codes/trit.tablet"),                                          // | || [O.3] PAIRS_7E  ||
+    (                                                                                                                // | || [O.3] PAIRS_7E1 ||
+        "data/abi/error_codes/integrity.toml",                                                                       // | || [O.3] PAIRS_7E2 ||
+        "data/abi/error_codes/integrity.tablet",                                                                     // | || [O.3] PAIRS_7E3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_7E4 ||
+    ("data/abi/error_codes/time.toml", "data/abi/error_codes/time.tablet"),                                          // | || [O.3] PAIRS_7E5 ||
+    ("data/abi/error_codes/std.toml", "data/abi/error_codes/std.tablet"),                                            // | || [O.3] PAIRS_7E6 ||
     (                                                                                                                // | || [O.3] PAIRS_7F1 ||
         "data/abi/error_codes/registers.toml",                                                                       // | || [O.3] PAIRS_7F2 ||
         "data/abi/error_codes/registers.tablet",                                                                     // | || [O.3] PAIRS_7F3 ||
@@ -336,6 +345,30 @@ pub fn compile_and_run_c_registers(compiler: &str, std_flag: &str) -> (i32, Stri
         "tests/unit/bedrock/registers/c_registers_test.c", compiler, std_flag, &[],                                  // | || [B.3] FN_CREG3  ||
     )                                                                                                                // | || [B.3] FN_CREG4  ||
 }                                                                                                                    // | || [B.3] FN_CREGE  ||
+/** Compiles and executes `tests/unit/bedrock/integrity/c_integrity_test.c` cleanly. */                              // | || [B.3] DOC_CINT  ||
+pub fn compile_and_run_c_integrity(compiler: &str, std_flag: &str) -> (i32, String, String) {                        // | || [B.3] FN_CINT1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CINT2  ||
+        "tests/unit/bedrock/integrity/c_integrity_test.c", compiler, std_flag, &[],                                  // | || [B.3] FN_CINT3  ||
+    )                                                                                                                // | || [B.3] FN_CINT4  ||
+}                                                                                                                    // | || [B.3] FN_CINTE  ||
+/** Compiles and executes `tests/unit/bedrock/time/c_time_test.c` cleanly. */                                        // | || [B.3] DOC_CTIM  ||
+pub fn compile_and_run_c_time(compiler: &str, std_flag: &str) -> (i32, String, String) {                             // | || [B.3] FN_CTIM1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CTIM2  ||
+        "tests/unit/bedrock/time/c_time_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CTIM3  ||
+    )                                                                                                                // | || [B.3] FN_CTIM4  ||
+}                                                                                                                    // | || [B.3] FN_CTIME  ||
+/** Compiles and executes `tests/unit/bedrock/std/c_std_test.c` cleanly. */                                          // | || [B.3] DOC_CSTD  ||
+pub fn compile_and_run_c_std(compiler: &str, std_flag: &str) -> (i32, String, String) {                              // | || [B.3] FN_CSTD1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSTD2  ||
+        "tests/unit/bedrock/std/c_std_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CSTD3  ||
+    )                                                                                                                // | || [B.3] FN_CSTD4  ||
+}                                                                                                                    // | || [B.3] FN_CSTDE  ||
+/** Compiles and executes `tests/unit/bedrock/capabilities/c_capabilities_test.c` cleanly. */                        // | || [B.3] DOC_CCAP  ||
+pub fn compile_and_run_c_capabilities(compiler: &str, std_flag: &str) -> (i32, String, String) {                     // | || [B.3] FN_CCAP1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CCAP2  ||
+        "tests/unit/bedrock/capabilities/c_capabilities_test.c", compiler, std_flag, &[],                            // | || [B.3] FN_CCAP3  ||
+    )                                                                                                                // | || [B.3] FN_CCAP4  ||
+}                                                                                                                    // | || [B.3] FN_CCAPE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
@@ -360,7 +393,7 @@ pub fn compile_and_run_c_registers(compiler: &str, std_flag: &str) -> (i32, Stri
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 20);                                                         // | || [A.1] PIN_SCH20 ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 26);                                                         // | || [A.1] PIN_SCH26 ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -374,6 +407,10 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
         || !track0_include_dir().join("bedrock/prelude.h").is_file()                                                 // | || [A.2] SA_H1B    ||
         || !track0_include_dir().join("bedrock/chassis/chassis.h").is_file()                                         // | || [A.2] SA_H1C    ||
         || !track0_include_dir().join("bedrock/sentinels/sentinels.h").is_file()                                     // | || [A.2] SA_H1D    ||
+        || !track0_include_dir().join("bedrock/integrity/integrity.h").is_file()                                     // | || [A.2] SA_H1E    ||
+        || !track0_include_dir().join("bedrock/time/time.h").is_file()                                               // | || [A.2] SA_H1E2   ||
+        || !track0_include_dir().join("bedrock/std/std.h").is_file()                                                 // | || [A.2] SA_H1E3   ||
+        || !track0_include_dir().join("bedrock/capabilities/capabilities.h").is_file()                               // | || [A.2] SA_H1F    ||
         || !track0_include_dir().join("bedrock/readers/readers.h").is_file()                                         // | || [A.2] SA_H2     ||
         || !track0_include_dir().join("bedrock/readers/tablet.h").is_file()                                          // | || [A.2] SA_H2B    ||
     {                                                                                                                // | || [A.2] SA_HB     ||

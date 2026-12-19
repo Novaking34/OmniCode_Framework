@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-16                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-17                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -183,7 +183,7 @@ asm_literal_bridge = "OMNI_U_CONST"                                             
 endian_owner = "include/bedrock/prelude/dialect.h"                                                                    # | || [O.4] END_OWN   ||
 endian_macros = ["OMNI_ENDIAN_LITTLE", "OMNI_ENDIAN_BIG", "OMNI_HOST_IS_BIG_ENDIAN"]                                  # | || [O.4] END_MAC   ||
 [prelude_leaf_axioms]                                                                                                 # | || [O.4] LEAF_AX   ||
-attrs_align_corridor_bytes = [1, 16, 128]                                                                             # | || [O.4] AT_ALN    ||
+attrs_align_corridor_bytes = [1, 16, 4096]                                                                            # | || [O.4] AT_ALN    ||
 triad_catch_limit_range = [1, 64]                                                                                     # | || [O.4] TR_CATCH  ||
 order_valid_memory_orders = [0, 2, 3, 4, 5]                                                                           # | || [O.4] ORD_MO    ||
 order_rejected_consume_id = 1                                                                                         # | || [O.4] ORD_NO1   ||
@@ -295,6 +295,8 @@ symbols = [                                                                     
   "omni_index_nospec", "omni_memory_fence", "omni_cpu_relax",                                                         # | || [B.1.2] L4_S3   ||
   "omni_atomic_load_acq_u32", "omni_atomic_store_rel_u32", "omni_atomic_cas_acq_rel_u32",                             # | || [B.1.2] L4_S4   ||
   "omni_atomic_load_acq_u64", "omni_atomic_store_rel_u64", "omni_atomic_cas_acq_rel_u64",                             # | || [B.1.2] L4_S5   ||
+  "omni_atomic_load_rlx_u32", "omni_atomic_store_rlx_u32", "omni_atomic_exchange_acq_rel_u32",                        # | || [B.1.2] L4_S6   ||
+  "omni_atomic_load_rlx_u64", "omni_atomic_store_rlx_u64", "omni_atomic_exchange_acq_rel_u64",                        # | || [B.1.2] L4_S7   ||
 ]                                                                                                                     # | || [B.1.2] L4_END  ||
                                                                                                                       # | || [B.1.2] GAP_45  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_5  ||
@@ -310,6 +312,9 @@ symbols = [                                                                     
   "OMNI_BITS_EXTRACT_U16", "OMNI_BITS_INSERT_U8", "OMNI_BITS_INSERT_U64", "omni_align_up_size",                       # | || [B.1.2] L5_S3   ||
   "omni_load_le64_unaligned", "omni_store_be64_unaligned", "omni_add_u64_checked",                                    # | || [B.1.2] L5_S4   ||
   "omni_mul_u64_checked", "omni_div_ceil_u64", "omni_align_up_u64", "omni_is_aligned_u64",                            # | || [B.1.2] L5_S5   ||
+  "omni_mul_u64_wide", "omni_div_u128_by_u64", "omni_add_i64_checked", "omni_sub_i64_checked",                        # | || [B.1.2] L5_S6   ||
+  "omni_divmod_floor_i64", "omni_min_u64", "omni_max_u64", "omni_clamp_u64", "omni_add_u16_sat",                      # | || [B.1.2] L5_S7   ||
+  "omni_log2_floor_u64", "omni_next_pow2_u64", "omni_next_pow2_size", "omni_align_down_u64",                          # | || [B.1.2] L5_S8   ||
 ]                                                                                                                     # | || [B.1.2] L5_END  ||
                                                                                                                       # | || [B.1.2] GAP_56  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_6  ||
@@ -323,7 +328,11 @@ symbols = [                                                                     
   "omni_copy_cstr_fixed", "omni_span_bytes_eq", "omni_fixed_bytes_eq",                                                # | || [B.1.2] L6_S1   ||
   "omni_fixed_matches_lit", "omni_memzero_fixed", "omni_ct_bytes_eq",                                                 # | || [B.1.2] L6_S2   ||
   "omni_freeze_span_once", "omni_memcpy_bytes", "omni_memmove_bytes",                                                 # | || [B.1.2] L6_S3   ||
-  "omni_is_ascii_ws", "omni_trim_ascii_ws_span",                                                                      # | || [B.1.2] L6_S4   ||
+  "omni_is_ascii_hspace", "omni_trim_ascii_span", "omni_ct_is_zero",                                                  # | || [B.1.2] L6_S4   ||
+  "omni_hex_decode_nibble", "omni_hex_encode_byte_lower", "omni_memset_bytes", "omni_memcmp_bytes",                   # | || [B.1.2] L6_S5   ||
+  "omni_is_ascii_digit", "omni_dec_write_fixed_u32", "omni_dec_parse_fixed_u32",                                      # | || [B.1.2] L6_S6   ||
+  "omni_dec_write_u64", "omni_span_bytes_cmp", "omni_span_starts_with", "omni_span_ends_with",                        # | || [B.1.2] L6_S7   ||
+  "omni_hex_encode_bytes_lower", "omni_hex_decode_bytes_lower",                                                       # | || [B.1.2] L6_S8   ||
 ]                                                                                                                     # | || [B.1.2] L6_END  ||
                                                                                                                       # | || [B.1.2] GAP_67  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_7  ||

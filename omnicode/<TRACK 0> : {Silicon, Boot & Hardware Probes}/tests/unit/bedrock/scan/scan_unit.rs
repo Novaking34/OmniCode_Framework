@@ -141,7 +141,7 @@ const _: () = assert!(TABLET_VAULT_COLS == 143);                                
 const _: () = assert!(TABLET_PILLAR_IDX == 122);                                                                     // | || [A.1] PIN_P143  ||
 const _: () = assert!(TABLET_TRANSITIONAL_COLS == 140);                                                              // | || [A.1] PIN_V140  ||
 const _: () = assert!(TABLET_LEGACY_COLS == 100);                                                                    // | || [A.1] PIN_V100  ||
-const _: () = assert!(SCHEMA_STR_CAP == 64);                                                                         // | || [A.1] PIN_SCAP  ||
+const _: () = assert!(SCHEMA_STR_CAP == 96);                                                                         // | || [A.1] PIN_SCAP  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Scanner Unit Bench Self-Audit Probe | Z=0 AUDIT ]------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -291,7 +291,7 @@ fn test_unit_scan_sec3_invariants_cols_caps_traps_and_origins() {               
     assert_eq!((TABLET_LEGACY_ROOM_LEFT_IDX, TABLET_LEGACY_ROOM_RIGHT_IDX), (2, 74));                                // | || [A.3] T3_G100B  ||
     assert_eq!(                                                                                                      // | || [A.3] T3_CAPS1  ||
         (SCHEMA_STR_CAP, SCHEMA_LAYER_CAP, SCHEMA_VER_CAP, SCHEMA_RANK_UNSET),                                       // | || [A.3] T3_CAPS2  ||
-        (64, 32, 24, 255),                                                                                           // | || [A.3] T3_CAPS3  ||
+        (96, 48, 32, 255),                                                                                           // | || [A.3] T3_CAPS3  ||
     );                                                                                                               // | || [A.3] T3_CAPS4  ||
     let row100 = build_row_100(&format!(" | {:<69} | ", "a | b | c"), "[B3]");                                       // | || [A.3] T3_R100   ||
     let p100 = validate_tablet_line(&row100, 5).unwrap().unwrap();                                                   // | || [A.3] T3_P100   ||
