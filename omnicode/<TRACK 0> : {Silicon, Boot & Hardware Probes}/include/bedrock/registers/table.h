@@ -340,7 +340,7 @@ struct omnicode_reg_seed {                                                      
 };                                                                                                                   // | || [O.4.3] SD_END  ||
 typedef struct omnicode_reg_seed omnicode_reg_seed_t;                                                                // | || [O.4.3] TD_SEED ||
 /** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=CALLER/DATA, 11=BOTH). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_reg_table_source {                                                                             // | || [O.4.3] EN_SRC  ||
+typedef enum omnicode_reg_table_source OMNI_ENUM_U32 {                                                               // | || [O.4.3] EN_SRC  ||
   OMNI_REG_TABLE_SRC_FALLBACK = 0,   /**< Pure compiled O.4.2 baseline defaults. */                                  // | || [SRC] FALLBACK  ||
   OMNI_REG_TABLE_SRC_CONFIG = 1,     /**< Config bit: O.4.1 generated header or -D override. */                      // | || [SRC] CONFIG    ||
   OMNI_REG_TABLE_SRC_CALLER = 2,     /**< Data bit: explicit runtime caller cfg_t. */                                // | || [SRC] CALLER    ||

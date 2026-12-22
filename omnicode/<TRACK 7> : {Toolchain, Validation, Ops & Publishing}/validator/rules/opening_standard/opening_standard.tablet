@@ -45,9 +45,14 @@
 ||   :     vestibule flow markers, and 16 posture keys 1:1 with `opening_standard.toml` & `auditors/opening.rs`.        : || [M.8] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate                      || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & OPENING RULE THRESHOLD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity & zero-orphan preamble firewall paired 1:1 with opening_standard.toml.       | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2..2.3 Quad-state opening tier tokens & minimum Block 2 vestibule/preamble rails.              | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                  | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
 || | ROOM 2.1: RULE SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                             | || [ROOM 2.1] HDR  ||
 || | id            : omnicode.track7.validator.rules.opening_standard                                                   | || [ROOM 2.1] ID   ||
@@ -124,9 +129,9 @@
 || Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ A.0: QA INDEX & OPENING STANDARD VERIFICATION BENCH | Z=0 BENCH ]----------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | [A.1] Check ROOM 4.1 counts against `opening_standard.toml` `[audit.parity]` cleanly.                              | || [A.0] STEP_1    ||
-|| | [A.2] Verify via `./target/release/omnicheck rules -v` & `seal --verify` (non-destructive).                        | || [A.0] STEP_2    ||
-|| | [A.3] Confirm `@audit_contract` honesty and quad-state T4 tripwires before Block 5 closing seal.                   | || [A.0] STEP_3    ||
+|| | [A.1] [VERIFY]   Always Pass   : Check ROOM 4.1 counts against `opening_standard.toml` `[audit.parity]` cleanly.   | || [A.0] STEP_1    ||
+|| | [A.2] [VALIDATE] [ASSERT] Live : Verify via `./target/release/omnicheck rules -v` & `seal --verify` read-only.     | || [A.0] STEP_2    ||
+|| | [A.3] [EMERGE]   [PROOF]  Gate : Confirm `@audit_contract` honesty & quad-state T4 tripwires before Block 5.       | || [A.0] STEP_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 || +---[ A.1: MACHINE-READABLE PARITY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
 || | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||

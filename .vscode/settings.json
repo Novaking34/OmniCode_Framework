@@ -102,6 +102,16 @@
             "path": "${workspaceFolder}/scripts/cpi_si_tui.sh",
             "args": ["--launch"],
             "icon": "layout"
+        },
+        "CPI-SI Open-Era (Gemma 4 Primary)": {
+            "path": "${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh",
+            "args": ["cli", "--family", "gemma"],
+            "icon": "sparkle"
+        },
+        "CPI-SI Open-Era (Qwen 3.5 Test Bench)": {
+            "path": "${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh",
+            "args": ["cli", "--family", "qwen"],
+            "icon": "beaker"
         }
     },
 

@@ -44,9 +44,14 @@
 ||   :     4 signals, `AUDIT | CLOSING | T4` markers, & 25 `@audit_contract` keys 1:1 with `audit_standard.toml`.       : || [M.8] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate                      || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & AUDIT RULE THRESHOLD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity & non-destructive W^X passivity firewall paired 1:1 with audit_standard.toml.| || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2..2.3 Quad-state audit tier tokens & minimum Block 4 frame/QA-map rails.                      | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                  | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
 || | ROOM 2.1: RULE SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                             | || [ROOM 2.1] HDR  ||
 || | id            : omnicode.track7.validator.rules.audit_standard                                                     | || [ROOM 2.1] ID   ||

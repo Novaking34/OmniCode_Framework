@@ -301,7 +301,7 @@ enum omnicode_prelude_bytes_axioms {                                            
 // || | ---[ O.4.3: Provenance, Quad-State Twin-Rail & 8B/20B Byte Policy POD Ontology ]------------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief 2-bit provenance bitmask: 0=fallback, 1=config/, 2=data/, 3=config/+data/. */                             // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_bytes_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_bytes_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_BYTES_SRC_FALLBACK = 0,    /**< Pure in-file survival fallback (bit 0=0, bit 1=0). */                         // | || [O.4.3] SRC_FLB ||
   OMNI_BYTES_SRC_CONFIG = 1,      /**< Loaded from config/ or -D override (bit 0=1). */                              // | || [O.4.3] SRC_CFG ||
   OMNI_BYTES_SRC_DATA = 2,        /**< Loaded from data/ or explicit caller card (bit 1=1). */                       // | || [O.4.3] SRC_DAT ||

@@ -1,0 +1,78 @@
+# ==============================================================================
+# Optional Compatibility Snippet for Legacy Continue (~/.continue/config.yaml)
+# Note: Continue was archived after acquisition by Cursor; for active 2026 IDE
+# workflows use the integrated OpenCode profiles in .vscode/settings.json or
+# Cline pointed at http://127.0.0.1:11435/v1. This snippet is non-destructive
+# and requires zero API keys (router handles Online -> Offline automatically).
+# ==============================================================================
+models:
+  - name: Silas Open-Era (Gemma 4 31B Auto Online/Offline)
+    provider: openai
+    model: silas-gemma
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    defaultCompletionOptions:
+      temperature: 1.0
+      topP: 0.95
+      maxTokens: 16384
+      contextLength: 131072
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Silas Open-Era (Gemma 4 26B MoE Fast)
+    provider: openai
+    model: silas-gemma-fast
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    defaultCompletionOptions:
+      temperature: 1.0
+      topP: 0.95
+      maxTokens: 16384
+      contextLength: 131072
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+
+  - name: Silas Open-Era (Gemma 4 E4B Local Trimodal)
+    provider: openai
+    model: silas-local-gemma4
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    defaultCompletionOptions:
+      temperature: 1.0
+      topP: 0.95
+      maxTokens: 4096
+      contextLength: 16384
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+
+  - name: Silas Open-Era (Qwen 3.5 CPI-SI Bench)
+    provider: openai
+    model: silas-qwen
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+
+mcpServers:
+  - name: omni-memory
+    command: /home/professorseanex/OmniCode/omnicode/.[open-source-era]/runners/run.sh
+    args:
+      - mcp-memory

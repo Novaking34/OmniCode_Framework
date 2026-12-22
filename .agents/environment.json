@@ -1,0 +1,9 @@
+{
+  "install": "bash scripts/agy_cloud_setup.sh",
+  "terminals": [
+    {
+      "name": "CPI-SI Session Boot",
+      "command": "bash omnicode/.agents/tools/cpi-si/runners/run.sh boot"
+    }
+  ]
+}

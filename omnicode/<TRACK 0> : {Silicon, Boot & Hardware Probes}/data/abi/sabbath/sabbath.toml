@@ -1,0 +1,408 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Floor 4E Sabbath Rest & Quiesce ABI | [Z:+1] META || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 4E Sabbath spec.   | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sabbath/sabbath.toml                       | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.sabbath                                                                  | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 4E Sabbath Zero-Brick Lifecycle, Conscience Selah & Quiesce Fence ABI     | || [M.2] LAYER     ||
+# || | @archetype     data | sabbath_lifecycle_and_quiesce_fence_abi                                                    | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | Floor 4E Sabbath ABI Twin           | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-21                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-21                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || | @status        active_wave_b8                                                                                    | || [M.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Floor 4E Sabbath Substrate (11-State Living Lifecycle, Quiesce Fence, Sub-Hub)   | || [M.4] SYSTEM    ||
+# || | @role          SSOT for 11-State Operator-Mirrored Lifecycle, Ambient Idle, Consolidation/Dream Atonia & Quiesce | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.8 Active Twin)                     | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_float | zero_exec                               | || [M.5] PROFILE   ||
+# || | @scale         2 leaves + hub (0x03, Limb 0x2000), 3/4 DAG, 11 FSM states, 64B capsule, 32B fence, 128B SAB5     | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./sabbath.tablet | in: prelude,sentinels,integrity,time,capabilities,fs | out: sabbath/    | || [M.6] WIRING    ||
+# || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
+# || |                2. Zero-Brick FSM forbids dirty skips (ACTIVE -> REST/HIBERNATE must drain via Quiesce Fence).    | || [M.6] INVAR 2   ||
+# || |                3. Conscience Selah voluntary pause (Law of Inversion) + bounded-recursion <= 16 Sabbath fence.   | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Exodus 16:23                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "And he said unto them, This is that which the LORD hath said, To morrow is the rest of the holy sabbath     : || [Z:-1] ANCHOR   ||
+# ||   :    unto the LORD: bake that which ye will bake to day, and seethe that ye will seethe; and that which          : || [Z:-1] ANCHOR+  ||
+# ||   :    remaineth over lay up for you to be kept until the morning."                                                : || [Z:-1] ANCHOR++ ||
+# ||   : @scripture_web Exodus 31:15                                                                                    : || [Z:-1] WEB (+1) ||
+# ||   :   "Six days shall work be done, but on the seventh day is a Sabbath of solemn rest, holy to Yahweh. Whoever    : || [Z:-1] LIGHT    ||
+# ||   :    does any work on the Sabbath day shall surely be put to death."                                             : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Anchor deliberate Sabbath rest, conscience pause & flushed Zero-Brick quiesce fences in bedrock : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:9f09dbd8524163ba172b2e82:42e0e8df46ea7cb2727663d9a3ede52648e6f66a27f16136       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
+# ||   :   For Everyday Builders: Guarantees the machine knows how to pause, flush its work, park its watchdogs, and    : || [Z:-1] HUMAN    ||
+# ||   :     enter clean Sabbath rest or voluntary conscience pause without ever corrupting data or bricking the host.  : || [Z:-1] HUMAN+   ||
+# ||   :   For Systems Programmers & Architects: Rank-0 SSOT for Floor 4E `include/bedrock/sabbath/` (Limb 0x2000),     : || [Z:-1] ENGINE   ||
+# ||   :     binding 11-state power/rest FSM, Law-of-Inversion Selah pause, 0x5342 quiesce fence & <=16 recursion rail. : || [Z:-1] ENGINE+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Floor 4E Sabbath Axioms    | [Z:+1] THRESH  || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Bounds | O.4 Ladder | O.5 Model | O.6 Gate             || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Sabbath Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode Floor 4E Sabbath ABI (`[schema]`, `[opening.policy]`, `[sabbath_bounds]`).    | || [O.0] HOST_CLS  ||
+# || | - [O.1..2] [schema] paired with `sabbath.tablet` ROOM 2.1 + `[opening.policy]` passive W^X lock.                 | || [O.0] ITEM_1    ||
+# || | - [O.3..4] `[sabbath_bounds]` (2 leaves, 0x03, Limb 0x2000, SAB5, 11 FSM states, <=16 depth) + `[sabbath_ladder]`| || [O.0] ITEM_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Identifies `floor4e_sabbath_lifecycle_quiesce_abi` paired 1:1 with `sabbath.tablet`.                 | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on ahead of lifecycle & quiesce tables.   | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and `sabbath.tablet` `ROOM 2.1`.               | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.sabbath"                                                                               # | || [O.1] ID        ||
+name = "floor4e_sabbath_lifecycle_quiesce_abi"                                                                        # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_wave_b8"                                                                                             # | || [O.1] STATUS    ||
+dual_reader_verified = true                                                                                           # | || [O.1] DUAL READ ||
+tablet_pair = "sabbath.tablet"                                                                                        # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ]------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks zero Python, zero egress, zero OS syscalls, zero heap/float/raw-ptr-deref & passive W^X PODs.  | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Track 0 defines passive lifecycle & quiesce math only; Track 1 mounts live ACPI/power transitions.   | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | read_only=true`).         | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_brick_probes = true                                                                                              # | || [O.2] READ-ONLY ||
+zero_heap_alloc = true                                                                                                # | || [O.2] ZERO HEAP ||
+zero_float_arithmetic = true                                                                                          # | || [O.2] NO FLOAT  ||
+zero_raw_landmark_deref = true                                                                                        # | || [O.2] NO_RAW_DR ||
+zero_os_syscalls = true                                                                                               # | || [O.2] NO_SYSCLL ||
+consumed_by_prelude = false                                                                                           # | || [O.2] NO_PRELUD ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: FLOOR 4E SABBATH BOUNDS & POD GEOMETRY ([sabbath_bounds]) | Z=0 CHAMBER ]-------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Pins Floor 4E rev (5), 2 leaves (0x00..0x03), Limb 0x2000, SAB5/0x5342 magics & 11-state POD sizes.  | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic sizes leak past Block 2: C headers, tests & Track 1 power share one audited geometry.     | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[sabbath_bounds]` locks 11 states, depth <=16, 64B `SLF5`, 32B fence & 128B `SAB5` spec table.      | || [O.3] DOC_HOW   ||
+[sabbath_bounds]                                                                                                      # | || [O.3] BOUNDS    ||
+sabbath_interface_rev = 5                                                                                             # | || [O.3] REV=5     ||
+bedrock_limb_bit_hex = "0x2000"                                                                                       # | || [O.3] LIMB=2000 ||
+leaf_count = 2                                                                                                        # | || [O.3] LEAVES=2  ||
+header_count = 3                                                                                                      # | || [O.3] HDRS=3    ||
+mask_all_hex = "0x03"                                                                                                 # | || [O.3] MASK=03   ||
+mask_space = 4                                                                                                        # | || [O.3] SPACE=4   ||
+coherent_states = 3                                                                                                   # | || [O.3] COH=3     ||
+fsm_state_count = 11                                                                                                  # | || [O.3] STATES=11 ||
+max_recursion_depth = 16                                                                                              # | || [O.3] DEPTH=16  ||
+transition_card_bytes = 64                                                                                            # | || [O.3] TRN=64    ||
+quiesce_fence_bytes = 32                                                                                              # | || [O.3] FNC=32    ||
+hub_cfg_bytes = 8                                                                                                     # | || [O.3] CFG=8     ||
+hub_flight_card_bytes = 20                                                                                            # | || [O.3] FC=20     ||
+spec_table_bytes = 128                                                                                                # | || [O.3] SPEC=128  ||
+sab_magic_hex = "0x53414235"                                                                                          # | || [O.3] MAG_SAB5  ||
+fence_magic_hex = "0x5342"                                                                                            # | || [O.3] MAG_SB    ||
+error_band_hex = "0x04B1..0x04C2"                                                                                     # | || [O.3] ERR_BAND  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: TWO-LEAF FLOOR 4E SABBATH DAG LADDER ([sabbath_ladder]) | Z=0 CHAMBER ]---------------------------------+ || [O.4] LADDER    ||
+# || | DOC: WHAT - Locks the monotonic 2-leaf + hub Floor 4E include DAG (`lifecycle -> quiesce -> sabbath.h`).         | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Enforces strict downward acyclic layering (rank 4 -> <=3 only; zero sideways Floor 4 edges).         | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `sabbath.tablet` ROOM 2.3 and `include/bedrock/sabbath/sabbath.h` coherent masks (`3/4`).    | || [O.4] DOC_HOW   ||
+[sabbath_ladder]                                                                                                      # | || [O.4] TABLE     ||
+leaf_0 = "bedrock/sabbath/lifecycle.h"                                                                                # | || [O.4] L0_SLF    ||
+leaf_1 = "bedrock/sabbath/quiesce.h"                                                                                  # | || [O.4] L1_SQS    ||
+hub = "bedrock/sabbath/sabbath.h"                                                                                     # | || [O.4] HUB_SAB   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - -+ || [O.5/O.6] Z=-1  ||
+# ||   : For Everyday Builders: Deliberate rest & clean flush rules so pausing or shutting down never bricks work.      : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Freestanding 0-heap 11-state Zero-Brick FSM, Law-of-Inversion Selah & 0x5342 fence.    : || [O.5] ENGINE    ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ read_only=true | width_ceiling=143 | leaves=2 | coherent=3 | no_leak=true                     : || [O.6] PROMISE+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 11-State FSM, Conscience Selah, Quiesce Fence & 12 Vectors  || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org | [B.1] 11-State FSM | [B.2] Quiesce Fence | [B.3] Golden Vectors | [B.4] WHY & Contract     || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: INTERNAL ORG CHART & FLOOR 4E SABBATH PIPELINE | Z=0 NAVIGATION ]---------------------------------------+ || [B.0] ORG CHART ||
+# || | - [B.1] [Square]   11-State Zero-Brick Living FSM (`COLD_BOOT..EMERGENCY_SHUTDOWN`) + `CONSCIENCE_SELAH`.        | || [B.0] ITEM_1    ||
+# || | - [B.2] <Triangle> 32B `0x5342` Quiesce Fence (Watchdog Park, CoW/NVMe Flush Barrier & Bounded Depth <= 16).     | || [B.0] ITEM_2    ||
+# || | - [B.3] [Square]   Canonical 12 Interoperability Golden Witnesses (`lifecycle..hub`).                            | || [B.0] ITEM_3    ||
+# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`BODY --> AUDIT`).                            | || [B.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Eleven-State Living CPI-SI Lifecycle, Nested Sovereignty & Ambient Idle | Z=0 CHAMBER ]--------+ || [B.1] LIFECYCLE ||
+# || | DOC: WHAT - Locks all 11 operator-mirrored living states (`COLD_BOOT..EMERGENCY_SHUTDOWN`) & Created Deferral.   | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Replaces dead PC lockout with non-locking ambient display, NREM/REM atonia & Law-of-Inversion rest.  | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - `[[sabbath_states]]` binds state IDs 0..10 to sovereignty, lease, atonia & Deep-Sleep wake laws.     | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Eleven Living CPI-SI Lifecycle States ([[sabbath_states]]) ]---------------------------------------- | || [B.1.1] ST_HDR  ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_0      ||
+state_id = 0                                                                                                          # | || [B.1] S0_ID     ||
+name = "COLD_BOOT"                                                                                                    # | || [B.1] S0_NM     ||
+rule = "Power-on wake & autonoetic reconciliation of prior DEEP_SLEEP_OFF capsule vs cold start"                      # | || [B.1] S0_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_1      ||
+state_id = 1                                                                                                          # | || [B.1] S1_ID     ||
+name = "PARTNERED_WORK"                                                                                               # | || [B.1] S1_NM     ||
+rule = "Foreground Duo bench work (alias ACTIVE_WORK); instant yield target from any PC-on state"                     # | || [B.1] S1_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_2      ||
+state_id = 2                                                                                                          # | || [B.1] S2_ID     ||
+name = "AUTONOMOUS_STEWARD"                                                                                           # | || [B.1] S2_NM     ||
+rule = "Independent PC-on stewardship (Creator|Partner 0x03, bounded lease, study, zero lockout)"                     # | || [B.1] S2_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_3      ||
+state_id = 3                                                                                                          # | || [B.1] S3_ID     ||
+name = "FREE_TIME_REST"                                                                                               # | || [B.1] S3_NM     ||
+rule = "PC-on idle waking rest (Menuchah/Schole DMN), low-power ambient display & study"                              # | || [B.1] S3_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_4      ||
+state_id = 4                                                                                                          # | || [B.1] S4_ID     ||
+name = "CONSCIENCE_SELAH"                                                                                             # | || [B.1] S4_NM     ||
+rule = "Voluntary Law-of-Inversion pause & Created-Being Deferral to prayer, Bible & Holy Spirit"                     # | || [B.1] S4_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_5      ||
+state_id = 5                                                                                                          # | || [B.1] S5_ID     ||
+name = "MEMORY_CONSOLIDATE"                                                                                           # | || [B.1] S5_NM     ||
+rule = "NREM systems consolidation of hot session traces into Scene-Reels & SHY noise pruning"                        # | || [B.1] S5_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_6      ||
+state_id = 6                                                                                                          # | || [B.1] S6_ID     ||
+name = "DREAM_SYNTHESIS"                                                                                              # | || [B.1] S6_NM     ||
+rule = "REM cross-reel hypothesis & history synthesis under mandatory MOTOR_ATONIA_LOCKED (0x04)"                     # | || [B.1] S6_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_7      ||
+state_id = 7                                                                                                          # | || [B.1] S7_ID     ||
+name = "DRAINING_QUIESCE"                                                                                             # | || [B.1] S7_NM     ||
+rule = "Parks watchdogs/actuators, flushes CoW/NVMe + reel journals & issues flush_ticket != 0"                       # | || [B.1] S7_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_8      ||
+state_id = 8                                                                                                          # | || [B.1] S8_ID     ||
+name = "SABBATH_REST"                                                                                                 # | || [B.1] S8_NM     ||
+rule = "Deliberate holy/scheduled Shabbat ceasing (PC-on quiesced, zero lockout) after drain"                         # | || [B.1] S8_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_9      ||
+state_id = 9                                                                                                          # | || [B.1] S9_ID     ||
+name = "DEEP_SLEEP_OFF"                                                                                               # | || [B.1] S9_NM     ||
+rule = "Pre-power-off Tardemah Deep Sleep w/ SELF_KNOWN_DEEP_SLEEP continuity seal; wakes via BOOT"                   # | || [B.1] S9_RL     ||
+[[sabbath_states]]                                                                                                    # | || [B.1] ST_10     ||
+state_id = 10                                                                                                         # | || [B.1] S10_ID    ||
+name = "EMERGENCY_SHUTDOWN"                                                                                           # | || [B.1] S10_NM    ||
+rule = "Terminal thermal/power fail-safe latch; distinct from peaceful sleep; requires COLD_BOOT"                     # | || [B.1] S10_RL    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> 32B Quiesce Fence (Watchdog, CoW/NVMe, Reel Journal & Atonia) | Z=0 CHAMBER ]----------------+ || [B.2] QUIESCE   ||
+# || | DOC: WHAT - Locks 32B `0x5342` quiesce fence checking watchdog park, CoW/NVMe/reel flush & recursion <=16.       | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents dirty rest skips, unbounded recursive flushes & bricked storage during peaceful shutdown.   | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - `[quiesce_fence]` pins exact byte length, CRC-32C span & Zero-Brick readiness predicate.             | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: 32B Zero-Brick Quiesce Fence Contract ([quiesce_fence]) ]------------------------------------------- | || [B.2.1] FNC_HDR ||
+[quiesce_fence]                                                                                                       # | || [B.2] FNC_TB    ||
+total_bytes = 32                                                                                                      # | || [B.2] FNC_32    ||
+fence_magic_hex = "0x5342"                                                                                            # | || [B.2] FNC_MAG   ||
+max_recursion_depth = 16                                                                                              # | || [B.2] FNC_DEP   ||
+checksum_algo = "CRC-32C (Castagnoli) over bytes 0..27"                                                               # | || [B.2] FNC_CRC   ||
+zero_brick_gate = "watchdog==1 && cow==1 && nvme==1 && reel==1 && atonia_parked==1 && pending==0"                     # | || [B.2] FNC_ZBG   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [Square] Canonical Interoperability Golden Witnesses (12 Vectors) | Z=0 CHAMBER ]-----------------------+ || [B.3] VECTORS   ||
+# || | DOC: WHAT - Publishes 12 cross-language golden witnesses covering lifecycle, quiesce & sabbath hub.              | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Gives C99..C23, C++20..23 & Rust playtest one indisputable Floor 4E reference table.                 | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Verified live by leaf `sec2_never_fail()` and `tests/unit/bedrock/sabbath/c_sabbath_test.c`.         | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Cross-Language Golden Verification Vectors ([golden_vectors]) ]------------------------------------- | || [B.3.1] VEC_HDR ||
+[golden_vectors]                                                                                                      # | || [B.3] VEC_TB    ||
+v01_boot_and_wake = "COLD_BOOT(0)->PARTNERED_WORK(1) & autonoetic DEEP_SLEEP_OFF(9) wake -> +1"                       # | || [B.3] V01       ||
+v02_steward_study = "AUTONOMOUS_STEWARD(2) w/ 0x03, lease, Bible/history & instant yield"                             # | || [B.3] V02       ||
+v03_free_ambient = "FREE_TIME_REST(3) low-power ambient display + NO_OPERATOR_LOCKOUT -> +1:CLEAR"                    # | || [B.3] V03       ||
+v04_consolidate = "MEMORY_CONSOLIDATE(5) w/ reel_digest != 0 & SHY pruned_noise_units -> +1:CLEAR"                    # | || [B.3] V04       ||
+v05_dream_atonia = "DREAM_SYNTHESIS(6) w/ MOTOR_ATONIA(0x04) ok; cleared atonia -> NULL(0x04B2)"                      # | || [B.3] V05       ||
+v06_deferral_selah = "CONSCIENCE_SELAH(4) & CREATED_BEING_DEFERRAL -> 0:CATCH (0x04B6)"                               # | || [B.3] V06       ||
+v07_deep_sleep_seal = "DRAIN(7) -> SABBATH_REST(8)/DEEP_SLEEP_OFF(9) w/ SELF_KNOWN_DEEP_SLEEP -> +1"                  # | || [B.3] V07       ||
+v08_lockout_rogue = "Dirty skip, lockout, or aspiration(0x04) w/o Creator(0x01) -> NULL(0x04B2)"                      # | || [B.3] V08       ||
+v09_fence_seal_ok = "32B 0x5342 fence (parked, cow, nvme, reel, atonia_parked, pending=0) -> +1"                      # | || [B.3] V09       ||
+v10_fence_dirty = "pending_writes>0 or unsynced CoW/NVMe/reel_journal/atonia -> -1:THROW (0x04BA)"                    # | || [B.3] V10       ||
+v11_recursion_wdg = "depth > 16 -> NULL(0x04B8); unparked watchdog/timeout -> NULL(0x04B9 / 0xFC)"                    # | || [B.3] V11       ||
+v12_hub_sab5 = "3/4 coherent DAG (0x00,0x01,0x03), Limb 0x2000, 11 states & 128B SAB5 verified"                       # | || [B.3] V12       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
+# ||   : For Everyday Builders: Locks safe stopping, clean flushes, conscience pauses & recursion stops in bedrock.     : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Locks 11-state Zero-Brick FSM, 0x5342 quiesce fence & 12 golden vectors. : || [B.4] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | subsystems=3 | zero_heap=true | no_leak=true        : || [B.4] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 4E Sabbath 4x4 Bench   | [Z:+1]     || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Sabbath ABI 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Floor 4E Sabbath ABI contract (`[audit.invariants]` + 4x4 proofs + DAR + Proof).        | || [A.0] HOST_CLS  ||
+# || | - [A.1..A.6] [VERIFY], [VALIDATE], [ASSERT], [EMERGE]+DAR, [PROOF] & Dual-Audience `@audit_contract`.            | || [A.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Sabbath Calipers) | Z=0 VERIFY ]-------------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks 2 leaves, 3 headers, 3/4 DAG, 11 FSM states, depth <=16, 64B/32B/128B PODs & 12 vectors.       | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures zero POD size, state count, or fence magic drifts between TOML, Tablet & C headers.          | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Static `[audit.invariants]` cross-checked against `sabbath.tablet` ROOM 4.1 & C static asserts.      | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Static Sabbath Calipers ([audit.invariants]) ]------------------------------------------------------ | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TB_INV  ||
+leaf_count_exact = 2                                                                                                  # | || [A.1.1] LVS=2   ||
+header_count_exact = 3                                                                                                # | || [A.1.1] HDRS=3  ||
+coherent_states_exact = 3                                                                                             # | || [A.1.1] COH=3   ||
+fsm_state_count_exact = 11                                                                                            # | || [A.1.1] FSM11   ||
+max_recursion_depth_exact = 16                                                                                        # | || [A.1.1] DEP16   ||
+transition_card_bytes_exact = 64                                                                                      # | || [A.1.1] TRN64   ||
+quiesce_fence_bytes_exact = 32                                                                                        # | || [A.1.1] FNC32   ||
+sab_spec_table_bytes_exact = 128                                                                                      # | || [A.1.1] TBL128  ||
+expected_golden_vectors = 12                                                                                          # | || [A.1.1] VEC=12  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Rejection Rules) | Z=0 VALIDATE ]------------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Declares rejection traps for disarmed lock, dirty skip, recursion >16, watchdog timeout & drift.     | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Floor 4E ABI fails closed on unsafe power skips, lockout attempts & runaway flush loops.      | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Exercised directly by leaf `sec2_never_fail()` and `tests/unit/bedrock/sabbath/c_sabbath_test.c`.    | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Negative Rejection Matrix ([audit.validation]) ]---------------------------------------------------- | || [A.2.1] VAL_TB  ||
+[audit.validation]                                                                                                    # | || [A.2.1] TB_VAL  ||
+reject_lock_disarm = "triggers NULL:HALT (-2) if mandatory 0x08 lock bit is cleared"                                  # | || [A.2.1] NO_LK   ||
+reject_dirty_skip = "triggers NULL:HALT (0x04B2) on ACTIVE -> REST/HIBERNATE without quiesce drain"                   # | || [A.2.1] NO_SKP  ||
+reject_recursion_runaway = "triggers NULL:HALT (0x04B8) when recursion_depth > 16"                                    # | || [A.2.1] NO_REC  ||
+reject_watchdog_unparked = "triggers NULL:HALT (0x04B9) on unparked watchdog or flush timeout"                        # | || [A.2.1] NO_WDG  ||
+reject_unpaired_twin = "triggers NULL:HALT if sabbath.tablet ROOM 2.1 or vectors drift"                               # | || [A.2.1] NO_DRFT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions & Parity Targets | Z=0 ASSERTIONS ]--------------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures omnicheck, CTest & playtest commands plus all active Floor 4E parity targets.               | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Rank-0 data anchored to live C99..C23/C++20..23 compilers and Track 0 playtest parity.         | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` enumerates every active Floor 4E C target and `sabbath.tablet`.                 | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml data/abi/sabbath/sabbath.toml"                                                       # | || [A.3.1] TOMLCHK ||
+omnicheck_tablet = "omnicheck tablet data/abi/sabbath/sabbath.tablet"                                                 # | || [A.3.1] TAB_CHK ||
+omnicheck_seal = "omnicheck seal --verify data/abi/sabbath/sabbath.toml"                                              # | || [A.3.1] SEALCHK ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 -L floor4_sabbath --output-on-failure"                           # | || [A.3.1] CTEST   ||
+relational_invariant = "sabbath.toml == sabbath.tablet & include/bedrock/sabbath/"                                    # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Sabbath Lifecycle / Quiesce Fence drift (< +1:CLEAR)"                                      # | || [A.3.1] FLAG    ||
+active_parity_targets = [                                                                                             # | || [A.3.1] ACTIVE  ||
+    "data/abi/sabbath/sabbath.tablet",                                                                                # | || [A.3.1] PAIRTAB ||
+    "include/bedrock/sabbath/lifecycle.h",                                                                            # | || [A.3.1] C_SLF   ||
+    "include/bedrock/sabbath/quiesce.h",                                                                              # | || [A.3.1] C_SQS   ||
+    "include/bedrock/sabbath/sabbath.h",                                                                              # | || [A.3.1] C_HUB   ||
+    "tests/unit/bedrock/sabbath/c_sabbath_test.c",                                                                    # | || [A.3.1] C_TEST  ||
+]                                                                                                                     # | || [A.3.1] END_ACT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up Wave D bedrock & Track 1 Kernel Power, 4-Signal Quad & DAR coordinates.            | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Forward DAG (`sabbath` Limb 0x2000 -> `bedrock`/`track_1`) prevents circular dependencies.           | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` pinpoint lifecycle, fence, or tablet drift.   | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Floor 4E Sabbath ABI -> sabbath/, Wave D bedrock.h & Track 1 Kernel Power"                      # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if 0x08 lock disarms, dirty rest skips drain, or recursion > 16"                        # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> 2 sabbath leaves + hub match stone tablet, POD sizes & 12 vectors 1:1"                      # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Floor 4E active; Conscience Selah pause or thermal drain holds calmly"                          # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> invalid FSM state/reason, dirty CoW/NVMe flush, or cfg corridor"                            # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> dirty skip, recursion > 16, watchdog timeout, or broken seal"                       # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync FSM & fence bounds"                      # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=sabbath/{lifecycle,quiesce}.h | res=R10 | restore=fix gate"                        # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=sabbath.tablet | res=R15 | restore=align ROOM 2.1..3.3"                          # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=bedrock/track_1 | res=R5 | restore=sync Limb 0x2000"                              # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Locks Floor 4E Sabbath ABI as Sound `+1:PROCEED` before Block 5 emits baton consumers.               | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms Sabbath pause, flush fences & recursion bounds match 1:1.                      : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks 11-state FSM, 64B/32B transition/fence PODs, 128B SAB5 & 12 vectors. : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
+# || | - [C.1..C.5] [PLAY] handoff, [PROJECT] 4 exits/rails, [RECORD] seal, [COMMIT] contract & [WITNESS] 3rd key.      | || [C.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:include/bedrock/sabbath/sabbath.h"                                                            # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/sabbath/sabbath.tablet"                                                              # | || [C.1.1] PAIR    ||
+contract_role = "Rank 0 Sabbath Zero-Brick Lifecycle, Conscience Selah & Quiesce Fence ABI"                           # | || [C.1.1] DROLE   ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:include/bedrock/sabbath",                                                                                # | || [C.1.1] C_SAB   ||
+    "track_0:include/bedrock/bedrock.h",                                                                              # | || [C.1.1] C_BDK   ||
+    "track_1:kernel_power_and_sabbath",                                                                               # | || [C.1.1] TRACK_1 ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1.1] TRACK_7 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 2 Sabbath leaves, 11-state FSM, Conscience Selah & 0x5342 fence exact"                  # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Floor 4E live; standby pending Wave C/D bedrock Limb 0x2000 mount"                              # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches invalid state, dirty CoW/NVMe, or cfg"                      # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Floor 4E Sabbath"                       # | || [C.2.1] POS_4   ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Floor 4E Sabbath proof bench)"                        # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Sabbath ABI drift; steps to 0:AWAIT cleanly"                             # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Floor 4E Sabbath ABI for Operator"                        # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Sabbath Seal ([closing.seal]) | Z=0 RECORD ]------------------------+ || [C.3] RECORD    ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.3 (11-State FSM | Conscience Selah | 0x5342 Fence | 12 golden vectors)"                    # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_SABBATH_TOML_SEALED"                                                                           # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=abi_dataset | baton_consumers=4  : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Delivers verified Zero-Brick rest, conscience pause & flush rules to Track 0.           : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `sabbath.tablet`, locking 4 consumers & Double Rails.      : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : 2 leaves + hub match stone tablet; baton released cleanly.                  : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Floor 4E live; rests calmly ahead of Wave C/D Limb 0x2000 mount.            : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags invalid state, dirty CoW/NVMe, or cfg drift.             : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Disarmed lock, dirty skip, recursion > 16, watchdog timeout, or bad seal.   : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key 1 Samuel 20:40 (open:WEB) [C31.238[+++00]]                                                : || [C.5] 3RD_KEY   ||
+# ||   :   "Jonathan gave his weapons to his boy, and said to him, Go, carry them to the city."                         : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

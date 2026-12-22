@@ -217,6 +217,11 @@ Desktop.ini
 !/omnicode/docs/
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/
+!/omnicode/.\[open-source-era\]/
+/omnicode/.\[open-source-era\]/state/
+/omnicode/.\[open-source-era\]/.opencode/
+/omnicode/.\[open-source-era\]/AGENTS.md
+/omnicode/.\[open-source-era\]/opencode.json
 
 # ------------------------------------------------------------------------------
 # 3.7 Private Non-Public-Domain Corpora & Incoming Staging Drops

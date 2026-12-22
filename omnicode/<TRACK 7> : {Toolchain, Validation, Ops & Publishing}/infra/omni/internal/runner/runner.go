@@ -96,6 +96,7 @@ import (                                                                        
     "sort"                                                                                                           // | || [O.1] STD_SORT  ||
     "strconv"                                                                                                        // | || [O.1] STD_SCV   ||
     "strings"                                                                                                        // | || [O.1] STD_STR   ||
+    "time"                                                                                                           // | || [O.1] STD_TIME  ||
     "omnicode/track7/infra/omni/internal/presets"                                                                    // | || [O.1] INT_PRE   ||
     "omnicode/track7/infra/omni/internal/workspace"                                                                  // | || [O.1] INT_WS    ||
 )                                                                                                                    // | || [O.1] IMP_END   ||
@@ -159,6 +160,7 @@ type Options struct {                                                           
     WriteFmt    bool                                                                                                 // | || [O.5] OPT_WRT   ||
     Release     bool                                                                                                 // | || [O.5] OPT_REL   ||
     NoTools     bool                                                                                                 // | || [O.5] OPT_NOTL  ||
+    Force       bool                                                                                                 // | || [O.5] OPT_FRC   ||
 }                                                                                                                    // | || [O.5] OPT_END   ||
 // Context bundles discovered workspace state, manifest, stdout/stderr, and CLI options.                             // | || [O.5] DOC_CTX   ||
 type Context struct {                                                                                                // | || [O.5] TYPE_CTX  ||
@@ -215,9 +217,11 @@ func writeHelp(out io.Writer) {                                                 
     _, _ = fmt.Fprintln(out, "  cmake [audit|gcc|clang|release] Audit CMake House or run preset")                    // | || [B.1] HLP_13D   ||
     _, _ = fmt.Fprintln(out, "  bios [audit|sync]     Audit CPI-SI BIOS or sync ![.agents] mirror")                  // | || [B.1] HLP_13E   ||
     _, _ = fmt.Fprintln(out, "  analyze [t0]          Run baton-staged gcc -fanalyzer + clang-tidy")                 // | || [B.1] HLP_13F   ||
+    _, _ = fmt.Fprintln(out, "  verify [auto|t0|t7]   Run DAG-smart baton-gated full verification")                  // | || [B.1] HLP_13G   ||
+    _, _ = fmt.Fprintln(out, "  baton [status|clean]  Inspect or clear test_batons receipts")                        // | || [B.1] HLP_13H   ||
     _, _ = fmt.Fprintln(out, "  gate [t0|t7|all]      Run full build+test+lint+track+fmt+seal")                      // | || [B.1] HLP_14    ||
     _, _ = fmt.Fprintln(out, "Flags: --dry-run --release -v --preset <n> --reconfigure --write")                     // | || [B.1] HLP_15    ||
-    _, _ = fmt.Fprintln(out, "       --no-tools -L|--label <label> -j|--jobs <n>")                                   // | || [B.1] HLP_16    ||
+    _, _ = fmt.Fprintln(out, "       --no-tools -f|--force|--cold -L|--label <lbl> -j|--jobs <n>")                   // | || [B.1] HLP_16    ||
 }                                                                                                                    // | || [B.1] HLP_END   ||
 func parsePositiveJobs(raw string) (int, error) {                                                                    // | || [B.1] FN_PJ     ||
     v, err := strconv.Atoi(strings.TrimSpace(raw))                                                                   // | || [B.1] PJ_ATOI   ||
@@ -252,6 +256,8 @@ func ParseArgs(args []string) (Options, error) {                                
             opts.Release = true                                                                                      // | || [B.1] SET_REL   ||
         case "--no-tools":                                                                                           // | || [B.1] FL_NOTL   ||
             opts.NoTools = true                                                                                      // | || [B.1] SET_NOTL  ||
+        case "-f", "--force", "--cold":                                                                              // | || [B.1] FL_FRC    ||
+            opts.Force = true                                                                                        // | || [B.1] SET_FRC   ||
         case "-L", "--label":                                                                                        // | || [B.1] FL_LBL    ||
             if i+1 >= len(args) {                                                                                    // | || [B.1] CHK_LV    ||
                 return opts, errors.New("--label requires a value")                                                  // | || [B.1] ERR_LV    ||
@@ -332,6 +338,9 @@ func openContext(opts Options, out, errOut io.Writer) (*Context, error) {       
     if err != nil {                                                                                                  // | || [B.1] CHK_ME    ||
         return nil, err                                                                                              // | || [B.1] RET_ME    ||
     }                                                                                                                // | || [B.1] END_ME    ||
+    if strings.TrimSpace(os.Getenv("OMNI_FORCE")) == "1" {                                                           // | || [B.1] ENV_FRC   ||
+        opts.Force = true                                                                                            // | || [B.1] SET_EFRC  ||
+    }                                                                                                                // | || [B.1] END_EFRC  ||
     return &Context{                                                                                                 // | || [B.1] RET_CTX   ||
         Root: root, Manifest: manifest, Tracks: tmap, Opts: opts, Out: out, ErrOut: errOut,                          // | || [B.1] SET_CTX   ||
     }, nil                                                                                                           // | || [B.1] CTX_OK    ||
@@ -522,6 +531,10 @@ func (c *Context) cmdStatus() error {                                           
     _, _ = fmt.Fprintf(c.Out, "Aliases   : %d active inside %s\n",                                                   // | || [B.3] PRT_AL    ||
         len(aliases), workspace.AliasesRoot(c.Root))                                                                 // | || [B.3] AL_CNT    ||
     _, _ = fmt.Fprintf(c.Out, "Headroom  : %s\n", ProbeHostHeadroom(c.Opts.Jobs).FormatSummary())                    // | || [B.3] PRT_HR    ||
+    ldg := LoadBatonLedger(c.Root)                                                                                   // | || [B.3] LD_BTN    ||
+    bTot, bMax, _ := ldg.Summary()                                                                                   // | || [B.3] SM_BTN    ||
+    _, _ = fmt.Fprintf(c.Out, "Batons    : %d ledger (max_reuses=%d/%d) | %d c_probes\n",                            // | || [B.3] PRT_BTN   ||
+        bTot, bMax, ldg.MaxReuses, CountCProbeBatons(c.Root))                                                        // | || [B.3] PRT_BTN2  ||
     for _, ts := range c.Manifest.Tracks {                                                                           // | || [B.3] LP_TRK    ||
         td, ok := c.Tracks[ts.ID]                                                                                    // | || [B.3] GET_TD    ||
         if !ok {                                                                                                     // | || [B.3] MISS_TD   ||
@@ -652,6 +665,113 @@ func (c *Context) buildTrack(tid string) error {                                
     }                                                                                                                // | || [B.3] END_SWB   ||
 }                                                                                                                    // | || [B.3] BLDT_END  ||
                                                                                                                      // | || [B.3] SP_B3D    ||
+func (c *Context) runTrack0CTestBatons(                                                                              // | || [B.3] FN_CTB    ||
+    ts presets.TrackSpec, td workspace.TrackDir, explicitLabel string,                                               // | || [B.3] FN_CTB2   ||
+) error {                                                                                                            // | || [B.3] FN_CTB3   ||
+    cp, err := c.selectCMakePreset(ts)                                                                               // | || [B.3] GET_CP    ||
+    if err != nil {                                                                                                  // | || [B.3] ERR_CP    ||
+        return err                                                                                                   // | || [B.3] RET_CP    ||
+    }                                                                                                                // | || [B.3] END_CP    ||
+    buildDir := filepath.Join(c.Root, cp.BuildDir)                                                                   // | || [B.3] BD_DIR    ||
+    h := ProbeHostHeadroom(c.Opts.Jobs)                                                                              // | || [B.3] PRB_H     ||
+    baseArgs := []string{                                                                                            // | || [B.3] CT_BASE   ||
+        "--test-dir", buildDir, "-j", strconv.Itoa(h.CTestJobs), "--output-on-failure",                              // | || [B.3] CT_BASE2  ||
+    }                                                                                                                // | || [B.3] CT_BASE3  ||
+    lbl := strings.TrimSpace(explicitLabel)                                                                          // | || [B.3] TRM_LB    ||
+    if c.Opts.DryRun {                                                                                               // | || [B.3] DRY_CT    ||
+        if lbl != "" {                                                                                               // | || [B.3] HAS_DLB   ||
+            baseArgs = append(baseArgs, "-L", lbl)                                                                   // | || [B.3] ADD_DLB   ||
+        }                                                                                                            // | || [B.3] END_DLB   ||
+        return c.runCmd(c.Root, nil, "ctest", baseArgs...)                                                           // | || [B.3] RUN_DCT   ||
+    }                                                                                                                // | || [B.3] END_DRY   ||
+    dag, dagErr := BuildTrack0DAG(td.AbsPath)                                                                        // | || [B.3] BLD_DAG   ||
+    if dagErr != nil {                                                                                               // | || [B.3] CHK_DAG   ||
+        return dagErr                                                                                                // | || [B.3] RET_DAG   ||
+    }                                                                                                                // | || [B.3] END_DAG   ||
+    ldg := LoadBatonLedger(c.Root)                                                                                   // | || [B.3] LD_LDG    ||
+    presetSig := cp.Name + "|" + cp.BuildType + "|" + cp.CCompiler                                                   // | || [B.3] PR_SIG    ||
+    floors := Track0CTestFloors()                                                                                    // | || [B.3] ALL_FLR   ||
+    if lbl != "" {                                                                                                   // | || [B.3] EXP_LBL   ||
+        var matched *CTestFloorSpec                                                                                  // | || [B.3] MTC_PTR   ||
+        for i := range floors {                                                                                      // | || [B.3] LP_MTC    ||
+            if floors[i].Label == lbl {                                                                              // | || [B.3] HIT_MTC   ||
+                matched = &floors[i]                                                                                 // | || [B.3] SET_MTC   ||
+                break                                                                                                // | || [B.3] BRK_MTC   ||
+            }                                                                                                        // | || [B.3] END_MTC   ||
+        }                                                                                                            // | || [B.3] END_LPM   ||
+        if matched != nil {                                                                                          // | || [B.3] HAS_MTC   ||
+            dig, dErr := FloorClosureSemanticDigest(c.Root, dag, *matched, presetSig)                                // | || [B.3] DIG_MTC   ||
+            key := "t0:ctest:" + cp.Name + ":" + matched.Label                                                       // | || [B.3] KEY_MTC   ||
+            if dErr == nil {                                                                                         // | || [B.3] CHK_MD    ||
+                if hit, reu, lim := ldg.CheckAndTouch(key, dig, c.Opts.Force); hit {                                 // | || [B.3] HIT_MB    ||
+                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_MB    ||
+                    _, _ = fmt.Fprintf(c.Out,                                                                        // | || [B.3] PRT_MB    ||
+                        "OMNI [ctest %s] [BATON +1:PROCEED] (reuses=%d/%d)\n", lbl, reu, lim)                        // | || [B.3] PRT_MB2   ||
+                    return nil                                                                                       // | || [B.3] RET_MB    ||
+                }                                                                                                    // | || [B.3] END_HMB   ||
+            }                                                                                                        // | || [B.3] END_CMD   ||
+            t0 := time.Now()                                                                                         // | || [B.3] T_MTC     ||
+            if err := c.runCmd(c.Root, nil, "ctest", append(baseArgs, "-L", lbl)...); err != nil {                   // | || [B.3] RUN_MTC   ||
+                return err                                                                                           // | || [B.3] ERR_MTC   ||
+            }                                                                                                        // | || [B.3] END_RMT   ||
+            if dErr == nil {                                                                                         // | || [B.3] MNT_MTC   ||
+                ldg.Mint(key, dig, "semantic", time.Since(t0).Milliseconds())                                        // | || [B.3] DO_MM     ||
+                _ = ldg.Save()                                                                                       // | || [B.3] SV_MM     ||
+            }                                                                                                        // | || [B.3] END_MM    ||
+            return nil                                                                                               // | || [B.3] OK_MTC    ||
+        }                                                                                                            // | || [B.3] END_HM    ||
+        return c.runCmd(c.Root, nil, "ctest", append(baseArgs, "-L", lbl)...)                                        // | || [B.3] RUN_LBL   ||
+    }                                                                                                                // | || [B.3] END_EXL   ||
+    type floorItem struct {                                                                                          // | || [B.3] FLR_TYP   ||
+        label string                                                                                                 // | || [B.3] FT_LBL    ||
+        key   string                                                                                                 // | || [B.3] FT_KEY    ||
+        dig   string                                                                                                 // | || [B.3] FT_DIG    ||
+    }                                                                                                                // | || [B.3] FT_END    ||
+    var dirty []floorItem                                                                                            // | || [B.3] SL_DRT    ||
+    batonHits := 0                                                                                                   // | || [B.3] HIT_0     ||
+    for _, fl := range floors {                                                                                      // | || [B.3] LP_FLR    ||
+        dig, dErr := FloorClosureSemanticDigest(c.Root, dag, fl, presetSig)                                          // | || [B.3] DIG_FLR   ||
+        key := "t0:ctest:" + cp.Name + ":" + fl.Label                                                                // | || [B.3] KEY_FLR   ||
+        if dErr == nil {                                                                                             // | || [B.3] CHK_FD    ||
+            if hit, _, _ := ldg.CheckAndTouch(key, dig, c.Opts.Force); hit {                                         // | || [B.3] HIT_FLR   ||
+                batonHits++                                                                                          // | || [B.3] INC_BH    ||
+                continue                                                                                             // | || [B.3] CNT_FLR   ||
+            }                                                                                                        // | || [B.3] END_HFL   ||
+        }                                                                                                            // | || [B.3] END_CFD   ||
+        dirty = append(dirty, floorItem{label: fl.Label, key: key, dig: dig})                                        // | || [B.3] ADD_DRT   ||
+    }                                                                                                                // | || [B.3] END_LPF   ||
+    if len(dirty) == 0 {                                                                                             // | || [B.3] ALL_HIT   ||
+        _ = ldg.Save()                                                                                               // | || [B.3] SAV_ALL   ||
+        _, _ = fmt.Fprintf(c.Out,                                                                                    // | || [B.3] PRT_ALL   ||
+            "OMNI [ctest %s] %d/%d floors [BATON +1:PROCEED] (0 dirty)\n",                                           // | || [B.3] PRT_ALL2  ||
+            cp.Name, batonHits, len(floors))                                                                         // | || [B.3] PRT_ALL3  ||
+        return nil                                                                                                   // | || [B.3] RET_ALL   ||
+    }                                                                                                                // | || [B.3] END_ALL   ||
+    runArgs := append([]string{}, baseArgs...)                                                                       // | || [B.3] CPY_BA    ||
+    if len(dirty) < len(floors) {                                                                                    // | || [B.3] PART_CT   ||
+        lbls := make([]string, len(dirty))                                                                           // | || [B.3] MK_LBLS   ||
+        for i, d := range dirty {                                                                                    // | || [B.3] LP_DLB    ||
+            lbls[i] = d.label                                                                                        // | || [B.3] SET_DLB   ||
+        }                                                                                                            // | || [B.3] END_LDL   ||
+        regex := "^(" + strings.Join(lbls, "|") + ")$"                                                               // | || [B.3] MK_RGX    ||
+        _, _ = fmt.Fprintf(c.Out, "OMNI [ctest %s] dirty=%d/%d baton=%d labels=%s\n",                                // | || [B.3] PRT_PRT   ||
+            cp.Name, len(dirty), len(floors), batonHits, strings.Join(lbls, ","))                                    // | || [B.3] PRT_PRT2  ||
+        runArgs = append(runArgs, "-L", regex)                                                                       // | || [B.3] ADD_RGX   ||
+    }                                                                                                                // | || [B.3] END_PCT   ||
+    t0 := time.Now()                                                                                                 // | || [B.3] T_RUN     ||
+    if err := c.runCmd(c.Root, nil, "ctest", runArgs...); err != nil {                                               // | || [B.3] RUN_CT    ||
+        return err                                                                                                   // | || [B.3] ERR_CT    ||
+    }                                                                                                                // | || [B.3] END_RCT   ||
+    durMs := time.Since(t0).Milliseconds()                                                                           // | || [B.3] DUR_CT    ||
+    for _, d := range dirty {                                                                                        // | || [B.3] LP_MNT    ||
+        if d.dig != "" {                                                                                             // | || [B.3] HAS_DIG   ||
+            ldg.Mint(d.key, d.dig, "semantic", durMs)                                                                // | || [B.3] DO_MNT    ||
+        }                                                                                                            // | || [B.3] END_HDG   ||
+    }                                                                                                                // | || [B.3] END_LMN   ||
+    _ = ldg.Save()                                                                                                   // | || [B.3] SAV_CT    ||
+    return nil                                                                                                       // | || [B.3] OK_CTB    ||
+}                                                                                                                    // | || [B.3] END_CTB   ||
+                                                                                                                     // | || [B.3] SP_B3D    ||
 func (c *Context) testTrack(tid string) error {                                                                      // | || [B.3] FN_TST    ||
     ts, ok := presets.ResolveTrack(c.Manifest, tid)                                                                  // | || [B.3] RES_TS    ||
     td, hasDir := c.Tracks[tid]                                                                                      // | || [B.3] GET_TD    ||
@@ -660,31 +780,69 @@ func (c *Context) testTrack(tid string) error {                                 
     }                                                                                                                // | || [B.3] END_TD    ||
     switch tid {                                                                                                     // | || [B.3] SW_TST    ||
     case "t0":                                                                                                       // | || [B.3] TST_T0    ||
-        cp, err := c.selectCMakePreset(ts)                                                                           // | || [B.3] GET_CP    ||
-        if err != nil {                                                                                              // | || [B.3] ERR_CP    ||
-            return err                                                                                               // | || [B.3] RET_CP    ||
-        }                                                                                                            // | || [B.3] END_CP    ||
-        buildDir := filepath.Join(c.Root, cp.BuildDir)                                                               // | || [B.3] BD_DIR    ||
-        h := ProbeHostHeadroom(c.Opts.Jobs)                                                                          // | || [B.3] PRB_H     ||
-        err = c.runCmd(c.Root, nil, "ctest", "--test-dir", buildDir,                                                 // | || [B.3] RUN_CTST  ||
-            "-j", strconv.Itoa(h.CTestJobs), "--output-on-failure")                                                  // | || [B.3] CT_ARGS   ||
-        if err != nil {                                                                                              // | || [B.3] CHK_CT    ||
-            return err                                                                                               // | || [B.3] ERR_CT    ||
-        }                                                                                                            // | || [B.3] END_CT    ||
+        if err := c.runTrack0CTestBatons(ts, td, ""); err != nil {                                                   // | || [B.3] RUN_CTB   ||
+            return err                                                                                               // | || [B.3] ERR_CTB   ||
+        }                                                                                                            // | || [B.3] END_CTB2  ||
+        relTag := "debug"                                                                                            // | || [B.3] REL_TAG   ||
+        if c.Opts.Release {                                                                                          // | || [B.3] IF_RTAG   ||
+            relTag = "release"                                                                                       // | || [B.3] SET_RTAG  ||
+        }                                                                                                            // | || [B.3] END_RTAG  ||
+        var ldg *BatonLedger                                                                                         // | || [B.3] T0_LDG    ||
+        var t0Dig string                                                                                             // | || [B.3] T0_DIG    ||
+        t0Key := "t0:cargo_test:" + relTag                                                                           // | || [B.3] T0_KEY    ||
+        if !c.Opts.DryRun {                                                                                          // | || [B.3] CHK_T0B   ||
+            ldg = LoadBatonLedger(c.Root)                                                                            // | || [B.3] LD_T0L    ||
+            if d, dErr := TrackInputDigest(c.Root, "t0", td, "semantic", ""); dErr == nil {                          // | || [B.3] DIG_T0    ||
+                t0Dig = d                                                                                            // | || [B.3] SET_T0D   ||
+                if hit, reu, lim := ldg.CheckAndTouch(t0Key, t0Dig, c.Opts.Force); hit {                             // | || [B.3] HIT_T0B   ||
+                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_T0B   ||
+                    _, _ = fmt.Fprintf(c.Out,                                                                        // | || [B.3] PRT_T0B   ||
+                        "OMNI [test t0:cargo] [BATON +1:PROCEED] (reuses=%d/%d)\n", reu, lim)                        // | || [B.3] PRT_T0B2  ||
+                    return nil                                                                                       // | || [B.3] RET_T0B   ||
+                }                                                                                                    // | || [B.3] END_HT0B  ||
+            }                                                                                                        // | || [B.3] END_DT0   ||
+        }                                                                                                            // | || [B.3] END_CT0B  ||
         manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                      // | || [B.3] T0_MAN    ||
+        var extraEnv []string                                                                                        // | || [B.3] EX_ENV    ||
+        if c.Opts.Force {                                                                                            // | || [B.3] IF_FRC    ||
+            extraEnv = []string{"OMNI_FORCE_PROBES=1"}                                                               // | || [B.3] SET_FP    ||
+        }                                                                                                            // | || [B.3] END_FRC   ||
         runT0Test := func(extra ...string) error {                                                                   // | || [B.3] FN_T0T    ||
             args := []string{"test", "--manifest-path", manifest}                                                    // | || [B.3] T_ARGS    ||
             if c.Opts.Release {                                                                                      // | || [B.3] T_IFREL   ||
                 args = append(args, "--release")                                                                     // | || [B.3] T_AREL    ||
             }                                                                                                        // | || [B.3] T_ENDR    ||
             args = append(args, extra...)                                                                            // | || [B.3] T_APP     ||
-            return c.runCmd(td.AbsPath, nil, "cargo", args...)                                                       // | || [B.3] T_RUN     ||
+            return c.runCmd(td.AbsPath, extraEnv, "cargo", args...)                                                  // | || [B.3] T_RUN     ||
         }                                                                                                            // | || [B.3] END_T0T   ||
+        t0Start := time.Now()                                                                                        // | || [B.3] T0_STRT   ||
         if err := runT0Test("--", "--test-threads=1"); err != nil {                                                  // | || [B.3] T0_CRG1   ||
             return err                                                                                               // | || [B.3] ERR_C1    ||
         }                                                                                                            // | || [B.3] END_C1    ||
-        return runT0Test("--no-default-features", "--features", "bare_metal")                                        // | || [B.3] T0_BARE   ||
+        if err := runT0Test("--no-default-features", "--features", "bare_metal"); err != nil {                       // | || [B.3] T0_BARE   ||
+            return err                                                                                               // | || [B.3] ERR_BM    ||
+        }                                                                                                            // | || [B.3] END_BM    ||
+        if ldg != nil && t0Dig != "" {                                                                               // | || [B.3] MNT_T0    ||
+            ldg.Mint(t0Key, t0Dig, "semantic", time.Since(t0Start).Milliseconds())                                   // | || [B.3] DO_MT0    ||
+            _ = ldg.Save()                                                                                           // | || [B.3] SV_MT0    ||
+        }                                                                                                            // | || [B.3] END_MT0   ||
+        return nil                                                                                                   // | || [B.3] OK_T0T    ||
     case "t7":                                                                                                       // | || [B.3] TST_T7    ||
+        var ldg *BatonLedger                                                                                         // | || [B.3] T7_LDG    ||
+        var t7Dig string                                                                                             // | || [B.3] T7_DIG    ||
+        if !c.Opts.DryRun {                                                                                          // | || [B.3] CHK_T7B   ||
+            ldg = LoadBatonLedger(c.Root)                                                                            // | || [B.3] LD_T7L    ||
+            if d, dErr := TrackInputDigest(c.Root, "t7", td, "semantic", ""); dErr == nil {                          // | || [B.3] DIG_T7    ||
+                t7Dig = d                                                                                            // | || [B.3] SET_T7D   ||
+                if hit, reu, lim := ldg.CheckAndTouch("t7:test", t7Dig, c.Opts.Force); hit {                         // | || [B.3] HIT_T7B   ||
+                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_T7B   ||
+                    _, _ = fmt.Fprintf(c.Out,                                                                        // | || [B.3] PRT_T7B   ||
+                        "OMNI [test t7] [BATON +1:PROCEED] (reuses=%d/%d)\n", reu, lim)                              // | || [B.3] PRT_T7B2  ||
+                    return nil                                                                                       // | || [B.3] RET_T7B   ||
+                }                                                                                                    // | || [B.3] END_HT7B  ||
+            }                                                                                                        // | || [B.3] END_DT7   ||
+        }                                                                                                            // | || [B.3] END_CT7B  ||
+        t7Start := time.Now()                                                                                        // | || [B.3] T7_STRT   ||
         manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                      // | || [B.3] T7_MAN    ||
         err := c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest)                               // | || [B.3] T7_CRG    ||
         if err != nil {                                                                                              // | || [B.3] CHK_T7C   ||
@@ -694,7 +852,16 @@ func (c *Context) testTrack(tid string) error {                                 
         if err := c.runCmd(goDir, nil, "go", "vet", "./..."); err != nil {                                           // | || [B.3] GO_VET    ||
             return err                                                                                               // | || [B.3] ERR_GV    ||
         }                                                                                                            // | || [B.3] END_GV    ||
-        return c.runCmd(goDir, nil, "go", "test", "-count=1", "-race", "./tests/...")                                // | || [B.3] GO_TST    ||
+        if err := c.runCmd(                                                                                          // | || [B.3] GO_TST    ||
+            goDir, nil, "go", "test", "-count=1", "-race", "./tests/...",                                            // | || [B.3] GO_TST2   ||
+        ); err != nil {                                                                                              // | || [B.3] GO_TST3   ||
+            return err                                                                                               // | || [B.3] ERR_GT    ||
+        }                                                                                                            // | || [B.3] END_GT    ||
+        if ldg != nil && t7Dig != "" {                                                                               // | || [B.3] MNT_T7    ||
+            ldg.Mint("t7:test", t7Dig, "semantic", time.Since(t7Start).Milliseconds())                               // | || [B.3] DO_MT7    ||
+            _ = ldg.Save()                                                                                           // | || [B.3] SV_MT7    ||
+        }                                                                                                            // | || [B.3] END_MT7   ||
+        return nil                                                                                                   // | || [B.3] OK_T7T    ||
     default:                                                                                                         // | || [B.3] TST_DEF   ||
         return fmt.Errorf("unsupported test track %q", tid)                                                          // | || [B.3] ERR_TST   ||
     }                                                                                                                // | || [B.3] END_SWT   ||
@@ -706,6 +873,26 @@ func (c *Context) lintTrack(tid string) error {                                 
     if !ok || !hasDir {                                                                                              // | || [B.3] CHK_TD    ||
         return fmt.Errorf("track %q unavailable", tid)                                                               // | || [B.3] ERR_TD    ||
     }                                                                                                                // | || [B.3] END_TD    ||
+    var ldg *BatonLedger                                                                                             // | || [B.3] LNT_LDG   ||
+    var lntDig string                                                                                                // | || [B.3] LNT_DIG   ||
+    lntKey := tid + ":lint"                                                                                          // | || [B.3] LNT_KEY   ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.3] CHK_LNTB  ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.3] LD_LNTL   ||
+        toolBin := ""                                                                                                // | || [B.3] TB_DEF    ||
+        if tid == "t7" {                                                                                             // | || [B.3] TB_T7     ||
+            toolBin = c.omnicheckPath()                                                                              // | || [B.3] TB_OC     ||
+        }                                                                                                            // | || [B.3] END_TBT   ||
+        if d, dErr := TrackInputDigest(c.Root, tid, td, "semantic", toolBin); dErr == nil {                          // | || [B.3] DIG_LNT   ||
+            lntDig = d                                                                                               // | || [B.3] SET_LD    ||
+            if hit, reu, lim := ldg.CheckAndTouch(lntKey, lntDig, c.Opts.Force); hit {                               // | || [B.3] HIT_LNT   ||
+                _ = ldg.Save()                                                                                       // | || [B.3] SAV_LNT   ||
+                _, _ = fmt.Fprintf(c.Out,                                                                            // | || [B.3] PRT_LNT   ||
+                    "OMNI [lint %s] [BATON +1:PROCEED] (reuses=%d/%d)\n", tid, reu, lim)                             // | || [B.3] PRT_LNT2  ||
+                return nil                                                                                           // | || [B.3] RET_LNT   ||
+            }                                                                                                        // | || [B.3] END_HLN   ||
+        }                                                                                                            // | || [B.3] END_DLN   ||
+    }                                                                                                                // | || [B.3] END_CLB   ||
+    t0 := time.Now()                                                                                                 // | || [B.3] LNT_T0    ||
     manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.3] MAN_PTH   ||
     if err := c.runCmd(td.AbsPath, nil, "cargo", "clippy", "--manifest-path",                                        // | || [B.3] DO_CLP    ||
         manifest, "--all-targets", "--", "-D", "warnings"); err != nil {                                             // | || [B.3] CLP_ARGS  ||
@@ -716,8 +903,14 @@ func (c *Context) lintTrack(tid string) error {                                 
         if err := c.runCmd(goDir, nil, "go", "vet", "./..."); err != nil {                                           // | || [B.3] GV_T7     ||
             return err                                                                                               // | || [B.3] ERR_GVT7  ||
         }                                                                                                            // | || [B.3] END_GVT7  ||
-        return c.runCmd(c.Root, nil, c.omnicheckPath(), "self-audit")                                                // | || [B.3] DO_SA     ||
+        if err := c.runCmd(c.Root, nil, c.omnicheckPath(), "self-audit"); err != nil {                               // | || [B.3] DO_SA     ||
+            return err                                                                                               // | || [B.3] ERR_SA    ||
+        }                                                                                                            // | || [B.3] END_SA    ||
     }                                                                                                                // | || [B.3] END_T7    ||
+    if ldg != nil && lntDig != "" {                                                                                  // | || [B.3] MNT_LNT   ||
+        ldg.Mint(lntKey, lntDig, "semantic", time.Since(t0).Milliseconds())                                          // | || [B.3] DO_MLN    ||
+        _ = ldg.Save()                                                                                               // | || [B.3] SV_MLN    ||
+    }                                                                                                                // | || [B.3] END_MLN   ||
     return nil                                                                                                       // | || [B.3] LNT_OK    ||
 }                                                                                                                    // | || [B.3] LNT_END   ||
                                                                                                                      // | || [B.3] SP_B3F    ||
@@ -794,6 +987,69 @@ func collectSealedFiles(trackDir string) ([]string, error) {                    
     return files, err                                                                                                // | || [B.3] RET_CSL   ||
 }                                                                                                                    // | || [B.3] CSEAL_END ||
                                                                                                                      // | || [B.3] SP_B3J    ||
+func (c *Context) omnicheckStamp() string {                                                                          // | || [B.3] FN_OCST   ||
+    if st, err := os.Stat(c.omnicheckPath()); err == nil {                                                           // | || [B.3] ST_OC     ||
+        return fmt.Sprintf("oc:%d:%d", st.Size(), st.ModTime().UnixNano())                                           // | || [B.3] FMT_OC    ||
+    }                                                                                                                // | || [B.3] END_SOC   ||
+    return "oc:absent"                                                                                               // | || [B.3] RET_NOC   ||
+}                                                                                                                    // | || [B.3] END_OCST  ||
+func (c *Context) runPerFileRawBaton(                                                                                // | || [B.3] FN_PFRB   ||
+    verb, tid, trackRoot string, files []string, ocArgsPrefix []string,                                              // | || [B.3] FN_PFRB2  ||
+) error {                                                                                                            // | || [B.3] FN_PFRB3  ||
+    if c.Opts.DryRun {                                                                                               // | || [B.3] DRY_PF    ||
+        args := append(append([]string{}, ocArgsPrefix...), files...)                                                // | || [B.3] DRY_A     ||
+        return c.runCmd(c.Root, nil, c.omnicheckPath(), args...)                                                     // | || [B.3] DRY_RUN   ||
+    }                                                                                                                // | || [B.3] END_DPF   ||
+    ldg := LoadBatonLedger(c.Root)                                                                                   // | || [B.3] LD_PF     ||
+    stamp := c.omnicheckStamp()                                                                                      // | || [B.3] ST_PF     ||
+    type dirtyFile struct {                                                                                          // | || [B.3] DF_TYP    ||
+        path string                                                                                                  // | || [B.3] DF_P      ||
+        key  string                                                                                                  // | || [B.3] DF_K      ||
+        dig  string                                                                                                  // | || [B.3] DF_D      ||
+    }                                                                                                                // | || [B.3] DF_END    ||
+    var dirty []dirtyFile                                                                                            // | || [B.3] SL_DRT    ||
+    batonHits := 0                                                                                                   // | || [B.3] BH_0      ||
+    for _, f := range files {                                                                                        // | || [B.3] LP_PF     ||
+        rel, _ := filepath.Rel(trackRoot, f)                                                                         // | || [B.3] REL_PF    ||
+        key := verb + ":" + tid + ":" + filepath.ToSlash(rel)                                                        // | || [B.3] KEY_PF    ||
+        rawDig, rErr := RawFileDigest(f)                                                                             // | || [B.3] RAW_PF    ||
+        dig := ""                                                                                                    // | || [B.3] DIG_0     ||
+        if rErr == nil {                                                                                             // | || [B.3] CHK_RD    ||
+            dig = RawBytesDigest([]byte(stamp + "|" + rawDig))                                                       // | || [B.3] CMB_DIG   ||
+            if hit, _, _ := ldg.CheckAndTouch(key, dig, c.Opts.Force); hit {                                         // | || [B.3] HIT_PF    ||
+                batonHits++                                                                                          // | || [B.3] INC_BH    ||
+                continue                                                                                             // | || [B.3] CNT_PF    ||
+            }                                                                                                        // | || [B.3] END_HPF   ||
+        }                                                                                                            // | || [B.3] END_CRD   ||
+        dirty = append(dirty, dirtyFile{path: f, key: key, dig: dig})                                                // | || [B.3] ADD_DF    ||
+    }                                                                                                                // | || [B.3] END_LPF   ||
+    if len(dirty) == 0 {                                                                                             // | || [B.3] ALL_PF    ||
+        _ = ldg.Save()                                                                                               // | || [B.3] SAV_PF    ||
+        _, _ = fmt.Fprintf(c.Out,                                                                                    // | || [B.3] PRT_PF0   ||
+            "OMNI [%s %s] files=%d (live=0 baton=%d) [BATON +1:PROCEED]\n",                                          // | || [B.3] PRT_PF1   ||
+            verb, tid, len(files), batonHits)                                                                        // | || [B.3] PRT_PF2   ||
+        return nil                                                                                                   // | || [B.3] RET_PF0   ||
+    }                                                                                                                // | || [B.3] END_APF   ||
+    dirtyPaths := make([]string, len(dirty))                                                                         // | || [B.3] MK_DP     ||
+    for i, d := range dirty {                                                                                        // | || [B.3] LP_DP     ||
+        dirtyPaths[i] = d.path                                                                                       // | || [B.3] SET_DP    ||
+    }                                                                                                                // | || [B.3] END_LDP   ||
+    t0 := time.Now()                                                                                                 // | || [B.3] T_PF      ||
+    args := append(append([]string{}, ocArgsPrefix...), dirtyPaths...)                                               // | || [B.3] BLD_A     ||
+    if err := c.runCmd(c.Root, nil, c.omnicheckPath(), args...); err != nil {                                        // | || [B.3] RUN_PF    ||
+        return err                                                                                                   // | || [B.3] ERR_PF    ||
+    }                                                                                                                // | || [B.3] END_RPF   ||
+    durMs := time.Since(t0).Milliseconds()                                                                           // | || [B.3] DUR_PF    ||
+    for _, d := range dirty {                                                                                        // | || [B.3] LP_MPF    ||
+        if d.dig != "" {                                                                                             // | || [B.3] CHK_MD    ||
+            ldg.Mint(d.key, d.dig, "raw", durMs)                                                                     // | || [B.3] MNT_PF    ||
+        }                                                                                                            // | || [B.3] END_MD    ||
+    }                                                                                                                // | || [B.3] END_LMP   ||
+    _ = ldg.Save()                                                                                                   // | || [B.3] SV_MPF    ||
+    _, _ = fmt.Fprintf(c.Out, "OMNI [%s %s] files=%d (live=%d baton=%d) VERDICT: +1:PROCEED\n",                      // | || [B.3] PRT_PF    ||
+        verb, tid, len(files), len(dirty), batonHits)                                                                // | || [B.3] PRT_PF2   ||
+    return nil                                                                                                       // | || [B.3] OK_PF     ||
+}                                                                                                                    // | || [B.3] END_PFRB  ||
 func (c *Context) fmtTrack(tid string) error {                                                                       // | || [B.3] FN_FMTT   ||
     td, ok := c.Tracks[tid]                                                                                          // | || [B.3] GET_FTD   ||
     if !ok {                                                                                                         // | || [B.3] CHK_FTD   ||
@@ -806,12 +1062,11 @@ func (c *Context) fmtTrack(tid string) error {                                  
     if len(files) == 0 {                                                                                             // | || [B.3] EMPTY_FM  ||
         return nil                                                                                                   // | || [B.3] RET_EFM   ||
     }                                                                                                                // | || [B.3] END_EFM   ||
-    mode := "--check"                                                                                                // | || [B.3] DEF_MODE  ||
     if c.Opts.WriteFmt {                                                                                             // | || [B.3] IF_WRT    ||
-        mode = "--write"                                                                                             // | || [B.3] SET_WRT   ||
+        args := append([]string{"fmt", "--write"}, files...)                                                         // | || [B.3] BLD_FARG  ||
+        return c.runCmd(c.Root, nil, c.omnicheckPath(), args...)                                                     // | || [B.3] RUN_FMT   ||
     }                                                                                                                // | || [B.3] END_WRT   ||
-    args := append([]string{"fmt", mode}, files...)                                                                  // | || [B.3] BLD_FARG  ||
-    return c.runCmd(c.Root, nil, c.omnicheckPath(), args...)                                                         // | || [B.3] RUN_FMT   ||
+    return c.runPerFileRawBaton("fmt", tid, td.AbsPath, files, []string{"fmt", "--check"})                           // | || [B.3] RUN_FMTB  ||
 }                                                                                                                    // | || [B.3] FMTT_END  ||
                                                                                                                      // | || [B.3] SP_B3K    ||
 func (c *Context) sealTrack(tid string) error {                                                                      // | || [B.3] FN_SEALT  ||
@@ -826,8 +1081,7 @@ func (c *Context) sealTrack(tid string) error {                                 
     if len(files) == 0 {                                                                                             // | || [B.3] EMPTY_SL  ||
         return nil                                                                                                   // | || [B.3] RET_ESL   ||
     }                                                                                                                // | || [B.3] END_ESL   ||
-    args := append([]string{"seal", "--verify"}, files...)                                                           // | || [B.3] BLD_SARG  ||
-    return c.runCmd(c.Root, nil, c.omnicheckPath(), args...)                                                         // | || [B.3] RUN_SL    ||
+    return c.runPerFileRawBaton("seal", tid, td.AbsPath, files, []string{"seal", "--verify"})                        // | || [B.3] RUN_SLB   ||
 }                                                                                                                    // | || [B.3] SEALT_END ||
                                                                                                                      // | || [B.3] SP_B3L    ||
 func (c *Context) trackAudit(tid string) error {                                                                     // | || [B.3] FN_TRKA   ||
@@ -836,11 +1090,36 @@ func (c *Context) trackAudit(tid string) error {                                
         return fmt.Errorf("track %q unavailable", tid)                                                               // | || [B.3] ERR_TTD   ||
     }                                                                                                                // | || [B.3] END_TTD   ||
     args := []string{"track"}                                                                                        // | || [B.3] TRK_A0    ||
+    modeTag := "full"                                                                                                // | || [B.3] TRK_MOD   ||
     if c.Opts.NoTools {                                                                                              // | || [B.3] TRK_NT    ||
         args = append(args, "--no-tools")                                                                            // | || [B.3] TRK_NTA   ||
+        modeTag = "notools"                                                                                          // | || [B.3] TRK_MNT   ||
     }                                                                                                                // | || [B.3] TRK_NTE   ||
     args = append(args, td.AbsPath)                                                                                  // | || [B.3] TRK_AP    ||
-    return c.runCmd(c.Root, nil, c.omnicheckPath(), args...)                                                         // | || [B.3] RUN_TRK   ||
+    var ldg *BatonLedger                                                                                             // | || [B.3] TRK_LDG   ||
+    var dig string                                                                                                   // | || [B.3] TRK_DIG   ||
+    key := tid + ":track:" + modeTag                                                                                 // | || [B.3] TRK_KEY   ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.3] CHK_TB    ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.3] LD_TL     ||
+        if d, dErr := TrackInputDigest(c.Root, tid, td, "raw", c.omnicheckPath()); dErr == nil {                     // | || [B.3] DIG_T     ||
+            dig = d                                                                                                  // | || [B.3] SET_TD    ||
+            if hit, reu, lim := ldg.CheckAndTouch(key, dig, c.Opts.Force); hit {                                     // | || [B.3] HIT_TB    ||
+                _ = ldg.Save()                                                                                       // | || [B.3] SAV_TB    ||
+                _, _ = fmt.Fprintf(c.Out,                                                                            // | || [B.3] PRT_TB    ||
+                    "OMNI [track %s] [BATON +1:PROCEED] (reuses=%d/%d)\n", tid, reu, lim)                            // | || [B.3] PRT_TB2   ||
+                return nil                                                                                           // | || [B.3] RET_TB    ||
+            }                                                                                                        // | || [B.3] END_HTB   ||
+        }                                                                                                            // | || [B.3] END_DT    ||
+    }                                                                                                                // | || [B.3] END_CTB   ||
+    t0 := time.Now()                                                                                                 // | || [B.3] T_TRK     ||
+    if err := c.runCmd(c.Root, nil, c.omnicheckPath(), args...); err != nil {                                        // | || [B.3] RUN_TRK   ||
+        return err                                                                                                   // | || [B.3] ERR_TRK   ||
+    }                                                                                                                // | || [B.3] END_RTR   ||
+    if ldg != nil && dig != "" {                                                                                     // | || [B.3] MNT_TRK   ||
+        ldg.Mint(key, dig, "raw", time.Since(t0).Milliseconds())                                                     // | || [B.3] DO_MT     ||
+        _ = ldg.Save()                                                                                               // | || [B.3] SV_MT     ||
+    }                                                                                                                // | || [B.3] END_MT    ||
+    return nil                                                                                                       // | || [B.3] OK_TRK    ||
 }                                                                                                                    // | || [B.3] TRKA_END  ||
                                                                                                                      // | || [B.3] SP_B3M    ||
 func (c *Context) cmdPlaytest() error {                                                                              // | || [B.3] FN_PLY    ||
@@ -856,14 +1135,114 @@ func (c *Context) cmdPlaytest() error {                                         
     if !ok || !hasDir {                                                                                              // | || [B.3] CHK_PTO   ||
         return errors.New("track 0 unavailable for playtest")                                                        // | || [B.3] ERR_PTO   ||
     }                                                                                                                // | || [B.3] END_PTO   ||
+    relTag := "debug"                                                                                                // | || [B.3] PLY_RTG   ||
+    if c.Opts.Release {                                                                                              // | || [B.3] IF_PRTG   ||
+        relTag = "release"                                                                                           // | || [B.3] SET_PRTG  ||
+    }                                                                                                                // | || [B.3] END_PRTG  ||
+    var ldg *BatonLedger                                                                                             // | || [B.3] PLY_LDG   ||
+    var dig string                                                                                                   // | || [B.3] PLY_DIG   ||
+    key := "t0:playtest:" + relTag                                                                                   // | || [B.3] PLY_KEY   ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.3] CHK_PB    ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.3] LD_PL     ||
+        if d, dErr := TrackInputDigest(c.Root, "t0", td, "semantic", ""); dErr == nil {                              // | || [B.3] DIG_P     ||
+            dig = d                                                                                                  // | || [B.3] SET_PD    ||
+            if hit, reu, lim := ldg.CheckAndTouch(key, dig, c.Opts.Force); hit {                                     // | || [B.3] HIT_PB    ||
+                _ = ldg.Save()                                                                                       // | || [B.3] SAV_PB    ||
+                _, _ = fmt.Fprintf(c.Out,                                                                            // | || [B.3] PRT_PB    ||
+                    "OMNI [playtest t0] [BATON +1:PROCEED] (reuses=%d/%d)\n", reu, lim)                              // | || [B.3] PRT_PB2   ||
+                return nil                                                                                           // | || [B.3] RET_PB    ||
+            }                                                                                                        // | || [B.3] END_HPB   ||
+        }                                                                                                            // | || [B.3] END_DP    ||
+    }                                                                                                                // | || [B.3] END_CPB   ||
     manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.3] MAN_PTO   ||
     args := []string{"run", "--manifest-path", manifest, "--bin", "track0_playtest"}                                 // | || [B.3] PLY_ARGS  ||
     if c.Opts.Release {                                                                                              // | || [B.3] PLY_REL   ||
         args = append(args, "--release")                                                                             // | || [B.3] PLY_AREL  ||
     }                                                                                                                // | || [B.3] PLY_EREL  ||
-    return c.runCmd(td.AbsPath, nil, "cargo", args...)                                                               // | || [B.3] RUN_PLY   ||
+    t0 := time.Now()                                                                                                 // | || [B.3] T_PLY     ||
+    if err := c.runCmd(td.AbsPath, nil, "cargo", args...); err != nil {                                              // | || [B.3] RUN_PLY   ||
+        return err                                                                                                   // | || [B.3] ERR_PLY   ||
+    }                                                                                                                // | || [B.3] END_RPL   ||
+    if ldg != nil && dig != "" {                                                                                     // | || [B.3] MNT_PLY   ||
+        ldg.Mint(key, dig, "semantic", time.Since(t0).Milliseconds())                                                // | || [B.3] DO_MP     ||
+        _ = ldg.Save()                                                                                               // | || [B.3] SV_MP     ||
+    }                                                                                                                // | || [B.3] END_MP    ||
+    return nil                                                                                                       // | || [B.3] OK_PLY    ||
 }                                                                                                                    // | || [B.3] PLY_END   ||
                                                                                                                      // | || [B.3] SP_B3N    ||
+func (c *Context) cmdBaton() error {                                                                                 // | || [B.3] FN_BTN    ||
+    switch c.Opts.SubArg {                                                                                           // | || [B.3] SW_BTN    ||
+    case "", "list", "status":                                                                                       // | || [B.3] B_STS     ||
+        ldg := LoadBatonLedger(c.Root)                                                                               // | || [B.3] LD_BL     ||
+        tot, maxUsed, kinds := ldg.Summary()                                                                         // | || [B.3] SM_BL     ||
+        probes := CountCProbeBatons(c.Root)                                                                          // | || [B.3] CNT_CP    ||
+        _, _ = fmt.Fprintf(c.Out, "BatonLedger: %s\n", ldg.Path)                                                     // | || [B.3] PRT_BP    ||
+        _, _ = fmt.Fprintf(c.Out,                                                                                    // | || [B.3] PRT_BS1   ||
+            "Entries    : %d (raw=%d semantic=%d max_reuses=%d/%d) | c_probes=%d\n",                                 // | || [B.3] PRT_BS2   ||
+            tot, kinds["raw"], kinds["semantic"], maxUsed, ldg.MaxReuses, probes)                                    // | || [B.3] PRT_BS3   ||
+        return nil                                                                                                   // | || [B.3] RET_BS    ||
+    case "clean":                                                                                                    // | || [B.3] B_CLN     ||
+        if c.Opts.DryRun {                                                                                           // | || [B.3] DRY_BC    ||
+            _, _ = fmt.Fprintf(c.Out, "[DRY-RUN] clean %s\n", filepath.Dir(BatonLedgerPath(c.Root)))                 // | || [B.3] PRT_DBC   ||
+            return nil                                                                                               // | || [B.3] RET_DBC   ||
+        }                                                                                                            // | || [B.3] END_DBC   ||
+        n, err := CleanBatonDir(c.Root)                                                                              // | || [B.3] DO_CLN    ||
+        if err != nil {                                                                                              // | || [B.3] CHK_CE    ||
+            return err                                                                                               // | || [B.3] RET_CE    ||
+        }                                                                                                            // | || [B.3] END_CE    ||
+        _, _ = fmt.Fprintf(c.Out, "cleaned %d baton file(s) from target/test_batons/\n", n)                          // | || [B.3] PRT_CLN   ||
+        return nil                                                                                                   // | || [B.3] RET_CLN   ||
+    default:                                                                                                         // | || [B.3] B_DEF     ||
+        return fmt.Errorf("unknown baton subcommand %q (expected status, clean)", c.Opts.SubArg)                     // | || [B.3] ERR_BTN   ||
+    }                                                                                                                // | || [B.3] END_SWB   ||
+}                                                                                                                    // | || [B.3] BTN_END   ||
+func (c *Context) cmdVerify() error {                                                                                // | || [B.3] FN_VFY    ||
+    tgt := c.Opts.Target                                                                                             // | || [B.3] V_TGT     ||
+    if tgt == "auto" {                                                                                               // | || [B.3] IF_AUTO   ||
+        tgt = "all"                                                                                                  // | || [B.3] SET_ALL   ||
+    }                                                                                                                // | || [B.3] END_AUTO  ||
+    targets, err := resolveTargets(tgt)                                                                              // | || [B.3] RES_VT    ||
+    if err != nil {                                                                                                  // | || [B.3] CHK_VTE   ||
+        return err                                                                                                   // | || [B.3] RET_VTE   ||
+    }                                                                                                                // | || [B.3] END_VTE   ||
+    for _, tid := range targets {                                                                                    // | || [B.3] LP_VT     ||
+        if err := c.fmtTrack(tid); err != nil {                                                                      // | || [B.3] V_FMT     ||
+            return fmt.Errorf("verify %s fmt failed: %w", tid, err)                                                  // | || [B.3] ERR_VF    ||
+        }                                                                                                            // | || [B.3] END_VF    ||
+        if err := c.sealTrack(tid); err != nil {                                                                     // | || [B.3] V_SEAL    ||
+            return fmt.Errorf("verify %s seal failed: %w", tid, err)                                                 // | || [B.3] ERR_VS    ||
+        }                                                                                                            // | || [B.3] END_VS    ||
+        if err := c.buildTrack(tid); err != nil {                                                                    // | || [B.3] V_BLD     ||
+            return fmt.Errorf("verify %s build failed: %w", tid, err)                                                // | || [B.3] ERR_VB    ||
+        }                                                                                                            // | || [B.3] END_VB    ||
+        if err := c.testTrack(tid); err != nil {                                                                     // | || [B.3] V_TST     ||
+            return fmt.Errorf("verify %s test failed: %w", tid, err)                                                 // | || [B.3] ERR_VT    ||
+        }                                                                                                            // | || [B.3] END_VT    ||
+        if err := c.lintTrack(tid); err != nil {                                                                     // | || [B.3] V_LNT     ||
+            return fmt.Errorf("verify %s lint failed: %w", tid, err)                                                 // | || [B.3] ERR_VL    ||
+        }                                                                                                            // | || [B.3] END_VL    ||
+        prevNoTools := c.Opts.NoTools                                                                                // | || [B.3] SV_NT     ||
+        if !c.Opts.Force {                                                                                           // | || [B.3] IF_NF     ||
+            c.Opts.NoTools = true                                                                                    // | || [B.3] SET_VNT   ||
+        }                                                                                                            // | || [B.3] END_NF    ||
+        trErr := c.trackAudit(tid)                                                                                   // | || [B.3] V_TRK     ||
+        c.Opts.NoTools = prevNoTools                                                                                 // | || [B.3] RST_NT    ||
+        if trErr != nil {                                                                                            // | || [B.3] CHK_VTR   ||
+            return fmt.Errorf("verify %s track audit failed: %w", tid, trErr)                                        // | || [B.3] ERR_VTR   ||
+        }                                                                                                            // | || [B.3] END_VTR   ||
+        if tid == "t0" {                                                                                             // | || [B.3] IF_VT0    ||
+            prevTgt := c.Opts.Target                                                                                 // | || [B.3] SV_TG     ||
+            c.Opts.Target = "t0"                                                                                     // | || [B.3] SET_TG0   ||
+            anErr := c.cmdAnalyze()                                                                                  // | || [B.3] V_AN      ||
+            c.Opts.Target = prevTgt                                                                                  // | || [B.3] RST_TG    ||
+            if anErr != nil {                                                                                        // | || [B.3] CHK_VAN   ||
+                return fmt.Errorf("verify t0 analyze failed: %w", anErr)                                             // | || [B.3] ERR_VAN   ||
+            }                                                                                                        // | || [B.3] END_VAN   ||
+        }                                                                                                            // | || [B.3] END_VT0   ||
+        _, _ = fmt.Fprintf(c.Out, "OMNI [verify %s] VERDICT: +1:PROCEED\n", tid)                                     // | || [B.3] PRT_VOK   ||
+    }                                                                                                                // | || [B.3] END_LPVT  ||
+    return nil                                                                                                       // | || [B.3] OK_VFY    ||
+}                                                                                                                    // | || [B.3] END_VFY   ||
 func (c *Context) gateTrack(tid string) error {                                                                      // | || [B.3] FN_GATE   ||
     if err := c.buildTrack(tid); err != nil {                                                                        // | || [B.3] G_BLD     ||
         return fmt.Errorf("gate %s build failed: %w", tid, err)                                                      // | || [B.3] ERR_GBLD  ||
@@ -874,8 +1253,14 @@ func (c *Context) gateTrack(tid string) error {                                 
     if err := c.lintTrack(tid); err != nil {                                                                         // | || [B.3] G_LNT     ||
         return fmt.Errorf("gate %s lint failed: %w", tid, err)                                                       // | || [B.3] ERR_GLNT  ||
     }                                                                                                                // | || [B.3] END_GLNT  ||
-    if err := c.trackAudit(tid); err != nil {                                                                        // | || [B.3] G_TRK     ||
-        return fmt.Errorf("gate %s track audit failed: %w", tid, err)                                                // | || [B.3] ERR_GTRK  ||
+    prevNoTools := c.Opts.NoTools                                                                                    // | || [B.3] G_SVNT    ||
+    if !c.Opts.DryRun && !c.Opts.Force {                                                                             // | || [B.3] G_IFNT    ||
+        c.Opts.NoTools = true                                                                                        // | || [B.3] G_SETNT   ||
+    }                                                                                                                // | || [B.3] G_ENDNT   ||
+    trErr := c.trackAudit(tid)                                                                                       // | || [B.3] G_TRK     ||
+    c.Opts.NoTools = prevNoTools                                                                                     // | || [B.3] G_RSTNT   ||
+    if trErr != nil {                                                                                                // | || [B.3] CHK_GTR   ||
+        return fmt.Errorf("gate %s track audit failed: %w", tid, trErr)                                              // | || [B.3] ERR_GTRK  ||
     }                                                                                                                // | || [B.3] END_GTRK  ||
     if err := c.fmtTrack(tid); err != nil {                                                                          // | || [B.3] G_FMT     ||
         return fmt.Errorf("gate %s fmt failed: %w", tid, err)                                                        // | || [B.3] ERR_GFMT  ||
@@ -959,6 +1344,9 @@ func PreflightRunner() error {                                                  
     if err := PreflightConcurrency(); err != nil {                                                                   // | || [A.3.1] PF_CNC  ||
         return err                                                                                                   // | || [A.3.1] ERR_CNC ||
     }                                                                                                                // | || [A.3.1] END_CNC ||
+    if err := PreflightBaton(); err != nil {                                                                         // | || [A.3.1] PF_BTN  ||
+        return err                                                                                                   // | || [A.3.1] ERR_BTN ||
+    }                                                                                                                // | || [A.3.1] END_BTN ||
     o, err := ParseArgs([]string{"-j", "2", "--dry-run", "analyze", "t0"})                                           // | || [A.3.1] PA_OK   ||
     if err != nil || !o.DryRun || o.Jobs != 2 || o.Command != "analyze" || o.Target != "t0" {                        // | || [A.3.1] CHK_PA  ||
         return errors.New("runner preflight failed: ParseArgs nominal drifted")                                      // | || [A.3.1] ERR_PA  ||
@@ -1087,6 +1475,10 @@ func dispatchContext(ctx *Context) error {                                      
         return ctx.cmdBios()                                                                                         // | || [C.1] D_BIOS    ||
     case "analyze":                                                                                                  // | || [C.1] C_ANLZ    ||
         return ctx.cmdAnalyze()                                                                                      // | || [C.1] D_ANLZ    ||
+    case "verify":                                                                                                   // | || [C.1] C_VFY     ||
+        return ctx.cmdVerify()                                                                                       // | || [C.1] D_VFY     ||
+    case "baton":                                                                                                    // | || [C.1] C_BTN     ||
+        return ctx.cmdBaton()                                                                                        // | || [C.1] D_BTN     ||
     case "build", "test", "lint", "fmt", "seal", "track", "gate":                                                    // | || [C.1] C_BATCH   ||
         targets, err := resolveTargets(ctx.Opts.Target)                                                              // | || [C.1] RES_TGTS  ||
         if err != nil {                                                                                              // | || [C.1] CHK_RERR  ||

@@ -411,7 +411,7 @@ enum omnicode_cells_shift_axioms {                                              
 // || | ---[ O.4.3: Provenance, Quad-State Twin-Rail Enums & 8B/20B Stack-Only Cells POD Ontology ]-------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_cells_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_cells_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_CELLS_SRC_FALLBACK = 0, /**< Block 2 O.4.2 silicon-cell fallback defaults (0:AWAIT base). */                  // | || [O.4.3] SRC_FLB ||
   OMNI_CELLS_SRC_CONFIG = 1,      /**< Compile-time config via O.4.1 header or -D flag. */                           // | || [O.4.3] SRC_CFG ||
   OMNI_CELLS_SRC_DATA = 2,        /**< Explicit caller cells policy card verified cleanly (+1). */                   // | || [O.4.3] SRC_DAT ||

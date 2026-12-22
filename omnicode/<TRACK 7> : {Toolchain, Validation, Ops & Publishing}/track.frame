@@ -44,9 +44,14 @@
 ||   :     for 1:1 TrackPolicy parity with `track.toml` (`frame.rs`), <PASSIVE> W^X safety, and downward DAG ranks.     : || [M.8] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Intake Manifold           | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Identity | O.2 Firewall | O.3 Extensions | O.4 Units | O.5 Model | O.6 Gate                      || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Intake Manifold           | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Identity | O.2 Firewall | O.3 Extensions | O.4 Units | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & TRACK 7 FRAME INTAKE MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] Folded Track 7 identity, Rust/Go toolchains & W^X zero-dependency firewall paired with track.toml.    | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] Canonical extension family (`validator/rules`), standalone `omnicheck` & unified `omnitool` units.    | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 layer ranks.           | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 ||                                                                                                                        || [O.1] OPEN      ||
 || +---[ O.1: Folded Track Identity, Toolchains & Zero-Orphan Anchor | Z=0 TIMBER SURFACE ]-----------------------------+ || [O.1] Z=0 BOX   ||
 +==[ track ]==============================================================================================================+===================+
@@ -107,7 +112,7 @@
 ||   : Equilibrium Confirmed: Track 7 identity, Rust 2024 toolchain, and O.1..O.5 bounds ready for Block 3.             : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | <FRAME> Layer DAG & Seams                   | [Z:+1] BODY      || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | <FRAME> Layer DAG & Seams                  | [Z:+1] BODY      || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Org Map | [B.1] Layers | [B.2] Seams | [B.3] WHY & Contract                                        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 ||                                                                                                                        || [B.0] OPEN      ||
@@ -149,7 +154,9 @@
 +=========================================================================================================================+===================+
 ||                                                                                                                        || [A.0] OPEN      ||
 || +---[ A.0: QA INDEX & VERIFICATION BENCH (AUDIT --> CLOSING) | Z=0 ATRIUM ]------------------------------------------+ || [A.0] MAP       ||
-|| | [A.1] audit.invariants (Verification Rules) | [A.2] audit.commands & audit.tripwires (+1 / 0 / -1 / NULL Gates)    | || [A.0] STEP_1    ||
+|| | [A.1] [VERIFY]   Always Pass   : `audit.invariants` structural verification rules paired 1:1 with `track.toml`.    | || [A.0] STEP_1    ||
+|| | [A.2] [VALIDATE] [ASSERT] Live : `audit.commands` & `audit.tripwires` (+1 / 0 / -1 / NULL gates).                  | || [A.0] STEP_2    ||
+|| | [A.3] [EMERGE]   [PROOF]  Gate : Dual-audience WHY & `@audit_contract` honesty check before Block 5 closing.       | || [A.0] STEP_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 ||                                                                                                                        || [A.1] OPEN      ||
 || +---[ A.1: STRUCTURAL VERIFICATION INVARIANTS (1:1 Paired With track.toml) | Z=0 VERIFY ]----------------------------+ || [A.1] VERIFY    ||

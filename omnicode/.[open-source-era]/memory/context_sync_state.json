@@ -1,0 +1,54 @@
+{
+  "updated_utc": "2026-12-20T03:11:39Z",
+  "operator_id": "seanje_lenox_wise",
+  "active_scene": "ERA_SUBSTRATE",
+  "scene_rail": "+1:PROCEED",
+  "active_batons": [
+    "baton-ollama-weights (local-silicon:2 +1:ACTIVE)",
+    "baton-track0 (track0-bedrock:4 +1:ACTIVE)"
+  ],
+  "last_block_eval": "1 thoughts | 4/6 rungs sealed | 2 active batons",
+  "next_frontier": "Track 0 prelude-\u003evault refactor \u0026 Floor 3A isa/",
+  "t4_state": "+1:PROCEED",
+  "checkpoints": [
+    "Local Gemma 4 E4B (num_predict=-1, 16K IDEAL context) and Filesystem-as-Context rolling sync are verified live; system posture is stable.",
+    "[Auto-Compact LOCAL-IDEAL -\u003e mem-compact-bdcb7a0ab3] [tool] { \"updated_utc\": \"2026-12-20T01:25:55Z\", \"operator_id\": \"seanje_lenox_wise\", \"active_scene\": \"ERA_SUBSTRATE\", \"scene_rail\": \"+1:PROCEED\", \"active_batons\": [ \"baton... | [tool] { \"tape_id\": \"session-2026-12-19-substrat...",
+    "[Auto-Compact LOCAL-IDEAL -\u003e mem-compact-60c0a0a6aa] [tool] { \"updated_utc\": \"2026-12-20T01:25:55Z\", \"operator_id\": \"seanje_lenox_wise\", \"active_scene\": \"ERA_SUBSTRATE\", \"scene_rail\": \"+1:PROCEED\", \"active_batons\": [ \"baton... | [tool] { \"tape_id\": \"session-2026-12-19-substrat...",
+    "[Auto-Compact LOCAL-IDEAL -\u003e mem-compact-3cd22e17b1] [tool] [OMNI-ERA FS-CONTEXT OFFLOAD | 959 B -\u003e /home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/offload/tool_131590d5b068.txt] Summary: { ... } (Full output preserved ... | [tool] { \"tape_id\": \"session-2026-...",
+    "Checkpointing critical ERA substrate files for local persistence and integrity verification.",
+    "Checkpointing context sync files for persistent local state integrity.",
+    "Verified 256K online full-depth + 32K local offline silas-gemma4-e4b + silas-qwen35-9b weights ready; ready to return to Track 0 main show."
+  ],
+  "working_files": [
+    {
+      "path": "omnicode/.[open-source-era]/era/context_sync.go",
+      "exists": true,
+      "bytes": 142704,
+      "lines": 991,
+      "mod_utc": "2026-12-20T03:07Z"
+    },
+    {
+      "path": "omnicode/.[open-source-era]/era/proxy_adapt.go",
+      "exists": true,
+      "bytes": 155232,
+      "lines": 1078,
+      "mod_utc": "2026-12-20T02:02Z"
+    },
+    {
+      "path": "omnicode/.[open-source-era]/modelfiles/Modelfile.silas-gemma4-e4b",
+      "exists": true,
+      "bytes": 5143,
+      "lines": 46,
+      "mod_utc": "2026-12-20T03:09Z"
+    }
+  ],
+  "compactions_count": 8,
+  "last_shard_id": "mem-compact-3cd22e17b1",
+  "offload": {
+    "offload_dir": "/home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/offload",
+    "files_count": 4,
+    "total_bytes": 8657
+  },
+  "ledger_path": "/home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/ACTIVE_CONTEXT_SYNC.md",
+  "agents_mirror_path": "/home/professorseanex/OmniCode/omnicode/.agents/scratchpads/active/era_active_context_sync.md"
+}

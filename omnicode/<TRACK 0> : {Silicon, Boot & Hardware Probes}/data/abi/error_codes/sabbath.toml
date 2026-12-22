@@ -1,0 +1,459 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Floor 4E Sabbath Rank-0 Error Codes ABI                   || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7..M.9] Triadic V2 Seal, Dual-Audience Purpose & `@metadata_contract` handoff lock.                         | || [M.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/error_codes/sabbath.toml                   | || [M.1] FILE      ||
+# || | @id            omnicode.track0.data.abi.error_codes.sabbath                                                      | || [M.2] ID        ||
+# || | @group         track0.data.abi.error_codes                                                                       | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 4E Sabbath Rank-0 File-Derived Error Codes ABI                            | || [M.2] LAYER     ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 3 .h Rooms -> 18 Codes              | || [M.2] ONTOLOGY  ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-21                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-21                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                            | || [M.4] SYSTEM    ||
+# || | @role          Define Floor 4E Sabbath per-header error sections (3 .h -> 18 atomic codes 0x04B1..0x04C2)        | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of sabbath.tablet)                      | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
+# || | @scale         3 per-.h sections (0 staged) -> 18 file-derived codes (0 on 0xF6 PROCEED; 13 spare in 04B1..04CF) | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @seams         pair: ./sabbath.tablet | trunks: ../sentinels/sentinels.toml | reg: include/error_codes.toml      | || [M.6] WIRING    ||
+# || | @invariants    1. Strict 1:1 per-.h section geometry ([B.1..B.3] <-> ROOM 3.1..3.3) in 143+1 LF Option A.        | || [M.6] INVAR 1   ||
+# || |                2. Strict T4 weight bijection: code.t4_weight == trunk.t4_weight; 0 codes on +1:PROCEED.          | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Leviticus 16:31                                                                                 : || [Z:-1] KJV (0)  ||
+# ||   :   "It shall be a sabbath of rest unto you, and ye shall afflict your souls, by a statute for ever."            : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Leviticus 23:24                                                                                 : || [Z:-1] WEB (+1) ||
+# ||   :   ""Speak to the children of Israel, saying, 'In the seventh month, on the first day of the month, shall be a  : || [Z:-1] LIGHT    ||
+# ||   :    solemn rest to you, a memorial of blowing of trumpets, a holy convocation."                                 : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Exact Floor 4E Sabbath alarms guard Zero-Brick drains, Selah stops, watchdogs & recursion <= 16 : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:7db7461a73e8d0a1bee9da23:023997cadc47eb9298c435b22bdae1dddb95dab3c6578a4f       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 3 Floor 4E lifecycle, quiesce & sabbath hub files.    : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 4E shard with 3 per-header sections paired 1:1 with stone twin.           : || [M.8] ENGINE    ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 4E Sabbath Error Shard Intake                 || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Shard Bounds | O.4 Per-Header Counts | O.5..O.6        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 4E Error Shard Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
+# || | - [O.1..O.2] [schema] paired 1:1 with sabbath.tablet ROOM 2.1 + [opening.policy] (c_branch_exact).               | || [O.0] ITEM_1    ||
+# || | - [O.3..O.4] [error_shard_bounds] (3 .h rooms, 18 codes, 0x04B1..0x04C2) + [header_code_counts].                 | || [O.0] ITEM_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Identifies `bedrock_sabbath_error_codes_abi` paired 1:1 with `sabbath.tablet`.                       | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures Floor 4E error shard identity powers on ahead of code rooms.     | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` and `data/abi/error_codes/sabbath.tablet` `ROOM 2.1`.                | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.error_codes.sabbath"                                                                   # | || [O.1] ID        ||
+name = "bedrock_sabbath_error_codes_abi"                                                                              # | || [O.1] NAME      ||
+layer = "data/abi/error_codes"                                                                                        # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_standard"                                                                                            # | || [O.1] STATUS    ||
+tablet_pair = "sabbath.tablet"                                                                                        # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & FILE-DERIVED T4 WEIGHT FIREWALL ([opening.policy]) | Z=0 CHAMBER ]------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks zero Python, zero egress, zero libc/heap & strict `c_branch_exact` T4 weight bijection.        | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures every Floor 4E error code derives from real C branches and inherits its Tryte5 trunk weight. | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` pins `include/error_codes.toml` & `data/abi/sentinels/sentinels.toml` roots.      | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_libc = true                                                                                                      # | || [O.2] ZERO LIBC ||
+zero_heap = true                                                                                                      # | || [O.2] ZERO HEAP ||
+derivation = "c_branch_exact"                                                                                         # | || [O.2] DERIVATN  ||
+strict_t4_weight_bijection = true                                                                                     # | || [O.2] T4_BIJECT ||
+wiring_registry = "include/error_codes.toml"                                                                          # | || [O.2] REG_REF   ||
+trunk_source = "data/abi/sentinels/sentinels.toml"                                                                    # | || [O.2] TRK_REF   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: FLOOR 4E ERROR SHARD BOUNDS ([error_shard_bounds]) | Z=0 CHAMBER ]--------------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Pins Floor 4E subcode band `0x04B1..0x04C2` (reserved `..0x04CF`), 3 headers, 18 codes & 0 on +1.    | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero undocumented or overlapping error codes can leak across Track 0 Floor 4E leaves and hub.        | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[error_shard_bounds]` locks exact subcode span, module count & Tryte5 trunks used.                  | || [O.3] DOC_HOW   ||
+[error_shard_bounds]                                                                                                  # | || [O.3] TABLE     ||
+floor = "Floor 4E Sabbath"                                                                                            # | || [O.3] FLOOR     ||
+subcode_min_hex = "0x04B1"                                                                                            # | || [O.3] MIN_HEX   ||
+subcode_max_hex = "0x04C2"                                                                                            # | || [O.3] MAX_HEX   ||
+reserved_band_hex = "0x04B1..0x04CF"                                                                                  # | || [O.3] RSV_BAND  ||
+covered_modules = 3                                                                                                   # | || [O.3] MODS      ||
+staged_pass2_stubs = 0                                                                                                # | || [O.3] STAGED    ||
+total_error_codes = 18                                                                                                # | || [O.3] CODES     ||
+proceed_error_codes = 0                                                                                               # | || [O.3] PRD_ZERO  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF8", "0xF9", "0xFB", "0xFC", "0xFD", "0xFF"]                                # | || [O.3] TRUNKS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: PER-HEADER FILE-DERIVED COUNTS ([header_code_counts]) | Z=0 CHAMBER ]-----------------------------------+ || [O.4] COUNTS    ||
+# || | DOC: WHAT - Pins exact per-header code counts (`lifecycle_h=6`, `quiesce_h=6`, `sabbath_h=6`).                   | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Matches `include/error_codes.toml` `[[header_wiring]]` and `sabbath.tablet` `ROOM 3.1..3.3` 1:1.     | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `[header_code_counts]` sums strictly to `total_error_codes = 18` in `[error_shard_bounds]`.          | || [O.4] DOC_HOW   ||
+[header_code_counts]                                                                                                  # | || [O.4] TABLE     ||
+lifecycle_h = 6                                                                                                       # | || [O.4] H01       ||
+quiesce_h = 6                                                                                                         # | || [O.4] H02       ||
+sabbath_h = 6                                                                                                         # | || [O.4] H03       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 3 Floor 4E lifecycle, quiesce & sabbath hub files.    : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 4E shard with 3 per-header sections paired 1:1 with stone twin.           : || [O.5] ENGINE    ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ derivation=c_branch_exact | rooms=3 | codes=18 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 4E 3 Per-Header Sections (18 Codes)                   || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1..B.3] One Chamber Per Active .h File | [B.4] WHY & Contract                          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.3) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
+# || | - [B.1] [Square] bedrock/sabbath/lifecycle.h       :  6 codes (0x04B1..0x04B6) | ROOM 3.1                        | || [B.0] H01       ||
+# || | - [B.2] [Square] bedrock/sabbath/quiesce.h         :  6 codes (0x04B7..0x04BC) | ROOM 3.2                        | || [B.0] H02       ||
+# || | - [B.3] [Square] bedrock/sabbath/sabbath.h         :  6 codes (0x04BD..0x04C2) | ROOM 3.3                        | || [B.0] H03       ||
+# || | - [B.4] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] bedrock/sabbath/lifecycle.h (6 Codes | 0x04B1..0x04B6) | Z=0 SECTION ]-------------------------+ || [B.1] HEADER    ||
+# || | DOC: WHAT - Declares all 6 file-derived Leaf 0 `lifecycle.h` error codes (`0x04B1..0x04B6`).                     | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Maps void rev, unsafe skip/atonia breach, invalid state, thermal drain, cfg & Selah deferral.        | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Six `[[error_codes]]` cards mirror `ROOM 3.1` in `sabbath.tablet` and Leaf 0 `DAR_MAP`.              | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Leaf 0 lifecycle.h Atomic Error Cards (0x04B1..0x04B6) ]-------------------------------------------- | || [B.1.1] H01_HDR ||
+[[error_codes]]                                                                                                       # | || [B.1] 04B1      ||
+code_id = "T0.F4E.LIFECYCLE.VOID_REV"                                                                                 # | || [B.1] ID        ||
+subcode_hex = "0x04B1"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/sabbath/lifecycle.h"                                                                                # | || [B.1] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.1] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.1] T4        ||
+recoverable = false                                                                                                   # | || [B.1] REC       ||
+summary = "Void 0/0xFFFF interface_rev or 0xFF poison sabbath/lifecycle cfg."                                         # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 04B2      ||
+code_id = "T0.F4E.LIFECYCLE.UNSAFE_SKIP_OR_LOCK_BREACH"                                                               # | || [B.1] ID        ||
+subcode_hex = "0x04B2"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/sabbath/lifecycle.h"                                                                                # | || [B.1] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.1] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.1] T4        ||
+recoverable = false                                                                                                   # | || [B.1] REC       ||
+summary = "Disarmed 0x08 lock, dirty skip, lockout, missing atonia, or sovereignty breach."                           # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 04B3      ||
+code_id = "T0.F4E.LIFECYCLE.INVALID_STATE_OR_REASON"                                                                  # | || [B.1] ID        ||
+subcode_hex = "0x04B3"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/sabbath/lifecycle.h"                                                                                # | || [B.1] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "FSM state >= 11, unknown reason/domain, missing ticket/lease/digest, or wake clock skew."                  # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 04B4      ||
+code_id = "T0.F4E.LIFECYCLE.THERMAL_OR_POWER_DRAIN"                                                                   # | || [B.1] ID        ||
+subcode_hex = "0x04B4"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/sabbath/lifecycle.h"                                                                                # | || [B.1] MOD       ||
+macro_sentinel = "0xFD"                                                                                               # | || [B.1] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.1] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "Thermal/power pre-Sabbath drain signal entering DRAINING_QUIESCE."                                         # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 04B5      ||
+code_id = "T0.F4E.LIFECYCLE.CFG_CORRIDOR"                                                                             # | || [B.1] ID        ||
+subcode_hex = "0x04B5"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/sabbath/lifecycle.h"                                                                                # | || [B.1] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "NULL pointer/sink or sabbath/lifecycle policy card out of corridor."                                       # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 04B6      ||
+code_id = "T0.F4E.LIFECYCLE.SELAH_AWAIT_HOLD"                                                                         # | || [B.1] ID        ||
+subcode_hex = "0x04B6"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/sabbath/lifecycle.h"                                                                                # | || [B.1] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.1] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.1] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "Voluntary Conscience Selah, Created-Being Holy Spirit deferral, or ambient/config hold."                   # | || [B.1] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [Square] bedrock/sabbath/quiesce.h (6 Codes | 0x04B7..0x04BC) | Z=0 SECTION ]---------------------------+ || [B.2] HEADER    ||
+# || | DOC: WHAT - Declares all 6 file-derived Leaf 1 `quiesce.h` error codes (`0x04B7..0x04BC`).                       | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Maps void rev, recursion/lock breach, watchdog timeout, dirty CoW/NVMe, cfg & drain hold.            | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Six `[[error_codes]]` cards mirror `ROOM 3.2` in `sabbath.tablet` and Leaf 1 `DAR_MAP`.              | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Leaf 1 quiesce.h Atomic Error Cards (0x04B7..0x04BC) ]---------------------------------------------- | || [B.2.1] H02_HDR ||
+[[error_codes]]                                                                                                       # | || [B.2] 04B7      ||
+code_id = "T0.F4E.QUIESCE.VOID_REV"                                                                                   # | || [B.2] ID        ||
+subcode_hex = "0x04B7"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/sabbath/quiesce.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.2] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2] T4        ||
+recoverable = false                                                                                                   # | || [B.2] REC       ||
+summary = "Void 0/0xFFFF interface_rev or 0xFF poison sabbath/quiesce cfg."                                           # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 04B8      ||
+code_id = "T0.F4E.QUIESCE.RECURSION_OR_LOCK_BREACH"                                                                   # | || [B.2] ID        ||
+subcode_hex = "0x04B8"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/sabbath/quiesce.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.2] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2] T4        ||
+recoverable = false                                                                                                   # | || [B.2] REC       ||
+summary = "Disarmed 0x08 lock, recursion_depth > 16 wall breach, or 0x5342 fence CRC tamper."                         # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 04B9      ||
+code_id = "T0.F4E.QUIESCE.WATCHDOG_OR_FLUSH_TIMEOUT"                                                                  # | || [B.2] ID        ||
+subcode_hex = "0x04B9"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/sabbath/quiesce.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xFC"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.2] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2] T4        ||
+recoverable = false                                                                                                   # | || [B.2] REC       ||
+summary = "Unparked watchdog or quiesce flush elapsed_ms > flush_timeout_ms."                                         # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 04BA      ||
+code_id = "T0.F4E.QUIESCE.DIRTY_COW_OR_NVME"                                                                          # | || [B.2] ID        ||
+subcode_hex = "0x04BA"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/sabbath/quiesce.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF8"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.2] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "Unflushed CoW/NVMe/reel barrier, unparked atonia, or pending_writes > 0."                                  # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 04BB      ||
+code_id = "T0.F4E.QUIESCE.CFG_CORRIDOR"                                                                               # | || [B.2] ID        ||
+subcode_hex = "0x04BB"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/sabbath/quiesce.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.2] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.2] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "NULL pointer/sink or sabbath/quiesce policy card out of corridor."                                         # | || [B.2] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.2] 04BC      ||
+code_id = "T0.F4E.QUIESCE.DRAIN_AWAIT_HOLD"                                                                           # | || [B.2] ID        ||
+subcode_hex = "0x04BC"                                                                                                # | || [B.2] HEX       ||
+module = "bedrock/sabbath/quiesce.h"                                                                                  # | || [B.2] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.2] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.2] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.2] T4        ||
+recoverable = true                                                                                                    # | || [B.2] REC       ||
+summary = "Quiesce drain standby, fallback hold, or narrowed quiesce mode."                                           # | || [B.2] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [Square] bedrock/sabbath/sabbath.h (6 Codes | 0x04BD..0x04C2) | Z=0 SECTION ]---------------------------+ || [B.3] HEADER    ||
+# || | DOC: WHAT - Declares all 6 file-derived Hub `sabbath.h` error codes (`0x04BD..0x04C2`).                          | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Maps void rev, upstream frontier breach, incoherent stage mask, SAB5 parity, cfg & partial await.    | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Six `[[error_codes]]` cards mirror `ROOM 3.3` in `sabbath.tablet` and Hub `DAR_MAP`.                 | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Hub sabbath.h Atomic Error Cards (0x04BD..0x04C2) ]------------------------------------------------- | || [B.3.1] H03_HDR ||
+[[error_codes]]                                                                                                       # | || [B.3] 04BD      ||
+code_id = "T0.F4E.SABBATH.VOID_REV"                                                                                   # | || [B.3] ID        ||
+subcode_hex = "0x04BD"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/sabbath/sabbath.h"                                                                                  # | || [B.3] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.3] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.3] T4        ||
+recoverable = false                                                                                                   # | || [B.3] REC       ||
+summary = "Void 0/0xFFFF interface_rev or 0xFF poison sabbath hub cfg."                                               # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 04BE      ||
+code_id = "T0.F4E.SABBATH.UPSTREAM_OR_FRONTIER"                                                                       # | || [B.3] ID        ||
+subcode_hex = "0x04BE"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/sabbath/sabbath.h"                                                                                  # | || [B.3] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.3] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.3] T4        ||
+recoverable = false                                                                                                   # | || [B.3] REC       ||
+summary = "Upstream sealed joint or intra-floor leaf frontier readiness breach."                                      # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 04BF      ||
+code_id = "T0.F4E.SABBATH.INCOHERENT_STAGE_MASK"                                                                      # | || [B.3] ID        ||
+subcode_hex = "0x04BF"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/sabbath/sabbath.h"                                                                                  # | || [B.3] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "Incoherent Floor 4E stage mask outside 3/4 DAG (0x00, 0x01, 0x03)."                                        # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 04C0      ||
+code_id = "T0.F4E.SABBATH.SPEC_TABLE_PARITY"                                                                          # | || [B.3] ID        ||
+subcode_hex = "0x04C0"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/sabbath/sabbath.h"                                                                                  # | || [B.3] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "128B SAB5 spec table magic (0x53414235) or field parity mismatch."                                         # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 04C1      ||
+code_id = "T0.F4E.SABBATH.CFG_CORRIDOR"                                                                               # | || [B.3] ID        ||
+subcode_hex = "0x04C1"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/sabbath/sabbath.h"                                                                                  # | || [B.3] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.3] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.3] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "NULL pointer/sink or sabbath hub policy card out of corridor."                                             # | || [B.3] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.3] 04C2      ||
+code_id = "T0.F4E.SABBATH.PARTIAL_AWAIT"                                                                              # | || [B.3] ID        ||
+subcode_hex = "0x04C2"                                                                                                # | || [B.3] HEX       ||
+module = "bedrock/sabbath/sabbath.h"                                                                                  # | || [B.3] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.3] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.3] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.3] T4        ||
+recoverable = true                                                                                                    # | || [B.3] REC       ||
+summary = "Staged partial Floor 4E load (< 0x03) holding cleanly at 0:AWAIT."                                         # | || [B.3] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
+# ||   : For Everyday Builders: Locks all 18 Floor 4E alarms across lifecycle, quiesce & sabbath hub.                   : || [B.4] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 per-header shard (3 rooms, 18 codes, 0 on +1) paired 1:1 with stone twin.       : || [B.4] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | rooms=3 | codes=18 | no_leak=true                   : || [B.4] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 4E Error Shard 4x4 Bench            || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Floor 4E Error Shard 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 BENCH ]-----------------------+ || [A.0] QA_INDEX  ||
+# || | - [A.1..A.6] [VERIFY], [VALIDATE], [ASSERT], [EMERGE]+DAR, [PROOF] & Dual-Audience `@audit_contract`.            | || [A.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks 3 Floor 4E modules, 18 atomic codes, 0 proceed codes & strict T4 weight bijection.             | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents silent code drops or illegal `+1:PROCEED` error codes inside Floor 4E error shards.         | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Static `[audit.invariants]` cross-checked live by `playtest_abi.rs` & `sabbath.tablet`.              | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Static Error Shard Calipers ([audit.invariants]) ]-------------------------------------------------- | || [A.1.1] INV_HDR ||
+[audit.invariants]                                                                                                    # | || [A.1] INV_TB    ||
+covered_modules = 3                                                                                                   # | || [A.1] MODS      ||
+total_error_codes = 18                                                                                                # | || [A.1] CODES     ||
+proceed_error_codes = 0                                                                                               # | || [A.1] PRD_0     ||
+strict_t4_weight_bijection = true                                                                                     # | || [A.1] T4_BIJ    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Never Fail ([audit.never_fail]) | Z=0 NEVER_FAIL ]-------------------------------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Declares rejection traps for T4 weight inversion, duplicate subcodes & unpaired tablet drift.        | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Fails closed whenever any Floor 4E code violates Tryte5 trunk weight or twin bijection.              | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforced across all 18 rows by `verify/tripwires/playtest_abi.rs` and `omnicheck`.                   | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Negative Shard Rejection Matrix ([audit.never_fail]) ]---------------------------------------------- | || [A.2.1] NF_HDR  ||
+[audit.never_fail]                                                                                                    # | || [A.2] NF_TB     ||
+reject_weight_inversion = "returns -1:ROLLBACK if code.t4_weight != trunk.t4_weight or 0xF6 used"                     # | || [A.2] NO_INV    ||
+reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 4E subcode repeats in 0x04B1..0x04C2"                      # | || [A.2] NO_DUP    ||
+reject_unpaired_twin = "triggers NULL:HALT if sabbath.tablet ROOM 3.1..3.3 drifts"                                    # | || [A.2] NO_DRFT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Publishes live omnicheck commands and 1:1 TOML <-> Tablet relational invariant for Floor 4E.         | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors all 18 Floor 4E error codes directly to `sabbath.tablet` and V2 seal verification.           | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` names exact `toml`, `tablet`, and `seal --verify` verification targets.         | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] AS_HDR  ||
+[audit.assertions]                                                                                                    # | || [A.3] AS_TB     ||
+omnicheck_toml = "omnicheck toml -v data/abi/error_codes/sabbath.toml"                                                # | || [A.3] TOML      ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/error_codes/sabbath.tablet"                                          # | || [A.3] TABLET    ||
+omnicheck_seal = "omnicheck seal --verify data/abi/error_codes/sabbath.*"                                             # | || [A.3] SEAL      ||
+relational_invariant = "sabbath.toml (3 .h rooms, 18 codes) == sabbath.tablet"                                        # | || [A.3] REL_INV   ||
+below_clear_action = "flag Floor 4E Error Code / T4 Weight / Twin Desync (< +1:CLEAR)"                                # | || [A.3] FLAG      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Maps Rank-0 Floor 4E shard upward to C headers & `include/error_codes.toml`, plus Signals & DAR.     | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Forward-only Rank-0 -> Rank-1 wiring prevents circular error definitions and pinpoints skew fast.    | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` link 18 codes to exact Floor 4E rooms.        | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition ([audit.emergence]) ]------------------------------------------------------ | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4] EM_TB     ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 4E C headers & include/error_codes.toml"                                   # | || [A.4] RUNG      ||
+dag_direction = "forward_only_rank0_error_shard_to_rank1_register_and_headers"                                        # | || [A.4] DAG       ||
+halting_gate = "NULL:TRIPWIRE if Floor 4E count != 18, weight inverts, or seal breaks"                                # | || [A.4] HALT_GT   ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4] SIG_TB    ||
+clear_pos1 = "+1:CLEAR -> 3 Floor 4E .h rooms (18 codes 0x04B1..0x04C2) match stone 1:1"                              # | || [A.4] SIG_P1    ||
+catch_0 = "0:CATCH -> Floor 4E C headers aligned while Wave C/D bedrock mount awaits promotion"                       # | || [A.4] SIG_0     ||
+throw_neg1 = "-1:THROW -> subcode gap, T4 weight skew, or room drift routed via DAR"                                  # | || [A.4] SIG_N1    ||
+tripwire_null = "NULL:TRIPWIRE -> missing sabbath.tablet, corrupt V2 seal, or W^X breach"                             # | || [A.4] SIG_NL    ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4] DAR_TB    ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 3-room 18-code"                          # | || [A.4] DAR_VFY   ||
+check_validate = "sec=A.2 | target=[[error_codes]] | res=R10 | restore=enforce T4 weight"                             # | || [A.4] DAR_VAL   ||
+check_assertions = "sec=A.3 | target=sabbath.tablet | res=R15 | restore=align ROOM 3.1..3.3"                          # | || [A.4] DAR_ASR   ||
+check_emergence = "sec=A.4 | target=include/error_codes.toml | res=R5 | restore=sync shard"                           # | || [A.4] DAR_EMR   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]-------------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 shard outcomes, Valid vs Sound verdict & Block 5 readiness.                      | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Locks Floor 4E error shard as Sound `+1:PROCEED` ahead of Block 5 baton export.                      | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms all 18 Floor 4E file-derived alarms match stone with exact T4 weights.         : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A toml_audit locking per-.h error shard ABI.         : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING                           || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [C.1..C.5] [PLAY] handoff, [PROJECT] 4 exits/rails, [RECORD] seal, [COMMIT] contract & [WITNESS] 3rd key.      | || [C.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+[closing.handoff]                                                                                                     # | || [C.1] TABLE     ||
+role = "data_contract"                                                                                                # | || [C.1] ROLE      ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1] LIFE      ||
+orchestrator = "track_0:include/error_codes.toml"                                                                     # | || [C.1] ORCHEST   ||
+source_of_truth_pair = "data/abi/error_codes/sabbath.tablet"                                                          # | || [C.1] PAIR      ||
+baton_consumers = [                                                                                                   # | || [C.1] BATONS    ||
+    "track_0:sabbath", "track_0:error_register", "track_0:playtest", "track_7:omnicheck",                             # | || [C.1] BAT_1     ||
+]                                                                                                                     # | || [C.1] BAT_E     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
+[closing.positions]                                                                                                   # | || [C.2] POS_TB    ||
+proceed_pos1 = "+1:PROCEED -> 3 Floor 4E .h rooms (18 codes 0x04B1..0x04C2) match stone 1:1"                          # | || [C.2] POS_1     ||
+await_0 = "0:AWAIT -> Floor 4E shard aligned for C headers ahead of Wave C/D bedrock mount"                           # | || [C.2] POS_2     ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes weight or room drift"                        # | || [C.2] POS_3     ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT locks Floor 4E shard"                            # | || [C.2] POS_4     ||
+[closing.rails]                                                                                                       # | || [C.2] RAIL_TB   ||
+rail_mode = "double_rail"                                                                                             # | || [C.2] R_MODE    ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Floor 4E error shard proof)"                          # | || [C.2] R_FWD     ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1)"                             # | || [C.2] R_REV     ||
+single_halt_recovery = "Single HALT isolates shard drift; stays awake & shifts to 0:AWAIT"                            # | || [C.2] R_1HALT   ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2] R_2HALT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+[closing.seal]                                                                                                        # | || [C.3] SEAL_TB   ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PROOF     ||
+body_ref = "Block 3 B.1..B.3 (3 Floor 4E .h sections | 18 codes 0x04B1..0x04C2)"                                      # | || [C.3] BODY      ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3] T4STATE   ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||
+status = "TRACK_0_DATA_ERROR_CODES_SABBATH_SEALED"                                                                    # | || [C.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=data_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every Floor 4E file-derived alarm stands verified and paired to stone.         : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 4 batons, t4_state=+1:PROCEED, Double Rails & W^X compliance.     : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 4E error shard baton cleanly.    : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Floor 4E error shard ready at Rank 0 while Wave C/D bedrock mount rests.    : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints subcode gap, T4 weight skew, or room drift.          : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X violation, or Double HALT locks promotion.         : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key 1 Samuel 6:16 (open:WEB) [C30.58[-+-00]]                                                  : || [C.5] 3RD_KEY   ||
+# ||   :   "When the five lords of the Philistines had seen it, they returned to Ekron the same day."                   : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

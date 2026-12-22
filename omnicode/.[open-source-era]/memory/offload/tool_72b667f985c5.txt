@@ -1,0 +1,15 @@
+{
+  "domain": "track0",
+  "action": "status",
+  "command": [
+    "make",
+    "-C",
+    "/home/professorseanex/OmniCode/omnicode",
+    "status"
+  ],
+  "exit_code": 0,
+  "duration_ms": 22,
+  "mem_available_mb": 5681,
+  "output": "make: Entering directory '/home/professorseanex/OmniCode/omnicode'\nWorkspace : /home/professorseanex/OmniCode/omnicode\nTargetDir : /home/professorseanex/OmniCode/omnicode/target\nTools     : go=true cargo=true cmake=true ninja=true sccache=true mold=true\nAliases   : 2 active inside /home/professorseanex/OmniCode/omnicode/target/.aliases\nHeadroom  : avail=5679MiB/15672MiB reserve=3072MiB jobs(build=6 ctest=10 analyze=1 tidy=4) [0:AWAIT]\n  t0   (c_rust): \u003cTRACK 0\u003e : {Silicon, Boot \u0026 Hardware Probes} | cmake=Debug:warm-colon-free (target/cmake_track0) | Release:warm-colon-free (target/cmake_track0_release)\n  t7   (rust_go): \u003cTRACK 7\u003e : {Toolchain, Validation, Ops \u0026 Publishing} | cmake=n/a\nmake: Leaving directory '/home/professorseanex/OmniCode/omnicode'",
+  "t4_rail": "+1:PROCEED"
+}

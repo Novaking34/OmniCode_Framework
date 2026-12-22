@@ -483,7 +483,7 @@ typedef enum omnicode_faithnet_rung {                                           
 // || | ---[ O.4.3: Quad-State Enums, 64B HalBusDescriptor, 16B/120B Table, 12B Cfg & 20B Flight Card (!ASM) ]--------  | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Two-bit orthogonal provenance mask (0=FALLBACK, 1=CONFIG, 2=DATA, 3=CONFIG|DATA). */                      // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_cap_bus_source {                                                                               // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_cap_bus_source OMNI_ENUM_U32 {                                                                 // | || [O.4.3] SRC_ENM ||
   OMNI_CAP_BUS_SRC_FALLBACK = 0,   /**< 0b00: Pure Block 2 O.4.2 fallback (0:AWAIT). */                              // | || [O.4.3] SRC_FLB ||
   OMNI_CAP_BUS_SRC_CONFIG = 1,     /**< 0b01: Compile-time config via O.4.1 or -D. */                                // | || [O.4.3] SRC_CFG ||
   OMNI_CAP_BUS_SRC_DATA = 2,       /**< 0b10: Verified data/ or caller Leaf 2 policy. */                             // | || [O.4.3] SRC_DAT ||

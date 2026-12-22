@@ -308,6 +308,9 @@ c_scan_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
   c_scan_append_row143(id_tab, &tab_len, "version: 0.1.3-dev | rank: 2", true);                                      // | || [B.1] S1_TR4    ||
   if ((smid.len != (size_t)OMNI_CSCN_SUB_LEN) || !OMNI_SLICE_EQ_LIT(smid, "SCAN")                                    // | || [B.1] S1_SUB    ||
       || !OMNI_SLICE_STARTS_WITH_LIT(smid, "SC") || !OMNI_SLICE_CONTAINS_LIT(smid, "CA")                             // | || [B.1] S1_LIT    ||
+      || !OMNI_SLICE_ENDS_WITH_LIT(smid, "AN") || !omni_slice_ends_with(smid, "SCAN")                                // | || [B.1] S1_EW1    ||
+      || !omni_slice_ends_with_slice(smid, OMNI_SLICE_LIT("CAN"))                                                    // | || [B.1] S1_EW2    ||
+      || omni_slice_ends_with(smid, (const char *)OMNI_NULL) || OMNI_SLICE_ENDS_WITH_LIT(smid, "SC")                 // | || [B.1] S1_EW3    ||
       || (omni_copy_slice_fixed(cp_buf, sizeof(cp_buf), OMNI_SLICE_LIT(" SCAN "))                                    // | || [B.1] S1_CP1    ||
           != (uint8_t)OMNI_CSCN_SUB_LEN)                                                                             // | || [B.1] S1_CP2    ||
       || (cp_buf[OMNI_CSCN_SUB_LEN] != '\0')                                                                         // | || [B.1] S1_CP3    ||

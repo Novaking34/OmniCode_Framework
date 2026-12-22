@@ -288,7 +288,7 @@ typedef enum omnicode_crc_variant {                                             
   OMNI_CRC_VAR_CASTAGNOLI = 2  /**< Castagnoli CRC-32C (0x82F63B78): VaultFS 512B/4KiB slabs. */                     // | || [O.4.3] VAR_CS  ||
 } omnicode_crc_variant_t;                                                                                            // | || [O.4.3] VAR_END ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_crc_source {                                                                                   // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_crc_source OMNI_ENUM_U32 {                                                                     // | || [O.4.3] SRC_ENM ||
   OMNI_CRC_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                                      // | || [O.4.3] SRC_FLB ||
   OMNI_CRC_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                                  // | || [O.4.3] SRC_CFG ||
   OMNI_CRC_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                       // | || [O.4.3] SRC_DAT ||

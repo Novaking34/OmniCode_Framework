@@ -333,8 +333,17 @@ enum omnicode_prelude_dialect_axioms {                                          
 /** @brief Compiler latch set to 0 under non-GNU freestanding C/C++ toolchains. */                                   // | || [O.4.3] DOC_GN0 ||
 #define OMNI_COMPILER_GNU_LIKE 0                                                                                     // | || [O.4.3] GNU=0   ||
 #endif                                                                                                               // | || [O.4.3] END_GNU ||
+#ifndef OMNI_ENUM_U32                                                                                                // | || [O.4.3] IF_NEU  ||
+#if defined(__cplusplus) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))                             // | || [O.4.3] IF_ENU  ||
+/** @brief Fixed 32-bit unsigned enum underlying-type specifier for C++11..23 & ISO C23+. */                         // | || [O.4.3] DOC_EN1 ||
+#define OMNI_ENUM_U32 : unsigned int                                                                                 // | || [O.4.3] ENU_U32 ||
+#else                                                                                                                // | || [O.4.3] EL_ENU  ||
+/** @brief Empty pre-C23 ISO C enum underlying-type specifier (all unsigned int probes valid). */                    // | || [O.4.3] DOC_EN0 ||
+#define OMNI_ENUM_U32                                                                                                // | || [O.4.3] ENU_EMP ||
+#endif                                                                                                               // | || [O.4.3] END_ENU ||
+#endif /* OMNI_ENUM_U32 */                                                                                           // | || [O.4.3] END_NEU ||
 /** @brief 2-bit provenance bitmask: 0=fallback, 1=config/, 2=data/, 3=config/+data/. */                             // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_dialect_source {                                                                               // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_dialect_source OMNI_ENUM_U32 {                                                                 // | || [O.4.3] SRC_ENM ||
   OMNI_DIALECT_SRC_FALLBACK = 0,    /**< Pure in-file survival fallback (bit 0=0, bit 1=0). */                       // | || [O.4.3] SRC_FLB ||
   OMNI_DIALECT_SRC_CONFIG = 1,      /**< Loaded from config/ or -D override (bit 0=1). */                            // | || [O.4.3] SRC_CFG ||
   OMNI_DIALECT_SRC_DATA = 2,        /**< Loaded from data/ or explicit caller card (bit 1=1). */                     // | || [O.4.3] SRC_DAT ||

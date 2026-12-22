@@ -93,6 +93,7 @@ import (                                                                        
     "sort"                                                                                                           // | || [O.1] STD_SORT  ||
     "strconv"                                                                                                        // | || [O.1] STD_SCV   ||
     "strings"                                                                                                        // | || [O.1] STD_STR   ||
+    "time"                                                                                                           // | || [O.1] STD_TIME  ||
     "omnicode/track7/infra/omni/internal/presets"                                                                    // | || [O.1] INT_PRE   ||
     "omnicode/track7/infra/omni/internal/workspace"                                                                  // | || [O.1] INT_WS    ||
 )                                                                                                                    // | || [O.1] IMP_END   ||
@@ -168,24 +169,14 @@ func (c *Context) cmdCTest() error {                                            
     if err != nil {                                                                                                  // | || [B.1.1] CHK_P   ||
         return err                                                                                                   // | || [B.1.1] RET_P   ||
     }                                                                                                                // | || [B.1.1] END_P   ||
-    cp, err := c.selectCMakePreset(ts)                                                                               // | || [B.1.1] SEL_CP  ||
-    if err != nil {                                                                                                  // | || [B.1.1] CHK_CP  ||
-        return err                                                                                                   // | || [B.1.1] RET_CP  ||
-    }                                                                                                                // | || [B.1.1] END_CP  ||
     if err := c.runCMakeBuild(ts, td); err != nil {                                                                  // | || [B.1.1] DO_BLD  ||
         return err                                                                                                   // | || [B.1.1] RET_BLD ||
     }                                                                                                                // | || [B.1.1] END_BLD ||
-    buildDir := filepath.Join(c.Root, cp.BuildDir)                                                                   // | || [B.1.1] BDIR    ||
-    h := ProbeHostHeadroom(c.Opts.Jobs)                                                                              // | || [B.1.1] PRB_H   ||
-    args := []string{"--test-dir", buildDir, "-j", strconv.Itoa(h.CTestJobs), "--output-on-failure"}                 // | || [B.1.1] CT_ARGS ||
     lbl := strings.TrimSpace(c.Opts.Label)                                                                           // | || [B.1.1] LBL_OPT ||
     if lbl == "" && c.Opts.SubArg != "" && c.Opts.SubArg != "list" && c.Opts.SubArg != "all" {                       // | || [B.1.1] CHK_SUB ||
         lbl = c.Opts.SubArg                                                                                          // | || [B.1.1] LBL_SUB ||
     }                                                                                                                // | || [B.1.1] END_SUB ||
-    if lbl != "" {                                                                                                   // | || [B.1.1] HAS_LBL ||
-        args = append(args, "-L", lbl)                                                                               // | || [B.1.1] ADD_LBL ||
-    }                                                                                                                // | || [B.1.1] END_LBL ||
-    return c.runCmd(c.Root, nil, "ctest", args...)                                                                   // | || [B.1.1] RUN_CT  ||
+    return c.runTrack0CTestBatons(ts, td, lbl)                                                                       // | || [B.1.1] RUN_CT  ||
 }                                                                                                                    // | || [B.1.1] END_CT  ||
 // || | ---[ B.1.2: Track 0 Watchman & Bare-Metal Subcommands (`cmdWatchman`, `cmdBareMetal`) ]------------------------ | || [B.1.2] WTCH_BM ||
 func (c *Context) cmdWatchman() error {                                                                              // | || [B.1.2] FN_WTCH ||
@@ -205,9 +196,31 @@ func (c *Context) cmdBareMetal() error {                                        
     if err != nil {                                                                                                  // | || [B.1.2] CHK_BP  ||
         return err                                                                                                   // | || [B.1.2] RET_BP  ||
     }                                                                                                                // | || [B.1.2] END_BP  ||
+    var ldg *BatonLedger                                                                                             // | || [B.1.2] BM_LDG  ||
+    var dig string                                                                                                   // | || [B.1.2] BM_DIG  ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.1.2] CHK_BMB ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.1.2] LD_BML  ||
+        if d, dErr := TrackInputDigest(c.Root, "t0", td, "semantic", ""); dErr == nil {                              // | || [B.1.2] DIG_BM  ||
+            dig = d                                                                                                  // | || [B.1.2] SET_BD  ||
+            if hit, reu, lim := ldg.CheckAndTouch("t0:bare_metal", dig, c.Opts.Force); hit {                         // | || [B.1.2] HIT_BM  ||
+                _ = ldg.Save()                                                                                       // | || [B.1.2] SAV_BM  ||
+                _, _ = fmt.Fprintf(c.Out,                                                                            // | || [B.1.2] PRT_BM  ||
+                    "OMNI [bare-metal t0] [BATON +1:PROCEED] (reuses=%d/%d)\n", reu, lim)                            // | || [B.1.2] PRT_BM2 ||
+                return nil                                                                                           // | || [B.1.2] RET_BM  ||
+            }                                                                                                        // | || [B.1.2] END_HBM ||
+        }                                                                                                            // | || [B.1.2] END_DBM ||
+    }                                                                                                                // | || [B.1.2] END_CBM ||
+    t0 := time.Now()                                                                                                 // | || [B.1.2] T_BM    ||
     manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.1.2] B_MAN   ||
-    return c.runCmd(td.AbsPath, nil, "cargo", "check", "--manifest-path", manifest,                                  // | || [B.1.2] RUN_BM1 ||
-        "--no-default-features", "--features", "bare_metal")                                                         // | || [B.1.2] RUN_BM2 ||
+    if err := c.runCmd(td.AbsPath, nil, "cargo", "check", "--manifest-path", manifest,                               // | || [B.1.2] RUN_BM1 ||
+        "--no-default-features", "--features", "bare_metal"); err != nil {                                           // | || [B.1.2] RUN_BM2 ||
+        return err                                                                                                   // | || [B.1.2] ERR_BM  ||
+    }                                                                                                                // | || [B.1.2] END_RBM ||
+    if ldg != nil && dig != "" {                                                                                     // | || [B.1.2] MNT_BM  ||
+        ldg.Mint("t0:bare_metal", dig, "semantic", time.Since(t0).Milliseconds())                                    // | || [B.1.2] DO_MBM  ||
+        _ = ldg.Save()                                                                                               // | || [B.1.2] SV_MBM  ||
+    }                                                                                                                // | || [B.1.2] END_MBM ||
+    return nil                                                                                                       // | || [B.1.2] OK_BM   ||
 }                                                                                                                    // | || [B.1.2] END_BM  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> CMake House Auditor, Isolated Preset Lanes & BIOS Mirror Sync | Z=0 CMAKE_BIOS ]------------+ || [B.2] CMK_BIOS  ||

@@ -299,7 +299,7 @@ struct omnicode_aligned_regbank {                                               
 };                                                                                                                   // | || [O.4.3] ABK_END ||
 typedef struct omnicode_aligned_regbank omnicode_aligned_regbank_t;                                                // ==| || [O.4.3] TD_ABK  ||
 /** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=DATA, 11=CONFIG_DATA). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_reg_bank_source {                                                                              // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_reg_bank_source OMNI_ENUM_U32 {                                                                // | || [O.4.3] SRC_ENM ||
   OMNI_REG_BANK_SRC_FALLBACK = 0,   /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                      // | || [O.4.3] SRC_FLB ||
   OMNI_REG_BANK_SRC_CONFIG = 1,     /**< Config bit: O.4.1 generated header or -D override. */                       // | || [O.4.3] SRC_CFG ||
   OMNI_REG_BANK_SRC_DATA = 2,       /**< Data bit: explicit caller Leaf 1 policy card. */                            // | || [O.4.3] SRC_DAT ||

@@ -541,7 +541,7 @@ typedef enum omnicode_cap_feature_bit {                                         
 // || | ---[ O.4.3: Quad-State Enums, 24B CapSet POD, 8B Policy Card & 20B Flight Card (!__ASSEMBLER__) ]-------------  | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Two-bit orthogonal provenance mask (0=FALLBACK, 1=CONFIG, 2=DATA, 3=CONFIG|DATA). */                      // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_cap_types_source {                                                                             // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_cap_types_source OMNI_ENUM_U32 {                                                               // | || [O.4.3] SRC_ENM ||
   OMNI_CAP_TYPES_SRC_FALLBACK = 0,   /**< 0b00: Pure Block 2 O.4.2 fallback (0:AWAIT baseline). */                   // | || [O.4.3] SRC_FLB ||
   OMNI_CAP_TYPES_SRC_CONFIG = 1,     /**< 0b01: Compile-time config via O.4.1 header or -D. */                       // | || [O.4.3] SRC_CFG ||
   OMNI_CAP_TYPES_SRC_DATA = 2,       /**< 0b10: Verified data/ or caller Leaf 0 policy card. */                      // | || [O.4.3] SRC_DAT ||

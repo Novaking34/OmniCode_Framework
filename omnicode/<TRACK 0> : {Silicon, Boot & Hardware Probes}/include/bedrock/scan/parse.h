@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-16                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -337,7 +337,7 @@ enum omnicode_scan_parse_axioms {                                               
 // || | ---[ O.4.3: 8B/20B Twin-Rail Scan Parse Policy & Flight Cards (!__ASSEMBLER__) ]------------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief 2-bit provenance mask distinguishing fallback (0), config (1), data (2) & both (3). */                    // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_scan_parse_source {                                                                            // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_scan_parse_source OMNI_ENUM_U32 {                                                              // | || [O.4.3] SRC_ENM ||
   OMNI_SCAN_PARSE_SRC_FALLBACK = 0,    /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                   // | || [O.4.3] SRC_FLB ||
   OMNI_SCAN_PARSE_SRC_CONFIG = 1,      /**< Bit 0: compile-time or config-layer override active. */                  // | || [O.4.3] SRC_CFG ||
   OMNI_SCAN_PARSE_SRC_DATA = 2,        /**< Bit 1: explicit caller/data policy card verified. */                     // | || [O.4.3] SRC_DAT ||
@@ -460,18 +460,16 @@ omni_slice_eq_slice(omni_slice_t a, omni_slice_t b) OMNI_NOEXCEPT {             
   }                                                                                                                  // | || [B.1.1] EQS_E2  ||
   return omni_span_bytes_eq(a.ptr, b.ptr, a.len);                                                                  // ==| || [B.1.1] EQS_RET ||
 }                                                                                                                    // | || [B.1.1] END_EQS ||
-/** @brief Return true when bounded slice s begins with bounded slice pfx cleanly. */                                // | || [B.1.1] DOC_SWS ||
+/** @brief Return true when bounded slice s begins with bounded slice pfx via Floor 0 bytes.h. */                    // | || [B.1.1] DOC_SWS ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.1] RET_SWS ||
 omni_slice_starts_with_slice(omni_slice_t s, omni_slice_t pfx) OMNI_NOEXCEPT {                                       // | || [B.1.1] FN_SWS  ||
-  if (((s.len > 0U) && (s.ptr == OMNI_NULL)) || ((pfx.len > 0U) && (pfx.ptr == OMNI_NULL))                           // | || [B.1.1] SWS_N1  ||
-      || (s.len < pfx.len)) {                                                                                        // | || [B.1.1] SWS_N2  ||
-    return false;                                                                                                    // | || [B.1.1] SWS_F   ||
-  }                                                                                                                  // | || [B.1.1] SWS_E1  ||
-  if (pfx.len == 0U) {                                                                                               // | || [B.1.1] SWS_Z   ||
-    return true;                                                                                                     // | || [B.1.1] SWS_T   ||
-  }                                                                                                                  // | || [B.1.1] SWS_E2  ||
-  return omni_span_bytes_eq(s.ptr, pfx.ptr, pfx.len);                                                              // ==| || [B.1.1] SWS_RET ||
+  return omni_span_starts_with(s.ptr, s.len, pfx.ptr, pfx.len);                                                    // ==| || [B.1.1] SWS_RET ||
 }                                                                                                                    // | || [B.1.1] END_SWS ||
+/** @brief Return true when bounded slice s ends with bounded slice sfx via Floor 0 bytes.h. */                      // | || [B.1.1] DOC_EWS ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.1] RET_EWS ||
+omni_slice_ends_with_slice(omni_slice_t s, omni_slice_t sfx) OMNI_NOEXCEPT {                                         // | || [B.1.1] FN_EWS  ||
+  return omni_span_ends_with(s.ptr, s.len, sfx.ptr, sfx.len);                                                      // ==| || [B.1.1] EWS_RET ||
+}                                                                                                                    // | || [B.1.1] END_EWS ||
 /** @brief Find first byte offset of bounded slice needle in hay via Floor 0 bytes.h, or -1. */                      // | || [B.1.1] DOC_FSL ||
 OMNI_NODISCARD static inline int                                                                                     // | || [B.1.1] RET_FSL ||
 omni_slice_find_slice(omni_slice_t hay, omni_slice_t needle) OMNI_NOEXCEPT {                                         // | || [B.1.1] FN_FSL  ||
@@ -498,6 +496,8 @@ omni_slice_contains_slice(omni_slice_t hay, omni_slice_t needle) OMNI_NOEXCEPT {
 #define OMNI_SLICE_EQ_LIT(s, lit) omni_slice_eq_slice((s), OMNI_SLICE_LIT(lit))                                      // | || [B.1.1] MAC_EQL ||
 /** @brief Zero-strlen compile-time literal prefix helper over omni_slice_starts_with_slice. */                      // | || [B.1.1] DOC_SWL ||
 #define OMNI_SLICE_STARTS_WITH_LIT(s, lit) omni_slice_starts_with_slice((s), OMNI_SLICE_LIT(lit))                    // | || [B.1.1] MAC_SWL ||
+/** @brief Zero-strlen compile-time literal suffix helper over omni_slice_ends_with_slice. */                        // | || [B.1.1] DOC_EWL ||
+#define OMNI_SLICE_ENDS_WITH_LIT(s, lit) omni_slice_ends_with_slice((s), OMNI_SLICE_LIT(lit))                        // | || [B.1.1] MAC_EWL ||
 /** @brief Zero-strlen compile-time literal substring helper over omni_slice_contains_slice. */                      // | || [B.1.1] DOC_CNL ||
 #define OMNI_SLICE_CONTAINS_LIT(s, lit) omni_slice_contains_slice((s), OMNI_SLICE_LIT(lit))                          // | || [B.1.1] MAC_CNL ||
 /** @brief Compare bounded slice s for exact equality against NUL-terminated ASCII lit. */                           // | || [B.1.1] DOC_EQ  ||
@@ -515,6 +515,14 @@ omni_slice_starts_with(omni_slice_t s, const char *pfx) OMNI_NOEXCEPT {         
   }                                                                                                                  // | || [B.1.1] PFX_E1  ||
   return omni_slice_starts_with_slice(s, omni_slice_from_parts(pfx, omni_cstr_len(pfx)));                          // ==| || [B.1.1] PFX_RET ||
 }                                                                                                                    // | || [B.1.1] END_PFX ||
+/** @brief Return true when bounded slice s ends with literal suffix sfx. */                                         // | || [B.1.1] DOC_SFX ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.1] RET_SFX ||
+omni_slice_ends_with(omni_slice_t s, const char *sfx) OMNI_NOEXCEPT {                                                // | || [B.1.1] FN_SFX  ||
+  if (sfx == OMNI_NULL) {                                                                                            // | || [B.1.1] SFX_NUL ||
+    return false;                                                                                                    // | || [B.1.1] SFX_F1  ||
+  }                                                                                                                  // | || [B.1.1] SFX_E1  ||
+  return omni_slice_ends_with_slice(s, omni_slice_from_parts(sfx, omni_cstr_len(sfx)));                            // ==| || [B.1.1] SFX_RET ||
+}                                                                                                                    // | || [B.1.1] END_SFX ||
 /** @brief Find first byte index of target inside slice s via Floor 0 bytes.h, or -1. */                             // | || [B.1.1] DOC_FCH ||
 OMNI_NODISCARD static inline int                                                                                     // | || [B.1.1] RET_FCH ||
 omni_slice_find_char(omni_slice_t s, char target) OMNI_NOEXCEPT {                                                    // | || [B.1.1] FN_FCH  ||
@@ -1597,6 +1605,12 @@ omni_scan_parse_edge_probe(void) OMNI_NOEXCEPT {                                
       && !omni_slice_contains(hay, (const char *)OMNI_NULL)                                                          // | || [A.4.1] SL_1B   ||
       && omni_slice_starts_with(hay, "block_1")                                                                      // | || [A.4.1] SL_2    ||
       && OMNI_SLICE_STARTS_WITH_LIT(hay, "block_1")                                                                  // | || [A.4.1] SL_2L   ||
+      && omni_slice_ends_with(hay, "192000")                                                                         // | || [A.4.1] SL_2E   ||
+      && OMNI_SLICE_ENDS_WITH_LIT(hay, "192000")                                                                     // | || [A.4.1] SL_2EL  ||
+      && omni_slice_ends_with_slice(hay, s192)                                                                       // | || [A.4.1] SL_2ES  ||
+      && !omni_slice_ends_with(hay, (const char *)OMNI_NULL)                                                         // | || [A.4.1] SL_2EN  ||
+      && !OMNI_SLICE_ENDS_WITH_LIT(hay, "block_1")                                                                   // | || [A.4.1] SL_2EB  ||
+      && omni_slice_ends_with_slice(omni_slice_empty(), omni_slice_empty())                                          // | || [A.4.1] SL_2EZ  ||
       && OMNI_SLICE_EQ_LIT(omni_leading_token(OMNI_SLICE_LIT("  X+4(gp)")), "X+4")                                   // | || [A.4.1] SL_3    ||
       && omni_slice_eq_slice(omni_slice_empty(), OMNI_SLICE_LIT(""))                                                 // | || [A.4.1] SL_3E   ||
       && (omni_scan_parse_validate_cfg(&flb_cfg) >= OMNI_SCAN_PARSE_AWAIT)                                           // | || [A.4.1] SL_3F   ||

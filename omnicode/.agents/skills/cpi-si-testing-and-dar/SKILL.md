@@ -21,7 +21,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-06
-@updated       2026-12-19
+@updated       2026-12-20
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -250,6 +250,18 @@ Strict verification in OmniCode is **not a gatekeeper**; it is a two-way diagnos
 
 ---
 
+## 11. The Earned Verification Baton & Two-Rail Digest Law
+
+Tests follow the exact same **Ladder-and-Baton** principle as builds and reasoning: if a verification unit passed on a known input closure and nothing in its transitive dependency cone changed, it hands off its **Earned Verification Baton** (`[BATON +1:PROCEED]`) instead of repeating identical compiler, CTest, or static-analyzer work.
+
+1. **Two-Rail Content Digests (`RawBytes` vs. `SemanticCode`):**
+   * **Rail A (`RawBytesDigest`, SHA-256 over exact bytes):** Governs **Ring 0** structural tools (`omnicheck fmt`, `omnicheck seal --verify`, `omnicheck track --no-tools`, `.toml`/`.tablet` parity). Any byte change -- including `DOC:` comments, right-rail column alignment, or `@scripture_seal` remints -- invalidates only that file's Ring 0 baton.
+   * **Rail B (`SemanticCodeDigest`, comment-stripped active code):** Strips `//` Option-A right-rails and `/* ... */` block comments while preserving string/char/backtick literals and `#` preprocessor directives. Governs compiled execution and static analysis (`gcc -fanalyzer`, `clang-tidy`, `ctest`, Rust `compile_and_run_c_source` C probes, `cargo test`, `clippy`). Metadata edits, `omnicheck fmt --write`, and `omnicheck seal --remint` never invalidate compiled test batons.
+2. **Dynamic Acyclic Include DAG (`BuildTrack0DAG`):** Parses `#include "bedrock/..."` across active Track 0 headers and unit suites, rejects circular `#include` graphs fail-closed via 3-color DFS, and hashes each unit's full transitive closure. Editing `fs/zone.h` invalidates only `floor4_fs` / `c_fs_test.c` (and downstream dependents), leaving `prelude/`, `time/`, `scan/`, `vault/`, `isa/`, and other unaffected floors at `0ms` baton handoff.
+3. **Out-of-Source Persistence & Anti-Stale Freshness Ceiling:** Earned receipts live strictly out-of-source under `omnicode/target/test_batons/` (`ledger.toml` + `c_probes/*.baton`), never in tracked source trees. Every baton honors a finite freshness reuse ceiling (`DefaultMaxBatonReuses = 12`, matching `watchman.rs`, overridable via `OMNI_BATON_MAX_REUSES`) and full cold bypass (`--force` / `-f` / `--cold`, `FORCE=1`, or `OMNI_FORCE_PROBES=1`). Failing runs never mint a baton.
+
+---
+
 <!--
 ================================================================================
 BLOCK 4: AUDIT PROCEDURES BLOCK
@@ -311,6 +323,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` -- Closing Seal
 
 * **Receptor-Specific Immunity Outlasts Anxious Noise:** Every file defends itself at the cellular level (`Block 4`), external `4x4` stages prove soundness across altitudes, the 13 Tryte5 sentinels split hierarchically from Macro silicon reality to Micro cognitive sharpness, and DAR turns tests into living self-healing circuits.
-* **Status:** `@created 2026-12-06` / `@updated 2026-12-19`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-06` / `@updated 2026-12-20`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

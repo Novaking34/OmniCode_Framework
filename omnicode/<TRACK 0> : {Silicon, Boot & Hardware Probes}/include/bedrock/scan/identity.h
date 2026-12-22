@@ -268,7 +268,7 @@ omni_scan_identity_mode_mask_valid(uint8_t mode_mask) OMNI_NOEXCEPT {           
 // || | ---[ O.4.3: 8B/20B Twin-Rail Scan Identity PODs & Provenance Enums (!__ASSEMBLER__) ]-------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief 2-bit provenance mask distinguishing fallback (0), config (1), data (2) & both (3). */                    // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_scan_identity_source {                                                                         // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_scan_identity_source OMNI_ENUM_U32 {                                                           // | || [O.4.3] SRC_ENM ||
   OMNI_SCAN_IDENTITY_SRC_FALLBACK = 0,    /**< Block 2 O.4.2 fallback defaults (0:AWAIT). */                         // | || [O.4.3] SRC_FLB ||
   OMNI_SCAN_IDENTITY_SRC_CONFIG = 1,      /**< Bit 0: compile-time/config override active. */                        // | || [O.4.3] SRC_CFG ||
   OMNI_SCAN_IDENTITY_SRC_DATA = 2,        /**< Bit 1: explicit caller/data policy verified. */                       // | || [O.4.3] SRC_DAT ||

@@ -310,7 +310,7 @@ enum omnicode_arena_axioms {                                                    
 // || | ---[ O.4.3: Twin-Rail Enums, 8B/16B/20B Fixed PODs, Portable Handles & Provenance Helpers ]-------------------  | || [O.4.3] PODS    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_arena_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_arena_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_ARENA_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                                    // | || [O.4.3] SRC_FLB ||
   OMNI_ARENA_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                                // | || [O.4.3] SRC_CFG ||
   OMNI_ARENA_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                     // | || [O.4.3] SRC_DAT ||
@@ -631,6 +631,47 @@ OMNI_NODISCARD static inline enum omnicode_arena_status omni_arena_sub_init(    
   if (st != OMNI_ARENA_PROCEED) { return st; }                                                                       // | || [B.1.1] SUB_ERR ||
   return omni_arena_init(out_child, sub_mem, sub_cap_bytes);                                                       // ==| || [B.1.1] SUB_OK  ||
 }                                                                                                                    // | || [B.1.1] END_SUB ||
+/** @brief True iff [ptr, ptr+len) lies strictly inside arena live region [base, base+offset). */                    // | || [B.1.1] DOC_CS  ||
+OMNI_NODISCARD static inline enum omnicode_arena_status omni_arena_contains_span(                                    // | || [B.1.1] FN_CS1  ||
+    const omnicode_arena_t *arena, const void *ptr, size_t len,                                                      // | || [B.1.1] FN_CS2  ||
+    bool *OMNI_RESTRICT out_ok) OMNI_NOEXCEPT {                                                                      // | || [B.1.1] FN_CS3  ||
+  uintptr_t base_u = 0U;                                                                                             // | || [B.1.1] CS_BU   ||
+  uintptr_t ptr_u = 0U;                                                                                              // | || [B.1.1] CS_PU   ||
+  uintptr_t rel_u = 0U;                                                                                              // | || [B.1.1] CS_RU   ||
+  if ((arena == OMNI_NULL) || (out_ok == OMNI_NULL)) { return OMNI_ARENA_HALT; }                                     // | || [B.1.1] CS_HLT  ||
+  if ((arena->base == OMNI_NULL) || (arena->generation == 0ULL) || (arena->offset > arena->cap)) {                   // | || [B.1.1] CS_INV  ||
+    return OMNI_ARENA_ROLLBACK;                                                                                      // | || [B.1.1] CS_RBK  ||
+  }                                                                                                                  // | || [B.1.1] CS_EIV  ||
+  base_u = (uintptr_t)arena->base;                                                                                   // | || [B.1.1] CS_BS   ||
+  ptr_u = (uintptr_t)ptr;                                                                                            // | || [B.1.1] CS_PS   ||
+  if ((ptr == OMNI_NULL) || (ptr_u < base_u)) {                                                                      // | || [B.1.1] CS_LO   ||
+    *out_ok = false;                                                                                                 // | || [B.1.1] CS_FL1  ||
+    return OMNI_ARENA_PROCEED;                                                                                       // | || [B.1.1] CS_RT1  ||
+  }                                                                                                                  // | || [B.1.1] CS_ELO  ||
+  rel_u = ptr_u - base_u;                                                                                            // | || [B.1.1] CS_REL  ||
+  if ((rel_u > (uintptr_t)arena->offset) || (len > (arena->offset - (size_t)rel_u))) {                               // | || [B.1.1] CS_HI   ||
+    *out_ok = false;                                                                                                 // | || [B.1.1] CS_FL2  ||
+    return OMNI_ARENA_PROCEED;                                                                                       // | || [B.1.1] CS_RT2  ||
+  }                                                                                                                  // | || [B.1.1] CS_EHI  ||
+  *out_ok = true;                                                                                                    // | || [B.1.1] CS_TR   ||
+  return OMNI_ARENA_PROCEED;                                                                                       // ==| || [B.1.1] CS_OK   ||
+}                                                                                                                    // | || [B.1.1] END_CS  ||
+/** @brief Rewind arena to mark only if mark->offset >= frozen_floor->offset (KV prefix guard). */                   // | || [B.1.1] DOC_RF  ||
+OMNI_NODISCARD static inline enum omnicode_arena_status omni_arena_rewind_floor(                                     // | || [B.1.1] FN_RF1  ||
+    omnicode_arena_t *OMNI_RESTRICT arena, const omnicode_arena_mark_t *mark,                                        // | || [B.1.1] FN_RF2  ||
+    const omnicode_arena_mark_t *frozen_floor) OMNI_NOEXCEPT {                                                       // | || [B.1.1] FN_RF3  ||
+  if ((arena == OMNI_NULL) || (mark == OMNI_NULL) || (frozen_floor == OMNI_NULL)) {                                  // | || [B.1.1] RF_NUL  ||
+    return OMNI_ARENA_HALT;                                                                                          // | || [B.1.1] RF_HLT  ||
+  }                                                                                                                  // | || [B.1.1] RF_ENL  ||
+  if ((arena->base == OMNI_NULL) || (arena->generation == 0ULL) || (arena->offset > arena->cap)                      // | || [B.1.1] RF_CK1  ||
+      || (mark->generation != arena->generation) || (frozen_floor->generation != arena->generation)                  // | || [B.1.1] RF_CK2  ||
+      || (frozen_floor->offset > (uint64_t)arena->offset) || (mark->offset < frozen_floor->offset)                   // | || [B.1.1] RF_CK3  ||
+      || (mark->offset > (uint64_t)arena->offset)) {                                                                 // | || [B.1.1] RF_CK4  ||
+    return OMNI_ARENA_ROLLBACK;                                                                                      // | || [B.1.1] RF_RBK  ||
+  }                                                                                                                  // | || [B.1.1] RF_ECK  ||
+  arena->offset = (size_t)mark->offset;                                                                              // | || [B.1.1] RF_SET  ||
+  return OMNI_ARENA_PROCEED;                                                                                       // ==| || [B.1.1] RF_OK   ||
+}                                                                                                                    // | || [B.1.1] END_RF  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Caller-Owned u16-Indexed Slab Pool With Double-Free Guard | Z=0 SLAB ]----------------------+ || [B.2] SLAB      ||
 // || | DOC: WHAT - Manages fixed-stride slots via caller u16 free-list and u64 occupancy bitmap (0 heap).              | || [B.2] DOC_WHAT  ||
@@ -939,6 +980,26 @@ OMNI_NODISCARD static inline enum omnicode_arena_status omni_idx_dlist_pop_front
   *out_idx = hd;                                                                                                     // | || [B.2.2] DPO_WR  ||
   return OMNI_ARENA_PROCEED;                                                                                       // ==| || [B.2.2] DPO_OK  ||
 }                                                                                                                    // | || [B.2.2] END_DPO ||
+/** @brief Pop tail slot idx from u16 intrusive dlist in O(1) (0:AWAIT when empty, -2 on NULL). */                   // | || [B.2.2] DOC_DPK ||
+OMNI_NODISCARD static inline enum omnicode_arena_status omni_idx_dlist_pop_back(                                     // | || [B.2.2] FN_DPK1 ||
+    omnicode_idx_dlist_t *OMNI_RESTRICT list, omnicode_idx_dnode_t *OMNI_RESTRICT nodes,                             // | || [B.2.2] FN_DPK2 ||
+    uint16_t *OMNI_RESTRICT out_idx) OMNI_NOEXCEPT {                                                                 // | || [B.2.2] FN_DPK3 ||
+  uint16_t tl = 0U;                                                                                                  // | || [B.2.2] DPK_TL  ||
+  enum omnicode_arena_status st;                                                                                     // | || [B.2.2] DPK_ST  ||
+  if ((list == OMNI_NULL) || (nodes == OMNI_NULL) || (out_idx == OMNI_NULL)) {                                       // | || [B.2.2] DPK_NUL ||
+    return OMNI_ARENA_HALT;                                                                                          // | || [B.2.2] DPK_HLT ||
+  }                                                                                                                  // | || [B.2.2] DPK_ENL ||
+  if ((list->cap < (uint16_t)OMNI_ARENA_SLOTS_MIN_ABS)                                                               // | || [B.2.2] DPK_CP1 ||
+      || (list->cap > (uint16_t)OMNI_ARENA_SLOTS_MAX_ABS)) {                                                         // | || [B.2.2] DPK_CP2 ||
+    return OMNI_ARENA_ROLLBACK;                                                                                      // | || [B.2.2] DPK_RBK ||
+  }                                                                                                                  // | || [B.2.2] DPK_ECP ||
+  if (list->count == 0U) { return OMNI_ARENA_AWAIT; }                                                                // | || [B.2.2] DPK_EMP ||
+  tl = list->tail;                                                                                                   // | || [B.2.2] DPK_RD  ||
+  st = omni_idx_dlist_remove(list, nodes, tl);                                                                       // | || [B.2.2] DPK_RM  ||
+  if (st != OMNI_ARENA_PROCEED) { return st; }                                                                       // | || [B.2.2] DPK_ERR ||
+  *out_idx = tl;                                                                                                     // | || [B.2.2] DPK_WR  ||
+  return OMNI_ARENA_PROCEED;                                                                                       // ==| || [B.2.2] DPK_OK  ||
+}                                                                                                                    // | || [B.2.2] END_DPK ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Twin-Rail Meet Lattice, Policy Validator & 1x Resolver Core | Z=0 POLICY ]--------------------+ || [B.3] POLICY    ||
 // || | DOC: WHAT - Maps CPI-<->-SI rails, enforces HALT > ROLLBACK dominance & validates 8B omnicode_arena_cfg_t.      | || [B.3] DOC_WHAT  ||
@@ -1120,6 +1181,7 @@ omni_arena_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   omnicode_arena_t arn;                                                                                              // | || [A.2.1] A_HDL   ||
   omnicode_arena_t sub_arn;                                                                                          // | || [A.2.1] A_SUB   ||
   omnicode_arena_mark_t mk;                                                                                          // | || [A.2.1] A_MRK   ||
+  omnicode_arena_mark_t flr_mk;                                                                                      // | || [A.2.1] A_FLR   ||
   omnicode_slab_pool_t slb;                                                                                          // | || [A.2.1] S_HDL   ||
   omnicode_idx_dnode_t dl_nodes[OMNI_ARENA_VEC_SLAB_SLOTS];                                                          // | || [A.2.1] DL_NDS  ||
   omnicode_idx_dlist_t dl_lvl;                                                                                       // | || [A.2.1] DL_LVL  ||
@@ -1138,12 +1200,14 @@ omni_arena_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   size_t rem = 0U;                                                                                                   // | || [A.2.1] REM     ||
   size_t used_b = 0U;                                                                                                // | || [A.2.1] USD_B   ||
   bool s_used = false;                                                                                               // | || [A.2.1] S_USD   ||
+  bool sp_ok = false;                                                                                                // | || [A.2.1] SP_OK   ||
   bool bump_ok = false;                                                                                              // | || [A.2.1] BMP_OK  ||
   bool slab_ok = false;                                                                                              // | || [A.2.1] SLB_OK  ||
   bool flt_ok = false;                                                                                               // | || [A.2.1] FLT_OK  ||
   omni_zero_bytes(&arn, sizeof(arn));                                                                                // | || [A.2.1] Z_ARN   ||
   omni_zero_bytes(&sub_arn, sizeof(sub_arn));                                                                        // | || [A.2.1] Z_SUB   ||
   omni_zero_bytes(&mk, sizeof(mk));                                                                                  // | || [A.2.1] Z_MRK   ||
+  omni_zero_bytes(&flr_mk, sizeof(flr_mk));                                                                          // | || [A.2.1] Z_FLR   ||
   omni_zero_bytes(&slb, sizeof(slb));                                                                                // | || [A.2.1] Z_SLB   ||
   omni_zero_bytes(dl_nodes, sizeof(dl_nodes));                                                                       // | || [A.2.1] Z_DLN   ||
   omni_zero_bytes(&dl_lvl, sizeof(dl_lvl));                                                                          // | || [A.2.1] Z_DLL   ||
@@ -1154,9 +1218,17 @@ omni_arena_sec2_never_fail(void) OMNI_NOEXCEPT {                                
       && (omni_arena_alloc_zero(&arn, OMNI_ARENA_VEC_ALIGN_8, OMNI_ARENA_VEC_ALIGN_8, &p2)                           // | || [A.2.1] B_A8A   ||
           == OMNI_ARENA_PROCEED)                                                                                     // | || [A.2.1] B_A8B   ||
       && ((size_t)((uint8_t *)p2 - arena_buf) == OMNI_ARENA_VEC_ALIGN_8)                                             // | || [A.2.1] B_O8    ||
+      && (omni_arena_checkpoint(&arn, &flr_mk) == OMNI_ARENA_PROCEED)                                                // | || [A.2.1] B_FLR   ||
+      && (omni_arena_contains_span(&arn, p2, OMNI_ARENA_VEC_ALIGN_8, &sp_ok) == OMNI_ARENA_PROCEED)                  // | || [A.2.1] B_CS1   ||
+      && sp_ok                                                                                                       // | || [A.2.1] B_CS1B  ||
+      && (omni_arena_contains_span(&arn, (const void *)(arena_buf + OMNI_ARENA_VEC_ALIGN_64), 1U,                    // | || [A.2.1] B_CS2A  ||
+                                   &sp_ok) == OMNI_ARENA_PROCEED) && !sp_ok                                          // | || [A.2.1] B_CS2B  ||
       && (omni_arena_alloc(&arn, OMNI_ARENA_VEC_SLAB_STRIDE, OMNI_ARENA_VEC_ALIGN_64, &p3)                           // | || [A.2.1] B_A64A  ||
           == OMNI_ARENA_PROCEED)                                                                                     // | || [A.2.1] B_A64B  ||
       && ((size_t)((uint8_t *)p3 - arena_buf) == OMNI_ARENA_VEC_ALIGN_64)                                            // | || [A.2.1] B_O64   ||
+      && (omni_arena_rewind_floor(&arn, &mk, &flr_mk) == OMNI_ARENA_ROLLBACK)                                        // | || [A.2.1] B_RFB   ||
+      && (omni_arena_rewind_floor(&arn, &flr_mk, &flr_mk) == OMNI_ARENA_PROCEED)                                     // | || [A.2.1] B_RFG   ||
+      && (arn.offset == (size_t)flr_mk.offset)                                                                       // | || [A.2.1] B_RFO   ||
       && (omni_arena_alloc(&arn, 1U, OMNI_ARENA_VEC_BAD_ALIGN, &p3) == OMNI_ARENA_ROLLBACK)                          // | || [A.2.1] B_BA3   ||
       && (omni_arena_alloc(&arn, OMNI_ARENA_VEC_CAP_BYTES, 1U, &p3) == OMNI_ARENA_ROLLBACK)                          // | || [A.2.1] B_OOM   ||
       && (omni_arena_rewind(&arn, &mk) == OMNI_ARENA_PROCEED) && (arn.offset == 1U)                                  // | || [A.2.1] B_RWD   ||
@@ -1187,6 +1259,10 @@ omni_arena_sec2_never_fail(void) OMNI_NOEXCEPT {                                
       && (omni_idx_dlist_pop_front(&dl_lvl, dl_nodes, &dl_pop) == OMNI_ARENA_PROCEED)                                // | || [A.2.1] DL_PF1  ||
       && (dl_pop == s0_idx)                                                                                          // | || [A.2.1] DL_PF2  ||
       && (omni_idx_dlist_pop_front(&dl_lvl, dl_nodes, &dl_pop) == OMNI_ARENA_AWAIT)                                  // | || [A.2.1] DL_EMP  ||
+      && (omni_idx_dlist_push_front(&dl_lvl, dl_nodes, s0_idx) == OMNI_ARENA_PROCEED)                                // | || [A.2.1] DL_PFR  ||
+      && (omni_idx_dlist_pop_back(&dl_lvl, dl_nodes, &dl_pop) == OMNI_ARENA_PROCEED)                                 // | || [A.2.1] DL_PK1  ||
+      && (dl_pop == s0_idx)                                                                                          // | || [A.2.1] DL_PK2  ||
+      && (omni_idx_dlist_pop_back(&dl_lvl, dl_nodes, &dl_pop) == OMNI_ARENA_AWAIT)                                   // | || [A.2.1] DL_PK3  ||
       && (omni_slab_pool_free_idx(&slb, s0_idx) == OMNI_ARENA_PROCEED)                                               // | || [A.2.1] S_FR0   ||
       && (omni_slab_pool_is_used(&slb, s0_idx, &s_used) == OMNI_ARENA_PROCEED) && !s_used                            // | || [A.2.1] S_IU0   ||
       && (omni_slab_pool_get_ptr(&slb, s0_idx, &s_lu) == OMNI_ARENA_ROLLBACK)                                        // | || [A.2.1] S_GP0   ||

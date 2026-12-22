@@ -301,8 +301,17 @@ enum omnicode_prelude_axioms {                                                  
 #undef OMNI_PRE_DM_HAS                                                                                               // | || [O.4.2] UN_DMH  ||
 // || | ---[ O.4.3: Hub Twin-Rail Enums, 8B/20B POD Ontology, DAG Coherence Helper & CORE_H Closure ]------------------ | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
+#ifndef OMNI_ENUM_U32                                                                                                // | || [O.4.3] IF_NEU  ||
+#if defined(__cplusplus) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))                             // | || [O.4.3] IF_ENU  ||
+/** @brief Fixed 32-bit unsigned enum underlying-type specifier for C++11..23 & ISO C23+. */                         // | || [O.4.3] DOC_EN1 ||
+#define OMNI_ENUM_U32 : unsigned int                                                                                 // | || [O.4.3] ENU_U32 ||
+#else                                                                                                                // | || [O.4.3] EL_ENU  ||
+/** @brief Empty pre-C23 ISO C enum underlying-type specifier (all unsigned int probes valid). */                    // | || [O.4.3] DOC_EN0 ||
+#define OMNI_ENUM_U32                                                                                                // | || [O.4.3] ENU_EMP ||
+#endif                                                                                                               // | || [O.4.3] END_ENU ||
+#endif /* OMNI_ENUM_U32 */                                                                                           // | || [O.4.3] END_NEU ||
 /** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_prelude_source {                                                                               // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_prelude_source OMNI_ENUM_U32 {                                                                 // | || [O.4.3] SRC_ENM ||
   OMNI_PRELUDE_SRC_FALLBACK = 0, /**< Block 2 O.4.2 Hub fallback defaults (0:AWAIT baseline). */                     // | || [O.4.3] SRC_FLB ||
   OMNI_PRELUDE_SRC_CONFIG = 1,      /**< Compile-time config via O.4.1 header or -D flag. */                         // | || [O.4.3] SRC_CFG ||
   OMNI_PRELUDE_SRC_DATA = 2,        /**< Explicit caller Floor 0 Hub card verified cleanly (+1). */                  // | || [O.4.3] SRC_DAT ||

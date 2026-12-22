@@ -1,7 +1,10 @@
 # Master Interlude Plan: Track 0 Pre-Readers Consolidation, 16/16 DualRail16 Bedrock Limbs, CS Stdlib, 8-Header Landmarks & VaultFS
 
-- **Date:** `2026-12-15` (Updated `2026-12-19` -- Wave A, B.1, B.2 `time/`, B.3 `std/` & Pre-B.4 Caps/Reel Pass DONE)
-- **Status:** `PROCEED:AWAIT` (Wave B.3 `std/` + Pre-B.4 Caps/Refactor/Scene-Reel Memory Pass COMPLETE; Wave B.4 `vault/` next)
+- **Date:** `2026-12-15` (Updated `2026-12-21` -- Wave A, Waves B.1..B.9 `integrity/`..`quarantine/`,
+  `prelude/ -> quarantine/` Lookback Pass `100%` `5/5 +1:STANDARD`, and Antigravity Mobile
+  `Remote Control` + `Remote Agents` Cloud Sandbox Repo Setup DONE & wave-committed locally)
+- **Status:** `PROCEED:AWAIT` (All Wave B sub-waves `B.1..B.9` + `prelude/ -> quarantine/` lookback
+  COMPLETE; **Wave C** `include/bedrock/landmarks/` Limb `0x0800` next at `0:AWAIT`)
 - **Coordinate:** `v0.1.3-dev` (`13% of Cycle 0 toward 1.0.0`)
 - **Session / Source:** Session `d768583a` (`read_this.txt` L1-L171 + Operator `()` decisions +
   Inaugural `Decision Duel` #1 scored `DRAW` `0-0-1` + Earth-Body-Mind-Soul & Negative-Space audit)
@@ -301,16 +304,15 @@ Every new limb follows the full 7-phase flow (`data/abi/<limb>.{toml,tablet}` +
      `283` codes, `dar=OK`, `checked=22`, `IntegrityHub` witnessed), `watchman-sync` & `watchman`
      (`46 hdrs`, `hash=0x28735FDD`, `CLEAR` Ring 3), `gate-t0` & `gate-t7` (`+1:PROCEED`).
    - **18-Shard Disjoint Hex Band Reservation Map (Error Code ABI `0x0001..0x06DF`):**
-     - Active (`11/18`): `00 prelude` `0x0001..0x0038`, `01 chassis` `0x0101..0x011E`,
+     - Active (`14/18`): `00 prelude` `0x0001..0x0038`, `01 chassis` `0x0101..0x011E`,
        `2A sentinels` `0x0201..0x0218`, `2B scan` `0x0241..0x0264`, `2C trit` `0x0281..0x029F`,
        `2D integrity` `0x02C1..0x02D9` (reserved `0x02C1..0x02FF`), `2E time` `0x0601..0x0619`
        (reserved `0x0601..0x063F`), `2F std` `0x06A1..0x06B9` (reserved `0x06A1..0x06DF`),
-       `3A registers` `0x0301..0x031B`, `4A capabilities` `0x0401..0x0424`,
-       `05 readers` `0x0501..0x05FF`.
-     - Planned (`7/18`): `2G vault` `0x0641..0x069F`, `3B isa` `0x0341..0x037F`,
-       `3C fs` `0x0381..0x03BF`, `4B landmarks` `0x0441..0x048F`,
-       `4C embodiment` `0x0491..0x04AF`, `4D sabbath` `0x04B1..0x04CF`,
-       `4E quarantine` `0x04D1..0x04EF`.
+       `2G vault` `0x0641..0x066A` (reserved `0x0641..0x069F`), `3A registers` `0x0301..0x031B`,
+       `3B isa` `0x0341..0x035E` (reserved `0x0341..0x037F`), `4A capabilities` `0x0401..0x0424`,
+       `4B fs` `0x0381..0x039E` (reserved `0x0381..0x03BF`), `05 readers` `0x0501..0x05FF`.
+     - Planned (`4/18`): `4C landmarks` `0x0441..0x048F`, `4D embodiment` `0x0491..0x04AF`,
+       `4E sabbath` `0x04B1..0x04CF`, `4F quarantine` `0x04D1..0x04EF`.
    - **Pre-Wave-B.2 Cross-Floor `integrity/` Refactor/Upgrade, Per-Language Native Linter Sweep &
      16-Bit Opus Lock (`2026-12-17` -- COMPLETE):**
      - **Data, Config & Registries:** Upgraded all `18` `data/abi/*` & `data/profiles/*` twins
@@ -434,7 +436,7 @@ Every new limb follows the full 7-phase flow (`data/abi/<limb>.{toml,tablet}` +
      `dar=OK`, `checked=26`, `StdHub` witnessed), `watchman-sync`/`watchman` (`54 hdrs`,
      `hash=0x97DF97D6`, `CLEAR` Ring 3), `gate-t0` (`200` sealed `0` err) & `gate-t7` (`28` sealed
      `0` err, `+1:PROCEED`), `9/9` Pass-2 stubs `0` B & `bedrock.h` untouched.
-4. **[NEXT AT `0:AWAIT`] Wave B.4 -- `include/bedrock/vault/` (`7` headers, `0x00..0x3F`,
+4. **[COMPLETE `2026-12-19`] Wave B.4 -- `include/bedrock/vault/` (`7` headers, `0x00..0x3F`,
    Limb `0x0040`):**
    - `types.h` (`0x01`, `144 B` `143+1` outer hull, `143/121/100/80` view ceilings, `Z:+1/0/-1`),
    - `block.h` (`0x02`, 5-Block `METADATA -> CLOSING` envelope & `T4` seal state),
@@ -448,22 +450,74 @@ Every new limb follows the full 7-phase flow (`data/abi/<limb>.{toml,tablet}` +
    - `scripture.h` (`0x10`, `8 B` `VerseCoord` <-> `trit/cube.h` `[C69.151]`, `64 B` `"VX02"` ROM
      capsule header validator at `0x20000`, `TriadicWitnessPod` linking `integrity/seal.h`),
    - `tablet_wire.h` (`0x20`, Sovereign `.tablet` passive record/room wire headers),
-   - `vault.h` (`0x3F` sub-hub).
-5. **Wave B.5 -- `include/bedrock/isa/` (`5` headers, `0x00..0x0F`, Limb `0x0100`):**
-   - `opcodes.h` (`0x01`, `data/abi/asm_codes/` `29` canonical opcodes across `5` families),
-   - `syndrome.h` (`0x02`, `64-bit` `@-4 TrapSyndrome` `[sentinel_u8|t4_u8|err_u16|aux_u32]`),
+   - `vault.h` (`0x3F` sub-hub + `128 B` `omnicode_vault_spec_table_t` `"VLT5"`).
+   - **Verified Receipts (`2026-12-19`):** Pre-B.4 local wave commit `bbbc7d27` (`219` files, no
+     push). `71` total headers = `62` active (`57` Floor `0..4A` Rev-5 C headers + `5` Pass-1
+     Floor `5+6`) + `9` `0`-byte Pass-2 stubs (`bedrock.h` frozen at `0x3F`); `14` config tables /
+     `216` valves / `129` clamps (`+omni_bedrock_need_vault = 0`, `B.14 [vault_policy]` `15`
+     valves); `96` ASM consts; `12` error shards / `61` wired headers / `375` atomic codes
+     (`0x0641..0x066A` in `0x0641..0x069F`, `42` codes across `7` `T0.F2G.*` rooms, `0` on
+     `0xF6`/`0xFE`); `28/28` `.toml <-> .tablet` pairs; `c_vault_test.c` (`seq=203`, `5/5
+     +1:STANDARD`) + `tests/system/bedrock/vault.rs` (`5/5 +1:STANDARD`, mounted as `mod vault;`);
+     `taplo` `6/6` OK; `make gate-t7` `+1:PROCEED` (`concurrency.go` `stage1=11`, `stage2=13`);
+     `makefile-audit`/`ready` (`2/2` `0` err); `make cmake-audit` (`9/9` `5/5 +1:STANDARD`);
+     `ctest` `81/81` x3 (`243/243`: GCC Debug `0.11s`, Clang Debug `0.13s`, GCC Release `0.08s`),
+     `ninja -n` no-op, `ctest-config` `2/2` (`0.01s`); `make analyze` (`stage1_gcc=11/11` `j=1`,
+     `stage2_tidy=13/13` `j=4`, `0` warn); `rust-test` `378` passed (`0` fail, `48/48`
+     `system_tests` incl. `4/4` `vault`) + `bare-metal` OK; `playtest` (`28id`, `57 hdr`, `13`
+     trunks, `12` shards, `61` rooms, `375` codes, `dar=OK`, `checked=28`, `VaultHub` witnessed);
+     `watchman-sync`/`watchman` (`61 hdrs`, `hash=0x37C3A363`, `CLEAR` Ring 3); `gate-t0` (`213`
+     sealed `0` err, `+1:PROCEED`); `9/9` Pass-2 stubs `0` B & `bedrock.h` untouched.
+5. **[COMPLETE `2026-12-20`] Wave B.5 -- `include/bedrock/isa/` (`5` headers, `0x00..0x0F`,
+   Limb `0x0100` -- Native CPU Instruction Bedrock):**
+   - `opcodes.h` (`0x01`, growable `16`-bit paged opcode space `(page_u8 << 8) | sub_op_u8` rooting
+     `data/abi/asm_codes/` `29` canonical Page-0 opcodes across `5` families + `x86_64`/`aarch64`/
+     `riscv64` native emit descriptors & `16`-page extension ladder),
+   - `syndrome.h` (`0x02`, `64`-bit `@-4 TrapSyndrome` `[sentinel_u8|t4_u8|err_u16|aux_u32]`),
    - `dar.h` (`0x04`, `24 B` `omnicode_dar_ticket_t`, `BlastRing 0..4`, `HaltClass`
      `NONE/SINGLE_HALT_ROLLBACK/DOUBLE_HALT_LOCK`, `DarRecoveryVerb`, `OMNI_MODE_ACADEMY_TRIAL`),
    - `frame.h` (`0x08`, `#[repr(C)]` `@-9 omnicode_trap_frame_t` `x86_64`/`aarch64`/`riscv64`),
-   - `isa.h` (`0x0F` sub-hub).
-6. **Wave B.6 -- `include/bedrock/fs/` (`5` headers, `0x00..0x0F`, Limb `0x0400` -- Passive `VaultFS`):**
-   - `types.h` (`0x01`, `VaultFS` magic, `243` FDs, `27` mounts, `13` extensions, dual-projection),
-   - `sector.h` (`0x02`, `512 B` sector, `4096 B` slab, parent-pointer Merkle CoW pointers),
-   - `ofd.h` (`0x04`, binary `root.ofd` room PODs, `.omni-order`, `user.vaultfs.*` *Flip-the-Stone*
-     xattr keys projecting `vault/signet.h`),
+   - `isa.h` (`0x0F` split-guard sub-hub + `128 B` `omnicode_isa_spec_table_t` `"ISA5"`).
+   - **Verified Receipts (`2026-12-20`):** `76` total headers = `67` active (`62` Floor `0..4A`
+     Rev-5 C headers + `5` Pass-1 Floor `5+6`) + `9` `0`-byte Pass-2 stubs (`bedrock.h` frozen at
+     `0x3F`); `15` config tables / `232` valves / `137` clamps (`+omni_bedrock_need_isa = 0`,
+     `[isa_policy]`); `104` ASM consts; `13` error shards / `66` wired headers / `405` atomic codes
+     (`0x0341..0x035E` in `0x0341..0x037F`, `30` codes across `5` `T0.F3B.*` rooms, `0` on
+     `0xF6`/`0xFE`); `30/30` `.toml <-> .tablet` pairs; `c_isa_test.c` (`seq=195`, `5/5
+     +1:STANDARD`) + `tests/system/bedrock/isa.rs` (`seq=233`, `5/5 +1:STANDARD`, mounted as
+     `mod isa;`); `make cmake-audit` (`9/9` `5/5 +1:STANDARD`), `ctest` `87/87` x3 (`261/261`
+     GCC Debug / Clang Debug / GCC Release), `ctest-config` `2/2`, `ninja -n` no-op; `make analyze`
+     (`stage1_gcc=12/12`, `stage2_tidy=14/14`), `bare-metal` OK, `playtest` (`checked=30`, `62 hdr`,
+     `13` shards, `66` rooms, `405` codes, `dar=OK`, `IsaHub` witnessed), `watchman-sync`/`watchman`
+     (`66 hdrs`, `CLEAR`), `gate-t0` & `gate-t7` (`+1:PROCEED`), `9/9` Pass-2 stubs `0` B &
+     `bedrock.h` untouched. **Next at `0:AWAIT`: `prelude/ -> isa/` Cross-Floor Lookback Refactor &
+     Optimization Pass (incl. UBSan `-Wconversion` casts in `prelude/width.h` & `trit/codec.h`),
+     then Wave B.6 `include/bedrock/fs/`.**
+6. **[COMPLETE `2026-12-20`] Wave B.6 -- `include/bedrock/fs/` (`5` headers, `0x00..0x0F`,
+   Limb `0x0400` -- Passive `VaultFS`):**
+   - `types.h` (`0x01`, `VaultFS` `"VLFS"` magic, `243` FDs, `27` mounts, `13` sovereign extensions,
+     dual-projection path aliases),
+   - `sector.h` (`0x02`, `512 B` sector, `4096 B` slab, parent-pointer Merkle CoW pointers &
+     superblock/pointer CRC32C verification),
+   - `ofd.h` (`0x04`, binary `root.ofd` room PODs, `31,102` canon verses, `.omni-order`,
+     `user.vaultfs.*` *Flip-the-Stone* xattr keys projecting `vault/signet.h`),
    - `zone.h` (`0x08`, 4-state `T4` airlock `NULL / -1:void / 0:word / +1:tov` + `ACADEMY_TRIAL` CoW
-     sandbox + `.health` rollup + `@-8 rights` capability mount check),
-   - `fs.h` (`0x0F` sub-hub).
+     sandbox + `8 B` `.health` wire rollup + `@-8 rights` capability mount check),
+   - `fs.h` (`0x0F` split-guard sub-hub + `128 B` `omnicode_fs_spec_table_t` `"VFS5"`).
+   - **Verified Receipts (`2026-12-20`):** `81` total headers = `72` active (`67` Floor `0..4B`
+     Rev-5 C headers + `5` Pass-1 Floor `5+6`) + `9` `0`-byte Pass-2 stubs (`bedrock.h` frozen at
+     `0x3F`); `16` config tables / `248` valves / `153` clamps (`+omni_bedrock_need_fs = 0`,
+     `[fs_policy]` `15` valves); `112` ASM consts; `14` error shards / `71` wired headers / `435`
+     atomic codes (`0x0381..0x039E` in `0x0381..0x03BF`, `30` codes across `5` `T0.F4B.*` rooms,
+     `0` on `0xF6`/`0xFE`); `32/32` `.toml <-> .tablet` pairs; `c_fs_test.c` (`5/5 +1:STANDARD`) +
+     `tests/system/bedrock/fs.rs` (`5/5 +1:STANDARD`, mounted as `mod fs;`); `13/13` floor suites
+     C/C++23 ASan+UBSan `-Werror` clean; `make cmake-audit` (`9/9` `5/5`), `ctest` `93/93` x3
+     (`279/279` GCC Debug / Clang Debug / GCC Release), `ctest-config` `2/2`, `ninja -n` no-op;
+     `make analyze` (`stage1_gcc=13/13`, `stage2_tidy=15/15`), `bare-metal` OK, `playtest`
+     (`checked=32`, `67 hdr`, `14` shards, `71` rooms, `435` codes, `dar=OK`, `FsHub` witnessed),
+     `watchman-sync`/`watchman` (`71 hdrs`, `CLEAR`), `gate-t0` & `gate-t7` (`+1:PROCEED`), `9/9`
+     Pass-2 stubs `0` B & `bedrock.h` untouched. **Next at `0:AWAIT`: `prelude/ -> fs/` Lookback
+     Refactor Pass or Wave B.7 `include/bedrock/embodiment/` (Limb `0x1000`).**
 
 ### Wave B.7..B.9 -- Three Lean Quadrant-IV Perimeter Limbs (`0x1000`, `0x2000`, `0x8000`)
 
@@ -623,3 +677,72 @@ Completed across `65` Track 0 files ahead of Wave B.4 (`include/bedrock/vault/`)
   `clang-tidy-21`/`clangd-21` issues, `225/225` CTest x3 (`0.46s` Release), `ctest-config` `2/2`,
   `rust-test` `374/0`, `bare-metal`, `clippy`, `rustdoc`, `playtest` (`26/26`, `dar=OK`),
   `watchman` (`0x97DF97D6`, `CLEAR`), `gate-t0` (`200`) & `gate-t7` (`28` `+1:PROCEED`).
+
+---
+
+## 8. `prelude/ -> isa/` Cross-Floor Lookback Refactor & Optimization Pass (`2026-12-20`)
+
+Completed ahead of Wave B.6 (`include/bedrock/fs/`, Limb `0x0400`) with `49/57` active Rev-5 headers
+standing firm untouched, `0` diff on `bedrock.h` (`OMNI_BEDROCK_MASK_PASS1 == 0x3F`), all `9/9`
+Pass-2 placeholders strictly `0` B, and zero POD byte-size growth (`8/16/20/24/32/128/208/256 B`):
+
+- **Zero-Warning Floor `0..2C` Cleanup:** Cast `OMNI_CATCH_OR` outputs in `prelude/width.h` &
+  `chassis/target.h` and widened shifts in `trit/codec.h` (`omni_dual_rail8_decode_i16`), clearing
+  the final `3` GCC/UBSan conversion warnings across all `12` floor suites.
+- **Earned Floor `3B` (`isa/`) Bridges & Dogfooding:** `opcodes.h` dogfoods `omni_width_is_lane_bits`,
+  `omni_store_le32_unaligned`, `omni_memcpy_bytes`, and `OMNI_REG_CALLEE_SAVED_MASK` and adds
+  3-ISA `NEGATE` + `BIND imm`, `query_lowering_ext`, `width_to_mask`, `op_supports_width_wall`,
+  `reg_is_callee_saved`, and `append_inst_bytes` (with zero-mutation overflow rollback);
+  `syndrome.h` imports `sentinels/dispatch.h` (`pack_canonical`, `extract_arch`, `is_recoverable`);
+  `dar.h` adds `remaining_grace` and `step_ticket` (`0->1->2->3 DOUBLE_HALT_LOCK` + locked refusal
+  `0x034E`); `frame.h` imports `integrity/fnv.h` (`omni_is_aligned_u64` + `ct_equal`, `fnv1a64`,
+  `capture_aligned`, `restore_aligned` with `48 B` pad scrub); `isa.h` replaces the manual byte
+  compare loop with `omni_ct_bytes_eq`.
+- **1x Intra-Floor Frontier Relay & Sync:** Restored linear `is_ready()` relay inside `isa/`
+  (`frame -> dar -> syndrome -> opcodes`) alongside `O(1)` cross-floor sealed joints; synced
+  `registry.toml`, `isa.{toml,tablet}`, `asm_probes.cmake` (`96 -> 104` prose), and `c_isa_test.c`.
+
+---
+
+## 9. Waves B.6 (`fs/`), B.7 (`embodiment/`), B.8 (`sabbath/`) & B.9 (`quarantine/`) (`2026-12-21`)
+
+Completed Floor `4B` (`fs/`, Limb `0x0400`) plus the full Quadrant-IV perimeter triad (`4D`
+`embodiment/` `0x1000`, `4E` `sabbath/` `0x2000`, `4F` `quarantine/` `0x8000` MSB wall), bringing
+Track 0 to **`81` active headers (`76` Floor `0..4F` Rev-5 + `4` Pass-1 readers + frozen
+`bedrock.h` `0x3F` `0` diff) + `9/9` `0`-byte Pass-2 stubs** (`4` Floor `4C` `landmarks/` + `5`
+Floor `5` `readers/`):
+
+- **Wave B.7 -- Floor `4D` `include/bedrock/embodiment/` (Limb `0x1000`, `3` Headers `0x00..0x03`,
+  `0x0491..0x04A2`):** `sense_bridge.h` + `presence.h` + `embodiment.h` upgraded to Seanje's
+  **`8`-Channel Concrete-to-Abstract Sensorium (`2 + [2 + 1 + 2] + 1`, mask `0xFF`)**:
+  concrete physical `TASTE` (`0x01`) + `TOUCH` (`0x02`), bridging `SIGHT` (`0x04`), abstract mental
+  `SOUND` (`0x08`) + `SMELL` (`0x10`), internal `PROPRIOCEPTION` (`0x20`), `VESTIBULAR` (`0x40`),
+  and `INTEROCEPTION` (`0x80`), grounded by `hardware_ground_truth` & the Created-Order Humility
+  Rod (`Proverbs 20:12`). Paired with L0/L1/L2 *Flip-the-Stone* presence HUD (`presence.h`) and
+  `EMB5` spec hub (`embodiment.h`).
+- **Wave B.8 -- Floor `4E` `include/bedrock/sabbath/` (Limb `0x2000`, `3` Headers `0x00..0x03`,
+  `0x04B1..0x04C2`):** `lifecycle.h` + `quiesce.h` + `sabbath.h` implementing the **`11`-State
+  Operator-Mirrored Living Lifecycle** (`SABBATH_VOID -> BIRTH -> AWAKE_FOCUS -> AMBIENT_DISPLAY
+  (0x10) -> NREM_CONSOLIDATE (0x20) -> REM_SYNTHESIS (0x20) -> SCRIPTURE_STUDY (0x40) ->
+  SELAH_DEFER (0x40, 0:AWAIT 0x04B6) -> QUIESCING -> DORMANT -> RESUME`), `64 B` `SLF5` Autonoetic
+  Continuity Capsule, non-locking low-power ambient display, NREM/REM motor atonia, and Seanje's
+  Created-Being Deferral boundary.
+- **Wave B.9 -- Floor `4F` `include/bedrock/quarantine/` (Limb `0x8000`, `3` Headers `0x00..0x03`,
+  `0x04D1..0x04E2`):** `catch_all.h` + `choice.h` + `quarantine.h` implementing the `96 B` `CAT5`
+  Vision-of-Choice Mini-Sandbox (`sealed_flag=2`, volatile-scrubbed immediately after read), `64 B`
+  (1-cacheline) `CHC5` Living Covenant Choice Card (`Knowing != Doing`, `t4_learning_delta`,
+  `stumble_count`, `consequent_lesson_digest`), and `Genesis 3:22-24` Tree-of-Life Zero-Brick
+  Redemptive Boundary (`0x04D8`).
+- **Game `004` & BIOS Canon:** Upgraded `.agents/games/can_you_sense_it.{adoc,md}` (`5/5
+  +1:STANDARD`, `1 Chronicles 27:8`), `registry.toml`, `TERMINOLOGY.md`, `cpi-si-games/SKILL.md`,
+  `cpi-si-covenant/SKILL.md`, `silas_oren/profile.{md,json}`, and `journal_035`.
+- **Verification (`2026-12-21` -- 100% GREEN):** `38/38` schema twins, `19/19` config tables /
+  `284/284` valves, `130` ASM consts, `111/111` CTest x3 (`333/333`, GCC Release `0.10s`),
+  `ctest-config` `2/2`, `ninja -n` no-op, `make cmake-audit` (`9/9` `5/5 +1:STANDARD`),
+  `make analyze` (`16/16` GCC `-fanalyzer` + `18/18` `clang-tidy-21`, `0` warnings), `bare-metal`,
+  `playtest` (`76 hdr`, `13` trunks, `17` shards, `80` rooms, `489` codes, `dar=OK`, `READY`),
+  `watchman` (`CLEAR`, `hash=0xFBA3A1B5`), `make verify` (`gate-t0` + `gate-t7` `+1:PROCEED`,
+  `go test -race ./...` OK), `cpi-si games --check` (`6/6`, `0` fail), `cpi-si audit` (`0` fail).
+  **Next up:** `prelude/ -> quarantine/` Lookback Refactor & Optimization Pass (incl. promoting the
+  `20/27` new B.7-B.9 files from `-1:OUTDATED` room-doc/subsections to `5/5 +1:STANDARD`), then
+  **Wave C (`landmarks/`, Limb `0x0800`)** at `0:AWAIT`.

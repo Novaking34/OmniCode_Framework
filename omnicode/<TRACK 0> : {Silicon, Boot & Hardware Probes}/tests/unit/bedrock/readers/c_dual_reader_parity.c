@@ -12,16 +12,16 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-19                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Polyglot C/C++ Live Dual-Reader Verifier                                        | || [M.4] SYSTEM    ||
-// || | @role          Verify 13 Sentinels, 27 Registers, 26 Schemas, 208B/256B Stride & OMNI_NULL Under C99..C++23     | || [M.4] ROLE      ||
+// || | @role          Verify 13 Sentinels, 27 Registers, 28 Schemas, 208B/256B Stride & OMNI_NULL Under C99..C++23     | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; Zero Heap Static Buffers; OMNI_NULL Strict)                   | || [M.4] MATURITY  ||
 // || | @chassis       zero-heap | C99/C11/C17/C23/C++20/C++23 hosted stdio test runner                                 | || [M.5] CHASSIS   ||
-// || | @scale         512 KiB stack/static file buffers | 26 schema pairs | 208B/256B RegBank proofs                   | || [M.5] SCALE     ||
+// || | @scale         512 KiB stack/static file buffers | 28 schema pairs | 208B/256B RegBank proofs                   | || [M.5] SCALE     ||
 // || | @seams         includes: include/bedrock/readers/readers.h | reads: data/abi/*.{toml,tablet}, data/profiles/*   | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Zero malloc/calloc/realloc/free; fixed static 512 KiB file read buffers only.                 | || [M.6] INVAR 2   ||
@@ -60,6 +60,12 @@
 #include "bedrock/integrity/integrity.h"                                                                             // | || [O.2] INC_INT   ||
 #include "bedrock/time/time.h"                                                                                       // | || [O.2] INC_TIME  ||
 #include "bedrock/std/std.h"                                                                                         // | || [O.2] INC_STD   ||
+#include "bedrock/vault/vault.h"                                                                                     // | || [O.2] INC_VAULT ||
+#include "bedrock/isa/isa.h"                                                                                         // | || [O.2] INC_ISA   ||
+#include "bedrock/fs/fs.h"                                                                                           // | || [O.2] INC_FS    ||
+#include "bedrock/embodiment/embodiment.h"                                                                           // | || [O.2] INC_EMB   ||
+#include "bedrock/sabbath/sabbath.h"                                                                                 // | || [O.2] INC_SAB   ||
+#include "bedrock/quarantine/quarantine.h"                                                                           // | || [O.2] INC_QRN   ||
 #include "bedrock/readers/readers.h"                                                                                 // | || [O.2] INC_READ  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
@@ -346,7 +352,7 @@ typedef struct c_parity_pair {                                                  
     const char *tb;                                                                                                  // | || [B.2] PP_TB     ||
 } c_parity_pair_t;                                                                                                   // | || [B.2] ST_PPE    ||
 static int verify_schema_identity_pairs(const char *base, bool verbose) {                                            // | || [B.2] FN_SIP    ||
-    static const c_parity_pair_t k_pairs[26] = {                                                                     // | || [B.2] SI_TBL    ||
+    static const c_parity_pair_t k_pairs[38] = {                                                                     // | || [B.2] SI_TBL    ||
         { "data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet" },                              // | || [B.2] SI_1      ||
         { "data/abi/registers/registers.toml", "data/abi/registers/registers.tablet" },                              // | || [B.2] SI_2      ||
         { "data/abi/trit/trit.toml", "data/abi/trit/trit.tablet" },                                                  // | || [B.2] SI_3      ||
@@ -357,8 +363,16 @@ static int verify_schema_identity_pairs(const char *base, bool verbose) {       
         { "data/abi/integrity/integrity.toml", "data/abi/integrity/integrity.tablet" },                              // | || [B.2] SI_7B     ||
         { "data/abi/time/time.toml", "data/abi/time/time.tablet" },                                                  // | || [B.2] SI_7C     ||
         { "data/abi/std/std.toml", "data/abi/std/std.tablet" },                                                      // | || [B.2] SI_7D     ||
+        { "data/abi/vault/vault.toml", "data/abi/vault/vault.tablet" },                                              // | || [B.2] SI_7E     ||
+        { "data/abi/isa/isa.toml", "data/abi/isa/isa.tablet" },                                                      // | || [B.2] SI_7F     ||
         { "data/abi/capabilities/capabilities.toml",                                                                 // | || [B.2] SI_8A     ||
           "data/abi/capabilities/capabilities.tablet" },                                                             // | || [B.2] SI_8B     ||
+        { "data/abi/fs/fs.toml", "data/abi/fs/fs.tablet" },                                                          // | || [B.2] SI_8C     ||
+        { "data/abi/embodiment/embodiment.toml",                                                                     // | || [B.2] SI_8D1    ||
+          "data/abi/embodiment/embodiment.tablet" },                                                                 // | || [B.2] SI_8D2    ||
+        { "data/abi/sabbath/sabbath.toml", "data/abi/sabbath/sabbath.tablet" },                                      // | || [B.2] SI_8E     ||
+        { "data/abi/quarantine/quarantine.toml",                                                                     // | || [B.2] SI_8F1    ||
+          "data/abi/quarantine/quarantine.tablet" },                                                                 // | || [B.2] SI_8F2    ||
         { "data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet" },                              // | || [B.2] SI_9      ||
         { "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                    // | || [B.2] SI_10A    ||
           "data/profiles/elasticity_tiers/elasticity_tiers.tablet" },                                                // | || [B.2] SI_10B    ||
@@ -375,14 +389,22 @@ static int verify_schema_identity_pairs(const char *base, bool verbose) {       
         { "data/abi/error_codes/integrity.toml", "data/abi/error_codes/integrity.tablet" },                          // | || [B.2] SI_17B    ||
         { "data/abi/error_codes/time.toml", "data/abi/error_codes/time.tablet" },                                    // | || [B.2] SI_17C    ||
         { "data/abi/error_codes/std.toml", "data/abi/error_codes/std.tablet" },                                      // | || [B.2] SI_17D    ||
+        { "data/abi/error_codes/vault.toml", "data/abi/error_codes/vault.tablet" },                                  // | || [B.2] SI_17E    ||
         { "data/abi/error_codes/registers.toml",                                                                     // | || [B.2] SI_18A    ||
           "data/abi/error_codes/registers.tablet" },                                                                 // | || [B.2] SI_18B    ||
+        { "data/abi/error_codes/isa.toml", "data/abi/error_codes/isa.tablet" },                                      // | || [B.2] SI_18C    ||
         { "data/abi/error_codes/capabilities.toml",                                                                  // | || [B.2] SI_19A    ||
           "data/abi/error_codes/capabilities.tablet" },                                                              // | || [B.2] SI_19B    ||
+        { "data/abi/error_codes/fs.toml", "data/abi/error_codes/fs.tablet" },                                        // | || [B.2] SI_19C    ||
+        { "data/abi/error_codes/embodiment.toml",                                                                    // | || [B.2] SI_19D1   ||
+          "data/abi/error_codes/embodiment.tablet" },                                                                // | || [B.2] SI_19D2   ||
+        { "data/abi/error_codes/sabbath.toml", "data/abi/error_codes/sabbath.tablet" },                              // | || [B.2] SI_19E    ||
+        { "data/abi/error_codes/quarantine.toml",                                                                    // | || [B.2] SI_19F1   ||
+          "data/abi/error_codes/quarantine.tablet" },                                                                // | || [B.2] SI_19F2   ||
         { "data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet" }                               // | || [B.2] SI_20     ||
     };                                                                                                               // | || [B.2] SI_TBLE   ||
     size_t i = 0U;                                                                                                   // | || [B.2] SI_IDX    ||
-    for (i = 0U; i < 26U; ++i) {                                                                                     // | || [B.2] SI_LP     ||
+    for (i = 0U; i < 38U; ++i) {                                                                                     // | || [B.2] SI_LP     ||
         if (verify_one_schema_pair(base, k_pairs[i].tm, k_pairs[i].tb, verbose) != 0) {                              // | || [B.2] SI_CHK    ||
             return 1;                                                                                                // | || [B.2] SI_ERR    ||
         }                                                                                                            // | || [B.2] SI_END    ||
@@ -578,7 +600,7 @@ typedef struct c_fallback_pair {                                                
     const char *id;                                                                                                  // | || [B.2] FP_ID     ||
 } c_fallback_pair_t;                                                                                                 // | || [B.2] ST_FPE    ||
 static int verify_generic_fallback_reader(const char *base, bool verbose) {                                          // | || [B.2] FN_GFR    ||
-    static const c_fallback_pair_t k_err[11] = {                                                                     // | || [B.2] GFR_ET    ||
+    static const c_fallback_pair_t k_err[17] = {                                                                     // | || [B.2] GFR_ET    ||
         { "data/abi/error_codes/prelude.toml", "data/abi/error_codes/prelude.tablet",                                // | || [B.2] GFR_E0A   ||
           "omnicode.track0.data.abi.error_codes.prelude" },                                                          // | || [B.2] GFR_E0B   ||
         { "data/abi/error_codes/chassis.toml", "data/abi/error_codes/chassis.tablet",                                // | || [B.2] GFR_E1A   ||
@@ -597,16 +619,30 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
           "omnicode.track0.data.abi.error_codes.time" },                                                             // | || [B.2] GFR_E4G   ||
         { "data/abi/error_codes/std.toml", "data/abi/error_codes/std.tablet",                                        // | || [B.2] GFR_E4H   ||
           "omnicode.track0.data.abi.error_codes.std" },                                                              // | || [B.2] GFR_E4I   ||
+        { "data/abi/error_codes/vault.toml", "data/abi/error_codes/vault.tablet",                                    // | || [B.2] GFR_E4J   ||
+          "omnicode.track0.data.abi.error_codes.vault" },                                                            // | || [B.2] GFR_E4K   ||
         { "data/abi/error_codes/registers.toml",                                                                     // | || [B.2] GFR_E5A   ||
           "data/abi/error_codes/registers.tablet",                                                                   // | || [B.2] GFR_E5B   ||
           "omnicode.track0.data.abi.error_codes.registers" },                                                        // | || [B.2] GFR_E5C   ||
+        { "data/abi/error_codes/isa.toml", "data/abi/error_codes/isa.tablet",                                        // | || [B.2] GFR_E5D   ||
+          "omnicode.track0.data.abi.error_codes.isa" },                                                              // | || [B.2] GFR_E5E   ||
         { "data/abi/error_codes/capabilities.toml",                                                                  // | || [B.2] GFR_E6A   ||
           "data/abi/error_codes/capabilities.tablet",                                                                // | || [B.2] GFR_E6B   ||
           "omnicode.track0.data.abi.error_codes.capabilities" },                                                     // | || [B.2] GFR_E6C   ||
+        { "data/abi/error_codes/fs.toml", "data/abi/error_codes/fs.tablet",                                          // | || [B.2] GFR_E6D   ||
+          "omnicode.track0.data.abi.error_codes.fs" },                                                               // | || [B.2] GFR_E6E   ||
+        { "data/abi/error_codes/embodiment.toml",                                                                    // | || [B.2] GFR_E6F   ||
+          "data/abi/error_codes/embodiment.tablet",                                                                  // | || [B.2] GFR_E6G   ||
+          "omnicode.track0.data.abi.error_codes.embodiment" },                                                       // | || [B.2] GFR_E6H   ||
+        { "data/abi/error_codes/sabbath.toml", "data/abi/error_codes/sabbath.tablet",                                // | || [B.2] GFR_E6I   ||
+          "omnicode.track0.data.abi.error_codes.sabbath" },                                                          // | || [B.2] GFR_E6J   ||
+        { "data/abi/error_codes/quarantine.toml",                                                                    // | || [B.2] GFR_E6K   ||
+          "data/abi/error_codes/quarantine.tablet",                                                                  // | || [B.2] GFR_E6L   ||
+          "omnicode.track0.data.abi.error_codes.quarantine" },                                                       // | || [B.2] GFR_E6M   ||
         { "data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet",                                // | || [B.2] GFR_E7A   ||
           "omnicode.track0.data.abi.error_codes.readers" }                                                           // | || [B.2] GFR_E7B   ||
     };                                                                                                               // | || [B.2] GFR_ETE   ||
-    static const c_fallback_pair_t k_extra[8] = {                                                                    // | || [B.2] GFR_XT    ||
+    static const c_fallback_pair_t k_extra[14] = {                                                                   // | || [B.2] GFR_XT    ||
         { "data/abi/prelude/prelude.toml", "data/abi/prelude/prelude.tablet",                                        // | || [B.2] GFR_X0A   ||
           "omnicode.track0.data.abi.prelude" },                                                                      // | || [B.2] GFR_X0B   ||
         { "data/abi/chassis/chassis.toml", "data/abi/chassis/chassis.tablet",                                        // | || [B.2] GFR_X1A   ||
@@ -619,6 +655,20 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
           "omnicode.track0.data.abi.time" },                                                                         // | || [B.2] GFR_X2F   ||
         { "data/abi/std/std.toml", "data/abi/std/std.tablet",                                                        // | || [B.2] GFR_X2G   ||
           "omnicode.track0.data.abi.std" },                                                                          // | || [B.2] GFR_X2H   ||
+        { "data/abi/vault/vault.toml", "data/abi/vault/vault.tablet",                                                // | || [B.2] GFR_X2I   ||
+          "omnicode.track0.data.abi.vault" },                                                                        // | || [B.2] GFR_X2J   ||
+        { "data/abi/isa/isa.toml", "data/abi/isa/isa.tablet",                                                        // | || [B.2] GFR_X2K   ||
+          "omnicode.track0.data.abi.isa" },                                                                          // | || [B.2] GFR_X2L   ||
+        { "data/abi/fs/fs.toml", "data/abi/fs/fs.tablet",                                                            // | || [B.2] GFR_X2M   ||
+          "omnicode.track0.data.abi.fs" },                                                                           // | || [B.2] GFR_X2N   ||
+        { "data/abi/embodiment/embodiment.toml",                                                                     // | || [B.2] GFR_X2O1  ||
+          "data/abi/embodiment/embodiment.tablet",                                                                   // | || [B.2] GFR_X2O2  ||
+          "omnicode.track0.data.abi.embodiment" },                                                                   // | || [B.2] GFR_X2O3  ||
+        { "data/abi/sabbath/sabbath.toml", "data/abi/sabbath/sabbath.tablet",                                        // | || [B.2] GFR_X2P1  ||
+          "omnicode.track0.data.abi.sabbath" },                                                                      // | || [B.2] GFR_X2P2  ||
+        { "data/abi/quarantine/quarantine.toml",                                                                     // | || [B.2] GFR_X2Q1  ||
+          "data/abi/quarantine/quarantine.tablet",                                                                   // | || [B.2] GFR_X2Q2  ||
+          "omnicode.track0.data.abi.quarantine" },                                                                   // | || [B.2] GFR_X2Q3  ||
         { "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                    // | || [B.2] GFR_X3A   ||
           "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                  // | || [B.2] GFR_X3B   ||
           "omnicode.track0.data.profiles.elasticity_tiers" },                                                        // | || [B.2] GFR_X3C   ||
@@ -657,13 +707,13 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
             "omnicode.track0.config.bedrock_config", false, verbose) != 0) {                                         // | || [B.2] GFR_P5C   ||
         return 1;                                                                                                    // | || [B.2] GFR_P5R   ||
     }                                                                                                                // | || [B.2] GFR_P5E   ||
-    for (ei = 0U; ei < 11U; ++ei) {                                                                                  // | || [B.2] GFR_ELP   ||
+    for (ei = 0U; ei < 17U; ++ei) {                                                                                  // | || [B.2] GFR_ELP   ||
         if (check_fallback_pair(                                                                                     // | || [B.2] GFR_EC1   ||
                 base, k_err[ei].tm, k_err[ei].tb, k_err[ei].id, false, verbose) != 0) {                              // | || [B.2] GFR_EC2   ||
             return 1;                                                                                                // | || [B.2] GFR_ECR   ||
         }                                                                                                            // | || [B.2] GFR_ECE   ||
     }                                                                                                                // | || [B.2] GFR_ELPE  ||
-    for (ei = 0U; ei < 8U; ++ei) {                                                                                   // | || [B.2] GFR_XLP   ||
+    for (ei = 0U; ei < 14U; ++ei) {                                                                                  // | || [B.2] GFR_XLP   ||
         if (check_fallback_pair(                                                                                     // | || [B.2] GFR_XC1   ||
                 base, k_extra[ei].tm, k_extra[ei].tb, k_extra[ei].id, false, verbose) != 0) {                        // | || [B.2] GFR_XC2   ||
             return 1;                                                                                                // | || [B.2] GFR_XCR   ||
@@ -722,8 +772,14 @@ static int c_parity_self_audit(void) {                                          
         !omni_trit_self_audit() || !omni_integrity_is_ready() ||                                                     // | || [A.2] SA_SUB2   ||
         !omni_integrity_self_audit() || !omni_time_is_ready() ||                                                     // | || [A.2] SA_SUB2A  ||
         !omni_time_self_audit() || !omni_std_is_ready() ||                                                           // | || [A.2] SA_SUB2B  ||
-        !omni_std_self_audit() || !omni_registers_self_audit() ||                                                    // | || [A.2] SA_SUB2C  ||
-        !omni_capabilities_self_audit() || !omni_readers_self_audit() ||                                             // | || [A.2] SA_SUB3   ||
+        !omni_std_self_audit() || !omni_vault_is_ready() ||                                                          // | || [A.2] SA_SUB2C  ||
+        !omni_vault_self_audit() || !omni_registers_self_audit() ||                                                  // | || [A.2] SA_SUB2D  ||
+        !omni_isa_is_ready() || !omni_isa_self_audit() ||                                                            // | || [A.2] SA_SUB2E  ||
+        !omni_capabilities_self_audit() || !omni_fs_is_ready() ||                                                    // | || [A.2] SA_SUB2F  ||
+        !omni_fs_self_audit() || !omni_embodiment_is_ready() ||                                                      // | || [A.2] SA_SUB2G  ||
+        !omni_embodiment_self_audit() || !omni_sabbath_is_ready() ||                                                 // | || [A.2] SA_SUB2H  ||
+        !omni_sabbath_self_audit() || !omni_quarantine_is_ready() ||                                                 // | || [A.2] SA_SUB2I  ||
+        !omni_quarantine_self_audit() || !omni_readers_self_audit() ||                                               // | || [A.2] SA_SUB3   ||
         !OMNI_BEDROCK_PREFLIGHT_OK()) {                                                                              // | || [A.2] SA_SUB4   ||
         return 1;                                                                                                    // | || [A.2] SA_SUBR   ||
     }                                                                                                                // | || [A.2] SA_SUBE   ||
@@ -781,13 +837,13 @@ int main(int argc, char **argv) {                                               
         return 1;                                                                                                    // | || [C.1] MN_FAIL   ||
     }                                                                                                                // | || [C.1] MN_CHKE   ||
     printf("TRACK0_C_DUAL_READER_PARITY_OK (+1:PROCEED | 13 sentinels | "                                            // | || [C.1] MN_PR1    ||
-           "27 regs | 208B RegBank | 256B stride | 26s)\n");                                                         // | || [C.1] MN_PR2    ||
+           "27 regs | 208B RegBank | 256B stride | 38s)\n");                                                         // | || [C.1] MN_PR2    ||
     return 0;                                                                                                        // | || [C.1] MN_OK     ||
 }                                                                                                                    // | || [C.1] FN_MAINE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 4 static pins, self-audit, 26 schemas & 208B/256B RegBank verified under C99..C23 & C++20..23.   | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 4 static pins, self-audit, 30 schemas & 208B/256B RegBank verified under C99..C23 & C++20..23.   | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> C parity runner compiled cleanly and awaiting track root CLI argument or verbose trace flag.     | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Triangle skew, short wall acceptance, or alignment drift exits non-zero to halt Rust & CTest.    | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> OMNI_NULL pointer, unreadable fixture, or OMNI_STATIC_ASSERT failure halts execution cleanly.    | || [C.2] NULL HALT ||

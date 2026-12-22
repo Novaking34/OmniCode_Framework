@@ -200,6 +200,7 @@ enum omnicode_ring_bitset_axioms {                                              
 #define OMNI_RING_VEC_WRAP_HEAD ((uint32_t)0xFFFFFFFEUL)                                                             // | || [PIN] VEC_WRP   ||
 #define OMNI_DOORBELL_VEC_BIT0 ((uint64_t)0x01ULL)                                                                   // | || [PIN] VEC_DB0   ||
 #define OMNI_DOORBELL_VEC_BIT2 ((uint64_t)0x04ULL)                                                                   // | || [PIN] VEC_DB2   ||
+#define OMNI_DOORBELL_VEC_BIT2_IDX ((uint32_t)OMNI_U_CONST(2))                                                       // | || [PIN] VEC_DB2I  ||
 #define OMNI_DOORBELL_VEC_MASK ((uint64_t)0x05ULL)                                                                   // | || [PIN] VEC_DBM   ||
 #define OMNI_BITSET_VEC_WORDS ((size_t)OMNI_U_CONST(2))                                                              // | || [PIN] VEC_BSW   ||
 #define OMNI_BITSET_VEC_B0 ((uint32_t)OMNI_U_CONST(2))                                                               // | || [PIN] VEC_B2    ||
@@ -303,7 +304,7 @@ enum omnicode_ring_bitset_axioms {                                              
 // || | ---[ O.4.3: Twin-Rail Enums, 8B/16B/8B/8B/20B Fixed PODs & Provenance Helpers ]-------------------------------  | || [O.4.3] PODS    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_ring_bitset_source {                                                                           // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_ring_bitset_source OMNI_ENUM_U32 {                                                             // | || [O.4.3] SRC_ENM ||
   OMNI_RING_BITSET_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                              // | || [O.4.3] SRC_FLB ||
   OMNI_RING_BITSET_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                          // | || [O.4.3] SRC_CFG ||
   OMNI_RING_BITSET_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                               // | || [O.4.3] SRC_DAT ||
@@ -722,6 +723,28 @@ OMNI_NODISCARD static inline uint64_t omni_doorbell_drain(omnicode_doorbell_t *d
   if (db == OMNI_NULL) { return 0ULL; }                                                                              // | || [B.2.1] DD_NUL  ||
   return omni_atomic_exchange_acq_rel_u64(&db->pending_mask, 0ULL);                                                // ==| || [B.2.1] DD_SWP  ||
 }                                                                                                                    // | || [B.2.1] END_DD  ||
+/** @brief Lock-free claim & clear lowest pending doorbell bit [0..63] (0:AWAIT when empty). */                      // | || [B.2.1] DOC_DC  ||
+OMNI_NODISCARD static inline enum omnicode_ring_bitset_status omni_doorbell_claim_lowest(                            // | || [B.2.1] FN_DC1  ||
+    omnicode_doorbell_t *db, uint32_t *OMNI_RESTRICT out_bit) OMNI_NOEXCEPT {                                        // | || [B.2.1] FN_DC2  ||
+  uint32_t attempt = 0U;                                                                                             // | || [B.2.1] DC_ATT  ||
+  if ((db == OMNI_NULL) || (out_bit == OMNI_NULL)) { return OMNI_RING_BITSET_HALT; }                                 // | || [B.2.1] DC_HLT  ||
+  for (attempt = 0U; attempt < (uint32_t)OMNI_RING_BITSET_BITS_PER_WORD; ++attempt) {                                // | || [B.2.1] DC_LP   ||
+    const uint64_t cur = omni_atomic_load_acq_u64(&db->pending_mask);                                                // | || [B.2.1] DC_CUR  ||
+    uint32_t bit = 0U;                                                                                               // | || [B.2.1] DC_BIT  ||
+    uint64_t mask = 0ULL;                                                                                            // | || [B.2.1] DC_MSK  ||
+    uint64_t prev = 0ULL;                                                                                            // | || [B.2.1] DC_PRV  ||
+    if (cur == 0ULL) { return OMNI_RING_BITSET_AWAIT; }                                                              // | || [B.2.1] DC_EMP  ||
+    bit = (uint32_t)omni_ctz64(cur);                                                                                 // | || [B.2.1] DC_CTZ  ||
+    mask = 1ULL << bit;                                                                                              // | || [B.2.1] DC_SHF  ||
+    prev = omni_atomic_fetch_and_acq_rel_u64(&db->pending_mask, ~mask);                                              // | || [B.2.1] DC_AND  ||
+    if ((prev & mask) != 0ULL) {                                                                                     // | || [B.2.1] DC_WIN  ||
+      *out_bit = bit;                                                                                                // | || [B.2.1] DC_WR   ||
+      return OMNI_RING_BITSET_PROCEED;                                                                               // | || [B.2.1] DC_OK   ||
+    }                                                                                                                // | || [B.2.1] DC_EWN  ||
+    omni_cpu_relax();                                                                                                // | || [B.2.1] DC_RLX  ||
+  }                                                                                                                  // | || [B.2.1] DC_ELP  ||
+  return OMNI_RING_BITSET_ROLLBACK;                                                                                // ==| || [B.2.1] DC_RBK  ||
+}                                                                                                                    // | || [B.2.1] END_DC  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Fixed u64-Word Bitset & Twin-Rail Policy Resolver (0x06A7..0x06AC) | Z=0 BITSET ]-------------+ || [B.3] BITSET_T4 ||
 // || | DOC: WHAT - Provides bounded [1..64]-word u64 bitset ops (set/clear/test/count/ffs/ffz) + Leaf 1 T4 resolver.   | || [B.3] DOC_WHAT  ||
@@ -940,6 +963,42 @@ OMNI_NODISCARD static inline enum omnicode_ring_bitset_status omni_bitset_clear_
   }                                                                                                                  // | || [B.3.1] CR_ELP  ||
   return OMNI_RING_BITSET_PROCEED;                                                                                 // ==| || [B.3.1] CR_OK   ||
 }                                                                                                                    // | || [B.3.1] END_CR  ||
+/** @brief Write true to *out_subset iff every set bit in sub_words is also set in super_words. */                   // | || [B.3.1] DOC_SB  ||
+OMNI_NODISCARD static inline enum omnicode_ring_bitset_status omni_bitset_is_subset(                                 // | || [B.3.1] FN_SB1  ||
+    const uint64_t *sub_words, const uint64_t *super_words, size_t word_count,                                       // | || [B.3.1] FN_SB2  ||
+    bool *OMNI_RESTRICT out_subset) OMNI_NOEXCEPT {                                                                  // | || [B.3.1] FN_SB3  ||
+  size_t i = 0U;                                                                                                     // | || [B.3.1] SB_I    ||
+  if ((sub_words == OMNI_NULL) || (super_words == OMNI_NULL) || (out_subset == OMNI_NULL)) {                         // | || [B.3.1] SB_NUL  ||
+    return OMNI_RING_BITSET_HALT;                                                                                    // | || [B.3.1] SB_HLT  ||
+  }                                                                                                                  // | || [B.3.1] SB_ENL  ||
+  if (!omni_bitset_words_valid(word_count)) { return OMNI_RING_BITSET_ROLLBACK; }                                    // | || [B.3.1] SB_WRD  ||
+  for (i = 0U; i < word_count; ++i) {                                                                                // | || [B.3.1] SB_LP   ||
+    if ((sub_words[i] & (~super_words[i])) != 0ULL) {                                                                // | || [B.3.1] SB_MIS  ||
+      *out_subset = false;                                                                                           // | || [B.3.1] SB_FL   ||
+      return OMNI_RING_BITSET_PROCEED;                                                                               // | || [B.3.1] SB_OK0  ||
+    }                                                                                                                // | || [B.3.1] SB_EMS  ||
+  }                                                                                                                  // | || [B.3.1] SB_ELP  ||
+  *out_subset = true;                                                                                                // | || [B.3.1] SB_TR   ||
+  return OMNI_RING_BITSET_PROCEED;                                                                                 // ==| || [B.3.1] SB_OK   ||
+}                                                                                                                    // | || [B.3.1] END_SB  ||
+/** @brief Write true to *out_disjoint iff a_words and b_words share zero overlapping set bits. */                   // | || [B.3.1] DOC_DJ  ||
+OMNI_NODISCARD static inline enum omnicode_ring_bitset_status omni_bitset_disjoint(                                  // | || [B.3.1] FN_DJ1  ||
+    const uint64_t *a_words, const uint64_t *b_words, size_t word_count,                                             // | || [B.3.1] FN_DJ2  ||
+    bool *OMNI_RESTRICT out_disjoint) OMNI_NOEXCEPT {                                                                // | || [B.3.1] FN_DJ3  ||
+  size_t i = 0U;                                                                                                     // | || [B.3.1] DJ_I    ||
+  if ((a_words == OMNI_NULL) || (b_words == OMNI_NULL) || (out_disjoint == OMNI_NULL)) {                             // | || [B.3.1] DJ_NUL  ||
+    return OMNI_RING_BITSET_HALT;                                                                                    // | || [B.3.1] DJ_HLT  ||
+  }                                                                                                                  // | || [B.3.1] DJ_ENL  ||
+  if (!omni_bitset_words_valid(word_count)) { return OMNI_RING_BITSET_ROLLBACK; }                                    // | || [B.3.1] DJ_WRD  ||
+  for (i = 0U; i < word_count; ++i) {                                                                                // | || [B.3.1] DJ_LP   ||
+    if ((a_words[i] & b_words[i]) != 0ULL) {                                                                         // | || [B.3.1] DJ_HIT  ||
+      *out_disjoint = false;                                                                                         // | || [B.3.1] DJ_FL   ||
+      return OMNI_RING_BITSET_PROCEED;                                                                               // | || [B.3.1] DJ_OK0  ||
+    }                                                                                                                // | || [B.3.1] DJ_EHT  ||
+  }                                                                                                                  // | || [B.3.1] DJ_ELP  ||
+  *out_disjoint = true;                                                                                              // | || [B.3.1] DJ_TR   ||
+  return OMNI_RING_BITSET_PROCEED;                                                                                 // ==| || [B.3.1] DJ_OK   ||
+}                                                                                                                    // | || [B.3.1] END_DJ  ||
 // || | ---[ B.3.2: T4 Meet-Lattice, Rail Transducers & Atomic Policy Card Resolver (0x06A7..0x06AC) ]----------------  | || [B.3.2] POLICY  ||
 /** @brief Monotone T4 meet-semilattice: HALT (-2) < ROLLBACK (-1) < AWAIT (0) < PROCEED (+1). */                    // | || [B.3.2] DOC_MT  ||
 OMNI_NODISCARD static inline enum omnicode_ring_bitset_status omni_ring_bitset_t4_meet(                              // | || [B.3.2] FN_MT1  ||
@@ -1121,6 +1180,7 @@ omni_ring_bitset_sec2_never_fail(void) OMNI_NOEXCEPT {                          
   omnicode_seqlatch_t slt;                                                                                           // | || [A.2.1] Q_HDL   ||
   omnicode_doorbell_t db;                                                                                            // | || [A.2.1] D_HDL   ||
   uint64_t bwords[OMNI_BITSET_VEC_WORDS];                                                                            // | || [A.2.1] B_WRD   ||
+  uint64_t bsub[OMNI_BITSET_VEC_WORDS];                                                                              // | || [A.2.1] B_SUB   ||
   omnicode_ring_bitset_cfg_t probe = OMNI_RING_BITSET_FALLBACK_CFG;                                                  // | || [A.2.1] PRB_CF  ||
   omnicode_ring_bitset_cfg_t sink = OMNI_RING_BITSET_FALLBACK_CFG;                                                   // | || [A.2.1] SNK_CF  ||
   omnicode_ring_bitset_source_t *const no_src = (omnicode_ring_bitset_source_t *)OMNI_NULL;                          // | || [A.2.1] NO_SRC  ||
@@ -1132,8 +1192,10 @@ omni_ring_bitset_sec2_never_fail(void) OMNI_NOEXCEPT {                          
   uint32_t b_ffs = 0U;                                                                                               // | || [A.2.1] B_FFS   ||
   uint32_t b_ffz = 0U;                                                                                               // | || [A.2.1] B_FFZ   ||
   uint32_t b_run = 0U;                                                                                               // | || [A.2.1] B_RUN   ||
+  uint32_t db_bit = 0U;                                                                                              // | || [A.2.1] DB_BIT  ||
   bool b_t = false;                                                                                                  // | || [A.2.1] B_TST   ||
   bool b_any = false;                                                                                                // | || [A.2.1] B_ANY   ||
+  bool b_rel = false;                                                                                                // | || [A.2.1] B_REL   ||
   bool ring_ok = false;                                                                                              // | || [A.2.1] R_OK    ||
   bool sync_ok = false;                                                                                              // | || [A.2.1] S_OK    ||
   bool bit_ok = false;                                                                                               // | || [A.2.1] B_OK    ||
@@ -1184,6 +1246,11 @@ omni_ring_bitset_sec2_never_fail(void) OMNI_NOEXCEPT {                          
   sync_ok = sync_ok && (omni_doorbell_raise(&db, OMNI_DOORBELL_VEC_BIT0) == 0ULL)                                    // | || [A.2.1] D_R1    ||
       && (omni_doorbell_raise(&db, OMNI_DOORBELL_VEC_BIT2) == OMNI_DOORBELL_VEC_BIT0)                                // | || [A.2.1] D_R2    ||
       && (omni_doorbell_poll(&db) == OMNI_DOORBELL_VEC_MASK)                                                         // | || [A.2.1] D_PL    ||
+      && (omni_doorbell_claim_lowest(&db, &db_bit) == OMNI_RING_BITSET_PROCEED) && (db_bit == 0U)                    // | || [A.2.1] D_CL1   ||
+      && (omni_doorbell_claim_lowest(&db, &db_bit) == OMNI_RING_BITSET_PROCEED)                                      // | || [A.2.1] D_CL2   ||
+      && (db_bit == OMNI_DOORBELL_VEC_BIT2_IDX)                                                                      // | || [A.2.1] D_CL2V  ||
+      && (omni_doorbell_claim_lowest(&db, &db_bit) == OMNI_RING_BITSET_AWAIT)                                        // | || [A.2.1] D_CL3   ||
+      && (omni_doorbell_raise(&db, OMNI_DOORBELL_VEC_MASK) == 0ULL)                                                  // | || [A.2.1] D_R3    ||
       && (omni_doorbell_drain(&db) == OMNI_DOORBELL_VEC_MASK) && (omni_doorbell_poll(&db) == 0ULL);                  // | || [A.2.1] D_DR    ||
   bit_ok = (omni_bitset_zero(bwords, OMNI_BITSET_VEC_WORDS) == OMNI_RING_BITSET_PROCEED)                             // | || [A.2.1] B_ZR    ||
       && (omni_bitset_ffs(bwords, OMNI_BITSET_VEC_WORDS, &b_ffs) == OMNI_RING_BITSET_AWAIT)                          // | || [A.2.1] B_EMP   ||
@@ -1216,7 +1283,16 @@ omni_ring_bitset_sec2_never_fail(void) OMNI_NOEXCEPT {                          
       && (b_run == OMNI_BITSET_VEC_RUN_START)                                                                        // | || [A.2.1] B_ZR3   ||
       && (omni_bitset_set_range(bwords, OMNI_BITSET_VEC_WORDS,                                                       // | || [A.2.1] B_SR1   ||
               OMNI_BITSET_VEC_RUN_START, OMNI_BITSET_VEC_RUN_LEN) == OMNI_RING_BITSET_PROCEED)                       // | || [A.2.1] B_SR2   ||
+      && (omni_bitset_zero(bsub, OMNI_BITSET_VEC_WORDS) == OMNI_RING_BITSET_PROCEED)                                 // | || [A.2.1] B_SBZ   ||
+      && (omni_bitset_set(bsub, OMNI_BITSET_VEC_WORDS, OMNI_BITSET_VEC_B0)                                           // | || [A.2.1] B_SBS1  ||
+          == OMNI_RING_BITSET_PROCEED)                                                                               // | || [A.2.1] B_SBS2  ||
+      && (omni_bitset_is_subset(bsub, bwords, OMNI_BITSET_VEC_WORDS, &b_rel)                                         // | || [A.2.1] B_SUB1  ||
+          == OMNI_RING_BITSET_PROCEED) && b_rel                                                                      // | || [A.2.1] B_SUB2  ||
+      && (omni_bitset_disjoint(bsub, bwords, OMNI_BITSET_VEC_WORDS, &b_rel)                                          // | || [A.2.1] B_DJ1   ||
+          == OMNI_RING_BITSET_PROCEED) && !b_rel                                                                     // | || [A.2.1] B_DJ2   ||
       && (omni_bitset_zero(bwords, OMNI_BITSET_VEC_WORDS) == OMNI_RING_BITSET_PROCEED)                               // | || [A.2.1] B_ZAN   ||
+      && (omni_bitset_disjoint(bsub, bwords, OMNI_BITSET_VEC_WORDS, &b_rel)                                          // | || [A.2.1] B_DJ3   ||
+          == OMNI_RING_BITSET_PROCEED) && b_rel                                                                      // | || [A.2.1] B_DJ4   ||
       && (omni_bitset_any(bwords, OMNI_BITSET_VEC_WORDS, &b_any) == OMNI_RING_BITSET_PROCEED)                        // | || [A.2.1] B_AN0   ||
       && !b_any;                                                                                                     // | || [A.2.1] B_AN0B  ||
   probe.interface_rev = OMNI_RING_BITSET_VOID_REV0;                                                                  // | || [A.2.1] F_VD0   ||

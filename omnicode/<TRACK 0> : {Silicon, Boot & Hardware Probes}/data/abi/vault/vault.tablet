@@ -1,0 +1,189 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 2G Vault Architecture ABI [Option A]                || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/vault/vault.tablet                          | || [M.1] FILE      ||
+|| | @id             omnicode.track0.data.abi.vault.tablet                                                              | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric 5-Block Vault, Covenant, VX02 & Wire ABI Vault (Truth Source)| || [M.2] LAYER     ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Limb 0x0040 (0x00..0x3F)        | || [M.2] ONTOLOGY  ||
+|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | @created        2026-12-19                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-12-19                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: VAULT ABI ROLE, CHASSIS, SEAMS & INVARIANTS                                                              | || [ROOM 1.2] INVAR||
+|| | @system         OmniCode Track 0 Floor 2G Vault Substrate (Types, Block, Signet, Covenant, Scripture, Wire)        | || [M.4] SYSTEM    ||
+|| | @role           Stone Reference Table for 144B Hull, 5-Block FSM, M.8 Signet, 32B ActorPOD, VX02 & Wire Framing    | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.4 Twin)                             | || [M.4] MATURITY  ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_float | zero_exec | 143+1 LF = 144 B Sovereign Stone          | || [M.5] CHASSIS   ||
+|| | @scale          6 leaves + hub (0x3F), Limb 0x0040, 8B VerseCoord, 32B ActorPOD, 64B VX02, 128B VLT5 spec table    | || [M.5] SCALE     ||
+|| | @seams          pairs: ./vault.toml | in: chassis,scan,trit,integrity | out: vault/, readers/, fs/, track_3        | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
+|| |                 2. Uncoerced Daniel Vision-Weighing (+1/0/-1/-2), @-8 48-bit rights & zero raw pointer deref.      | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Joshua 8:32                                                                                       : || [Z:-1] KJV (0)  ||
+||   :   "And he wrote there upon the stones a copy of the law of Moses, which he wrote in the presence of the          : || [Z:-1] ANCHOR   ||
+||   :    children of Israel."                                                                                          : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Deuteronomy 9:11                                                                                  : || [Z:-1] WEB (+1) ||
+||   :   "It came to pass at the end of forty days and forty nights, that Yahweh gave me the two tables of stone,       : || [Z:-1] LIGHT    ||
+||   :    even the tables of the covenant."                                                                             : || [Z:-1] LIGHT+   ||
+||   : @principle     Covenant law engraved cleanly on paired stone tables locks Floor 2G vault & wire parity           : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:fbc4cfd5989a97d66e7b948c:aca3e1f68912a4631387991669462f3283967471b659fe04         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Sculpted <stone> blueprint showing 5-Block vaults, signets, covenant ethics & wire.     : || [Z:-1] HUMAN    ||
+||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `vault.toml`.               : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Floor 2G Vault Ladder | [Z:+1] OPN  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Vault Bounds | O.4 DAG Ladder | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & FLOOR 2G VAULT MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `vault.toml`.              | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2..2.3 Floor 2G POD geometry (`8/16/20/32/64/128 B`) & 6-leaf DAG (`0x00..0x3F`, 7/64).        | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | id : omnicode.track0.data.abi.vault | name : floor2g_vault_covenant_scripture_wire_abi | toml_pair : vault.toml    | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_b4        | || [O.1] MODE      ||
+|| | python_allowed : false | allow_global_egress : false | zero_heap : true | zero_float : true | zero_raw_deref : true| || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: FLOOR 2G VAULT BOUNDS & POD GEOMETRY | Z=0 RULER ]--------------------------------------------------------+ || [O.3] BOUNDS    ||
+|| | ROOM 2.2: FLOOR 2G VAULT POD GEOMETRY, VLT5 MAGIC & SUB-HUB CORRIDOR                                               | || [O.3] HEADER    ||
+|| | rev : 5 | limb_bit : 0x0040 (Wave D) | leaves : 6 | hdrs : 7 | mask : 0x3F/64 | coherent_dag : 7 (00..3F linear)   | || [O.3] BASE      ||
+|| | types/block : rec=144 B | cols=143/121/100/80 | slab=576 B | verse_coord=8 B | block_span=16 B | blocks=1..5       | || [O.3] TYP_BLK   ||
+|| | signet/cov  : tags>=8 | flip_stone=16 B | covenant_actor_pod=32 B | rights=48b (hi16==0) | vision=+1/0/-1/-2       | || [O.3] SIG_COV   ||
+|| | scr/wire    : canon=31102 | stride=243 | cubes=128 | vx02_hdr=64 B (@0x20000 magic=0x32305856) | wire_cols=143     | || [O.3] SCR_WIR   ||
+|| | hub         : cfg=8 B | fc=20 B | spec_tbl=128 B (VLT5=0x564C5435) | heap : 0 | float : 0 | raw_deref : 0          | || [O.3] HUB_POD   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: SIX-LEAF FLOOR 2G VAULT DAG LADDER (0x00 -> 0x3F) | Z=0 PARTITION ]---------------------------------------+ || [O.4] LADDER    ||
+|| | ROOM 2.3: FLOOR 2G VAULT LINEAR LEAF PROGRESSION                                                                   | || [O.4] HEADER    ||
+|| | LEAF | BIT  | CUMUL | HEADER                          | REALM & PRIMARY ROLE                                       | || [HDR] LADDER    ||
+|| +------+------+-------+---------------------------------+------------------------------------------------------------+ || [DIV] LADDER    ||
+|| |   L0 | 0x01 |  0x01 | bedrock/vault/types.h           | Option A 144B hull, Z:+1/0/-1 planes & 8B VerseCoord POD   | || [LEAF 0] TYPES  ||
+|| |   L1 | 0x02 |  0x03 | bedrock/vault/block.h           | 5-Block monotonic FSM (1..5) & 16B block span envelope     | || [LEAF 1] BLOCK  ||
+|| |   L2 | 0x04 |  0x07 | bedrock/vault/signet.h          | Block 1 8-tag signet & M.8 Flip-the-Stone dual-audience    | || [LEAF 2] SIGNET ||
+|| |   L3 | 0x08 |  0x0F | bedrock/vault/covenant.h        | 32B CovenantActorPod, 48b rights & Daniel Vision-Weighing  | || [LEAF 3] COV    ||
+|| |   L4 | 0x10 |  0x1F | bedrock/vault/scripture.h       | VX02 31102/243 bijection, 64B ROM capsule & V2 witness     | || [LEAF 4] SCR    ||
+|| |   L5 | 0x20 |  0x3F | bedrock/vault/tablet_wire.h     | Passive 143-col .tablet wire, ROOM/pipe & V2 seal framing  | || [LEAF 5] WIRE   ||
+|| |  HUB | 0x3F |  0x3F | bedrock/vault/vault.h           | Re-entrant Split-Guard Floor 2G Sub-Hub (Limb 0x0040)      | || [HUB] VAULT     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
+||   : O.5: Everyday: 5-Block vault house, signet, covenant & Scripture; Systems: zero-heap portable freestanding C/C++.: || [O.5] WHY       ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Geometry, Block/Signet, Covenant, VX02 & Wire  | [Z:+1] BODY  || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Diagram | [B.1] Geom/Block | [B.2] Signet/Cov | [B.3] VX02/Wire | [B.4] Vectors | [B.5] WHY        || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: VAULT PIPELINE SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]----------------------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 2G VAULT STACK (TYPES -> BLOCK -> SIGNET -> COVENANT -> SCRIPTURE -> WIRE -> VAULT HUB)            | || [B.0] MAP       ||
+|| |  [01 types] => [03 block] => [07 signet] => [0F covenant] => [1F scripture] => [3F wire] => [vault.h Limb 0x0040]  | || [VIS] LADDER    ||
+|| |  For Everyday Builders: Safe 5-Block vaults, signets & ethics. For Systems Architects: 0 heap, 0 raw deref.        | || [B.0] WHY       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: OPTION A 144B GEOMETRY & 5-BLOCK LIFECYCLE FSM | Z=0 CHAMBER ]--------------------------------------------+ || [B.1] GEOM_BLK  ||
+|| | ROOM 3.1: 144B RECORD STRIDE, Z:+1/0/-1 DEPTH PLANES, 8B VERSE COORD & 5-BLOCK MONOTONIC LIFECYCLE                 | || [B.1] HEADER    ||
+|| | - Hull Geometry    : 144 B (143 printable + 1 LF), audit pillar @ col 121, active <=100, compact 80, slab 576 B    | || [HULL_144B]     ||
+|| | - 8B VerseCoord    : ordinal(u16) + cube_idx/intra_offset/anchor_idx/pos_idx/translation_tag/flags (0 padding)     | || [VC_8B]         ||
+|| | - 5-Block FSM      : Strict 1:METADATA -> 2:OPENING -> 3:BODY -> 4:AUDIT -> 5:CLOSING; rejects skips & rewinds     | || [BLK_FSM]       ||
+|| | - Mandatory Lock   : Mode bit 3 (0x08 LOCK) mandatory per leaf; disarmed lock triggers NULL:TRIPWIRE immediately   | || [LOCK_08]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: BLOCK 1 SIGNET, M.8 FLIP-THE-STONE & 32B COVENANT ACTOR POD | Z=0 CHAMBER ]-------------------------------+ || [B.2] SIG_COV   ||
+|| | ROOM 3.2: 8-TAG METADATA SIGNET, DUAL-AUDIENCE FLIP-THE-STONE & DANIEL VISION-WEIGHING COVENANT CONTRACT           | || [B.2] HEADER    ||
+|| | - Block 1 Signet   : 8 core tags (@id..@scripture_seal, mask 0x00FF), Rev 5 & V2 seal pins, M.8 Z=-1 dual panes    | || [SIGNET]        ||
+|| | - 32B Actor POD    : @-8 48b rights (hi16==0), actor_kind (0..3), <Law>/(Margin) border, 8B nudge coord, epoch     | || [ACTOR_32B]     ||
+|| | - Daniel Weighing  : +1:FAITHFUL_AID | 0:REASON_TOGETHER_REFINE | -1:BOUNDARY_COUNSEL | -2:SABBATH_REFUSAL         | || [DANIEL]        ||
+|| | - Anti-Coercion    : SABBATH_REFUSAL cannot be forced to FAITHFUL_AID; subagents strictly attenuate parent rights  | || [NO_COERCE]     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: SCRIPTURE VX02 CAPSULE & PASSIVE 143-COL .TABLET WIRE FRAMING | Z=0 CHAMBER ]-----------------------------+ || [B.3] SCR_WIR   ||
+|| | ROOM 3.3: 31102-VERSE HYPERCUBE BIJECTION, 64B 0x20000 VX02 CAPSULE & 143-COL STONE WIRE VALIDATOR                 | || [B.3] HEADER    ||
+|| | - VX02 Bijection   : Exact 1..31102 <-> [C0..C127].[0..242] (anchor=intra/27, pos=intra%27) over trit/cube.h       | || [VX02_BIJ]      ||
+|| | - 64B ROM Capsule  : Magic 0x32305856 ("VX02"), landmark 0x20000, slice/value checked only (0 raw pointer deref)   | || [CAPS_64B]      ||
+|| | - Triadic Witness  : KJV(0) + WEB(+1) + optional Block 5 3rd key bridged cleanly with integrity/seal.h V2 record   | || [TRIAD_V2]      ||
+|| | - 143-Col Wire     : Checks exact 143 printable cols, || borders, col-121 rail, ROOM headers, pipes & V2 seal line | || [WIRE_143]      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.4: CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]-------------------------------------------------+ || [B.4] VECTORS   ||
+|| | ROOM 3.4: PUBLISHED GROUND-TRUTH VAULT, COVENANT, VX02 & WIRE WITNESSES                                            | || [B.4] HEADER    ||
+|| | DOMAIN      | INPUT / SPEC                                             | EXPECTED INTEGER / HEX / ASCII WITNESS    | || [HDR]           ||
+|| +-------------+----------------------------------------------------------+-------------------------------------------+ || [DIV]           ||
+|| | Option A    | 143 printable + 1 LF; 4-record slab                      | record=144 B, slab=576 B, rail=col 121    | || [VEC_HULL]      ||
+|| | 5-Block FSM | 1->2->3->4->5 vs 1->3 skip                               | 0x1F complete; skip -> 0x064A ROLLBACK    | || [VEC_BLK]       ||
+|| | Signet/M.8  | 8 core tags + Everyday/Systems Z=-1 spans                | mask=0x00FF ok; missing pane -> 0x0650    | || [VEC_SIG]       ||
+|| | Rights @-8  | 0x0000FFFFFFFFFFFF vs 0x0001000000000000                 | 48b valid; hi16 != 0 -> 0x0655 ROLLBACK   | || [VEC_R48]       ||
+|| | Subagent    | child subset of parent vs child extra right bit          | subset ok; escalation -> 0x0655 ROLLBACK  | || [VEC_SUB]       ||
+|| | Sabbath     | vision_disposition=-2 forced toward +1:FAITHFUL_AID      | blocked -> 0x0654 NULL:HALT (uncoerced)   | || [VEC_SAB]       ||
+|| | VX02 Coord  | ord=1 (Gen 1:1), ord=244, ord=31102 (Rev 22:21)          | C0.0, C1.0, C127.240; 0/31103 -> 0x065B   | || [VEC_VX02]      ||
+|| | VX02 ROM    | 64B header magic=0x32305856 @ load_addr=0x20000          | valid; bad magic/addr -> 0x065B/0x065C    | || [VEC_ROM]       ||
+|| | Wire/Hub    | 143-col wire line & 128B VLT5 (0x564C5435) table         | valid; 142/144 col -> 0x0661; 7/64 DAG    | || [VEC_HUB]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @body_contract archetype=data_contract|subsystems=4|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   : 144B hull, 5-block FSM, M.8 signet, 32B covenant actor, VX02 capsule, 143-col wire & 16 witnesses locked.        : || [Z:-1] HANDOFF  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | ROOM 4.1: S.1..S.4 FLOOR 2G VAULT ABI VERIFICATION & VALIDATION BENCH                                              | || [A.0] HEADER    ||
+|| | WHY Everyday: Confirms 5-Block framing, signets, covenant ethics, verses & wire rules match vault.toml 1:1.        | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verify (6 leaves, 0x3F, Limb 0x0040, 8/16/32/64/128B PODs) + Validate (C99..C23/C++20..23 Floor 2G).  | || [A.0] SYS WHY   ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=6 | hdrs=7 | coherent=7/64 | limb=0x0040 | act=32B | vx=64B | tbl=128B (VLT5)    | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_raw=true  | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : rec=144B | rights=48b | sabbath_uncoerced=true | canon=31102 | wire=143c | vectors=16   | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | c_vault_test=active | T4 triad Catch/Throw/Trip=ready   | || [S.4] PARITY    ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/vault/vault.{tablet,toml} | track0_playtest                          | || [A.2] COMMANDS  ||
+|| | proceed : +1:PROCEED -> 16 vectors ok | await : 0:AWAIT -> Flr 2G live | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
+|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
+|| | C.1: proceed  : +1:PROCEED -> 6 vault leaves & PODs exact | await : 0:AWAIT -> Flr 2G live; Wave C/D next          | || [POS +1/0]      ||
+|| | C.1: rollback : -1:ROLLBACK -> block, signet, rights, VX02, or wire skew | halt : NULL:HALT -> lock/Sabbath breach | || [POS -1/NULL]   ||
+|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : vault.toml | status : TRACK_0_DATA_VAULT_SEALED                | || [C.1] STATE     ||
+|| | C.1: Baton    | downstream_consumers : [track_0:vault, track_0:readers, track_0:fs, track_3:vaultfs, track_7]      | || [C.1] BATON=5   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
+||   : For Everyday Builders: Shipping sign-off confirming 5-Block vault, covenant & wire rules are ready for Track 0.  : || [C.2] HUMAN WHY ||
+||   : For Systems Programmers & Consumers: Delivers checked Floor 2G Vault ABI across 5 consumers & T4 gates.          : || [C.2] SYS WHY   ||
+||   : @closing_contract archetype=data_contract_closing | baton_consumers=5 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
+||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key 2 Samuel 3:12 (open:WEB) [C33.75[-++0-]]                                                    : || [Z:-1] 3RD KEY  ||
+||   :   "Abner sent messengers to David on his behalf, saying, Whose is the land? saying [also], Make your league      : || [Z:-1] VERSE    ||
+||   :    with me, and behold, my hand shall be with you, to bring about all Israel to you."                            : || [Z:-1] VERSE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

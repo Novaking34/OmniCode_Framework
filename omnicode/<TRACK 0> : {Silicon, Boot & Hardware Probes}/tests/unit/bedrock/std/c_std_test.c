@@ -204,6 +204,10 @@ enum { OMNI_CSTD_S5_SEALED = (unsigned)OMNI_STD_SEALED };                       
 #define OMNI_C_STD_SUB_CAP ((size_t)OMNI_ARENA_MAX_BYTES_MIN_ABS)                                                    // | || [O.3] SUB_CAP   ||
 #define OMNI_C_STD_REEL_SCP_A ((uint64_t)0x05ULL)                                                                    // | || [O.3] RL_SCPA   ||
 #define OMNI_C_STD_REEL_SCP_C ((uint64_t)0x04ULL)                                                                    // | || [O.3] RL_SCPC   ||
+#define OMNI_C_STD_PAD_U32_VAL ((uint32_t)118U)                                                                      // | || [O.3] PAD_118   ||
+#define OMNI_C_STD_PAD_U32_W5 ((size_t)5U)                                                                           // | || [O.3] PAD_W5    ||
+#define OMNI_C_STD_PAD_U32_STR "00118"                                                                               // | || [O.3] PAD_S5    ||
+#define OMNI_C_STD_PAD_OUT_LEN ((size_t)17U)                                                                         // | || [O.3] PAD_L17   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Quad-State T4 Verdict Ontology | Z=0 ONTOLOGY ]--------------------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Declares omnicode_c_std_verdict (+1/0/-1/-2) mirrored to Track 0 T4 execution rails.                | || [O.4] DOC_WHAT  ||
@@ -328,6 +332,7 @@ OMNI_NODISCARD static inline bool c_std_test_leaf0_arena_(void) OMNI_NOEXCEPT { 
   omnicode_arena_t arn;                                                                                              // | || [B.2.1] ARN     ||
   omnicode_arena_t sub_arn;                                                                                          // | || [B.2.1] SUB_ARN ||
   omnicode_arena_mark_t mk;                                                                                          // | || [B.2.1] MK      ||
+  omnicode_arena_mark_t flr_mk;                                                                                      // | || [B.2.1] FLR_MK  ||
   omnicode_slab_pool_t slb;                                                                                          // | || [B.2.1] SLB     ||
   omnicode_idx_dnode_t dl_nodes[OMNI_ARENA_VEC_SLAB_SLOTS];                                                          // | || [B.2.1] DL_NDS  ||
   omnicode_idx_dlist_t lvl_reel;                                                                                     // | || [B.2.1] LVL_RL  ||
@@ -352,6 +357,7 @@ OMNI_NODISCARD static inline bool c_std_test_leaf0_arena_(void) OMNI_NOEXCEPT { 
   size_t rem = 0U;                                                                                                   // | || [B.2.1] REM     ||
   size_t used_b = 0U;                                                                                                // | || [B.2.1] USEDB   ||
   bool s_used = false;                                                                                               // | || [B.2.1] SUSED   ||
+  bool sp_ok = false;                                                                                                // | || [B.2.1] SPOK    ||
   bool ok = false;                                                                                                   // | || [B.2.1] OK      ||
   omni_zero_bytes(buf, sizeof(buf));                                                                                 // | || [B.2.1] Z_BUF   ||
   omni_zero_bytes(slab_mem, sizeof(slab_mem));                                                                       // | || [B.2.1] Z_SM    ||
@@ -360,6 +366,7 @@ OMNI_NODISCARD static inline bool c_std_test_leaf0_arena_(void) OMNI_NOEXCEPT { 
   omni_zero_bytes(&arn, sizeof(arn));                                                                                // | || [B.2.1] Z_ARN   ||
   omni_zero_bytes(&sub_arn, sizeof(sub_arn));                                                                        // | || [B.2.1] Z_SUB   ||
   omni_zero_bytes(&mk, sizeof(mk));                                                                                  // | || [B.2.1] Z_MK    ||
+  omni_zero_bytes(&flr_mk, sizeof(flr_mk));                                                                          // | || [B.2.1] Z_FLR   ||
   omni_zero_bytes(&slb, sizeof(slb));                                                                                // | || [B.2.1] Z_SLB   ||
   omni_zero_bytes(dl_nodes, sizeof(dl_nodes));                                                                       // | || [B.2.1] Z_DLN   ||
   omni_zero_bytes(&lvl_reel, sizeof(lvl_reel));                                                                      // | || [B.2.1] Z_LVL   ||
@@ -380,9 +387,21 @@ OMNI_NODISCARD static inline bool c_std_test_leaf0_arena_(void) OMNI_NOEXCEPT { 
       && (omni_arena_alloc(&arn, OMNI_C_STD_FOUR_U, OMNI_ARENA_VEC_ALIGN_8, &p2)                                     // | || [B.2.1] A_AL8   ||
           == OMNI_ARENA_PROCEED)                                                                                     // | || [B.2.1] A_AL8B  ||
       && ((size_t)((uint8_t *)p2 - buf) == OMNI_ARENA_VEC_ALIGN_8)                                                   // | || [B.2.1] A_OF8   ||
+      && (omni_arena_checkpoint(&arn, &flr_mk) == OMNI_ARENA_PROCEED)                                                // | || [B.2.1] A_FLR   ||
+      && (omni_arena_contains_span(&arn, p2, OMNI_C_STD_FOUR_U, &sp_ok) == OMNI_ARENA_PROCEED)                       // | || [B.2.1] A_CS1   ||
+      && sp_ok                                                                                                       // | || [B.2.1] A_CS1B  ||
+      && (omni_arena_contains_span(&arn, (const void *)(buf + OMNI_ARENA_VEC_ALIGN_64),                              // | || [B.2.1] A_CS2A  ||
+                                   OMNI_C_STD_ONE_U, &sp_ok) == OMNI_ARENA_PROCEED) && !sp_ok                        // | || [B.2.1] A_CS2B  ||
+      && (omni_arena_contains_span((const omnicode_arena_t *)OMNI_NULL, p2, OMNI_C_STD_ONE_U,                        // | || [B.2.1] A_CS3A  ||
+                                   &sp_ok) == OMNI_ARENA_HALT)                                                       // | || [B.2.1] A_CS3B  ||
       && (omni_arena_alloc(&arn, OMNI_ARENA_VEC_SLAB_STRIDE, OMNI_ARENA_VEC_ALIGN_64, &p3)                           // | || [B.2.1] A_A64   ||
           == OMNI_ARENA_PROCEED)                                                                                     // | || [B.2.1] A_A64B  ||
       && ((size_t)((uint8_t *)p3 - buf) == OMNI_ARENA_VEC_ALIGN_64)                                                  // | || [B.2.1] A_O64   ||
+      && (omni_arena_rewind_floor(&arn, &mk, &flr_mk) == OMNI_ARENA_ROLLBACK)                                        // | || [B.2.1] A_RF1   ||
+      && (omni_arena_rewind_floor(&arn, &flr_mk, &flr_mk) == OMNI_ARENA_PROCEED)                                     // | || [B.2.1] A_RF2   ||
+      && (arn.offset == (size_t)flr_mk.offset)                                                                       // | || [B.2.1] A_RF3   ||
+      && (omni_arena_rewind_floor((omnicode_arena_t *)OMNI_NULL, &flr_mk, &flr_mk)                                   // | || [B.2.1] A_RF4A  ||
+          == OMNI_ARENA_HALT)                                                                                        // | || [B.2.1] A_RF4B  ||
       && (omni_arena_alloc(&arn, OMNI_C_STD_ONE_U, OMNI_ARENA_VEC_BAD_ALIGN, &p3)                                    // | || [B.2.1] A_BA3   ||
           == OMNI_ARENA_ROLLBACK)                                                                                    // | || [B.2.1] A_BA3B  ||
       && (omni_arena_alloc(&arn, OMNI_ARENA_VEC_CAP_BYTES, OMNI_C_STD_ONE_U, &p3)                                    // | || [B.2.1] A_OOM   ||
@@ -478,6 +497,11 @@ OMNI_NODISCARD static inline bool c_std_test_leaf0_arena_(void) OMNI_NOEXCEPT { 
       && (omni_idx_dlist_pop_front(&lvl_reel, dl_nodes, &rl_pop) == OMNI_ARENA_PROCEED)                              // | || [B.2.1] RL_A1   ||
       && (rl_pop == (uint16_t)OMNI_C_STD_ZERO_U)                                                                     // | || [B.2.1] RL_A2   ||
       && (omni_idx_dlist_pop_front(&lvl_reel, dl_nodes, &rl_pop) == OMNI_ARENA_AWAIT)                                // | || [B.2.1] RL_EMP  ||
+      && (omni_idx_dlist_push_back(&lvl_reel, dl_nodes, (uint16_t)OMNI_C_STD_ZERO_U)                                 // | || [B.2.1] RL_BK1  ||
+          == OMNI_ARENA_PROCEED)                                                                                     // | || [B.2.1] RL_BK1B ||
+      && (omni_idx_dlist_pop_back(&lvl_reel, dl_nodes, &rl_pop) == OMNI_ARENA_PROCEED)                               // | || [B.2.1] RL_BK2  ||
+      && (rl_pop == (uint16_t)OMNI_C_STD_ZERO_U)                                                                     // | || [B.2.1] RL_BK3  ||
+      && (omni_idx_dlist_pop_back(&lvl_reel, dl_nodes, &rl_pop) == OMNI_ARENA_AWAIT)                                 // | || [B.2.1] RL_BK4  ||
       && (omni_slab_pool_free_idx(&slb, rl_pop) == OMNI_ARENA_PROCEED);                                              // | || [B.2.1] RL_AF   ||
   return ok;                                                                                                       // ==| || [B.2.1] S2_RET  ||
 }                                                                                                                    // | || [B.2.1] END_S2  ||
@@ -494,6 +518,7 @@ OMNI_NODISCARD static inline bool c_std_test_leaf1_ring_bitset_(void) OMNI_NOEXC
   omnicode_seqlatch_t slt;                                                                                           // | || [B.3.1] SLT     ||
   omnicode_doorbell_t db;                                                                                            // | || [B.3.1] DB      ||
   uint64_t bwords[OMNI_BITSET_VEC_WORDS];                                                                            // | || [B.3.1] BWRD    ||
+  uint64_t bsub[OMNI_BITSET_VEC_WORDS];                                                                              // | || [B.3.1] BSUB    ||
   uint8_t rbytes[OMNI_RING_VEC_CAP * OMNI_C_STD_ARR_ESZ];                                                            // | || [B.3.1] RBYT    ||
   uint8_t rb_in[OMNI_C_STD_ARR_ESZ];                                                                                 // | || [B.3.1] RBIN    ||
   uint8_t rb_out[OMNI_C_STD_ARR_ESZ];                                                                                // | || [B.3.1] RBOUT   ||
@@ -509,13 +534,16 @@ OMNI_NODISCARD static inline bool c_std_test_leaf1_ring_bitset_(void) OMNI_NOEXC
   uint64_t dst_pay = 0ULL;                                                                                           // | || [B.3.1] DPAY    ||
   uint32_t cnt = 0U;                                                                                                 // | || [B.3.1] CNT     ||
   uint32_t b_idx = 0U;                                                                                               // | || [B.3.1] BIDX    ||
+  uint32_t db_bit = 0U;                                                                                              // | || [B.3.1] DBBIT   ||
   bool is_set = false;                                                                                               // | || [B.3.1] ISET    ||
+  bool bs_rel = false;                                                                                               // | || [B.3.1] BSREL   ||
   bool ok = false;                                                                                                   // | || [B.3.1] OK      ||
   omni_zero_bytes(&rng, sizeof(rng));                                                                                // | || [B.3.1] Z_RNG   ||
   omni_zero_bytes(rslots, sizeof(rslots));                                                                           // | || [B.3.1] Z_RS    ||
   omni_zero_bytes(&slt, sizeof(slt));                                                                                // | || [B.3.1] Z_SLT   ||
   omni_zero_bytes(&db, sizeof(db));                                                                                  // | || [B.3.1] Z_DB    ||
   omni_zero_bytes(bwords, sizeof(bwords));                                                                           // | || [B.3.1] Z_BW    ||
+  omni_zero_bytes(bsub, sizeof(bsub));                                                                               // | || [B.3.1] Z_BSB   ||
   omni_zero_bytes(rbytes, sizeof(rbytes));                                                                           // | || [B.3.1] Z_RB    ||
   omni_zero_bytes(rb_in, sizeof(rb_in));                                                                             // | || [B.3.1] Z_RI    ||
   omni_zero_bytes(rb_out, sizeof(rb_out));                                                                           // | || [B.3.1] Z_RO    ||
@@ -596,6 +624,14 @@ OMNI_NODISCARD static inline bool c_std_test_leaf1_ring_bitset_(void) OMNI_NOEXC
   ok = ok && (omni_doorbell_raise(&db, OMNI_DOORBELL_VEC_BIT0) == 0ULL)                                              // | || [B.3.1] D_R1    ||
       && (omni_doorbell_raise(&db, OMNI_DOORBELL_VEC_BIT2) == OMNI_DOORBELL_VEC_BIT0)                                // | || [B.3.1] D_R2    ||
       && (omni_doorbell_poll(&db) == OMNI_DOORBELL_VEC_MASK)                                                         // | || [B.3.1] D_PL    ||
+      && (omni_doorbell_claim_lowest(&db, &db_bit) == OMNI_RING_BITSET_PROCEED)                                      // | || [B.3.1] D_CL1   ||
+      && (db_bit == OMNI_C_STD_ZERO_U)                                                                               // | || [B.3.1] D_CL1V  ||
+      && (omni_doorbell_claim_lowest(&db, &db_bit) == OMNI_RING_BITSET_PROCEED)                                      // | || [B.3.1] D_CL2   ||
+      && (db_bit == OMNI_DOORBELL_VEC_BIT2_IDX)                                                                      // | || [B.3.1] D_CL2V  ||
+      && (omni_doorbell_claim_lowest(&db, &db_bit) == OMNI_RING_BITSET_AWAIT)                                        // | || [B.3.1] D_CL3   ||
+      && (omni_doorbell_claim_lowest((omnicode_doorbell_t *)OMNI_NULL, &db_bit)                                      // | || [B.3.1] D_CLN1  ||
+          == OMNI_RING_BITSET_HALT)                                                                                  // | || [B.3.1] D_CLN2  ||
+      && (omni_doorbell_raise(&db, OMNI_DOORBELL_VEC_MASK) == 0ULL)                                                  // | || [B.3.1] D_R3    ||
       && (omni_doorbell_drain(&db) == OMNI_DOORBELL_VEC_MASK) && (omni_doorbell_poll(&db) == 0ULL);                  // | || [B.3.1] D_DR    ||
   ok = ok && (omni_bitset_zero(bwords, OMNI_BITSET_VEC_WORDS) == OMNI_RING_BITSET_PROCEED)                           // | || [B.3.1] B_ZR    ||
       && (omni_bitset_ffs(bwords, OMNI_BITSET_VEC_WORDS, &b_idx) == OMNI_RING_BITSET_AWAIT)                          // | || [B.3.1] B_EMP   ||
@@ -649,7 +685,19 @@ OMNI_NODISCARD static inline bool c_std_test_leaf1_ring_bitset_(void) OMNI_NOEXC
       && (omni_bitset_clear_range(bwords, OMNI_BITSET_VEC_WORDS, OMNI_C_STD_BS_OOB_ST,                               // | || [B.3.1] B_CROB1 ||
                                   OMNI_C_STD_BS_RNG_LEN) == OMNI_RING_BITSET_ROLLBACK)                               // | || [B.3.1] B_CROB2 ||
       && (omni_bitset_fill((uint64_t *)OMNI_NULL, OMNI_BITSET_VEC_WORDS, OMNI_C_STD_BS_TOT_128)                      // | || [B.3.1] B_FLNL1 ||
-          == OMNI_RING_BITSET_HALT);                                                                                 // | || [B.3.1] B_FLNL2 ||
+          == OMNI_RING_BITSET_HALT)                                                                                  // | || [B.3.1] B_FLNL2 ||
+      && (omni_bitset_zero(bsub, OMNI_BITSET_VEC_WORDS) == OMNI_RING_BITSET_PROCEED)                                 // | || [B.3.1] B_SBZ   ||
+      && (omni_bitset_set(bsub, OMNI_BITSET_VEC_WORDS, OMNI_BITSET_VEC_B0)                                           // | || [B.3.1] B_SBS1  ||
+          == OMNI_RING_BITSET_PROCEED)                                                                               // | || [B.3.1] B_SBS2  ||
+      && (omni_bitset_is_subset(bsub, bwords, OMNI_BITSET_VEC_WORDS, &bs_rel)                                        // | || [B.3.1] B_SUB1  ||
+          == OMNI_RING_BITSET_PROCEED) && bs_rel                                                                     // | || [B.3.1] B_SUB2  ||
+      && (omni_bitset_disjoint(bsub, bwords, OMNI_BITSET_VEC_WORDS, &bs_rel)                                         // | || [B.3.1] B_DJ1   ||
+          == OMNI_RING_BITSET_PROCEED) && !bs_rel                                                                    // | || [B.3.1] B_DJ2   ||
+      && (omni_bitset_zero(bwords, OMNI_BITSET_VEC_WORDS) == OMNI_RING_BITSET_PROCEED)                               // | || [B.3.1] B_ZDJ   ||
+      && (omni_bitset_disjoint(bsub, bwords, OMNI_BITSET_VEC_WORDS, &bs_rel)                                         // | || [B.3.1] B_DJ3   ||
+          == OMNI_RING_BITSET_PROCEED) && bs_rel                                                                     // | || [B.3.1] B_DJ4   ||
+      && (omni_bitset_is_subset(bsub, bwords, OMNI_BITSET_VEC_WORDS, &bs_rel)                                        // | || [B.3.1] B_SUB3  ||
+          == OMNI_RING_BITSET_PROCEED) && !bs_rel;                                                                   // | || [B.3.1] B_SUB4  ||
   return ok;                                                                                                       // ==| || [B.3.1] S3_RET  ||
 }                                                                                                                    // | || [B.3.1] END_S3  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -818,7 +866,17 @@ OMNI_NODISCARD static inline bool c_std_test_leaf2_algo_fmt_(void) OMNI_NOEXCEPT
       && (fb.len == OMNI_C_STD_HX_OUT_LEN)                                                                           // | || [B.4.1] M_HLEN  ||
       && omni_span_bytes_eq(fbuf, OMNI_C_STD_HX_OUT_STR, OMNI_C_STD_HX_OUT_LEN)                                      // | || [B.4.1] M_HEQ   ||
       && (omni_fmt_buf_remaining(&fb, &f_rem) == OMNI_ALGO_FMT_PROCEED)                                              // | || [B.4.1] M_HR35A ||
-      && (f_rem == OMNI_C_STD_FMT_REM35);                                                                            // | || [B.4.1] M_HR35B ||
+      && (f_rem == OMNI_C_STD_FMT_REM35)                                                                             // | || [B.4.1] M_HR35B ||
+      && (omni_fmt_put_u32_pad0(&fb, OMNI_C_STD_PAD_U32_VAL, OMNI_C_STD_TWO_U)                                       // | || [B.4.1] M_PDW2A ||
+          == OMNI_ALGO_FMT_ROLLBACK) && (fb.len == OMNI_C_STD_HX_OUT_LEN)                                            // | || [B.4.1] M_PDLN0 ||
+      && (omni_fmt_put_u32_pad0(&fb, OMNI_C_STD_PAD_U32_VAL, OMNI_C_STD_PAD_U32_W5)                                  // | || [B.4.1] M_PDW5A ||
+          == OMNI_ALGO_FMT_PROCEED) && (fb.len == OMNI_C_STD_PAD_OUT_LEN)                                            // | || [B.4.1] M_PDL17 ||
+      && omni_span_bytes_eq(fbuf + OMNI_C_STD_HX_OUT_LEN, OMNI_C_STD_PAD_U32_STR,                                    // | || [B.4.1] M_PDEQ1 ||
+                            OMNI_C_STD_PAD_U32_W5)                                                                   // | || [B.4.1] M_PDEQ2 ||
+      && omni_algo_fmt_source_is_fallback(OMNI_ALGO_FMT_SRC_FALLBACK)                                                // | || [B.4.1] M_SFB1  ||
+      && !omni_algo_fmt_source_is_fallback(OMNI_ALGO_FMT_SRC_DATA)                                                   // | || [B.4.1] M_SFB2  ||
+      && omni_algo_fmt_source_has_data(OMNI_ALGO_FMT_SRC_DATA)                                                       // | || [B.4.1] M_SDT1  ||
+      && !omni_algo_fmt_source_has_data(OMNI_ALGO_FMT_SRC_CONFIG);                                                   // | || [B.4.1] M_SDT2  ||
   return ok;                                                                                                       // ==| || [B.4.1] S4_RET  ||
 }                                                                                                                    // | || [B.4.1] END_S4  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||

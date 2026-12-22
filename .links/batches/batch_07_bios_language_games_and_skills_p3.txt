@@ -1,6 +1,11 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_003_step3_toml_opening_block_classes_and_rollout.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_004_step4_toml_body_block_classes_subsections_and_ledger_grouping.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_005_step5_toml_audit_block_4x4_signals_and_dar_localization.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_006_step6_toml_closing_block_double_rail_and_full_5_block_completion.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_004_dry_bones_plumb_lines_and_twenty_five_month_early_convergence.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/voice_tone_and_cpi_si_paradox.md
@@ -38,8 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/proofs_and_bridges/05_empirical_proof_run_and_c99_vs_c23_bridge.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/omnicode_v1_clean_room_runway.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/sovereign_ecosystem_bridge_and_offshoots_plan.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/toolchain_rust_port_phases_2_to_4.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/completed/toolchain_rust_foundation_phases_1_to_1_5.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/completed/track7_adoc_and_md_validator_alignment_plan.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/architectural_vision_plan.template.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/phased_migration_roadmap.template.md

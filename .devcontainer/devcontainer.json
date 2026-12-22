@@ -12,8 +12,8 @@
       "version": "latest"
     }
   },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential clang cmake ninja-build ripgrep",
-  "postStartCommand": "if [ -x .agents/tools/cpi-si/runners/run.sh ]; then .agents/tools/cpi-si/runners/run.sh boot || true; fi",
+  "onCreateCommand": "bash scripts/agy_cloud_setup.sh",
+  "postStartCommand": "if [ -x omnicode/.agents/tools/cpi-si/runners/run.sh ]; then bash omnicode/.agents/tools/cpi-si/runners/run.sh boot || true; fi",
   "customizations": {
     "vscode": {
       "extensions": [

@@ -17,7 +17,7 @@
 # || | @group         workspace.makefile.root                                                                           | || [M.2] GROUP     ||
 # || | @layer         Repository Root Command Base - Thin GNU Make Forwarder to `omnicode/Makefile`                     | || [M.2] LAYER     ||
 # || | @archetype     build_manifest | gnu_makefile_forwarder                                                           | || [M.2] KIND      ||
-# || | @ontology      ACTIVE forwarder [ gnu_makefile ] | 54 Forwarded Verbs | Option A 143+1 LF = 144 B                | || [M.2] ONTOLOGY  ||
+# || | @ontology      ACTIVE forwarder [ gnu_makefile ] | 56 Forwarded Verbs | Option A 143+1 LF = 144 B                | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
@@ -29,16 +29,16 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Root Command Forwarder (`make` -> `omnicode/Makefile`)                                   | || [M.4] SYSTEM    ||
-# || | @role          Forward All 54 Canonical OmniCode Workbench Verbs from Repository Root Without Duplication        | || [M.4] ROLE      ||
+# || | @role          Forward All 56 Canonical OmniCode Workbench Verbs from Repository Root Without Duplication        | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Zero-Tab `.RECIPEPREFIX := >`; Pending Template Auditor)       | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       gnu-make >=4.0 | zero-deps | zero-python | zero-tab `.RECIPEPREFIX := >` | read-only-forwarder    | || [M.5] PROFILE   ||
-# || | @scale         O(1) delegation via `$(MAKE) --no-print-directory -C omnicode` across 54 phony verbs              | || [M.5] SCALE     ||
+# || | @scale         O(1) delegation via `$(MAKE) --no-print-directory -C omnicode` across 56 phony verbs              | || [M.5] SCALE     ||
 # || | @wx_safe       false                                                                                             | || [M.5] WX_SAFE   ||
 # || | @format        gnu_makefile | root_command_forwarder                                                             | || [EXT] FORMAT    ||
 # || | @generator     Recursive GNU Make forwarding cleanly into `omnicode/Makefile`                                    | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=help+status | IDEAL=54_FORWARDED_VERBS | MAX=ZERO_DUPLICATION_ROOT_GATEWAY        | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:gnu_makefile track:root targets:54 zero_tab:true zero_backslash:true           | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=help+status | IDEAL=56_FORWARDED_VERBS | MAX=ZERO_DUPLICATION_ROOT_GATEWAY        | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:gnu_makefile track:root targets:56 zero_tab:true zero_backslash:true           | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: repository root terminal | out: omnicode/Makefile | pairs: omnicode/Makefile                  | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active Make/bash lane).    | || [M.6] INVAR 1   ||
@@ -58,13 +58,13 @@
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Type `make` right from `/home/professorseanex/OmniCode` to see the full workbench     : || [M.8] HUMAN     ||
-# ||   :     menu or run any target directly (`make ctest-floor FLR=floor4_capabilities`, `make makefile-audit`).       : || [M.8] HUMAN+    ||
+# ||   :     menu or run any target directly (`make ctest-floor FLR=floor4_fs`, `make makefile-audit`).                 : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Preserves one SSOT inside `omnicode/Makefile` and `target/release/omni`: || [M.8] ENGINE    ||
-# ||   :     forwarding all 54 verbs + `FLR` via `--no-print-directory` with zero tabs, zero `\` splits & Option A 143. : || [M.8] ENGINE+   ||
+# ||   :     forwarding all 56 verbs + `FLR` via `--no-print-directory` with zero tabs, zero `\` splits & Option A 143. : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
-# ||   : @metadata_contract archetype=gnu_makefile_forwarder | targets=54 | zero_tab=true | zero_backslash=true         : || [M.9] CONTRACT  ||
-# ||   : Identity, 54-verb root forwarder contract, Option A 143-col geometry & Scripture triad locked; yielding to B2. : || [M.9] HANDOFF   ||
+# ||   : @metadata_contract archetype=gnu_makefile_forwarder | targets=56 | zero_tab=true | zero_backslash=true         : || [M.9] CONTRACT  ||
+# ||   : Identity, 56-verb root forwarder contract, Option A 143-col geometry & Scripture triad locked; yielding to B2. : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
@@ -73,7 +73,7 @@
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Root Forwarder Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------------+ || [REQ] O.0 INDEX ||
 # || | - [O.1] Shell+Prefix : Locks `/bin/bash`, `-eu -o pipefail -c`, `.ONESHELL:`, `.RECIPEPREFIX := >` & `help` goal.| || [O.0] ITEM_1    ||
-# || | - [O.2] Firewall     : Locks zero-Python, zero-Fetch, zero-duplication & `FLR ?= floor4_capabilities` defaults.  | || [O.0] ITEM_2    ||
+# || | - [O.2] Firewall     : Locks zero-Python, zero-Fetch, zero-duplication & `FLR ?= floor4_fs` defaults.            | || [O.0] ITEM_2    ||
 # || | - [O.3] Target Roster: Builds `OMNI_TARGETS` across 10 flat `$(eval ...)` lines (49 verbs, zero `\` splits).     | || [O.0] ITEM_3    ||
 # || | - [O.4] Phony Lock   : Marks all 49 forwarded `$(OMNI_TARGETS)` strictly `.PHONY` so root files never collide.   | || [O.0] ITEM_4    ||
 # || | - [O.5] Projection   : Everyday Builder + Systems Architect intake lens for the repository root forwarder.       | || [O.0] ITEM_5    ||
@@ -90,21 +90,22 @@ $(eval .RECIPEPREFIX := >)                                                      
 $(eval .ONESHELL:)                                                                                                    # | || [O.1] ONESHELL  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Read-Only Forwarder Firewall & Active Floor Default | Z=0 FIREWALL ]------------------------------------+ || [O.2] FIREWALL  ||
-# || | DOC: WHAT - Locks zero-Python, zero-Fetch, Option A 143-col constants & `FLR ?= floor4_capabilities`.            | || [O.2] DOC_WHAT  ||
-# || | DOC: WHY  - Ensures root `make ctest-floor` tracks the active Floor 4A capabilities wave cleanly by default.     | || [O.2] DOC_WHY   ||
+# || | DOC: WHAT - Locks zero-Python, zero-Fetch, Option A 143-col constants & `FLR ?= floor4_fs`.                      | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures root `make ctest-floor` tracks the active Floor 4B VaultFS wave cleanly by default.          | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - Defines immutable `OMNI_ROOT_MK_*` policy constants and overridable `FLR` via `$(eval ...)`.         | || [O.2] DOC_HOW   ||
 $(eval OMNI_ROOT_MK_PYTHON_ALLOWED := false)                                                                          # | || [O.2] NO_PYTHON ||
 $(eval OMNI_ROOT_MK_ALLOW_FETCH := false)                                                                             # | || [O.2] NO_FETCH  ||
 $(eval OMNI_ROOT_MK_VAULT_COLS := 143)                                                                                # | || [O.2] VAULT_143 ||
 $(eval OMNI_ROOT_MK_ACTIVE_MAX := 100)                                                                                # | || [O.2] ACT_100   ||
-$(eval OMNI_ROOT_MK_EXPECTED_TARGETS := 54)                                                                           # | || [O.2] EXP_54    ||
-$(eval FLR ?= floor4_capabilities)                                                                                    # | || [O.2] FLR_DEF   ||
+$(eval OMNI_ROOT_MK_EXPECTED_TARGETS := 56)                                                                           # | || [O.2] EXP_56    ||
+$(eval FLR ?= floor4_fs)                                                                                              # | || [O.2] FLR_DEF   ||
+$(eval FORCE ?= 0)                                                                                                    # | || [O.2] FRC_DEF   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Complete 49-Verb Forwarded Target Roster (`OMNI_TARGETS`, Zero `\`) | Z=0 ROSTER ]----------------------+ || [O.3] ROSTER    ||
 # || | DOC: WHAT - Assembles `OMNI_TARGETS` across 10 flat `$(eval ...)` lines matching `omnicode/Makefile` 1:1 (49).   | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Eliminates backslash continuations while forwarding `links-sync`, `links-check` & `makefile-audit`.  | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Uses `:=` on group 1 and `+=` on groups 2..10 so every line stays <= 100 active cols with zero pad.  | || [O.3] DOC_HOW   ||
-$(eval OMNI_TARGETS := help omni-bin status env alias)                                                                # | || [O.3] GRP_1     ||
+$(eval OMNI_TARGETS := help omni-bin status env alias verify baton-status)                                            # | || [O.3] GRP_1     ||
 $(eval OMNI_TARGETS += build build-t0 build-t7 test test-t0 test-t7)                                                  # | || [O.3] GRP_2     ||
 $(eval OMNI_TARGETS += ctest ctest-verify ctest-validate ctest-config ctest-floor analyze)                            # | || [O.3] GRP_3     ||
 $(eval OMNI_TARGETS += cmake-audit cmake-gcc cmake-clang cmake-release cmake-reconfig)                                # | || [O.3] GRP_4     ||
@@ -123,7 +124,7 @@ $(eval OMNI_TARGETS += sandbox-status sandbox-reset tui-status airlock-status ai
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Lists every valid `make <verb>` you can type from the repo root, defaulting `FLR` to    : || [O.5] HUMAN     ||
-# ||   :   `floor4_capabilities` so floor tests work with zero extra flags.                                             : || [O.5] HUMAN+    ||
+# ||   :   `floor4_fs` so floor tests work with zero extra flags.                                                       : || [O.5] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Keeps 1:1 parity with `omnicode/Makefile`'s 49 `.PHONY` verbs using zero : || [O.5] ENGINE    ||
 # ||   :   tabs, zero `\` continuations, and `$(eval ...)` padding immunity ahead of Block 3 single-rule delegation.    : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
@@ -148,7 +149,7 @@ $(eval OMNI_TARGETS += sandbox-status sandbox-reset tui-status airlock-status ai
 # || | DOC: HOW  - Uses `>` recipe prefix (zero tabs) to invoke recursive `$(MAKE) --no-print-directory -C omnicode`.   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Canonical Recursive Delegation Rule ]--------------------------------------------------------------- | || [B.1.1] RULE    ||
 $(OMNI_TARGETS):                                                                                                      # | || [B.1.1] FWD_TGT ||
-> @$(MAKE) --no-print-directory -C omnicode $@ FLR="$(FLR)"                                                           # | || [B.1.1] FWD_CMD ||
+> @$(MAKE) --no-print-directory -C omnicode $@ FLR="$(FLR)" FORCE="$(FORCE)"                                          # | || [B.1.1] FWD_CMD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
 # ||   : For Everyday Builders: One tiny forwarding rule lets you run `make status`, `make ctest`, `make watchman-sync`,: || [B.2] HUMAN     ||
@@ -241,7 +242,7 @@ $(OMNI_TARGETS):                                                                
 # || | DOC: WHY  - Separates calm pending template seal (`0:AWAIT`) cleanly from Option A drift (`-1`) or duplication.  | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Binds `OMNI_ROOT_MK_POS_*` variables via `$(eval ...)` so trailing `# | ||` pillars never add spaces.| || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Quad-State Root Forwarder Exit Positions ]---------------------------------------------------------- | || [C.2.1] EXITS   ||
-$(eval OMNI_ROOT_MK_POS_PROCEED := +1:PROCEED -> 54 verbs forwarded, 143-col Option A green)                          # | || [C.2.1] POS_1   ||
+$(eval OMNI_ROOT_MK_POS_PROCEED := +1:PROCEED -> 56 verbs forwarded, 143-col Option A green)                          # | || [C.2.1] POS_1   ||
 $(eval OMNI_ROOT_MK_POS_AWAIT := 0:AWAIT -> formal Makefile template auditor awaits wave)                             # | || [C.2.1] POS_2   ||
 $(eval OMNI_ROOT_MK_POS_ROLLBACK := -1:ROLLBACK -> makefile-audit catches col/tab/bslash)                             # | || [C.2.1] POS_3   ||
 $(eval OMNI_ROOT_MK_POS_HALT := NULL:HALT -> duplicated Track recipe or corrupt hub locks)                            # | || [C.2.1] POS_4   ||
@@ -257,7 +258,7 @@ $(eval OMNI_ROOT_MK_POS_HALT := NULL:HALT -> duplicated Track recipe or corrupt 
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Releases root forwarder ONLY on `+1:PROCEED` (`makefile-audit` green) or calm `0:AWAIT`.           : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=gnu_makefile_forwarder | role=root_gateway | targets=54 | t4_state=+1:PROCEED          : || [C.4] CONTRACT  ||
+# ||   : @closing_contract class=gnu_makefile_forwarder | role=root_gateway | targets=56 | t4_state=+1:PROCEED          : || [C.4] CONTRACT  ||
 # ||   : @closing_contract+ t4_positions=4 | zero_tab=true | zero_backslash=true | zero_duplication=true                : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ witness_states=4 | third_key=true | seal_status=0:AWAIT | no_leak=true                      : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||

@@ -697,7 +697,7 @@ enum omnicode_chassis_target_axioms {                                           
 /** @brief Static host dual-rail trit lane count (bits / 2) inherited from Floor 0. */                               // | || [O.4.3] DOC_HT  ||
 #define OMNI_CHASSIS_HOST_TRITS OMNI_HOST_TRIT_LANES                                                                 // | || [HOST] TRITS    ||
 /** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_target_source {                                                                                // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_target_source OMNI_ENUM_U32 {                                                                  // | || [O.4.3] SRC_ENM ||
   OMNI_TARGET_SRC_FALLBACK = 0, /**< Block 2 O.4.2 host target fallback (0:AWAIT baseline). */                       // | || [O.4.3] SRC_FLB ||
   OMNI_TARGET_SRC_CONFIG = 1,      /**< Compile-time config via O.4.1 header or -D flag. */                          // | || [O.4.3] SRC_CFG ||
   OMNI_TARGET_SRC_DATA = 2,        /**< Explicit caller target policy card verified cleanly (+1). */                 // | || [O.4.3] SRC_DAT ||
@@ -932,7 +932,7 @@ OMNI_NODISCARD static inline uint8_t                                            
 omni_target_trit_lanes_for_ptr(uint16_t ptr_bits) OMNI_NOEXCEPT {                                                    // | || [B.1.2] FN_TLN  ||
   const unsigned int u = (unsigned int)ptr_bits;                                                                     // | || [B.1.2] TLN_U   ||
   const uint8_t lanes = (uint8_t)OMNI_BITS_TO_TRITS(u);                                                              // | || [B.1.2] TLN_MAP ||
-  return OMNI_CATCH_OR(omni_target_is_ptr_rung(ptr_bits), lanes, (uint8_t)0U);                                     // ==| || [B.1.2] TLN_RET ||
+  return (uint8_t)OMNI_CATCH_OR(omni_target_is_ptr_rung(ptr_bits), lanes, (uint8_t)0U);                            // ==| || [B.1.2] TLN_RET ||
 }                                                                                                                    // | || [B.1.2] END_TLN ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Target Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]--------------+ || [B.2] RESOLVE   ||

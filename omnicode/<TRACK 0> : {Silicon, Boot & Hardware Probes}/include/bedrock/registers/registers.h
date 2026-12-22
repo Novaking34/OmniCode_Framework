@@ -271,7 +271,7 @@ enum omnicode_registers_hub_axioms {                                            
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
 #endif                                                                                                               // | || [C++] CPP_END   ||
 /** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=DATA, 11=CONFIG_DATA). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_registers_hub_source {                                                                         // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_registers_hub_source OMNI_ENUM_U32 {                                                           // | || [O.4.3] SRC_ENM ||
   OMNI_REG_SRC_FALLBACK = 0,   /**< Block 2 O.4.2 Hub fallback defaults (0:AWAIT baseline). */                       // | || [O.4.3] SRC_FLB ||
   OMNI_REG_SRC_CONFIG = 1,     /**< Config bit: O.4.1 generated header or -D override. */                            // | || [O.4.3] SRC_CFG ||
   OMNI_REG_SRC_DATA = 2,       /**< Data bit: explicit caller Floor 3 Hub card (+1/0). */                            // | || [O.4.3] SRC_DAT ||

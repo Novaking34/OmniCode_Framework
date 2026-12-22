@@ -236,6 +236,10 @@ enum omnicode_algo_fmt_axioms {                                                 
 #define OMNI_ALGO_VEC_COUNT ((size_t)OMNI_U_CONST(6))                                                                // | || [PIN] VEC_CNT6  ||
 #define OMNI_ALGO_VEC_SMALL_BUF ((size_t)OMNI_U_CONST(8))                                                            // | || [PIN] VEC_SBUF  ||
 #define OMNI_ALGO_VEC_MED_BUF ((size_t)OMNI_U_CONST(32))                                                             // | || [PIN] VEC_MBUF  ||
+#define OMNI_FMT_PAD_U32_MAX_WIDTH ((size_t)OMNI_BYTES_DEC_U32_MAX_DIGITS)                                           // | || [PIN] PAD_MAX   ||
+#define OMNI_FMT_VEC_PAD_VAL ((uint32_t)OMNI_U_CONST(89))                                                            // | || [PIN] VEC_PV89  ||
+#define OMNI_FMT_VEC_PAD_W4 ((size_t)OMNI_U_CONST(4))                                                                // | || [PIN] VEC_PW4   ||
+#define OMNI_FMT_VEC_PAD_STR "0089"                                                                                  // | || [PIN] VEC_PS4   ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Algo/Fmt Policy Clamps & 8B/20B PODs + Fmt Handle | Z=0 FALLBACK ]------------------------+ || [O.4] FALLBACK  ||
@@ -313,7 +317,7 @@ enum omnicode_algo_fmt_axioms {                                                 
 // || | ---[ O.4.3: Twin-Rail Enums, Comparator, 8B/20B Fixed PODs, Fmt Handle & Provenance Helpers ]-----------------  | || [O.4.3] PODS    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_algo_fmt_source {                                                                              // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_algo_fmt_source OMNI_ENUM_U32 {                                                                // | || [O.4.3] SRC_ENM ||
   OMNI_ALGO_FMT_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                                 // | || [O.4.3] SRC_FLB ||
   OMNI_ALGO_FMT_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                             // | || [O.4.3] SRC_CFG ||
   OMNI_ALGO_FMT_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                  // | || [O.4.3] SRC_DAT ||
@@ -406,12 +410,23 @@ OMNI_NODISCARD static inline bool omni_algo_fmt_source_is_valid(                
     omnicode_algo_fmt_source_t src) OMNI_NOEXCEPT {                                                                  // | || [O.4.3] ARG_SV  ||
   return (unsigned int)src <= (unsigned int)OMNI_ALGO_FMT_SRC_CONFIG_DATA;                                         // ==| || [O.4.3] SV_RET  ||
 }                                                                                                                    // | || [O.4.3] END_SV  ||
+/** @brief True iff provenance is pure Block 2 O.4.2 survival fallback (0). */                                       // | || [O.4.3] DOC_SF  ||
+OMNI_NODISCARD static inline bool omni_algo_fmt_source_is_fallback(                                                  // | || [O.4.3] FN_SF   ||
+    omnicode_algo_fmt_source_t src) OMNI_NOEXCEPT {                                                                  // | || [O.4.3] ARG_SF  ||
+  return src == OMNI_ALGO_FMT_SRC_FALLBACK;                                                                        // ==| || [O.4.3] SF_RET  ||
+}                                                                                                                    // | || [O.4.3] END_SF  ||
 /** @brief True iff provenance carries the config bit (CONFIG=1 or CONFIG_DATA=3). */                                // | || [O.4.3] DOC_SC  ||
 OMNI_NODISCARD static inline bool omni_algo_fmt_source_has_config(                                                   // | || [O.4.3] FN_SC   ||
     omnicode_algo_fmt_source_t src) OMNI_NOEXCEPT {                                                                  // | || [O.4.3] ARG_SC  ||
   return omni_algo_fmt_source_is_valid(src)                                                                          // | || [O.4.3] SC_1    ||
       && (((unsigned int)src & (unsigned int)OMNI_ALGO_FMT_SRC_CONFIG) != 0U);                                     // ==| || [O.4.3] SC_2    ||
 }                                                                                                                    // | || [O.4.3] END_SC  ||
+/** @brief True iff valid provenance carries the data bit (DATA=2 or CONFIG_DATA=3). */                              // | || [O.4.3] DOC_SD  ||
+OMNI_NODISCARD static inline bool omni_algo_fmt_source_has_data(                                                     // | || [O.4.3] FN_SD   ||
+    omnicode_algo_fmt_source_t src) OMNI_NOEXCEPT {                                                                  // | || [O.4.3] ARG_SD  ||
+  return omni_algo_fmt_source_is_valid(src)                                                                          // | || [O.4.3] SD_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_ALGO_FMT_SRC_DATA) != 0U);                                       // ==| || [O.4.3] SD_2    ||
+}                                                                                                                    // | || [O.4.3] END_SD  ||
 /** @brief Translate -SI status into corresponding CPI- perceptual signal. */                                        // | || [O.4.3] DOC_S2C ||
 OMNI_NODISCARD static inline enum omnicode_algo_fmt_cpi_signal omni_algo_fmt_si_to_cpi(                              // | || [O.4.3] FN_S2C  ||
     enum omnicode_algo_fmt_status st) OMNI_NOEXCEPT {                                                                // | || [O.4.3] ARG_S2C ||
@@ -945,6 +960,19 @@ OMNI_NODISCARD static inline enum omnicode_algo_fmt_status omni_fmt_put_hex_byte
   fb->buf[fb->len] = OMNI_FMT_NUL_CHAR;                                                                              // | || [B.3.1] HBY_NT  ||
   return OMNI_ALGO_FMT_PROCEED;                                                                                    // ==| || [B.3.1] HBY_OK  ||
 }                                                                                                                    // | || [B.3.1] END_HBY ||
+/** @brief Atomically append fixed width [1..10] zero-padded ASCII u32 via prelude/bytes.h. */                       // | || [B.3.1] DOC_PU3 ||
+OMNI_NODISCARD static inline enum omnicode_algo_fmt_status omni_fmt_put_u32_pad0(                                    // | || [B.3.1] FN_PU31 ||
+    omnicode_fmt_buf_t *OMNI_RESTRICT fb, uint32_t val, size_t width) OMNI_NOEXCEPT {                                // | || [B.3.1] FN_PU32 ||
+  char tmp[OMNI_FMT_PAD_U32_MAX_WIDTH];                                                                              // | || [B.3.1] PU3_TMP ||
+  size_t avail = OMNI_ALGO_ZERO_SZ;                                                                                  // | || [B.3.1] PU3_AV  ||
+  OMNI_THROW_IF(!omni_fmt_buf_is_coherent_(fb), OMNI_ALGO_FMT_ROLLBACK);                                             // | || [B.3.1] PU3_COH ||
+  OMNI_THROW_IF((width == OMNI_ALGO_ZERO_SZ) || (width > OMNI_FMT_PAD_U32_MAX_WIDTH),                                // | || [B.3.1] PU3_W1  ||
+                OMNI_ALGO_FMT_ROLLBACK);                                                                             // | || [B.3.1] PU3_W2  ||
+  avail = (fb->cap - fb->len) - OMNI_ALGO_ONE_SZ;                                                                    // | || [B.3.1] PU3_AVS ||
+  if (width > avail) { return omni_fmt_buf_record_trunc_(fb, fb->len); }                                             // | || [B.3.1] PU3_OVF ||
+  if (!omni_dec_write_fixed_u32(tmp, width, val)) { return OMNI_ALGO_FMT_ROLLBACK; }                                 // | || [B.3.1] PU3_WR  ||
+  return omni_fmt_put_slice(fb, tmp, width);                                                                       // ==| || [B.3.1] PU3_DL  ||
+}                                                                                                                    // | || [B.3.1] END_PU3 ||
 // || | ---[ B.3.2: Leaf 2 T4 Meet-Semilattice, Policy Card Validation & Atomic Resolver ]----------------------------  | || [B.3.2] POLICY  ||
 /** @brief Monotone T4 meet-semilattice: HALT (-2) < ROLLBACK (-1) < AWAIT (0) < PROCEED (+1). */                    // | || [B.3.2] DOC_MT  ||
 OMNI_NODISCARD static inline enum omnicode_algo_fmt_status omni_algo_fmt_t4_meet(                                    // | || [B.3.2] FN_MT1  ||
@@ -1185,7 +1213,14 @@ omni_algo_fmt_sec2_never_fail(void) OMNI_NOEXCEPT {                             
       && (omni_fmt_buf_init(&fb, sbuf, sizeof(sbuf)) == OMNI_ALGO_FMT_PROCEED)                                       // | || [A.2.1] F_SINI  ||
       && (omni_fmt_put_cstr(&fb, "ok:") == OMNI_ALGO_FMT_PROCEED)                                                    // | || [A.2.1] F_SOK   ||
       && (omni_fmt_put_i64(&fb, OMNI_FMT_INT64_MIN_VAL) == OMNI_ALGO_FMT_ROLLBACK)                                   // | || [A.2.1] F_SOVF  ||
-      && (fb.len == 3U) && (sbuf[3] == OMNI_FMT_NUL_CHAR) && (fb.truncated_count == 1U);                             // | || [A.2.1] F_SRBK  ||
+      && (fb.len == 3U) && (sbuf[3] == OMNI_FMT_NUL_CHAR) && (fb.truncated_count == 1U)                              // | || [A.2.1] F_SRBK  ||
+      && (omni_fmt_put_u32_pad0(&fb, OMNI_FMT_VEC_PAD_VAL, OMNI_ALGO_ONE_SZ)                                         // | || [A.2.1] F_PDW1  ||
+          == OMNI_ALGO_FMT_ROLLBACK) && (fb.len == 3U)                                                               // | || [A.2.1] F_PDLN  ||
+      && (omni_fmt_put_u32_pad0(&fb, OMNI_FMT_VEC_PAD_VAL, OMNI_FMT_VEC_PAD_W4)                                      // | || [A.2.1] F_PD4A  ||
+          == OMNI_ALGO_FMT_PROCEED)                                                                                  // | || [A.2.1] F_PD4B  ||
+      && omni_span_bytes_eq(sbuf + 3U, OMNI_FMT_VEC_PAD_STR, OMNI_FMT_VEC_PAD_W4)                                    // | || [A.2.1] F_PDEQ  ||
+      && omni_algo_fmt_source_is_fallback(OMNI_ALGO_FMT_SRC_FALLBACK)                                                // | || [A.2.1] F_SFB   ||
+      && omni_algo_fmt_source_has_data(OMNI_ALGO_FMT_SRC_DATA);                                                      // | || [A.2.1] F_SDT   ||
   probe.interface_rev = OMNI_ALGO_FMT_VOID_REV0;                                                                     // | || [A.2.1] C_VD0   ||
   flt_ok = (omni_algo_fmt_resolve_cfg(&probe, &sink, no_src) == OMNI_ALGO_FMT_HALT);                                 // | || [A.2.1] C_CHK1  ||
   probe = omni_algo_fmt_fallback_cfg();                                                                              // | || [A.2.1] C_RST1  ||

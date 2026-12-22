@@ -299,7 +299,7 @@ struct omnicode_sentinel_seed {                                                 
 };                                                                                                                   // | || [O.4.3] ST_SEDE ||
 typedef struct omnicode_sentinel_seed omnicode_sentinel_seed_t;                                                    // ==| || [O.4.3] TD_SED  ||
 /** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=DATA, 11=CONFIG_DATA). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_dispatch_source {                                                                              // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_dispatch_source OMNI_ENUM_U32 {                                                                // | || [O.4.3] SRC_ENM ||
   OMNI_DISPATCH_SRC_FALLBACK = 0,   /**< Pure Block 2 O.4.2 default card applied (0:AWAIT). */                       // | || [O.4.3] SRC_FLB ||
   OMNI_DISPATCH_SRC_CONFIG = 1,     /**< Config bit: O.4.1 generated header or -D override. */                       // | || [O.4.3] SRC_CFG ||
   OMNI_DISPATCH_SRC_DATA = 2,       /**< Data bit: explicit caller policy card (+1 or 0). */                         // | || [O.4.3] SRC_DAT ||

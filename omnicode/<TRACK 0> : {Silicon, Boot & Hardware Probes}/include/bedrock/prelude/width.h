@@ -412,7 +412,7 @@ enum omnicode_prelude_width_axioms {                                            
 #error "O.4 OMNI_HOST_PTR_BYTES exceeded OMNI_PRELUDE_PTR_MAX_BYTES"                                                 // | || [O.4.3] ERR_HPH ||
 #endif                                                                                                               // | || [O.4.3] END_CPH ||
 /** @brief 2-bit provenance bitmask: 0=fallback, 1=config/, 2=data/, 3=config/+data/. */                             // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_width_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_width_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_WIDTH_SRC_FALLBACK = 0,    /**< Pure in-file survival fallback (bit 0=0, bit 1=0). */                         // | || [O.4.3] SRC_FLB ||
   OMNI_WIDTH_SRC_CONFIG = 1,      /**< Loaded from config/ or -D override (bit 0=1). */                              // | || [O.4.3] SRC_CFG ||
   OMNI_WIDTH_SRC_DATA = 2,        /**< Loaded from data/ or explicit caller card (bit 1=1). */                       // | || [O.4.3] SRC_DAT ||
@@ -527,7 +527,7 @@ OMNI_NODISCARD static inline bool omni_width_is_ptr_rung(uint16_t ptr_bytes) OMN
 /** @brief Map valid scalar word rung {16,32,64} to dual-rail trit lanes {8,16,32}, else 0. */                       // | || [B.1.2] DOC_TLN ||
 OMNI_NODISCARD static inline uint8_t omni_width_trit_lanes_for_bits(uint16_t bits) OMNI_NOEXCEPT {                   // | || [B.1.2] FN_TLN  ||
   const uint16_t div = (uint16_t)OMNI_WIDTH_TRIT_BITS;                                                               // | || [B.1.2] TLN_DIV ||
-  return OMNI_CATCH_OR(omni_width_is_word_rung(bits), (uint8_t)(bits / div), (uint8_t)0U);                         // ==| || [B.1.2] TLN_RET ||
+  return (uint8_t)OMNI_CATCH_OR(omni_width_is_word_rung(bits), (uint8_t)(bits / div), (uint8_t)0U);                // ==| || [B.1.2] TLN_RET ||
 }                                                                                                                    // | || [B.1.2] END_TLN ||
 /** @brief Return true iff bits sits on a 2:1 bit lane rung {4, 8, 16, 32, 64, 128}. */                              // | || [B.1.2] DOC_LNB ||
 OMNI_NODISCARD static inline bool omni_width_is_lane_bits(uint16_t bits) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_LNB  ||
@@ -542,13 +542,13 @@ OMNI_NODISCARD static inline bool omni_width_is_lane_trits(uint8_t trits) OMNI_N
 /** @brief Map 2:1 bit lane {4,8,16,32,64,128} to dual-rail trits {2,4,8,16,32,64}, else 0. */                       // | || [B.1.2] DOC_LTB ||
 OMNI_NODISCARD static inline uint8_t omni_width_lane_trits_for_bits(uint16_t bits) OMNI_NOEXCEPT {                   // | || [B.1.2] FN_LTB  ||
   const uint16_t div = (uint16_t)OMNI_WIDTH_TRIT_BITS;                                                               // | || [B.1.2] LTB_DIV ||
-  return OMNI_CATCH_OR(omni_width_is_lane_bits(bits), (uint8_t)(bits / div), (uint8_t)0U);                         // ==| || [B.1.2] LTB_RET ||
+  return (uint8_t)OMNI_CATCH_OR(omni_width_is_lane_bits(bits), (uint8_t)(bits / div), (uint8_t)0U);                // ==| || [B.1.2] LTB_RET ||
 }                                                                                                                    // | || [B.1.2] END_LTB ||
 /** @brief Map 2:1 trit lane {2,4,8,16,32,64} back to binary bits {4,8,16,32,64,128}, else 0. */                     // | || [B.1.2] DOC_BTL ||
 OMNI_NODISCARD static inline uint16_t omni_width_bits_for_lane_trits(uint8_t trits) OMNI_NOEXCEPT {                  // | || [B.1.2] FN_BTL  ||
   const uint16_t mul = (uint16_t)OMNI_WIDTH_TRIT_BITS;                                                               // | || [B.1.2] BTL_MUL ||
   const uint16_t bits = (uint16_t)((uint16_t)trits * mul);                                                           // | || [B.1.2] BTL_VAL ||
-  return OMNI_CATCH_OR(omni_width_is_lane_trits(trits), bits, (uint16_t)0U);                                       // ==| || [B.1.2] BTL_RET ||
+  return (uint16_t)OMNI_CATCH_OR(omni_width_is_lane_trits(trits), bits, (uint16_t)0U);                             // ==| || [B.1.2] BTL_RET ||
 }                                                                                                                    // | || [B.1.2] END_BTL ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Width Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]---------------+ || [B.2] RESOLVE   ||

@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -62,10 +62,20 @@ mod bedrock;                                                                    
 mod capabilities;                                                                                                    // | || [O.2] MOD_CAP   ||
 #[path = "bedrock/chassis.rs"]                                                                                       // | || [O.2] PTH_CHS   ||
 mod chassis;                                                                                                         // | || [O.2] MOD_CHS   ||
+#[path = "bedrock/embodiment.rs"]                                                                                    // | || [O.2] PTH_EMB   ||
+mod embodiment;                                                                                                      // | || [O.2] MOD_EMB   ||
+#[path = "bedrock/fs.rs"]                                                                                            // | || [O.2] PTH_FS    ||
+mod fs;                                                                                                              // | || [O.2] MOD_FS    ||
 #[path = "bedrock/integrity.rs"]                                                                                     // | || [O.2] PTH_INT   ||
 mod integrity;                                                                                                       // | || [O.2] MOD_INT   ||
+#[path = "bedrock/isa.rs"]                                                                                           // | || [O.2] PTH_ISA   ||
+mod isa;                                                                                                             // | || [O.2] MOD_ISA   ||
+#[path = "bedrock/quarantine.rs"]                                                                                    // | || [O.2] PTH_QRN   ||
+mod quarantine;                                                                                                      // | || [O.2] MOD_QRN   ||
 #[path = "bedrock/registers.rs"]                                                                                     // | || [O.2] PTH_REG   ||
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
+#[path = "bedrock/sabbath.rs"]                                                                                       // | || [O.2] PTH_SAB   ||
+mod sabbath;                                                                                                         // | || [O.2] MOD_SAB   ||
 #[path = "bedrock/scan.rs"]                                                                                          // | || [O.2] PTH_SCN   ||
 mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
 #[path = "bedrock/sentinels.rs"]                                                                                     // | || [O.2] PTH_SNT   ||
@@ -76,6 +86,8 @@ mod std_floor;                                                                  
 mod time;                                                                                                            // | || [O.2] MOD_TIM   ||
 #[path = "bedrock/trit.rs"]                                                                                          // | || [O.2] PTH_TRT   ||
 mod trit;                                                                                                            // | || [O.2] MOD_TRT   ||
+#[path = "bedrock/vault.rs"]                                                                                         // | || [O.2] PTH_VLT   ||
+mod vault;                                                                                                           // | || [O.2] MOD_VLT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Tier-4 System Runner Identity Constants | Z=0 BOUNDS ]-------------------------------------------------+ || [O.3] Z=0 BOX   ||
@@ -85,7 +97,7 @@ const SYS_TIER: u8 = 4;                                                         
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Header Inventory & Active Mask Exports | Z=0 SURFACE ]-------------------------------------------------+ || [O.4] Z=0 BOX   ||
 use omnicode_track0::{BEDROCK_ACTIVE_MASK_RUST, bedrock_mask_is_coherent};                                           // | || [O.4] USE_HB    ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 55] = [                                                                       // | || [O.4] HDR_ARR   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 81] = [                                                                       // | || [O.4] HDR_ARR   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.4] HDR_0A    ||
     "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.4] HDR_0B    ||
     "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.4] HDR_0C    ||
@@ -98,12 +110,19 @@ const EXPECTED_BEDROCK_HEADERS: [&str; 55] = [                                  
     "integrity/fnv.h", "integrity/crc.h", "integrity/seal.h", "integrity/integrity.h",                               // | || [O.4] HDR_2D    ||
     "time/ticks.h", "time/calendar.h", "time/pacer.h", "time/time.h",                                                // | || [O.4] HDR_2E    ||
     "std/arena.h", "std/ring_bitset.h", "std/algo_fmt.h", "std/std.h",                                               // | || [O.4] HDR_2F    ||
+    "vault/types.h", "vault/block.h", "vault/signet.h", "vault/covenant.h",                                          // | || [O.4] HDR_2G1   ||
+    "vault/scripture.h", "vault/tablet_wire.h", "vault/vault.h",                                                     // | || [O.4] HDR_2G2   ||
     "sentinels/codes.h", "sentinels/dispatch.h", "sentinels/table.h",                                                // | || [O.4] HDR_2A    ||
     "sentinels/sentinels.h",                                                                                         // | || [O.4] HDR_2     ||
     "registers/types.h", "registers/bank.h", "registers/table.h",                                                    // | || [O.4] HDR_3L    ||
     "registers/registers.h",                                                                                         // | || [O.4] HDR_3     ||
+    "isa/opcodes.h", "isa/syndrome.h", "isa/dar.h", "isa/frame.h", "isa/isa.h",                                      // | || [O.4] HDR_3B    ||
     "capabilities/types.h", "capabilities/envelope.h", "capabilities/bus.h",                                         // | || [O.4] HDR_4A1   ||
     "capabilities/probe.h", "capabilities/capabilities.h",                                                           // | || [O.4] HDR_4A2   ||
+    "fs/types.h", "fs/sector.h", "fs/ofd.h", "fs/zone.h", "fs/fs.h",                                                 // | || [O.4] HDR_4B    ||
+    "embodiment/sense_bridge.h", "embodiment/presence.h", "embodiment/embodiment.h",                                 // | || [O.4] HDR_4D    ||
+    "sabbath/lifecycle.h", "sabbath/quiesce.h", "sabbath/sabbath.h",                                                 // | || [O.4] HDR_4E    ||
+    "quarantine/catch_all.h", "quarantine/choice.h", "quarantine/quarantine.h",                                      // | || [O.4] HDR_4F    ||
     "readers/sentinels.h", "readers/registers.h", "readers/tablet.h", "readers/readers.h",                           // | || [O.4] HDR_5     ||
 ];                                                                                                                   // | || [O.4] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -156,9 +175,9 @@ const fn sys_tier_bounds_ok() -> bool {                                         
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: Compile-Time Tier-4 Identity & 55-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
+// || +---[ A.1: Compile-Time Tier-4 Identity & 72-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(SYS_TIER == 4);                                                                                // | || [A.1] PIN_T4    ||
-const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 55);                                                         // | || [A.1] PIN_HD55  ||
+const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 81);                                                         // | || [A.1] PIN_HD81  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Runner Self-Audit Probe | Z=0 AUDIT ]-----------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -193,11 +212,11 @@ fn test_sys_harness_sec2_never_fail_tier_bounds() {                             
     assert_ne!(SYS_TIER, 2);                                                                                         // | || [A.3] T2_NE2    ||
     assert_ne!(SYS_TIER, 3);                                                                                         // | || [A.3] T2_NE3    ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (Runner Identity, 55-Header List & 0x3F Active Mask Closure)                                // | || [A.3] SEC3      ||
+// Section 3: Invariants (Runner Identity, 72-Header List & 0x3F Active Mask Closure)                                // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_sys_harness_sec3_invariants_id() {                                                                           // | || [A.3] T3_FN     ||
     assert_eq!(SYS_HARNESS_ID, "omnicode.track0.tests.system");                                                      // | || [A.3] T3_ID     ||
-    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 55);                                                                  // | || [A.3] T3_HD55   ||
+    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 81);                                                                  // | || [A.3] T3_HD81   ||
     assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_M3F    ||
     assert!(sys_tier_bounds_ok());                                                                                   // | || [A.3] T3_BND    ||
 }                                                                                                                    // | || [A.3] T3_END    ||

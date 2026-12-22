@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-19                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -189,7 +189,7 @@ func writeMockMemInfo(t *testing.T, totalMiB, availMiB int) string {            
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Calipers, Readiness & Nominal Dry-Run) | Z=0 ALWAYS_PASS ]-----------+ || [A.1] VERIFY    ||
 // || | DOC: WHAT - Verifies bench calipers, `IsConcurrencyReady()`, nominal headroom math & `analyze t0` dry-run plan. | || [A.1] DOC_WHAT  ||
-// || | DOC: WHY  - Guarantees Stage 1 uses real `-c -o /dev/null` and Stage 2 sweeps `clang-tidy` across 12 suites.    | || [A.1] DOC_WHY   ||
+// || | DOC: WHY  - Guarantees Stage 1 uses real `-c -o /dev/null` and Stage 2 sweeps `clang-tidy` across 15 suites.    | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Checks `ComputeLadderJobs`, `status` Headroom output & `--dry-run analyze t0` via `captureExecute`. | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Calipers & Section 1 Always-Pass Verification ]---------------------------------------------------- | || [A.1.1] SEC1    ||
 func verifyConcBenchCalipers() bool {                                                                                // | || [A.1.1] FN_CAL  ||
@@ -222,8 +222,8 @@ func TestConcSec1AlwaysPassNominalAndDryRun(t *testing.T) {                     
         !strings.Contains(anPlan.Stdout, "-fanalyzer") ||                                                            // | || [A.1.1] CHK_AP2 ||
         !strings.Contains(anPlan.Stdout, "-c -o "+os.DevNull) ||                                                     // | || [A.1.1] CHK_AP3 ||
         !strings.Contains(anPlan.Stdout, "clang-tidy") ||                                                            // | || [A.1.1] CHK_AP4 ||
-        !strings.Contains(anPlan.Stdout, "stage1_gcc=10/10") ||                                                      // | || [A.1.1] CHK_AP5 ||
-        !strings.Contains(anPlan.Stdout, "stage2_tidy=12/12") {                                                      // | || [A.1.1] CHK_AP6 ||
+        !strings.Contains(anPlan.Stdout, "stage1_gcc=16/16") ||                                                      // | || [A.1.1] CHK_AP5 ||
+        !strings.Contains(anPlan.Stdout, "stage2_tidy=18/18") {                                                      // | || [A.1.1] CHK_AP6 ||
         t.Fatalf("dry-run analyze t0 bad: code=%d out=%s err=%s",                                                    // | || [A.1.1] FAT_AP  ||
             anPlan.Code, anPlan.Stdout, anPlan.Stderr)                                                               // | || [A.1.1] FAT_AP2 ||
     }                                                                                                                // | || [A.1.1] END_AP  ||
@@ -231,6 +231,12 @@ func TestConcSec1AlwaysPassNominalAndDryRun(t *testing.T) {                     
     if ntPlan.Code != runner.ExitProceed || !strings.Contains(ntPlan.Stdout, "0:AWAIT skipped") {                    // | || [A.1.1] CHK_NT  ||
         t.Fatalf("dry-run --no-tools analyze t0 bad: %s %s", ntPlan.Stdout, ntPlan.Stderr)                           // | || [A.1.1] FAT_NT  ||
     }                                                                                                                // | || [A.1.1] END_NT  ||
+    fsPlan := captureExecute("--dry-run", "-L", "fs", "analyze", "t0")                                               // | || [A.1.1] RUN_FS  ||
+    if fsPlan.Code != runner.ExitProceed || !strings.Contains(fsPlan.Stdout, "c_fs_test.c") ||                       // | || [A.1.1] CHK_FS1 ||
+        !strings.Contains(fsPlan.Stdout, "stage1_gcc=1/1") ||                                                        // | || [A.1.1] CHK_FS2 ||
+        !strings.Contains(fsPlan.Stdout, "stage2_tidy=1/1") {                                                        // | || [A.1.1] CHK_FS3 ||
+        t.Fatalf("dry-run -L fs analyze t0 bad: %s %s", fsPlan.Stdout, fsPlan.Stderr)                                // | || [A.1.1] FAT_FS  ||
+    }                                                                                                                // | || [A.1.1] END_FS  ||
 }                                                                                                                    // | || [A.1.1] END_T1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Invalid `-j` Flags & Unsupported Target Guards) | Z=0 NEVER_FAIL ]--+ || [A.2] VALIDATE  ||
@@ -374,7 +380,7 @@ func TestConcSec4EmergencePoolRaceOrderAndBaton(t *testing.T) {                 
     }                                                                                                                // | || [A.4.1] END_FCL ||
 }                                                                                                                    // | || [A.4.1] END_T4  ||
 // || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------ | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 -> target=analyze_dry_run | fix=verify cmdAnalyze emits -c -o /dev/null & 10/12 stage counts | || [A.4.2] DAR_1   ||
+// || | DAR_MAP 1: sec=A.1 -> target=analyze_dry_run | fix=verify cmdAnalyze emits -c -o /dev/null & 12/14 stage counts | || [A.4.2] DAR_1   ||
 // || | DAR_MAP 2: sec=A.2 -> target=jobs_flag_guard | fix=keep parsePositiveJobs rejecting <=0 and non-integers (2)    | || [A.4.2] DAR_2   ||
 // || | DAR_MAP 3: sec=A.3 -> target=reserve_clamp | fix=keep ProbeHostHeadroomFrom clamping overrides above 3072 MiB   | || [A.4.2] DAR_3   ||
 // || | DAR_MAP 4: sec=A.4 -> target=bounded_pool | fix=keep RunBoundedPool atomic work index & fail-closed stop        | || [A.4.2] DAR_4   ||

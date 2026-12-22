@@ -306,7 +306,7 @@ enum omnicode_pacer_axioms {                                                    
 // || | ---[ O.4.3: Twin-Rail Enums, 64B State POD, 16B Cfg POD, 20B Flight Card & Provenance Helpers ]---------------  | || [O.4.3] PODS    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_pacer_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_pacer_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_PACER_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                                    // | || [O.4.3] SRC_FLB ||
   OMNI_PACER_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                                // | || [O.4.3] SRC_CFG ||
   OMNI_PACER_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                     // | || [O.4.3] SRC_DAT ||

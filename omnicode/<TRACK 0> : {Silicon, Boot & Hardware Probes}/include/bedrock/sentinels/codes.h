@@ -340,7 +340,7 @@ typedef enum omnicode_sentinel_code {                                           
 // || | ---[ O.4.3: Codes Provenance, Twin-Rail Enums & 8B/20B POD Ontology (!__ASSEMBLER__) ]------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=DATA, 11=CONFIG_DATA). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_codes_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_codes_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_CODES_SRC_FALLBACK = 0,   /**< Pure Block 2 O.4.2 codes fallback defaults (0:AWAIT). */                       // | || [O.4.3] SRC_FLB ||
   OMNI_CODES_SRC_CONFIG = 1,     /**< Config bit: O.4.1 generated header or -D override. */                          // | || [O.4.3] SRC_CFG ||
   OMNI_CODES_SRC_DATA = 2,       /**< Data bit: explicit caller Leaf 0 policy card (+1/0). */                        // | || [O.4.3] SRC_DAT ||

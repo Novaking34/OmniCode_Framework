@@ -1,3 +1,8 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/toolchain_rust_port_phases_2_to_4.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/completed/toolchain_rust_foundation_phases_1_to_1_5.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/completed/track7_adoc_and_md_validator_alignment_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/architectural_vision_plan.template.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/phased_migration_roadmap.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/spike_and_feasibility_plan.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/track_or_subsystem_sprint_plan.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plans_charter.md
@@ -38,8 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/05_stage5_five_block_standards.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/06_stage6_post_eval_and_verification.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/07_final_template_sweep_and_standard_parity.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_google_ai_ultra_and_colab_leverage_note.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_turn_operations_syntax_seed_note.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-01_omnicode_docs_pull_posture_and_handoff.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-03_scene_abc_compiled.tape
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-04_doc_pull_gap_survey_and_library_map.md

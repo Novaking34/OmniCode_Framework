@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -53,8 +53,9 @@
 /*! Shared helpers across Track 0 Tier-1..Tier-4 verification suites. */                                             // | || [O.1] DOC_M1    ||
 #![allow(dead_code)]                                                                                                 // | || [O.1] ALLOW_DC  ||
 use core::fmt::Write as _;                                                                                           // | || [O.1] USE_FMT   ||
+use std::collections::BTreeSet;                                                                                      // | || [O.1] USE_BSET  ||
 use std::fs;                                                                                                         // | || [O.1] USE_FS    ||
-use std::path::PathBuf;                                                                                              // | || [O.1] USE_PB    ||
+use std::path::{Path, PathBuf};                                                                                      // | || [O.1] USE_PB    ||
 use std::process::{self, Command};                                                                                   // | || [O.1] USE_PROC  ||
 use std::sync::atomic::{AtomicUsize, Ordering};                                                                      // | || [O.1] USE_ATOM  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -66,8 +67,13 @@ use omnicode_track0::scan::validate_ascii;                                      
 // || +---[ O.3: Canonical Four Data Schema Pairs, Six Omni Envelopes & Probe Counter | Z=0 BOUNDS ]--------------------+ || [O.3] Z=0 BOX   ||
 /** Monotonic sequence suffix preventing temporary C binary collisions. */                                           // | || [O.3] DOC_SEQ   ||
 static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
-/** All twenty-six Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                            // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 26] = [                                                           // | || [O.3] PAIRS_1   ||
+/** Default freshness reuse ceiling for out-of-source Track 0 C-probe batons. */                                     // | || [O.3] DOC_BMX   ||
+const C_PROBE_BATON_MAX_REUSES: u32 = 12;                                                                            // | || [O.3] STAT_BMX  ||
+const FNV64_OFF_A: u64 = 0xcbf2_9ce4_8422_2325;                                                                      // | || [O.3] FNV_OA    ||
+const FNV64_OFF_B: u64 = 0x8422_2325_cbf2_9ce4;                                                                      // | || [O.3] FNV_OB    ||
+const FNV64_PRIME: u64 = 0x0000_0100_0000_01b3;                                                                      // | || [O.3] FNV_PR    ||
+/** All thirty-eight Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                          // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 38] = [                                                           // | || [O.3] PAIRS_1   ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
@@ -78,10 +84,22 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 26] = [                      
     ("data/abi/integrity/integrity.toml", "data/abi/integrity/integrity.tablet"),                                    // | || [O.3] PAIRS_3FB ||
     ("data/abi/time/time.toml", "data/abi/time/time.tablet"),                                                        // | || [O.3] PAIRS_3FC ||
     ("data/abi/std/std.toml", "data/abi/std/std.tablet"),                                                            // | || [O.3] PAIRS_3FD ||
+    ("data/abi/vault/vault.toml", "data/abi/vault/vault.tablet"),                                                    // | || [O.3] PAIRS_3FE ||
+    ("data/abi/isa/isa.toml", "data/abi/isa/isa.tablet"),                                                            // | || [O.3] PAIRS_3FF ||
     (                                                                                                                // | || [O.3] PAIRS_3G1 ||
         "data/abi/capabilities/capabilities.toml",                                                                   // | || [O.3] PAIRS_3G2 ||
         "data/abi/capabilities/capabilities.tablet",                                                                 // | || [O.3] PAIRS_3G3 ||
     ),                                                                                                               // | || [O.3] PAIRS_3G4 ||
+    ("data/abi/fs/fs.toml", "data/abi/fs/fs.tablet"),                                                                // | || [O.3] PAIRS_3G5 ||
+    (                                                                                                                // | || [O.3] PAIRS_3E1 ||
+        "data/abi/embodiment/embodiment.toml",                                                                       // | || [O.3] PAIRS_3E2 ||
+        "data/abi/embodiment/embodiment.tablet",                                                                     // | || [O.3] PAIRS_3E3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_3E4 ||
+    ("data/abi/sabbath/sabbath.toml", "data/abi/sabbath/sabbath.tablet"),                                            // | || [O.3] PAIRS_3SB ||
+    (                                                                                                                // | || [O.3] PAIRS_3Q1 ||
+        "data/abi/quarantine/quarantine.toml",                                                                       // | || [O.3] PAIRS_3Q2 ||
+        "data/abi/quarantine/quarantine.tablet",                                                                     // | || [O.3] PAIRS_3Q3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_3Q4 ||
     ("data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet"),                                    // | || [O.3] PAIRS_3H  ||
     (                                                                                                                // | || [O.3] PAIRS_4A  ||
         "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                      // | || [O.3] PAIRS_4B  ||
@@ -109,14 +127,26 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 26] = [                      
     ),                                                                                                               // | || [O.3] PAIRS_7E4 ||
     ("data/abi/error_codes/time.toml", "data/abi/error_codes/time.tablet"),                                          // | || [O.3] PAIRS_7E5 ||
     ("data/abi/error_codes/std.toml", "data/abi/error_codes/std.tablet"),                                            // | || [O.3] PAIRS_7E6 ||
+    ("data/abi/error_codes/vault.toml", "data/abi/error_codes/vault.tablet"),                                        // | || [O.3] PAIRS_7E7 ||
     (                                                                                                                // | || [O.3] PAIRS_7F1 ||
         "data/abi/error_codes/registers.toml",                                                                       // | || [O.3] PAIRS_7F2 ||
         "data/abi/error_codes/registers.tablet",                                                                     // | || [O.3] PAIRS_7F3 ||
     ),                                                                                                               // | || [O.3] PAIRS_7F4 ||
+    ("data/abi/error_codes/isa.toml", "data/abi/error_codes/isa.tablet"),                                            // | || [O.3] PAIRS_7F5 ||
     (                                                                                                                // | || [O.3] PAIRS_7G1 ||
         "data/abi/error_codes/capabilities.toml",                                                                    // | || [O.3] PAIRS_7G2 ||
         "data/abi/error_codes/capabilities.tablet",                                                                  // | || [O.3] PAIRS_7G3 ||
     ),                                                                                                               // | || [O.3] PAIRS_7G4 ||
+    ("data/abi/error_codes/fs.toml", "data/abi/error_codes/fs.tablet"),                                              // | || [O.3] PAIRS_7G5 ||
+    (                                                                                                                // | || [O.3] PAIRS_7E8 ||
+        "data/abi/error_codes/embodiment.toml",                                                                      // | || [O.3] PAIRS_7E9 ||
+        "data/abi/error_codes/embodiment.tablet",                                                                    // | || [O.3] PAIRS_7EA ||
+    ),                                                                                                               // | || [O.3] PAIRS_7EB ||
+    ("data/abi/error_codes/sabbath.toml", "data/abi/error_codes/sabbath.tablet"),                                    // | || [O.3] PAIRS_7SB ||
+    (                                                                                                                // | || [O.3] PAIRS_7Q1 ||
+        "data/abi/error_codes/quarantine.toml",                                                                      // | || [O.3] PAIRS_7Q2 ||
+        "data/abi/error_codes/quarantine.tablet",                                                                    // | || [O.3] PAIRS_7Q3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_7Q4 ||
     ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet"),                                    // | || [O.3] PAIRS_7H  ||
 ];                                                                                                                   // | || [O.3] PAIRS_END ||
 /** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
@@ -256,11 +286,233 @@ pub fn resolve_playtest_bin() -> Option<PathBuf> {                              
     }                                                                                                                // | || [B.3] RPT_LPE   ||
     None                                                                                                             // | || [B.3] RPT_NONE  ||
 }                                                                                                                    // | || [B.3] FN_RPTE   ||
+fn fnv1a_pair_feed(h1: &mut u64, h2: &mut u64, b: u8) {                                                              // | || [B.3] FN_FNVF   ||
+    *h1 ^= u64::from(b);                                                                                             // | || [B.3] FNV_X1    ||
+    *h1 = h1.wrapping_mul(FNV64_PRIME);                                                                              // | || [B.3] FNV_M1    ||
+    *h2 ^= u64::from(b.wrapping_add(0x5a));                                                                          // | || [B.3] FNV_X2    ||
+    *h2 = h2.wrapping_mul(FNV64_PRIME);                                                                              // | || [B.3] FNV_M2    ||
+}                                                                                                                    // | || [B.3] END_FNVF  ||
+fn fnv1a_pair_bytes(h1: &mut u64, h2: &mut u64, raw: &[u8]) {                                                        // | || [B.3] FN_FNVB   ||
+    for &b in raw {                                                                                                  // | || [B.3] LP_FB     ||
+        fnv1a_pair_feed(h1, h2, b);                                                                                  // | || [B.3] FD_FB     ||
+    }                                                                                                                // | || [B.3] END_FB    ||
+}                                                                                                                    // | || [B.3] END_FNVB  ||
+fn feed_c_semantic_hash(raw: &[u8], h1: &mut u64, h2: &mut u64) {                                                    // | || [B.3] FN_FSH    ||
+    let n = raw.len();                                                                                               // | || [B.3] SH_N      ||
+    let mut line_has_tok = false;                                                                                    // | || [B.3] SH_TOK    ||
+    let mut pend_sp = false;                                                                                         // | || [B.3] SH_SP     ||
+    let mut i = 0usize;                                                                                              // | || [B.3] SH_I      ||
+    while i < n {                                                                                                    // | || [B.3] SH_LP     ||
+        let c = raw[i];                                                                                              // | || [B.3] SH_C      ||
+        if c == b'\r' {                                                                                              // | || [B.3] SH_CR     ||
+            i += 1;                                                                                                  // | || [B.3] SH_CRI    ||
+            continue;                                                                                                // | || [B.3] SH_CRC    ||
+        }                                                                                                            // | || [B.3] SH_CRE    ||
+        if c == b'\n' {                                                                                              // | || [B.3] SH_LF     ||
+            pend_sp = false;                                                                                         // | || [B.3] SH_LFS    ||
+            if line_has_tok {                                                                                        // | || [B.3] SH_HLN    ||
+                fnv1a_pair_feed(h1, h2, b'\n');                                                                      // | || [B.3] SH_WRN    ||
+                line_has_tok = false;                                                                                // | || [B.3] SH_CLR    ||
+            }                                                                                                        // | || [B.3] SH_HLE    ||
+            i += 1;                                                                                                  // | || [B.3] SH_LFI    ||
+            continue;                                                                                                // | || [B.3] SH_LFC    ||
+        }                                                                                                            // | || [B.3] SH_LFE    ||
+        if c == b' ' || c == b'\t' {                                                                                 // | || [B.3] SH_WS     ||
+            pend_sp = true;                                                                                          // | || [B.3] SH_WSS    ||
+            i += 1;                                                                                                  // | || [B.3] SH_WSI    ||
+            continue;                                                                                                // | || [B.3] SH_WSC    ||
+        }                                                                                                            // | || [B.3] SH_WSE    ||
+        if c == b'/' && i + 1 < n && raw[i + 1] == b'/' {                                                            // | || [B.3] SH_LC     ||
+            i += 2;                                                                                                  // | || [B.3] SH_LC2    ||
+            while i < n && raw[i] != b'\n' { i += 1; }                                                               // | || [B.3] SH_LCL    ||
+            continue;                                                                                                // | || [B.3] SH_LCC    ||
+        }                                                                                                            // | || [B.3] SH_LCE    ||
+        if c == b'/' && i + 1 < n && raw[i + 1] == b'*' {                                                            // | || [B.3] SH_BC     ||
+            i += 2;                                                                                                  // | || [B.3] SH_BC2    ||
+            while i + 1 < n && !(raw[i] == b'*' && raw[i + 1] == b'/') {                                             // | || [B.3] SH_BCL    ||
+                if raw[i] == b'\n' && line_has_tok {                                                                 // | || [B.3] SH_BNL    ||
+                    fnv1a_pair_feed(h1, h2, b'\n');                                                                  // | || [B.3] SH_BWR    ||
+                    line_has_tok = false;                                                                            // | || [B.3] SH_BCL2   ||
+                }                                                                                                    // | || [B.3] SH_BNE    ||
+                i += 1;                                                                                              // | || [B.3] SH_BCI    ||
+            }                                                                                                        // | || [B.3] SH_BLE    ||
+            i = if i + 1 < n { i + 2 } else { n };                                                                   // | || [B.3] SH_BCE    ||
+            pend_sp = true;                                                                                          // | || [B.3] SH_BSP    ||
+            continue;                                                                                                // | || [B.3] SH_BCC    ||
+        }                                                                                                            // | || [B.3] SH_BEND   ||
+        if pend_sp && line_has_tok { fnv1a_pair_feed(h1, h2, b' '); }                                                // | || [B.3] SH_ESP    ||
+        pend_sp = false;                                                                                             // | || [B.3] SH_CSP    ||
+        line_has_tok = true;                                                                                         // | || [B.3] SH_STOK   ||
+        if c == b'"' || c == b'\'' {                                                                                 // | || [B.3] SH_QT     ||
+            let q = c;                                                                                               // | || [B.3] SH_Q      ||
+            fnv1a_pair_feed(h1, h2, q);                                                                              // | || [B.3] SH_WQ     ||
+            i += 1;                                                                                                  // | || [B.3] SH_QI     ||
+            while i < n {                                                                                            // | || [B.3] SH_QLP    ||
+                let ch = raw[i];                                                                                     // | || [B.3] SH_QCH    ||
+                fnv1a_pair_feed(h1, h2, ch);                                                                         // | || [B.3] SH_QWC    ||
+                i += 1;                                                                                              // | || [B.3] SH_QCI    ||
+                if ch == b'\\' && i < n { fnv1a_pair_feed(h1, h2, raw[i]); i += 1; continue; }                       // | || [B.3] SH_QES    ||
+                if ch == q || ch == b'\n' { break; }                                                                 // | || [B.3] SH_QBR    ||
+            }                                                                                                        // | || [B.3] SH_QLE    ||
+            continue;                                                                                                // | || [B.3] SH_QCT    ||
+        }                                                                                                            // | || [B.3] SH_QTE    ||
+        fnv1a_pair_feed(h1, h2, c);                                                                                  // | || [B.3] SH_ACT    ||
+        i += 1;                                                                                                      // | || [B.3] SH_ACI    ||
+    }                                                                                                                // | || [B.3] SH_LPE    ||
+    if line_has_tok { fnv1a_pair_feed(h1, h2, b'\n'); }                                                              // | || [B.3] SH_FW     ||
+}                                                                                                                    // | || [B.3] END_FSH   ||
+fn scan_bedrock_includes(                                                                                            // | || [B.3] FN_SBI    ||
+    raw: &[u8], inc_dir: &Path, visited: &BTreeSet<PathBuf>, queue: &mut BTreeSet<PathBuf>,                          // | || [B.3] SBI_ARG   ||
+) {                                                                                                                  // | || [B.3] SBI_BEG   ||
+    let mut in_blk = false;                                                                                          // | || [B.3] SBI_BLK   ||
+    for ln in raw.split(|&b| b == b'\n') {                                                                           // | || [B.3] SBI_LP    ||
+        let mut p = 0usize;                                                                                          // | || [B.3] SBI_P     ||
+        let m = ln.len();                                                                                            // | || [B.3] SBI_M     ||
+        if in_blk {                                                                                                  // | || [B.3] SBI_IB    ||
+            while p + 1 < m && !(ln[p] == b'*' && ln[p + 1] == b'/') { p += 1; }                                     // | || [B.3] SBI_IBL   ||
+            if p + 1 < m { in_blk = false; p += 2; } else { continue; }                                              // | || [B.3] SBI_IBE   ||
+        }                                                                                                            // | || [B.3] SBI_IB2   ||
+        while p < m && (ln[p] == b' ' || ln[p] == b'\t' || ln[p] == b'\r') { p += 1; }                               // | || [B.3] SBI_WS1   ||
+        if p + 1 < m && ln[p] == b'/' && ln[p + 1] == b'*' { in_blk = true; continue; }                              // | || [B.3] SBI_BC    ||
+        if p >= m || ln[p] != b'#' { continue; }                                                                     // | || [B.3] SBI_HSH   ||
+        let rest = core::str::from_utf8(&ln[p + 1..]).unwrap_or("");                                                 // | || [B.3] SBI_RST   ||
+        let Some(after_inc) = rest.trim().strip_prefix("include") else { continue };                                 // | || [B.3] SBI_INC   ||
+        let Some(after_qt) = after_inc.trim().strip_prefix('"') else { continue };                                   // | || [B.3] SBI_QT    ||
+        let Some(end) = after_qt.find('"') else { continue };                                                        // | || [B.3] SBI_END   ||
+        let rel = after_qt[..end].trim();                                                                            // | || [B.3] SBI_REL   ||
+        if rel.starts_with("bedrock/") {                                                                             // | || [B.3] SBI_BR    ||
+            let dep = inc_dir.join(rel);                                                                             // | || [B.3] SBI_DEP   ||
+            if dep.is_file() && !visited.contains(&dep) { queue.insert(dep); }                                       // | || [B.3] SBI_INS   ||
+        }                                                                                                            // | || [B.3] SBI_BRE   ||
+    }                                                                                                                // | || [B.3] SBI_LPE   ||
+}                                                                                                                    // | || [B.3] END_SBI   ||
+fn collect_c_closure_files(src: &Path, inc_dir: &Path) -> BTreeSet<PathBuf> {                                        // | || [B.3] FN_CLS    ||
+    let mut visited = BTreeSet::new();                                                                               // | || [B.3] CL_VIS    ||
+    let mut queue = BTreeSet::new();                                                                                 // | || [B.3] CL_QUE    ||
+    queue.insert(src.to_path_buf());                                                                                 // | || [B.3] CL_SEED   ||
+    while let Some(cur) = queue.pop_first() {                                                                        // | || [B.3] CL_LP     ||
+        if !visited.insert(cur.clone()) { continue; }                                                                // | || [B.3] CL_INS    ||
+        let Ok(raw) = fs::read(&cur) else { continue };                                                              // | || [B.3] CL_RD     ||
+        scan_bedrock_includes(&raw, inc_dir, &visited, &mut queue);                                                  // | || [B.3] CL_SCN    ||
+    }                                                                                                                // | || [B.3] CL_LPE    ||
+    visited                                                                                                          // | || [B.3] CL_RET    ||
+}                                                                                                                    // | || [B.3] END_CLS   ||
+fn fold_dir_data_raw(dir: &Path, h1: &mut u64, h2: &mut u64) {                                                       // | || [B.3] FN_FDR    ||
+    if !dir.is_dir() { return; }                                                                                     // | || [B.3] FD_DIR    ||
+    let mut files = BTreeSet::new();                                                                                 // | || [B.3] FD_SET    ||
+    let mut stack = BTreeSet::new();                                                                                 // | || [B.3] FD_STK    ||
+    stack.insert(dir.to_path_buf());                                                                                 // | || [B.3] FD_SEED   ||
+    while let Some(d) = stack.pop_first() {                                                                          // | || [B.3] FD_LP     ||
+        let Ok(rd) = fs::read_dir(&d) else { continue };                                                             // | || [B.3] FD_RD     ||
+        for ent in rd.flatten() {                                                                                    // | || [B.3] FD_ENT    ||
+            let p = ent.path();                                                                                      // | || [B.3] FD_P      ||
+            if p.is_dir() {                                                                                          // | || [B.3] FD_IS_D   ||
+                stack.insert(p);                                                                                     // | || [B.3] FD_PSH    ||
+            } else if let Some(ext) = p.extension().and_then(|e| e.to_str())                                         // | || [B.3] FD_EXT    ||
+                && matches!(ext, "toml" | "tablet" | "slate")                                                        // | || [B.3] FD_MTC    ||
+            {                                                                                                        // | || [B.3] FD_OK     ||
+                files.insert(p);                                                                                     // | || [B.3] FD_INS    ||
+            }                                                                                                        // | || [B.3] FD_EE     ||
+        }                                                                                                            // | || [B.3] FD_ENE    ||
+    }                                                                                                                // | || [B.3] FD_LPE    ||
+    for p in files {                                                                                                 // | || [B.3] FD_HLP    ||
+        if let Ok(raw) = fs::read(&p) {                                                                              // | || [B.3] FD_HRD    ||
+            fnv1a_pair_bytes(h1, h2, p.to_string_lossy().as_bytes());                                                // | || [B.3] FD_HP     ||
+            fnv1a_pair_feed(h1, h2, 0);                                                                              // | || [B.3] FD_HZ     ||
+            fnv1a_pair_bytes(h1, h2, &raw);                                                                          // | || [B.3] FD_HB     ||
+        }                                                                                                            // | || [B.3] FD_HE     ||
+    }                                                                                                                // | || [B.3] FD_HLPE   ||
+}                                                                                                                    // | || [B.3] END_FDR   ||
+fn resolve_probe_max_reuses() -> u32 {                                                                               // | || [B.3] FN_PMR    ||
+    std::env::var("OMNI_BATON_MAX_REUSES")                                                                           // | || [B.3] PMR_ENV   ||
+        .ok()                                                                                                        // | || [B.3] PMR_OK    ||
+        .and_then(|s| s.trim().parse::<u32>().ok())                                                                  // | || [B.3] PMR_PRS   ||
+        .filter(|&v| (1..=64).contains(&v))                                                                          // | || [B.3] PMR_FLT   ||
+        .unwrap_or(C_PROBE_BATON_MAX_REUSES)                                                                         // | || [B.3] PMR_DEF   ||
+}                                                                                                                    // | || [B.3] END_PMR   ||
+fn c_probe_baton_path(                                                                                               // | || [B.3] FN_CBP    ||
+    src_rel: &str, compiler: &str, std_flag: &str, run_args: &[&str],                                                // | || [B.3] CBP_ARGS  ||
+) -> Option<PathBuf> {                                                                                               // | || [B.3] CBP_RET   ||
+    if std::env::var("OMNI_FORCE_PROBES").ok().as_deref() == Some("1") { return None; }                              // | || [B.3] CBP_FRC   ||
+    let parity_dir: Option<&Path> = if run_args.is_empty() {                                                         // | || [B.3] CBP_RA0   ||
+        None                                                                                                         // | || [B.3] CBP_RN    ||
+    } else if run_args.len() == 1                                                                                    // | || [B.3] CBP_RA1   ||
+        && src_rel.contains("c_dual_reader_parity.c")                                                                // | || [B.3] CBP_PAR   ||
+        && Path::new(run_args[0]).is_dir()                                                                           // | || [B.3] CBP_DIR   ||
+    {                                                                                                                // | || [B.3] CBP_OK    ||
+        Some(Path::new(run_args[0]))                                                                                 // | || [B.3] CBP_SOME  ||
+    } else {                                                                                                         // | || [B.3] CBP_BYP   ||
+        return None;                                                                                                 // | || [B.3] CBP_NO    ||
+    };                                                                                                               // | || [B.3] CBP_RAE   ||
+    let omnicode_root = track0_root().parent()?.to_path_buf();                                                       // | || [B.3] CBP_RT    ||
+    let src = track0_root().join(src_rel);                                                                           // | || [B.3] CBP_SRC   ||
+    let inc = track0_include_dir();                                                                                  // | || [B.3] CBP_INC   ||
+    let mut h1 = FNV64_OFF_A;                                                                                        // | || [B.3] CBP_H1    ||
+    let mut h2 = FNV64_OFF_B;                                                                                        // | || [B.3] CBP_H2    ||
+    for tok in ["c_probe_baton_v1", src_rel, compiler, std_flag] {                                                   // | || [B.3] CBP_TOK   ||
+        fnv1a_pair_bytes(&mut h1, &mut h2, tok.as_bytes());                                                          // | || [B.3] CBP_FT    ||
+        fnv1a_pair_feed(&mut h1, &mut h2, 0xff);                                                                     // | || [B.3] CBP_FS    ||
+    }                                                                                                                // | || [B.3] CBP_TKE   ||
+    for arg in run_args {                                                                                            // | || [B.3] CBP_ALP   ||
+        fnv1a_pair_bytes(&mut h1, &mut h2, arg.as_bytes());                                                          // | || [B.3] CBP_AF    ||
+        fnv1a_pair_feed(&mut h1, &mut h2, 0xfe);                                                                     // | || [B.3] CBP_AS    ||
+    }                                                                                                                // | || [B.3] CBP_ALE   ||
+    for p in collect_c_closure_files(&src, &inc) {                                                                   // | || [B.3] CBP_CLP   ||
+        let raw = fs::read(&p).ok()?;                                                                                // | || [B.3] CBP_CRD   ||
+        fnv1a_pair_bytes(&mut h1, &mut h2, p.to_string_lossy().as_bytes());                                          // | || [B.3] CBP_CP    ||
+        fnv1a_pair_feed(&mut h1, &mut h2, 0);                                                                        // | || [B.3] CBP_CZ    ||
+        feed_c_semantic_hash(&raw, &mut h1, &mut h2);                                                                // | || [B.3] CBP_CS    ||
+    }                                                                                                                // | || [B.3] CBP_CLE   ||
+    if let Some(base) = parity_dir {                                                                                 // | || [B.3] CBP_PD    ||
+        fold_dir_data_raw(&base.join("data"), &mut h1, &mut h2);                                                     // | || [B.3] CBP_PDD   ||
+        fold_dir_data_raw(&base.join("config"), &mut h1, &mut h2);                                                   // | || [B.3] CBP_PDC   ||
+    }                                                                                                                // | || [B.3] CBP_PDE   ||
+    let mut fname = "".to_owned();                                                                                   // | || [B.3] CBP_FN    ||
+    let _ = write!(fname, "{h1:016x}{h2:016x}.baton");                                                               // | || [B.3] CBP_FW    ||
+    Some(omnicode_root.join("target").join("test_batons").join("c_probes").join(fname))                              // | || [B.3] CBP_OUT   ||
+}                                                                                                                    // | || [B.3] END_CBP   ||
+fn write_c_probe_baton(path: &Path, reuses: u32, out: &str, err: &str) {                                             // | || [B.3] FN_WPB    ||
+    let Some(parent) = path.parent() else { return };                                                                // | || [B.3] WPB_PAR   ||
+    if fs::create_dir_all(parent).is_err() { return; }                                                               // | || [B.3] WPB_MK    ||
+    let mut buf = "".to_owned();                                                                                     // | || [B.3] WPB_BUF   ||
+    let _ = writeln!(buf, "BATON_V1 {reuses} 0 {} {}", out.len(), err.len());                                        // | || [B.3] WPB_WRH   ||
+    buf.push_str(out);                                                                                               // | || [B.3] WPB_BO    ||
+    buf.push_str(err);                                                                                               // | || [B.3] WPB_BE    ||
+    let seq = PROBE_SEQ.fetch_add(1, Ordering::Relaxed);                                                             // | || [B.3] WPB_SEQ   ||
+    let mut tmp_name = "tmp_".to_owned();                                                                            // | || [B.3] WPB_TN    ||
+    let _ = write!(tmp_name, "{}_{seq}.baton", process::id());                                                       // | || [B.3] WPB_TW    ||
+    let tmp = parent.join(tmp_name);                                                                                 // | || [B.3] WPB_TMP   ||
+    if fs::write(&tmp, buf.as_bytes()).is_ok() { let _ = fs::rename(&tmp, path); }                                   // | || [B.3] WPB_REN   ||
+}                                                                                                                    // | || [B.3] END_WPB   ||
+fn try_read_c_probe_baton(path: &Path) -> Option<(i32, String, String)> {                                            // | || [B.3] FN_RPB    ||
+    let raw = fs::read(path).ok()?;                                                                                  // | || [B.3] RPB_RD    ||
+    let nl = raw.iter().position(|&b| b == b'\n')?;                                                                  // | || [B.3] RPB_NL    ||
+    let hdr = core::str::from_utf8(&raw[..nl]).ok()?;                                                                // | || [B.3] RPB_HDR   ||
+    let mut parts = hdr.split_ascii_whitespace();                                                                    // | || [B.3] RPB_SPL   ||
+    if parts.next()? != "BATON_V1" { return None; }                                                                  // | || [B.3] RPB_MAG   ||
+    let reuses: u32 = parts.next()?.parse().ok()?;                                                                   // | || [B.3] RPB_REU   ||
+    let code: i32 = parts.next()?.parse().ok()?;                                                                     // | || [B.3] RPB_COD   ||
+    let out_len: usize = parts.next()?.parse().ok()?;                                                                // | || [B.3] RPB_OL    ||
+    let err_len: usize = parts.next()?.parse().ok()?;                                                                // | || [B.3] RPB_EL    ||
+    if code != 0 || reuses >= resolve_probe_max_reuses() { return None; }                                            // | || [B.3] RPB_LIM   ||
+    let body = &raw[nl + 1..];                                                                                       // | || [B.3] RPB_BDY   ||
+    if body.len() != out_len.checked_add(err_len)? { return None; }                                                  // | || [B.3] RPB_LEN   ||
+    let out = bytes_to_utf8_string(&body[..out_len]);                                                                // | || [B.3] RPB_OUT   ||
+    let err = bytes_to_utf8_string(&body[out_len..]);                                                                // | || [B.3] RPB_ERR   ||
+    write_c_probe_baton(path, reuses.saturating_add(1), &out, &err);                                                 // | || [B.3] RPB_TCH   ||
+    Some((0, out, err))                                                                                              // | || [B.3] RPB_RET   ||
+}                                                                                                                    // | || [B.3] END_RPB   ||
 /** Compiles and executes a freestanding C/C++ test source relative to Track 0 root. */                              // | || [B.3] DOC_CSRC1 ||
 /** Passes `-Wall -Wextra -Wpedantic -Werror -I <track0_include_dir>`, cleans exe, returns tuple. */                 // | || [B.3] DOC_CSRC2 ||
 pub fn compile_and_run_c_source(                                                                                     // | || [B.3] FN_CSRC1  ||
     src_rel: &str, compiler: &str, std_flag: &str, run_args: &[&str],                                                // | || [B.3] FN_CSRC2  ||
 ) -> (i32, String, String) {                                                                                         // | || [B.3] FN_CSRC3  ||
+    let baton = c_probe_baton_path(src_rel, compiler, std_flag, run_args);                                           // | || [B.3] CSRC_BTN  ||
+    if let Some(ref bp) = baton                                                                                      // | || [B.3] CSRC_BH1  ||
+        && let Some(hit) = try_read_c_probe_baton(bp)                                                                // | || [B.3] CSRC_BH2  ||
+    {                                                                                                                // | || [B.3] CSRC_BH3  ||
+        return hit;                                                                                                  // | || [B.3] CSRC_BH4  ||
+    }                                                                                                                // | || [B.3] CSRC_BHE  ||
     let seq = PROBE_SEQ.fetch_add(1, Ordering::Relaxed);                                                             // | || [B.3] CSRC_SEQ  ||
     let safe_std = std_flag.replace('+', "p");                                                                       // | || [B.3] CSRC_STD  ||
     let mut exe_name = "track0_c_probe_".to_owned();                                                                 // | || [B.3] CSRC_EN   ||
@@ -289,11 +541,15 @@ pub fn compile_and_run_c_source(                                                
         .output()                                                                                                    // | || [B.3] CSRC_RO   ||
         .unwrap_or_else(|e| panic!("failed running {}: {e}", exe.display()));                                        // | || [B.3] CSRC_RU   ||
     let _ = fs::remove_file(&exe);                                                                                   // | || [B.3] CSRC_RM   ||
-    (                                                                                                                // | || [B.3] CSRC_RET1 ||
-        run.status.code().unwrap_or(-1),                                                                             // | || [B.3] CSRC_RET2 ||
-        bytes_to_utf8_string(&run.stdout),                                                                           // | || [B.3] CSRC_RET3 ||
-        bytes_to_utf8_string(&run.stderr),                                                                           // | || [B.3] CSRC_RET4 ||
-    )                                                                                                                // | || [B.3] CSRC_RET5 ||
+    let code = run.status.code().unwrap_or(-1);                                                                      // | || [B.3] CSRC_CD   ||
+    let out_str = bytes_to_utf8_string(&run.stdout);                                                                 // | || [B.3] CSRC_OS   ||
+    let err_str = bytes_to_utf8_string(&run.stderr);                                                                 // | || [B.3] CSRC_ES   ||
+    if code == 0                                                                                                     // | || [B.3] CSRC_MNT1 ||
+        && let Some(ref bp) = baton                                                                                  // | || [B.3] CSRC_MNT2 ||
+    {                                                                                                                // | || [B.3] CSRC_MNT3 ||
+        write_c_probe_baton(bp, 0, &out_str, &err_str);                                                              // | || [B.3] CSRC_MNT4 ||
+    }                                                                                                                // | || [B.3] CSRC_MNTE ||
+    (code, out_str, err_str)                                                                                         // | || [B.3] CSRC_RET5 ||
 }                                                                                                                    // | || [B.3] FN_CSRCE  ||
 /** Compiles and executes `tests/unit/bedrock/readers/c_dual_reader_parity.c` cleanly. */                            // | || [B.3] DOC_CPAR  ||
 pub fn compile_and_run_c_parity(                                                                                     // | || [B.3] FN_CPAR1  ||
@@ -363,12 +619,48 @@ pub fn compile_and_run_c_std(compiler: &str, std_flag: &str) -> (i32, String, St
         "tests/unit/bedrock/std/c_std_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CSTD3  ||
     )                                                                                                                // | || [B.3] FN_CSTD4  ||
 }                                                                                                                    // | || [B.3] FN_CSTDE  ||
+/** Compiles and executes `tests/unit/bedrock/vault/c_vault_test.c` cleanly. */                                      // | || [B.3] DOC_CVLT  ||
+pub fn compile_and_run_c_vault(compiler: &str, std_flag: &str) -> (i32, String, String) {                            // | || [B.3] FN_CVLT1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CVLT2  ||
+        "tests/unit/bedrock/vault/c_vault_test.c", compiler, std_flag, &[],                                          // | || [B.3] FN_CVLT3  ||
+    )                                                                                                                // | || [B.3] FN_CVLT4  ||
+}                                                                                                                    // | || [B.3] FN_CVLTE  ||
+/** Compiles and executes `tests/unit/bedrock/isa/c_isa_test.c` cleanly. */                                          // | || [B.3] DOC_CISA  ||
+pub fn compile_and_run_c_isa(compiler: &str, std_flag: &str) -> (i32, String, String) {                              // | || [B.3] FN_CISA1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CISA2  ||
+        "tests/unit/bedrock/isa/c_isa_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CISA3  ||
+    )                                                                                                                // | || [B.3] FN_CISA4  ||
+}                                                                                                                    // | || [B.3] FN_CISAE  ||
 /** Compiles and executes `tests/unit/bedrock/capabilities/c_capabilities_test.c` cleanly. */                        // | || [B.3] DOC_CCAP  ||
 pub fn compile_and_run_c_capabilities(compiler: &str, std_flag: &str) -> (i32, String, String) {                     // | || [B.3] FN_CCAP1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CCAP2  ||
         "tests/unit/bedrock/capabilities/c_capabilities_test.c", compiler, std_flag, &[],                            // | || [B.3] FN_CCAP3  ||
     )                                                                                                                // | || [B.3] FN_CCAP4  ||
 }                                                                                                                    // | || [B.3] FN_CCAPE  ||
+/** Compiles and executes `tests/unit/bedrock/fs/c_fs_test.c` cleanly. */                                            // | || [B.3] DOC_CFS   ||
+pub fn compile_and_run_c_fs(compiler: &str, std_flag: &str) -> (i32, String, String) {                               // | || [B.3] FN_CFS1   ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CFS2   ||
+        "tests/unit/bedrock/fs/c_fs_test.c", compiler, std_flag, &[],                                                // | || [B.3] FN_CFS3   ||
+    )                                                                                                                // | || [B.3] FN_CFS4   ||
+}                                                                                                                    // | || [B.3] FN_CFSE   ||
+/** Compiles and executes `tests/unit/bedrock/embodiment/c_embodiment_test.c` cleanly. */                            // | || [B.3] DOC_CEMB  ||
+pub fn compile_and_run_c_embodiment(compiler: &str, std_flag: &str) -> (i32, String, String) {                       // | || [B.3] FN_CEMB1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CEMB2  ||
+        "tests/unit/bedrock/embodiment/c_embodiment_test.c", compiler, std_flag, &[],                                // | || [B.3] FN_CEMB3  ||
+    )                                                                                                                // | || [B.3] FN_CEMB4  ||
+}                                                                                                                    // | || [B.3] FN_CEMBE  ||
+/** Compiles and executes `tests/unit/bedrock/sabbath/c_sabbath_test.c` cleanly. */                                  // | || [B.3] DOC_CSAB  ||
+pub fn compile_and_run_c_sabbath(compiler: &str, std_flag: &str) -> (i32, String, String) {                          // | || [B.3] FN_CSAB1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSAB2  ||
+        "tests/unit/bedrock/sabbath/c_sabbath_test.c", compiler, std_flag, &[],                                      // | || [B.3] FN_CSAB3  ||
+    )                                                                                                                // | || [B.3] FN_CSAB4  ||
+}                                                                                                                    // | || [B.3] FN_CSABE  ||
+/** Compiles and executes `tests/unit/bedrock/quarantine/c_quarantine_test.c` cleanly. */                            // | || [B.3] DOC_CQRN  ||
+pub fn compile_and_run_c_quarantine(compiler: &str, std_flag: &str) -> (i32, String, String) {                       // | || [B.3] FN_CQRN1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CQRN2  ||
+        "tests/unit/bedrock/quarantine/c_quarantine_test.c", compiler, std_flag, &[],                                // | || [B.3] FN_CQRN3  ||
+    )                                                                                                                // | || [B.3] FN_CQRN4  ||
+}                                                                                                                    // | || [B.3] FN_CQRNE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
@@ -393,7 +685,7 @@ pub fn compile_and_run_c_capabilities(compiler: &str, std_flag: &str) -> (i32, S
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 26);                                                         // | || [A.1] PIN_SCH26 ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 38);                                                         // | || [A.1] PIN_SCH38 ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -410,7 +702,13 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
         || !track0_include_dir().join("bedrock/integrity/integrity.h").is_file()                                     // | || [A.2] SA_H1E    ||
         || !track0_include_dir().join("bedrock/time/time.h").is_file()                                               // | || [A.2] SA_H1E2   ||
         || !track0_include_dir().join("bedrock/std/std.h").is_file()                                                 // | || [A.2] SA_H1E3   ||
+        || !track0_include_dir().join("bedrock/vault/vault.h").is_file()                                             // | || [A.2] SA_H1E4   ||
+        || !track0_include_dir().join("bedrock/isa/isa.h").is_file()                                                 // | || [A.2] SA_H1E5   ||
         || !track0_include_dir().join("bedrock/capabilities/capabilities.h").is_file()                               // | || [A.2] SA_H1F    ||
+        || !track0_include_dir().join("bedrock/fs/fs.h").is_file()                                                   // | || [A.2] SA_H1G    ||
+        || !track0_include_dir().join("bedrock/embodiment/embodiment.h").is_file()                                   // | || [A.2] SA_H1H    ||
+        || !track0_include_dir().join("bedrock/sabbath/sabbath.h").is_file()                                         // | || [A.2] SA_H1I    ||
+        || !track0_include_dir().join("bedrock/quarantine/quarantine.h").is_file()                                   // | || [A.2] SA_H1J    ||
         || !track0_include_dir().join("bedrock/readers/readers.h").is_file()                                         // | || [A.2] SA_H2     ||
         || !track0_include_dir().join("bedrock/readers/tablet.h").is_file()                                          // | || [A.2] SA_H2B    ||
     {                                                                                                                // | || [A.2] SA_HB     ||

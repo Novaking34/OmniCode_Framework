@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-18                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -156,7 +156,7 @@ fn int_harness_self_audit() -> Result<(), &'static str> {                       
 fn test_int_harness_sec1_always_pass_tier() {                                                                        // | || [A.3] T1_FN     ||
     assert_eq!(INT_TIER, 3);                                                                                         // | || [A.3] T1_TIER   ||
     assert_eq!(INT_HARNESS_ID, "omnicode.track0.tests.integrated");                                                  // | || [A.3] T1_ID     ||
-    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 26);                                                          // | || [A.3] T1_SCH26  ||
+    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 38);                                                          // | || [A.3] T1_SCH38  ||
     assert_eq!(common::TRACK0_BEDROCK_OMNI_FILES.len(), 6);                                                          // | || [A.3] T1_OMN6   ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (Integrated Tier Distinction Boundaries)                                                    // | || [A.3] SEC2      ||

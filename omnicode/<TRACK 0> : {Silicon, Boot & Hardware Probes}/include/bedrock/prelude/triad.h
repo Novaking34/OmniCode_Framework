@@ -268,7 +268,7 @@ enum omnicode_prelude_triad_axioms {                                            
 #error "O.4 OMNI_TRIAD_USE_BRANCH_HINTS must be strictly 0 or 1"                                                     // | || [O.4.3] ERR_HNT ||
 #endif                                                                                                               // | || [O.4.3] END_CHN ||
 /** @brief 2-bit provenance bitmask: 0=fallback, 1=config/, 2=data/, 3=config/+data/. */                             // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_triad_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_triad_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_TRIAD_SRC_FALLBACK = 0,    /**< Pure in-file survival fallback (bit 0=0, bit 1=0). */                         // | || [O.4.3] SRC_FLB ||
   OMNI_TRIAD_SRC_CONFIG = 1,      /**< Loaded from config/ or -D override (bit 0=1). */                              // | || [O.4.3] SRC_CFG ||
   OMNI_TRIAD_SRC_DATA = 2,        /**< Loaded from data/ or explicit caller card (bit 1=1). */                       // | || [O.4.3] SRC_DAT ||

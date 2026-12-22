@@ -338,6 +338,30 @@
             "options": { "cwd": "${workspaceFolder}" },
             "group": "build",
             "problemMatcher": ["$rustc"]
+        },
+
+        // --- 3.9 Open-Source-Era Continuity Substrate (Gemma 4 / Qwen 3.5) ---
+        {
+            "label": "Open-Era: Doctor & Continuity Ladder Status",
+            "type": "shell",
+            "command": "\"${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh\" doctor",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Open-Era: Sync .agents Cognitive BIOS",
+            "type": "shell",
+            "command": "\"${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh\" sync-bios",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Open-Era: Launch Continuity Router (:11435)",
+            "type": "shell",
+            "command": "\"${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh\" serve",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": []
         }
     ]
 

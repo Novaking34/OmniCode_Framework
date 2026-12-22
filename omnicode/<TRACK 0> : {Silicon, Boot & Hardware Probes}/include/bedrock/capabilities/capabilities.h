@@ -288,7 +288,7 @@ enum omnicode_capabilities_hub_axioms {                                         
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
 #endif                                                                                                               // | || [C++] CPP_END   ||
 /** @brief 2-bit provenance mask distinguishing fallback (0), config (1), data (2) & both (3). */                    // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_capabilities_hub_source {                                                                      // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_capabilities_hub_source OMNI_ENUM_U32 {                                                        // | || [O.4.3] SRC_ENM ||
   OMNI_CAPABILITIES_SRC_FALLBACK = 0,    /**< Block 2 O.4.2 Hub fallback defaults (0:AWAIT). */                      // | || [O.4.3] SRC_FLB ||
   OMNI_CAPABILITIES_SRC_CONFIG = 1,      /**< Bit 0: compile-time or config-layer override. */                       // | || [O.4.3] SRC_CFG ||
   OMNI_CAPABILITIES_SRC_DATA = 2,        /**< Bit 1: explicit caller/data Hub policy card. */                        // | || [O.4.3] SRC_DAT ||

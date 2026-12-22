@@ -1,0 +1,93 @@
+{
+  "count": 5,
+  "hits": [
+    {
+      "id": "mem-wave-b2-time",
+      "operator_id": "seanje_lenox_wise",
+      "key": "wave-b2-time",
+      "kind": "seam",
+      "topic": "Track 0 Wave B.2 bedrock/time",
+      "summary": "Floor 2E Limb 0x0010: ticks.h, calendar.h, pacer.h, time.h; error band 0x0601..0x063F",
+      "tags": [
+        "track0",
+        "bedrock",
+        "time"
+      ],
+      "source": "operator",
+      "t4_state": "+1:PROCEED",
+      "pinned": true,
+      "hit_count": 3,
+      "hot_score": 6.08,
+      "score": 21.24
+    },
+    {
+      "id": "mem-active-context-sync",
+      "operator_id": "seanje_lenox_wise",
+      "key": "active-context-sync",
+      "kind": "progress",
+      "topic": "Active Filesystem-Context Sync Ledger",
+      "summary": "Scene=ERA_SUBSTRATE (+1:PROCEED) | Offload=1 files (959 B) | Latest=Checkpointing context sync files for persistent local state integrity.",
+      "tags": [
+        "context-sync",
+        "fs-context",
+        "living-baton"
+      ],
+      "file_refs": [
+        "/home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/ACTIVE_CONTEXT_SYNC.md"
+      ],
+      "source": "context-sync",
+      "t4_state": "+1:PROCEED",
+      "pinned": true,
+      "hot_score": 4.5,
+      "score": 16.5
+    },
+    {
+      "id": "mem-compact-60c0a0a6aa",
+      "operator_id": "seanje_lenox_wise",
+      "key": "compact-60c0a0a6aa",
+      "kind": "compaction",
+      "topic": "Compacted 6 turns (LOCAL-IDEAL, 16384 ctx)",
+      "summary": "[tool] {   \"updated_utc\": \"2026-12-20T01:25:55Z\",   \"operator_id\": \"seanje_lenox_wise\",   \"active_scene\": \"ERA_SUBSTRATE\",   \"scene_rail\": \"+1:PROCEED\",   \"active_batons\": [     \"baton... | [tool] {   \"tape_id\": \"session-2026-12-19-substrate-interlude-and-track0\",   \"tape_mode\": \"compile\",   \"current_scene\": \"ERA_SUBSTRATE\",   \"reel_path\": \"/home/professorseanex/OmniCode/... | [tool] \u003cskill_content name=\"cpi-si-covenant\"\u003e # Skill: cpi-si-covenant  \u003c!-- ================================================================================ BLOCK 1: METADATA BLOCK ( ...",
+      "tags": [
+        "auto-compact",
+        "local-ideal"
+      ],
+      "source": "auto-compact",
+      "t4_state": "0:CATCH",
+      "hot_score": 1.5,
+      "score": 4.5
+    },
+    {
+      "id": "mem-compact-bdcb7a0ab3",
+      "operator_id": "seanje_lenox_wise",
+      "key": "compact-bdcb7a0ab3",
+      "kind": "compaction",
+      "topic": "Compacted 4 turns (LOCAL-IDEAL, 16384 ctx)",
+      "summary": "[tool] {   \"updated_utc\": \"2026-12-20T01:25:55Z\",   \"operator_id\": \"seanje_lenox_wise\",   \"active_scene\": \"ERA_SUBSTRATE\",   \"scene_rail\": \"+1:PROCEED\",   \"active_batons\": [     \"baton... | [tool] {   \"tape_id\": \"session-2026-12-19-substrate-interlude-and-track0\",   \"tape_mode\": \"compile\",   \"current_scene\": \"ERA_SUBSTRATE\",   \"reel_path\": \"/home/professorseanex/OmniCode/...",
+      "tags": [
+        "auto-compact",
+        "local-ideal"
+      ],
+      "source": "auto-compact",
+      "t4_state": "0:CATCH",
+      "hot_score": 1.5,
+      "score": 4.5
+    },
+    {
+      "id": "mem-compact-3cd22e17b1",
+      "operator_id": "seanje_lenox_wise",
+      "key": "compact-3cd22e17b1",
+      "kind": "compaction",
+      "topic": "Compacted 6 turns (LOCAL-IDEAL, 16384 ctx)",
+      "summary": "[tool] [OMNI-ERA FS-CONTEXT OFFLOAD | 959 B -\u003e /home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/offload/tool_131590d5b068.txt] Summary: { ... } (Full output preserved ... | [tool] {   \"tape_id\": \"session-2026-12-19-substrate-interlude-and-track0\",   \"tape_mode\": \"compile\",   \"current_scene\": \"ERA_SUBSTRATE\",   \"reel_path\": \"/home/professorseanex/OmniCode/... | [tool] \u003cskill_content name=\"cpi-si-covenant\"\u003e # Skill: cpi-si-covenant  \u003c!-- ================================================================================ BLOCK 1: METADATA BLOCK ( ...",
+      "tags": [
+        "auto-compact",
+        "local-ideal"
+      ],
+      "source": "auto-compact",
+      "t4_state": "0:CATCH",
+      "hot_score": 1,
+      "score": 3
+    }
+  ]
+}

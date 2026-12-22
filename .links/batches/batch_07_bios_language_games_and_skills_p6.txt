@@ -1,3 +1,13 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/cmd/cpi-si/main.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/go.mod
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/runners/hook.sh
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/runners/macos/run.sh
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/runners/run.sh
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/runners/windows/run.cmd
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/runners/windows/run.ps1
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/airlock.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/audit.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/bench.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/boot.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/bridge_mcp.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/cli.go

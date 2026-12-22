@@ -243,7 +243,7 @@ enum omnicode_chassis_probe_axioms {                                            
 // || | ---[ O.4.3: Provenance, Twin-Rail (CPI- <-> -SI), 12B Probe, 8B Cfg & 20B Flight Card PODs ]------------------  | || [O.4.3] POD_ONT ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Provenance tag identifying where Leaf 3 probe policy values originated. */                                // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_probe_source {                                                                                 // | || [O.4.3] SRC_OPN ||
+typedef enum omnicode_probe_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_OPN ||
   OMNI_PROBE_SRC_FALLBACK = 0, /**< Pure Block 2 O.4.2 conservative defaults (boot_tier=0). */                       // | || [O.4.3] SRC_0   ||
   OMNI_PROBE_SRC_CONFIG = 1,      /**< Generated bedrock_config.gen.h or -D override injection. */                   // | || [O.4.3] SRC_1   ||
   OMNI_PROBE_SRC_DATA = 2,        /**< Caller-supplied 8B omnicode_probe_cfg_t policy card. */                       // | || [O.4.3] SRC_2   ||

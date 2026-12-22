@@ -15,7 +15,7 @@
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.track0.cmake                                                                             | || [M.2] ID        ||
 # || | @group         track0.root.build_cmake                                                                           | || [M.2] GROUP     ||
-# || | @layer         Track 0 Floor 6 - Top-Floor Root CMake Orchestrator (7-Floor CMake House, 75 CTest Probes)        | || [M.2] LAYER     ||
+# || | @layer         Track 0 Floor 6 - Top-Floor Root CMake Orchestrator (7-Floor CMake House, 111 CTest Probes)       | || [M.2] LAYER     ||
 # || | @archetype     build_manifest | cmake_orchestrator                                                               | || [M.2] KIND      ||
 # || | @ontology      ACTIVE orchestrator [ cmake_orchestrator ] | Floor 6 Track 0 Root | Option A 143+1 LF = 144 B     | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
@@ -23,27 +23,27 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-18                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-21                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 6 Root Orchestrator)                        | || [M.4] SYSTEM    ||
-# || | @role          Orchestrate Flat Floors 0..5 CMake House Modules for Track 0 Bedrock, 200 Valves & 75 Probes      | || [M.4] ROLE      ||
+# || | @role          Orchestrate Flat Floors 0..5 CMake House Modules for Track 0 Bedrock, 284 Valves & 111 Probes     | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Floor 6 Orchestrator Over Floors 0..5 Sealed)                  | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | strict -Werror | Triple-Rail T4 | wx_safe        | || [M.5] PROFILE   ||
-# || | @scale         O(M+S) orchestrates Floors 0..5 `.cmake` modules driving 55 hdrs, 200 valves & S=75 CTest probes  | || [M.5] SCALE     ||
+# || | @scale         O(M+S) orchestrates Floors 0..5 `.cmake` modules driving 81 hdrs, 284 valves & S=111 CTest probes | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_orchestrator | track0_root_manifest                                                         | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `target/.aliases/track0`                       | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=48C+1ASM+24CXX+2CFG | MAX=75_CTEST_VERIFIED                       | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_orchestrator floor:6 rank:6 track:0 ctest:75 t4:triple_rail              | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=72C+1ASM+36CXX+2CFG | MAX=111_CTEST_VERIFIED                      | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_orchestrator floor:6 rank:6 track:0 ctest:111 t4:triple_rail             | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: cmake/toolchain+probe_factory+track_0/*.cmake | pairs: cmake.slate | cargo: Cargo.toml        | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
 # || |                2. Root owns `project()`, `CTest` & `file(REAL_PATH)` `CMAKE_MODULE_PATH`; zero inline C probes.  | || [M.6] INVAR 2   ||
-# || |                3. Reduces all 6 Floor 0..5 batons, 55 hdrs, 200 valves & `EQUAL 75` probes into 4-way Closing.   | || [M.6] INVAR 3   ||
+# || |                3. Reduces all 6 Floor 0..5 batons, 62 hdrs, 216 valves & `EQUAL 81` probes into 4-way Closing.   | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [M.7] OPEN      ||
 # ||   : @scripture_kjv Psalms 12:6                                                                                     : || [Z:-1] KJV (0)  ||
@@ -55,11 +55,11 @@
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
-# ||   :   For Everyday Builders: Ties Track 0's compiler rules, probe factory, 55 headers, 200 config dials, 88 ASM    : || [M.8] HUMAN     ||
-# ||   :     constants, and 75 tests together into one clean root `CMakeLists.txt` with Ninja shortcut targets.         : || [M.8] HUMAN+    ||
+# ||   :   For Everyday Builders: Ties Track 0's compiler rules, probe factory, 62 headers, 216 config dials, 96 ASM    : || [M.8] HUMAN     ||
+# ||   :     constants, and 81 tests together into one clean root `CMakeLists.txt` with Ninja shortcut targets.         : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Owns `project(omnicode_track0_bedrock)` + `include(CTest)` at Floor 6  : || [M.8] ENGINE    ||
 # ||   :     (`rank=6`), delegates strictly down to Floors 0..5 via `file(REAL_PATH)`, reduces all 6 module batons +    : || [M.8] ENGINE+   ||
-# ||   :     `55/55` headers + `200` valves + `EQUAL 75` into Block 4 Airlock `A.5`, and routes Block 5 cleanly.        : || [M.8] ENGINE2   ||
+# ||   :     `62/62` headers + `216` valves + `EQUAL 81` into Block 4 Airlock `A.5`, and routes Block 5 cleanly.        : || [M.8] ENGINE2   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
 # ||   : @metadata_contract archetype=cmake_orchestrator | floor=6 | rank=6 | seal=V2 | wx_safe=true | no_leak=true     : || [M.9] CONTRACT  ||
@@ -165,8 +165,8 @@ elseif(OMNI_CMAKE_PROBE_FACTORY_CLOSING_STATE STREQUAL "0:AWAIT"                
 endif()                                                                                                               # | || [B.2.1] END_BDY ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Loads compiler rules, probe factory, 55 headers, 200 config dials & 88 ASM constants    : || [B.3] HUMAN     ||
-# ||   :   in clean order -- keeping all 75 tests delegated to Floor 5 (`probe_matrix`).                                : || [B.3] HUMAN+    ||
+# ||   : For Everyday Builders: Loads compiler rules, probe factory, 62 headers, 216 config dials & 96 ASM constants    : || [B.3] HUMAN     ||
+# ||   :   in clean order -- keeping all 81 tests delegated to Floor 5 (`probe_matrix`).                                : || [B.3] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Enforces strict Floors 0 -> 1 -> 2 -> 3 -> 4 wiring in Y-Space ahead of  : || [B.3] ENGINE    ||
 # ||   :   Block 4 Floor 5 probe matrix mounting and publishes live `OMNI_TRACK0_BODY_T4` across the Triple-Rail seam.  : || [B.3] ENGINE+   ||
 # ||   : @body_contract class=cmake_orchestrator | floor=6 | floors_wired=0..4 | thin_delegation=true | t4_rails=3      : || [B.3] CONTRACT  ||
@@ -181,7 +181,7 @@ endif()                                                                         
 # || +---[ A.0: QA INDEX & Class A Track 0 Proof Bench (class=cmake_orchestrator | A.0 -> A.1..6 | AUDIT --> CLOSING) ]-+ || [A.0] QA_INDEX  ||
 # || | - [A.1] [VERIFY]     : Verifies `registry.toml`, all 6 module files exist, mounts Floor 5 `probe_matrix` & tgts. | || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Checks C/CXX compilers + ALL 6 module batons & closing states (`+1:PROCEED` or `0:AWAIT`).| || [A.0] ITEM_2    ||
-# || | - [A.3] [ASSERT]     : Enforces 55 hdrs, 200 valves, 88 ASM consts, `EQUAL 75` probes & Ninja shortcut targets.  | || [A.0] ITEM_3    ||
+# || | - [A.3] [ASSERT]     : Enforces 62 hdrs, 216 valves, 96 ASM consts, `EQUAL 81` probes & Ninja shortcut targets.  | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Propagates `BUILD_TESTING=OFF -> 0:CATCH -> 0:AWAIT` cleanly & publishes `DAR_MAP 1..4`.  | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Synthesizes `SEC1..SEC4` via Floor 0 `omnicode_t4_reduce` -> `OMNI_TRACK0_T4_VERDICT`.    | || [A.0] ITEM_5    ||
 # || | - [A.6] [WHY]        : Everyday + Verifier contract locking aggregate Track 0 health ahead of Block 5 Closing.   | || [A.0] ITEM_6    ||
@@ -278,43 +278,43 @@ if(_t0_sec1 STREQUAL "+1:CLEAR" OR _t0_sec1 STREQUAL "0:CATCH")                 
     endif()                                                                                                           # | || [A.2.1] END_CC  ||
 endif()                                                                                                               # | || [A.2.1] END_S2  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (55 Hdrs, 200 Valves, 88 ASM, 75 Probes & Ninja) | Z=0 ASSERT ]----+ || [A.3] ASSERT    ||
-# || | DOC: WHAT - Checks 55/55 headers, 200 valves, 88 ASM consts, `EQUAL 75` probes & registers Ninja test shortcuts. | || [A.3] DOC_WHAT  ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (62 Hdrs, 216 Valves, 96 ASM, 81 Probes & Ninja) | Z=0 ASSERT ]----+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Checks 62/62 headers, 216 valves, 96 ASM consts, `EQUAL 81` probes & registers Ninja test shortcuts. | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Enforces full aggregate parity across Floors 0..5 and gives Ninja 1-word label-filtered test targets.| || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Ties observed counts to lower-floor `OMNI_*_EXPECTED_*` quotas & binds `track0_ctest_*` targets.     | || [A.3] DOC_HOW   ||
-# || | ---[ A.3.1: Aggregate Parity Lock (55/200/88/75) & Ninja CTest Convenience Targets ]---------------------------- | || [A.3.1] LIVE_R  ||
+# || | ---[ A.3.1: Aggregate Parity Lock (62/216/96/81) & Ninja CTest Convenience Targets ]---------------------------- | || [A.3.1] LIVE_R  ||
 list(LENGTH OMNI_BEDROCK_PUBLIC_HEADERS _t0_hdr_pub)                                                                  # | || [A.3.1] HDR_P   ||
 list(LENGTH OMNI_BEDROCK_ASM_HEADERS _t0_hdr_asm)                                                                     # | || [A.3.1] HDR_A   ||
-if(NOT _t0_hdr_pub EQUAL OMNI_TRACK0_EXPECTED_PUBLIC_HDRS OR NOT _t0_hdr_pub EQUAL 55                                 # | || [A.3.1] CHK_HD1 ||
-    OR NOT _t0_hdr_asm EQUAL OMNI_TRACK0_EXPECTED_ASM_HDRS OR NOT _t0_hdr_asm EQUAL 55)                               # | || [A.3.1] CHK_HD2 ||
+if(NOT _t0_hdr_pub EQUAL OMNI_TRACK0_EXPECTED_PUBLIC_HDRS OR NOT _t0_hdr_pub EQUAL 81                                 # | || [A.3.1] CHK_HD1 ||
+    OR NOT _t0_hdr_asm EQUAL OMNI_TRACK0_EXPECTED_ASM_HDRS OR NOT _t0_hdr_asm EQUAL 81)                               # | || [A.3.1] CHK_HD2 ||
     set(_t0_sec3 "-1:THROW")                                                                                          # | || [A.3.1] S3_HDR  ||
     if(NOT _t0_dar_sec)                                                                                               # | || [A.3.1] DAR_G3H ||
         set(_t0_dar_sec "A.3")                                                                                        # | || [A.3.1] DS_HDR  ||
-        set(_t0_dar_target "header_55")                                                                               # | || [A.3.1] DT_HDR  ||
-        set(_t0_dar_restore "reconcile track_0/headers.cmake 55/55 counts")                                           # | || [A.3.1] DR_HDR  ||
-        set(_t0_fault_msg "Expected 55/55 headers, got pub=${_t0_hdr_pub} asm=${_t0_hdr_asm}")                        # | || [A.3.1] MG_HDR  ||
+        set(_t0_dar_target "header_81")                                                                               # | || [A.3.1] DT_HDR  ||
+        set(_t0_dar_restore "reconcile track_0/headers.cmake 81/81 counts")                                           # | || [A.3.1] DR_HDR  ||
+        set(_t0_fault_msg "Expected 81/81 headers, got pub=${_t0_hdr_pub} asm=${_t0_hdr_asm}")                        # | || [A.3.1] MG_HDR  ||
     endif()                                                                                                           # | || [A.3.1] END_G3H ||
 elseif(NOT OMNI_T0_CONFIG_VALVE_COUNT EQUAL OMNI_T0_CFG_EXPECTED_VALVES                                               # | || [A.3.1] CHK_VA1 ||
-    OR NOT OMNI_T0_CONFIG_VALVE_COUNT EQUAL 200                                                                       # | || [A.3.1] CHK_VA2 ||
+    OR NOT OMNI_T0_CONFIG_VALVE_COUNT EQUAL 284                                                                       # | || [A.3.1] CHK_VA2 ||
     OR NOT OMNI_T0_ASM_OBSERVED_CONSTS EQUAL OMNI_T0_ASM_EXPECTED_CONSTS                                              # | || [A.3.1] CHK_VA3 ||
-    OR NOT OMNI_T0_ASM_OBSERVED_CONSTS EQUAL 88)                                                                      # | || [A.3.1] CHK_VA4 ||
+    OR NOT OMNI_T0_ASM_OBSERVED_CONSTS EQUAL 130)                                                                     # | || [A.3.1] CHK_VA4 ||
     set(_t0_sec3 "-1:THROW")                                                                                          # | || [A.3.1] S3_VA   ||
     if(NOT _t0_dar_sec)                                                                                               # | || [A.3.1] DAR_G3V ||
         set(_t0_dar_sec "A.3")                                                                                        # | || [A.3.1] DS_VA   ||
-        set(_t0_dar_target "valves_200_asm_88")                                                                       # | || [A.3.1] DT_VA   ||
-        set(_t0_dar_restore "reconcile Floor 3 config_seam (200) & Floor 4 asm_probes (88)")                          # | || [A.3.1] DR_VA   ||
+        set(_t0_dar_target "valves_284_asm_130")                                                                      # | || [A.3.1] DT_VA   ||
+        set(_t0_dar_restore "reconcile Floor 3 config_seam (284) & Floor 4 asm_probes (130)")                         # | || [A.3.1] DR_VA   ||
         set(_t0_fault_msg                                                                                             # | || [A.3.1] MG_VA1  ||
-            "Cfg/ASM drift: ${OMNI_T0_CONFIG_VALVE_COUNT}/200, ${OMNI_T0_ASM_OBSERVED_CONSTS}/88")                    # | || [A.3.1] MG_VA2  ||
+            "Cfg/ASM drift: ${OMNI_T0_CONFIG_VALVE_COUNT}/284, ${OMNI_T0_ASM_OBSERVED_CONSTS}/130")                   # | || [A.3.1] MG_VA2  ||
     endif()                                                                                                           # | || [A.3.1] END_G3V ||
 elseif(BUILD_TESTING)                                                                                                 # | || [A.3.1] IF_TST  ||
-    if(NOT OMNI_TRACK0_PROBE_TOTAL EQUAL OMNI_TRACK0_EXPECTED_PROBES                                                  # | || [A.3.1] CHK_75A ||
-        OR NOT OMNI_TRACK0_PROBE_TOTAL EQUAL 75)                                                                      # | || [A.3.1] CHK_75B ||
-        set(_t0_sec3 "-1:THROW")                                                                                      # | || [A.3.1] S3_75   ||
+    if(NOT OMNI_TRACK0_PROBE_TOTAL EQUAL OMNI_TRACK0_EXPECTED_PROBES                                                  # | || [A.3.1] CHK_111A||
+        OR NOT OMNI_TRACK0_PROBE_TOTAL EQUAL 111)                                                                     # | || [A.3.1] CHK_111B||
+        set(_t0_sec3 "-1:THROW")                                                                                      # | || [A.3.1] S3_111  ||
         if(NOT _t0_dar_sec)                                                                                           # | || [A.3.1] DAR_G3P ||
-            set(_t0_dar_sec "A.3")                                                                                    # | || [A.3.1] DS_75   ||
-            set(_t0_dar_target "probe_total_75")                                                                      # | || [A.3.1] DT_75   ||
-            set(_t0_dar_restore "reconcile track_0/probe_matrix.cmake EQUAL 75 lock")                                 # | || [A.3.1] DR_75   ||
-            set(_t0_fault_msg "Expected 75 Track 0 probes, got ${OMNI_TRACK0_PROBE_TOTAL}")                           # | || [A.3.1] MG_75   ||
+            set(_t0_dar_sec "A.3")                                                                                    # | || [A.3.1] DS_111  ||
+            set(_t0_dar_target "probe_total_111")                                                                     # | || [A.3.1] DT_111  ||
+            set(_t0_dar_restore "reconcile track_0/probe_matrix.cmake EQUAL 111 lock")                                # | || [A.3.1] DR_111  ||
+            set(_t0_fault_msg "Expected 111 Track 0 probes, got ${OMNI_TRACK0_PROBE_TOTAL}")                          # | || [A.3.1] MG_111  ||
         endif()                                                                                                       # | || [A.3.1] END_G3P ||
     else()                                                                                                            # | || [A.3.1] DO_NJA  ||
         set(_t0_ctest_pairs                                                                                           # | || [A.3.1] NJ_LST  ||
@@ -322,9 +322,11 @@ elseif(BUILD_TESTING)                                                           
             "floor0:floor0_prelude" "floor1:floor1_chassis"                                                           # | || [A.3.1] NJ_L2   ||
             "floor2:floor2" "floor2a:floor2_sentinels" "floor2b:floor2_scan"                                          # | || [A.3.1] NJ_L3A  ||
             "floor2c:floor2_trit" "floor2d:floor2_integrity" "floor2e:floor2_time"                                    # | || [A.3.1] NJ_L3B  ||
-            "floor2f:floor2_std" "floor3:floor3_registers"                                                            # | || [A.3.1] NJ_L3C  ||
-            "floor4:floor4_capabilities" "floor5:floor5_readers"                                                      # | || [A.3.1] NJ_L4   ||
-            "floor6:floor6_orchestrator")                                                                             # | || [A.3.1] NJ_L5   ||
+            "floor2f:floor2_std" "floor2g:floor2_vault" "floor3:floor3"                                               # | || [A.3.1] NJ_L3C  ||
+            "floor3a:floor3_registers" "floor3b:floor3_isa"                                                           # | || [A.3.1] NJ_L3D  ||
+            "floor4:floor4" "floor4a:floor4_capabilities" "floor4b:floor4_fs"                                         # | || [A.3.1] NJ_L4A  ||
+            "floor4d:floor4_embodiment" "floor4e:floor4_sabbath" "floor4f:floor4_quarantine"                          # | || [A.3.1] NJ_L4B  ||
+            "floor5:floor5_readers" "floor6:floor6_orchestrator")                                                     # | || [A.3.1] NJ_L5   ||
         foreach(_t0_pair IN LISTS _t0_ctest_pairs)                                                                    # | || [A.3.1] LP_NJ   ||
             string(REPLACE ":" ";" _t0_kv "${_t0_pair}")                                                              # | || [A.3.1] SPL_NJ  ||
             list(GET _t0_kv 0 _t0_sfx)                                                                                # | || [A.3.1] GET_SX  ||
@@ -347,7 +349,7 @@ endif()                                                                         
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
 # || | DAR_MAP 1: sec=A.1 -> target=cmake_house_file+tgt | fix=restore omnicode/cmake/* or bedrock/gen_config targets   | || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 -> target=all_6_batons | fix=repair Floors 0..5 READY batons and closing states               | || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 -> target=parity_55_200_88_75 | fix=sync headers(55), valves(200), asm(88) & matrix(75)       | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 3: sec=A.3 -> target=parity_62_216_96_81 | fix=sync headers(62), valves(216), asm(96) & matrix(81)       | || [A.4.2] DAR_3   ||
 # || | DAR_MAP 4: sec=A.4 -> target=testing_await | fix=configure with -DBUILD_TESTING=ON when probes should run        | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
@@ -371,10 +373,10 @@ set(OMNI_TRACK0_FAULT_MSG "${_t0_fault_msg}")                                   
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Verifies shared `omnicode/cmake/` modules, compilers, 55 headers, 200 valves & 75 tests : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Verifies shared `omnicode/cmake/` modules, compilers, 62 headers, 216 valves & 81 tests : || [A.6] HUMAN     ||
 # ||   :   at root configure time -- switching smoothly to calm `0:AWAIT` whenever `BUILD_TESTING=OFF`.                 : || [A.6] HUMAN+    ||
 # ||   : For Verifiers & Systems Architects: Non-aborting Floor 6 Airlock gating `registry.toml` + 6 modules, all 6     : || [A.6] ENGINE    ||
-# ||   :   module batons, `55` hdrs, `200` valves, `88` ASM consts & `EQUAL 75` ahead of Block 5 4-way routing.         : || [A.6] ENGINE+   ||
+# ||   :   module batons, `62` hdrs, `216` valves, `96` ASM consts & `EQUAL 81` ahead of Block 5 4-way routing.         : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=cmake_orchestrator | floor=6 | rank=6 | verify=true | validate=true | t4_tripwires=true  : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | never_fail_asserted=true | airlock_only=true | no_leak=true              : || [A.6] CONTR_2   ||
 # ||   : Floor 6 Orchestrator Airlock Proof Sheet locked; yielding verdict baton cleanly across Audit --> Closing seam. : || [A.6] HANDOFF   ||
@@ -393,7 +395,7 @@ set(OMNI_TRACK0_FAULT_MSG "${_t0_fault_msg}")                                   
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] [EXEC] Live 4-Way Root Baton Router & Triple-Rail Airlock | Z=0 EXEC ]---------------------------+ || [C.1] EXEC      ||
 # || | DOC: WHAT - Routes `OMNI_TRACK0_T4_VERDICT` across `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`.          | || [C.1] DOC_WHAT  ||
-# || | DOC: WHY  - Reports real `state`, `gen`, `cc`, and `probes` (`75` or `0` on `0:AWAIT`) & walks DAR on fault.     | || [C.1] DOC_WHY   ||
+# || | DOC: WHY  - Reports real `state`, `gen`, `cc`, and `probes` (`81` or `0` on `0:AWAIT`) & walks DAR on fault.     | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Executes `if/elseif` 4-way router with Triple-Rail `Closing<--Audit<--Body` walk on `-1`/`NULL`.     | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Parent Configure Status & Live 4-Way Verdict Switch ]------------------------------------------------| || [C.1.1] BATON   ||
 if(OMNI_TRACK0_T4_VERDICT STREQUAL "+1:PROCEED")                                                                      # | || [C.1.1] SW_P1   ||
@@ -431,9 +433,9 @@ endif()                                                                         
 # || | DOC: WHY  - Honors `BUILD_TESTING=OFF -> 0:AWAIT` cleanly while routing any Floors 0..5 skew via DAR.            | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_TRACK0_POS_*` variables bound 1:1 to `Closing <-- Audit <-- Body` reverse walk.      | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Track 0 Orchestrator Exit Positions (OMNI_TRACK0_POS_*) ]------------------------- | || [C.2.1] EXITS   ||
-set(OMNI_TRACK0_POS_PROCEED "+1:PROCEED -> 75/75 probes, 200 valves & 6 modules green")                               # | || [C.2.1] POS_1   ||
+set(OMNI_TRACK0_POS_PROCEED "+1:PROCEED -> 111/111 probes, 284 valves & 6 modules green")                             # | || [C.2.1] POS_1   ||
 set(OMNI_TRACK0_POS_AWAIT "0:AWAIT -> BUILD_TESTING=OFF holds build tree calmly on standby")                          # | || [C.2.1] POS_2   ||
-set(OMNI_TRACK0_POS_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches baton or count!=75")                      # | || [C.2.1] POS_3   ||
+set(OMNI_TRACK0_POS_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches baton or count!=111")                     # | || [C.2.1] POS_3   ||
 set(OMNI_TRACK0_POS_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks CMake gate")                         # | || [C.2.1] POS_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # || +---[ C.3: [RECORD] Proof Card & Root Lifecycle Boundary | Z=0 RECORD ]--------------------------------------------+ || [C.3] RECORD    ||
@@ -454,9 +456,9 @@ set(OMNI_TRACK0_POS_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms live gen/cc/probe output, 4 safe-stop outcomes, Proof Card & Luke 7:45 key.    : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Hosts C.1 [EXEC] router, Triple-Rail walk, 6 module batons & zero leaks.  : || [C.5] ENGINE    ||
-# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing baton to Ninja & 75 CTest probes.      : || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing baton to Ninja & 81 CTest probes.      : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Build tree sits cleanly at `0:AWAIT` (`probes=0`) on `BUILD_TESTING=OFF`.   : || [C.5] WIT_0     ||
-# ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints Floor 0..5 baton or count != 75 in DAR.  : || [C.5] WIT_N1    ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints Floor 0..5 baton or count != 81 in DAR.  : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Destructive file(REMOVE), corrupt seal, or Double HALT locks configure.     : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Luke 7:45 (open:WEB) [C103.219[++-0-]]                                                    : || [C.5] 3RD_KEY   ||
 # ||   :   "You gave me no kiss, but she, since the time I came in, has not ceased to kiss my feet."                    : || [C.5] 3RD_TXT   ||

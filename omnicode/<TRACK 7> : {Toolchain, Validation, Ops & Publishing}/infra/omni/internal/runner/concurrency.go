@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-19                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | || [M.5] PROFILE   ||
-// || | @scale         O(1) /proc/meminfo probe + bounded pool O(N/J) across 10 gcc -fanalyzer & 12 clang-tidy suites   | || [M.5] SCALE     ||
+// || | @scale         O(1) /proc/meminfo probe + bounded pool O(N/J) across 13 gcc -fanalyzer & 15 clang-tidy suites   | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
@@ -73,7 +73,7 @@
 // || | - [class]  go_pkg : Sibling `package runner` file governing host-RAM-elastic parallelism & `omni analyze t0`.   | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Package & Imports  : Pure Go 1.26 stdlib (`os/exec`, `runtime`, `sync/atomic`, `time`) only.   | || [O.0] ITEM_1    ||
 // || | - [O.2]    [REQ] RAM & Worker Pins  : Empirically calibrated MiB/worker budgets & 3072 MiB desktop reserve.     | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5, suite quotas (10 Stage 1 / 12 Stage 2) & ladder pins.    | || [O.0] ITEM_3    ||
+// || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5, suite quotas (13 Stage 1 / 15 Stage 2) & ladder pins.    | || [O.0] ITEM_3    ||
 // || | - [O.4]    Corridor & Headroom POD  : MIN=16 / IDEAL=64 / MAX=256 corridor + `HostHeadroom` telemetry struct.   | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate : Plain builder + systems architecture model & `@intake_posture` gate.      | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -114,13 +114,13 @@ const (                                                                         
 )                                                                                                                    // | || [O.2] B_END     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Option A Geometry & Analyzer Stage Quota Pins | Z=0 PINS ]-----------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Pins Rev 5, Stage 1 floor suite count (10), Stage 2 total C suite count (12) & bit/trit symmetry.   | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Pins Rev 5, Stage 1 floor suite count (13), Stage 2 total C suite count (15) & bit/trit symmetry.   | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Block 4 `VerifyConcurrencyCalipers()` exact compile-time anchors for drift detection.         | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Declares exported uint32 constants matching sibling `runner.go` & `commands_ext.go` Rev 5 pins.     | || [O.3] DOC_HOW   ||
 const (                                                                                                              // | || [O.3] P_BEG     ||
     ConcurrencyInterfaceRev uint32 = 5                                                                               // | || [O.3] REV5      ||
-    AnalyzeStage1SuiteCount uint32 = 10                                                                              // | || [O.3] STG1_10   ||
-    AnalyzeStage2SuiteCount uint32 = 12                                                                              // | || [O.3] STG2_12   ||
+    AnalyzeStage1SuiteCount uint32 = 16                                                                              // | || [O.3] STG1_16   ||
+    AnalyzeStage2SuiteCount uint32 = 18                                                                              // | || [O.3] STG2_18   ||
     ConcurrencyWordMinBits  uint32 = 16                                                                              // | || [O.3] BIT_MIN   ||
     ConcurrencyTritMinLanes uint32 = 8                                                                               // | || [O.3] TRT_MIN   ||
 )                                                                                                                    // | || [O.3] P_END     ||
@@ -309,7 +309,7 @@ func (h HostHeadroom) FormatSummary() string {                                  
 // || +---[ B.2: <Triangle> Bounded Worker Pool & Baton-Staged `omni analyze t0` | Z=0 ANALYZE ]------------------------+ || [B.2] ANALYZE   ||
 // || | DOC: WHAT - Runs deterministic race-safe horizontal pools & 2-stage Track 0 static analysis (`gcc` -> `tidy`).  | || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps Stage 1 (`gcc -fanalyzer`) and Stage 2 (`clang-tidy`) strictly separated by a fail-closed gate| || [B.2] DOC_WHY   ||
-// || | DOC: HOW  - Interleaves heavy/light floor TUs in Stage 1 (`-c -o /dev/null`) then sweeps all 12 TUs in Stage 2. | || [B.2] DOC_HOW   ||
+// || | DOC: HOW  - Interleaves heavy/light floor TUs in Stage 1 (`-c -o /dev/null`) then sweeps all 15 TUs in Stage 2. | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Deterministic Fail-Closed Bounded Worker Pool (`RunBoundedPool`) ]--------------------------------- | || [B.2.1] POOL    ||
 // RunBoundedPool executes fn over items with <= workers concurrency and deterministic index order.                  // | || [B.2.1] DOC_RBP ||
 func RunBoundedPool(                                                                                                 // | || [B.2.1] FN_RBP1 ||
@@ -370,16 +370,22 @@ func track0Stage1Suites() []string {                                            
         "trit/c_trit_test.c",                                                                                        // | || [B.2.2] S1_05   ||
         "sentinels/c_sentinels_test.c",                                                                              // | || [B.2.2] S1_06   ||
         "std/c_std_test.c",                                                                                          // | || [B.2.2] S1_07   ||
+        "vault/c_vault_test.c",                                                                                      // | || [B.2.2] S1_07B  ||
         "chassis/c_chassis_test.c",                                                                                  // | || [B.2.2] S1_08   ||
         "registers/c_registers_test.c",                                                                              // | || [B.2.2] S1_09   ||
+        "isa/c_isa_test.c",                                                                                          // | || [B.2.2] S1_09B  ||
         "capabilities/c_capabilities_test.c",                                                                        // | || [B.2.2] S1_10   ||
+        "fs/c_fs_test.c",                                                                                            // | || [B.2.2] S1_11   ||
+        "embodiment/c_embodiment_test.c",                                                                            // | || [B.2.2] S1_12   ||
+        "sabbath/c_sabbath_test.c",                                                                                  // | || [B.2.2] S1_13   ||
+        "quarantine/c_quarantine_test.c",                                                                            // | || [B.2.2] S1_14   ||
     }                                                                                                                // | || [B.2.2] S1_END  ||
 }                                                                                                                    // | || [B.2.2] END_S1S ||
 func track0Stage2Suites() []string {                                                                                 // | || [B.2.2] FN_S2S  ||
     base := track0Stage1Suites()                                                                                     // | || [B.2.2] S2_BASE ||
     return append(base,                                                                                              // | || [B.2.2] S2_APP1 ||
-        "orchestrator/c_bedrock_orchestrator_test.c",                                                                // | || [B.2.2] S2_11   ||
-        "readers/c_dual_reader_parity.c",                                                                            // | || [B.2.2] S2_12   ||
+        "orchestrator/c_bedrock_orchestrator_test.c",                                                                // | || [B.2.2] S2_12   ||
+        "readers/c_dual_reader_parity.c",                                                                            // | || [B.2.2] S2_13   ||
     )                                                                                                                // | || [B.2.2] S2_END  ||
 }                                                                                                                    // | || [B.2.2] END_S2S ||
 func clangTidyAnalyzerChecks() string {                                                                              // | || [B.2.2] FN_CHK  ||
@@ -435,7 +441,30 @@ func (c *Context) cmdAnalyze() error {                                          
         gccBin = "gcc-15"                                                                                            // | || [B.2.2] DRY_GCC ||
     }                                                                                                                // | || [B.2.2] END_GCC ||
     h1 := ProbeHostHeadroom(c.Opts.Jobs)                                                                             // | || [B.2.2] PRB_H1  ||
-    s1Rels := track0Stage1Suites()                                                                                   // | || [B.2.2] S1_RELS ||
+    var dag *Track0DAG                                                                                               // | || [B.2.2] AN_DAG  ||
+    var ldg *BatonLedger                                                                                             // | || [B.2.2] AN_LDG  ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.2.2] LD_LIVE ||
+        d, dErr := BuildTrack0DAG(td.AbsPath)                                                                        // | || [B.2.2] DO_DAG  ||
+        if dErr != nil {                                                                                             // | || [B.2.2] CHK_DAG ||
+            return dErr                                                                                              // | || [B.2.2] RET_DAG ||
+        }                                                                                                            // | || [B.2.2] END_DAG ||
+        dag = d                                                                                                      // | || [B.2.2] SET_DAG ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.2.2] DO_LDG  ||
+    }                                                                                                                // | || [B.2.2] END_LV  ||
+    lblFilter := strings.TrimSpace(c.Opts.Label)                                                                     // | || [B.2.2] LBL_FLT ||
+    filterSuites := func(raw []string) []string {                                                                    // | || [B.2.2] FN_FLT  ||
+        if lblFilter == "" {                                                                                         // | || [B.2.2] NO_FLT  ||
+            return raw                                                                                               // | || [B.2.2] RET_RAW ||
+        }                                                                                                            // | || [B.2.2] END_NF  ||
+        var out []string                                                                                             // | || [B.2.2] SL_FLT  ||
+        for _, r := range raw {                                                                                      // | || [B.2.2] LP_FLT  ||
+            if strings.Contains(r, lblFilter) {                                                                      // | || [B.2.2] HIT_FLT ||
+                out = append(out, r)                                                                                 // | || [B.2.2] ADD_FLT ||
+            }                                                                                                        // | || [B.2.2] END_HF  ||
+        }                                                                                                            // | || [B.2.2] END_LF  ||
+        return out                                                                                                   // | || [B.2.2] RET_FLT ||
+    }                                                                                                                // | || [B.2.2] END_FN  ||
+    s1Rels := filterSuites(track0Stage1Suites())                                                                     // | || [B.2.2] S1_RELS ||
     s1Paths := make([]string, len(s1Rels))                                                                           // | || [B.2.2] S1_PTHS ||
     for i, r := range s1Rels {                                                                                       // | || [B.2.2] LP_S1P  ||
         s1Paths[i] = filepath.Join(unitRoot, filepath.FromSlash(r))                                                  // | || [B.2.2] MK_S1P  ||
@@ -443,6 +472,8 @@ func (c *Context) cmdAnalyze() error {                                          
     _, _ = fmt.Fprintf(c.Out,                                                                                        // | || [B.2.2] PRT_S1H ||
         "OMNI [analyze t0] Stage 1/2: %s -fanalyzer (%d floors, j=%d, avail=%dMiB, rsv=%dMiB)\n",                    // | || [B.2.2] PRT_S1A ||
         gccBin, len(s1Paths), h1.AnalyzeJobs, h1.MemAvailableMiB, h1.ReserveMiB)                                     // | || [B.2.2] PRT_S1B ||
+    var s1Baton, s1Live atomic.Int64                                                                                 // | || [B.2.2] S1_CNT  ||
+    s1ToolSig := "stage1:" + gccBin + ":-std=c23:-fanalyzer:-Wall:-Wextra:-Wpedantic:-Werror"                        // | || [B.2.2] S1_SIG  ||
     s1Fn := func(idx int, src string) (string, error) {                                                              // | || [B.2.2] RUN_S1  ||
         args := []string{                                                                                            // | || [B.2.2] S1_A0   ||
             "-std=c23", "-fanalyzer", "-Wall", "-Wextra", "-Wpedantic", "-Werror",                                   // | || [B.2.2] S1_A1   ||
@@ -452,29 +483,47 @@ func (c *Context) cmdAnalyze() error {                                          
             return fmt.Sprintf("[DRY-RUN] [S1 %02d/%02d] %s %s\n",                                                   // | || [B.2.2] S1_DR1  ||
                 idx+1, len(s1Paths), gccBin, strings.Join(args, " ")), nil                                           // | || [B.2.2] S1_DR2  ||
         }                                                                                                            // | || [B.2.2] END_S1D ||
-        out, dur, rErr := c.runBufferedTool(gccBin, args)                                                            // | || [B.2.2] S1_EXEC ||
         base := filepath.Base(src)                                                                                   // | || [B.2.2] S1_BASE ||
+        bKey := "t0:s1:" + s1Rels[idx]                                                                               // | || [B.2.2] S1_BKEY ||
+        unitRel := "tests/unit/bedrock/" + s1Rels[idx]                                                               // | || [B.2.2] S1_UREL ||
+        dig, dErr := TUClosureSemanticDigest(dag, unitRel, s1ToolSig)                                                // | || [B.2.2] S1_DIG  ||
+        if dErr == nil && ldg != nil {                                                                               // | || [B.2.2] S1_CHK  ||
+            if hit, reu, lim := ldg.CheckAndTouch(bKey, dig, c.Opts.Force); hit {                                    // | || [B.2.2] S1_HIT  ||
+                s1Baton.Add(1)                                                                                       // | || [B.2.2] S1_INC  ||
+                return fmt.Sprintf("  [S1 %02d/%02d BATON] %-32s (0ms %d/%d)\n",                                     // | || [B.2.2] S1_BM1  ||
+                    idx+1, len(s1Paths), base, reu, lim), nil                                                        // | || [B.2.2] S1_BM2  ||
+            }                                                                                                        // | || [B.2.2] END_S1H ||
+        }                                                                                                            // | || [B.2.2] END_S1C ||
+        out, dur, rErr := c.runBufferedTool(gccBin, args)                                                            // | || [B.2.2] S1_EXEC ||
         if rErr != nil {                                                                                             // | || [B.2.2] S1_ERR  ||
             msg := fmt.Sprintf("  [S1 %02d/%02d FAIL] %-32s (%dms)\n%s",                                             // | || [B.2.2] S1_FM1  ||
                 idx+1, len(s1Paths), base, dur.Milliseconds(), out)                                                  // | || [B.2.2] S1_FM2  ||
             return msg, fmt.Errorf("stage1 gcc -fanalyzer failed on %s: %w", base, rErr)                             // | || [B.2.2] S1_FRET ||
         }                                                                                                            // | || [B.2.2] END_S1E ||
+        s1Live.Add(1)                                                                                                // | || [B.2.2] S1_LV   ||
+        if dErr == nil && ldg != nil {                                                                               // | || [B.2.2] S1_MNT  ||
+            ldg.Mint(bKey, dig, "semantic", dur.Milliseconds())                                                      // | || [B.2.2] DO_S1M  ||
+        }                                                                                                            // | || [B.2.2] END_S1M ||
         return fmt.Sprintf("  [S1 %02d/%02d OK  ] %-32s (%dms)\n",                                                   // | || [B.2.2] S1_OK1  ||
             idx+1, len(s1Paths), base, dur.Milliseconds()), nil                                                      // | || [B.2.2] S1_OK2  ||
     }                                                                                                                // | || [B.2.2] END_S1F ||
     s1Out, s1Err := RunBoundedPool(h1.AnalyzeJobs, s1Paths, s1Fn)                                                    // | || [B.2.2] END_RS1 ||
     c.flushPoolLines(s1Out)                                                                                          // | || [B.2.2] FLS_S1  ||
+    if ldg != nil {                                                                                                  // | || [B.2.2] SV_S1L  ||
+        _ = ldg.Save()                                                                                               // | || [B.2.2] DO_SV1  ||
+    }                                                                                                                // | || [B.2.2] END_SV1 ||
     if s1Err != nil {                                                                                                // | || [B.2.2] CHK_S1E ||
         return s1Err                                                                                                 // | || [B.2.2] RET_S1E ||
     }                                                                                                                // | || [B.2.2] END_CS1 ||
     h2 := ProbeHostHeadroom(c.Opts.Jobs)                                                                             // | || [B.2.2] PRB_H2  ||
-    s2Rels := track0Stage2Suites()                                                                                   // | || [B.2.2] S2_RELS ||
+    s2Rels := filterSuites(track0Stage2Suites())                                                                     // | || [B.2.2] S2_RELS ||
     s2Paths := make([]string, len(s2Rels))                                                                           // | || [B.2.2] S2_PTHS ||
     for i, r := range s2Rels {                                                                                       // | || [B.2.2] LP_S2P  ||
         s2Paths[i] = filepath.Join(unitRoot, filepath.FromSlash(r))                                                  // | || [B.2.2] MK_S2P  ||
     }                                                                                                                // | || [B.2.2] END_S2P ||
     tidyBin := resolveAnalyzerBin("clang-tidy-21", "clang-tidy")                                                     // | || [B.2.2] RES_TDY ||
     tidyRan, tidyJobs := 0, 0                                                                                        // | || [B.2.2] TDY_CNT ||
+    var s2Baton, s2Live atomic.Int64                                                                                 // | || [B.2.2] S2_CNT  ||
     if c.Opts.NoTools || (!c.Opts.DryRun && tidyBin == "") {                                                         // | || [B.2.2] SKP_TDY ||
         _, _ = fmt.Fprintln(c.Out, "OMNI [analyze t0] Stage 2/2: clang-tidy [0:AWAIT skipped]")                      // | || [B.2.2] PRT_SKP ||
     } else {                                                                                                         // | || [B.2.2] DO_TDY  ||
@@ -483,6 +532,7 @@ func (c *Context) cmdAnalyze() error {                                          
         }                                                                                                            // | || [B.2.2] END_DTY ||
         tidyJobs = h2.TidyJobs                                                                                       // | || [B.2.2] SET_TJ  ||
         checks := clangTidyAnalyzerChecks()                                                                          // | || [B.2.2] GET_CHK ||
+        s2ToolSig := "stage2:" + tidyBin + ":" + checks + ":-std=c23"                                                // | || [B.2.2] S2_SIG  ||
         _, _ = fmt.Fprintf(c.Out,                                                                                    // | || [B.2.2] PRT_S2H ||
             "OMNI [analyze t0] Stage 2/2: %s (%d suites, j=%d, avail=%dMiB, rsv=%dMiB)\n",                           // | || [B.2.2] PRT_S2A ||
             tidyBin, len(s2Paths), tidyJobs, h2.MemAvailableMiB, h2.ReserveMiB)                                      // | || [B.2.2] PRT_S2B ||
@@ -495,18 +545,35 @@ func (c *Context) cmdAnalyze() error {                                          
                 return fmt.Sprintf("[DRY-RUN] [S2 %02d/%02d] %s %s\n",                                               // | || [B.2.2] S2_DR1  ||
                     idx+1, len(s2Paths), tidyBin, strings.Join(args, " ")), nil                                      // | || [B.2.2] S2_DR2  ||
             }                                                                                                        // | || [B.2.2] END_S2D ||
-            out, dur, rErr := c.runBufferedTool(tidyBin, args)                                                       // | || [B.2.2] S2_EXEC ||
             base := filepath.Base(src)                                                                               // | || [B.2.2] S2_BASE ||
+            bKey := "t0:s2:" + s2Rels[idx]                                                                           // | || [B.2.2] S2_BKEY ||
+            unitRel := "tests/unit/bedrock/" + s2Rels[idx]                                                           // | || [B.2.2] S2_UREL ||
+            dig, dErr := TUClosureSemanticDigest(dag, unitRel, s2ToolSig)                                            // | || [B.2.2] S2_DIG  ||
+            if dErr == nil && ldg != nil {                                                                           // | || [B.2.2] S2_CHK  ||
+                if hit, reu, lim := ldg.CheckAndTouch(bKey, dig, c.Opts.Force); hit {                                // | || [B.2.2] S2_HIT  ||
+                    s2Baton.Add(1)                                                                                   // | || [B.2.2] S2_INC  ||
+                    return fmt.Sprintf("  [S2 %02d/%02d BATON] %-32s (0ms %d/%d)\n",                                 // | || [B.2.2] S2_BM1  ||
+                        idx+1, len(s2Paths), base, reu, lim), nil                                                    // | || [B.2.2] S2_BM2  ||
+                }                                                                                                    // | || [B.2.2] END_S2H ||
+            }                                                                                                        // | || [B.2.2] END_S2C ||
+            out, dur, rErr := c.runBufferedTool(tidyBin, args)                                                       // | || [B.2.2] S2_EXEC ||
             if rErr != nil {                                                                                         // | || [B.2.2] S2_ERR  ||
                 msg := fmt.Sprintf("  [S2 %02d/%02d FAIL] %-32s (%dms)\n%s",                                         // | || [B.2.2] S2_FM1  ||
                     idx+1, len(s2Paths), base, dur.Milliseconds(), out)                                              // | || [B.2.2] S2_FM2  ||
                 return msg, fmt.Errorf("stage2 clang-tidy failed on %s: %w", base, rErr)                             // | || [B.2.2] S2_FRET ||
             }                                                                                                        // | || [B.2.2] END_S2E ||
+            s2Live.Add(1)                                                                                            // | || [B.2.2] S2_LV   ||
+            if dErr == nil && ldg != nil {                                                                           // | || [B.2.2] S2_MNT  ||
+                ldg.Mint(bKey, dig, "semantic", dur.Milliseconds())                                                  // | || [B.2.2] DO_S2M  ||
+            }                                                                                                        // | || [B.2.2] END_S2M ||
             return fmt.Sprintf("  [S2 %02d/%02d OK  ] %-32s (%dms)\n",                                               // | || [B.2.2] S2_OK1  ||
                 idx+1, len(s2Paths), base, dur.Milliseconds()), nil                                                  // | || [B.2.2] S2_OK2  ||
         }                                                                                                            // | || [B.2.2] END_S2F ||
         s2Out, s2Err := RunBoundedPool(tidyJobs, s2Paths, s2Fn)                                                      // | || [B.2.2] END_RS2 ||
         c.flushPoolLines(s2Out)                                                                                      // | || [B.2.2] FLS_S2  ||
+        if ldg != nil {                                                                                              // | || [B.2.2] SV_S2L  ||
+            _ = ldg.Save()                                                                                           // | || [B.2.2] DO_SV2  ||
+        }                                                                                                            // | || [B.2.2] END_SV2 ||
         if s2Err != nil {                                                                                            // | || [B.2.2] CHK_S2E ||
             return s2Err                                                                                             // | || [B.2.2] RET_S2E ||
         }                                                                                                            // | || [B.2.2] END_CS2 ||
@@ -514,9 +581,11 @@ func (c *Context) cmdAnalyze() error {                                          
     }                                                                                                                // | || [B.2.2] END_TDY ||
     hf := ProbeHostHeadroom(c.Opts.Jobs)                                                                             // | || [B.2.2] PRB_HF  ||
     _, _ = fmt.Fprintf(c.Out,                                                                                        // | || [B.2.2] PRT_V1  ||
-        "OMNI [analyze t0] stage1_gcc=%d/%d (j=%d) stage2_tidy=%d/%d (j=%d) "+                                       // | || [B.2.2] PRT_V2  ||
-            "mem_avail=%dMiB reserve=%dMiB VERDICT: +1:PROCEED\n",                                                   // | || [B.2.2] PRT_V3  ||
-        len(s1Paths), len(s1Paths), h1.AnalyzeJobs, tidyRan, len(s2Paths), tidyJobs,                                 // | || [B.2.2] PRT_V4  ||
+        "OMNI [analyze t0] stage1_gcc=%d/%d (j=%d live=%d baton=%d) "+                                               // | || [B.2.2] PRT_V2  ||
+            "stage2_tidy=%d/%d (j=%d live=%d baton=%d) "+                                                            // | || [B.2.2] PRT_V3  ||
+            "mem_avail=%dMiB reserve=%dMiB VERDICT: +1:PROCEED\n",                                                   // | || [B.2.2] PRT_V3B ||
+        len(s1Paths), len(s1Paths), h1.AnalyzeJobs, s1Live.Load(), s1Baton.Load(),                                   // | || [B.2.2] PRT_V4  ||
+        tidyRan, len(s2Paths), tidyJobs, s2Live.Load(), s2Baton.Load(),                                              // | || [B.2.2] PRT_V4B ||
         hf.MemAvailableMiB, hf.ReserveMiB)                                                                           // | || [B.2.2] PRT_V5  ||
     return nil                                                                                                       // | || [B.2.2] RET_AN  ||
 }                                                                                                                    // | || [B.2.2] END_AN  ||
@@ -537,13 +606,13 @@ func (c *Context) cmdAnalyze() error {                                          
 // || +---[ A.0: QA INDEX & Concurrency Cell Bench (class=go_pkg | A.0->A.1..A.6) | Z=0 BENCH ]-------------------------+ || [A.0] QA_INDEX  ||
 // || | - [A.1] [VERIFY]   Always Pass  : `VerifyConcurrencyCalipers()` locks Rev 5, 3072 MiB reserve & stage quotas.   | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Never Fail   : `ProbeConcurrencyLadder()` proves low/nominal/high RAM math & override clamps.| || [A.0] ITEM_2    ||
-// || | - [A.3] [ASSERT]   Assertions   : `PreflightConcurrency()` locks calipers, math ladder & 10/12 suite manifests. | || [A.0] ITEM_3    ||
+// || | - [A.3] [ASSERT]   Assertions   : `PreflightConcurrency()` locks calipers, math ladder & 13/15 suite manifests. | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Triad & DAR  : `ConcurrencyTriadGate()` + `DAR_MAP 1..4` recovery coordinates.               | || [A.0] ITEM_4    ||
 // || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
 // || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_pkg`, `no_leak=true`).                | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (O.2..O.4 Caliper Verification) | Z=0 ALWAYS_PASS ]-------------------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Checks Rev 5, 3072 MiB reserve, calibrated worker RAM/max budgets, 10/12 suite counts & corridor.   | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Checks Rev 5, 3072 MiB reserve, calibrated worker RAM/max budgets, 13/15 suite counts & corridor.   | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Ensures empirically measured RAM budgets cannot silently drop below safety thresholds.              | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Evaluates pure arithmetic invariants inside `VerifyConcurrencyCalipers()` with zero I/O.            | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Immutable Geometry & RAM Budget Caliper Check (`VerifyConcurrencyCalipers`) ]---------------------- | || [A.1.1] CALIPER ||
@@ -555,7 +624,7 @@ func VerifyConcurrencyCalipers() bool {                                         
         CTestWorkerRAMMiB == 64 && CTestMaxWorkers == 10 &&                                                          // | || [A.1.1] CT_PIN  ||
         AnalyzeWorkerRAMMiB == 3584 && AnalyzeMaxWorkers == 3 &&                                                     // | || [A.1.1] AN_PIN  ||
         TidyWorkerRAMMiB == 512 && TidyMaxWorkers == 4 &&                                                            // | || [A.1.1] TD_PIN  ||
-        AnalyzeStage1SuiteCount == 10 && AnalyzeStage2SuiteCount == 12 &&                                            // | || [A.1.1] STG_PIN ||
+        AnalyzeStage1SuiteCount == 16 && AnalyzeStage2SuiteCount == 18 &&                                            // | || [A.1.1] STG_PIN ||
         (ConcurrencyWordMinBits/2) == ConcurrencyTritMinLanes &&                                                     // | || [A.1.1] LAD_PIN ||
         ConcurrencyFallbackMinCap > 0 &&                                                                             // | || [A.1.1] MIN_NZ  ||
         ConcurrencyFallbackMinCap <= ConcurrencyIdealCap &&                                                          // | || [A.1.1] MID_PIN ||
@@ -591,7 +660,7 @@ func ProbeConcurrencyLadder() error {                                           
 }                                                                                                                    // | || [A.2.1] END_PRB ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Preflight & Suite Quota Invariants) | Z=0 ASSERTIONS ]-----------+ || [A.3] ASSERT    ||
-// || | DOC: WHAT - Asserts calipers, RAM ladder math & exact 10-floor Stage 1 / 12-suite Stage 2 manifest lengths.     | || [A.3] DOC_WHAT  ||
+// || | DOC: WHAT - Asserts calipers, RAM ladder math & exact 13-floor Stage 1 / 15-suite Stage 2 manifest lengths.     | || [A.3] DOC_WHAT  ||
 // || | DOC: WHY  - Traps any suite-list skew or budget drift before `omni analyze t0` or CMake builds ever launch.     | || [A.3] DOC_WHY   ||
 // || | DOC: HOW  - Composes `VerifyConcurrencyCalipers()` + `ProbeConcurrencyLadder()` in `PreflightConcurrency()`.    | || [A.3] DOC_HOW   ||
 // || | ---[ A.3.1: Composite Non-Destructive Preflight Assertion (`PreflightConcurrency`) ]--------------------------- | ||[A.3.1] PREFLIGHT||
@@ -631,7 +700,7 @@ func ConcurrencyTriadGate(capVal uint32) StatusCode {                           
 // || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------ | || [A.4.2] DAR_MAP ||
 // || | DAR_MAP 1: sec=A.1 -> target=ram_calipers | fix=restore O.2..O.4 3072 MiB reserve & empirical MiB/worker pins   | || [A.4.2] DAR_1   ||
 // || | DAR_MAP 2: sec=A.2 -> target=ladder_math | fix=repair B.1.1 ComputeLadderJobs / clampJobOverride floor guards   | || [A.4.2] DAR_2   ||
-// || | DAR_MAP 3: sec=A.3 -> target=suite_roster | fix=sync B.2.2 Stage 1 (10 floors) & Stage 2 (12 suites) manifests  | || [A.4.2] DAR_3   ||
+// || | DAR_MAP 3: sec=A.3 -> target=suite_roster | fix=sync B.2.2 Stage 1 (13 floors) & Stage 2 (15 suites) manifests  | || [A.4.2] DAR_3   ||
 // || | DAR_MAP 4: sec=A.4 -> target=triad_bounds | fix=pass capacity inside [ConcurrencyFallbackMinCap..MaxCap]        | || [A.4.2] DAR_4   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]------------+ || [A.5] PROOF     ||
@@ -705,7 +774,7 @@ const ConcurrencyModuleID string = "omnicode.track7.infra.omni.runner.concurrenc
 // ||   :   `cmdAnalyze()` honoring the 3072 MiB desktop reserve and sequential Stage 1 -> Stage 2 baton discipline.    : || [C.4] ENGINE+   ||
 // ||   : @closing_contract class=go_pkg | archetype=go_closing | readiness_probe=true | module_id=true                 : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ t4_positions=4 | third_key=true | zero_deps=true | cgo=false | no_leak=true                : || [C.4] CONTR_2   ||
-// ||   : witness_proceed: Stage 1 gcc -fanalyzer (10 floors) & Stage 2 clang-tidy (12 suites) pass inside RAM borders. : || [C.4] WIT_PRO   ||
+// ||   : witness_proceed: Stage 1 gcc -fanalyzer (11 floors) & Stage 2 clang-tidy (13 suites) pass inside RAM borders. : || [C.4] WIT_PRO   ||
 // ||   : witness_await: Tight memory or non-Linux hosts safely clamp to j=1, and dry-run/no-tools rest cleanly.        : || [C.4] WIT_AWT   ||
 // ||   : witness_rollback: Failing Stage 1 aborts cleanly before Stage 2 launches; invalid targets exit code 1.        : || [C.4] WIT_RBK   ||
 // ||   : witness_halt: Broken RAM reserve calipers or suite manifest skew lock preflight closed before execution.      : || [C.4] WIT_HLT   ||

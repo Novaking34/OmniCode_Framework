@@ -46,8 +46,13 @@
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 # || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | [ slate ] Validator Crate        | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-# || Level 2 Chambers: O.1 Package | O.2 Firewall | O.3 Bounds | O.4 Isolation | O.5 Model | O.6 Gate                     || [Z:0] BLUEPRINT ||
+# || Level 2 Chambers: [O.0] Index | O.1 Package | O.2 Firewall | O.3 Bounds | O.4 Isolation | O.5 Model | O.6 Gate       || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Validator Crate Slate Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [O.0] INDEX     ||
+# || | - [O.1..O.2] Folded `[ [package] ]`/`[ [workspace] ]` identity & empty `[ [dependencies] ]` W^X firewall.        | || [O.0] ITEM_1    ||
+# || | - [O.3..O.4] MSRV 1.93.1 / Rust 2024 bounds & companion `Cargo.toml` isolation boundary.                         | || [O.0] ITEM_2    ||
+# || | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                | || [O.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # ||                                                                                                                      || [O.1] OPEN      ||
 # || +---[ O.1: Folded Package & Workspace Declarations | Z=0 SLATE SURFACE ]-------------------------------------------+ || [O.1] Z=0 BOX   ||
 [ [package] ]                                                                                                         # | || [O.1] PACKAGE   ||
@@ -88,7 +93,7 @@
 # ||   : Validator package identity, isolated workspace boundary, and empty dependency wall ready for Block 3.          : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Crate Slate & Lint Wall                   | [Z:+1] BODY      || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Crate Slate & Lint Wall                  | [Z:+1] BODY      || [Z:+1] BODY     ||
 # || Level 2 Cogs: [B.0] Org Map | [B.1] [lib] | [B.2] [[bin]] | [B.3] [[test]] | [B.4] Lints | [B.5..B.6] WHY & Contract || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # ||                                                                                                                      || [B.0] OPEN      ||
@@ -146,7 +151,9 @@
 # +=======================================================================================================================+===================+
 # ||                                                                                                                      || [A.0] OPEN      ||
 # || +---[ A.0: QA INDEX & VERIFICATION BENCH (AUDIT --> CLOSING) | Z=0 ATRIUM ]----------------------------------------+ || [A.0] MAP       ||
-# || | [A.1] Zero-Dep Test Supply-Chain Firewall | [A.2] Mirrored Cargo QA Bounds & T4 Halt Matrix                      | || [A.0] STEP_1    ||
+# || | [A.1] [VERIFY]   Always Pass   : Zero-dep test supply-chain firewall (`[ [dev-dependencies] ]` strictly empty).  | || [A.0] STEP_1    ||
+# || | [A.2] [VALIDATE] [ASSERT] Live : Mirrored `[ [package.metadata.audit] ]` QA bounds & 4-ladder test tiers.        | || [A.0] STEP_2    ||
+# || | [A.3] [EMERGE]   [PROOF]  Gate : Dual-audience WHY & `@audit_contract` honesty check before Block 5 profiles.    | || [A.0] STEP_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # ||                                                                                                                      || [A.1] OPEN      ||
 # || +---[ A.1: ZERO-DEP TEST SUPPLY-CHAIN FIREWALL (Strictly Empty [ [dev-dependencies] ]) | Z=0 WALL ]----------------+ || [A.1] DEPS      ||

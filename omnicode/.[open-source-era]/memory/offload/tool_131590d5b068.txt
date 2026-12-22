@@ -1,0 +1,23 @@
+{
+  "updated_utc": "2026-12-20T01:25:55Z",
+  "operator_id": "seanje_lenox_wise",
+  "active_scene": "ERA_SUBSTRATE",
+  "scene_rail": "+1:PROCEED",
+  "active_batons": [
+    "baton-ollama-weights (local-silicon:2 +1:ACTIVE)",
+    "baton-track0 (track0-bedrock:4 +1:ACTIVE)"
+  ],
+  "last_block_eval": "1 thoughts | 4/6 rungs sealed | 2 active batons",
+  "t4_state": "+1:PROCEED",
+  "checkpoints": [
+    "Local Gemma 4 E4B (num_predict=-1, 16K IDEAL context) and Filesystem-as-Context rolling sync are verified live; system posture is stable."
+  ],
+  "compactions_count": 0,
+  "offload": {
+    "offload_dir": "/home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/offload",
+    "files_count": 0,
+    "total_bytes": 0
+  },
+  "ledger_path": "/home/professorseanex/OmniCode/omnicode/.[open-source-era]/memory/ACTIVE_CONTEXT_SYNC.md",
+  "agents_mirror_path": "/home/professorseanex/OmniCode/omnicode/.agents/scratchpads/active/era_active_context_sync.md"
+}

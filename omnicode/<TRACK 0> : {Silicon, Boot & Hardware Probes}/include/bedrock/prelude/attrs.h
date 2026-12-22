@@ -344,7 +344,7 @@ enum omnicode_prelude_attrs_axioms {                                            
 /** @brief Active 4-lane compiler attribute capability bitmask (0x00..0x0F). */                                      // | || [O.4.3] DOC_MK  ||
 #define OMNI_ATTRS_TIER_MASK ((uint16_t)(OMNI_ATTRS_CAP_LO | OMNI_ATTRS_CAP_HI))                                   // ==| || [O.4.3] CAP_MSK ||
 /** @brief 2-bit provenance bitmask: 0=fallback, 1=config/, 2=data/, 3=config/+data/. */                             // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_attrs_source {                                                                                 // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_attrs_source OMNI_ENUM_U32 {                                                                   // | || [O.4.3] SRC_ENM ||
   OMNI_ATTRS_SRC_FALLBACK = 0,    /**< Pure in-file survival fallback (bit 0=0, bit 1=0). */                         // | || [O.4.3] SRC_FLB ||
   OMNI_ATTRS_SRC_CONFIG = 1,      /**< Loaded from config/ or -D override (bit 0=1). */                              // | || [O.4.3] SRC_CFG ||
   OMNI_ATTRS_SRC_DATA = 2,        /**< Loaded from data/ or explicit caller card (bit 1=1). */                       // | || [O.4.3] SRC_DAT ||

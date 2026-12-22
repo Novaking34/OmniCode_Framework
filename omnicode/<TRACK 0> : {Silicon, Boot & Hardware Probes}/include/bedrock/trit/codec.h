@@ -375,7 +375,7 @@ enum omnicode_trit_codec_axioms {                                               
 // || | ---[ O.4.3: Twin-Rail Codec Enums & 8B/20B Flight Card POD Ontology (!__ASSEMBLER__) ]------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
 /** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
-typedef enum omnicode_trit_codec_source {                                                                            // | || [O.4.3] SRC_ENM ||
+typedef enum omnicode_trit_codec_source OMNI_ENUM_U32 {                                                              // | || [O.4.3] SRC_ENM ||
   OMNI_TRIT_CODEC_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                               // | || [O.4.3] SRC_FLB ||
   OMNI_TRIT_CODEC_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                           // | || [O.4.3] SRC_CFG ||
   OMNI_TRIT_CODEC_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                // | || [O.4.3] SRC_DAT ||
@@ -1005,8 +1005,8 @@ omni_dual_rail8_decode_i16(omnicode_dual_rail8_t w, int16_t *out) OMNI_NOEXCEPT 
   if (out == OMNI_NULL) { return OMNI_TRIT_ERR_NULL; }                                                               // | || [B.4.1] D8_NUL  ||
   if (!omni_dual_rail8_is_clean(w)) { *out = 0; return OMNI_TRIT_ERR_NULL; }                                         // | || [B.4.1] D8_CLN  ||
   for (i = 0U; i < (uint8_t)OMNI_DUAL_RAIL8_TRITS; ++i) {                                                            // | || [B.4.1] D8_LOOP ||
-    if (((w.pos >> i) & 1U) != 0U) { acc += weight; }                                                                // | || [B.4.1] D8_P    ||
-    else if (((w.neg >> i) & 1U) != 0U) { acc -= weight; }                                                           // | || [B.4.1] D8_N    ||
+    if ((((unsigned int)w.pos >> i) & 1U) != 0U) { acc += weight; }                                                  // | || [B.4.1] D8_P    ||
+    else if ((((unsigned int)w.neg >> i) & 1U) != 0U) { acc -= weight; }                                             // | || [B.4.1] D8_N    ||
     weight *= r3;                                                                                                    // | || [B.4.1] D8_W3   ||
   }                                                                                                                  // | || [B.4.1] D8_ELP  ||
   *out = (int16_t)acc;                                                                                               // | || [B.4.1] D8_SET  ||
