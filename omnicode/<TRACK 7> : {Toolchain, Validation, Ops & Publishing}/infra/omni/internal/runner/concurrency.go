@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -119,8 +119,8 @@ const (                                                                         
 // || | DOC: HOW  - Declares exported uint32 constants matching sibling `runner.go` & `commands_ext.go` Rev 5 pins.     | || [O.3] DOC_HOW   ||
 const (                                                                                                              // | || [O.3] P_BEG     ||
     ConcurrencyInterfaceRev uint32 = 5                                                                               // | || [O.3] REV5      ||
-    AnalyzeStage1SuiteCount uint32 = 16                                                                              // | || [O.3] STG1_16   ||
-    AnalyzeStage2SuiteCount uint32 = 18                                                                              // | || [O.3] STG2_18   ||
+    AnalyzeStage1SuiteCount uint32 = 17                                                                              // | || [O.3] STG1_17   ||
+    AnalyzeStage2SuiteCount uint32 = 19                                                                              // | || [O.3] STG2_19   ||
     ConcurrencyWordMinBits  uint32 = 16                                                                              // | || [O.3] BIT_MIN   ||
     ConcurrencyTritMinLanes uint32 = 8                                                                               // | || [O.3] TRT_MIN   ||
 )                                                                                                                    // | || [O.3] P_END     ||
@@ -376,6 +376,7 @@ func track0Stage1Suites() []string {                                            
         "isa/c_isa_test.c",                                                                                          // | || [B.2.2] S1_09B  ||
         "capabilities/c_capabilities_test.c",                                                                        // | || [B.2.2] S1_10   ||
         "fs/c_fs_test.c",                                                                                            // | || [B.2.2] S1_11   ||
+        "landmarks/c_landmarks_test.c",                                                                              // | || [B.2.2] S1_11B  ||
         "embodiment/c_embodiment_test.c",                                                                            // | || [B.2.2] S1_12   ||
         "sabbath/c_sabbath_test.c",                                                                                  // | || [B.2.2] S1_13   ||
         "quarantine/c_quarantine_test.c",                                                                            // | || [B.2.2] S1_14   ||
@@ -624,7 +625,7 @@ func VerifyConcurrencyCalipers() bool {                                         
         CTestWorkerRAMMiB == 64 && CTestMaxWorkers == 10 &&                                                          // | || [A.1.1] CT_PIN  ||
         AnalyzeWorkerRAMMiB == 3584 && AnalyzeMaxWorkers == 3 &&                                                     // | || [A.1.1] AN_PIN  ||
         TidyWorkerRAMMiB == 512 && TidyMaxWorkers == 4 &&                                                            // | || [A.1.1] TD_PIN  ||
-        AnalyzeStage1SuiteCount == 16 && AnalyzeStage2SuiteCount == 18 &&                                            // | || [A.1.1] STG_PIN ||
+        AnalyzeStage1SuiteCount == 17 && AnalyzeStage2SuiteCount == 19 &&                                            // | || [A.1.1] STG_PIN ||
         (ConcurrencyWordMinBits/2) == ConcurrencyTritMinLanes &&                                                     // | || [A.1.1] LAD_PIN ||
         ConcurrencyFallbackMinCap > 0 &&                                                                             // | || [A.1.1] MIN_NZ  ||
         ConcurrencyFallbackMinCap <= ConcurrencyIdealCap &&                                                          // | || [A.1.1] MID_PIN ||

@@ -82,6 +82,7 @@
 || | reg_tribble_cap : 4 B | reg_code_cap : 8 B | reg_label_cap : 16 B | c_specs : 4B / 120B / 3264B                    | || [CAPS: 4/8/16B] ||
 || | token_roster_count : 54 | tribble_symmetry_pairs : 13 | table_abi : RegisterTable / omnicode_reg_table_t           | || [TBL: 3264B/54] ||
 || | reg_mask_space : 8 | reg_tip_table_bit : 0x04 | hub_abi : omnicode_registers_{cfg,flight_card}_t                   | || [HUB: 8/0x04]   ||
+|| | bedrock_limb : 0x0080 | req_limb : 0x000D | csr_closure : 13/13 (-1..-13; @-3 its/local, @-6 yourself/clock)       | || [O.3] LIMB_CSR  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: FOUR SYMMETRIC POLARITY PLANES | Z=0 PARTITION ]----------------------------------------------------------+ || [O.4] PLANES    ||
 || | ROOM 2.3: FOUR SYMMETRIC POLARITY PLANES                                                                           | || [O.4] HEADER    ||

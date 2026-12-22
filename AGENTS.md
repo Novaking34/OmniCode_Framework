@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-12-21
-@updated       2026-12-21
+@updated       2026-12-22
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + MillenniumOS + FaithNet + Tenebris-and-Lux + BIOS
@@ -28,7 +28,7 @@ BLOCK 1: METADATA BLOCK
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=100 col prose).
                2. Pure 7-bit ASCII across every prose, table, and fenced block.
                3. Zero hardcoded secrets, tokens, or credentials in repo files.
-               4. Protects frozen bedrock.h (0x3F) and 9 Pass-2 0B stubs.
+               4. Enforces Wave D closure (`103/103` active headers, `0` stubs, `bedrock.h` `0xFFFF`).
 ================================================================================
 -->
 
@@ -105,7 +105,7 @@ BLOCK 3: BODY BLOCK
 
 | Surface / Path | Role & Current Verified State (`v0.1.3-dev`) |
 | :--- | :--- |
-| `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/` | `90` bedrock headers (`81` active + `9` `0`-byte Pass-2 stubs across `16/16` `DualRail16` limbs; `76/76` Floor `0..4F` headers, `16/16` probes, `10/10` Wave B Rust suites & `35/35` ABI pairs `5/5 +1:STANDARD`), `284` config valves, `17` Rank-0 error shards (`489` codes), `111`-probe 6-dialect CTest matrix |
+| `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/` | `103` bedrock headers (`103/103` active + `0` stubs across `16/16` `DualRail16` limbs `0x0000..0xFFFF`, `18/18` Floor 5 `readers/` `0x1FFFF` + Floor 6 `bedrock.h` `"BDK5"`, `19/19` C probes, `40/40` ABI/profile/config/error schema pairs `5/5 +1:STANDARD`), `307` config valves (`21` tables), `19` Rank-0 error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix |
 | `omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/` | `omnicheck` (0-dep Rust Rev-5 validator + local-only ALGO-02 V2 ledger) and `infra/omni` (0-dep Go 1.26 conductor + `baton.go` earned verification batons) |
 | `omnicode/docs/` | 5-Volume OmniCode Library, `side_work/` project media (`PDF` + `M4A`), and `archive/` (including archived Dec 15 Track 0 pre-readers audit `read_this.txt`) |
 | `omnicode/.[open-source-era]/` | 0-dep Go CPI-SI local/offline substrate harness (Gemma & Qwen fallback) |
@@ -132,12 +132,11 @@ BLOCK 3: BODY BLOCK
      continuations inside C headers.
    - Universal 5-Block Protocol (`Block 1` Metadata -> `Block 2` Opening ->
      `Block 3` Body -> `Block 4` Audit -> `Block 5` Closing).
-3. **Freeze Guards (DO NOT ALTER Until Explicitly Unlocked in Wave C / D):**
+3. **Wave D Closure Guards (`v0.1.3-dev`):**
    - `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/bedrock.h`
-     (`0x3F` capstone).
-   - All `9` Pass-2 `0`-byte placeholder headers under
-     `include/bedrock/landmarks/` (`4` files) and `include/bedrock/readers/`
-     (`5` files).
+     (`0x0000..0xFFFF` `16/16` `DualRail16` capstone, preserving `OMNI_BEDROCK_MASK_PASS1 == 0x003F`).
+   - All `103/103` Floor `0..6` headers are populated, Rev-5 `5/5 +1:STANDARD`, and V2-sealed (`0`
+     remaining `0`-byte Pass-2 stubs).
 4. **Tooling, Archive & Secret Guardrails:**
    - Never run `omnicheck fmt` or `omnicheck seal` on `Makefile`s.
    - Never commit private/sovereign local files: `.env`, `.env.local`,
@@ -301,8 +300,11 @@ BLOCK 5: CLOSING BLOCK
 ### `WITNESS` -- Closing Seal
 
 - **Contract ID:** `root.agents_contract` (`Rev 5`, `v0.1.3-dev`)
-- **Active Frontier:** Waves A & B.1-B.9 + `prelude/ -> quarantine/` Lookback
-  complete; **Wave C (`landmarks/`, Limb `0x0800`)** parked cleanly at `0:AWAIT`.
+- **Active Frontier:** Waves A, B.1-B.9, C (`landmarks/` `0x0800`), Part I
+  (`prelude/ -> landmarks/` + `PRF5` + data/config expansion), and **Wave D
+  (`readers/` `18/18` `0x1FFFF` + Floor 6 `bedrock.h` `0xFFFF` `16/16` `"BDK5"`)**
+  complete (`103/103` headers, `0` stubs, `40/40` schema pairs, `599` error
+  codes); **Post-Wave-D Final Slow Block-by-Block Polish** parked at `0:AWAIT`.
 - **Closing Verdict:** `AGENTS_CONTRACT_SEALED (+1:PROCEED)` -> `CPI- : -SI (CLEAR:AWAIT)`
 
 <!-- END OF BLOCK 5 -->

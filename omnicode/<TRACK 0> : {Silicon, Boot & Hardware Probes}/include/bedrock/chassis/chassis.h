@@ -142,6 +142,18 @@
 #define OMNI_CHASSIS_POD_CFG_BYTES OMNI_U_CONST(8)                                                                   // | || [PIN] CFG=8B    ||
 /** @brief Exact ABI byte size of stack-only omnicode_chassis_flight_card_t POD (20B, 0 pad). */                     // | || [O.3.1] DOC_FC2 ||
 #define OMNI_CHASSIS_POD_FC_BYTES OMNI_U_CONST(20)                                                                   // | || [PIN] FC=20B    ||
+/** @brief Stage-0 Floor 1 limb bit in bedrock.h 16-bit mask (0x0000 = unconditional root). */                       // | || [O.3.1] DOC_LMB ||
+#define OMNI_CHASSIS_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0000)                                                           // | || [PIN] LIMB_0000 ||
+/** @brief Stage-0 Floor 1 prerequisite limb mask in bedrock.h 16-bit DAG (0x0000 = none). */                        // | || [O.3.1] DOC_REQ ||
+#define OMNI_CHASSIS_REQ_LIMB_MASK OMNI_U_CONST(0x0000)                                                              // | || [PIN] REQ_0000  ||
+/** @brief Exact ABI byte size of Floor 5 hydration POD omnicode_chassis_spec_table_t (128B). */                     // | || [O.3.1] DOC_CSB ||
+#define OMNI_CHASSIS_SPEC_TABLE_BYTES OMNI_U_CONST(128)                                                            // ==| || [PIN] CSPEC=128 ||
+/** @brief Little-endian 4-byte ASCII magic for chassis spec table ("CHS5" = 0x35534843). */                         // | || [O.3.1] DOC_CSM ||
+#define OMNI_CHASSIS_SPEC_MAGIC OMNI_U_CONST(0x35534843)                                                           // ==| || [PIN] MAG_CHS5  ||
+/** @brief Exact ABI byte size of Floor 5 hydration POD omnicode_profile_spec_table_t (128B). */                     // | || [O.3.1] DOC_PSB ||
+#define OMNI_PROFILE_SPEC_TABLE_BYTES OMNI_U_CONST(128)                                                            // ==| || [PIN] PSPEC=128 ||
+/** @brief LE 4-byte ASCII magic for hardware profile spec table ("PRF5" = 0x35465250). */                           // | || [O.3.1] DOC_PSM ||
+#define OMNI_PROFILE_SPEC_MAGIC OMNI_U_CONST(0x35465250)                                                           // ==| || [PIN] MAG_PRF5  ||
 // || | ---[ O.3.2: Hoverable Hub Axiom Enumeration & Fault-Probe Constants (!__ASSEMBLER__) ]------------------------- | || [O.3.2] AX_ENUM ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_AX    ||
@@ -325,6 +337,101 @@ typedef struct omnicode_chassis_flight_card {                                   
   int8_t final_t4;          /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                    // | || [FC] FINAL_T4   ||
   uint8_t baton_mask;       /**< Cumulative Floor 1 baton (0x0F on commit_ok=1, else 0, byte 19). */                 // | || [FC] BATON_MSK  ||
 } omnicode_chassis_flight_card_t;                                                                                  // ==| || [FC] END_FC     ||
+/** @brief Stack-only 128B CHS5 hydration POD pinning Floor 1 chassis.toml ABI constants. */                         // | || [O.4.3] DOC_CSP ||
+typedef struct omnicode_chassis_spec_table {                                                                         // | || [O.4.3] CSP_STR ||
+  uint64_t page_huge_1g_bytes;      /**< 1 GiB huge page width 1073741824 (bytes 0..7). */                           // | || [POD] CS_P1G    ||
+  uint32_t spec_magic;              /**< Little-endian magic "CHS5" 0x35534843 (bytes 8..11). */                     // | || [POD] CS_MAG    ||
+  uint32_t page_size_bytes;         /**< Base 4 KiB page width 4096 (bytes 12..15). */                               // | || [POD] CS_P4K    ||
+  uint32_t page_16k_bytes;          /**< 16 KiB page width 16384 (bytes 16..19). */                                  // | || [POD] CS_P16    ||
+  uint32_t page_64k_bytes;          /**< 64 KiB page width 65536 (bytes 20..23). */                                  // | || [POD] CS_P64    ||
+  uint32_t page_huge_bytes;         /**< 2 MiB huge page width 2097152 (bytes 24..27). */                            // | || [POD] CS_P2M    ||
+  uint32_t sram_6t_workstation_line;/**< 6T SRAM transistors per 64B line 3072 (bytes 28..31). */                    // | || [POD] CS_S6T    ||
+  uint16_t interface_rev;           /**< Interface rev pinned at Rev 5 (bytes 32..33). */                            // | || [POD] CS_REV    ||
+  uint16_t sector_size_bytes;       /**< Floppy/disk sector width 512 B (bytes 34..35). */                           // | || [POD] CS_SEC    ||
+  uint16_t view_cols_rescue;        /**< Rescue terminal columns 80 (bytes 36..37). */                               // | || [POD] CS_C80    ||
+  uint16_t view_cols_compact;       /**< Compact terminal columns 100 (bytes 38..39). */                             // | || [POD] CS_C10    ||
+  uint16_t view_cols_content;       /**< Content terminal columns 121 (bytes 40..41). */                             // | || [POD] CS_C12    ||
+  uint16_t view_cols_sovereign;     /**< Option A sovereign columns 143 (bytes 42..43). */                           // | || [POD] CS_C14    ||
+  uint16_t vault_record_bytes;      /**< Option A vault record width 144 B (bytes 44..45). */                        // | || [POD] CS_V14    ||
+  uint16_t view_cols_abs_max;       /**< View columns ceiling 512 (bytes 46..47). */                                 // | || [POD] CS_CMX    ||
+  uint16_t cacheline_min;           /**< Min tier cacheline 32 B (bytes 48..49). */                                  // | || [POD] CS_CL0    ||
+  uint16_t cacheline_ideal;         /**< Ideal tier cacheline 64 B (bytes 50..51). */                                // | || [POD] CS_CL1    ||
+  uint16_t cacheline_max;           /**< Max tier cacheline 128 B (bytes 52..53). */                                 // | || [POD] CS_CL2    ||
+  uint16_t vault_slab_min;          /**< Min 9-CL vault slab 288 B (bytes 54..55). */                                // | || [POD] CS_SL0    ||
+  uint16_t vault_slab_ideal;        /**< Ideal 9-CL vault slab 576 B (bytes 56..57). */                              // | || [POD] CS_SL1    ||
+  uint16_t vault_slab_max;          /**< Max 9-CL vault slab 1152 B (bytes 58..59). */                               // | || [POD] CS_SL2    ||
+  uint16_t regbank_raw_bytes;       /**< Raw 26x8B RegBank width 208 B (bytes 60..61). */                            // | || [POD] CS_RB0    ||
+  uint16_t regbank_stride_min;      /**< Min tier RegBank stride 224 B (bytes 62..63). */                            // | || [POD] CS_RS0    ||
+  uint16_t regbank_stride_ideal;    /**< Ideal/Max RegBank stride 256 B (bytes 64..65). */                           // | || [POD] CS_RS1    ||
+  uint16_t isa_ext_cap_all;         /**< Full 12-bit extended ISA mask 0x0FFF (bytes 66..67). */                     // | || [POD] CS_ISA    ||
+  uint16_t bedrock_limb_bit;        /**< Stage-0 bedrock limb bit 0x0000 (bytes 68..69). */                          // | || [POD] CS_LMB    ||
+  uint16_t bedrock_req_mask;        /**< Stage-0 bedrock prerequisite mask 0x0000 (bytes 70..71). */                 // | || [POD] CS_REQ    ||
+  uint8_t leaf_count;               /**< Floor 1 governed leaves 4 (byte 72). */                                     // | || [POD] CS_LVS    ||
+  uint8_t coherent_dag_states;      /**< Coherent Floor 1 DAG subsets 9 (byte 73). */                                // | || [POD] CS_COH    ||
+  uint8_t leaf_mask_all;            /**< Full Floor 1 mask 0x0F (byte 74). */                                        // | || [POD] CS_ALL    ||
+  uint8_t base_leaves_mask;         /**< Floor 1 base leaves mask 0x07 (byte 75). */                                 // | || [POD] CS_BAS    ||
+  uint8_t chassis_probe_bytes;      /**< Packed ChassisProbe size 12 B (byte 76). */                                 // | || [POD] CS_P12    ||
+  uint8_t pod_cfg_bytes;            /**< Hub cfg POD width 8 B (byte 77). */                                         // | || [POD] CS_CF8    ||
+  uint8_t pod_fc_bytes;             /**< Hub Flight Card width 20 B (byte 78). */                                    // | || [POD] CS_FC2    ||
+  uint8_t simd_min;                 /**< Min SIMD width 8 B (byte 79). */                                            // | || [POD] CS_SM0    ||
+  uint8_t simd_base;                /**< Base SIMD width 16 B (byte 80). */                                          // | || [POD] CS_SM1    ||
+  uint8_t simd_ideal;               /**< Ideal SIMD width 32 B (byte 81). */                                         // | || [POD] CS_SM2    ||
+  uint8_t simd_max;                 /**< Max SIMD width 64 B (byte 82). */                                           // | || [POD] CS_SM3    ||
+  uint8_t vault_slab_cachelines;    /**< Vault slab cacheline multiple 9 (byte 83). */                               // | || [POD] CS_CL9    ||
+  uint8_t sram_6t_per_bit;          /**< Transistors per 6T SRAM bit 6 (byte 84). */                                 // | || [POD] CS_6TB    ||
+  uint8_t sram_6t_per_byte;         /**< Transistors per 6T SRAM byte 48 (byte 85). */                               // | || [POD] CS_6T8    ||
+  uint8_t host_trit_ratio;          /**< Binary-to-trit width ratio 2 (byte 86). */                                  // | || [POD] CS_TR2    ||
+  uint8_t sectors_per_4k_page;      /**< 512B sectors per 4K page 8 (byte 87). */                                    // | || [POD] CS_S8P    ||
+  uint8_t reserved_tail[40];        /**< Zero-initialized ABI tail pad (bytes 88..127). */                           // | || [POD] CS_TL0    ||
+} omnicode_chassis_spec_table_t;                                                                                   // ==| || [POD] END_CSP   ||
+/** @brief Stack-only 128B PRF5 hydration POD pinning elasticity_tiers + host_inspiron profiles. */                  // | || [O.4.3] DOC_PSP ||
+typedef struct omnicode_profile_spec_table {                                                                         // | || [O.4.3] PSP_STR ||
+  uint64_t host_cap48_baseline;     /**< Inspiron Core 7 150U 48b cap mask (bytes 0..7). */                          // | || [POD] PS_C48    ||
+  uint64_t shed_all_mask;           /**< Full thermal shed mask 0x0000FFFFFFFFFFFF (bytes 8..15). */                 // | || [POD] PS_SHD    ||
+  uint32_t spec_magic;              /**< Little-endian magic "PRF5" 0x35465250 (bytes 16..19). */                    // | || [POD] PS_MAG    ||
+  uint32_t stage2_arena_bytes;      /**< Stage-2 deterministic arena 1488896 B (bytes 20..23). */                    // | || [POD] PS_ARN    ||
+  uint32_t ram_max_tier_mib;        /**< Max tier workstation RAM floor 65536 MiB (bytes 24..27). */                 // | || [POD] PS_RMX    ||
+  uint32_t audio_hz_min;            /**< Min AFSK audio floor 9600 Hz (bytes 28..31). */                             // | || [POD] PS_AU0    ||
+  uint32_t audio_hz_ideal;          /**< Ideal audio rate 48000 Hz (bytes 32..35). */                                // | || [POD] PS_AU1    ||
+  uint32_t audio_hz_max;            /**< Max studio audio rate 192000 Hz (bytes 36..39). */                          // | || [POD] PS_AU2    ||
+  uint32_t host_ram_total_mib;      /**< Host total DDR5 RAM 15672 MiB (bytes 40..43). */                            // | || [POD] PS_HRT    ||
+  uint32_t host_compute_ram_mib;    /**< Host compute RAM budget 11064 MiB (bytes 44..47). */                        // | || [POD] PS_HRC    ||
+  uint32_t host_swap_total_mib;     /**< Host combined zram+swap 11676 MiB (bytes 48..51). */                        // | || [POD] PS_HSW    ||
+  uint32_t host_l3_kib;             /**< Host L3 cache 12288 KiB (bytes 52..55). */                                  // | || [POD] PS_HL3    ||
+  uint16_t interface_rev;           /**< Interface rev pinned at Rev 5 (bytes 56..57). */                            // | || [POD] PS_REV    ||
+  uint16_t sector_size_bytes;       /**< Profile sector invariant 512 B (bytes 58..59). */                           // | || [POD] PS_SEC    ||
+  uint16_t ram_headless_floor_mib;  /**< Min headless RAM floor 64 MiB (bytes 60..61). */                            // | || [POD] PS_R64    ||
+  uint16_t ram_desktop_floor_mib;   /**< Non-headless RAM reserve 3072 MiB (bytes 62..63). */                        // | || [POD] PS_R3K    ||
+  uint16_t vram_display_floor_mib;  /**< Display scanout VRAM floor 350 MiB (bytes 64..65). */                       // | || [POD] PS_V35    ||
+  uint16_t host_vram_total_mib;     /**< Host MX570 A total VRAM 2048 MiB (bytes 66..67). */                         // | || [POD] PS_V2K    ||
+  uint16_t host_vram_usable_mib;    /**< Host MX570 A compute VRAM 1387 MiB (bytes 68..69). */                       // | || [POD] PS_V13    ||
+  uint16_t clock_hz_min;            /**< Min clock tick 1 Hz (bytes 70..71). */                                      // | || [POD] PS_CK0    ||
+  uint16_t clock_hz_ideal;          /**< Ideal display/clock tick 60 Hz (bytes 72..73). */                           // | || [POD] PS_CK1    ||
+  uint16_t clock_hz_max;            /**< Max clock tick 240 Hz (bytes 74..75). */                                    // | || [POD] PS_CK2    ||
+  uint16_t host_min_freq_mhz;       /**< Host CPU min frequency 400 MHz (bytes 76..77). */                           // | || [POD] PS_FQ0    ||
+  uint16_t host_max_freq_mhz;       /**< Host CPU max turbo 5400 MHz (bytes 78..79). */                              // | || [POD] PS_FQ1    ||
+  uint16_t host_continue_min_ctx;   /**< Host local LLM min context 4096 (bytes 80..81). */                          // | || [POD] PS_CTX    ||
+  uint16_t host_nvme_capacity_gb;   /**< Host Micron 2550 NVMe 1024 GB (bytes 82..83). */                            // | || [POD] PS_NVM    ||
+  uint16_t hal_cap_bits_count;      /**< HAL readiness capability bits 16 (bytes 84..85). */                         // | || [POD] PS_HCB    ||
+  uint16_t host_vault_slab_bytes;   /**< Host ideal 9-CL vault slab 576 B (bytes 86..87). */                         // | || [POD] PS_VSL    ||
+  uint8_t tier_count;               /**< Vertical elasticity tiers 3 (byte 88). */                                   // | || [POD] PS_TC3    ||
+  uint8_t required_surfaces;        /**< Required HAL surfaces 7 (byte 89). */                                       // | || [POD] PS_SF7    ||
+  uint8_t host_physical_cores;      /**< Host physical cores 10 (2P+8E, byte 90). */                                 // | || [POD] PS_C10    ||
+  uint8_t host_logical_threads;     /**< Host logical threads 12 (byte 91). */                                       // | || [POD] PS_T12    ||
+  uint8_t host_p_cores;             /**< Host performance cores 2 (byte 92). */                                      // | || [POD] PS_PC2    ||
+  uint8_t host_e_cores;             /**< Host efficiency cores 8 (byte 93). */                                       // | || [POD] PS_EC8    ||
+  uint8_t host_numa_nodes;          /**< Host NUMA nodes 1 (byte 94). */                                             // | || [POD] PS_NM1    ||
+  uint8_t host_cacheline_bytes;     /**< Host L1/L2 cacheline 64 B (byte 95). */                                     // | || [POD] PS_CL6    ||
+  uint8_t host_simd_bytes;          /**< Host AVX2 SIMD width 32 B (byte 96). */                                     // | || [POD] PS_SM3    ||
+  uint8_t host_phys_addr_bits;      /**< Host PA width 39 bits (byte 97). */                                         // | || [POD] PS_PA3    ||
+  uint8_t host_virt_addr_bits;      /**< Host VA width 48 bits (byte 98). */                                         // | || [POD] PS_VA4    ||
+  uint8_t host_elasticity_tier;     /**< Host reference tier 1 = TIER_IDEAL (byte 99). */                            // | || [POD] PS_TI1    ||
+  uint8_t thermal_floor_min_pct;    /**< Thermal headroom min floor 5 pct (byte 100). */                             // | || [POD] PS_TF0    ||
+  uint8_t thermal_floor_ideal_pct;  /**< Thermal headroom ideal floor 15 pct (byte 101). */                          // | || [POD] PS_TF1    ||
+  uint8_t thermal_floor_max_pct;    /**< Thermal headroom max floor 30 pct (byte 102). */                            // | || [POD] PS_TF2    ||
+  uint8_t host_dram_cache_flag;     /**< Host NVMe DRAM cache flag 0 = DRAM-less (byte 103). */                      // | || [POD] PS_DRM    ||
+  uint8_t reserved_tail[24];        /**< Zero-initialized ABI tail pad (bytes 104..127). */                          // | || [POD] PS_TL0    ||
+} omnicode_profile_spec_table_t;                                                                                   // ==| || [POD] END_PSP   ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_CHASSIS_DEFAULT_CFG. */                                // | || [O.4.3] DOC_DRV ||
 #define OMNI_CHS_DFLT_REV ((uint16_t)OMNI_CHASSIS_AXIOM_REV)                                                         // | || [O.4.3] D_REV   ||
 /** @brief Short internal alias for O.4 target mask inside OMNI_CHASSIS_DEFAULT_CFG. */                              // | || [O.4.3] DOC_DMK ||
@@ -760,8 +867,12 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CFG_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] FC_OPN  ||
     (sizeof(omnicode_chassis_flight_card_t) == OMNI_CHASSIS_POD_FC_BYTES)                                            // | || [A.1.1] FC_A    ||
-        && (OMNI_ALIGNOF(omnicode_chassis_flight_card_t) == OMNI_U_CONST(4)),                                        // | || [A.1.1] FC_B    ||
-    chassis_hub_fc_pod_pin, "omnicode_chassis_flight_card_t must remain 20B with 4B align"                           // | || [A.1.1] FC_MSG  ||
+        && (OMNI_ALIGNOF(omnicode_chassis_flight_card_t) == OMNI_U_CONST(4))                                         // | || [A.1.1] FC_B    ||
+        && (sizeof(omnicode_chassis_spec_table_t) == OMNI_CHASSIS_SPEC_TABLE_BYTES)                                  // | || [A.1.1] FC_C    ||
+        && (OMNI_ALIGNOF(omnicode_chassis_spec_table_t) == OMNI_U_CONST(8))                                          // | || [A.1.1] FC_D    ||
+        && (sizeof(omnicode_profile_spec_table_t) == OMNI_PROFILE_SPEC_TABLE_BYTES)                                  // | || [A.1.1] FC_E    ||
+        && (OMNI_ALIGNOF(omnicode_profile_spec_table_t) == OMNI_U_CONST(8)),                                         // | || [A.1.1] FC_F    ||
+    chassis_hub_fc_pod_pin, "FlightCard 20B/4B and CHS5+PRF5 SpecTables 128B/8B must hold"                           // | || [A.1.1] FC_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_CHASSIS_HUB_HALT == -2) && (OMNI_CHASSIS_HUB_ROLLBACK == -1)                                               // | || [A.1.1] SI_NEG  ||
@@ -1016,6 +1127,166 @@ omni_chassis_protocol_status(const omnicode_chassis_cfg_t *cfg) OMNI_NOEXCEPT { 
   omnicode_chassis_hub_source_t src = OMNI_CHASSIS_SRC_FALLBACK;                                                     // | || [A.2.2] PRO_SR  ||
   return omni_chassis_resolve_cfg(cfg, &res, &src);                                                                // ==| || [A.2.2] PRO_RET ||
 }                                                                                                                    // | || [A.2.2] END_PRO ||
+/** @brief Populate 128B CHS5 hydration POD with canonical Floor 1 chassis.toml fallback values. */                  // | || [A.2.2] DOC_CFB ||
+OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.2.2] RET_CFB ||
+omni_chassis_table_fallback(omnicode_chassis_spec_table_t *out_tbl) OMNI_NOEXCEPT {                                  // | || [A.2.2] FN_CFB  ||
+  if (out_tbl == OMNI_NULL) { return OMNI_CHASSIS_HUB_ROLLBACK; }                                                    // | || [A.2.2] CFB_NL  ||
+  omni_zero_bytes(out_tbl, sizeof(*out_tbl));                                                                        // | || [A.2.2] CFB_ZR  ||
+  out_tbl->page_huge_1g_bytes = (uint64_t)OMNI_U_CONST(1073741824);                                                  // | || [A.2.2] CFB_1G  ||
+  out_tbl->spec_magic = (uint32_t)OMNI_CHASSIS_SPEC_MAGIC;                                                           // | || [A.2.2] CFB_MG  ||
+  out_tbl->page_size_bytes = (uint32_t)OMNI_PAGE_SIZE_BYTES;                                                         // | || [A.2.2] CFB_4K  ||
+  out_tbl->page_16k_bytes = (uint32_t)OMNI_U_CONST(16384);                                                           // | || [A.2.2] CFB_16  ||
+  out_tbl->page_64k_bytes = (uint32_t)OMNI_U_CONST(65536);                                                           // | || [A.2.2] CFB_64  ||
+  out_tbl->page_huge_bytes = (uint32_t)OMNI_U_CONST(2097152);                                                        // | || [A.2.2] CFB_2M  ||
+  out_tbl->sram_6t_workstation_line = (uint32_t)OMNI_U_CONST(3072);                                                  // | || [A.2.2] CFB_6T  ||
+  out_tbl->interface_rev = (uint16_t)OMNI_CHASSIS_AXIOM_REV;                                                         // | || [A.2.2] CFB_RV  ||
+  out_tbl->sector_size_bytes = (uint16_t)OMNI_U_CONST(512);                                                          // | || [A.2.2] CFB_SC  ||
+  out_tbl->view_cols_rescue = (uint16_t)OMNI_VIEW_COLS_RESCUE;                                                       // | || [A.2.2] CFB_V0  ||
+  out_tbl->view_cols_compact = (uint16_t)OMNI_VIEW_COLS_COMPACT;                                                     // | || [A.2.2] CFB_V1  ||
+  out_tbl->view_cols_content = (uint16_t)OMNI_VIEW_COLS_CONTENT;                                                     // | || [A.2.2] CFB_V2  ||
+  out_tbl->view_cols_sovereign = (uint16_t)OMNI_VIEW_COLS_SOVEREIGN;                                                 // | || [A.2.2] CFB_V3  ||
+  out_tbl->vault_record_bytes = (uint16_t)OMNI_U_CONST(144);                                                         // | || [A.2.2] CFB_VR  ||
+  out_tbl->view_cols_abs_max = (uint16_t)OMNI_U_CONST(512);                                                          // | || [A.2.2] CFB_VM  ||
+  out_tbl->cacheline_min = (uint16_t)OMNI_CACHELINE_BYTES_MIN;                                                       // | || [A.2.2] CFB_C0  ||
+  out_tbl->cacheline_ideal = (uint16_t)OMNI_CACHELINE_BYTES;                                                         // | || [A.2.2] CFB_C1  ||
+  out_tbl->cacheline_max = (uint16_t)OMNI_CACHELINE_BYTES_MAX;                                                       // | || [A.2.2] CFB_C2  ||
+  out_tbl->vault_slab_min = (uint16_t)OMNI_VAULT_SLAB_BYTES_MIN;                                                     // | || [A.2.2] CFB_S0  ||
+  out_tbl->vault_slab_ideal = (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL;                                                 // | || [A.2.2] CFB_S1  ||
+  out_tbl->vault_slab_max = (uint16_t)OMNI_VAULT_SLAB_BYTES_MAX;                                                     // | || [A.2.2] CFB_S2  ||
+  out_tbl->regbank_raw_bytes = (uint16_t)OMNI_U_CONST(208);                                                          // | || [A.2.2] CFB_R0  ||
+  out_tbl->regbank_stride_min = (uint16_t)OMNI_REGBANK_STRIDE_BYTES_MIN;                                             // | || [A.2.2] CFB_R1  ||
+  out_tbl->regbank_stride_ideal = (uint16_t)OMNI_REGBANK_STRIDE_BYTES;                                               // | || [A.2.2] CFB_R2  ||
+  out_tbl->isa_ext_cap_all = (uint16_t)OMNI_U_CONST(0x0FFF);                                                         // | || [A.2.2] CFB_IS  ||
+  out_tbl->bedrock_limb_bit = (uint16_t)OMNI_CHASSIS_BEDROCK_LIMB_BIT;                                               // | || [A.2.2] CFB_LB  ||
+  out_tbl->bedrock_req_mask = (uint16_t)OMNI_CHASSIS_REQ_LIMB_MASK;                                                  // | || [A.2.2] CFB_RQ  ||
+  out_tbl->leaf_count = (uint8_t)OMNI_CHASSIS_LEAF_COUNT;                                                            // | || [A.2.2] CFB_LV  ||
+  out_tbl->coherent_dag_states = (uint8_t)OMNI_CHASSIS_COHERENT_STATES;                                              // | || [A.2.2] CFB_CH  ||
+  out_tbl->leaf_mask_all = (uint8_t)OMNI_CHASSIS_MASK_ALL;                                                           // | || [A.2.2] CFB_MA  ||
+  out_tbl->base_leaves_mask = (uint8_t)OMNI_CHASSIS_BASE_LEAVES_MASK;                                                // | || [A.2.2] CFB_BS  ||
+  out_tbl->chassis_probe_bytes = (uint8_t)OMNI_CHASSIS_PROBE_BYTES;                                                  // | || [A.2.2] CFB_PB  ||
+  out_tbl->pod_cfg_bytes = (uint8_t)OMNI_CHASSIS_POD_CFG_BYTES;                                                      // | || [A.2.2] CFB_CF  ||
+  out_tbl->pod_fc_bytes = (uint8_t)OMNI_CHASSIS_POD_FC_BYTES;                                                        // | || [A.2.2] CFB_FC  ||
+  out_tbl->simd_min = (uint8_t)OMNI_U_CONST(8);                                                                      // | || [A.2.2] CFB_M0  ||
+  out_tbl->simd_base = (uint8_t)OMNI_U_CONST(16);                                                                    // | || [A.2.2] CFB_M1  ||
+  out_tbl->simd_ideal = (uint8_t)OMNI_U_CONST(32);                                                                   // | || [A.2.2] CFB_M2  ||
+  out_tbl->simd_max = (uint8_t)OMNI_U_CONST(64);                                                                     // | || [A.2.2] CFB_M3  ||
+  out_tbl->vault_slab_cachelines = (uint8_t)OMNI_U_CONST(9);                                                         // | || [A.2.2] CFB_C9  ||
+  out_tbl->sram_6t_per_bit = (uint8_t)OMNI_U_CONST(6);                                                               // | || [A.2.2] CFB_B6  ||
+  out_tbl->sram_6t_per_byte = (uint8_t)OMNI_U_CONST(48);                                                             // | || [A.2.2] CFB_48  ||
+  out_tbl->host_trit_ratio = (uint8_t)OMNI_U_CONST(2);                                                               // | || [A.2.2] CFB_T2  ||
+  out_tbl->sectors_per_4k_page = (uint8_t)OMNI_U_CONST(8);                                                           // | || [A.2.2] CFB_S8  ||
+  return OMNI_CHASSIS_HUB_PROCEED;                                                                                 // ==| || [A.2.2] CFB_OK  ||
+}                                                                                                                    // | || [A.2.2] END_CFB ||
+/** @brief Validate a 128B CHS5 chassis spec table against Floor 1 compiled axioms. */                               // | || [A.2.2] DOC_CVL ||
+OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.2.2] RET_CVL ||
+omni_chassis_table_validate(const omnicode_chassis_spec_table_t *tbl) OMNI_NOEXCEPT {                                // | || [A.2.2] FN_CVL  ||
+  omnicode_chassis_spec_table_t ref;                                                                                 // | || [A.2.2] CVL_RF  ||
+  if (tbl == OMNI_NULL) { return OMNI_CHASSIS_HUB_ROLLBACK; }                                                        // | || [A.2.2] CVL_NL  ||
+  if ((tbl->spec_magic == 0U) || (tbl->spec_magic == (uint32_t)OMNI_U_CONST(0xFFFFFFFF))                             // | || [A.2.2] CVL_P1  ||
+      || (tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_CHASSIS_POISON_REV)) {                            // | || [A.2.2] CVL_P2  ||
+    return OMNI_CHASSIS_HUB_HALT;                                                                                    // | || [A.2.2] CVL_HL  ||
+  }                                                                                                                  // | || [A.2.2] CVL_EP  ||
+  if (omni_chassis_table_fallback(&ref) != OMNI_CHASSIS_HUB_PROCEED) {                                               // | || [A.2.2] CVL_FB1 ||
+    return OMNI_CHASSIS_HUB_HALT;                                                                                    // | || [A.2.2] CVL_FB2 ||
+  }                                                                                                                  // | || [A.2.2] CVL_FB3 ||
+  if (!omni_bytes_is_all_zero(tbl->reserved_tail, sizeof(tbl->reserved_tail))) {                                     // | || [A.2.2] CVL_TL  ||
+    return OMNI_CHASSIS_HUB_ROLLBACK;                                                                                // | || [A.2.2] CVL_TR  ||
+  }                                                                                                                  // | || [A.2.2] CVL_ET  ||
+  if (!omni_ct_bytes_eq((const uint8_t *)(const void *)tbl,                                                          // | || [A.2.2] CVL_E1  ||
+          (const uint8_t *)(const void *)&ref, sizeof(ref))) {                                                       // | || [A.2.2] CVL_E2  ||
+    return OMNI_CHASSIS_HUB_ROLLBACK;                                                                                // | || [A.2.2] CVL_ER  ||
+  }                                                                                                                  // | || [A.2.2] CVL_EE  ||
+  return OMNI_CHASSIS_HUB_PROCEED;                                                                                 // ==| || [A.2.2] CVL_OK  ||
+}                                                                                                                    // | || [A.2.2] END_CVL ||
+/** @brief Populate 128B PRF5 hydration POD with elasticity_tiers + host_inspiron baselines. */                      // | || [A.2.2] DOC_PFB ||
+OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.2.2] RET_PFB ||
+omni_profile_table_fallback(omnicode_profile_spec_table_t *out_tbl) OMNI_NOEXCEPT {                                  // | || [A.2.2] FN_PFB  ||
+  const uint64_t cap48_hi = ((uint64_t)OMNI_U_CONST(0x00005767)) << 32U;                                             // | || [A.2.2] PFB_CH  ||
+  const uint64_t cap48_lo = (uint64_t)OMNI_U_CONST(0xF3B7FFCF);                                                      // | || [A.2.2] PFB_CL  ||
+  const uint64_t shed_hi = ((uint64_t)OMNI_U_CONST(0x0000FFFF)) << 32U;                                              // | || [A.2.2] PFB_SH  ||
+  const uint64_t shed_lo = (uint64_t)OMNI_U_CONST(0xFFFFFFFF);                                                       // | || [A.2.2] PFB_SL  ||
+  if (out_tbl == OMNI_NULL) { return OMNI_CHASSIS_HUB_ROLLBACK; }                                                    // | || [A.2.2] PFB_NL  ||
+  omni_zero_bytes(out_tbl, sizeof(*out_tbl));                                                                        // | || [A.2.2] PFB_ZR  ||
+  out_tbl->host_cap48_baseline = cap48_hi | cap48_lo;                                                                // | || [A.2.2] PFB_48  ||
+  out_tbl->shed_all_mask = shed_hi | shed_lo;                                                                        // | || [A.2.2] PFB_SD  ||
+  out_tbl->spec_magic = (uint32_t)OMNI_PROFILE_SPEC_MAGIC;                                                           // | || [A.2.2] PFB_MG  ||
+  out_tbl->stage2_arena_bytes = (uint32_t)OMNI_U_CONST(1488896);                                                     // | || [A.2.2] PFB_AR  ||
+  out_tbl->ram_max_tier_mib = (uint32_t)OMNI_U_CONST(65536);                                                         // | || [A.2.2] PFB_RM  ||
+  out_tbl->audio_hz_min = (uint32_t)OMNI_U_CONST(9600);                                                              // | || [A.2.2] PFB_A0  ||
+  out_tbl->audio_hz_ideal = (uint32_t)OMNI_U_CONST(48000);                                                           // | || [A.2.2] PFB_A1  ||
+  out_tbl->audio_hz_max = (uint32_t)OMNI_U_CONST(192000);                                                            // | || [A.2.2] PFB_A2  ||
+  out_tbl->host_ram_total_mib = (uint32_t)OMNI_U_CONST(15672);                                                       // | || [A.2.2] PFB_RT  ||
+  out_tbl->host_compute_ram_mib = (uint32_t)OMNI_U_CONST(11064);                                                     // | || [A.2.2] PFB_RC  ||
+  out_tbl->host_swap_total_mib = (uint32_t)OMNI_U_CONST(11676);                                                      // | || [A.2.2] PFB_SW  ||
+  out_tbl->host_l3_kib = (uint32_t)OMNI_U_CONST(12288);                                                              // | || [A.2.2] PFB_L3  ||
+  out_tbl->interface_rev = (uint16_t)OMNI_CHASSIS_AXIOM_REV;                                                         // | || [A.2.2] PFB_RV  ||
+  out_tbl->sector_size_bytes = (uint16_t)OMNI_U_CONST(512);                                                          // | || [A.2.2] PFB_SC  ||
+  out_tbl->ram_headless_floor_mib = (uint16_t)OMNI_U_CONST(64);                                                      // | || [A.2.2] PFB_R6  ||
+  out_tbl->ram_desktop_floor_mib = (uint16_t)OMNI_U_CONST(3072);                                                     // | || [A.2.2] PFB_R3  ||
+  out_tbl->vram_display_floor_mib = (uint16_t)OMNI_U_CONST(350);                                                     // | || [A.2.2] PFB_V3  ||
+  out_tbl->host_vram_total_mib = (uint16_t)OMNI_U_CONST(2048);                                                       // | || [A.2.2] PFB_V2  ||
+  out_tbl->host_vram_usable_mib = (uint16_t)OMNI_U_CONST(1387);                                                      // | || [A.2.2] PFB_VU  ||
+  out_tbl->clock_hz_min = (uint16_t)OMNI_U_CONST(1);                                                                 // | || [A.2.2] PFB_C0  ||
+  out_tbl->clock_hz_ideal = (uint16_t)OMNI_U_CONST(60);                                                              // | || [A.2.2] PFB_C1  ||
+  out_tbl->clock_hz_max = (uint16_t)OMNI_U_CONST(240);                                                               // | || [A.2.2] PFB_C2  ||
+  out_tbl->host_min_freq_mhz = (uint16_t)OMNI_U_CONST(400);                                                          // | || [A.2.2] PFB_F0  ||
+  out_tbl->host_max_freq_mhz = (uint16_t)OMNI_U_CONST(5400);                                                         // | || [A.2.2] PFB_F1  ||
+  out_tbl->host_continue_min_ctx = (uint16_t)OMNI_U_CONST(4096);                                                     // | || [A.2.2] PFB_CT  ||
+  out_tbl->host_nvme_capacity_gb = (uint16_t)OMNI_U_CONST(1024);                                                     // | || [A.2.2] PFB_NV  ||
+  out_tbl->hal_cap_bits_count = (uint16_t)OMNI_U_CONST(16);                                                          // | || [A.2.2] PFB_HB  ||
+  out_tbl->host_vault_slab_bytes = (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL;                                            // | || [A.2.2] PFB_VS  ||
+  out_tbl->tier_count = (uint8_t)OMNI_U_CONST(3);                                                                    // | || [A.2.2] PFB_T3  ||
+  out_tbl->required_surfaces = (uint8_t)OMNI_U_CONST(7);                                                             // | || [A.2.2] PFB_S7  ||
+  out_tbl->host_physical_cores = (uint8_t)OMNI_U_CONST(10);                                                          // | || [A.2.2] PFB_PC  ||
+  out_tbl->host_logical_threads = (uint8_t)OMNI_U_CONST(12);                                                         // | || [A.2.2] PFB_LT  ||
+  out_tbl->host_p_cores = (uint8_t)OMNI_U_CONST(2);                                                                  // | || [A.2.2] PFB_P2  ||
+  out_tbl->host_e_cores = (uint8_t)OMNI_U_CONST(8);                                                                  // | || [A.2.2] PFB_E8  ||
+  out_tbl->host_numa_nodes = (uint8_t)OMNI_U_CONST(1);                                                               // | || [A.2.2] PFB_N1  ||
+  out_tbl->host_cacheline_bytes = (uint8_t)OMNI_CACHELINE_BYTES;                                                     // | || [A.2.2] PFB_CL  ||
+  out_tbl->host_simd_bytes = (uint8_t)OMNI_U_CONST(32);                                                              // | || [A.2.2] PFB_SM  ||
+  out_tbl->host_phys_addr_bits = (uint8_t)OMNI_U_CONST(39);                                                          // | || [A.2.2] PFB_PA  ||
+  out_tbl->host_virt_addr_bits = (uint8_t)OMNI_U_CONST(48);                                                          // | || [A.2.2] PFB_VA  ||
+  out_tbl->host_elasticity_tier = (uint8_t)OMNI_TIER_IDEAL;                                                          // | || [A.2.2] PFB_ET  ||
+  out_tbl->thermal_floor_min_pct = (uint8_t)OMNI_U_CONST(5);                                                         // | || [A.2.2] PFB_H0  ||
+  out_tbl->thermal_floor_ideal_pct = (uint8_t)OMNI_U_CONST(15);                                                      // | || [A.2.2] PFB_H1  ||
+  out_tbl->thermal_floor_max_pct = (uint8_t)OMNI_U_CONST(30);                                                        // | || [A.2.2] PFB_H2  ||
+  out_tbl->host_dram_cache_flag = (uint8_t)OMNI_U_CONST(0);                                                          // | || [A.2.2] PFB_DR  ||
+  return OMNI_CHASSIS_HUB_PROCEED;                                                                                 // ==| || [A.2.2] PFB_OK  ||
+}                                                                                                                    // | || [A.2.2] END_PFB ||
+/** @brief Validate a 128B PRF5 hardware profile spec table against monotonicity & bounds. */                        // | || [A.2.2] DOC_PVL ||
+OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.2.2] RET_PVL ||
+omni_profile_table_validate(const omnicode_profile_spec_table_t *tbl) OMNI_NOEXCEPT {                                // | || [A.2.2] FN_PVL  ||
+  bool mono_ok;                                                                                                      // | || [A.2.2] PVL_MN  ||
+  bool host_ok;                                                                                                      // | || [A.2.2] PVL_HS  ||
+  if (tbl == OMNI_NULL) { return OMNI_CHASSIS_HUB_ROLLBACK; }                                                        // | || [A.2.2] PVL_NL  ||
+  if ((tbl->spec_magic == 0U) || (tbl->spec_magic == (uint32_t)OMNI_U_CONST(0xFFFFFFFF))                             // | || [A.2.2] PVL_P1  ||
+      || (tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_CHASSIS_POISON_REV)) {                            // | || [A.2.2] PVL_P2  ||
+    return OMNI_CHASSIS_HUB_HALT;                                                                                    // | || [A.2.2] PVL_HL  ||
+  }                                                                                                                  // | || [A.2.2] PVL_EP  ||
+  if ((tbl->spec_magic != (uint32_t)OMNI_PROFILE_SPEC_MAGIC)                                                         // | || [A.2.2] PVL_M1  ||
+      || (tbl->interface_rev != (uint16_t)OMNI_CHASSIS_AXIOM_REV)                                                    // | || [A.2.2] PVL_M2  ||
+      || !omni_bytes_is_all_zero(tbl->reserved_tail, sizeof(tbl->reserved_tail))) {                                  // | || [A.2.2] PVL_M3  ||
+    return OMNI_CHASSIS_HUB_ROLLBACK;                                                                                // | || [A.2.2] PVL_MR  ||
+  }                                                                                                                  // | || [A.2.2] PVL_EM  ||
+  mono_ok = (tbl->sector_size_bytes == 512U) && (tbl->tier_count == 3U)                                              // | || [A.2.2] PVL_K1  ||
+      && (tbl->required_surfaces == 7U) && (tbl->hal_cap_bits_count == 16U)                                          // | || [A.2.2] PVL_K2  ||
+      && (tbl->ram_headless_floor_mib <= tbl->ram_desktop_floor_mib)                                                 // | || [A.2.2] PVL_K3  ||
+      && ((uint32_t)tbl->ram_desktop_floor_mib <= tbl->ram_max_tier_mib)                                             // | || [A.2.2] PVL_K4  ||
+      && (tbl->clock_hz_min < tbl->clock_hz_ideal) && (tbl->clock_hz_ideal < tbl->clock_hz_max)                      // | || [A.2.2] PVL_K5  ||
+      && (tbl->audio_hz_min < tbl->audio_hz_ideal) && (tbl->audio_hz_ideal < tbl->audio_hz_max)                      // | || [A.2.2] PVL_K6  ||
+      && (tbl->thermal_floor_min_pct < tbl->thermal_floor_ideal_pct)                                                 // | || [A.2.2] PVL_K7  ||
+      && (tbl->thermal_floor_ideal_pct < tbl->thermal_floor_max_pct);                                                // | || [A.2.2] PVL_K8  ||
+  host_ok = (tbl->host_p_cores + tbl->host_e_cores == tbl->host_physical_cores)                                      // | || [A.2.2] PVL_H1  ||
+      && (tbl->host_logical_threads >= tbl->host_physical_cores)                                                     // | || [A.2.2] PVL_H2  ||
+      && (tbl->host_compute_ram_mib + (uint32_t)tbl->ram_desktop_floor_mib                                           // | || [A.2.2] PVL_H3A ||
+          <= tbl->host_ram_total_mib)                                                                                // | || [A.2.2] PVL_H3B ||
+      && (tbl->host_vram_usable_mib + tbl->vram_display_floor_mib <= tbl->host_vram_total_mib)                       // | || [A.2.2] PVL_H4  ||
+      && (tbl->host_elasticity_tier <= (uint8_t)OMNI_TIER_MAX)                                                       // | || [A.2.2] PVL_H5  ||
+      && (tbl->host_min_freq_mhz < tbl->host_max_freq_mhz)                                                           // | || [A.2.2] PVL_H6  ||
+      && (tbl->host_continue_min_ctx >= 4096U) && (tbl->host_dram_cache_flag <= 1U);                                 // | || [A.2.2] PVL_H7  ||
+  if (!mono_ok || !host_ok) { return OMNI_CHASSIS_HUB_ROLLBACK; }                                                    // | || [A.2.2] PVL_BD  ||
+  return OMNI_CHASSIS_HUB_PROCEED;                                                                                 // ==| || [A.2.2] PVL_OK  ||
+}                                                                                                                    // | || [A.2.2] END_PVL ||
 /** @brief Sweep all 16 Floor 1 masks, verify 9 coherent states, fault traps & canary safety. */                     // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.2.2] RET_S2  ||
 omni_chassis_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                               // | || [A.2.2] FN_S2   ||
@@ -1061,6 +1332,20 @@ omni_chassis_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                          
   nom_ok = (omni_chassis_resolve_cfg((const omnicode_chassis_cfg_t *)OMNI_NULL, &sink, &src)                         // | || [A.2.2] NOM_1A  ||
             == OMNI_CHASSIS_HUB_AWAIT)                                                                               // | || [A.2.2] NOM_1B  ||
       && (omni_chassis_resolve_cfg(&nom_cfg, &sink, &src) >= OMNI_CHASSIS_HUB_AWAIT);                                // | || [A.2.2] NOM_3   ||
+  {                                                                                                                  // | || [A.2.2] SPT_OPN ||
+    omnicode_chassis_spec_table_t ctbl;                                                                              // | || [A.2.2] SPT_CT  ||
+    omnicode_profile_spec_table_t ptbl;                                                                              // | || [A.2.2] SPT_PT  ||
+    nom_ok = nom_ok && (omni_chassis_table_fallback(&ctbl) == OMNI_CHASSIS_HUB_PROCEED)                              // | || [A.2.2] SPT_CF  ||
+        && (omni_chassis_table_validate(&ctbl) == OMNI_CHASSIS_HUB_PROCEED)                                          // | || [A.2.2] SPT_CV  ||
+        && (omni_profile_table_fallback(&ptbl) == OMNI_CHASSIS_HUB_PROCEED)                                          // | || [A.2.2] SPT_PF  ||
+        && (omni_profile_table_validate(&ptbl) == OMNI_CHASSIS_HUB_PROCEED);                                         // | || [A.2.2] SPT_PV  ||
+    ctbl.reserved_tail[0] = 1U;                                                                                      // | || [A.2.2] SPT_CM  ||
+    ptbl.host_physical_cores = 9U;                                                                                   // | || [A.2.2] SPT_PM  ||
+    rbk_ok = rbk_ok && (omni_chassis_table_validate(&ctbl) == OMNI_CHASSIS_HUB_ROLLBACK)                             // | || [A.2.2] SPT_CR  ||
+        && (omni_profile_table_validate(&ptbl) == OMNI_CHASSIS_HUB_ROLLBACK)                                         // | || [A.2.2] SPT_PR  ||
+        && (omni_chassis_table_validate(OMNI_NULL) == OMNI_CHASSIS_HUB_ROLLBACK)                                     // | || [A.2.2] SPT_CN  ||
+        && (omni_profile_table_validate(OMNI_NULL) == OMNI_CHASSIS_HUB_ROLLBACK);                                    // | || [A.2.2] SPT_PN  ||
+  }                                                                                                                  // | || [A.2.2] SPT_CLS ||
   OMNI_TRIPWIRE_GATE(halt_ok, OMNI_CHASSIS_HUB_HALT);                                                                // | || [A.2.2] S2_HLT  ||
   OMNI_THROW_IF(                                                                                                     // | || [A.2.2] RBK_OPN ||
       (coh_cnt != (unsigned int)OMNI_CHASSIS_AXIOM_COH_ST) || !rbk_ok || !nom_ok,                                    // | || [A.2.2] RBK_C1  ||

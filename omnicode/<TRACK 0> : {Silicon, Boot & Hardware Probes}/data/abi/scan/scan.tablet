@@ -74,6 +74,7 @@
 || | upstream_masks: prelude=0xFF (8 Floor 0 leaves) | sentinels=0x07 (3 Floor 2A leaves)                               | || [O.3] UP_MASKS  ||
 || | schema_anchors: core=5 | toml=[schema] | primary=B2/R2.1 | fallback=B1/R1.1                                        | || [O.3] SCH_ANCH  ||
 || | scan_hub      : leaves=5 | mask_space=32 | dag=6 | tip=0x10 | cfg=8B | fc=20B | omnicode_scan_{cfg,flight_card}_t  | || [HUB: CFG/CARD] ||
+|| | scan_limb     : limb=0x0002 | req=0x0001 | spec=128B SCN5 (omnicode_scan_spec_table_t) | stream_max=1048576 B      | || [O.3] LIMB_SCN5 ||
 || | leaf_axioms   : blocks=5 (0x1F) | caps=[32..192]/[16..96]/[16..64] | fmts=[0:CMP,1:TOML,2:TAB] | mode=0x0F/0x08    | || [O.3] LEAF_AX   ||
 || | parse_bounds  : hex_nibbles=[2,4,8,16] | hex_len=[3..18] | dec_digits=[1..20] | active_c_mask=0x1F (rust=0x07)     | || [O.3] PARSE_AX  ||
 || | path_axioms   : schemes=[NONE,ROM,FAITHNET,VAULTFS] | bytes=[32..4096] | depth=[2..64] | cfg=12B | mode=0x0F/0x08  | || [O.3] PATH_AX   ||

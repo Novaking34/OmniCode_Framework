@@ -69,7 +69,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 2G VAULT BOUNDS & POD GEOMETRY | Z=0 RULER ]--------------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 2G VAULT POD GEOMETRY, VLT5 MAGIC & SUB-HUB CORRIDOR                                               | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x0040 (Wave D) | leaves : 6 | hdrs : 7 | mask : 0x3F/64 | coherent_dag : 7 (00..3F linear)   | || [O.3] BASE      ||
+|| | rev : 5 | limb_bit : 0x0040 | req_limb : 0x000F | leaves : 6 | hdrs : 7 | mask : 0x3F/64 | coherent_dag : 7        | || [O.3] BASE      ||
 || | types/block : rec=144 B | cols=143/121/100/80 | slab=576 B | verse_coord=8 B | block_span=16 B | blocks=1..5       | || [O.3] TYP_BLK   ||
 || | signet/cov  : tags>=8 | flip_stone=16 B | covenant_actor_pod=32 B | rights=48b (hi16==0) | vision=+1/0/-1/-2       | || [O.3] SIG_COV   ||
 || | scr/wire    : canon=31102 | stride=243 | cubes=128 | vx02_hdr=64 B (@0x20000 magic=0x32305856) | wire_cols=143     | || [O.3] SCR_WIR   ||

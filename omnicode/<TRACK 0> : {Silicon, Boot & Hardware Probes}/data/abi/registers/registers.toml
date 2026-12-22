@@ -131,6 +131,11 @@ retired_prefix = "%"                                                            
 subword_write_default = "zero_upper"                                                                                  # | || [O.3] ZUP_DEF   ||
 cap_rights_bits = 48                                                                                                  # | || [O.3] CAP_48B   ||
 registers_interface_rev = 5                                                                                           # | || [O.3] REV=5     ||
+bedrock_limb_bit_hex = "0x0080"                                                                                       # | || [O.3] LIMB=0080 ||
+req_limb_mask_hex = "0x000D"                                                                                          # | || [O.3] REQ=000D  ||
+csr_its_local_slot = -3                                                                                               # | || [O.3] CSR_M3    ||
+csr_yourself_clock_slot = -6                                                                                          # | || [O.3] CSR_M6    ||
+csr_negative_coverage_exact = 13                                                                                      # | || [O.3] CSR_13/13 ||
 leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
 coherent_dag_states = 4                                                                                               # | || [O.3] DAG=4     ||
 pod_cfg_bytes = 8                                                                                                     # | || [O.3] CFG=8B    ||

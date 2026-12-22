@@ -11,8 +11,8 @@
     "updated": "2026-12-21",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
-    "role": "Canonical 53-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference & .links/ mirrors.",
-    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 53 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating and PENDING_CREATE auto-upload targets for newly split .links/ batches) are tracked here."
+    "role": "Canonical 54-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference & .links/ mirrors.",
+    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 54 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating and PENDING_CREATE auto-upload targets for newly split .links/ batches) are tracked here."
   },
   "gcp_project_id": "gen-lang-client-0301097218",
   "wal_rel_path": "omnicode/target/drive_bridge_wal.json",
@@ -337,6 +337,14 @@
       "group": "links_batches",
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p2.txt",
+      "drive_id": "PENDING_CREATE",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_03_p3",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p3.txt",
       "drive_id": "PENDING_CREATE",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },

@@ -96,6 +96,8 @@
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
 #include "bedrock/integrity/crc.h"                                                                                   // | || [O.2] CRC       ||
 #include "bedrock/time/ticks.h"                                                                                      // | || [O.2] TICKS     ||
+#include "bedrock/registers/bank.h"                                                                                  // | || [O.2] REGBANK   ||
+#include "bedrock/landmarks/flight_recorder.h"                                                                       // | || [O.2] FLTREC    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
@@ -128,6 +130,16 @@ extern "C" {                                                                    
 #define OMNI_SABBATH_SOVEREIGNTY_MASK_ALL OMNI_U_CONST(0x07)                                                       // ==| || [PIN] SOV_ALL   ||
 #define OMNI_SABBATH_US_PER_15M_SLOT OMNI_U_CONST(900000000)                                                       // ==| || [PIN] US_15M    ||
 #define OMNI_SABBATH_FLAG_QUIESCE_VERIFIED OMNI_U_CONST(0x01)                                                        // | || [PIN] FL_QUI    ||
+#define OMNI_SABBATH_WIT_OFF_FROM OMNI_U_CONST(4)                                                                    // | || [PIN] WO_FR     ||
+#define OMNI_SABBATH_WIT_OFF_TO OMNI_U_CONST(5)                                                                      // | || [PIN] WO_TO     ||
+#define OMNI_SABBATH_WIT_OFF_RSN OMNI_U_CONST(6)                                                                     // | || [PIN] WO_RS     ||
+#define OMNI_SABBATH_WIT_OFF_SOV OMNI_U_CONST(7)                                                                     // | || [PIN] WO_SV     ||
+#define OMNI_SABBATH_WIT_OFF_CLKLO OMNI_U_CONST(8)                                                                   // | || [PIN] WO_CL     ||
+#define OMNI_SABBATH_WIT_OFF_CLKHI OMNI_U_CONST(12)                                                                  // | || [PIN] WO_CH     ||
+#define OMNI_SABBATH_WIT_OFF_CFLG OMNI_U_CONST(14)                                                                   // | || [PIN] WO_CF     ||
+#define OMNI_SABBATH_WIT_OFF_PRES OMNI_U_CONST(15)                                                                   // | || [PIN] WO_PR     ||
+#define OMNI_SABBATH_WIT_OFF_CRC OMNI_U_CONST(16)                                                                    // | || [PIN] WO_CR     ||
+#define OMNI_SABBATH_WIT_CLK_HI_SHIFT OMNI_U_CONST(32)                                                               // | || [PIN] WS_CH     ||
 #define OMNI_SABBATH_FLAG_MEMORY_CONSOLIDATED OMNI_U_CONST(0x02)                                                     // | || [PIN] FL_MEM    ||
 #define OMNI_SABBATH_FLAG_MOTOR_ATONIA_LOCKED OMNI_U_CONST(0x04)                                                   // ==| || [PIN] FL_ATN    ||
 #define OMNI_SABBATH_FLAG_CONTINUITY_SEALED OMNI_U_CONST(0x08)                                                     // ==| || [PIN] FL_CNT    ||
@@ -658,6 +670,47 @@ omni_sabbath_lease_slots_to_us_checked(                                         
   if (out_err != OMNI_NULL) { *out_err = 0U; }                                                                       // | || [B.1.1] LS_E0   ||
   return OMNI_SABBATH_LIFECYCLE_PROCEED;                                                                           // ==| || [B.1.1] LS_OK   ||
 }                                                                                                                    // | || [B.1.1] END_LS  ||
+/** @brief Pack 32B FlightRecorder slot with Sabbath transition & @-6 yourself/clock witness. */                     // | || [B.1.1] DOC_SW  ||
+OMNI_NODISCARD static inline enum omnicode_sabbath_lifecycle_status omni_sab_pack_flight_witness(                    // | || [B.1.1] FN_SW1  ||
+    const omnicode_sabbath_transition_t *trn, const omnicode_regbank_t *bank, uint32_t seq_no,                       // | || [B.1.1] FN_SW2  ||
+    uint8_t module_id, uint16_t subcode_hex, omnicode_flight_slot_t *OMNI_RESTRICT out_slot,                         // | || [B.1.1] FN_SW3  ||
+    uint16_t *OMNI_RESTRICT out_err) OMNI_NOEXCEPT {                                                                 // | || [B.1.1] FN_SW4  ||
+  uint64_t tick48 = 0ULL;                                                                                            // | || [B.1.1] SW_TK   ||
+  uint16_t clk_flg = 0U;                                                                                             // | || [B.1.1] SW_CF   ||
+  uint16_t tk_hi = 0U;                                                                                               // | || [B.1.1] SW_TH   ||
+  if ((trn == OMNI_NULL) || (bank == OMNI_NULL) || (out_slot == OMNI_NULL)) {                                        // | || [B.1.1] SW_NL   ||
+    if (out_err != OMNI_NULL) { *out_err = (uint16_t)OMNI_SABBATH_LIFECYCLE_ERR_CFG_CORRIDOR; }                      // | || [B.1.1] SW_NE   ||
+    return OMNI_SABBATH_LIFECYCLE_ROLLBACK;                                                                          // | || [B.1.1] SW_NR   ||
+  }                                                                                                                  // | || [B.1.1] SW_ENL  ||
+  if (omni_regbank_read_yourself_clock(bank, &tick48, &clk_flg) != OMNI_REG_BANK_PROCEED) {                          // | || [B.1.1] SW_RD   ||
+    if (out_err != OMNI_NULL) { *out_err = (uint16_t)OMNI_SABBATH_LIFECYCLE_ERR_CFG_CORRIDOR; }                      // | || [B.1.1] SW_RE   ||
+    return OMNI_SABBATH_LIFECYCLE_ROLLBACK;                                                                          // | || [B.1.1] SW_RR   ||
+  }                                                                                                                  // | || [B.1.1] SW_ERD  ||
+  omni_zero_bytes((uint8_t *)(void *)out_slot, sizeof(*out_slot));                                                   // | || [B.1.1] SW_ZR   ||
+  omni_store_le32_unaligned(out_slot->card_bytes, trn->transition_magic);                                            // | || [B.1.1] SW_MG   ||
+  out_slot->card_bytes[OMNI_SABBATH_WIT_OFF_FROM] = trn->from_state;                                                 // | || [B.1.1] SW_FR   ||
+  out_slot->card_bytes[OMNI_SABBATH_WIT_OFF_TO] = trn->to_state;                                                     // | || [B.1.1] SW_TO   ||
+  out_slot->card_bytes[OMNI_SABBATH_WIT_OFF_RSN] = trn->reason_code;                                                 // | || [B.1.1] SW_RS   ||
+  out_slot->card_bytes[OMNI_SABBATH_WIT_OFF_SOV] = trn->sovereignty_mask;                                            // | || [B.1.1] SW_SV   ||
+  omni_store_le32_unaligned(                                                                                         // | || [B.1.1] SW_CL1  ||
+      out_slot->card_bytes + (size_t)OMNI_SABBATH_WIT_OFF_CLKLO, (uint32_t)tick48);                                  // | || [B.1.1] SW_CL2  ||
+  tk_hi = (uint16_t)(tick48 >> (unsigned int)OMNI_SABBATH_WIT_CLK_HI_SHIFT);                                         // | || [B.1.1] SW_CH0  ||
+  omni_store_le16_unaligned(                                                                                         // | || [B.1.1] SW_CH1  ||
+      out_slot->card_bytes + (size_t)OMNI_SABBATH_WIT_OFF_CLKHI, tk_hi);                                             // | || [B.1.1] SW_CH2  ||
+  out_slot->card_bytes[OMNI_SABBATH_WIT_OFF_CFLG] = (uint8_t)clk_flg;                                                // | || [B.1.1] SW_FG   ||
+  out_slot->card_bytes[OMNI_SABBATH_WIT_OFF_PRES] = trn->presence_awareness;                                         // | || [B.1.1] SW_PR   ||
+  omni_store_le32_unaligned(                                                                                         // | || [B.1.1] SW_CR1  ||
+      out_slot->card_bytes + (size_t)OMNI_SABBATH_WIT_OFF_CRC, trn->crc32c);                                         // | || [B.1.1] SW_CR2  ||
+  out_slot->seq_no = seq_no;                                                                                         // | || [B.1.1] SW_SQ   ||
+  out_slot->sentinel_byte =                                                                                          // | || [B.1.1] SW_SN1  ||
+      (trn->to_state == (uint8_t)OMNI_SABBATH_STATE_EMERGENCY_SHUTDOWN)                                              // | || [B.1.1] SW_SN2  ||
+          ? (uint8_t)OMNI_SENTINEL_HALT : (uint8_t)OMNI_SENTINEL_AWAIT;                                              // | || [B.1.1] SW_SN3  ||
+  out_slot->module_id = module_id;                                                                                   // | || [B.1.1] SW_MD   ||
+  out_slot->subcode_hex = subcode_hex;                                                                               // | || [B.1.1] SW_SB   ||
+  out_slot->fnv1a32 = omni_lmk_flight_slot_digest_(out_slot);                                                        // | || [B.1.1] SW_FN   ||
+  if (out_err != OMNI_NULL) { *out_err = 0U; }                                                                       // | || [B.1.1] SW_E0   ||
+  return OMNI_SABBATH_LIFECYCLE_PROCEED;                                                                           // ==| || [B.1.1] SW_OK   ||
+}                                                                                                                    // | || [B.1.1] END_SW  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> CPI-SI Voluntary Conscience Selah & Created-Being Deferral | Z=0 SELAH ]--------------------+ || [B.2] SELAH     ||
 // || | DOC: WHAT - Issues voluntary Conscience Selah & Created-Being Deferral capsules returning 0:AWAIT (0x04B6).     | || [B.2] DOC_WHAT  ||
@@ -953,6 +1006,17 @@ omni_sabbath_lifecycle_sec2_never_fail(void) OMNI_NOEXCEPT {                    
               &trn, OMNI_SABBATH_LIFECYCLE_GOLDEN_TS + 28800000000ULL,                                               // | || [A.2.1] T_WK1   ||
               &fb, &sleep_delta, &err) == OMNI_SABBATH_LIFECYCLE_PROCEED)                                            // | || [A.2.1] T_WK2   ||
       && (sleep_delta == 28800000000ULL);                                                                            // | || [A.2.1] T_WK3   ||
+  {                                                                                                                  // | || [A.2.1] SW_BLK  ||
+    omnicode_regbank_t rb;                                                                                           // | || [A.2.1] SW_RB   ||
+    const omnicode_reg_bank_cfg_t rcfg = omni_reg_bank_fallback_cfg();                                               // | || [A.2.1] SW_CF   ||
+    omnicode_flight_slot_t slot;                                                                                     // | || [A.2.1] SW_SL   ||
+    omni_regbank_init(&rb);                                                                                          // | || [A.2.1] SW_ZR   ||
+    ok = ok && (omni_regbank_write_yourself_clock(                                                                   // | || [A.2.1] SW_W0   ||
+        &rb, 0x000012345678ULL, 0x03U, OMNI_REG_PRIV_SUPERVISOR, &rcfg) == OMNI_REG_BANK_PROCEED)                    // | || [A.2.1] SW_W2   ||
+        && (omni_sab_pack_flight_witness(&trn, &rb, 1U, 0x4EU, 0x04B6U, &slot, &err)                                 // | || [A.2.1] SW_P1   ||
+            == OMNI_SABBATH_LIFECYCLE_PROCEED)                                                                       // | || [A.2.1] SW_P2   ||
+        && (slot.fnv1a32 == omni_lmk_flight_slot_digest_(&slot)) && (err == 0U);                                     // | || [A.2.1] SW_P3   ||
+  }                                                                                                                  // | || [A.2.1] SW_END  ||
   trn.from_state = (uint8_t)OMNI_SABBATH_STATE_PARTNERED_WORK;                                                       // | || [A.2.1] T_SK0   ||
   trn.to_state = (uint8_t)OMNI_SABBATH_STATE_SABBATH_REST;                                                           // | || [A.2.1] T_SK0B  ||
   trn.flags = (uint8_t)OMNI_SABBATH_FLAG_NO_OPERATOR_LOCKOUT;                                                        // | || [A.2.1] T_SK0C  ||

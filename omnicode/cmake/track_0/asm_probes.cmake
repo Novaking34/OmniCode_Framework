@@ -15,7 +15,7 @@
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.cmake.track0.asm_probes                                                                  | || [M.2] ID        ||
 # || | @group         track0.cmake.floor4_asm_probes                                                                    | || [M.2] GROUP     ||
-# || | @layer         Track 0 Floor 4 - Assembly Preprocessor Constant Witness Stager (130 Floor 0..6 Constants)        | || [M.2] LAYER     ||
+# || | @layer         Track 0 Floor 4 - Assembly Preprocessor Constant Witness Stager (142 Floor 0..6 Constants)        | || [M.2] LAYER     ||
 # || | @archetype     operational | cmake_module                                                                        | || [M.2] KIND      ||
 # || | @ontology      ACTIVE build_cog [ cmake_module ] | Floor 4 Track 0 ASM Probes | Option A 143+1 LF = 144 B        | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
@@ -29,16 +29,16 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 4 Assembly Preprocessor Witness Stager)     | || [M.4] SYSTEM    ||
-# || | @role          Stage Out-of-Source `.S` + C Driver Witness Verifying 130 Active Floor 0..6 Bedrock Constants     | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; Unified Single-List 130-Constant ASM Witness Stager Sealed)    | || [M.4] MATURITY  ||
+# || | @role          Stage Out-of-Source `.S` + C Driver Witness Verifying 142 Active Floor 0..6 Bedrock Constants     | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; Unified Single-List 142-Constant ASM Witness Stager Sealed)    | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       zero-deps | CMake >=3.20 + GNU/Clang ASM | out-of-source writer | Triple-Rail T4 | wx_safe        | || [M.5] PROFILE   ||
-# || | @scale         O(1) `.S` rodata table + C driver verifying 130 integer ABI constants across Floors 0..4F+5+6     | || [M.5] SCALE     ||
+# || | @scale         O(1) `.S` rodata table + C driver verifying 142 integer ABI constants across Floors 0..4F+5+6     | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | track0_asm_probes                                                                  | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `<TRACK 0>/CMakeLists.txt`                     | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=20_STAGE1_CONSTS | IDEAL=130_FLOOR0_6_CONSTS | MAX=FULL_PASS1_2_ASM_TABLE         | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_module floor:4 rank:4 track:0 asm_consts:130 t4:triple_rail              | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=20_STAGE1_CONSTS | IDEAL=142_FLOOR0_6_CONSTS | MAX=FULL_PASS1_2_ASM_TABLE         | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_module floor:4 rank:4 track:0 asm_consts:142 t4:triple_rail              | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: toolchain, probe_factory, headers | out: probe_matrix, CMakeLists.txt                         | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
@@ -52,7 +52,7 @@
 # ||   :   "I will establish his kingdom forever, if he be constant to do my commandments and my ordinances, as at      : || [Z:-1] LIGHT    ||
 # ||   :    this day." [C45.217[++--0]]                                                                                 : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Constant assembly-level preprocessor witnesses verify freestanding silicon boundaries safely    : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:c76cb11f0f44db66dc93adbc:db56880835afcb0f023130c436b296eac1d2f0e9f02b14f9       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:36b71230ffae0f2778ad5fd5:a873e452dbaa8195863829c3c577b9487d4b44345ad37758       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -98,7 +98,7 @@ set(OMNI_T0_ASM_PROBES_ALLOW_FETCH FALSE)                                       
 # || | DOC: WHAT - Locks `OMNI_T0_ASM_EXPECTED_CONSTS = 104`, `OMNI_T0_ASM_CONST_PAIRS` & `OMNI_T0_ASM_OBSERVED_CONSTS`.| || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Covers all 57/57 Floor 0..4A + 5 + 6 headers in one module-scope map audited at O.3 & A.1 load time. | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Defines expected count, hoisted `MACRO:EXPECTED` pairs & observed length before Block 3 emitter.     | || [O.3] DOC_HOW   ||
-set(OMNI_T0_ASM_EXPECTED_CONSTS 130)                                                                                  # | || [O.3] EXP_130   ||
+set(OMNI_T0_ASM_EXPECTED_CONSTS 142)                                                                                  # | || [O.3] EXP_142   ||
 set(OMNI_T0_ASM_CONST_PAIRS                                                                                           # | || [O.3] MAP_BEG   ||
     "OMNI_REG_SLOTS_TOTAL:27" "OMNI_REGBANK_SIZE_BYTES:208" "OMNI_TABLET_VAULT_COLS:143"                              # | || [O.3] MAP_01    ||
     "OMNI_REG_PLANE_FIELD_MASK:0x0F" "OMNI_REG_ENTRY_FIELD_MASK:0x7FF" "OMNI_SENTINEL_NULL:0xFF"                      # | || [O.3] MAP_02    ||
@@ -109,13 +109,13 @@ set(OMNI_T0_ASM_CONST_PAIRS                                                     
     "OMNI_CHASSIS_MASK_ALL:0x0F" "OMNI_SENTINELS_MASK_ALL:0x07" "OMNI_TRYTE5_SENTINEL_COUNT:13"                       # | || [O.3] MAP_06    ||
     "OMNI_TRIT_MASK_ALL:0x0F" "OMNI_TRIBBLE3_STATES:27" "OMNI_ORDER_BYTE_BITS:8"                                      # | || [O.3] MAP_07    ||
     "OMNI_BITS_MAX_SHIFT64:64" "OMNI_SCAN_MASK_ALL:0x1F" "OMNI_DUAL_RAIL64_TRITS:64"                                  # | || [O.3] MAP_08    ||
-    "OMNI_REG_MASK_ALL:0x07" "OMNI_REG_TOKEN_ROSTER_COUNT:54" "OMNI_READERS_MASK_ALL:0x07"                            # | || [O.3] MAP_09    ||
+    "OMNI_REG_MASK_ALL:0x07" "OMNI_REG_TOKEN_ROSTER_COUNT:54" "OMNI_READERS_MASK_ALL:0x1FFFF"                         # | || [O.3] MAP_09    ||
     "OMNI_BEDROCK_MASK_PASS1:0x3F" "OMNI_CAP_FEATURE_BITS:48" "OMNI_CAP_MASK_ALL:0x0F"                                # | || [O.3] MAP_10    ||
     "OMNI_CAP_ENVELOPE_COUNT:4" "OMNI_CAP_MASK_ENVELOPE:0x03" "OMNI_CAP_BUS_INTERFACE_REV:5"                          # | || [O.3] MAP_11    ||
     "OMNI_HAL_BUS_DESC_BYTES:64" "OMNI_HAL_SURFACE_COUNT:7" "OMNI_CAP_BUS_BATON_MASK:7"                               # | || [O.3] MAP_12    ||
     "OMNI_CAP_PROBE_INTERFACE_REV:5" "OMNI_BODY_CAPABILITIES_BYTES:128"                                               # | || [O.3] MAP_13A   ||
     "OMNI_CAP_PROBE_BATON_MASK:15" "OMNI_CAPABILITIES_MASK_ALL:0x0F"                                                  # | || [O.3] MAP_13B   ||
-    "OMNI_CAPABILITIES_BEDROCK_LIMB_BIT:0x40"                                                                         # | || [O.3] MAP_14    ||
+    "OMNI_CAPABILITIES_BEDROCK_LIMB_BIT:0x0200"                                                                       # | || [O.3] MAP_14    ||
     "OMNI_DIALECT_INTERFACE_REV:5" "OMNI_ATTRS_INTERFACE_REV:5" "OMNI_TRIAD_INTERFACE_REV:5"                          # | || [O.3] MAP_15    ||
     "OMNI_WIDTH_INTERFACE_REV:5" "OMNI_BYTES_INTERFACE_REV:5" "OMNI_TARGET_INTERFACE_REV:5"                           # | || [O.3] MAP_16    ||
     "OMNI_CHASSIS_PROBE_BYTES:12" "OMNI_DISPATCH_INTERFACE_REV:5" "OMNI_TABLE_INTERFACE_REV:5"                        # | || [O.3] MAP_17    ||
@@ -156,8 +156,14 @@ set(OMNI_T0_ASM_CONST_PAIRS                                                     
     "OMNI_SABBATH_MASK_ALL:0x03" "OMNI_SABBATH_SPEC_TABLE_BYTES:128"                                                  # | || [O.3] MAP_28C   ||
     "OMNI_QUARANTINE_INTERFACE_REV:5" "OMNI_QUARANTINE_BEDROCK_LIMB_BIT:0x8000"                                       # | || [O.3] MAP_29A   ||
     "OMNI_CATCH_ALL_CAPSULE_BYTES:96" "OMNI_CHOICE_CARD_BYTES:64"                                                     # | || [O.3] MAP_29B   ||
-    "OMNI_QUARANTINE_MASK_ALL:0x03" "OMNI_QUARANTINE_SPEC_TABLE_BYTES:128")                                           # | || [O.3] MAP_29C   ||
-list(LENGTH OMNI_T0_ASM_CONST_PAIRS OMNI_T0_ASM_OBSERVED_CONSTS)                                                      # | || [O.3] OBS_130   ||
+    "OMNI_QUARANTINE_MASK_ALL:0x03" "OMNI_QUARANTINE_SPEC_TABLE_BYTES:128"                                            # | || [O.3] MAP_29C   ||
+    "OMNI_LANDMARKS_HUB_INTERFACE_REV:5" "OMNI_LANDMARKS_BEDROCK_LIMB_BIT:0x0800"                                     # | || [O.3] MAP_30A   ||
+    "OMNI_LMK_TYPES_LEAF_BIT:0x01" "OMNI_LMK_HND_LEAF_BIT:0x40"                                                       # | || [O.3] MAP_30B   ||
+    "OMNI_LANDMARKS_MASK_ALL:0x7F" "OMNI_LMK_SPEC_TABLE_BYTES:104"                                                    # | || [O.3] MAP_30C   ||
+    "OMNI_LMK_HANDOFF_BATON_BYTES:64" "OMNI_LMK_ZERO_PAGE_BUDGET_BYTES:512"                                           # | || [O.3] MAP_30D   ||
+    "OMNI_READERS_SPEC_TABLE_BYTES:128" "OMNI_BEDROCK_MASK_ALL:0xFFFF"                                                # | || [O.3] MAP_31A   ||
+    "OMNI_BEDROCK_LIMB_COUNT:16" "OMNI_BEDROCK_SPEC_TABLE_BYTES:128")                                                 # | || [O.3] MAP_31B   ||
+list(LENGTH OMNI_T0_ASM_CONST_PAIRS OMNI_T0_ASM_OBSERVED_CONSTS)                                                      # | || [O.3] OBS_142   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Upstream Floor 0..2 Baton Intake Snapshot | Z=0 SEAM ]--------------------------------------------------+ || [O.4] SEAM      ||
 # || | DOC: WHAT - Captures Floors 0, 1 & 2 readiness batons at Floor 4 module load time.                               | || [O.4] DOC_WHAT  ||
@@ -176,7 +182,7 @@ set(_ap_f2_state "${OMNI_TRACK0_HEADERS_CLOSING_STATE}")                        
 # ||   :   ahead of Body `.S` + driver generation and Block 4 adversarial validation.                                   : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=3 | floor=4 | rank=4 | asm_consts=130 | zero_python=true | wx_safe=true | t4_rails=3      : || [O.6] POSTURE   ||
+# ||   : @intake_posture deps=3 | floor=4 | rank=4 | asm_consts=142 | zero_python=true | wx_safe=true | t4_rails=3      : || [O.6] POSTURE   ||
 # ||   : Floors 0..2 batons snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                           : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -236,6 +242,7 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
         "#include \"bedrock/vault/vault.h\"\n"                                                                        # | || [B.1.1] ASM_I13 ||
         "#include \"bedrock/isa/isa.h\"\n"                                                                            # | || [B.1.1] ASM_I14 ||
         "#include \"bedrock/fs/fs.h\"\n"                                                                              # | || [B.1.1] ASM_I15 ||
+        "#include \"bedrock/landmarks/landmarks.h\"\n"                                                                # | || [B.1.1] ASM_I15B||
         "#include \"bedrock/embodiment/embodiment.h\"\n"                                                              # | || [B.1.1] ASM_I16 ||
         "#include \"bedrock/sabbath/sabbath.h\"\n"                                                                    # | || [B.1.1] ASM_I17 ||
         "#include \"bedrock/quarantine/quarantine.h\"\n"                                                              # | || [B.1.1] ASM_I18 ||
@@ -287,7 +294,7 @@ set(OMNI_T0_ASM_PROBES_BODY_T4 "+1:CLEAR")                                      
 # ||   :   stays lean while checking all 104 silicon constants directly through the GNU/Clang assembler.                : || [B.2] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Delegates out-of-source writes to Floor 1 `omnicode_write_if_changed`,   : || [B.2] ENGINE    ||
 # ||   :   preserving zero Ninja rebuild churn and strict `NULL:TRIPWIRE` / `-1:THROW` guards ahead of Block 4.         : || [B.2] ENGINE+   ||
-# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=1 | asm_consts=130 | t4_rails=3      : || [B.2] CONTRACT  ||
+# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=1 | asm_consts=142 | t4_rails=3      : || [B.2] CONTRACT  ||
 # ||   : @body_contract+ out_of_source=true | non_exec_stack=true | no_leak=true                                        : || [B.2] CONTRACT+ ||
 # ||   : Floor 4 ASM witness stager sealed; yielding baton to Block 4 Audit Airlock.                                    : || [B.2] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
@@ -328,13 +335,13 @@ if(NOT _ap_b0_ok OR NOT _ap_b1_ok OR NOT _ap_b2_ok)                             
     set(_ap_fault_msg                                                                                                 # | || [A.1.1] MG_BTN1 ||
         "ASM Probes Floors 0..2 invalid: f0=${_ap_f0_ready} f1=${_ap_f1_ready} f2=${_ap_f2_ready}")                   # | || [A.1.1] MG_BTN2 ||
 elseif(OMNI_T0_ASM_PROBES_PYTHON_ALLOWED OR OMNI_T0_ASM_PROBES_ALLOW_FETCH                                            # | || [A.1.1] CHK_FW1 ||
-    OR NOT OMNI_T0_ASM_EXPECTED_CONSTS EQUAL 130                                                                      # | || [A.1.1] CHK_FW2 ||
+    OR NOT OMNI_T0_ASM_EXPECTED_CONSTS EQUAL 142                                                                      # | || [A.1.1] CHK_FW2 ||
     OR NOT OMNI_T0_ASM_OBSERVED_CONSTS EQUAL OMNI_T0_ASM_EXPECTED_CONSTS)                                             # | || [A.1.1] CHK_FW3 ||
     set(_ap_sec1 "-1:THROW")                                                                                          # | || [A.1.1] S1_FWL  ||
     set(_ap_dar_sec "A.1")                                                                                            # | || [A.1.1] DS_FWL  ||
     set(_ap_dar_target "quota_firewall")                                                                              # | || [A.1.1] DT_FWL  ||
-    set(_ap_dar_restore "restore O.2 firewall and O.3 130-const parity")                                              # | || [A.1.1] DR_FWL  ||
-    set(_ap_fault_msg "ASM Probes Verify failed: firewall or 130-const quota mutated")                                # | || [A.1.1] MG_FWL  ||
+    set(_ap_dar_restore "restore O.2 firewall and O.3 142-const parity")                                              # | || [A.1.1] DR_FWL  ||
+    set(_ap_fault_msg "ASM Probes Verify failed: firewall or 142-const quota mutated")                                # | || [A.1.1] MG_FWL  ||
 endif()                                                                                                               # | || [A.1.1] END_S1  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial ASM Stager Probes) | Z=0 NEVER_FAIL ]--------------------+ || [A.2] VALIDATE  ||
@@ -484,7 +491,7 @@ endif()                                                                         
 # || | DOC: WHY  - Separates non-test `0:AWAIT` rest cleanly from Floor 0..2 baton or 104-constant quota faults.        | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_T0_ASM_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body`.                    | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 ASM Probe Exit Positions (OMNI_T0_ASM_T4_*) ]------------------------------------- | || [C.2.1] EXITS   ||
-set(OMNI_T0_ASM_T4_PROCEED "+1:PROCEED -> 130-const .S witness stager + Floor 1 writer clear")                        # | || [C.2.1] POS_1   ||
+set(OMNI_T0_ASM_T4_PROCEED "+1:PROCEED -> 142-const .S witness stager + Floor 1 writer clear")                        # | || [C.2.1] POS_1   ||
 set(OMNI_T0_ASM_T4_AWAIT "0:AWAIT -> ASM witness stager idle cleanly while BUILD_TESTING=OFF")                        # | || [C.2.1] POS_2   ||
 set(OMNI_T0_ASM_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit catches baton or guard drift")                            # | || [C.2.1] POS_3   ||
 set(OMNI_T0_ASM_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                        # | || [C.2.1] POS_4   ||

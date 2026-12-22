@@ -111,7 +111,11 @@ tablet_pair = "capabilities.tablet"                                             
 # || | DOC: HOW  - Flat scalar values and hex pins so C/Rust codegen & verification suites consume them verbatim.       | || [O.3] DOC_HOW   ||
 [capabilities_axioms]                                                                                                 # | || [O.3] AXIOMS    ||
 interface_rev = 5                                                                                                     # | || [O.3] REV       ||
-bedrock_limb_bit_hex = "0x40"                                                                                         # | || [O.3] LIMB_BIT  ||
+bedrock_limb_bit_hex = "0x0200"                                                                                       # | || [O.3] LIMB_BIT  ||
+req_limb_mask_hex = "0x008D"                                                                                          # | || [O.3] REQ=008D  ||
+capabilities_spec_table_bytes = 128                                                                                   # | || [O.3] SPEC=128B ||
+capabilities_spec_magic = "CAP5"                                                                                      # | || [O.3] MAG=CAP5  ||
+c_spec_table_struct = "omnicode_capabilities_spec_table_t"                                                            # | || [O.3] SPEC_POD  ||
 leaf_count = 4                                                                                                        # | || [O.3] LEAVES    ||
 sub_hub_mask_hex = "0x0F"                                                                                             # | || [O.3] HUB_MSK   ||
 coherent_masks_hex = ["0x00", "0x01", "0x03", "0x07", "0x0F"]                                                         # | || [O.3] COH_MSK   ||
@@ -514,7 +518,7 @@ expected_feature_bits = 48                                                      
 expected_envelopes = 4                                                                                                # | || [A.1.1] ENVS    ||
 expected_header_entries = 5                                                                                           # | || [A.1.1] HDRS    ||
 active_header_entries = 5                                                                                             # | || [A.1.1] ACT_HDR ||
-bedrock_limb_bit_hex = "0x40"                                                                                         # | || [A.1.1] LIMB    ||
+bedrock_limb_bit_hex = "0x0200"                                                                                       # | || [A.1.1] LIMB    ||
 sub_hub_mask_hex = "0x0F"                                                                                             # | || [A.1.1] HUB_MSK ||
 reserved_upper_bits_zero = true                                                                                       # | || [A.1.1] RSV_ZR  ||
 staged_header_entries = 0                                                                                             # | || [A.1.1] P2_0B   ||

@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/README.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/cmd/cpi-si/main.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/go.mod
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/runners/hook.sh

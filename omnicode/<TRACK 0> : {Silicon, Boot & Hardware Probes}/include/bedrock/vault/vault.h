@@ -112,9 +112,11 @@
 #error "O.3 OMNI_VAULT_INTERFACE_REV diverged from Rev 5 vault hub pin"                                              // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_CHK ||
 #ifndef OMNI_VAULT_BEDROCK_LIMB_BIT                                                                                  // | || [O.3.1] LMB_IF  ||
-/** @brief Future Bedrock Bit 6 limb assignment for Floor 2G vault/ (0x0040 = 64, Wave D mount). */                  // | || [O.3.1] DOC_LMB ||
+/** @brief Bedrock Bit 6 limb assignment for Floor 2G vault/ (0x0040 = 64). */                                       // | || [O.3.1] DOC_LMB ||
 #define OMNI_VAULT_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0040)                                                           // ==| || [PIN] LIMB_40   ||
 #endif /* OMNI_VAULT_BEDROCK_LIMB_BIT */                                                                             // | || [O.3.1] LMB_END ||
+/** @brief Floor 2G prerequisite limb mask in bedrock.h 16-bit DAG (0x000F = Quad I). */                             // | || [O.3.1] DOC_RLM ||
+#define OMNI_VAULT_REQ_LIMB_MASK OMNI_U_CONST(0x000F)                                                                // | || [PIN] REQ_000F  ||
 /** @brief Symbolic off/false routing flag value (0) eliminating bare literals in Block 3..5. */                     // | || [O.3.1] DOC_OFF ||
 #define OMNI_VAULT_FLAG_OFF OMNI_U_CONST(0)                                                                          // | || [PIN] FLAG_OFF  ||
 /** @brief Symbolic on/true routing flag value (1) eliminating bare literals in Block 3..5. */                       // | || [O.3.1] DOC_ON  ||

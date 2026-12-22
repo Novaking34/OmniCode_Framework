@@ -118,8 +118,14 @@
 #if (OMNI_CAPABILITIES_INTERFACE_REV != OMNI_CAPABILITIES_HUB_INTERFACE_REV)                                         // | || [O.3.1] CHK_REV ||
 #error "O.3 OMNI_CAPABILITIES_INTERFACE_REV diverged from Rev 5 capabilities hub pin"                                // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_CHK ||
-/** @brief Track 0 Bedrock orchestrator Limb 6 bit assigned to Floor 4A capabilities (0x40). */                      // | || [O.3.1] DOC_LMB ||
-#define OMNI_CAPABILITIES_BEDROCK_LIMB_BIT OMNI_U_CONST(0x40)                                                      // ==| || [PIN] LIMB=0x40 ||
+/** @brief Track 0 Bedrock orchestrator Limb 9 bit assigned to Floor 4A capabilities (0x0200). */                    // | || [O.3.1] DOC_LMB ||
+#define OMNI_CAPABILITIES_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0200)                                                    // ==| || [PIN] LIMB_0200 ||
+/** @brief Floor 4A prerequisite limb mask in bedrock.h 16-bit DAG (0x008D = sent|trit|intg|reg). */                 // | || [O.3.1] DOC_RLM ||
+#define OMNI_CAPABILITIES_REQ_LIMB_MASK OMNI_U_CONST(0x008D)                                                         // | || [PIN] REQ_008D  ||
+/** @brief Floor 4A spec POD omnicode_capabilities_spec_table_t byte size (128B). */                                 // | || [O.3.1] DOC_SPB ||
+#define OMNI_CAPABILITIES_SPEC_TABLE_BYTES OMNI_U_CONST(128)                                                       // ==| || [PIN] SPEC=128B ||
+/** @brief LE 4-byte ASCII magic for Floor 4A capabilities spec table ("CAP5" = 0x35504143). */                      // | || [O.3.1] DOC_SPM ||
+#define OMNI_CAPABILITIES_SPEC_MAGIC OMNI_U_CONST(0x35504143)                                                      // ==| || [PIN] MAG_CAP5  ||
 /** @brief Symbolic off/false routing flag value (0) eliminating bare literals in Block 3..5. */                     // | || [O.3.1] DOC_OFF ||
 #define OMNI_CAPABILITIES_FLAG_OFF OMNI_U_CONST(0)                                                                   // | || [PIN] FLAG_OFF  ||
 /** @brief Symbolic on/true routing flag value (1) eliminating bare literals in Block 3..5. */                       // | || [O.3.1] DOC_ON  ||
@@ -164,7 +170,7 @@ extern "C" {                                                                    
 /** @brief Hoverable enum mirroring Floor 4A Hub ABI & fault pins (0 runtime footprint). */                          // | || [O.3.2] DOC_AXE ||
 enum omnicode_capabilities_hub_axioms {                                                                              // | || [O.3.2] AX_OPN  ||
   OMNI_CAPABILITIES_AXIOM_REV = 5,          /**< Floor 4A Hub Rev 5 ABI pin (INTERFACE_REV). */                      // | || [O.3.2] AX_REV  ||
-  OMNI_CAPABILITIES_AXIOM_LIMB = 0x40,      /**< Track 0 Bedrock Limb 6 bit (0x40). */                               // | || [O.3.2] AX_LMB  ||
+  OMNI_CAPABILITIES_AXIOM_LIMB = 0x0200,    /**< Track 0 Bedrock Limb 9 bit (0x0200). */                             // | || [O.3.2] AX_LMB  ||
   OMNI_CAPABILITIES_AXIOM_LEAVES = 4,       /**< Total Floor 4A atomic leaves (types..probe = 4). */                 // | || [O.3.2] AX_LVS  ||
   OMNI_CAPABILITIES_AXIOM_COH_ST = 5,       /**< Coherent DAG subsets (00/01/03/07/0F = 5). */                       // | || [O.3.2] AX_COH  ||
   OMNI_CAPABILITIES_AXIOM_SPACE = 16,       /**< Full 4-bit mask sweep cardinality (2^4 = 16). */                    // | || [O.3.2] AX_SPC  ||
@@ -337,6 +343,32 @@ typedef struct omnicode_capabilities_flight_card {                              
   int8_t final_t4;          /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                    // | || [FC] FINAL_T4   ||
   uint8_t baton_mask;       /**< Cumulative Floor 4A baton (0x0F on commit_ok=1, byte 19). */                        // | || [FC] BATON_MSK  ||
 } omnicode_capabilities_flight_card_t;                                                                             // ==| || [FC] END_FC     ||
+/** @brief Stack-only 128B Floor 5 hydration POD for capabilities ABI ("CAP5", 8B align). */                         // | || [O.4.3] DOC_SPT ||
+typedef struct omnicode_capabilities_spec_table {                                                                    // | || [O.4.3] SPT_STR ||
+  uint64_t shed_all_mask;           /**< Full 48-bit capability shed mask (bytes 0..7). */                           // | || [POD] SP_SHD    ||
+  uint64_t dom0_wide_simd_mask;     /**< Domain 0 wide SIMD bits mask 0x34 (bytes 8..15). */                         // | || [POD] SP_D0W    ||
+  uint64_t wide_vec_os_gate_mask;   /**< OS-gated wide vector mask 0x100034 (bytes 16..23). */                       // | || [POD] SP_OSG    ||
+  uint64_t shed_to_scalar_mask;     /**< Shed-to-scalar capability mask 0x1000FF (24..31). */                        // | || [POD] SP_SCL    ||
+  uint32_t spec_magic;              /**< LE ASCII magic "CAP5" 0x35504143 (bytes 32..35). */                         // | || [POD] SP_MAG    ||
+  uint32_t ram_reserve_max_mib;     /**< Hard RAM reserve ceiling 16384 MiB (bytes 36..39). */                       // | || [POD] SP_RMX    ||
+  uint16_t interface_rev;           /**< Interface rev pinned at 5 (bytes 40..41). */                                // | || [POD] SP_REV    ||
+  uint16_t bedrock_limb_bit;        /**< Bedrock limb bit 0x0200 (bytes 42..43). */                                  // | || [POD] SP_LMB    ||
+  uint16_t req_limb_mask;           /**< Prerequisite limb mask 0x008D (bytes 44..45). */                            // | || [POD] SP_REQ    ||
+  uint16_t ram_headless_floor_mib;  /**< Headless RAM floor 64 MiB (bytes 46..47). */                                // | || [POD] SP_RHD    ||
+  uint16_t ram_desktop_reserve_mib; /**< Desktop RAM reserve 3072 MiB (bytes 48..49). */                             // | || [POD] SP_RDS    ||
+  uint16_t vram_display_floor_mib;  /**< Display VRAM floor 350 MiB (bytes 50..51). */                               // | || [POD] SP_VDF    ||
+  uint16_t vram_reserve_max_mib;    /**< Max VRAM reserve 4096 MiB (bytes 52..53). */                                // | || [POD] SP_VMX    ||
+  uint16_t body_caps_bytes;         /**< BodyCapabilities POD width 128 B (bytes 54..55). */                         // | || [POD] SP_BCP    ||
+  uint8_t leaf_count;               /**< Floor 4A atomic leaf count 4 (byte 56). */                                  // | || [POD] SP_LVS    ||
+  uint8_t mask_all;                 /**< Floor 4A full leaf mask 0x0F (byte 57). */                                  // | || [POD] SP_M0F    ||
+  uint8_t coherent_states;          /**< Coherent DAG subset count 5 (byte 58). */                                   // | || [POD] SP_COH    ||
+  uint8_t feature_domain_count;     /**< Capability domain count 6 (byte 59). */                                     // | || [POD] SP_DOM    ||
+  uint8_t feature_bit_count;        /**< Active capability feature bits 48 (byte 60). */                             // | || [POD] SP_F48    ||
+  uint8_t envelope_tier_count;      /**< Elasticity envelope tier count 4 (byte 61). */                              // | || [POD] SP_ENV    ||
+  uint8_t csr_bind_count;           /**< Bound negative CSR slot count 6 (byte 62). */                               // | || [POD] SP_CSR    ||
+  uint8_t hal_bus_desc_bytes;       /**< HalBusDescriptor POD width 64 B (byte 63). */                               // | || [POD] SP_BUS    ||
+  uint8_t reserved_tail[64];        /**< Zero-initialized ABI tail (bytes 64..127). */                               // | || [POD] SP_TL     ||
+} omnicode_capabilities_spec_table_t;                                                                              // ==| || [POD] END_SPT   ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_CAPABILITIES_DEFAULT_CFG. */                           // | || [O.4.3] DOC_DRV ||
 #define OMNI_CPH_DFLT_REV ((uint16_t)OMNI_CAPABILITIES_AXIOM_REV)                                                    // | || [O.4.3] D_REV   ||
 /** @brief Short internal alias for O.4 target mask inside OMNI_CAPABILITIES_DEFAULT_CFG. */                         // | || [O.4.3] DOC_DMK ||
@@ -784,8 +816,8 @@ omni_capabilities_mask_is_coherent(unsigned int mask) OMNI_NOEXCEPT {           
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] REV_OPN ||
     (OMNI_CAPABILITIES_HUB_INTERFACE_REV == OMNI_U_CONST(5))                                                         // | || [A.1.1] REV_A   ||
         && (OMNI_CAPABILITIES_INTERFACE_REV == OMNI_U_CONST(5))                                                      // | || [A.1.1] REV_B   ||
-        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x40)),                                               // | || [A.1.1] REV_C   ||
-    cap_hub_rev_limb_pin, "Floor 4A hub must preserve Rev 5 ABI & Limb 0x40 parity"                                  // | || [A.1.1] REV_MSG ||
+        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x0200)),                                             // | || [A.1.1] REV_C   ||
+    cap_hub_rev_limb_pin, "Floor 4A hub must preserve Rev 5 ABI & Limb 0x0200 parity"                                // | || [A.1.1] REV_MSG ||
 );                                                                                                                 // ==| || [A.1.1] REV_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SPC_OPN ||
     (OMNI_CAPABILITIES_LEAF_COUNT == OMNI_U_CONST(4))                                                                // | || [A.1.1] SPC_A   ||
@@ -820,8 +852,10 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CFG_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] FC_OPN  ||
     (sizeof(omnicode_capabilities_flight_card_t) == OMNI_CAPABILITIES_POD_FC_BYTES)                                  // | || [A.1.1] FC_A    ||
-        && (OMNI_ALIGNOF(omnicode_capabilities_flight_card_t) == OMNI_U_CONST(4)),                                   // | || [A.1.1] FC_B    ||
-    cap_hub_fc_pod_pin, "omnicode_capabilities_flight_card_t must stay 20B with 4B align"                            // | || [A.1.1] FC_MSG  ||
+        && (OMNI_ALIGNOF(omnicode_capabilities_flight_card_t) == OMNI_U_CONST(4))                                    // | || [A.1.1] FC_B    ||
+        && (sizeof(omnicode_capabilities_spec_table_t) == OMNI_CAPABILITIES_SPEC_TABLE_BYTES)                        // | || [A.1.1] SP_A    ||
+        && (OMNI_ALIGNOF(omnicode_capabilities_spec_table_t) == OMNI_U_CONST(8)),                                    // | || [A.1.1] SP_B    ||
+    cap_hub_fc_pod_pin, "cap flight card 20B/4B & CAP5 spec table 128B/8B must hold"                                 // | || [A.1.1] FC_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_CAPABILITIES_HUB_HALT == -2) && (OMNI_CAPABILITIES_HUB_ROLLBACK == -1)                                     // | || [A.1.1] SI_NEG  ||
@@ -1158,6 +1192,58 @@ omni_capabilities_protocol_status(const omnicode_capabilities_cfg_t *cfg) OMNI_N
   omnicode_capabilities_hub_source_t src = OMNI_CAPABILITIES_SRC_FALLBACK;                                           // | || [A.2.2] PRO_SR  ||
   return omni_capabilities_resolve_cfg(cfg, &res, &src);                                                           // ==| || [A.2.2] PRO_RET ||
 }                                                                                                                    // | || [A.2.2] END_PRO ||
+/** @brief Populate 128B CAP5 spec table POD with compiled Floor 4A capabilities axioms. */                          // | || [A.2.2] DOC_TFB ||
+OMNI_NODISCARD static inline enum omnicode_capabilities_hub_status                                                   // | || [A.2.2] RET_TFB ||
+omni_capabilities_table_fallback(omnicode_capabilities_spec_table_t *out_tbl) OMNI_NOEXCEPT {                        // | || [A.2.2] FN_TFB  ||
+  const uint64_t shd_hi = ((uint64_t)OMNI_U_CONST(0x0000FFFF)) << 32U;                                               // | || [A.2.2] TFB_SH  ||
+  const uint64_t shd_lo = (uint64_t)OMNI_U_CONST(0xFFFFFFFF);                                                        // | || [A.2.2] TFB_SL  ||
+  if (out_tbl == OMNI_NULL) { return OMNI_CAPABILITIES_HUB_ROLLBACK; }                                               // | || [A.2.2] TFB_NL  ||
+  omni_zero_bytes(out_tbl, sizeof(*out_tbl));                                                                        // | || [A.2.2] TFB_ZR  ||
+  out_tbl->shed_all_mask = shd_hi | shd_lo;                                                                          // | || [A.2.2] TFB_SA  ||
+  out_tbl->dom0_wide_simd_mask = (uint64_t)OMNI_U_CONST(0x34);                                                       // | || [A.2.2] TFB_DW  ||
+  out_tbl->wide_vec_os_gate_mask = (uint64_t)OMNI_U_CONST(0x00100034);                                               // | || [A.2.2] TFB_OG  ||
+  out_tbl->shed_to_scalar_mask = (uint64_t)OMNI_U_CONST(0x001000FF);                                                 // | || [A.2.2] TFB_SC  ||
+  out_tbl->spec_magic = (uint32_t)OMNI_CAPABILITIES_SPEC_MAGIC;                                                      // | || [A.2.2] TFB_MG  ||
+  out_tbl->ram_reserve_max_mib = (uint32_t)OMNI_U_CONST(16384);                                                      // | || [A.2.2] TFB_RM  ||
+  out_tbl->interface_rev = (uint16_t)OMNI_CAPABILITIES_AXIOM_REV;                                                    // | || [A.2.2] TFB_RV  ||
+  out_tbl->bedrock_limb_bit = (uint16_t)OMNI_CAPABILITIES_BEDROCK_LIMB_BIT;                                          // | || [A.2.2] TFB_LB  ||
+  out_tbl->req_limb_mask = (uint16_t)OMNI_CAPABILITIES_REQ_LIMB_MASK;                                                // | || [A.2.2] TFB_RQ  ||
+  out_tbl->ram_headless_floor_mib = (uint16_t)OMNI_U_CONST(64);                                                      // | || [A.2.2] TFB_RH  ||
+  out_tbl->ram_desktop_reserve_mib = (uint16_t)OMNI_U_CONST(3072);                                                   // | || [A.2.2] TFB_RD  ||
+  out_tbl->vram_display_floor_mib = (uint16_t)OMNI_U_CONST(350);                                                     // | || [A.2.2] TFB_VD  ||
+  out_tbl->vram_reserve_max_mib = (uint16_t)OMNI_U_CONST(4096);                                                      // | || [A.2.2] TFB_VM  ||
+  out_tbl->body_caps_bytes = (uint16_t)OMNI_BODY_CAPABILITIES_BYTES;                                                 // | || [A.2.2] TFB_BC  ||
+  out_tbl->leaf_count = (uint8_t)OMNI_CAPABILITIES_LEAF_COUNT;                                                       // | || [A.2.2] TFB_LV  ||
+  out_tbl->mask_all = (uint8_t)OMNI_CAPABILITIES_MASK_ALL;                                                           // | || [A.2.2] TFB_MK  ||
+  out_tbl->coherent_states = (uint8_t)OMNI_CAPABILITIES_COHERENT_STATES;                                             // | || [A.2.2] TFB_CH  ||
+  out_tbl->feature_domain_count = (uint8_t)OMNI_CAP_DOMAIN_COUNT;                                                    // | || [A.2.2] TFB_DM  ||
+  out_tbl->feature_bit_count = (uint8_t)OMNI_CAP_FEATURE_BITS;                                                       // | || [A.2.2] TFB_FB  ||
+  out_tbl->envelope_tier_count = (uint8_t)OMNI_U_CONST(4);                                                           // | || [A.2.2] TFB_EV  ||
+  out_tbl->csr_bind_count = (uint8_t)OMNI_U_CONST(6);                                                                // | || [A.2.2] TFB_CS  ||
+  out_tbl->hal_bus_desc_bytes = (uint8_t)OMNI_HAL_BUS_DESC_BYTES;                                                    // | || [A.2.2] TFB_HB  ||
+  return OMNI_CAPABILITIES_HUB_PROCEED;                                                                            // ==| || [A.2.2] TFB_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TFB ||
+/** @brief Validate a 128B CAP5 capabilities spec table against Floor 4A compiled axioms. */                         // | || [A.2.2] DOC_TVL ||
+OMNI_NODISCARD static inline enum omnicode_capabilities_hub_status                                                   // | || [A.2.2] RET_TVL ||
+omni_capabilities_table_validate(const omnicode_capabilities_spec_table_t *tbl) OMNI_NOEXCEPT {                      // | || [A.2.2] FN_TVL  ||
+  omnicode_capabilities_spec_table_t ref;                                                                            // | || [A.2.2] TVL_RF  ||
+  if (tbl == OMNI_NULL) { return OMNI_CAPABILITIES_HUB_ROLLBACK; }                                                   // | || [A.2.2] TVL_NL  ||
+  if ((tbl->spec_magic == 0U) || (tbl->spec_magic == (uint32_t)OMNI_U_CONST(0xFFFFFFFF))                             // | || [A.2.2] TVL_P1  ||
+      || (tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_CAPABILITIES_POISON_REV)) {                       // | || [A.2.2] TVL_P2  ||
+    return OMNI_CAPABILITIES_HUB_HALT;                                                                               // | || [A.2.2] TVL_HL  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EP  ||
+  if (omni_capabilities_table_fallback(&ref) != OMNI_CAPABILITIES_HUB_PROCEED) {                                     // | || [A.2.2] TVL_F1  ||
+    return OMNI_CAPABILITIES_HUB_HALT;                                                                               // | || [A.2.2] TVL_F2  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EF  ||
+  if (!omni_bytes_is_all_zero(tbl->reserved_tail, sizeof(tbl->reserved_tail))) {                                     // | || [A.2.2] TVL_TL  ||
+    return OMNI_CAPABILITIES_HUB_ROLLBACK;                                                                           // | || [A.2.2] TVL_TR  ||
+  }                                                                                                                  // | || [A.2.2] TVL_ET  ||
+  if (!omni_ct_bytes_eq((const uint8_t *)(const void *)tbl,                                                          // | || [A.2.2] TVL_E1  ||
+          (const uint8_t *)(const void *)&ref, sizeof(ref))) {                                                       // | || [A.2.2] TVL_E2  ||
+    return OMNI_CAPABILITIES_HUB_ROLLBACK;                                                                           // | || [A.2.2] TVL_ER  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EE  ||
+  return OMNI_CAPABILITIES_HUB_PROCEED;                                                                            // ==| || [A.2.2] TVL_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TVL ||
 /** @brief Sweep all 16 Floor 4A masks, verify 5 coherent states, fault traps & canary safety. */                    // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_capabilities_hub_status                                                   // | || [A.2.2] RET_S2  ||
 omni_capabilities_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                          // | || [A.2.2] FN_S2   ||
@@ -1204,6 +1290,17 @@ omni_capabilities_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                     
                 (const omnicode_capabilities_cfg_t *)OMNI_NULL, &sink, &src)                                         // | || [A.2.2] NOM_1A2 ||
             == OMNI_CAPABILITIES_HUB_AWAIT)                                                                          // | || [A.2.2] NOM_1B  ||
       && (omni_capabilities_resolve_cfg(&nom_cfg, &sink, &src) >= OMNI_CAPABILITIES_HUB_AWAIT);                      // | || [A.2.2] NOM_3   ||
+  {                                                                                                                  // | || [A.2.2] SPT_OPN ||
+    omnicode_capabilities_spec_table_t ctbl;                                                                         // | || [A.2.2] SPT_CT  ||
+    nom_ok = nom_ok && (omni_capabilities_table_fallback(&ctbl) == OMNI_CAPABILITIES_HUB_PROCEED)                    // | || [A.2.2] SPT_FB  ||
+        && (omni_capabilities_table_validate(&ctbl) == OMNI_CAPABILITIES_HUB_PROCEED);                               // | || [A.2.2] SPT_VL  ||
+    ctbl.reserved_tail[0] = 1U;                                                                                      // | || [A.2.2] SPT_MT  ||
+    rbk_ok = rbk_ok && (omni_capabilities_table_validate(&ctbl) == OMNI_CAPABILITIES_HUB_ROLLBACK)                   // | || [A.2.2] SPT_RB  ||
+        && (omni_capabilities_table_validate((const omnicode_capabilities_spec_table_t *)OMNI_NULL)                  // | || [A.2.2] SPT_N1  ||
+            == OMNI_CAPABILITIES_HUB_ROLLBACK);                                                                      // | || [A.2.2] SPT_N2  ||
+    ctbl.spec_magic = 0U;                                                                                            // | || [A.2.2] SPT_PS  ||
+    halt_ok = halt_ok && (omni_capabilities_table_validate(&ctbl) == OMNI_CAPABILITIES_HUB_HALT);                    // | || [A.2.2] SPT_HL  ||
+  }                                                                                                                  // | || [A.2.2] SPT_CLS ||
   OMNI_TRIPWIRE_GATE(halt_ok, OMNI_CAPABILITIES_HUB_HALT);                                                           // | || [A.2.2] S2_HLT  ||
   OMNI_THROW_IF(                                                                                                     // | || [A.2.2] RBK_OPN ||
       (coh_cnt != (unsigned int)OMNI_CAPABILITIES_AXIOM_COH_ST) || !rbk_ok || !nom_ok,                               // | || [A.2.2] RBK_C1  ||
@@ -1235,9 +1332,9 @@ omni_capabilities_hub_self_audit(void) OMNI_NOEXCEPT {                          
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3.1] WIRE_1  ||
     (OMNI_CAPABILITIES_MASK_ALL == OMNI_U_CONST(0x0F))                                                               // | || [A.3.1] WIRE_2  ||
         && (OMNI_CAPABILITIES_COHERENT_STATES == OMNI_U_CONST(5))                                                    // | || [A.3.1] WIRE_3  ||
-        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x40)),                                               // | || [A.3.1] WIRE_3B ||
+        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x0200)),                                             // | || [A.3.1] WIRE_3B ||
     capabilities_orchestrator_mask_wire,                                                                             // | || [A.3.1] WIRE_4  ||
-    "Tripwire: Floor 4A hub mask 0x0F, Limb 0x40 & 5 coherent states must stay locked"                               // | || [A.3.1] WIRE_5  ||
+    "Tripwire: Floor 4A hub mask 0x0F, Limb 0x0200 & 5 coherent states must stay locked"                             // | || [A.3.1] WIRE_5  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_6  ||
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_TG    ||
 extern "C" {                                                                                                         // | || [C++] EXT_TG    ||

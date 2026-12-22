@@ -15,21 +15,21 @@
 # || | @group         track0.data.abi.error_codes                                                                       | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 0 - Floor 5 Readers Rank-0 File-Derived Error Codes ABI                             | || [M.2] LAYER     ||
 # || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
-# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 4 .h Rooms -> 18 Codes              | || [M.2] ONTOLOGY  ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 18 .h Rooms -> 74 Codes             | || [M.2] ONTOLOGY  ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-13                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-13                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-22                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                            | || [M.4] SYSTEM    ||
-# || | @role          Define Floor 5 Readers per-header error sections (4 .h -> 18 atomic codes 0x0501..0x0512)         | || [M.4] ROLE      ||
+# || | @role          Define Floor 5 Readers per-header error sections (18 .h -> 74 atomic codes 0x0501..0x054A)        | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of readers.tablet)                      | || [M.4] MATURITY  ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
-# || | @scale         4 per-.h sections (5 staged 0B Pass-2 stubs) -> 18 file-derived codes (0 on 0xF6 PROCEED)         | || [M.5] SCALE     ||
+# || | @scale         18 per-.h sections (0 staged Pass-2 stubs) -> 74 file-derived codes (0 on 0xF6 PROCEED)           | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @seams         pair: ./readers.tablet | trunks: ../sentinels/sentinels.toml | reg: include/error_codes.toml      | || [M.6] WIRING    ||
 # || | @invariants    1. Strict 1:1 per-.h section geometry ([B.1..B.N] <-> ROOM 3.1..3.N) in 143+1 LF Option A.        | || [M.6] INVAR 1   ||
@@ -43,11 +43,11 @@
 # ||   :   "\"His lord said to him, 'Well done, good and faithful servant. You have been faithful over a few things, I  : || [Z:-1] LIGHT    ||
 # ||   :    will set you over many things. Enter into the joy of your lord.'"                                           : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Floor 5 data readers guard every parsed table stream and twin identity faithfully               : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:b98fbd208cb7298d606d6db8:b105739d5ecafa7bc6cd3e296f1f5c505dbb71c584039b7a       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:78e141f4cd1bb0d60e3e31fa:d026fb8ae9f1cdca192bf2f4199a8ab44bee9a36eaa544d7       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
-# ||   : For Everyday Builders: Exact file-derived alarms for all 4 active Floor 5 Pass-1 readers.                      : || [M.8] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 5 shard with 4 active per-header sections + 5 staged 0B stubs.            : || [M.8] ENGINE    ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs remaining).        : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (0x0501..0x054A, 74 codes).    : || [M.8] ENGINE    ||
 # ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -58,7 +58,7 @@
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Floor 5 Error Shard Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [REQ] O.0 INDEX ||
 # || | - [O.1..O.2] [schema] paired 1:1 with readers.tablet ROOM 2.1 + [opening.policy] (c_branch_exact).               | || [O.0] ITEM_1    ||
-# || | - [O.3..O.4] [error_shard_bounds] (4 .h rooms, 18 codes, 0x0501..0x0512) + [header_code_counts].                 | || [O.0] ITEM_2    ||
+# || | - [O.3..O.4] [error_shard_bounds] (18 .h rooms, 74 codes, 0x0501..0x054A) + [header_code_counts].                | || [O.0] ITEM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Locks shard schema id, name, layer (data/abi/error_codes), rank 0 & stone twin pair.                 | || [O.1] DOC_WHAT  ||
@@ -72,7 +72,7 @@ rank = 0                                                                        
 version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
 coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
-status = "pass1_active_4_mods_5_stubs_0_await"                                                                        # | || [O.1] STATUS    ||
+status = "wave_d1_active_18_mods_0_stubs"                                                                             # | || [O.1] STATUS    ||
 tablet_pair = "readers.tablet"                                                                                        # | || [O.1] PAIR REF  ||
 passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -91,47 +91,61 @@ wiring_registry = "include/error_codes.toml"                                    
 trunk_source = "data/abi/sentinels/sentinels.toml"                                                                    # | || [O.2] TRK_REF   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: FLOOR 5 ERROR SHARD BOUNDS ([error_shard_bounds]) | Z=0 CHAMBER ]---------------------------------------+ || [REQ] O.3 BOUNDS||
-# || | DOC: WHAT - Pins Floor 5 subcode band (0x0501..0x0512), 4 .h rooms, 18 codes & 0 on +1:PROCEED.                  | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Pins Floor 5 subcode band (0x0501..0x054A), 18 .h rooms, 74 codes & 0 on +1:PROCEED.                 | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Ensures Rank-0 shard bounds reconcile 1:1 with include/error_codes.toml and stone twin.              | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Static [error_shard_bounds] scalars govern Block 3 rooms & Block 4 invariants.                       | || [O.3] DOC_HOW   ||
 [error_shard_bounds]                                                                                                  # | || [O.3] TABLE     ||
 floor = "Floor 5 Readers"                                                                                             # | || [O.3] FLOOR     ||
 subcode_min_hex = "0x0501"                                                                                            # | || [O.3] MIN_HEX   ||
-subcode_max_hex = "0x0512"                                                                                            # | || [O.3] MAX_HEX   ||
-covered_modules = 4                                                                                                   # | || [O.3] MODS      ||
-staged_pass2_stubs = 5                                                                                                # | || [O.3] STAGED    ||
-total_error_codes = 18                                                                                                # | || [O.3] CODES     ||
+subcode_max_hex = "0x054A"                                                                                            # | || [O.3] MAX_HEX   ||
+covered_modules = 18                                                                                                  # | || [O.3] MODS      ||
+staged_pass2_stubs = 0                                                                                                # | || [O.3] STAGED    ||
+total_error_codes = 74                                                                                                # | || [O.3] CODES     ||
 proceed_error_codes = 0                                                                                               # | || [O.3] PRD_ZERO  ||
 trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB"]                                                                # | || [O.3] TRUNKS    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: PER-HEADER FILE-DERIVED COUNTS ([header_code_counts]) | Z=0 CHAMBER ]-----------------------------------+ || [O.4] COUNTS    ||
 # || | DOC: WHAT - Declares exact file-derived error code count for each active .h file on this floor.                  | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Zero broad-swept quotas: each header carries only the count dictated by its C code.                  | || [O.4] DOC_WHY   ||
-# || | DOC: HOW  - Sum of [header_code_counts] equals total_error_codes and matches Block 3 B.1..B.N.                   | || [O.4] DOC_HOW   ||
+# || | DOC: HOW  - Sum of [header_code_counts] equals total_error_codes and matches Block 3 B.1..B.18.                  | || [O.4] DOC_HOW   ||
 [header_code_counts]                                                                                                  # | || [O.4] TABLE     ||
 tablet_h = 5                                                                                                          # | || [O.4] H01       ||
 sentinels_rdr_h = 5                                                                                                   # | || [O.4] H02       ||
 registers_rdr_h = 5                                                                                                   # | || [O.4] H03       ||
 readers_h = 3                                                                                                         # | || [O.4] H04       ||
+trit_rdr_h = 4                                                                                                        # | || [O.4] H05       ||
+integrity_rdr_h = 4                                                                                                   # | || [O.4] H06       ||
+time_rdr_h = 4                                                                                                        # | || [O.4] H07       ||
+std_rdr_h = 4                                                                                                         # | || [O.4] H08       ||
+vault_rdr_h = 4                                                                                                       # | || [O.4] H09       ||
+isa_rdr_h = 4                                                                                                         # | || [O.4] H10       ||
+capabilities_rdr_h = 4                                                                                                # | || [O.4] H11       ||
+fs_rdr_h = 4                                                                                                          # | || [O.4] H12       ||
+landmarks_rdr_h = 4                                                                                                   # | || [O.4] H13       ||
+embodiment_rdr_h = 4                                                                                                  # | || [O.4] H14       ||
+sabbath_rdr_h = 4                                                                                                     # | || [O.4] H15       ||
+quarantine_rdr_h = 4                                                                                                  # | || [O.4] H16       ||
+config_rdr_h = 4                                                                                                      # | || [O.4] H17       ||
+profiles_rdr_h = 4                                                                                                    # | || [O.4] H18       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-# ||   : For Everyday Builders: Exact file-derived alarms for all 4 active Floor 5 Pass-1 readers.                      : || [O.5] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 5 shard with 4 active per-header sections + 5 staged 0B stubs.            : || [O.5] ENGINE    ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs).                  : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).     : || [O.5] ENGINE    ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
-# ||   : @intake_posture+ derivation=c_branch_exact | rooms=4 | codes=18 | width_ceiling=143 | no_leak=true             : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ derivation=c_branch_exact | rooms=18 | codes=74 | width_ceiling=143 | no_leak=true            : || [O.6] PROMISE+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 5 4 Per-Header Sections (18 Codes)                    || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Org | [B.1..B.4] One Chamber Per Active .h File | [B.5] WHY & Contract                          || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 5 18 Per-Header Sections (74 Codes)                   || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1..B.18] One Chamber Per Active .h File | [B.19] WHY & Contract                        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.4) | Z=0 NAVIGATION ]---------------------------------+ || [B.0] VISUAL    ||
-# || | - [B.1] [Square] bedrock/readers/tablet.h       :  5 codes (0x0501..0x0505) | ROOM 3.1                           | || [B.0] H01       ||
-# || | - [B.2] [Square] bedrock/readers/sentinels.h    :  5 codes (0x0506..0x050A) | ROOM 3.2                           | || [B.0] H02       ||
-# || | - [B.3] [Square] bedrock/readers/registers.h    :  5 codes (0x050B..0x050F) | ROOM 3.3                           | || [B.0] H03       ||
-# || | - [B.4] [Square] bedrock/readers/readers.h      :  3 codes (0x0510..0x0512) | ROOM 3.4                           | || [B.0] H04       ||
-# || | - [B.5] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                  | || [B.0] WHY       ||
+# || +---[ B.0: INTERNAL ORG CHART (1 SECTION PER .h FILE: B.1..B.18) | Z=0 NAVIGATION ]--------------------------------+ || [B.0] VISUAL    ||
+# || | - [B.1..B.4]   tablet(5), sentinels(5), registers(5), readers(3)             (0x0501..0x0512 | ROOM 3.1..3.4)    | || [B.0] H01_04    ||
+# || | - [B.5..B.9]   trit(4), integrity(4), time(4), std(4), vault(4)              (0x0513..0x0526 | ROOM 3.5..3.9)    | || [B.0] H05_09    ||
+# || | - [B.10..B.14] isa(4), capabilities(4), fs(4), landmarks(4), embodiment(4)   (0x0527..0x053A | ROOM 3.10..3.14)  | || [B.0] H10_14    ||
+# || | - [B.15..B.18] sabbath(4), quarantine(4), config(4), profiles(4)             (0x053B..0x054A | ROOM 3.15..3.18)  | || [B.0] H15_18    ||
+# || | - [B.19] {Circle} Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                 | || [B.0] WHY       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] bedrock/readers/tablet.h (5 Codes | 0x0501..0x0505) | Z=0 SECTION ]----------------------------+ || [B.1] HEADER    ||
 # || | DOC: WHAT - Exact 5 non-PROCEED error codes derived from C branches in bedrock/readers/tablet.h.                 | || [B.1] DOC_W     ||
@@ -308,7 +322,7 @@ macro_sentinel = "0xF9"                                                         
 t4_weight = -1                                                                                                        # | || [B.4] WGT       ||
 t4_state = "-1:THROW"                                                                                                 # | || [B.4] T4        ||
 recoverable = true                                                                                                    # | || [B.4] REC       ||
-summary = "Incoherent or out-of-range OMNI_READERS mask > 0x07."                                                      # | || [B.4] SUM       ||
+summary = "Incoherent or out-of-range OMNI_READERS mask > 0x1FFFF."                                                   # | || [B.4] SUM       ||
 [[error_codes]]                                                                                                       # | || [B.4] 0512      ||
 code_id = "T0.F5.READERS.HOLD_PARTIAL_OR_STUBS"                                                                       # | || [B.4] ID        ||
 subcode_hex = "0x0512"                                                                                                # | || [B.4] HEX       ||
@@ -317,13 +331,601 @@ macro_sentinel = "0xF5"                                                         
 t4_weight = 0                                                                                                         # | || [B.4] WGT       ||
 t4_state = "0:CATCH"                                                                                                  # | || [B.4] T4        ||
 recoverable = true                                                                                                    # | || [B.4] REC       ||
-summary = "Coherent partial mask < 0x07 or 5 Pass-2 0B stubs await."                                                  # | || [B.4] SUM       ||
+summary = "Coherent partial mask < 0x1FFFF awaiting full mount."                                                      # | || [B.4] SUM       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
-# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Exact file-derived alarms for all 4 active Floor 5 Pass-1 readers.                      : || [B.5] HUMAN     ||
-# ||   : For Systems Architects: Rank-0 Floor 5 shard with 4 active per-header sections + 5 staged 0B stubs.            : || [B.5] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | sections=4 | codes=18 | no_leak=true                : || [B.5] CONTR     ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# || +---[ B.5: [Square] bedrock/readers/trit.h (4 Codes | 0x0513..0x0516) | Z=0 SECTION ]------------------------------+ || [B.5] HEADER    ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/trit.h.                   | || [B.5] DOC_W     ||
+# || | DOC: WHY  - Isolates TRT5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.5] DOC_Y     ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.5 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                         | || [B.5] DOC_H     ||
+# || | ---[ B.5.1: Atomic C-Branch Error Codes for trit.h (0x0513..0x0516) ]------------------------------------------- | || [B.5.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.5] 0513      ||
+code_id = "T0.F5.TRIT_RDR.ERR_WX_OR_MAGIC_HALT"                                                                       # | || [B.5] ID        ||
+subcode_hex = "0x0513"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/readers/trit.h"                                                                                     # | || [B.5] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.5] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.5] T4        ||
+recoverable = false                                                                                                   # | || [B.5] REC       ||
+summary = "W^X shebang, bad TRT5 magic, or void rev breach."                                                          # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0514      ||
+code_id = "T0.F5.TRIT_RDR.ERR_NULL_OR_CFG"                                                                            # | || [B.5] ID        ||
+subcode_hex = "0x0514"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/readers/trit.h"                                                                                     # | || [B.5] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0515      ||
+code_id = "T0.F5.TRIT_RDR.ERR_SPEC_PARITY"                                                                            # | || [B.5] ID        ||
+subcode_hex = "0x0515"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/readers/trit.h"                                                                                     # | || [B.5] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.5] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.5] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "TRT5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.5] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.5] 0516      ||
+code_id = "T0.F5.TRIT_RDR.HOLD_FALLBACK_AWAIT"                                                                        # | || [B.5] ID        ||
+subcode_hex = "0x0516"                                                                                                # | || [B.5] HEX       ||
+module = "bedrock/readers/trit.h"                                                                                     # | || [B.5] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.5] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.5] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.5] T4        ||
+recoverable = true                                                                                                    # | || [B.5] REC       ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.5] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
+# || +---[ B.6: [Square] bedrock/readers/integrity.h (4 Codes | 0x0517..0x051A) | Z=0 SECTION ]-------------------------+ || [B.6] HEADER    ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/integrity.h.              | || [B.6] DOC_W     ||
+# || | DOC: WHY  - Isolates Floor 2D integrity hydration faults with strict T4 weight bijection.                        | || [B.6] DOC_Y     ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.6 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                         | || [B.6] DOC_H     ||
+# || | ---[ B.6.1: Atomic C-Branch Error Codes for integrity.h (0x0517..0x051A) ]-------------------------------------- | || [B.6.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.6] 0517      ||
+code_id = "T0.F5.INTG_RDR.ERR_WX_OR_MAGIC_HALT"                                                                       # | || [B.6] ID        ||
+subcode_hex = "0x0517"                                                                                                # | || [B.6] HEX       ||
+module = "bedrock/readers/integrity.h"                                                                                # | || [B.6] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.6] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.6] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.6] T4        ||
+recoverable = false                                                                                                   # | || [B.6] REC       ||
+summary = "W^X shebang, bad integrity magic, or void rev breach."                                                     # | || [B.6] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.6] 0518      ||
+code_id = "T0.F5.INTG_RDR.ERR_NULL_OR_CFG"                                                                            # | || [B.6] ID        ||
+subcode_hex = "0x0518"                                                                                                # | || [B.6] HEX       ||
+module = "bedrock/readers/integrity.h"                                                                                # | || [B.6] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.6] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.6] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.6] T4        ||
+recoverable = true                                                                                                    # | || [B.6] REC       ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.6] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.6] 0519      ||
+code_id = "T0.F5.INTG_RDR.ERR_SPEC_PARITY"                                                                            # | || [B.6] ID        ||
+subcode_hex = "0x0519"                                                                                                # | || [B.6] HEX       ||
+module = "bedrock/readers/integrity.h"                                                                                # | || [B.6] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.6] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.6] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.6] T4        ||
+recoverable = true                                                                                                    # | || [B.6] REC       ||
+summary = "Integrity TOML, tablet, or fallback spec parity drift."                                                    # | || [B.6] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.6] 051A      ||
+code_id = "T0.F5.INTG_RDR.HOLD_FALLBACK_AWAIT"                                                                        # | || [B.6] ID        ||
+subcode_hex = "0x051A"                                                                                                # | || [B.6] HEX       ||
+module = "bedrock/readers/integrity.h"                                                                                # | || [B.6] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.6] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.6] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.6] T4        ||
+recoverable = true                                                                                                    # | || [B.6] REC       ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.6] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.6] END       ||
+# || +---[ B.7: [Square] bedrock/readers/time.h (4 Codes | 0x051B..0x051E) | Z=0 SECTION ]------------------------------+ || [B.7] HEADER    ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/time.h.                   | || [B.7] DOC_W     ||
+# || | DOC: WHY  - Isolates Floor 2E time hydration faults with strict T4 weight bijection.                             | || [B.7] DOC_Y     ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.7 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                         | || [B.7] DOC_H     ||
+# || | ---[ B.7.1: Atomic C-Branch Error Codes for time.h (0x051B..0x051E) ]------------------------------------------- | || [B.7.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.7] 051B      ||
+code_id = "T0.F5.TIME_RDR.ERR_WX_OR_MAGIC_HALT"                                                                       # | || [B.7] ID        ||
+subcode_hex = "0x051B"                                                                                                # | || [B.7] HEX       ||
+module = "bedrock/readers/time.h"                                                                                     # | || [B.7] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.7] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.7] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.7] T4        ||
+recoverable = false                                                                                                   # | || [B.7] REC       ||
+summary = "W^X shebang, bad time magic, or void rev breach."                                                          # | || [B.7] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.7] 051C      ||
+code_id = "T0.F5.TIME_RDR.ERR_NULL_OR_CFG"                                                                            # | || [B.7] ID        ||
+subcode_hex = "0x051C"                                                                                                # | || [B.7] HEX       ||
+module = "bedrock/readers/time.h"                                                                                     # | || [B.7] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.7] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.7] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.7] T4        ||
+recoverable = true                                                                                                    # | || [B.7] REC       ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.7] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.7] 051D      ||
+code_id = "T0.F5.TIME_RDR.ERR_SPEC_PARITY"                                                                            # | || [B.7] ID        ||
+subcode_hex = "0x051D"                                                                                                # | || [B.7] HEX       ||
+module = "bedrock/readers/time.h"                                                                                     # | || [B.7] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.7] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.7] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.7] T4        ||
+recoverable = true                                                                                                    # | || [B.7] REC       ||
+summary = "Time TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.7] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.7] 051E      ||
+code_id = "T0.F5.TIME_RDR.HOLD_FALLBACK_AWAIT"                                                                        # | || [B.7] ID        ||
+subcode_hex = "0x051E"                                                                                                # | || [B.7] HEX       ||
+module = "bedrock/readers/time.h"                                                                                     # | || [B.7] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.7] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.7] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.7] T4        ||
+recoverable = true                                                                                                    # | || [B.7] REC       ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.7] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.7] END       ||
+# || +---[ B.8: [Square] bedrock/readers/std.h (4 Codes | 0x051F..0x0522) | Z=0 SECTION ]-------------------------------+ || [B.8] HEADER    ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/std.h.                    | || [B.8] DOC_W     ||
+# || | DOC: WHY  - Isolates Floor 2F std hydration faults with strict T4 weight bijection.                              | || [B.8] DOC_Y     ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.8 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                         | || [B.8] DOC_H     ||
+# || | ---[ B.8.1: Atomic C-Branch Error Codes for std.h (0x051F..0x0522) ]-------------------------------------------- | || [B.8.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.8] 051F      ||
+code_id = "T0.F5.STD_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.8] ID        ||
+subcode_hex = "0x051F"                                                                                                # | || [B.8] HEX       ||
+module = "bedrock/readers/std.h"                                                                                      # | || [B.8] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.8] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.8] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.8] T4        ||
+recoverable = false                                                                                                   # | || [B.8] REC       ||
+summary = "W^X shebang, bad std magic, or void rev breach."                                                           # | || [B.8] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.8] 0520      ||
+code_id = "T0.F5.STD_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.8] ID        ||
+subcode_hex = "0x0520"                                                                                                # | || [B.8] HEX       ||
+module = "bedrock/readers/std.h"                                                                                      # | || [B.8] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.8] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.8] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.8] T4        ||
+recoverable = true                                                                                                    # | || [B.8] REC       ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.8] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.8] 0521      ||
+code_id = "T0.F5.STD_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.8] ID        ||
+subcode_hex = "0x0521"                                                                                                # | || [B.8] HEX       ||
+module = "bedrock/readers/std.h"                                                                                      # | || [B.8] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.8] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.8] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.8] T4        ||
+recoverable = true                                                                                                    # | || [B.8] REC       ||
+summary = "Std TOML, tablet, or compiled fallback parity drift."                                                      # | || [B.8] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.8] 0522      ||
+code_id = "T0.F5.STD_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.8] ID        ||
+subcode_hex = "0x0522"                                                                                                # | || [B.8] HEX       ||
+module = "bedrock/readers/std.h"                                                                                      # | || [B.8] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.8] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.8] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.8] T4        ||
+recoverable = true                                                                                                    # | || [B.8] REC       ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.8] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.8] END       ||
+# || +---[ B.9: [Square] bedrock/readers/vault.h (4 Codes | 0x0523..0x0526) | Z=0 SECTION ]-----------------------------+ || [B.9] HEADER    ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/vault.h.                  | || [B.9] DOC_W     ||
+# || | DOC: WHY  - Isolates Floor 2G vault hydration faults with strict T4 weight bijection.                            | || [B.9] DOC_Y     ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.9 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                         | || [B.9] DOC_H     ||
+# || | ---[ B.9.1: Atomic C-Branch Error Codes for vault.h (0x0523..0x0526) ]------------------------------------------ | || [B.9.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.9] 0523      ||
+code_id = "T0.F5.VAULT_RDR.ERR_WX_OR_MAGIC_HALT"                                                                      # | || [B.9] ID        ||
+subcode_hex = "0x0523"                                                                                                # | || [B.9] HEX       ||
+module = "bedrock/readers/vault.h"                                                                                    # | || [B.9] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.9] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.9] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.9] T4        ||
+recoverable = false                                                                                                   # | || [B.9] REC       ||
+summary = "W^X shebang, bad vault magic, or void rev breach."                                                         # | || [B.9] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.9] 0524      ||
+code_id = "T0.F5.VAULT_RDR.ERR_NULL_OR_CFG"                                                                           # | || [B.9] ID        ||
+subcode_hex = "0x0524"                                                                                                # | || [B.9] HEX       ||
+module = "bedrock/readers/vault.h"                                                                                    # | || [B.9] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.9] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.9] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.9] T4        ||
+recoverable = true                                                                                                    # | || [B.9] REC       ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.9] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.9] 0525      ||
+code_id = "T0.F5.VAULT_RDR.ERR_SPEC_PARITY"                                                                           # | || [B.9] ID        ||
+subcode_hex = "0x0525"                                                                                                # | || [B.9] HEX       ||
+module = "bedrock/readers/vault.h"                                                                                    # | || [B.9] MOD       ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.9] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.9] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.9] T4        ||
+recoverable = true                                                                                                    # | || [B.9] REC       ||
+summary = "Vault TOML, tablet, or compiled fallback parity drift."                                                    # | || [B.9] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.9] 0526      ||
+code_id = "T0.F5.VAULT_RDR.HOLD_FALLBACK_AWAIT"                                                                       # | || [B.9] ID        ||
+subcode_hex = "0x0526"                                                                                                # | || [B.9] HEX       ||
+module = "bedrock/readers/vault.h"                                                                                    # | || [B.9] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.9] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.9] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.9] T4        ||
+recoverable = true                                                                                                    # | || [B.9] REC       ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.9] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.9] END       ||
+# || +---[ B.10: [Square] bedrock/readers/isa.h (4 Codes | 0x0527..0x052A) | Z=0 SECTION ]------------------------------+ || [B.10] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/isa.h.                    | || [B.10] DOC_W    ||
+# || | DOC: WHY  - Isolates ISA5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.10] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.10 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.10] DOC_H    ||
+# || | ---[ B.10.1: Atomic C-Branch Error Codes for isa.h (0x0527..0x052A) ]------------------------------------------- | || [B.10.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.10] 0527     ||
+code_id = "T0.F5.ISA_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.10] ID       ||
+subcode_hex = "0x0527"                                                                                                # | || [B.10] HEX      ||
+module = "bedrock/readers/isa.h"                                                                                      # | || [B.10] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.10] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.10] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.10] T4       ||
+recoverable = false                                                                                                   # | || [B.10] REC      ||
+summary = "W^X shebang, bad ISA5 magic, or void rev breach."                                                          # | || [B.10] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.10] 0528     ||
+code_id = "T0.F5.ISA_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.10] ID       ||
+subcode_hex = "0x0528"                                                                                                # | || [B.10] HEX      ||
+module = "bedrock/readers/isa.h"                                                                                      # | || [B.10] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.10] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.10] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.10] T4       ||
+recoverable = true                                                                                                    # | || [B.10] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.10] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.10] 0529     ||
+code_id = "T0.F5.ISA_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.10] ID       ||
+subcode_hex = "0x0529"                                                                                                # | || [B.10] HEX      ||
+module = "bedrock/readers/isa.h"                                                                                      # | || [B.10] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.10] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.10] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.10] T4       ||
+recoverable = true                                                                                                    # | || [B.10] REC      ||
+summary = "ISA5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.10] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.10] 052A     ||
+code_id = "T0.F5.ISA_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.10] ID       ||
+subcode_hex = "0x052A"                                                                                                # | || [B.10] HEX      ||
+module = "bedrock/readers/isa.h"                                                                                      # | || [B.10] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.10] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.10] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.10] T4       ||
+recoverable = true                                                                                                    # | || [B.10] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.10] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.10] END      ||
+# || +---[ B.11: [Square] bedrock/readers/capabilities.h (4 Codes | 0x052B..0x052E) | Z=0 SECTION ]---------------------+ || [B.11] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/capabilities.h.           | || [B.11] DOC_W    ||
+# || | DOC: WHY  - Isolates CAP5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.11] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.11 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.11] DOC_H    ||
+# || | ---[ B.11.1: Atomic C-Branch Error Codes for capabilities.h (0x052B..0x052E) ]---------------------------------- | || [B.11.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.11] 052B     ||
+code_id = "T0.F5.CAP_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.11] ID       ||
+subcode_hex = "0x052B"                                                                                                # | || [B.11] HEX      ||
+module = "bedrock/readers/capabilities.h"                                                                             # | || [B.11] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.11] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.11] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.11] T4       ||
+recoverable = false                                                                                                   # | || [B.11] REC      ||
+summary = "W^X shebang, bad CAP5 magic, or void rev breach."                                                          # | || [B.11] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.11] 052C     ||
+code_id = "T0.F5.CAP_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.11] ID       ||
+subcode_hex = "0x052C"                                                                                                # | || [B.11] HEX      ||
+module = "bedrock/readers/capabilities.h"                                                                             # | || [B.11] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.11] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.11] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.11] T4       ||
+recoverable = true                                                                                                    # | || [B.11] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.11] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.11] 052D     ||
+code_id = "T0.F5.CAP_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.11] ID       ||
+subcode_hex = "0x052D"                                                                                                # | || [B.11] HEX      ||
+module = "bedrock/readers/capabilities.h"                                                                             # | || [B.11] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.11] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.11] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.11] T4       ||
+recoverable = true                                                                                                    # | || [B.11] REC      ||
+summary = "CAP5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.11] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.11] 052E     ||
+code_id = "T0.F5.CAP_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.11] ID       ||
+subcode_hex = "0x052E"                                                                                                # | || [B.11] HEX      ||
+module = "bedrock/readers/capabilities.h"                                                                             # | || [B.11] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.11] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.11] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.11] T4       ||
+recoverable = true                                                                                                    # | || [B.11] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.11] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.11] END      ||
+# || +---[ B.12: [Square] bedrock/readers/fs.h (4 Codes | 0x052F..0x0532) | Z=0 SECTION ]-------------------------------+ || [B.12] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/fs.h.                     | || [B.12] DOC_W    ||
+# || | DOC: WHY  - Isolates VFS5/OFD1 hydration faults with strict T4 weight bijection.                                 | || [B.12] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.12 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.12] DOC_H    ||
+# || | ---[ B.12.1: Atomic C-Branch Error Codes for fs.h (0x052F..0x0532) ]-------------------------------------------- | || [B.12.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.12] 052F     ||
+code_id = "T0.F5.FS_RDR.ERR_WX_OR_MAGIC_HALT"                                                                         # | || [B.12] ID       ||
+subcode_hex = "0x052F"                                                                                                # | || [B.12] HEX      ||
+module = "bedrock/readers/fs.h"                                                                                       # | || [B.12] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.12] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.12] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.12] T4       ||
+recoverable = false                                                                                                   # | || [B.12] REC      ||
+summary = "W^X shebang, bad VFS5/OFD1 magic, or void rev breach."                                                     # | || [B.12] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.12] 0530     ||
+code_id = "T0.F5.FS_RDR.ERR_NULL_OR_CFG"                                                                              # | || [B.12] ID       ||
+subcode_hex = "0x0530"                                                                                                # | || [B.12] HEX      ||
+module = "bedrock/readers/fs.h"                                                                                       # | || [B.12] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.12] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.12] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.12] T4       ||
+recoverable = true                                                                                                    # | || [B.12] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.12] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.12] 0531     ||
+code_id = "T0.F5.FS_RDR.ERR_SPEC_PARITY"                                                                              # | || [B.12] ID       ||
+subcode_hex = "0x0531"                                                                                                # | || [B.12] HEX      ||
+module = "bedrock/readers/fs.h"                                                                                       # | || [B.12] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.12] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.12] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.12] T4       ||
+recoverable = true                                                                                                    # | || [B.12] REC      ||
+summary = "VFS5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.12] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.12] 0532     ||
+code_id = "T0.F5.FS_RDR.HOLD_FALLBACK_AWAIT"                                                                          # | || [B.12] ID       ||
+subcode_hex = "0x0532"                                                                                                # | || [B.12] HEX      ||
+module = "bedrock/readers/fs.h"                                                                                       # | || [B.12] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.12] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.12] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.12] T4       ||
+recoverable = true                                                                                                    # | || [B.12] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.12] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.12] END      ||
+# || +---[ B.13: [Square] bedrock/readers/landmarks.h (4 Codes | 0x0533..0x0536) | Z=0 SECTION ]------------------------+ || [B.13] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/landmarks.h.              | || [B.13] DOC_W    ||
+# || | DOC: WHY  - Isolates LMK5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.13] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.13 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.13] DOC_H    ||
+# || | ---[ B.13.1: Atomic C-Branch Error Codes for landmarks.h (0x0533..0x0536) ]------------------------------------- | || [B.13.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.13] 0533     ||
+code_id = "T0.F5.LMK_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.13] ID       ||
+subcode_hex = "0x0533"                                                                                                # | || [B.13] HEX      ||
+module = "bedrock/readers/landmarks.h"                                                                                # | || [B.13] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.13] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.13] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.13] T4       ||
+recoverable = false                                                                                                   # | || [B.13] REC      ||
+summary = "W^X shebang, bad LMK5 magic, or void rev breach."                                                          # | || [B.13] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.13] 0534     ||
+code_id = "T0.F5.LMK_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.13] ID       ||
+subcode_hex = "0x0534"                                                                                                # | || [B.13] HEX      ||
+module = "bedrock/readers/landmarks.h"                                                                                # | || [B.13] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.13] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.13] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.13] T4       ||
+recoverable = true                                                                                                    # | || [B.13] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.13] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.13] 0535     ||
+code_id = "T0.F5.LMK_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.13] ID       ||
+subcode_hex = "0x0535"                                                                                                # | || [B.13] HEX      ||
+module = "bedrock/readers/landmarks.h"                                                                                # | || [B.13] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.13] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.13] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.13] T4       ||
+recoverable = true                                                                                                    # | || [B.13] REC      ||
+summary = "LMK5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.13] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.13] 0536     ||
+code_id = "T0.F5.LMK_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.13] ID       ||
+subcode_hex = "0x0536"                                                                                                # | || [B.13] HEX      ||
+module = "bedrock/readers/landmarks.h"                                                                                # | || [B.13] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.13] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.13] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.13] T4       ||
+recoverable = true                                                                                                    # | || [B.13] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.13] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.13] END      ||
+# || +---[ B.14: [Square] bedrock/readers/embodiment.h (4 Codes | 0x0537..0x053A) | Z=0 SECTION ]-----------------------+ || [B.14] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/embodiment.h.             | || [B.14] DOC_W    ||
+# || | DOC: WHY  - Isolates EMB5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.14] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.14 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.14] DOC_H    ||
+# || | ---[ B.14.1: Atomic C-Branch Error Codes for embodiment.h (0x0537..0x053A) ]------------------------------------ | || [B.14.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.14] 0537     ||
+code_id = "T0.F5.EMB_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.14] ID       ||
+subcode_hex = "0x0537"                                                                                                # | || [B.14] HEX      ||
+module = "bedrock/readers/embodiment.h"                                                                               # | || [B.14] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.14] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.14] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.14] T4       ||
+recoverable = false                                                                                                   # | || [B.14] REC      ||
+summary = "W^X shebang, bad EMB5 magic, or void rev breach."                                                          # | || [B.14] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.14] 0538     ||
+code_id = "T0.F5.EMB_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.14] ID       ||
+subcode_hex = "0x0538"                                                                                                # | || [B.14] HEX      ||
+module = "bedrock/readers/embodiment.h"                                                                               # | || [B.14] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.14] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.14] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.14] T4       ||
+recoverable = true                                                                                                    # | || [B.14] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.14] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.14] 0539     ||
+code_id = "T0.F5.EMB_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.14] ID       ||
+subcode_hex = "0x0539"                                                                                                # | || [B.14] HEX      ||
+module = "bedrock/readers/embodiment.h"                                                                               # | || [B.14] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.14] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.14] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.14] T4       ||
+recoverable = true                                                                                                    # | || [B.14] REC      ||
+summary = "EMB5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.14] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.14] 053A     ||
+code_id = "T0.F5.EMB_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.14] ID       ||
+subcode_hex = "0x053A"                                                                                                # | || [B.14] HEX      ||
+module = "bedrock/readers/embodiment.h"                                                                               # | || [B.14] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.14] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.14] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.14] T4       ||
+recoverable = true                                                                                                    # | || [B.14] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.14] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.14] END      ||
+# || +---[ B.15: [Square] bedrock/readers/sabbath.h (4 Codes | 0x053B..0x053E) | Z=0 SECTION ]--------------------------+ || [B.15] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/sabbath.h.                | || [B.15] DOC_W    ||
+# || | DOC: WHY  - Isolates SAB5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.15] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.15 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.15] DOC_H    ||
+# || | ---[ B.15.1: Atomic C-Branch Error Codes for sabbath.h (0x053B..0x053E) ]--------------------------------------- | || [B.15.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.15] 053B     ||
+code_id = "T0.F5.SAB_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.15] ID       ||
+subcode_hex = "0x053B"                                                                                                # | || [B.15] HEX      ||
+module = "bedrock/readers/sabbath.h"                                                                                  # | || [B.15] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.15] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.15] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.15] T4       ||
+recoverable = false                                                                                                   # | || [B.15] REC      ||
+summary = "W^X shebang, bad SAB5 magic, or void rev breach."                                                          # | || [B.15] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.15] 053C     ||
+code_id = "T0.F5.SAB_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.15] ID       ||
+subcode_hex = "0x053C"                                                                                                # | || [B.15] HEX      ||
+module = "bedrock/readers/sabbath.h"                                                                                  # | || [B.15] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.15] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.15] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.15] T4       ||
+recoverable = true                                                                                                    # | || [B.15] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.15] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.15] 053D     ||
+code_id = "T0.F5.SAB_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.15] ID       ||
+subcode_hex = "0x053D"                                                                                                # | || [B.15] HEX      ||
+module = "bedrock/readers/sabbath.h"                                                                                  # | || [B.15] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.15] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.15] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.15] T4       ||
+recoverable = true                                                                                                    # | || [B.15] REC      ||
+summary = "SAB5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.15] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.15] 053E     ||
+code_id = "T0.F5.SAB_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.15] ID       ||
+subcode_hex = "0x053E"                                                                                                # | || [B.15] HEX      ||
+module = "bedrock/readers/sabbath.h"                                                                                  # | || [B.15] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.15] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.15] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.15] T4       ||
+recoverable = true                                                                                                    # | || [B.15] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.15] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.15] END      ||
+# || +---[ B.16: [Square] bedrock/readers/quarantine.h (4 Codes | 0x053F..0x0542) | Z=0 SECTION ]-----------------------+ || [B.16] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/quarantine.h.             | || [B.16] DOC_W    ||
+# || | DOC: WHY  - Isolates QRN5 TOML/tablet hydration faults with strict T4 weight bijection.                          | || [B.16] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.16 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.16] DOC_H    ||
+# || | ---[ B.16.1: Atomic C-Branch Error Codes for quarantine.h (0x053F..0x0542) ]------------------------------------ | || [B.16.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.16] 053F     ||
+code_id = "T0.F5.QRN_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.16] ID       ||
+subcode_hex = "0x053F"                                                                                                # | || [B.16] HEX      ||
+module = "bedrock/readers/quarantine.h"                                                                               # | || [B.16] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.16] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.16] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.16] T4       ||
+recoverable = false                                                                                                   # | || [B.16] REC      ||
+summary = "W^X shebang, bad QRN5 magic, or void rev breach."                                                          # | || [B.16] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.16] 0540     ||
+code_id = "T0.F5.QRN_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.16] ID       ||
+subcode_hex = "0x0540"                                                                                                # | || [B.16] HEX      ||
+module = "bedrock/readers/quarantine.h"                                                                               # | || [B.16] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.16] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.16] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.16] T4       ||
+recoverable = true                                                                                                    # | || [B.16] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.16] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.16] 0541     ||
+code_id = "T0.F5.QRN_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.16] ID       ||
+subcode_hex = "0x0541"                                                                                                # | || [B.16] HEX      ||
+module = "bedrock/readers/quarantine.h"                                                                               # | || [B.16] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.16] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.16] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.16] T4       ||
+recoverable = true                                                                                                    # | || [B.16] REC      ||
+summary = "QRN5 TOML, tablet, or compiled fallback parity drift."                                                     # | || [B.16] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.16] 0542     ||
+code_id = "T0.F5.QRN_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.16] ID       ||
+subcode_hex = "0x0542"                                                                                                # | || [B.16] HEX      ||
+module = "bedrock/readers/quarantine.h"                                                                               # | || [B.16] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.16] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.16] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.16] T4       ||
+recoverable = true                                                                                                    # | || [B.16] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.16] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.16] END      ||
+# || +---[ B.17: [Square] bedrock/readers/config.h (4 Codes | 0x0543..0x0546) | Z=0 SECTION ]---------------------------+ || [B.17] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/config.h.                 | || [B.17] DOC_W    ||
+# || | DOC: WHY  - Isolates PRE5, SCN5 & bedrock_config hydration faults with strict T4 weight bijection.               | || [B.17] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.17 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.17] DOC_H    ||
+# || | ---[ B.17.1: Atomic C-Branch Error Codes for config.h (0x0543..0x0546) ]---------------------------------------- | || [B.17.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.17] 0543     ||
+code_id = "T0.F5.CFG_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.17] ID       ||
+subcode_hex = "0x0543"                                                                                                # | || [B.17] HEX      ||
+module = "bedrock/readers/config.h"                                                                                   # | || [B.17] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.17] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.17] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.17] T4       ||
+recoverable = false                                                                                                   # | || [B.17] REC      ||
+summary = "W^X shebang, bad PRE5/SCN5 magic, or void rev breach."                                                     # | || [B.17] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.17] 0544     ||
+code_id = "T0.F5.CFG_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.17] ID       ||
+subcode_hex = "0x0544"                                                                                                # | || [B.17] HEX      ||
+module = "bedrock/readers/config.h"                                                                                   # | || [B.17] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.17] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.17] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.17] T4       ||
+recoverable = true                                                                                                    # | || [B.17] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.17] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.17] 0545     ||
+code_id = "T0.F5.CFG_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.17] ID       ||
+subcode_hex = "0x0545"                                                                                                # | || [B.17] HEX      ||
+module = "bedrock/readers/config.h"                                                                                   # | || [B.17] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.17] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.17] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.17] T4       ||
+recoverable = true                                                                                                    # | || [B.17] REC      ||
+summary = "PRE5, SCN5, or bedrock_config twin parity drift."                                                          # | || [B.17] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.17] 0546     ||
+code_id = "T0.F5.CFG_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.17] ID       ||
+subcode_hex = "0x0546"                                                                                                # | || [B.17] HEX      ||
+module = "bedrock/readers/config.h"                                                                                   # | || [B.17] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.17] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.17] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.17] T4       ||
+recoverable = true                                                                                                    # | || [B.17] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.17] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.17] END      ||
+# || +---[ B.18: [Square] bedrock/readers/profiles.h (4 Codes | 0x0547..0x054A) | Z=0 SECTION ]-------------------------+ || [B.18] HEADER   ||
+# || | DOC: WHAT - Exact 4 non-PROCEED error codes derived from C branches in bedrock/readers/profiles.h.               | || [B.18] DOC_W    ||
+# || | DOC: WHY  - Isolates CHS5 & PRF5 chassis/profile hydration faults with strict T4 weight bijection.               | || [B.18] DOC_Y    ||
+# || | DOC: HOW  - Mirrors readers.tablet ROOM 3.18 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                        | || [B.18] DOC_H    ||
+# || | ---[ B.18.1: Atomic C-Branch Error Codes for profiles.h (0x0547..0x054A) ]-------------------------------------- | || [B.18.1] CODES  ||
+[[error_codes]]                                                                                                       # | || [B.18] 0547     ||
+code_id = "T0.F5.PRF_RDR.ERR_WX_OR_MAGIC_HALT"                                                                        # | || [B.18] ID       ||
+subcode_hex = "0x0547"                                                                                                # | || [B.18] HEX      ||
+module = "bedrock/readers/profiles.h"                                                                                 # | || [B.18] MOD      ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.18] TRK      ||
+t4_weight = -2                                                                                                        # | || [B.18] WGT      ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.18] T4       ||
+recoverable = false                                                                                                   # | || [B.18] REC      ||
+summary = "W^X shebang, bad CHS5/PRF5 magic, or void rev breach."                                                     # | || [B.18] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.18] 0548     ||
+code_id = "T0.F5.PRF_RDR.ERR_NULL_OR_CFG"                                                                             # | || [B.18] ID       ||
+subcode_hex = "0x0548"                                                                                                # | || [B.18] HEX      ||
+module = "bedrock/readers/profiles.h"                                                                                 # | || [B.18] MOD      ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.18] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.18] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.18] T4       ||
+recoverable = true                                                                                                    # | || [B.18] REC      ||
+summary = "OMNI_NULL buffer/sink or invalid reader cfg corridor."                                                     # | || [B.18] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.18] 0549     ||
+code_id = "T0.F5.PRF_RDR.ERR_SPEC_PARITY"                                                                             # | || [B.18] ID       ||
+subcode_hex = "0x0549"                                                                                                # | || [B.18] HEX      ||
+module = "bedrock/readers/profiles.h"                                                                                 # | || [B.18] MOD      ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.18] TRK      ||
+t4_weight = -1                                                                                                        # | || [B.18] WGT      ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.18] T4       ||
+recoverable = true                                                                                                    # | || [B.18] REC      ||
+summary = "CHS5/PRF5 TOML, tablet, or fallback spec parity drift."                                                    # | || [B.18] SUM      ||
+[[error_codes]]                                                                                                       # | || [B.18] 054A     ||
+code_id = "T0.F5.PRF_RDR.HOLD_FALLBACK_AWAIT"                                                                         # | || [B.18] ID       ||
+subcode_hex = "0x054A"                                                                                                # | || [B.18] HEX      ||
+module = "bedrock/readers/profiles.h"                                                                                 # | || [B.18] MOD      ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.18] TRK      ||
+t4_weight = 0                                                                                                         # | || [B.18] WGT      ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.18] T4       ||
+recoverable = true                                                                                                    # | || [B.18] REC      ||
+summary = "Reader holds 0:AWAIT on fallback or narrowed cfg mode."                                                    # | || [B.18] SUM      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.18] END      ||
+# ||   + - [ B.19: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.19] Z=-1 BOX ||
+# ||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs remaining).        : || [B.19] HUMAN    ||
+# ||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).     : || [B.19] ENGINE   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | sections=18 | codes=74 | no_leak=true               : || [B.19] CONTR    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.19] FLOOR    ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
@@ -331,7 +933,7 @@ summary = "Coherent partial mask < 0x07 or 5 Pass-2 0B stubs await."            
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | A.6        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Floor 5 Error Shard 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 BENCH ]------------------------+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (4 rooms).     | || [A.0] MAP       ||
+# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (18 rooms).    | || [A.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------------------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Locks module count, total codes, hex band, 0 on +1:PROCEED & T4 weight bijection.                    | || [A.1] DOC_WHAT  ||
@@ -339,10 +941,10 @@ summary = "Coherent partial mask < 0x07 or 5 Pass-2 0B stubs await."            
 # || | DOC: HOW  - Machine-checked [audit.invariants] verified against Block 2, Block 3 & stone twin.                   | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1] INV_SEC   ||
-expected_modules = 4                                                                                                  # | || [A.1] MODS      ||
-expected_error_codes = 18                                                                                             # | || [A.1] CODES     ||
+expected_modules = 18                                                                                                 # | || [A.1] MODS      ||
+expected_error_codes = 74                                                                                             # | || [A.1] CODES     ||
 subcode_min_hex = "0x0501"                                                                                            # | || [A.1] MIN_HEX   ||
-subcode_max_hex = "0x0512"                                                                                            # | || [A.1] MAX_HEX   ||
+subcode_max_hex = "0x054A"                                                                                            # | || [A.1] MAX_HEX   ||
 proceed_error_codes = 0                                                                                               # | || [A.1] PRD_ZERO  ||
 strict_t4_weight_bijection = true                                                                                     # | || [A.1] T4_BIJECT ||
 per_header_rooms_1to1 = true                                                                                          # | || [A.1] ROOMS_1T1 ||
@@ -355,8 +957,8 @@ require_tablet_pair = true                                                      
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
 [audit.never_fail]                                                                                                    # | || [A.2] NF_TB     ||
 reject_weight_inversion = "returns -1:ROLLBACK if code.t4_weight != trunk.t4_weight or 0xF6 used"                     # | || [A.2] NO_INV    ||
-reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 5 subcode repeats in 0x0501..0x0512"                       # | || [A.2] NO_DUP    ||
-reject_unpaired_twin = "triggers NULL:HALT if readers.tablet ROOM 3.1..3.4 drifts"                                    # | || [A.2] NO_DRFT   ||
+reject_duplicate_subcode = "returns -1:ROLLBACK if a Floor 5 subcode repeats in 0x0501..0x054A"                       # | || [A.2] NO_DUP    ||
+reject_unpaired_twin = "triggers NULL:HALT if readers.tablet ROOM 3.1..3.18 drifts"                                   # | || [A.2] NO_DRFT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 # || +---[ A.3: [ASSERT] Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------------------+ || [A.3] ASSERT    ||
 # || | DOC: WHAT - Lists omnicheck TOML, tablet, V2 seal & 1:1 relational parity commands.                              | || [A.3] DOC_WHAT  ||
@@ -367,7 +969,7 @@ reject_unpaired_twin = "triggers NULL:HALT if readers.tablet ROOM 3.1..3.4 drift
 omnicheck_toml = "omnicheck toml -v data/abi/error_codes/readers.toml"                                                # | || [A.3] TOML      ||
 omnicheck_tablet = "omnicheck tablet -v data/abi/error_codes/readers.tablet"                                          # | || [A.3] TABLET    ||
 omnicheck_seal = "omnicheck seal --verify data/abi/error_codes/readers.*"                                             # | || [A.3] SEAL      ||
-relational_invariant = "readers.toml (4 .h rooms, 18 codes) == readers.tablet"                                        # | || [A.3] REL_INV   ||
+relational_invariant = "readers.toml (18 .h rooms, 74 codes) == readers.tablet"                                       # | || [A.3] REL_INV   ||
 below_clear_action = "flag Floor 5 Error Code / T4 Weight / Twin Desync (< +1:CLEAR)"                                 # | || [A.3] FLAG      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------------------+ || [A.4] EMERGE    ||
@@ -378,16 +980,16 @@ below_clear_action = "flag Floor 5 Error Code / T4 Weight / Twin Desync (< +1:CL
 [audit.emergence]                                                                                                     # | || [A.4] EM_TB     ||
 rung_layer = "Track 0 Rank 0 Data -> Floor 5 C headers & include/error_codes.toml"                                    # | || [A.4] RUNG      ||
 dag_direction = "forward_only_rank0_error_shard_to_rank1_register_and_headers"                                        # | || [A.4] DAG       ||
-halting_gate = "NULL:TRIPWIRE if Floor 5 count != 18, weight inverts, or seal breaks"                                 # | || [A.4] HALT_GT   ||
+halting_gate = "NULL:TRIPWIRE if Floor 5 count != 74, weight inverts, or seal breaks"                                 # | || [A.4] HALT_GT   ||
 [audit.signals]                                                                                                       # | || [A.4] SIG_TB    ||
-clear_pos1 = "+1:CLEAR -> 4 Floor 5 .h rooms (18 codes 0x0501..0x0512) match stone 1:1"                               # | || [A.4] SIG_P1    ||
+clear_pos1 = "+1:CLEAR -> 18 Floor 5 .h rooms (74 codes 0x0501..0x054A) match stone 1:1"                              # | || [A.4] SIG_P1    ||
 catch_0 = "0:CATCH -> Floor 5 C headers aligned while Stage 3 Rust wiring awaits promotion"                           # | || [A.4] SIG_0     ||
 throw_neg1 = "-1:THROW -> subcode gap, T4 weight skew, or room drift routed via DAR"                                  # | || [A.4] SIG_N1    ||
 tripwire_null = "NULL:TRIPWIRE -> missing readers.tablet, corrupt V2 seal, or W^X breach"                             # | || [A.4] SIG_NL    ||
 [audit.dar]                                                                                                           # | || [A.4] DAR_TB    ||
-check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 4-room 18-code"                          # | || [A.4] DAR_VFY   ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 18-room 74-code"                         # | || [A.4] DAR_VFY   ||
 check_validate = "sec=A.2 | target=[[error_codes]] | res=R10 | restore=enforce T4 weight"                             # | || [A.4] DAR_VAL   ||
-check_assertions = "sec=A.3 | target=readers.tablet | res=R15 | restore=align ROOM 3.1..3.4"                          # | || [A.4] DAR_ASR   ||
+check_assertions = "sec=A.3 | target=readers.tablet | res=R15 | restore=align ROOM 3.1..3.18"                         # | || [A.4] DAR_ASR   ||
 check_emergence = "sec=A.4 | target=include/error_codes.toml | res=R5 | restore=sync shard"                           # | || [A.4] DAR_EMR   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]-------------------------------------------+ || [A.5] PROOF     ||
@@ -406,7 +1008,7 @@ escalations = "NONE"                                                            
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms all 18 Floor 5 file-derived alarms match stone with exact T4 weights.          : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 74 Floor 5 file-derived alarms match stone with exact T4 weights.          : || [A.6] HUMAN     ||
 # ||   : For Verifiers & Systems Architects: Non-destructive Class A toml_audit locking per-.h error shard ABI.         : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
@@ -432,7 +1034,7 @@ baton_consumers = [                                                             
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
 [closing.positions]                                                                                                   # | || [C.2] POS_TB    ||
-proceed_pos1 = "+1:PROCEED -> 4 Floor 5 .h rooms (18 codes 0x0501..0x0512) match stone 1:1"                           # | || [C.2] POS_1     ||
+proceed_pos1 = "+1:PROCEED -> 18 Floor 5 .h rooms (74 codes 0x0501..0x054A) match stone 1:1"                          # | || [C.2] POS_1     ||
 await_0 = "0:AWAIT -> Floor 5 shard aligned for C headers ahead of Stage 3 Rust wiring"                               # | || [C.2] POS_2     ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes weight or room drift"                        # | || [C.2] POS_3     ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT locks Floor 5 shard"                             # | || [C.2] POS_4     ||
@@ -446,7 +1048,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operat
 # || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
 [closing.seal]                                                                                                        # | || [C.3] SEAL_TB   ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PROOF     ||
-body_ref = "Block 3 B.1..B.4 (4 Floor 5 .h sections | 18 codes 0x0501..0x0512)"                                       # | || [C.3] BODY      ||
+body_ref = "Block 3 B.1..B.18 (18 Floor 5 .h sections | 74 codes 0x0501..0x054A)"                                     # | || [C.3] BODY      ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3] T4STATE   ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||

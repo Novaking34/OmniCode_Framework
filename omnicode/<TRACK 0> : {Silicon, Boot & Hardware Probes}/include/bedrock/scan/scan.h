@@ -154,6 +154,16 @@
 #define OMNI_SCAN_MASK_SPACE OMNI_U_CONST(32)                                                                        // | || [PIN] SPACE=32  ||
 /** @brief Exact ABI byte size of stack-only omnicode_scan_cfg_t policy POD (8B, 0 pad). */                          // | || [O.3.1] DOC_CF8 ||
 #define OMNI_SCAN_POD_CFG_BYTES OMNI_U_CONST(8)                                                                      // | || [PIN] CFG=8B    ||
+/** @brief Floor 2B Limb 1 bit in bedrock.h 16-bit mask (0x0002). */                                                 // | || [O.3.1] DOC_LMB ||
+#define OMNI_SCAN_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0002)                                                            // ==| || [PIN] LIMB_0002 ||
+/** @brief Floor 2B prerequisite limb mask in bedrock.h 16-bit DAG (0x0001 = sentinels). */                          // | || [O.3.1] DOC_REQ ||
+#define OMNI_SCAN_REQ_LIMB_MASK OMNI_U_CONST(0x0001)                                                                 // | || [PIN] REQ_0001  ||
+/** @brief Exact ABI byte size of Floor 5 hydration POD omnicode_scan_spec_table_t (128B). */                        // | || [O.3.1] DOC_SPB ||
+#define OMNI_SCAN_SPEC_TABLE_BYTES OMNI_U_CONST(128)                                                               // ==| || [PIN] SPEC=128B ||
+/** @brief LE 4-byte ASCII magic for Floor 2B scanner spec table ("SCN5" = 0x354E4353). */                           // | || [O.3.1] DOC_SPM ||
+#define OMNI_SCAN_SPEC_MAGIC OMNI_U_CONST(0x354E4353)                                                              // ==| || [PIN] MAG_SCN5  ||
+/** @brief Canonical 1 MiB streaming buffer ceiling for Floor 5 dual-reader parity scans. */                         // | || [O.3.1] DOC_STM ||
+#define OMNI_SCAN_STREAM_MAX_BYTES OMNI_U_CONST(1048576)                                                           // ==| || [PIN] STRM_1MIB ||
 /** @brief Exact ABI byte size of stack-only omnicode_scan_flight_card_t POD (20B, 0 pad). */                        // | || [O.3.1] DOC_FC2 ||
 #define OMNI_SCAN_POD_FC_BYTES OMNI_U_CONST(20)                                                                      // | || [PIN] FC=20B    ||
 // || | ---[ O.3.2: Hoverable Hub Axiom Enumeration & Fault-Probe Constants (!__ASSEMBLER__) ]------------------------- | || [O.3.2] AX_ENUM ||
@@ -342,6 +352,43 @@ typedef struct omnicode_scan_flight_card {                                      
   int8_t final_t4;          /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                    // | || [FC] FINAL_T4   ||
   uint8_t baton_mask;       /**< Cumulative Floor 2B baton (0x1F on commit_ok=1, byte 19). */                        // | || [FC] BATON_MSK  ||
 } omnicode_scan_flight_card_t;                                                                                     // ==| || [FC] END_FC     ||
+/** @brief Stack-only 128B Floor 5 hydration POD pinning Floor 2B scanner ABI ("SCN5", 8B align). */                 // | || [O.4.3] DOC_SPT ||
+typedef struct omnicode_scan_spec_table {                                                                            // | || [O.4.3] SPT_STR ||
+  uint64_t stream_max_bytes;      /**< Streaming scanner ceiling 1 MiB (bytes 0..7). */                              // | || [POD] SP_STRM   ||
+  uint32_t spec_magic;            /**< LE ASCII magic "SCN5" 0x354E4353 (bytes 8..11). */                            // | || [POD] SP_MAG    ||
+  uint32_t origin_line_clamp;     /**< Provenance line clamp 65535 (bytes 12..15). */                                // | || [POD] SP_LCL    ||
+  uint32_t path_max_bytes_abs;    /**< Hard path ceiling 4096 B (bytes 16..19). */                                   // | || [POD] SP_PAB    ||
+  uint32_t path_max_bytes_def;    /**< Default path ceiling 512 B (bytes 20..23). */                                 // | || [POD] SP_PDF    ||
+  uint16_t interface_rev;         /**< Interface rev pinned at 5 (bytes 24..25). */                                  // | || [POD] SP_REV    ||
+  uint16_t bedrock_limb_bit;      /**< Bedrock limb bit 0x0002 (bytes 26..27). */                                    // | || [POD] SP_LMB    ||
+  uint16_t req_limb_mask;         /**< Prerequisite limb mask 0x0001 (bytes 28..29). */                              // | || [POD] SP_REQ    ||
+  uint16_t vault_cols_143;        /**< Option A sovereign vault width 143 (bytes 30..31). */                         // | || [POD] SP_143    ||
+  uint16_t vault_rec_bytes_144;   /**< Option A LF-terminated record 144 B (bytes 32..33). */                        // | || [POD] SP_144    ||
+  uint16_t vault_pillar_122;      /**< Option A central pillar col 122 (bytes 34..35). */                            // | || [POD] SP_122    ||
+  uint16_t vault_cols_140;        /**< Transitional vault width 140 (bytes 36..37). */                               // | || [POD] SP_140    ||
+  uint16_t vault_cols_100;        /**< Legacy vault width 100 (bytes 38..39). */                                     // | || [POD] SP_100    ||
+  uint16_t str_cap_ideal;         /**< Ideal schema string cap 96 B (bytes 40..41). */                               // | || [POD] SP_S96    ||
+  uint16_t str_cap_max;           /**< Max schema string cap 192 B (bytes 42..43). */                                // | || [POD] SP_S192   ||
+  uint16_t layer_cap_ideal;       /**< Ideal layer string cap 48 B (bytes 44..45). */                                // | || [POD] SP_L48    ||
+  uint16_t ver_cap_ideal;         /**< Ideal version string cap 32 B (bytes 46..47). */                              // | || [POD] SP_V32    ||
+  uint8_t leaf_count;             /**< Floor 2B atomic leaf count 5 (byte 48). */                                    // | || [POD] SP_LVS    ||
+  uint8_t mask_all;               /**< Floor 2B full leaf mask 0x1F (byte 49). */                                    // | || [POD] SP_M1F    ||
+  uint8_t mask_space;             /**< Floor 2B mask cardinality 32 (byte 50). */                                    // | || [POD] SP_SPC    ||
+  uint8_t coherent_states;        /**< Coherent DAG subset count 6 (byte 51). */                                     // | || [POD] SP_COH    ||
+  uint8_t ascii_min;              /**< Lowest printable ASCII 32 (byte 52). */                                       // | || [POD] SP_AMN    ||
+  uint8_t ascii_max;              /**< Highest printable ASCII 126 (byte 53). */                                     // | || [POD] SP_AMX    ||
+  uint8_t schema_rank_unset;      /**< Unset schema rank sentinel 255 (byte 54). */                                  // | || [POD] SP_RKU    ||
+  uint8_t required_blocks;        /**< Universal 5-Block spine count 5 (byte 55). */                                 // | || [POD] SP_BLK    ||
+  uint8_t status_err_wx;          /**< W^X halt sentinel 243 / 0xF3 (byte 56). */                                    // | || [POD] SP_EWX    ||
+  uint8_t status_err_bounds;      /**< Bounds trap sentinel 249 / 0xF9 (byte 57). */                                 // | || [POD] SP_EBN    ||
+  uint8_t status_err_parity;      /**< Parity trap sentinel 251 / 0xFB (byte 58). */                                 // | || [POD] SP_EPR    ||
+  uint8_t path_max_depth_def;     /**< Default path depth 32 (byte 59). */                                           // | || [POD] SP_D32    ||
+  uint8_t path_max_depth_abs;     /**< Hard path depth ceiling 64 (byte 60). */                                      // | || [POD] SP_D64    ||
+  uint8_t format_count;           /**< Source format discriminant count 3 (byte 61). */                              // | || [POD] SP_FMT    ||
+  uint8_t zone_count;             /**< Structural zone discriminant count 4 (byte 62). */                            // | || [POD] SP_ZON    ||
+  uint8_t uri_scheme_count;       /**< URI scheme discriminant count 4 (byte 63). */                                 // | || [POD] SP_URI    ||
+  uint8_t reserved_tail[64];      /**< Zero-initialized ABI tail (bytes 64..127). */                                 // | || [POD] SP_TL     ||
+} omnicode_scan_spec_table_t;                                                                                      // ==| || [POD] END_SPT   ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_SCAN_DEFAULT_CFG. */                                   // | || [O.4.3] DOC_DRV ||
 #define OMNI_SCN_DFLT_REV ((uint16_t)OMNI_SCAN_AXIOM_REV)                                                            // | || [O.4.3] D_REV   ||
 /** @brief Short internal alias for O.4 target mask inside OMNI_SCAN_DEFAULT_CFG. */                                 // | || [O.4.3] DOC_DMK ||
@@ -878,8 +925,10 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CFG_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] FC_OPN  ||
     (sizeof(omnicode_scan_flight_card_t) == OMNI_SCAN_POD_FC_BYTES)                                                  // | || [A.1.1] FC_A    ||
-        && (OMNI_ALIGNOF(omnicode_scan_flight_card_t) == OMNI_U_CONST(4)),                                           // | || [A.1.1] FC_B    ||
-    scan_hub_fc_pod_pin, "omnicode_scan_flight_card_t must remain 20B with 4B align"                                 // | || [A.1.1] FC_MSG  ||
+        && (OMNI_ALIGNOF(omnicode_scan_flight_card_t) == OMNI_U_CONST(4))                                            // | || [A.1.1] FC_B    ||
+        && (sizeof(omnicode_scan_spec_table_t) == OMNI_SCAN_SPEC_TABLE_BYTES)                                        // | || [A.1.1] SP_A    ||
+        && (OMNI_ALIGNOF(omnicode_scan_spec_table_t) == OMNI_U_CONST(8)),                                            // | || [A.1.1] SP_B    ||
+    scan_hub_fc_pod_pin, "scan flight card 20B/4B & SCN5 spec table 128B/8B must hold"                               // | || [A.1.1] FC_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_SCAN_HUB_HALT == -2) && (OMNI_SCAN_HUB_ROLLBACK == -1)                                                     // | || [A.1.1] SI_NEG  ||
@@ -1173,6 +1222,65 @@ omni_scan_protocol_status(const omnicode_scan_cfg_t *cfg) OMNI_NOEXCEPT {       
   omnicode_scan_hub_source_t src = OMNI_SCAN_SRC_FALLBACK;                                                           // | || [A.2.2] PRO_SR  ||
   return omni_scan_resolve_cfg(cfg, &res, &src);                                                                   // ==| || [A.2.2] PRO_RET ||
 }                                                                                                                    // | || [A.2.2] END_PRO ||
+/** @brief Populate 128B SCN5 spec table POD with compiled Floor 2B scanner axioms. */                               // | || [A.2.2] DOC_TFB ||
+OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.2.2] RET_TFB ||
+omni_scan_table_fallback(omnicode_scan_spec_table_t *out_tbl) OMNI_NOEXCEPT {                                        // | || [A.2.2] FN_TFB  ||
+  if (out_tbl == OMNI_NULL) { return OMNI_SCAN_HUB_ROLLBACK; }                                                       // | || [A.2.2] TFB_NL  ||
+  omni_zero_bytes(out_tbl, sizeof(*out_tbl));                                                                        // | || [A.2.2] TFB_ZR  ||
+  out_tbl->stream_max_bytes = (uint64_t)OMNI_SCAN_STREAM_MAX_BYTES;                                                  // | || [A.2.2] TFB_ST  ||
+  out_tbl->spec_magic = (uint32_t)OMNI_SCAN_SPEC_MAGIC;                                                              // | || [A.2.2] TFB_MG  ||
+  out_tbl->origin_line_clamp = (uint32_t)OMNI_ORIGIN_LINE_CLAMP;                                                     // | || [A.2.2] TFB_LC  ||
+  out_tbl->path_max_bytes_abs = (uint32_t)OMNI_SCAN_PATH_MAX_BYTES_ABS;                                              // | || [A.2.2] TFB_PA  ||
+  out_tbl->path_max_bytes_def = (uint32_t)OMNI_U_CONST(512);                                                         // | || [A.2.2] TFB_PD  ||
+  out_tbl->interface_rev = (uint16_t)OMNI_SCAN_AXIOM_REV;                                                            // | || [A.2.2] TFB_RV  ||
+  out_tbl->bedrock_limb_bit = (uint16_t)OMNI_SCAN_BEDROCK_LIMB_BIT;                                                  // | || [A.2.2] TFB_LB  ||
+  out_tbl->req_limb_mask = (uint16_t)OMNI_SCAN_REQ_LIMB_MASK;                                                        // | || [A.2.2] TFB_RQ  ||
+  out_tbl->vault_cols_143 = (uint16_t)OMNI_TABLET_VAULT_COLS;                                                        // | || [A.2.2] TFB_43  ||
+  out_tbl->vault_rec_bytes_144 = (uint16_t)OMNI_TABLET_VAULT_RECORD_BYTES;                                           // | || [A.2.2] TFB_44  ||
+  out_tbl->vault_pillar_122 = (uint16_t)OMNI_TABLET_PILLAR_IDX;                                                      // | || [A.2.2] TFB_22  ||
+  out_tbl->vault_cols_140 = (uint16_t)OMNI_TABLET_TRANSITIONAL_COLS;                                                 // | || [A.2.2] TFB_40  ||
+  out_tbl->vault_cols_100 = (uint16_t)OMNI_TABLET_LEGACY_COLS;                                                       // | || [A.2.2] TFB_00  ||
+  out_tbl->str_cap_ideal = (uint16_t)OMNI_SCHEMA_STR_CAP_IDEAL;                                                      // | || [A.2.2] TFB_S9  ||
+  out_tbl->str_cap_max = (uint16_t)OMNI_SCHEMA_STR_CAP_MAX;                                                          // | || [A.2.2] TFB_S1  ||
+  out_tbl->layer_cap_ideal = (uint16_t)OMNI_SCHEMA_LAYER_CAP_IDEAL;                                                  // | || [A.2.2] TFB_L4  ||
+  out_tbl->ver_cap_ideal = (uint16_t)OMNI_SCHEMA_VER_CAP_IDEAL;                                                      // | || [A.2.2] TFB_V3  ||
+  out_tbl->leaf_count = (uint8_t)OMNI_SCAN_LEAF_COUNT;                                                               // | || [A.2.2] TFB_LV  ||
+  out_tbl->mask_all = (uint8_t)OMNI_SCAN_MASK_ALL;                                                                   // | || [A.2.2] TFB_MK  ||
+  out_tbl->mask_space = (uint8_t)OMNI_SCAN_MASK_SPACE;                                                               // | || [A.2.2] TFB_SP  ||
+  out_tbl->coherent_states = (uint8_t)OMNI_SCAN_COHERENT_STATES;                                                     // | || [A.2.2] TFB_CH  ||
+  out_tbl->ascii_min = (uint8_t)OMNI_SCAN_ASCII_MIN;                                                                 // | || [A.2.2] TFB_MN  ||
+  out_tbl->ascii_max = (uint8_t)OMNI_SCAN_ASCII_MAX;                                                                 // | || [A.2.2] TFB_MX  ||
+  out_tbl->schema_rank_unset = (uint8_t)OMNI_SCHEMA_RANK_UNSET;                                                      // | || [A.2.2] TFB_RU  ||
+  out_tbl->required_blocks = (uint8_t)OMNI_SCAN_MAX_BLOCK;                                                           // | || [A.2.2] TFB_BK  ||
+  out_tbl->status_err_wx = (uint8_t)OMNI_U_CONST(243);                                                               // | || [A.2.2] TFB_WX  ||
+  out_tbl->status_err_bounds = (uint8_t)OMNI_U_CONST(249);                                                           // | || [A.2.2] TFB_BN  ||
+  out_tbl->status_err_parity = (uint8_t)OMNI_U_CONST(251);                                                           // | || [A.2.2] TFB_PR  ||
+  out_tbl->path_max_depth_def = (uint8_t)OMNI_U_CONST(32);                                                           // | || [A.2.2] TFB_D3  ||
+  out_tbl->path_max_depth_abs = (uint8_t)OMNI_U_CONST(64);                                                           // | || [A.2.2] TFB_D6  ||
+  out_tbl->format_count = (uint8_t)OMNI_SCAN_TYPES_FORMAT_COUNT;                                                     // | || [A.2.2] TFB_FM  ||
+  out_tbl->zone_count = (uint8_t)OMNI_SCAN_TYPES_ZONE_COUNT;                                                         // | || [A.2.2] TFB_ZN  ||
+  out_tbl->uri_scheme_count = (uint8_t)OMNI_U_CONST(4);                                                              // | || [A.2.2] TFB_UR  ||
+  return OMNI_SCAN_HUB_PROCEED;                                                                                    // ==| || [A.2.2] TFB_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TFB ||
+/** @brief Validate a 128B SCN5 scanner spec table against Floor 2B compiled axioms. */                              // | || [A.2.2] DOC_TVL ||
+OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.2.2] RET_TVL ||
+omni_scan_table_validate(const omnicode_scan_spec_table_t *tbl) OMNI_NOEXCEPT {                                      // | || [A.2.2] FN_TVL  ||
+  omnicode_scan_spec_table_t ref;                                                                                    // | || [A.2.2] TVL_RF  ||
+  if (tbl == OMNI_NULL) { return OMNI_SCAN_HUB_ROLLBACK; }                                                           // | || [A.2.2] TVL_NL  ||
+  if ((tbl->spec_magic == 0U) || (tbl->spec_magic == (uint32_t)OMNI_U_CONST(0xFFFFFFFF))                             // | || [A.2.2] TVL_P1  ||
+      || (tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_SCAN_POISON_REV)) {                               // | || [A.2.2] TVL_P2  ||
+    return OMNI_SCAN_HUB_HALT;                                                                                       // | || [A.2.2] TVL_HL  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EP  ||
+  if (omni_scan_table_fallback(&ref) != OMNI_SCAN_HUB_PROCEED) { return OMNI_SCAN_HUB_HALT; }                        // | || [A.2.2] TVL_FB  ||
+  if (!omni_bytes_is_all_zero(tbl->reserved_tail, sizeof(tbl->reserved_tail))) {                                     // | || [A.2.2] TVL_TL  ||
+    return OMNI_SCAN_HUB_ROLLBACK;                                                                                   // | || [A.2.2] TVL_TR  ||
+  }                                                                                                                  // | || [A.2.2] TVL_ET  ||
+  if (!omni_ct_bytes_eq((const uint8_t *)(const void *)tbl,                                                          // | || [A.2.2] TVL_E1  ||
+          (const uint8_t *)(const void *)&ref, sizeof(ref))) {                                                       // | || [A.2.2] TVL_E2  ||
+    return OMNI_SCAN_HUB_ROLLBACK;                                                                                   // | || [A.2.2] TVL_ER  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EE  ||
+  return OMNI_SCAN_HUB_PROCEED;                                                                                    // ==| || [A.2.2] TVL_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TVL ||
 /** @brief Sweep all 32 Floor 2B masks, verify 6 coherent states, fault traps & canary safety. */                    // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.2.2] RET_S2  ||
 omni_scan_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                                  // | || [A.2.2] FN_S2   ||
@@ -1218,6 +1326,17 @@ omni_scan_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                             
   nom_ok = (omni_scan_resolve_cfg((const omnicode_scan_cfg_t *)OMNI_NULL, &sink, &src)                               // | || [A.2.2] NOM_1A  ||
             == OMNI_SCAN_HUB_AWAIT)                                                                                  // | || [A.2.2] NOM_1B  ||
       && (omni_scan_resolve_cfg(&nom_cfg, &sink, &src) >= OMNI_SCAN_HUB_AWAIT);                                      // | || [A.2.2] NOM_3   ||
+  {                                                                                                                  // | || [A.2.2] SPT_OPN ||
+    omnicode_scan_spec_table_t stbl;                                                                                 // | || [A.2.2] SPT_ST  ||
+    nom_ok = nom_ok && (omni_scan_table_fallback(&stbl) == OMNI_SCAN_HUB_PROCEED)                                    // | || [A.2.2] SPT_FB  ||
+        && (omni_scan_table_validate(&stbl) == OMNI_SCAN_HUB_PROCEED);                                               // | || [A.2.2] SPT_VL  ||
+    stbl.reserved_tail[0] = 1U;                                                                                      // | || [A.2.2] SPT_MT  ||
+    rbk_ok = rbk_ok && (omni_scan_table_validate(&stbl) == OMNI_SCAN_HUB_ROLLBACK)                                   // | || [A.2.2] SPT_RB  ||
+        && (omni_scan_table_validate((const omnicode_scan_spec_table_t *)OMNI_NULL)                                  // | || [A.2.2] SPT_N1  ||
+            == OMNI_SCAN_HUB_ROLLBACK);                                                                              // | || [A.2.2] SPT_N2  ||
+    stbl.spec_magic = 0U;                                                                                            // | || [A.2.2] SPT_PS  ||
+    halt_ok = halt_ok && (omni_scan_table_validate(&stbl) == OMNI_SCAN_HUB_HALT);                                    // | || [A.2.2] SPT_HL  ||
+  }                                                                                                                  // | || [A.2.2] SPT_CLS ||
   OMNI_TRIPWIRE_GATE(halt_ok, OMNI_SCAN_HUB_HALT);                                                                   // | || [A.2.2] S2_HLT  ||
   OMNI_THROW_IF(                                                                                                     // | || [A.2.2] RBK_OPN ||
       (coh_cnt != (unsigned int)OMNI_SCAN_AXIOM_COH_ST) || !rbk_ok || !nom_ok,                                       // | || [A.2.2] RBK_C1  ||

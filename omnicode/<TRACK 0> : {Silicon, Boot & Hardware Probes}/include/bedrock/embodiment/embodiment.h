@@ -112,6 +112,8 @@
 #ifndef OMNI_EMBODIMENT_BEDROCK_LIMB_BIT                                                                             // | || [O.3.1] LMB_IF  ||
 #define OMNI_EMBODIMENT_BEDROCK_LIMB_BIT OMNI_U_CONST(0x1000)                                                      // ==| || [PIN] LIMB_1000 ||
 #endif                                                                                                               // | || [O.3.1] LMB_END ||
+/** @brief Floor 4D prerequisite limb mask in bedrock.h 16-bit DAG (0x009D). */                                      // | || [O.3.1] DOC_RLM ||
+#define OMNI_EMBODIMENT_REQ_LIMB_MASK OMNI_U_CONST(0x009D)                                                           // | || [PIN] REQ_009D  ||
 #define OMNI_EMBODIMENT_FLAG_OFF OMNI_U_CONST(0)                                                                     // | || [PIN] FLAG_OFF  ||
 #define OMNI_EMBODIMENT_FLAG_ON OMNI_U_CONST(1)                                                                      // | || [PIN] FLAG_ON   ||
 #define OMNI_EMBODIMENT_MASK_NONE OMNI_U_CONST(0)                                                                    // | || [PIN] MASK=0x00 ||

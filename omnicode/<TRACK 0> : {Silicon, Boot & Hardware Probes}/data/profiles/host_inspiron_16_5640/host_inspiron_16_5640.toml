@@ -127,6 +127,11 @@ battery_model = "DELL XDY9K46"                                                  
 battery_health_pct = 80.5                                                                                             # | || Z=0 | BAT 80.5% ||
 probe_policy = "read_only_zero_brick"                                                                                 # | || Z=0 | READ-ONLY ||
 upstream_ssot = "../.agents/host/hardware_calibration.json"                                                           # | || Z=0 | SSOT JSON ||
+c_profile_spec_owner = "include/bedrock/chassis/chassis.h"                                                            # | || [O.3] PRF_OWN   ||
+c_profile_spec_struct = "omnicode_profile_spec_table_t"                                                               # | || [O.3] PRF_STR   ||
+profile_spec_magic = "PRF5"                                                                                           # | || [O.3] PRF_MAG   ||
+profile_spec_magic_hex = "0x35465250"                                                                                 # | || [O.3] PRF_HEX   ||
+profile_spec_bytes = 128                                                                                              # | || [O.3] PRF_128   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: NON-HEADLESS SAFETY GUARDRAILS ([safety_guards]) | Z=0 CHAMBER ]----------------------------------------+ || [O.4] GUARDS    ||
 # || | DOC: WHAT - Protects `3072 MiB` desktop RAM, `350 MiB` display VRAM, DRAM-less flash life & STA+AP single radio. | || [O.4] DOC_WHAT  ||

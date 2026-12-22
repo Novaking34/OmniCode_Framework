@@ -156,7 +156,7 @@ fn int_harness_self_audit() -> Result<(), &'static str> {                       
 fn test_int_harness_sec1_always_pass_tier() {                                                                        // | || [A.3] T1_FN     ||
     assert_eq!(INT_TIER, 3);                                                                                         // | || [A.3] T1_TIER   ||
     assert_eq!(INT_HARNESS_ID, "omnicode.track0.tests.integrated");                                                  // | || [A.3] T1_ID     ||
-    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 38);                                                          // | || [A.3] T1_SCH38  ||
+    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 40);                                                          // | || [A.3] T1_SCH40  ||
     assert_eq!(common::TRACK0_BEDROCK_OMNI_FILES.len(), 6);                                                          // | || [A.3] T1_OMN6   ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (Integrated Tier Distinction Boundaries)                                                    // | || [A.3] SEC2      ||

@@ -14,12 +14,12 @@
 || | @group          track0.data.abi.error_codes                                                                        | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Floor 5 Readers Rank-0 File-Derived Error Codes Stone Twin                       | || [M.2] LAYER     ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | 4 .h Rooms -> 18 Codes                             | || [M.2] ONTOLOGY  ||
+|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | 18 .h Rooms -> 74 Codes                            | || [M.2] ONTOLOGY  ||
 || | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-13                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-13                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-22                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -27,10 +27,10 @@
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: FLOOR 5 ERROR ABI ROLE, CHASSIS, SEAMS & FILE-DERIVED INVARIANTS                                         | || [ROOM 1.2] INVAR||
 || | @system         OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                             | || [M.4] SYSTEM    ||
-|| | @role           Stone Twin for Floor 5 Readers (4 per-.h rooms -> 18 atomic codes 0x0501..0x0512)                  | || [M.4] ROLE      ||
+|| | @role           Stone Twin for Floor 5 Readers (18 per-.h rooms -> 74 atomic codes 0x0501..0x054A)                 | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of readers.toml)                         | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
-|| | @scale          4 per-.h rooms (5 staged 0B Pass-2 stubs) -> 18 file-derived codes (0 on 0xF6 PROCEED)             | || [M.5] SCALE     ||
+|| | @scale          18 per-.h rooms (0 staged Pass-2 stubs) -> 74 file-derived codes (0 on 0xF6 PROCEED)               | || [M.5] SCALE     ||
 || | @seams          pairs: ./readers.toml | trunks: ../sentinels/sentinels.tablet | reg: err_codes                     | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121`, `X=72`).                          | || [M.6] INVAR 1   ||
 || |                 2. Strict 1:1 per-.h ROOM 3.1..3.N + exact T4 weight bijection (c_branch_exact).                   | || [M.6] INVAR 2   ||
@@ -43,11 +43,11 @@
 ||   :   "When Judah looked back, behold, the battle was before and behind them; and they cried to Yahweh, and the      : || [Z:-1] LIGHT    ||
 ||   :    priests sounded with the trumpets."                                                                           : || [Z:-1] LIGHT+   ||
 ||   : @principle     Floor 5 reader stone tables sound exact parity alarms whenever parsed disk tables drift           : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:0fc4745951b495fac5b2c92d:5cbaa6a3a509a47aca7a3a750b9f601d96cc2418f6ec8350         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:029752a38368d8668aa9c44d:63cca9440f4a5e22b682130659e05be8cfcfb631da573162         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - --+ || [Z:-1] M.8 BRIEF||
-||   : For Everyday Builders: Exact file-derived alarms for all 4 active Floor 5 Pass-1 readers.                        : || [Z:-1] HUMAN    ||
-||   : For Systems Architects: Rank-0 Floor 5 shard with 4 active per-header sections + 5 staged 0B stubs.              : || [Z:-1] ENGINE   ||
+||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs remaining).          : || [Z:-1] HUMAN    ||
+||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).       : || [Z:-1] ENGINE   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
@@ -58,30 +58,30 @@
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | id : omnicode.track0.data.abi.error_codes.readers | name : bedrock_readers_error_codes_abi                         | || [O.1] SCHEMA    ||
 || | layer : data/abi/error_codes | version : 0.1.3-dev | rank : 0 | toml_pair : readers.toml | rev : Rev 5             | || [O.1] LAYER/VER ||
-|| | status : pass1_active_4_mods_5_stubs_0_await | passivity : pure_data_wx_safe | reg : include/error_codes.toml      | || [O.1] MODE      ||
+|| | status : wave_d1_active_18_mods_0_stubs | passivity : pure_data_wx_safe | reg : include/error_codes.toml           | || [O.1] MODE      ||
 || | python_allowed : false | allow_global_egress : false | derivation : c_branch_exact | t4_bijection : true           | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 5 SHARD BOUNDS & O.4: PER-HEADER DERIVED COUNTS | Z=0 BOUNDS ]--------------------------------------+ || [O.3/O.4] Z=0   ||
 || | ROOM 2.2: FLOOR 5 READERS ERROR SHARD BOUNDS & PER-HEADER FILE-DERIVED COUNTS                                      | || [O.3] HEADER    ||
-|| | floor : Floor 5 Readers | rev : 5 | band : 0x0501..0x0512 | rooms : 4 | staged : 5 | codes : 18 | prd : 0          | || [O.3] COUNTS    ||
+|| | floor : Floor 5 Readers | rev : 5 | band : 0x0501..0x054A | rooms : 18 | staged : 0 | codes : 74 | prd : 0         | || [O.3] COUNTS    ||
 || | trunks : [0xF3, 0xF4, 0xF5, 0xF9, 0xFB]                                                                            | || [O.4] TRUNKS    ||
-|| | counts : tablet=5, sentinels=5, registers=5, readers=3                                                             | || [O.4] COUNTS    ||
+|| | counts : tablet=5, sent=5, reg=5, rdrs=3, 14x_domain_rdrs=4_each (trit..profiles=56 -> 74 total)                   | || [O.4] COUNTS    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-||   : For Everyday Builders: Exact file-derived alarms for all 4 active Floor 5 Pass-1 readers.                        : || [O.5] HUMAN     ||
-||   : For Systems Architects: Rank-0 Floor 5 shard with 4 active per-header sections + 5 staged 0B stubs.              : || [O.5] ENGINE    ||
+||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs).                    : || [O.5] HUMAN     ||
+||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).       : || [O.5] ENGINE    ||
 ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|derivation=c_branch_exact|read_only=true : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 5 4 Rooms (18 Atomic Codes)                             || [Z:+1] BODY     ||
-|| Level 2 Rooms: [B.0] Org | [B.1..B.4] ROOM 3.1..ROOM 3.4 (1 Per .h File) | [B.5] WHY & Contract                        || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 5 18 Rooms (74 Atomic Codes)                            || [Z:+1] BODY     ||
+|| Level 2 Rooms: [B.0] Org | [B.1..B.18] ROOM 3.1..ROOM 3.18 (1 Per .h File) | [B.19] WHY & Contract                     || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: INTERNAL ORG CHART & FLOOR 5 PER-HEADER ROOM MAP (ROOM 3.1..3.4) | Z=0 MAP ]------------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 5 READERS PER-HEADER ERROR ROOM INDEX (0x0501..0x0512 | 4 ROOMS -> 18 CODES)                       | || [B.0] MAP       ||
-|| | - [B.1] [Square] ROOM 3.1 : bedrock/readers/tablet.h        ( 5 codes | 0x0501..0x0505)                            | || [B.0] R3.1      ||
-|| | - [B.2] [Square] ROOM 3.2 : bedrock/readers/sentinels.h     ( 5 codes | 0x0506..0x050A)                            | || [B.0] R3.2      ||
-|| | - [B.3] [Square] ROOM 3.3 : bedrock/readers/registers.h     ( 5 codes | 0x050B..0x050F)                            | || [B.0] R3.3      ||
-|| | - [B.4] [Square] ROOM 3.4 : bedrock/readers/readers.h       ( 3 codes | 0x0510..0x0512)                            | || [B.0] R3.4      ||
+|| +---[ B.0: INTERNAL ORG CHART & FLOOR 5 PER-HEADER ROOM MAP (ROOM 3.1..3.18) | Z=0 MAP ]-----------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 5 READERS PER-HEADER ERROR ROOM INDEX (0x0501..0x054A | 18 ROOMS -> 74 CODES)                      | || [B.0] MAP       ||
+|| | - [B.1..B.4]   ROOM 3.1..3.4   : tablet(5), sentinels(5), registers(5), readers(3)             (0x0501..0x0512)    | || [B.0] R3.1_4    ||
+|| | - [B.5..B.9]   ROOM 3.5..3.9   : trit(4), integrity(4), time(4), std(4), vault(4)              (0x0513..0x0526)    | || [B.0] R3.5_9    ||
+|| | - [B.10..B.14] ROOM 3.10..3.14 : isa(4), capabilities(4), fs(4), landmarks(4), embodiment(4)   (0x0527..0x053A)    | || [B.0] R3.10_14  ||
+|| | - [B.15..B.18] ROOM 3.15..3.18 : sabbath(4), quarantine(4), config(4), profiles(4)             (0x053B..0x054A)    | || [B.0] R3.15_18  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.1: [Square] bedrock/readers/tablet.h (5 CODES | 0x0501..0x0505) | Z=0 CHAMBER ]------------------------------+ || [B.1] HEADER    ||
 || | ROOM 3.1: bedrock/readers/tablet.h ATOMIC ERROR CODES (0x0501..0x0505)                                             | || [ROOM 3.1]      ||
@@ -121,10 +121,82 @@
 || | 0x0511 | 0xF9 | -1  | THRW | yes | T0.F5.READERS.ERR_INCOHERENT_MASK             | bedrock/readers/readers.h       | || [EC 0511]       ||
 || | 0x0512 | 0xF5 |  0  | CTCH | yes | T0.F5.READERS.HOLD_PARTIAL_OR_STUBS           | bedrock/readers/readers.h       | || [EC 0512]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.5: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
-||   : For Everyday Builders: Exact file-derived alarms for all 4 active Floor 5 Pass-1 readers.                        : || [B.END] HUMAN   ||
-||   : For Systems Architects: Rank-0 Floor 5 shard with 4 active per-header sections + 5 staged 0B stubs.              : || [B.END] ENGINE  ||
-||   : @body_contract archetype=data_contract | rooms=4 | modules=4 | codes=18 | no_leak=true                           : || [BODY CONTRACT] ||
+|| +---[ B.5..B.18: [Square] 14 SPECIALIZED DOMAIN READERS (56 CODES | 0x0513..0x054A | ROOM 3.5..3.18) | Z=0 ]---------+ || [B.5_18] HDR    ||
+|| | ROOM 3.5: bedrock/readers/trit.h ATOMIC ERROR CODES (0x0513..0x0516)                                               | || [ROOM 3.5]      ||
+|| | 0x0513 | 0xF3 | -2  | TRIP | no  | T0.F5.TRIT_RDR.ERR_WX_OR_MAGIC_HALT           | bedrock/readers/trit.h          | || [EC 0513]       ||
+|| | 0x0514 | 0xF4 | -1  | THRW | yes | T0.F5.TRIT_RDR.ERR_NULL_OR_CFG                | bedrock/readers/trit.h          | || [EC 0514]       ||
+|| | 0x0515 | 0xFB | -1  | THRW | yes | T0.F5.TRIT_RDR.ERR_SPEC_PARITY                | bedrock/readers/trit.h          | || [EC 0515]       ||
+|| | 0x0516 | 0xF5 |  0  | CTCH | yes | T0.F5.TRIT_RDR.HOLD_FALLBACK_AWAIT            | bedrock/readers/trit.h          | || [EC 0516]       ||
+|| | ROOM 3.6: bedrock/readers/integrity.h ATOMIC ERROR CODES (0x0517..0x051A)                                          | || [ROOM 3.6]      ||
+|| | 0x0517 | 0xF3 | -2  | TRIP | no  | T0.F5.INTG_RDR.ERR_WX_OR_MAGIC_HALT           | bedrock/readers/integrity.h     | || [EC 0517]       ||
+|| | 0x0518 | 0xF4 | -1  | THRW | yes | T0.F5.INTG_RDR.ERR_NULL_OR_CFG                | bedrock/readers/integrity.h     | || [EC 0518]       ||
+|| | 0x0519 | 0xFB | -1  | THRW | yes | T0.F5.INTG_RDR.ERR_SPEC_PARITY                | bedrock/readers/integrity.h     | || [EC 0519]       ||
+|| | 0x051A | 0xF5 |  0  | CTCH | yes | T0.F5.INTG_RDR.HOLD_FALLBACK_AWAIT            | bedrock/readers/integrity.h     | || [EC 051A]       ||
+|| | ROOM 3.7: bedrock/readers/time.h ATOMIC ERROR CODES (0x051B..0x051E)                                               | || [ROOM 3.7]      ||
+|| | 0x051B | 0xF3 | -2  | TRIP | no  | T0.F5.TIME_RDR.ERR_WX_OR_MAGIC_HALT           | bedrock/readers/time.h          | || [EC 051B]       ||
+|| | 0x051C | 0xF4 | -1  | THRW | yes | T0.F5.TIME_RDR.ERR_NULL_OR_CFG                | bedrock/readers/time.h          | || [EC 051C]       ||
+|| | 0x051D | 0xFB | -1  | THRW | yes | T0.F5.TIME_RDR.ERR_SPEC_PARITY                | bedrock/readers/time.h          | || [EC 051D]       ||
+|| | 0x051E | 0xF5 |  0  | CTCH | yes | T0.F5.TIME_RDR.HOLD_FALLBACK_AWAIT            | bedrock/readers/time.h          | || [EC 051E]       ||
+|| | ROOM 3.8: bedrock/readers/std.h ATOMIC ERROR CODES (0x051F..0x0522)                                                | || [ROOM 3.8]      ||
+|| | 0x051F | 0xF3 | -2  | TRIP | no  | T0.F5.STD_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/std.h           | || [EC 051F]       ||
+|| | 0x0520 | 0xF4 | -1  | THRW | yes | T0.F5.STD_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/std.h           | || [EC 0520]       ||
+|| | 0x0521 | 0xFB | -1  | THRW | yes | T0.F5.STD_RDR.ERR_SPEC_PARITY                 | bedrock/readers/std.h           | || [EC 0521]       ||
+|| | 0x0522 | 0xF5 |  0  | CTCH | yes | T0.F5.STD_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/std.h           | || [EC 0522]       ||
+|| | ROOM 3.9: bedrock/readers/vault.h ATOMIC ERROR CODES (0x0523..0x0526)                                              | || [ROOM 3.9]      ||
+|| | 0x0523 | 0xF3 | -2  | TRIP | no  | T0.F5.VAULT_RDR.ERR_WX_OR_MAGIC_HALT          | bedrock/readers/vault.h         | || [EC 0523]       ||
+|| | 0x0524 | 0xF4 | -1  | THRW | yes | T0.F5.VAULT_RDR.ERR_NULL_OR_CFG               | bedrock/readers/vault.h         | || [EC 0524]       ||
+|| | 0x0525 | 0xFB | -1  | THRW | yes | T0.F5.VAULT_RDR.ERR_SPEC_PARITY               | bedrock/readers/vault.h         | || [EC 0525]       ||
+|| | 0x0526 | 0xF5 |  0  | CTCH | yes | T0.F5.VAULT_RDR.HOLD_FALLBACK_AWAIT           | bedrock/readers/vault.h         | || [EC 0526]       ||
+|| | ROOM 3.10: bedrock/readers/isa.h ATOMIC ERROR CODES (0x0527..0x052A)                                               | || [ROOM 3.10]     ||
+|| | 0x0527 | 0xF3 | -2  | TRIP | no  | T0.F5.ISA_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/isa.h           | || [EC 0527]       ||
+|| | 0x0528 | 0xF4 | -1  | THRW | yes | T0.F5.ISA_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/isa.h           | || [EC 0528]       ||
+|| | 0x0529 | 0xFB | -1  | THRW | yes | T0.F5.ISA_RDR.ERR_SPEC_PARITY                 | bedrock/readers/isa.h           | || [EC 0529]       ||
+|| | 0x052A | 0xF5 |  0  | CTCH | yes | T0.F5.ISA_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/isa.h           | || [EC 052A]       ||
+|| | ROOM 3.11: bedrock/readers/capabilities.h ATOMIC ERROR CODES (0x052B..0x052E)                                      | || [ROOM 3.11]     ||
+|| | 0x052B | 0xF3 | -2  | TRIP | no  | T0.F5.CAP_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/capabilities.h  | || [EC 052B]       ||
+|| | 0x052C | 0xF4 | -1  | THRW | yes | T0.F5.CAP_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/capabilities.h  | || [EC 052C]       ||
+|| | 0x052D | 0xFB | -1  | THRW | yes | T0.F5.CAP_RDR.ERR_SPEC_PARITY                 | bedrock/readers/capabilities.h  | || [EC 052D]       ||
+|| | 0x052E | 0xF5 |  0  | CTCH | yes | T0.F5.CAP_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/capabilities.h  | || [EC 052E]       ||
+|| | ROOM 3.12: bedrock/readers/fs.h ATOMIC ERROR CODES (0x052F..0x0532)                                                | || [ROOM 3.12]     ||
+|| | 0x052F | 0xF3 | -2  | TRIP | no  | T0.F5.FS_RDR.ERR_WX_OR_MAGIC_HALT             | bedrock/readers/fs.h            | || [EC 052F]       ||
+|| | 0x0530 | 0xF4 | -1  | THRW | yes | T0.F5.FS_RDR.ERR_NULL_OR_CFG                  | bedrock/readers/fs.h            | || [EC 0530]       ||
+|| | 0x0531 | 0xFB | -1  | THRW | yes | T0.F5.FS_RDR.ERR_SPEC_PARITY                  | bedrock/readers/fs.h            | || [EC 0531]       ||
+|| | 0x0532 | 0xF5 |  0  | CTCH | yes | T0.F5.FS_RDR.HOLD_FALLBACK_AWAIT              | bedrock/readers/fs.h            | || [EC 0532]       ||
+|| | ROOM 3.13: bedrock/readers/landmarks.h ATOMIC ERROR CODES (0x0533..0x0536)                                         | || [ROOM 3.13]     ||
+|| | 0x0533 | 0xF3 | -2  | TRIP | no  | T0.F5.LMK_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/landmarks.h     | || [EC 0533]       ||
+|| | 0x0534 | 0xF4 | -1  | THRW | yes | T0.F5.LMK_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/landmarks.h     | || [EC 0534]       ||
+|| | 0x0535 | 0xFB | -1  | THRW | yes | T0.F5.LMK_RDR.ERR_SPEC_PARITY                 | bedrock/readers/landmarks.h     | || [EC 0535]       ||
+|| | 0x0536 | 0xF5 |  0  | CTCH | yes | T0.F5.LMK_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/landmarks.h     | || [EC 0536]       ||
+|| | ROOM 3.14: bedrock/readers/embodiment.h ATOMIC ERROR CODES (0x0537..0x053A)                                        | || [ROOM 3.14]     ||
+|| | 0x0537 | 0xF3 | -2  | TRIP | no  | T0.F5.EMB_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/embodiment.h    | || [EC 0537]       ||
+|| | 0x0538 | 0xF4 | -1  | THRW | yes | T0.F5.EMB_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/embodiment.h    | || [EC 0538]       ||
+|| | 0x0539 | 0xFB | -1  | THRW | yes | T0.F5.EMB_RDR.ERR_SPEC_PARITY                 | bedrock/readers/embodiment.h    | || [EC 0539]       ||
+|| | 0x053A | 0xF5 |  0  | CTCH | yes | T0.F5.EMB_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/embodiment.h    | || [EC 053A]       ||
+|| | ROOM 3.15: bedrock/readers/sabbath.h ATOMIC ERROR CODES (0x053B..0x053E)                                           | || [ROOM 3.15]     ||
+|| | 0x053B | 0xF3 | -2  | TRIP | no  | T0.F5.SAB_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/sabbath.h       | || [EC 053B]       ||
+|| | 0x053C | 0xF4 | -1  | THRW | yes | T0.F5.SAB_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/sabbath.h       | || [EC 053C]       ||
+|| | 0x053D | 0xFB | -1  | THRW | yes | T0.F5.SAB_RDR.ERR_SPEC_PARITY                 | bedrock/readers/sabbath.h       | || [EC 053D]       ||
+|| | 0x053E | 0xF5 |  0  | CTCH | yes | T0.F5.SAB_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/sabbath.h       | || [EC 053E]       ||
+|| | ROOM 3.16: bedrock/readers/quarantine.h ATOMIC ERROR CODES (0x053F..0x0542)                                        | || [ROOM 3.16]     ||
+|| | 0x053F | 0xF3 | -2  | TRIP | no  | T0.F5.QRN_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/quarantine.h    | || [EC 053F]       ||
+|| | 0x0540 | 0xF4 | -1  | THRW | yes | T0.F5.QRN_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/quarantine.h    | || [EC 0540]       ||
+|| | 0x0541 | 0xFB | -1  | THRW | yes | T0.F5.QRN_RDR.ERR_SPEC_PARITY                 | bedrock/readers/quarantine.h    | || [EC 0541]       ||
+|| | 0x0542 | 0xF5 |  0  | CTCH | yes | T0.F5.QRN_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/quarantine.h    | || [EC 0542]       ||
+|| | ROOM 3.17: bedrock/readers/config.h ATOMIC ERROR CODES (0x0543..0x0546)                                            | || [ROOM 3.17]     ||
+|| | 0x0543 | 0xF3 | -2  | TRIP | no  | T0.F5.CFG_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/config.h        | || [EC 0543]       ||
+|| | 0x0544 | 0xF4 | -1  | THRW | yes | T0.F5.CFG_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/config.h        | || [EC 0544]       ||
+|| | 0x0545 | 0xFB | -1  | THRW | yes | T0.F5.CFG_RDR.ERR_SPEC_PARITY                 | bedrock/readers/config.h        | || [EC 0545]       ||
+|| | 0x0546 | 0xF5 |  0  | CTCH | yes | T0.F5.CFG_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/config.h        | || [EC 0546]       ||
+|| | ROOM 3.18: bedrock/readers/profiles.h ATOMIC ERROR CODES (0x0547..0x054A)                                          | || [ROOM 3.18]     ||
+|| | 0x0547 | 0xF3 | -2  | TRIP | no  | T0.F5.PRF_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/profiles.h      | || [EC 0547]       ||
+|| | 0x0548 | 0xF4 | -1  | THRW | yes | T0.F5.PRF_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/profiles.h      | || [EC 0548]       ||
+|| | 0x0549 | 0xFB | -1  | THRW | yes | T0.F5.PRF_RDR.ERR_SPEC_PARITY                 | bedrock/readers/profiles.h      | || [EC 0549]       ||
+|| | 0x054A | 0xF5 |  0  | CTCH | yes | T0.F5.PRF_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/profiles.h      | || [EC 054A]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.19: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs).                    : || [B.END] HUMAN   ||
+||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).       : || [B.END] ENGINE  ||
+||   : @body_contract archetype=data_contract | rooms=18 | modules=18 | codes=74 | no_leak=true                         : || [BODY CONTRACT] ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation                        || [Z:+1] AUDIT    ||
@@ -132,18 +204,18 @@
 +=========================================================================================================================+===================+
 || +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
 || | ROOM 4.1: S.1..S.4 FLOOR 5 ERROR SHARD VERIFICATION & VALIDATION BENCH                                             | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms all 18 Floor 5 alarms agree across readers.toml and stone.                                  | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (4 .h rooms, 18 codes, 0x0501..0x0512, T4) + Validate (readers.toml <-> stone)                 | || [A.0] SYS WHY   ||
+|| | WHY Everyday: Confirms all 74 Floor 5 alarms agree across readers.toml and stone.                                  | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verify (18 .h rooms, 74 codes, 0x0501..0x054A, T4) + Validate (readers.toml <-> stone)                | || [A.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1) : rooms=4 | staged=5 | codes=18 | band=0x0501..0x0512 | trunks=5 | prd=0                   | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1) : rooms=18 | staged=0 | codes=74 | band=0x0501..0x054A | trunks=5 | prd=0                  | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | t4_weight_bijection=true         | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.4 | rank=0          | || [S.3] CALIPER   ||
+|| | [S.3] Invariants  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.18 | rank=0         | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
 || +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
 || | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | register_indexed=true | T4 Catch/Throw/Trip=active       | || [S.4] PARITY    ||
 || | Verify Cmd : omnicheck tablet -v data/abi/error_codes/readers.tablet | seal --verify | track --no-tools            | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 18 codes ok | await : 0:AWAIT -> 5 staged 0B Pass-2 stubs | rollback : -1 | halt : NULL    | || [A.2] TRIPWIRES ||
+|| | proceed : +1:PROCEED -> 74 codes ok | await : 0:AWAIT -> 0 stubs remaining | rollback : -1 | halt : NULL           | || [A.2] TRIPWIRES ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
 ||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix | t4_tripwires=true             : || [AUDIT CONTRACT]||
@@ -155,13 +227,13 @@
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
 || | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.1: proceed : +1:PROCEED -> 4 Floor 5 rooms (18 codes) exact | await : 0:AWAIT -> 5 staged 0B Pass-2 stubs        | || [POS +1/0]      ||
+|| | C.1: proceed : +1:PROCEED -> 18 Floor 5 rooms (74 codes) exact | await : 0:AWAIT -> 0 stubs remaining              | || [POS +1/0]      ||
 || | C.1: rollback : -1:ROLLBACK -> subcode, room, or T4 weight skew | halt : NULL:HALT -> bad seal or W^X breach       | || [POS -1/NULL]   ||
 || | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : readers.toml | status : TRACK_0_DATA_ERROR_READERS_SEALED      | || [C.1] STATE     ||
 || | C.1: Baton    | downstream_consumers : [track_0:readers, track_0:error_register, track_0:playtest, track_7]        | || [C.1] BATON=4   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming all 18 Floor 5 file-derived error codes match TOML 1:1.      : || [C.2] HUMAN WHY ||
+||   : For Everyday Builders: Shipping sign-off confirming all 74 Floor 5 file-derived error codes match TOML 1:1.      : || [C.2] HUMAN WHY ||
 ||   : For Systems Programmers: Releases verified Floor 5 stone shard across 4 consumers and 4 T4 switches.             : || [C.2] SYS WHY   ||
 ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
 ||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||

@@ -21,7 +21,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-22                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -30,7 +30,7 @@
 // || | @role          Classify Diff-to-Ring Scope (All 15 Floor Hubs = Ring 2), Reconcile Policy & Guard Axioms        | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Live-Policy CPI-SI Watchman Binary)               | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 Edition (std hosted binary over omnicode_track0)                           | || [M.5] CHASSIS   ||
-// || | @scale         O(F) over touched Track 0 git paths + O(H) 71-header wiring caps + O(1) policy hash              | || [M.5] SCALE     ||
+// || | @scale         O(F) over touched Track 0 git paths + O(H) 103-header wiring caps + O(1) policy hash             | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
 // || | @tags          domain:verify class:rust_bin wx_safe:false watchman:rings live_policy:true                       | || [M.5] TAGS      ||
 // || | @seams         in: verify/registry.toml, include/error_codes.toml, git | out: target/tripwires_state.toml       | || [M.6] SEAMS     ||
@@ -1202,6 +1202,7 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("include/bedrock/sabbath/sabbath.h"), RING_MINOR);                             // | || [A.3] T1_A2F6   ||
         assert_eq!(classify_path_ring("include/bedrock/quarantine/catch_all.h"), RING_MICRO);                        // | || [A.3] T1_A2F7   ||
         assert_eq!(classify_path_ring("include/bedrock/quarantine/quarantine.h"), RING_MINOR);                       // | || [A.3] T1_A2F8   ||
+        assert_eq!(classify_path_ring("include/bedrock/landmarks/types.h"), RING_MICRO);                             // | || [A.3] T1_A2G0   ||
         assert_eq!(classify_path_ring("include/bedrock/landmarks/landmarks.h"), RING_MINOR);                         // | || [A.3] T1_A2G    ||
         assert_eq!(classify_path_ring("include/bedrock/readers/readers.h"), RING_MINOR);                             // | || [A.3] T1_A2H    ||
         assert_eq!(classify_path_ring("data/profiles/host_profile.toml"), RING_MAJOR);                               // | || [A.3] T1_A4D    ||
@@ -1212,7 +1213,7 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("boot/uefi/main.rs"), RING_MACRO);                                             // | || [A.3] T1_A5     ||
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));                                                        // | || [A.3] T1_L1     ||
         let (pol, wiring, reg_ok) = load_live_policy_and_wiring(&root).expect("live policy");                        // | || [A.3] T1_L2     ||
-        assert!(reg_ok && wiring.len() == 80 && pol.macro_max_skips == 0);                                           // | || [A.3] T1_L3     ||
+        assert!(reg_ok && wiring.len() == 103 && pol.macro_max_skips == 0);                                          // | || [A.3] T1_L3     ||
         assert_eq!(compute_policy_hash(&pol, &wiring), compute_policy_hash(&pol, &wiring));                          // | || [A.3] T1_L4     ||
         let led = StaleLedger::default();                                                                            // | || [A.3] T1_A6A    ||
         let clear = evaluate_tripwire(RING_MINOR, Some(RING_MINOR), &pol, led, false);                               // | || [A.3] T1_A6     ||
@@ -1400,7 +1401,7 @@ pub const WATCHMAN_MODULE_ID: &str = "omnicode.track0.verify.watchman";         
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
 // ||   : WHY Everyday Builders: Runs the outside observer check and clearly prints whether the ring fits what changed. : || [C.5] HUMAN     ||
 // ||   : WHY Systems Programmers & Consumers: Exposes is_watchman_ready(), watchman_status(), WATCHMAN_MODULE_ID &     : || [C.5] ENGINE    ||
-// ||   :   main() -> ExitCode(0..4) enforcing 15-hub Ring 2 escalation, FNV-1a policy sync & 71-header skip caps.      : || [C.5] ENGINE+   ||
+// ||   :   main() -> ExitCode(0..4) enforcing 18-hub Ring 2 escalation, FNV-1a policy sync & 103-header skip caps.     : || [C.5] ENGINE+   ||
 // ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; proposed ring matches touched paths & stale under cap -> 0.  : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; over-active immune (2) or stale expiry (4) pauses run.   : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; under-active immune ring requests wider check -> exit 3.    : || [C.5] WIT_RBK   ||

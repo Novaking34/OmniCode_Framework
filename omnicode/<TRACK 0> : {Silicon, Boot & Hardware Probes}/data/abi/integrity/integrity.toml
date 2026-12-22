@@ -114,6 +114,7 @@ zero_brick_probes = true                                                        
 [integrity_bounds]                                                                                                    # | || [O.3] BOUNDS    ||
 integrity_interface_rev = 5                                                                                           # | || [O.3] REV=5     ||
 bedrock_limb_bit_hex = "0x0008"                                                                                       # | || [O.3] LIMB=0008 ||
+req_limb_mask_hex = "0x0001"                                                                                          # | || [O.3] REQ=0001  ||
 leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
 header_count = 4                                                                                                      # | || [O.3] HDRS=4    ||
 mask_space = 8                                                                                                        # | || [O.3] SPACE=8   ||

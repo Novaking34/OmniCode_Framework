@@ -1,0 +1,344 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Floor 6 Bedrock Orchestrator Error Codes ABI              || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8..M.9] Purpose & Contract    : Everyday/Systems brief + `@metadata_contract` handoff lock.                 | || [M.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/error_codes/bedrock.toml                   | || [M.1] FILE      ||
+# || | @id            omnicode.track0.data.abi.error_codes.bedrock                                                      | || [M.2] ID        ||
+# || | @group         track0.data.abi.error_codes                                                                       | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 6 Bedrock Orchestrator Rank-0 File-Derived Error Codes ABI                | || [M.2] LAYER     ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | 1 .h Room -> 6 Codes                | || [M.2] ONTOLOGY  ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-22                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-22                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                            | || [M.4] SYSTEM    ||
+# || | @role          Define Floor 6 bedrock.h capstone error room (1 .h -> 6 atomic codes 0x05E1..0x05E6)              | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of bedrock.tablet)                      | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
+# || | @scale         1 per-.h section (0 staged Pass-2 stubs) -> 6 file-derived codes (0 on 0xF6 PROCEED)              | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @seams         pair: ./bedrock.tablet | trunks: ../sentinels/sentinels.toml | reg: include/error_codes.toml      | || [M.6] WIRING    ||
+# || | @invariants    1. Strict 1:1 per-.h section geometry ([B.1] <-> ROOM 3.1) in 143+1 LF Option A.                  | || [M.6] INVAR 1   ||
+# || |                2. Strict T4 weight bijection: code.t4_weight == trunk.t4_weight; 0 codes on +1:PROCEED.          | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv 3 John 1:12                                                                                     : || [Z:-1] KJV (0)  ||
+# ||   :   "Demetrius hath good report of all men, and of the truth itself: yea, and we also bear record; and ye know   : || [Z:-1] ANCHOR   ||
+# ||   :    that our record is true."                                                                                   : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Isaiah 43:9                                                                                     : || [Z:-1] WEB (+1) ||
+# ||   :   "Let all the nations be gathered together, and let the peoples be assembled: who among them can declare      : || [Z:-1] LIGHT    ||
+# ||   :    this, and show us former things? Let them bring their witnesses, that they may be justified..."             : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Sixteen bedrock limbs bear faithful witness together across every silicon floor                 : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:5bbe3462210c031fca657fb9:cfba5487b239cb9b5421cf1857324f5864466e2b2356d25a       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
+# ||   : For Everyday Builders: Exact file-derived alarms for the top-level Floor 6 bedrock.h breaker box (6 codes).    : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 6 shard covering DualRail16 conflict (0x05E4) & 16-limb DAG (05E1..05E6). : || [M.8] ENGINE    ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 6 Error Shard Intake                          || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Shard Bounds | O.4 Per-Header Counts | O.5..O.6        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 6 Error Shard Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [REQ] O.0 INDEX ||
+# || | - [O.1..O.2] [schema] paired 1:1 with bedrock.tablet ROOM 2.1 + [opening.policy] (c_branch_exact).               | || [O.0] ITEM_1    ||
+# || | - [O.3..O.4] [error_shard_bounds] (1 .h room, 6 codes, 0x05E1..0x05E6) + [header_code_counts].                   | || [O.0] ITEM_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks shard schema id, name, layer (data/abi/error_codes), rank 0 & stone twin pair.                 | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors Rank-0 Floor 6 error definitions cleanly before bedrock.h and error_codes.toml bind them.    | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against bedrock.tablet ROOM 2.1 by omnicheck and c_dual_reader_parity.                   | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.error_codes.bedrock"                                                                   # | || [O.1] ID        ||
+name = "bedrock_orchestrator_error_codes_abi"                                                                         # | || [O.1] NAME      ||
+layer = "data/abi/error_codes"                                                                                        # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "wave_d2_active_1_mod_0_stubs"                                                                               # | || [O.1] STATUS    ||
+tablet_pair = "bedrock.tablet"                                                                                        # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & FILE-DERIVED T4 WEIGHT FIREWALL ([opening.policy]) | Z=0 CHAMBER ]------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks pure passive W^X policy, zero Python/heap/egress & c_branch_exact derivation.                  | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees every Floor 6 error count matches bedrock.h C branches with exact T4 weight bijection.    | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Cross-checked against @intake_posture and Rank-0 Tryte5 sentinels.toml.                              | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_libc = true                                                                                                      # | || [O.2] ZERO LIBC ||
+zero_heap = true                                                                                                      # | || [O.2] ZERO HEAP ||
+derivation = "c_branch_exact"                                                                                         # | || [O.2] DERIVATN  ||
+strict_t4_weight_bijection = true                                                                                     # | || [O.2] T4_BIJECT ||
+wiring_registry = "include/error_codes.toml"                                                                          # | || [O.2] REG_REF   ||
+trunk_source = "data/abi/sentinels/sentinels.toml"                                                                    # | || [O.2] TRK_REF   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: FLOOR 6 ERROR SHARD BOUNDS ([error_shard_bounds]) | Z=0 CHAMBER ]---------------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Pins Floor 6 subcode band (0x05E1..0x05E6), 1 .h room, 6 codes & 0 on +1:PROCEED.                    | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures Rank-0 shard bounds reconcile 1:1 with include/error_codes.toml and bedrock.tablet.          | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Static [error_shard_bounds] scalars govern Block 3 room B.1 & Block 4 invariants.                    | || [O.3] DOC_HOW   ||
+[error_shard_bounds]                                                                                                  # | || [O.3] TABLE     ||
+floor = "Floor 6 Bedrock Orchestrator"                                                                                # | || [O.3] FLOOR     ||
+subcode_min_hex = "0x05E1"                                                                                            # | || [O.3] MIN_HEX   ||
+subcode_max_hex = "0x05E6"                                                                                            # | || [O.3] MAX_HEX   ||
+covered_modules = 1                                                                                                   # | || [O.3] MODS      ||
+staged_pass2_stubs = 0                                                                                                # | || [O.3] STAGED    ||
+total_error_codes = 6                                                                                                 # | || [O.3] CODES     ||
+proceed_error_codes = 0                                                                                               # | || [O.3] PRD_ZERO  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFF"]                                                                # | || [O.3] TRUNKS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: PER-HEADER FILE-DERIVED COUNTS ([header_code_counts]) | Z=0 CHAMBER ]-----------------------------------+ || [O.4] COUNTS    ||
+# || | DOC: WHAT - Declares exact file-derived error code count for bedrock/bedrock.h (6 codes).                        | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Zero broad-swept quotas: carries only the 6 fault codes emitted by Floor 6 bedrock.h.                | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Sum of [header_code_counts] equals total_error_codes (6) and matches Block 3 B.1.                    | || [O.4] DOC_HOW   ||
+[header_code_counts]                                                                                                  # | || [O.4] TABLE     ||
+bedrock_h = 6                                                                                                         # | || [O.4] H01       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Lists the 6 exact alarms emitted if the top-level bedrock.h breaker box sees a fault.   : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Rank-0 Floor 6 shard grounding DualRail16 0x05E4 and BDK5 validation traps.            : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | read_only=true | derivation=c_branch_exact | no_leak=true                      : || [O.6] PROMISE+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 6 Capstone Room (6 Atomic Codes)                      || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] bedrock.h (0x05E1..0x05E6) | [B.2] WHY & Contract                                   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.2 | BODY --> AUDIT) | Z=0 MAP ]-----------------------+ || [B.0] ORG CHART ||
+# || | - [B.1] [Square] bedrock/bedrock.h : 6 Floor 6 orchestrator error codes (0x05E1..0x05E6, DualRail16 + BDK5).     | || [B.0] R3.1      ||
+# || | - [B.2] {Circle} Dual-Audience WHY & @body_contract Sanctuary (class=toml_body, codes=6, no_leak=true).          | || [B.0] END_MAP   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] bedrock/bedrock.h (6 Codes | 0x05E1..0x05E6) | Z=0 SECTION ]-----------------------------------+ || [B.1] HEADER    ||
+# || | DOC: WHAT - Exact 6 non-PROCEED error codes derived from C branches in bedrock/bedrock.h.                        | || [B.1] DOC_W     ||
+# || | DOC: WHY  - Isolates Floor 6 16-limb DAG, DualRail16 conflict & BDK5 POD failures with exact T4 bijection.       | || [B.1] DOC_Y     ||
+# || | DOC: HOW  - Mirrors bedrock.tablet ROOM 3.1 1:1 across HEX, TRK, WGT, T4, REC & CODE_ID.                         | || [B.1] DOC_H     ||
+# || | ---[ B.1.1: Atomic C-Branch Error Codes for bedrock.h (0x05E1..0x05E6) ]---------------------------------------- | || [B.1.1] CODES   ||
+[[error_codes]]                                                                                                       # | || [B.1] 05E1      ||
+code_id = "T0.F6.BEDROCK.ERR_VOID_OR_POISON_REV"                                                                      # | || [B.1] ID        ||
+subcode_hex = "0x05E1"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/bedrock.h"                                                                                          # | || [B.1] MOD       ||
+macro_sentinel = "0xFF"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.1] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.1] T4        ||
+recoverable = false                                                                                                   # | || [B.1] REC       ||
+summary = "Void zero or 0xFFFF poison revision on bedrock.h cfg or BDK5."                                             # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 05E2      ||
+code_id = "T0.F6.BEDROCK.ERR_SPEC_OR_SEAL_BREACH"                                                                     # | || [B.1] ID        ||
+subcode_hex = "0x05E2"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/bedrock.h"                                                                                          # | || [B.1] MOD       ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -2                                                                                                        # | || [B.1] WGT       ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.1] T4        ||
+recoverable = false                                                                                                   # | || [B.1] REC       ||
+summary = "Corrupt BDK5 magic, static pin drift, or self_audit breach."                                               # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 05E3      ||
+code_id = "T0.F6.BEDROCK.ERR_INCOHERENT_LIMB_DAG"                                                                     # | || [B.1] ID        ||
+subcode_hex = "0x05E3"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/bedrock.h"                                                                                          # | || [B.1] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "16-bit limb mask > 0xFFFF or missing downward REQ[i] closure."                                             # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 05E4      ||
+code_id = "T0.F6.BEDROCK.ERR_DUAL_RAIL16_CONFLICT"                                                                    # | || [B.1] ID        ||
+subcode_hex = "0x05E4"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/bedrock.h"                                                                                          # | || [B.1] MOD       ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "DualRail16 pos_mask & neg_mask != 0 contradiction trap."                                                   # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 05E5      ||
+code_id = "T0.F6.BEDROCK.ERR_CFG_OR_NULL_SINK"                                                                        # | || [B.1] ID        ||
+subcode_hex = "0x05E5"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/bedrock.h"                                                                                          # | || [B.1] MOD       ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.1] TRK       ||
+t4_weight = -1                                                                                                        # | || [B.1] WGT       ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "OMNI_NULL output sink or stale/out-of-corridor bedrock cfg."                                               # | || [B.1] SUM       ||
+[[error_codes]]                                                                                                       # | || [B.1] 05E6      ||
+code_id = "T0.F6.BEDROCK.HOLD_PARTIAL_LIMB_STAGE"                                                                     # | || [B.1] ID        ||
+subcode_hex = "0x05E6"                                                                                                # | || [B.1] HEX       ||
+module = "bedrock/bedrock.h"                                                                                          # | || [B.1] MOD       ||
+macro_sentinel = "0xF5"                                                                                               # | || [B.1] TRK       ||
+t4_weight = 0                                                                                                         # | || [B.1] WGT       ||
+t4_state = "0:CATCH"                                                                                                  # | || [B.1] T4        ||
+recoverable = true                                                                                                    # | || [B.1] REC       ||
+summary = "Coherent partial 16-bit limb stage < 0xFFFF held at 0:AWAIT."                                              # | || [B.1] SUM       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Exact 6 alarms emitted by the Floor 6 bedrock.h master orchestrator.                    : || [B.2] HUMAN     ||
+# ||   : For Systems Architects: File-derived Rank-0 Floor 6 shard (0x05E1..0x05E6, 0 codes on 0xF6 PROCEED).           : || [B.2] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | rooms=1 | modules=1 | codes=6 | no_leak=true        : || [B.2] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 6 Error Shard 4x4 Proofs            || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY              || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Floor 6 Error Shard 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----------+ || [A.0] QA_INDEX  ||
+# || | - [A.1..A.6] Verify (1 room, 6 codes), Validate (T4 bijection), Assert (stone twin), Emerge/DAR, Proof & WHY.    | || [A.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks 1 room, 6 codes, 0 stubs, 0x05E1..0x05E6 band, 0 PROCEED codes & stone twin pair.              | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents drift between bedrock.h, bedrock.tablet, and include/error_codes.toml.                      | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable [audit.invariants] table audited by omnicheck & playtest_abi.                       | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1] INV_SEC   ||
+expected_rooms = 1                                                                                                    # | || [A.1] ROOMS     ||
+expected_staged_stubs = 0                                                                                             # | || [A.1] STUBS     ||
+expected_total_codes = 6                                                                                              # | || [A.1] CODES     ||
+expected_proceed_codes = 0                                                                                            # | || [A.1] PRD_0     ||
+expected_min_hex = "0x05E1"                                                                                           # | || [A.1] MIN_HEX   ||
+expected_max_hex = "0x05E6"                                                                                           # | || [A.1] MAX_HEX   ||
+require_tablet_pair = true                                                                                            # | || [A.1] PAIR_RQ   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail ([audit.never_fail]) | Z=0 NEVER_FAIL ]-------------------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Rejects duplicate hex codes, T4 weight mismatch, +1:PROCEED error codes & unpaired stone drift.      | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Preserves bijection between Tryte5 sentinel trunks and Floor 6 orchestrator subcodes.                | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Static [audit.never_fail] contract verified by omnicheck and Track 0 Rust test suites.               | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2] NF_TB     ||
+reject_duplicate_hex = "returns -1:ROLLBACK if any subcode_hex repeats inside 0x05E1..0x05E6"                         # | || [A.2] DUP_HEX   ||
+reject_weight_skew = "returns -1:ROLLBACK if t4_weight diverges from macro_sentinel trunk"                            # | || [A.2] WGT_SKW   ||
+reject_proceed_code = "triggers NULL:HALT if any error code binds 0xF6 (+1:PROCEED)"                                  # | || [A.2] NO_PRD    ||
+reject_unpaired_twin = "triggers NULL:HALT if bedrock.tablet ROOM 3.1 drifts from bedrock.toml"                       # | || [A.2] NO_DRFT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Declares proportionate omnicheck audit commands & 1:1 twin relation for Floor 6 error shard.         | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Confirms bedrock.toml == bedrock.tablet parity cleanly without unnecessary full rebuilds.            | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Read-only omnicheck toml, tablet, seal & track commands in [audit.assertions].                       | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3] AS_TB     ||
+omnicheck_toml = "omnicheck toml -v data/abi/error_codes/bedrock.toml"                                                # | || [A.3] TOML      ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/error_codes/bedrock.tablet"                                          # | || [A.3] TABLET    ||
+omnicheck_seal = "omnicheck seal --verify data/abi/error_codes/bedrock.*"                                             # | || [A.3] SEAL      ||
+omnicheck_track = "omnicheck track --no-tools -v ."                                                                   # | || [A.3] TRACK     ||
+relational_invariant = "bedrock.toml (1 room, 6 codes 0x05E1..0x05E6) == bedrock.tablet"                              # | || [A.3] REL_INV   ||
+below_clear_action = "flag Subcode Gap / T4 Weight Skew / Twin Desync (< +1:CLEAR)"                                   # | || [A.3] FLAG      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - Emergence, Signals & DAR Map | Z=0 EMERGENCE ]-------------------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models Rank-0 -> include/error_codes.toml & bedrock.h emergence, 4-Signal Quad & DAR table.          | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps forward DAG strictly Rank 0 -> Rank 1 with explicit DAR recovery paths.                        | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Pins [audit.emergence], [audit.signals] & [audit.dar] ahead of Proof Sheet synthesis.                | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition, Signals & DAR Map ]------------------------------------------------------- | || [A.4.1] EMERGE  ||
+[audit.emergence]                                                                                                     # | || [A.4] EM_TB     ||
+rung_layer = "Track 0 Rank 0 Floor 6 Error Shard -> include/error_codes.toml & bedrock.h"                             # | || [A.4] RUNG      ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4] DAG       ||
+halting_gate = "NULL:TRIPWIRE if subcode collides or binds 0xF6 PROCEED"                                              # | || [A.4] HALT_GT   ||
+[audit.signals]                                                                                                       # | || [A.4] SIG_TB    ||
+clear_pos1 = "+1:CLEAR -> all 6 Floor 6 codes match bedrock.tablet & bedrock.h 1:1"                                   # | || [A.4] SIG_P1    ||
+catch_0 = "0:CATCH -> Floor 6 shard ready at Rank 0 for orchestrator verification"                                    # | || [A.4] SIG_0     ||
+throw_neg1 = "-1:THROW -> duplicate subcode or T4 weight drift routed via [audit.dar]"                                # | || [A.4] SIG_N1    ||
+tripwire_null = "NULL:TRIPWIRE -> missing stone twin, corrupt V2 seal, or W^X breach"                                 # | || [A.4] SIG_NL    ||
+[audit.dar]                                                                                                           # | || [A.4] DAR_TB    ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 1-room 6-code"                           # | || [A.4] DAR_VFY   ||
+check_validate = "sec=A.2 | target=[[error_codes]] | res=R10 | restore=enforce T4 weight"                             # | || [A.4] DAR_VAL   ||
+check_assertions = "sec=A.3 | target=bedrock.tablet | res=R15 | restore=align ROOM 3.1"                               # | || [A.4] DAR_ASR   ||
+check_emergence = "sec=A.4 | target=include/error_codes.toml | res=R5 | restore=sync shard"                           # | || [A.4] DAR_EMR   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]-------------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 verdicts, Valid/Sound state & Block 5 handoff status.                            | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Rank-0 Floor 6 shard soundness (+1:PROCEED) before Block 5 emits batons.                      | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Bound directly by Block 5 [closing.seal] proof_sheet_ref.                                            | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid vs Sound Summary ([audit.proof_sheet]) ]------------------------------------------------------ | || [A.5.1] PROOF   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms all 6 Floor 6 orchestrator alarms match stone with exact T4 weights.           : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A toml_audit locking Floor 6 error shard ABI.        : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING                           || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [C.1..C.5] [PLAY] handoff, [PROJECT] 4 exits/rails, [RECORD] seal, [COMMIT] contract & [WITNESS] 3rd key.      | || [C.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+[closing.handoff]                                                                                                     # | || [C.1] TABLE     ||
+role = "data_contract"                                                                                                # | || [C.1] ROLE      ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1] LIFE      ||
+orchestrator = "track_0:include/error_codes.toml"                                                                     # | || [C.1] ORCHEST   ||
+source_of_truth_pair = "data/abi/error_codes/bedrock.tablet"                                                          # | || [C.1] PAIR      ||
+baton_consumers = [                                                                                                   # | || [C.1] BATONS    ||
+    "track_0:bedrock", "track_0:error_register", "track_0:playtest", "track_7:omnicheck",                             # | || [C.1] BAT_1     ||
+]                                                                                                                     # | || [C.1] BAT_E     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
+[closing.positions]                                                                                                   # | || [C.2] POS_TB    ||
+proceed_pos1 = "+1:PROCEED -> Floor 6 bedrock.h room (6 codes 0x05E1..0x05E6) matches stone 1:1"                      # | || [C.2] POS_1     ||
+await_0 = "0:AWAIT -> Floor 6 shard aligned for bedrock.h ahead of Post-Wave-D polish"                                # | || [C.2] POS_2     ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes weight or room drift"                        # | || [C.2] POS_3     ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT locks Floor 6 shard"                             # | || [C.2] POS_4     ||
+[closing.rails]                                                                                                       # | || [C.2] RAIL_TB   ||
+rail_mode = "double_rail"                                                                                             # | || [C.2] R_MODE    ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Floor 6 error shard proof)"                           # | || [C.2] R_FWD     ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1)"                             # | || [C.2] R_REV     ||
+single_halt_recovery = "Single HALT isolates shard drift; stays awake & shifts to 0:AWAIT"                            # | || [C.2] R_1HALT   ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2] R_2HALT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+[closing.seal]                                                                                                        # | || [C.3] SEAL_TB   ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PROOF     ||
+body_ref = "Block 3 B.1 (1 Floor 6 .h section | 6 codes 0x05E1..0x05E6)"                                              # | || [C.3] BODY      ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3] T4STATE   ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||
+status = "TRACK_0_DATA_ERROR_CODES_BEDROCK_SEALED"                                                                    # | || [C.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=data_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every Floor 6 orchestrator alarm stands verified and paired to stone.          : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 4 batons, t4_state=+1:PROCEED, Double Rails & W^X compliance.     : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 6 error shard baton cleanly.     : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Floor 6 error shard ready at Rank 0 while Post-Wave-D polish rests.         : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints subcode gap, T4 weight skew, or room drift.          : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X violation, or Double HALT locks promotion.         : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Ezekiel 23:25 (open:WEB) [C86.139[0+-00]]                                                 : || [C.5] 3RD_KEY   ||
+# ||   :   "I will set my jealousy against you, and they shall deal with you in fury; they shall take away your nose    : || [C.5] 3RD_TXT   ||
+# ||   :    and your ears; and your residue shall fall by the sword: they shall take your sons and your daughters; and  : || [C.5] 3RD_TXT+  ||
+# ||   :    your residue shall be devoured by the fire."                                                                : || [C.5] 3RD_TXT++ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

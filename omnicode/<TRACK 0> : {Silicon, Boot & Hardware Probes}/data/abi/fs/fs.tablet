@@ -68,7 +68,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 4B VAULTFS BOUNDS & POD GEOMETRY | Z=0 RULER ]------------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4B VAULTFS POD GEOMETRY, VFS5/OFD1 MAGICS & SUB-HUB CORRIDOR                                       | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x0400 (Wave D) | leaves : 4 | hdrs : 5 | mask : 0x0F/16 | coherent_dag : 5 (00..0F linear)   | || [O.3] BASE      ||
+|| | rev : 5 | limb : 0x0400 | req : 0x03CF | leaves : 4 | hdrs : 5 | mask : 0x0F/16 | coh_dag : 5 (00..0F linear)      | || [O.3] BASE      ||
 || | types/sec : fds=243 | mounts=27 | ext=13 | sector=512B | slab=8x512=4096B | sb=64B (VFS5/CRC32C) | merkle=32B      | || [O.3] TYP_SEC   ||
 || | ofd/zone  : ofd=64B (OFD1 rev=1 verses=31102) | order=16B | xattrs=8 | health=8B LE | airlock=32B | T4=-2..+1      | || [O.3] OFD_ZON   ||
 || | hub/wire  : cfg=8B | fc=20B | spec_tbl=128B (VFS5=0x56465335) | error_band=0x0381..0x039E (30 codes) | heap=0      | || [O.3] HUB_PASS  ||
@@ -144,7 +144,7 @@
 || | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=4 | hdrs=5 | coherent=5/16 | limb=0x0400 | sec=512B | sb=64B | hlt=8B | VFS5     | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=4 | hdrs=5 | coh=5/16 | limb=0x0400 | req=0x03CF | sec=512B | sb=64B | VFS5      | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_sys=true  | || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : fds=243 | mounts=27 | ext=13 | xattrs=8 | ofd=64B | verses=31102 | vectors=16           | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

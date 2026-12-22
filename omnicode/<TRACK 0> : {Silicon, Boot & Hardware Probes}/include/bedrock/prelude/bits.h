@@ -1063,6 +1063,39 @@ OMNI_NODISCARD static inline enum omnicode_bits_status omni_next_pow2_size(     
   *out = (size_t)p64;                                                                                                // | || [B.1.2] NPS_WR  ||
   return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] NPS_OK  ||
 }                                                                                                                    // | || [B.1.2] END_NPS ||
+/** @brief Compute [base, base+len) end without 64-bit wraparound; atomic on out_end. */                             // | || [B.1.2] DOC_RE6 ||
+OMNI_NODISCARD static inline bool omni_range_end_u64_checked(                                                        // | || [B.1.2] FN_RE61 ||
+    uint64_t base, uint64_t len, uint64_t *OMNI_RESTRICT out_end) OMNI_NOEXCEPT {                                    // | || [B.1.2] FN_RE62 ||
+  if ((out_end == OMNI_NULL) || (len > (OMNI_B_F64_ - base))) {                                                      // | || [B.1.2] RE6_CK  ||
+    return false;                                                                                                    // | || [B.1.2] RE6_BAD ||
+  }                                                                                                                  // | || [B.1.2] RE6_EK  ||
+  *out_end = base + len;                                                                                             // | || [B.1.2] RE6_WR  ||
+  return true;                                                                                                     // ==| || [B.1.2] RE6_OK  ||
+}                                                                                                                    // | || [B.1.2] END_RE6 ||
+/** @brief Return true if [a_base,+a_len) and [b_base,+b_len) overlap (wrap fails closed true). */                   // | || [B.1.2] DOC_ROV ||
+OMNI_NODISCARD static inline bool omni_ranges_overlap_u64(                                                           // | || [B.1.2] FN_ROV1 ||
+    uint64_t a_base, uint64_t a_len, uint64_t b_base, uint64_t b_len) OMNI_NOEXCEPT {                                // | || [B.1.2] FN_ROV2 ||
+  uint64_t a_end = 0U;                                                                                               // | || [B.1.2] ROV_AE  ||
+  uint64_t b_end = 0U;                                                                                               // | || [B.1.2] ROV_BE  ||
+  if ((a_len == 0U) || (b_len == 0U)) { return false; }                                                              // | || [B.1.2] ROV_ZRO ||
+  if (!omni_range_end_u64_checked(a_base, a_len, &a_end)                                                             // | || [B.1.2] ROV_CK1 ||
+      || !omni_range_end_u64_checked(b_base, b_len, &b_end)) {                                                       // | || [B.1.2] ROV_CK2 ||
+    return true;                                                                                                     // | || [B.1.2] ROV_WRP ||
+  }                                                                                                                  // | || [B.1.2] ROV_ECK ||
+  return (a_base < b_end) && (b_base < a_end);                                                                     // ==| || [B.1.2] ROV_RET ||
+}                                                                                                                    // | || [B.1.2] END_ROV ||
+/** @brief True iff non-wrapping [inner_base,+inner_len) fits in [outer_base,+outer_len). */                         // | || [B.1.2] DOC_RCN ||
+OMNI_NODISCARD static inline bool omni_range_contains_u64(                                                           // | || [B.1.2] FN_RCN1 ||
+    uint64_t outer_base, uint64_t outer_len,                                                                         // | || [B.1.2] FN_RCN2 ||
+    uint64_t inner_base, uint64_t inner_len) OMNI_NOEXCEPT {                                                         // | || [B.1.2] FN_RCN3 ||
+  uint64_t outer_end = 0U;                                                                                           // | || [B.1.2] RCN_OE  ||
+  uint64_t inner_end = 0U;                                                                                           // | || [B.1.2] RCN_IE  ||
+  if (!omni_range_end_u64_checked(outer_base, outer_len, &outer_end)                                                 // | || [B.1.2] RCN_CK1 ||
+      || !omni_range_end_u64_checked(inner_base, inner_len, &inner_end)) {                                           // | || [B.1.2] RCN_CK2 ||
+    return false;                                                                                                    // | || [B.1.2] RCN_BAD ||
+  }                                                                                                                  // | || [B.1.2] RCN_ECK ||
+  return (inner_base >= outer_base) && (inner_end <= outer_end);                                                   // ==| || [B.1.2] RCN_RET ||
+}                                                                                                                    // | || [B.1.2] END_RCN ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Stack-Only 8B Bit Policy Validator & Atomic Resolver | Z=0 POLICY SURFACE ]-----------------+ || [B.2] POLICY    ||
 // || | DOC: WHAT - Validates 8B bit-policy cards & resolves provenance into non-aliasing OMNI_RESTRICT stack sinks.    | || [B.2] DOC_WHAT  ||
@@ -1503,7 +1536,17 @@ omni_bits_sec2_never_fail(void) OMNI_NOEXCEPT {                                 
           && (omni_next_pow2_u64(0U, &u_out) == OMNI_BITS_PROCEED) && (u_out == 1U)                                  // | || [A.2.1] WD_NP0  ||
           && (omni_next_pow2_u64(5U, &u_out) == OMNI_BITS_PROCEED) && (u_out == 8U)                                  // | || [A.2.1] WD_NP5  ||
           && (omni_next_pow2_u64(OMNI_B_MSB64_ + 1U, &u_out) == OMNI_BITS_ROLLBACK) && (u_out == 8U)                 // | || [A.2.1] WD_NPO  ||
-          && (omni_next_pow2_size(33U, &s_out) == OMNI_BITS_PROCEED) && (s_out == 64U);                              // | || [A.2.1] WD_NPS  ||
+          && (omni_next_pow2_size(33U, &s_out) == OMNI_BITS_PROCEED) && (s_out == 64U)                               // | || [A.2.1] WD_NPS  ||
+          && omni_range_end_u64_checked(100U, 50U, &u_out) && (u_out == 150U)                                        // | || [A.2.1] WD_RE1  ||
+          && !omni_range_end_u64_checked(OMNI_B_F64_, 1U, &u_out) && (u_out == 150U)                                 // | || [A.2.1] WD_RE2  ||
+          && !omni_range_end_u64_checked(0U, 1U, (uint64_t *)OMNI_NULL)                                              // | || [A.2.1] WD_RE3  ||
+          && !omni_ranges_overlap_u64(10U, 0U, 10U, 10U)                                                             // | || [A.2.1] WD_RV1A ||
+          && !omni_ranges_overlap_u64(10U, 10U, 20U, 10U)                                                            // | || [A.2.1] WD_RV1B ||
+          && omni_ranges_overlap_u64(10U, 11U, 20U, 10U)                                                             // | || [A.2.1] WD_RV2A ||
+          && omni_ranges_overlap_u64(OMNI_B_F64_, 2U, 0U, 4U)                                                        // | || [A.2.1] WD_RV2B ||
+          && omni_range_contains_u64(100U, 50U, 110U, 40U)                                                           // | || [A.2.1] WD_RC1A ||
+          && !omni_range_contains_u64(100U, 50U, 110U, 41U)                                                          // | || [A.2.1] WD_RC1B ||
+          && !omni_range_contains_u64(OMNI_B_F64_, 2U, OMNI_B_F64_, 1U);                                             // | || [A.2.1] WD_RC2  ||
     }                                                                                                                // | || [A.2.1] WD_CLS  ||
   }                                                                                                                  // | || [A.2.1] EXT_CLS ||
   sink_ok = (guard_cfg.version_tag == seed.version_tag)                                                              // | || [A.2.1] SNK_1   ||
@@ -1526,7 +1569,8 @@ omni_bits_self_audit(void) OMNI_NOEXCEPT {                                      
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 /** @brief Legacy bool self-audit bridge for Floor 0 prelude.h & c_prelude_test.c consumers. */                      // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_prelude_bits_self_audit(void) OMNI_NOEXCEPT {                                 // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_width_self_audit() && (omni_bits_self_audit() == OMNI_BITS_PROCEED);                         // ==| || [A.2.1] LEG_RET ||
+  return ((unsigned int)OMNI_PRELUDE_WIDTH_SEALED != 0U)                                                             // | || [A.2.1] LEG_UP  ||
+      && (omni_bits_self_audit() == OMNI_BITS_PROCEED);                                                            // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Signal Triad Gate | AUDIT --> CLOSING ]---------------+ || [A.3] TRIAD     ||

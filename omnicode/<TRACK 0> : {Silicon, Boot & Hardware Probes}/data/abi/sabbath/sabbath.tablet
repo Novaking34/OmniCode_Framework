@@ -69,7 +69,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 4E SABBATH BOUNDS & POD GEOMETRY | Z=0 RULER ]------------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4E SABBATH POD GEOMETRY, SAB5/0x5342 MAGICS & SUB-HUB CORRIDOR                                     | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x2000 (Wave D) | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coherent_dag : 3 (00, 01, 03)       | || [O.3] BASE      ||
+|| | rev : 5 | limb : 0x2000 | req : 0x0FDF | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coh_dag : 3 (00, 01, 03)          | || [O.3] BASE      ||
 || | fsm/fence : states=11 (BOOT..EMERG) | max_recursion=16 | transition=64B (SLF5) | fence=32B (0x5342 + CRC-32C)      | || [O.3] FSM_FNC   ||
 || | hub/wire  : cfg=8B | fc=20B | spec_tbl=128B (SAB5=0x53414235) | error_band=0x04B1..0x04C2 (18 codes) | heap=0      | || [O.3] HUB_PASS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -132,7 +132,7 @@
 || | WHY Systems: Verify (2 leaves, 0x03, Limb 0x2000, 11 states, <=16 depth) + Validate (C99..C23/C++20..23 Flr 4E).   | || [A.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coherent=3/4 | limb=0x2000 | states=11 | depth<=16 | SAB5           | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coh=3/4 | limb=0x2000 | req=0x0FDF | states=11 | depth<=16 | SAB5   | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true| || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : transition=64B | fence=32B (0x5342) | spec=128B | vectors=12                            | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

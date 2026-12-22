@@ -110,9 +110,11 @@
 #error "O.3 OMNI_STD_INTERFACE_REV diverged from Rev 5 std hub pin"                                                  // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_CHK ||
 #ifndef OMNI_STD_BEDROCK_LIMB_BIT                                                                                    // | || [O.3.1] LMB_IF  ||
-/** @brief Future Bedrock Bit 5 limb assignment for Floor 2F std/ (0x0020 = 32, Wave D mount). */                    // | || [O.3.1] DOC_LMB ||
+/** @brief Bedrock Bit 5 limb assignment for Floor 2F std/ (0x0020 = 32). */                                         // | || [O.3.1] DOC_LMB ||
 #define OMNI_STD_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0020)                                                             // ==| || [PIN] LIMB_20   ||
 #endif /* OMNI_STD_BEDROCK_LIMB_BIT */                                                                               // | || [O.3.1] LMB_END ||
+/** @brief Floor 2F prerequisite limb mask in bedrock.h 16-bit DAG (0x0001 = sentinels). */                          // | || [O.3.1] DOC_RLM ||
+#define OMNI_STD_REQ_LIMB_MASK OMNI_U_CONST(0x0001)                                                                  // | || [PIN] REQ_0001  ||
 /** @brief Symbolic off/false routing flag value (0) eliminating bare literals in Block 3..5. */                     // | || [O.3.1] DOC_OFF ||
 #define OMNI_STD_FLAG_OFF OMNI_U_CONST(0)                                                                            // | || [PIN] FLAG_OFF  ||
 /** @brief Symbolic on/true routing flag value (1) eliminating bare literals in Block 3..5. */                       // | || [O.3.1] DOC_ON  ||

@@ -67,7 +67,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 4F QUARANTINE BOUNDS & POD GEOMETRY | Z=0 RULER ]---------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4F QUARANTINE POD GEOMETRY, QRN5/CAT5/CHC5 MAGICS & SUB-HUB CORRIDOR                               | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x8000 (MSB Wall) | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coherent_dag : 3 (00, 01, 03)     | || [O.3] BASE      ||
+|| | rev : 5 | limb : 0x8000 | req : 0x0FDF | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coh_dag : 3 (00, 01, 03)          | || [O.3] BASE      ||
 || | airlock   : capsule=96B (CAT5=0x43415435) | capture_buf=64B (scrub+vision_sandbox) | wx_exec=FORBID | postures=4   | || [O.3] AIRLOCK   ||
 || | choice/hub: card=64B (CHC5=0x43484335) | phases=4 | cfg=8B | fc=20B | spec_tbl=128B (QRN5) | band=0x04D1..0x04E2   | || [O.3] HUB_PASS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -128,7 +128,7 @@
 || | WHY Systems: Verify (2 leaves, 0x03, Limb 0x8000, 96B/64B/128B PODs) + Validate (C99..C23/C++20..23 Flr 4F).       | || [A.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coherent=3/4 | limb=0x8000 | postures=4 | CAT5/CHC5/QRN5            | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coh=3/4 | limb=0x8000 | req=0x0FDF | postures=4 | CAT5/CHC5/QRN5    | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true| || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : capsule=96B | capture=64B | choice=64B | phases=4 | spec=128B | vectors=12              | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

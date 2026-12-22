@@ -151,6 +151,14 @@
 #define OMNI_TRIT_MASK_SPACE OMNI_U_CONST(16)                                                                        // | || [PIN] SPACE=16  ||
 /** @brief Exact ABI byte size of stack-only omnicode_trit_cfg_t policy POD (8B, 0 pad). */                          // | || [O.3.1] DOC_CF8 ||
 #define OMNI_TRIT_POD_CFG_BYTES OMNI_U_CONST(8)                                                                      // | || [PIN] CFG=8B    ||
+/** @brief Floor 2C Limb 2 bit in bedrock.h 16-bit mask (0x0004). */                                                 // | || [O.3.1] DOC_LMB ||
+#define OMNI_TRIT_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0004)                                                            // ==| || [PIN] LIMB_0004 ||
+/** @brief Floor 2C prerequisite limb mask in bedrock.h 16-bit DAG (0x0001 = sentinels). */                          // | || [O.3.1] DOC_REQ ||
+#define OMNI_TRIT_REQ_LIMB_MASK OMNI_U_CONST(0x0001)                                                                 // | || [PIN] REQ_0001  ||
+/** @brief Exact ABI byte size of Floor 5 hydration POD omnicode_trit_spec_table_t (128B). */                        // | || [O.3.1] DOC_SPB ||
+#define OMNI_TRIT_SPEC_TABLE_BYTES OMNI_U_CONST(128)                                                               // ==| || [PIN] SPEC=128B ||
+/** @brief LE 4-byte ASCII magic for Floor 2C ternary spec table ("TRT5" = 0x35545254). */                           // | || [O.3.1] DOC_SPM ||
+#define OMNI_TRIT_SPEC_MAGIC OMNI_U_CONST(0x35545254)                                                              // ==| || [PIN] MAG_TRT5  ||
 /** @brief Exact ABI byte size of stack-only omnicode_trit_flight_card_t POD (20B, 0 pad). */                        // | || [O.3.1] DOC_FC2 ||
 #define OMNI_TRIT_POD_FC_BYTES OMNI_U_CONST(20)                                                                      // | || [PIN] FC=20B    ||
 // || | ---[ O.3.2: Hoverable Hub Axiom Enumeration & Fault-Probe Constants (!__ASSEMBLER__) ]------------------------- | || [O.3.2] AX_ENUM ||
@@ -333,6 +341,47 @@ typedef struct omnicode_trit_flight_card {                                      
   int8_t final_t4;          /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                    // | || [FC] FINAL_T4   ||
   uint8_t baton_mask;       /**< Cumulative Floor 2C baton (0x0F on commit_ok=1, byte 19). */                        // | || [FC] BATON_MSK  ||
 } omnicode_trit_flight_card_t;                                                                                     // ==| || [FC] END_FC     ||
+/** @brief Stack-only 128B Floor 5 hydration POD pinning Floor 2C trit ABI ("TRT5", 8B align). */                    // | || [O.4.3] DOC_SPT ||
+typedef struct omnicode_trit_spec_table {                                                                            // | || [O.4.3] SPT_STR ||
+  uint64_t dual_rail32_max_abs;   /**< DualRail32 max abs (3^32-1)/2 (bytes 0..7). */                                // | || [POD] SP_DR32   ||
+  uint32_t spec_magic;            /**< LE ASCII magic "TRT5" 0x35545254 (bytes 8..11). */                            // | || [POD] SP_MAG    ||
+  uint32_t dual_rail16_max_abs;   /**< DualRail16 max abs 21523360 (bytes 12..15). */                                // | || [POD] SP_DR16   ||
+  uint32_t vx02_max_ordinal;      /**< VX02 canon verse ceiling 31102 (bytes 16..19). */                             // | || [POD] SP_VXMX   ||
+  uint16_t interface_rev;         /**< Interface rev pinned at 5 (bytes 20..21). */                                  // | || [POD] SP_REV    ||
+  uint16_t bedrock_limb_bit;      /**< Bedrock limb bit 0x0004 (bytes 22..23). */                                    // | || [POD] SP_LMB    ||
+  uint16_t req_limb_mask;         /**< Prerequisite limb mask 0x0001 (bytes 24..25). */                              // | || [POD] SP_REQ    ||
+  uint16_t dual_rail8_max_abs;    /**< DualRail8 max abs 3280 (bytes 26..27). */                                     // | || [POD] SP_DR8    ||
+  uint16_t byte_states;           /**< 8-bit byte state space 256 (bytes 28..29). */                                 // | || [POD] SP_B256   ||
+  uint16_t tryte_states;          /**< Tryte5 data state space 243 (bytes 30..31). */                                // | || [POD] SP_T243   ||
+  uint16_t vx02_cube_stride;      /**< VX02 cube stride 243 (bytes 32..33). */                                       // | || [POD] SP_VXS    ||
+  uint16_t vx02_cube_count;       /**< VX02 cube count 128 (bytes 34..35). */                                        // | || [POD] SP_VXC    ||
+  uint8_t leaf_count;             /**< Floor 2C atomic leaf count 4 (byte 36). */                                    // | || [POD] SP_LVS    ||
+  uint8_t mask_all;               /**< Floor 2C full leaf mask 0x0F (byte 37). */                                    // | || [POD] SP_M0F    ||
+  uint8_t mask_space;             /**< Floor 2C mask cardinality 16 (byte 38). */                                    // | || [POD] SP_SPC    ||
+  uint8_t coherent_states;        /**< Coherent DAG subset count 5 (byte 39). */                                     // | || [POD] SP_COH    ||
+  uint8_t radix;                  /**< Ternary radix 3 (byte 40). */                                                 // | || [POD] SP_RDX    ||
+  uint8_t t4_states;              /**< Quad-state T4 cardinality 4 (byte 41). */                                     // | || [POD] SP_T4S    ||
+  uint8_t valid_trit_states;      /**< Balanced data trit states 3 (byte 42). */                                     // | || [POD] SP_VTS    ||
+  uint8_t dual_rail_bits;         /**< Dual-rail bits per trit 2 (byte 43). */                                       // | || [POD] SP_DRB    ||
+  uint8_t tribble_trits;          /**< Tribble3 trit width 3 (byte 44). */                                           // | || [POD] SP_TR3    ||
+  uint8_t tribble_states;         /**< Tribble3 state count 27 (byte 45). */                                         // | || [POD] SP_TS27   ||
+  uint8_t tryte_trits;            /**< Tryte5 trit width 5 (byte 46). */                                             // | || [POD] SP_TY5    ||
+  uint8_t tryte_spare_states;     /**< Tryte5 spare control states 13 (byte 47). */                                  // | || [POD] SP_SP13   ||
+  uint8_t tryte_max_abs;          /**< Tryte5 symmetric max abs 121 (byte 48). */                                    // | || [POD] SP_M121   ||
+  uint8_t word27_trits;           /**< Word27 trit width 27 (byte 49). */                                            // | || [POD] SP_W27    ||
+  uint8_t dual_rail_rung_count;   /**< Dual-rail width ladder rungs 6 (byte 50). */                                  // | || [POD] SP_DR6    ||
+  uint8_t faithnet_trits_per_b;   /**< FaithNet bridge trits per byte 6 (byte 51). */                                // | || [POD] SP_FN6    ||
+  uint8_t faithnet_byte_bias;     /**< FaithNet signed byte bias 128 (byte 52). */                                   // | || [POD] SP_FNB    ||
+  uint8_t vx02_anchors_per_cube;  /**< VX02 anchors per cube 9 (byte 53). */                                         // | || [POD] SP_VXA    ||
+  uint8_t vx02_pos_per_anchor;    /**< VX02 positions per anchor 27 (byte 54). */                                    // | || [POD] SP_VXP    ||
+  uint8_t strict_connectives;     /**< Strict Kleene connective count 7 (byte 55). */                                // | || [POD] SP_CN7    ||
+  uint8_t quorum_op_count;        /**< Quorum operator count 2 (byte 56). */                                         // | || [POD] SP_QM2    ||
+  uint8_t tribble3_trap_u5;       /**< Tribble3 5-bit trap sentinel 31 (byte 57). */                                 // | || [POD] SP_T31    ||
+  uint8_t reserved_pad0;          /**< Zero-initialized ABI pad byte (byte 58). */                                   // | || [POD] SP_PD0    ||
+  uint8_t reserved_pad1;          /**< Zero-initialized ABI pad byte (byte 59). */                                   // | || [POD] SP_PD1    ||
+  uint32_t reserved_pad32;        /**< Zero-initialized ABI pad word (bytes 60..63). */                              // | || [POD] SP_PD32   ||
+  uint8_t reserved_tail[64];      /**< Zero-initialized ABI tail (bytes 64..127). */                                 // | || [POD] SP_TL     ||
+} omnicode_trit_spec_table_t;                                                                                      // ==| || [POD] END_SPT   ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_TRIT_DEFAULT_CFG. */                                   // | || [O.4.3] DOC_DRV ||
 #define OMNI_TRT_DFLT_REV ((uint16_t)OMNI_TRIT_AXIOM_REV)                                                            // | || [O.4.3] D_REV   ||
 /** @brief Short internal alias for O.4 target mask inside OMNI_TRIT_DEFAULT_CFG. */                                 // | || [O.4.3] DOC_DMK ||
@@ -809,8 +858,10 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CFG_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] FC_OPN  ||
     (sizeof(omnicode_trit_flight_card_t) == OMNI_TRIT_POD_FC_BYTES)                                                  // | || [A.1.1] FC_A    ||
-        && (OMNI_ALIGNOF(omnicode_trit_flight_card_t) == OMNI_U_CONST(4)),                                           // | || [A.1.1] FC_B    ||
-    trit_hub_fc_pod_pin, "omnicode_trit_flight_card_t must remain 20B with 4B align"                                 // | || [A.1.1] FC_MSG  ||
+        && (OMNI_ALIGNOF(omnicode_trit_flight_card_t) == OMNI_U_CONST(4))                                            // | || [A.1.1] FC_B    ||
+        && (sizeof(omnicode_trit_spec_table_t) == OMNI_TRIT_SPEC_TABLE_BYTES)                                        // | || [A.1.1] SP_A    ||
+        && (OMNI_ALIGNOF(omnicode_trit_spec_table_t) == OMNI_U_CONST(8)),                                            // | || [A.1.1] SP_B    ||
+    trit_hub_fc_pod_pin, "trit flight card 20B/4B & TRT5 spec table 128B/8B must hold"                               // | || [A.1.1] FC_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_TRIT_HUB_HALT == -2) && (OMNI_TRIT_HUB_ROLLBACK == -1)                                                     // | || [A.1.1] SI_NEG  ||
@@ -1086,6 +1137,68 @@ omni_trit_protocol_status(const omnicode_trit_cfg_t *cfg) OMNI_NOEXCEPT {       
   omnicode_trit_hub_source_t src = OMNI_TRIT_SRC_FALLBACK;                                                           // | || [A.2.2] PRO_SR  ||
   return omni_trit_resolve_cfg(cfg, &res, &src);                                                                   // ==| || [A.2.2] PRO_RET ||
 }                                                                                                                    // | || [A.2.2] END_PRO ||
+/** @brief Populate 128B TRT5 spec table POD with compiled Floor 2C ternary axioms. */                               // | || [A.2.2] DOC_TFB ||
+OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_TFB ||
+omni_trit_table_fallback(omnicode_trit_spec_table_t *out_tbl) OMNI_NOEXCEPT {                                        // | || [A.2.2] FN_TFB  ||
+  const uint64_t dr32_hi = ((uint64_t)OMNI_U_CONST(0x00034AA7)) << 32U;                                              // | || [A.2.2] TFB_DH  ||
+  const uint64_t dr32_lo = (uint64_t)OMNI_U_CONST(0xF10F1F40);                                                       // | || [A.2.2] TFB_DL  ||
+  if (out_tbl == OMNI_NULL) { return OMNI_TRIT_HUB_ROLLBACK; }                                                       // | || [A.2.2] TFB_NL  ||
+  omni_zero_bytes(out_tbl, sizeof(*out_tbl));                                                                        // | || [A.2.2] TFB_ZR  ||
+  out_tbl->dual_rail32_max_abs = dr32_hi | dr32_lo;                                                                  // | || [A.2.2] TFB_32  ||
+  out_tbl->spec_magic = (uint32_t)OMNI_TRIT_SPEC_MAGIC;                                                              // | || [A.2.2] TFB_MG  ||
+  out_tbl->dual_rail16_max_abs = (uint32_t)OMNI_DUAL_RAIL16_SIGNED_MAX;                                              // | || [A.2.2] TFB_16  ||
+  out_tbl->vx02_max_ordinal = (uint32_t)OMNI_U_CONST(31102);                                                         // | || [A.2.2] TFB_VX  ||
+  out_tbl->interface_rev = (uint16_t)OMNI_TRIT_AXIOM_REV;                                                            // | || [A.2.2] TFB_RV  ||
+  out_tbl->bedrock_limb_bit = (uint16_t)OMNI_TRIT_BEDROCK_LIMB_BIT;                                                  // | || [A.2.2] TFB_LB  ||
+  out_tbl->req_limb_mask = (uint16_t)OMNI_TRIT_REQ_LIMB_MASK;                                                        // | || [A.2.2] TFB_RQ  ||
+  out_tbl->dual_rail8_max_abs = (uint16_t)OMNI_DUAL_RAIL8_SIGNED_MAX;                                                // | || [A.2.2] TFB_D8  ||
+  out_tbl->byte_states = (uint16_t)OMNI_U_CONST(256);                                                                // | || [A.2.2] TFB_BS  ||
+  out_tbl->tryte_states = (uint16_t)OMNI_U_CONST(243);                                                               // | || [A.2.2] TFB_TS  ||
+  out_tbl->vx02_cube_stride = (uint16_t)OMNI_U_CONST(243);                                                           // | || [A.2.2] TFB_CS  ||
+  out_tbl->vx02_cube_count = (uint16_t)OMNI_U_CONST(128);                                                            // | || [A.2.2] TFB_CC  ||
+  out_tbl->leaf_count = (uint8_t)OMNI_TRIT_LEAF_COUNT;                                                               // | || [A.2.2] TFB_LV  ||
+  out_tbl->mask_all = (uint8_t)OMNI_TRIT_MASK_ALL;                                                                   // | || [A.2.2] TFB_MK  ||
+  out_tbl->mask_space = (uint8_t)OMNI_TRIT_MASK_SPACE;                                                               // | || [A.2.2] TFB_SP  ||
+  out_tbl->coherent_states = (uint8_t)OMNI_TRIT_COHERENT_STATES;                                                     // | || [A.2.2] TFB_CH  ||
+  out_tbl->radix = (uint8_t)OMNI_U_CONST(3);                                                                         // | || [A.2.2] TFB_RX  ||
+  out_tbl->t4_states = (uint8_t)OMNI_U_CONST(4);                                                                     // | || [A.2.2] TFB_T4  ||
+  out_tbl->valid_trit_states = (uint8_t)OMNI_U_CONST(3);                                                             // | || [A.2.2] TFB_VT  ||
+  out_tbl->dual_rail_bits = (uint8_t)OMNI_TRIT_DUAL_RAIL_BITS;                                                       // | || [A.2.2] TFB_DB  ||
+  out_tbl->tribble_trits = (uint8_t)OMNI_U_CONST(3);                                                                 // | || [A.2.2] TFB_T3  ||
+  out_tbl->tribble_states = (uint8_t)OMNI_U_CONST(27);                                                               // | || [A.2.2] TFB_27  ||
+  out_tbl->tryte_trits = (uint8_t)OMNI_U_CONST(5);                                                                   // | || [A.2.2] TFB_T5  ||
+  out_tbl->tryte_spare_states = (uint8_t)OMNI_U_CONST(13);                                                           // | || [A.2.2] TFB_13  ||
+  out_tbl->tryte_max_abs = (uint8_t)OMNI_U_CONST(121);                                                               // | || [A.2.2] TFB_21  ||
+  out_tbl->word27_trits = (uint8_t)OMNI_U_CONST(27);                                                                 // | || [A.2.2] TFB_W2  ||
+  out_tbl->dual_rail_rung_count = (uint8_t)OMNI_TRIT_DUAL_RAIL_RUNG_COUNT;                                           // | || [A.2.2] TFB_R6  ||
+  out_tbl->faithnet_trits_per_b = (uint8_t)OMNI_U_CONST(6);                                                          // | || [A.2.2] TFB_F6  ||
+  out_tbl->faithnet_byte_bias = (uint8_t)OMNI_U_CONST(128);                                                          // | || [A.2.2] TFB_FB  ||
+  out_tbl->vx02_anchors_per_cube = (uint8_t)OMNI_U_CONST(9);                                                         // | || [A.2.2] TFB_VA  ||
+  out_tbl->vx02_pos_per_anchor = (uint8_t)OMNI_U_CONST(27);                                                          // | || [A.2.2] TFB_VP  ||
+  out_tbl->strict_connectives = (uint8_t)OMNI_U_CONST(7);                                                            // | || [A.2.2] TFB_C7  ||
+  out_tbl->quorum_op_count = (uint8_t)OMNI_U_CONST(2);                                                               // | || [A.2.2] TFB_Q2  ||
+  out_tbl->tribble3_trap_u5 = (uint8_t)OMNI_U_CONST(31);                                                             // | || [A.2.2] TFB_31  ||
+  return OMNI_TRIT_HUB_PROCEED;                                                                                    // ==| || [A.2.2] TFB_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TFB ||
+/** @brief Validate a 128B TRT5 ternary spec table against Floor 2C compiled axioms. */                              // | || [A.2.2] DOC_TVL ||
+OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_TVL ||
+omni_trit_table_validate(const omnicode_trit_spec_table_t *tbl) OMNI_NOEXCEPT {                                      // | || [A.2.2] FN_TVL  ||
+  omnicode_trit_spec_table_t ref;                                                                                    // | || [A.2.2] TVL_RF  ||
+  if (tbl == OMNI_NULL) { return OMNI_TRIT_HUB_ROLLBACK; }                                                           // | || [A.2.2] TVL_NL  ||
+  if ((tbl->spec_magic == 0U) || (tbl->spec_magic == (uint32_t)OMNI_U_CONST(0xFFFFFFFF))                             // | || [A.2.2] TVL_P1  ||
+      || (tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_TRIT_POISON_REV)) {                               // | || [A.2.2] TVL_P2  ||
+    return OMNI_TRIT_HUB_HALT;                                                                                       // | || [A.2.2] TVL_HL  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EP  ||
+  if (omni_trit_table_fallback(&ref) != OMNI_TRIT_HUB_PROCEED) { return OMNI_TRIT_HUB_HALT; }                        // | || [A.2.2] TVL_FB  ||
+  if (!omni_bytes_is_all_zero(tbl->reserved_tail, sizeof(tbl->reserved_tail))) {                                     // | || [A.2.2] TVL_TL  ||
+    return OMNI_TRIT_HUB_ROLLBACK;                                                                                   // | || [A.2.2] TVL_TR  ||
+  }                                                                                                                  // | || [A.2.2] TVL_ET  ||
+  if (!omni_ct_bytes_eq((const uint8_t *)(const void *)tbl,                                                          // | || [A.2.2] TVL_E1  ||
+          (const uint8_t *)(const void *)&ref, sizeof(ref))) {                                                       // | || [A.2.2] TVL_E2  ||
+    return OMNI_TRIT_HUB_ROLLBACK;                                                                                   // | || [A.2.2] TVL_ER  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EE  ||
+  return OMNI_TRIT_HUB_PROCEED;                                                                                    // ==| || [A.2.2] TVL_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TVL ||
 /** @brief Sweep all 16 Floor 2C masks, verify 5 coherent states, fault traps & canary safety. */                    // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_trit_hub_status                                                           // | || [A.2.2] RET_S2  ||
 omni_trit_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                                  // | || [A.2.2] FN_S2   ||
@@ -1131,6 +1244,17 @@ omni_trit_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                             
   nom_ok = (omni_trit_resolve_cfg((const omnicode_trit_cfg_t *)OMNI_NULL, &sink, &src)                               // | || [A.2.2] NOM_1A  ||
             == OMNI_TRIT_HUB_AWAIT)                                                                                  // | || [A.2.2] NOM_1B  ||
       && (omni_trit_resolve_cfg(&nom_cfg, &sink, &src) >= OMNI_TRIT_HUB_AWAIT);                                      // | || [A.2.2] NOM_3   ||
+  {                                                                                                                  // | || [A.2.2] SPT_OPN ||
+    omnicode_trit_spec_table_t ttbl;                                                                                 // | || [A.2.2] SPT_TT  ||
+    nom_ok = nom_ok && (omni_trit_table_fallback(&ttbl) == OMNI_TRIT_HUB_PROCEED)                                    // | || [A.2.2] SPT_FB  ||
+        && (omni_trit_table_validate(&ttbl) == OMNI_TRIT_HUB_PROCEED);                                               // | || [A.2.2] SPT_VL  ||
+    ttbl.reserved_tail[0] = 1U;                                                                                      // | || [A.2.2] SPT_MT  ||
+    rbk_ok = rbk_ok && (omni_trit_table_validate(&ttbl) == OMNI_TRIT_HUB_ROLLBACK)                                   // | || [A.2.2] SPT_RB  ||
+        && (omni_trit_table_validate((const omnicode_trit_spec_table_t *)OMNI_NULL)                                  // | || [A.2.2] SPT_N1  ||
+            == OMNI_TRIT_HUB_ROLLBACK);                                                                              // | || [A.2.2] SPT_N2  ||
+    ttbl.spec_magic = 0U;                                                                                            // | || [A.2.2] SPT_PS  ||
+    halt_ok = halt_ok && (omni_trit_table_validate(&ttbl) == OMNI_TRIT_HUB_HALT);                                    // | || [A.2.2] SPT_HL  ||
+  }                                                                                                                  // | || [A.2.2] SPT_CLS ||
   OMNI_TRIPWIRE_GATE(halt_ok, OMNI_TRIT_HUB_HALT);                                                                   // | || [A.2.2] S2_HLT  ||
   OMNI_THROW_IF(                                                                                                     // | || [A.2.2] RBK_OPN ||
       (coh_cnt != (unsigned int)OMNI_TRIT_AXIOM_COH_ST) || !rbk_ok || !nom_ok,                                       // | || [A.2.2] RBK_C1  ||

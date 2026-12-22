@@ -2021,7 +2021,7 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1] PIN_HE    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_IA    ||
     (OMNI_CAPABILITIES_HUB_INTERFACE_REV == OMNI_C_CAP_TEST_REV)                                                     // | || [A.1] PIN_IB1   ||
-        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == 0x40U)                                                             // | || [A.1] PIN_IB2   ||
+        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == 0x0200U)                                                           // | || [A.1] PIN_IB2   ||
         && (sizeof(omnicode_capabilities_cfg_t) == (size_t)OMNI_CAPABILITIES_POD_CFG_BYTES)                          // | || [A.1] PIN_IB3   ||
         && (sizeof(omnicode_capabilities_flight_card_t) == (size_t)OMNI_CAPABILITIES_POD_FC_BYTES)                   // | || [A.1] PIN_IB4   ||
         && ((int)OMNI_CAPABILITIES_SRC_CONFIG_DATA == 3)                                                             // | || [A.1] PIN_IB5   ||
@@ -2067,7 +2067,7 @@ OMNI_TRIPWIRE(                                                                  
         && (OMNI_CAPABILITIES_PROBE_SEALED == OMNI_U_CONST(1))                                                       // | || [A.3] WIRE_2D   ||
         && (OMNI_CAPABILITIES_SEALED == OMNI_U_CONST(1))                                                             // | || [A.3] WIRE_2D2  ||
         && (OMNI_CAPABILITIES_ACTIVE_MASK == OMNI_U_CONST(0x0F))                                                     // | || [A.3] WIRE_2D3  ||
-        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x40))                                                // | || [A.3] WIRE_2D4  ||
+        && (OMNI_CAPABILITIES_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x0200))                                              // | || [A.3] WIRE_2D4  ||
         && (OMNI_CAP_PROBE_BATON_MASK == OMNI_U_CONST(0x0F))                                                         // | || [A.3] WIRE_2E   ||
         && (OMNI_CAP_MASK_ALL == OMNI_U_CONST(0x0F)),                                                                // | || [A.3] WIRE_2F   ||
     c_cap_driver_sealed_wire,                                                                                        // | || [A.3] WIRE_3    ||

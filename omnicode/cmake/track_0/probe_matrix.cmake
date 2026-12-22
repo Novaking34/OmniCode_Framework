@@ -15,7 +15,7 @@
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.cmake.track0.probe_matrix                                                                | || [M.2] ID        ||
 # || | @group         track0.cmake.floor1_probe_matrix                                                                  | || [M.2] GROUP     ||
-# || | @layer         Track 0 Floor 5 - Bottom-Up 111-Probe Polyglot & Generated-Config Matrix Orchestrator             | || [M.2] LAYER     ||
+# || | @layer         Track 0 Floor 5 - Bottom-Up 117-Probe Polyglot & Generated-Config Matrix Orchestrator             | || [M.2] LAYER     ||
 # || | @archetype     operational | cmake_module                                                                        | || [M.2] KIND      ||
 # || | @ontology      ACTIVE test_matrix [ cmake_module ] | Floor 5 Track 0 Probes | Option A 143+1 LF = 144 B          | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
@@ -29,16 +29,16 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 5 Probe Matrix)                             | || [M.4] SYSTEM    ||
-# || | @role          Register 111 Bottom-Up C99..C23, .S ASM, C++20/23 & Gen-Config CTest Probes Under Airlock Lock    | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; 111/111 ASM+C99..23+C++20..23+GenConfig Matrix Sealed)         | || [M.4] MATURITY  ||
+# || | @role          Register 117 Bottom-Up C99..C23, .S ASM, C++20/23 & Gen-Config CTest Probes Under Airlock Lock    | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; 117/117 ASM+C99..23+C++20..23+GenConfig Matrix Sealed)         | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
-# || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | CTest 111-probe matrix | Triple-Rail T4 | wx_safe| || [M.5] PROFILE   ||
-# || | @scale         O(S) S=111 targets (72 C99..C23 + 1 .S ASM + 36 C++20/23 + 2 GenConfig C11/C++20 probes)          | || [M.5] SCALE     ||
+# || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | CTest 117-probe matrix | Triple-Rail T4 | wx_safe| || [M.5] PROFILE   ||
+# || | @scale         O(S) S=117 targets (76 C99..C23 + 1 .S ASM + 38 C++20/23 + 2 GenConfig C11/C++20 probes)          | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | cmake_probe_matrix                                                                 | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `<TRACK 0>/CMakeLists.txt`                     | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=ASM | IDEAL=4x18C+1ASM+2x18CXX+2CFG | MAX=111_CTEST_VERIFIED                      | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_module floor:5 rank:5 track:0 ctest:111 t4:triple_rail                   | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=ASM | IDEAL=4x19C+1ASM+2x19CXX+2CFG | MAX=117_CTEST_VERIFIED                      | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_module floor:5 rank:5 track:0 ctest:117 t4:triple_rail                   | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: toolchain, factory, headers, config_seam, asm_probes | out: <TRACK 0>/CMakeLists.txt          | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
@@ -54,7 +54,7 @@
 # ||   :    that he might prove you, to do you good at your latter end:" [C21.51]                                       : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Nested C, ASM, and CXX verification loops prove every bedrock invariant keeps the declared ABI  : || [M.7] BRIDGE    ||
 # ||   :   way                                                                                                          : || [M.7] BRIDGE+   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:d00da64f2cb65c8e1d2f11f7:30b60c6a59e17ec16aadfeaee6c4e01d63ddd829127749f8       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:5aae8576618c2aa614b12c14:7b700f7aff1ff38e49f972c70984a4e20d530844d2cdc507       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -102,7 +102,7 @@ set(OMNI_T0_MATRIX_ALLOW_FETCH FALSE)                                           
 # || | DOC: WHAT - Defines `OMNI_TRACK0_EXPECTED_PROBES = 81`, `OMNI_TRACK0_C_STDS` & `OMNI_TRACK0_CXX_STDS`.           | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Parameterizes Block 4 dialect sweeps while pinning exact `81`-probe ABI & config coverage quota.     | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Sets expected probe count and C/C++ standard lists used directly in Block 4 loops.                   | || [O.3] DOC_HOW   ||
-set(OMNI_TRACK0_EXPECTED_PROBES 111)                                                                                  # | || [O.3] EXP_111   ||
+set(OMNI_TRACK0_EXPECTED_PROBES 117)                                                                                  # | || [O.3] EXP_117   ||
 set(OMNI_TRACK0_C_STDS 99 11 17 23)                                                                                   # | || [O.3] C_STDS    ||
 set(OMNI_TRACK0_CXX_STDS 20 23)                                                                                       # | || [O.3] CXX_STDS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -129,7 +129,7 @@ set(_pm_flr4_state "${OMNI_T0_ASM_PROBES_CLOSING_STATE}")                       
 # ||   :   ahead of Body suite ordering (`prelude..orchestrator`) and delegated Floor 3/4 probe registration.           : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=5 | floor=5 | rank=5 | expected_probes=111 | wx_safe=true | t4_rails=3                    : || [O.6] POSTURE   ||
+# ||   : @intake_posture deps=5 | floor=5 | rank=5 | expected_probes=117 | wx_safe=true | t4_rails=3                    : || [O.6] POSTURE   ||
 # ||   : Floors 0..4 batons snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                           : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -151,7 +151,7 @@ set(_pm_flr4_state "${OMNI_T0_ASM_PROBES_CLOSING_STATE}")                       
 # || | ---[ B.1.1: Canonical Bottom-Up Suite Roster ]------------------------------------------------------------------ | || [B.1.1] SUITES  ||
 set(OMNI_T0_SUITES                                                                                                    # | || [B.1.1] ORD_1   ||
     prelude chassis sentinels scan trit integrity time std vault                                                      # | || [B.1.1] ORD_2   ||
-    registers isa capabilities fs embodiment sabbath quarantine                                                       # | || [B.1.1] ORD_3   ||
+    registers isa capabilities fs landmarks embodiment sabbath quarantine                                             # | || [B.1.1] ORD_3   ||
     parity orchestrator)                                                                                              # | || [B.1.1] ORDER   ||
 # || | ---[ B.1.2: Unit Source Mapping & Parity Root Argument ]-------------------------------------------------------- | || [B.1.2] SRC_MAP ||
 set(OMNI_T0_SUITE_SRC_prelude "tests/unit/bedrock/prelude/c_prelude_test.c")                                          # | || [B.1.2] S_PRE   ||
@@ -167,6 +167,7 @@ set(OMNI_T0_SUITE_SRC_registers "tests/unit/bedrock/registers/c_registers_test.c
 set(OMNI_T0_SUITE_SRC_isa "tests/unit/bedrock/isa/c_isa_test.c")                                                      # | || [B.1.2] S_ISA   ||
 set(OMNI_T0_SUITE_SRC_capabilities "tests/unit/bedrock/capabilities/c_capabilities_test.c")                           # | || [B.1.2] S_CAP   ||
 set(OMNI_T0_SUITE_SRC_fs "tests/unit/bedrock/fs/c_fs_test.c")                                                         # | || [B.1.2] S_FS    ||
+set(OMNI_T0_SUITE_SRC_landmarks "tests/unit/bedrock/landmarks/c_landmarks_test.c")                                    # | || [B.1.2] S_LMK   ||
 set(OMNI_T0_SUITE_SRC_embodiment "tests/unit/bedrock/embodiment/c_embodiment_test.c")                                 # | || [B.1.2] S_EMB   ||
 set(OMNI_T0_SUITE_SRC_sabbath "tests/unit/bedrock/sabbath/c_sabbath_test.c")                                          # | || [B.1.2] S_SAB   ||
 set(OMNI_T0_SUITE_SRC_quarantine "tests/unit/bedrock/quarantine/c_quarantine_test.c")                                 # | || [B.1.2] S_QRN   ||
@@ -186,6 +187,7 @@ set(OMNI_T0_SUITE_FLR_registers "floor3;floor3_registers")                      
 set(OMNI_T0_SUITE_FLR_isa "floor3;floor3_isa")                                                                        # | || [B.1.2] FLR_ISA ||
 set(OMNI_T0_SUITE_FLR_capabilities "floor4;floor4_capabilities")                                                      # | || [B.1.2] FLR_CAP ||
 set(OMNI_T0_SUITE_FLR_fs "floor4;floor4_fs")                                                                          # | || [B.1.2] FLR_FS  ||
+set(OMNI_T0_SUITE_FLR_landmarks "floor4;floor4_landmarks")                                                            # | || [B.1.2] FLR_LMK ||
 set(OMNI_T0_SUITE_FLR_embodiment "floor4;floor4_embodiment")                                                          # | || [B.1.2] FLR_EMB ||
 set(OMNI_T0_SUITE_FLR_sabbath "floor4;floor4_sabbath")                                                                # | || [B.1.2] FLR_SAB ||
 set(OMNI_T0_SUITE_FLR_quarantine "floor4;floor4_quarantine")                                                          # | || [B.1.2] FLR_QRN ||
@@ -242,7 +244,7 @@ set(OMNI_T0_MATRIX_BODY_T4 "+1:CLEAR")                                          
 # ||   :   to Floors 4 and 3 so this file stays short, readable, and focused on the 81-test matrix.                     : || [B.3] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Composes Floor 1 factory cogs with Floor 3 `config_seam` & Floor 4       : || [B.3] ENGINE    ||
 # ||   :   `asm_probes` via `omnicode_add_track0_probe` & `omnicode_add_track0_gen_config_probe` ahead of Block 4.      : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=2 | suites=18 | bottom_up=true       : || [B.3] CONTRACT  ||
+# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=2 | suites=19 | bottom_up=true       : || [B.3] CONTRACT  ||
 # ||   : @body_contract+ delegates_flr3_cfg=true | delegates_flr4_asm=true | t4_rails=3 | no_leak=true                  : || [B.3] CONTRACT+ ||
 # ||   : Floor 5 suite order & delegated probe wrappers sealed; yielding baton to Block 4 Audit Airlock.                : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
@@ -288,12 +290,12 @@ endforeach()                                                                    
 if(NOT _pm_sec1 STREQUAL "+1:CLEAR")                                                                                  # | || [A.1.1] CHK_S1  ||
     # Upstream Floor 0..4 baton fault already recorded in _pm_dar_*.                                                  # | || [A.1.1] NOP_S1  ||
 elseif(OMNI_T0_MATRIX_PYTHON_ALLOWED OR OMNI_T0_MATRIX_ALLOW_FETCH                                                    # | || [A.1.1] CHK_FW1 ||
-    OR NOT OMNI_TRACK0_EXPECTED_PROBES EQUAL 111)                                                                     # | || [A.1.1] CHK_FW2 ||
+    OR NOT OMNI_TRACK0_EXPECTED_PROBES EQUAL 117)                                                                     # | || [A.1.1] CHK_FW2 ||
     set(_pm_sec1 "-1:THROW")                                                                                          # | || [A.1.1] S1_FWL  ||
     set(_pm_dar_sec "A.1")                                                                                            # | || [A.1.1] DS_FWL  ||
     set(_pm_dar_target "quota_firewall")                                                                              # | || [A.1.1] DT_FWL  ||
-    set(_pm_dar_restore "restore O.2 firewall and O.3 quota 111")                                                     # | || [A.1.1] DR_FWL  ||
-    set(_pm_fault_msg "Matrix Verify failed: firewall mutated or expected != 111")                                    # | || [A.1.1] MG_FWL  ||
+    set(_pm_dar_restore "restore O.2 firewall and O.3 quota 117")                                                     # | || [A.1.1] DR_FWL  ||
+    set(_pm_fault_msg "Matrix Verify failed: firewall mutated or expected != 117")                                    # | || [A.1.1] MG_FWL  ||
 else()                                                                                                                # | || [A.1.1] SWP_BEG ||
     foreach(_pm_su IN LISTS OMNI_T0_SUITES)                                                                           # | || [A.1.1] LP_SU   ||
         if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${OMNI_T0_SUITE_SRC_${_pm_su}}")                                   # | || [A.1.1] IF_SU   ||
@@ -410,8 +412,8 @@ if(BUILD_TESTING AND _pm_sec1 STREQUAL "+1:CLEAR")                              
         set(_pm_sec3 "-1:THROW")                                                                                      # | || [A.3.1] S3_81   ||
         if(NOT _pm_dar_sec)                                                                                           # | || [A.3.1] DAR_81  ||
             set(_pm_dar_sec "A.3")                                                                                    # | || [A.3.1] DS_81   ||
-            set(_pm_dar_target "probe_count_111")                                                                     # | || [A.3.1] DT_111  ||
-            set(_pm_dar_restore "reconcile 72 C + 1 ASM + 36 CXX + 2 GenCfg loops")                                   # | || [A.3.1] DR_111  ||
+            set(_pm_dar_target "probe_count_117")                                                                     # | || [A.3.1] DT_117  ||
+            set(_pm_dar_restore "reconcile 76 C + 1 ASM + 38 CXX + 2 GenCfg loops")                                   # | || [A.3.1] DR_117  ||
             set(_pm_fault_msg                                                                                         # | || [A.3.1] MG_81A  ||
                 "Expected ${OMNI_TRACK0_EXPECTED_PROBES} probes, got ${OMNI_TRACK0_PROBE_TOTAL}")                     # | || [A.3.1] MG_81B  ||
         endif()                                                                                                       # | || [A.3.1] END_D81 ||
@@ -433,13 +435,13 @@ endif()                                                                         
 # || | DOC: HOW  - Checks `OMNI_T0_SUITES` length == 13 and propagates calm `0:CATCH` + `DAR_MAP 1..4` coordinates.     | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Suite Roster & Testing Standby Check ]------------------------------------------------- | || [A.4.1] SIG_MAP ||
 list(LENGTH OMNI_T0_SUITES _pm_su_len)                                                                                # | || [A.4.1] SU_LEN  ||
-if(NOT _pm_su_len EQUAL 18)                                                                                           # | || [A.4.1] CHK_SU18||
-    set(_pm_sec4 "-1:THROW")                                                                                          # | || [A.4.1] S4_SU18 ||
+if(NOT _pm_su_len EQUAL 19)                                                                                           # | || [A.4.1] CHK_SU19||
+    set(_pm_sec4 "-1:THROW")                                                                                          # | || [A.4.1] S4_SU19 ||
     if(NOT _pm_dar_sec)                                                                                               # | || [A.4.1] DAR_G4  ||
-        set(_pm_dar_sec "A.4")                                                                                        # | || [A.4.1] DS_SU18 ||
-        set(_pm_dar_target "suite_roster")                                                                            # | || [A.4.1] DT_SU18 ||
-        set(_pm_dar_restore "restore B.1.1 18 bottom-up Track 0 suites")                                              # | || [A.4.1] DR_SU18 ||
-        set(_pm_fault_msg "Expected 18 Track 0 suites, observed ${_pm_su_len}")                                       # | || [A.4.1] MG_SU18 ||
+        set(_pm_dar_sec "A.4")                                                                                        # | || [A.4.1] DS_SU19 ||
+        set(_pm_dar_target "suite_roster")                                                                            # | || [A.4.1] DT_SU19 ||
+        set(_pm_dar_restore "restore B.1.1 19 bottom-up Track 0 suites")                                              # | || [A.4.1] DR_SU19 ||
+        set(_pm_fault_msg "Expected 19 Track 0 suites, observed ${_pm_su_len}")                                       # | || [A.4.1] MG_SU19 ||
     endif()                                                                                                           # | || [A.4.1] END_D4  ||
 elseif(NOT BUILD_TESTING)                                                                                             # | || [A.4.1] CHK_BT  ||
     set(_pm_sec4 "0:CATCH")                                                                                           # | || [A.4.1] S4_BT   ||
@@ -501,7 +503,7 @@ if(OMNI_TRACK0_PROBE_MATRIX_T4_VERDICT STREQUAL "+1:PROCEED")                   
     set(OMNI_TRACK0_PROBE_MATRIX_COMMIT_MODE "pass_on")                                                               # | || [C.1.1] CMT_P1  ||
     set(OMNI_TRACK0_PROBE_MATRIX_CLOSING_STATE "+1:PROCEED")                                                          # | || [C.1.1] ST_P1   ||
     set(OMNI_TRACK0_PROBE_MATRIX_READY TRUE)                                                                          # | || [C.1.1] RDY_P1  ||
-    set(OMNI_TRACK0_PROBE_MATRIX_STATUS "TRACK0_111_PROBES_MATRIX_SEALED")                                            # | || [C.1.1] STAT_P1 ||
+    set(OMNI_TRACK0_PROBE_MATRIX_STATUS "TRACK0_117_PROBES_MATRIX_SEALED")                                            # | || [C.1.1] STAT_P1 ||
     message(STATUS                                                                                                    # | || [C.1.1] LOG_P1A ||
         "[omni-cmake:t0-matrix] +1:PROCEED probes=${OMNI_TRACK0_PROBE_TOTAL}/"                                        # | || [C.1.1] LOG_P1B ||
         "${OMNI_TRACK0_EXPECTED_PROBES}")                                                                             # | || [C.1.1] LOG_P1C ||
@@ -535,9 +537,9 @@ endif()                                                                         
 # || | DOC: WHY  - Separates calm `BUILD_TESTING=OFF -> 0:AWAIT` rest cleanly from missing suite files or count skew.   | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_T0_MATRIX_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body` reverse walk.    | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Matrix Exit Positions (OMNI_T0_MATRIX_T4_*) ]------------------------------------- | || [C.2.1] EXITS   ||
-set(OMNI_T0_MATRIX_T4_PROCEED "+1:PROCEED -> 111/111 ASM+C+CXX+GenCfg CTest targets clear")                           # | || [C.2.1] POS_1   ||
+set(OMNI_T0_MATRIX_T4_PROCEED "+1:PROCEED -> 117/117 ASM+C+CXX+GenCfg CTest targets clear")                           # | || [C.2.1] POS_1   ||
 set(OMNI_T0_MATRIX_T4_AWAIT "0:AWAIT -> BUILD_TESTING=OFF holds 0 registered probes calmly idle")                     # | || [C.2.1] POS_2   ||
-set(OMNI_T0_MATRIX_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches baton/count!=111")                      # | || [C.2.1] POS_3   ||
+set(OMNI_T0_MATRIX_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches baton/count!=117")                      # | || [C.2.1] POS_3   ||
 set(OMNI_T0_MATRIX_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                     # | || [C.2.1] POS_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # || +---[ C.3: [RECORD] Proof Card & Probe Matrix Lifecycle Boundary | Z=0 RECORD ]------------------------------------+ || [C.3] RECORD    ||
@@ -545,7 +547,7 @@ set(OMNI_T0_MATRIX_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT loc
 # || | DOC: WHY  - Keeps matrix status exact (`TRACK0_81_PROBES_MATRIX_SEALED`) & delegates cleanup to root targets.    | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Records Proof Card metadata & binds parent CMake orchestrator ownership of Ninja clean rules.        | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Probe Matrix Proof Card Record & Parent Delegation ]------------------------------------------------ | || [C.3.1] CARD    ||
-# || | PROOF_CARD  : proof_sheet=Block 4 A.5 (VALID+SOUND) | t4_state=+1:PROCEED | status=TRACK0_111_PROBES_SEALED      | || [C.3.1] PCARD   ||
+# || | PROOF_CARD  : proof_sheet=Block 4 A.5 (VALID+SOUND) | t4_state=+1:PROCEED | status=TRACK0_117_PROBES_SEALED      | || [C.3.1] PCARD   ||
 # || | RECONCILE   : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING | owner=parent `CMakeLists.txt` orchestrator   | || [C.3.1] RECON   ||
 # || | CLEAN_RULE  : Probe matrix never deletes targets or staging dirs; root Ninja clean rules handle clean state.     | || [C.3.1] CLEAN   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||

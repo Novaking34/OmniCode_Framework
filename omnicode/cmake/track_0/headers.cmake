@@ -29,16 +29,16 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 2 Include House Leaf)                       | || [M.4] SYSTEM    ||
-# || | @role          Pin Include House Floors 0..6 (81 Hdrs), Guard 9 Pass-2 0:AWAIT & Publish INTERFACE Target        | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; 81 Active + 9 Pass-2 0:AWAIT = 90 Headers Sealed)              | || [M.4] MATURITY  ||
+# || | @role          Pin Include House Floors 0..6 (103 Hdrs), Guard 0 Pass-2 0:AWAIT & Publish INTERFACE Target       | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; 103 Active + 0 Pass-2 0:AWAIT = 103 Headers Sealed)            | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | Floor 0 baton | Include House | wx_safe          | || [M.5] PROFILE   ||
-# || | @scale         O(H) H=81 active headers (Floors 0..4F+5+6) + 9 Pass-2 0:AWAIT stubs (4 Flr 4 + 5 Flr 5) checked  | || [M.5] SCALE     ||
+# || | @scale         O(H) H=103 active headers (Floors 0..4F+5+6) + 0 Pass-2 0:AWAIT stubs (0 Flr 4 + 0 Flr 5) checked | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | track0_headers_interface                                                           | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `<TRACK 0>/CMakeLists.txt`                     | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=81_PUB+81_ASM | MAX=C+CXX+ASM_INTERFACE_TARGET                    | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_module floor:2 rank:2 track:0 headers:81 t4:triple_rail                  | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=103_PUB+103_ASM | MAX=C+CXX+ASM_INTERFACE_TARGET                  | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_module floor:2 rank:2 track:0 headers:103 t4:triple_rail                 | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: cmake/toolchain.cmake | out: config_seam, asm_probes, probe_matrix | orch: CMakeLists.txt     | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
@@ -51,7 +51,7 @@
 # ||   : @scripture_web Psalms 5:12                                                                                     : || [Z:-1] WEB (+1) ||
 # ||   :   "For you will bless the righteous. Yahweh, you will surround him with favor as with a shield." [C57.137]     : || [Z:-1] LIGHT    ||
 # ||   : @principle     Explicit header preservation and guarded inclusion shield every public and ASM ABI surface      : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:cbf198a53fee74334e5825d6:826cd13d7ad6009a5f2b024e2053ff60964a623e265d07ab       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:5dd14234d225fe7cf146095a:82699eedd98a08f034bfaa297169aacdba13df291b20e1cb       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -96,18 +96,18 @@ set(OMNI_T0_HEADERS_ALLOW_FETCH FALSE)                                          
 # || | DOC: WHAT - Locks `72` active public/ASM headers (`9+5+34+9+10+4+1`) & `9` Pass-2 0:AWAIT (`4` F4 + `5` F5).     | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps manifest count assertions tied 1:1 to Track 0 `include/registry.toml` Floors 0..6 (81 total).  | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Defines `OMNI_TRACK0_EXPECTED_PUBLIC_HDRS`, `_ASM_HDRS` and per-floor quota constants in Block 2.    | || [O.3] DOC_HOW   ||
-set(OMNI_TRACK0_EXPECTED_PUBLIC_HDRS 81)                                                                              # | || [O.3] EXP_PUB   ||
-set(OMNI_TRACK0_EXPECTED_ASM_HDRS 81)                                                                                 # | || [O.3] EXP_ASM   ||
+set(OMNI_TRACK0_EXPECTED_PUBLIC_HDRS 103)                                                                             # | || [O.3] EXP_PUB   ||
+set(OMNI_TRACK0_EXPECTED_ASM_HDRS 103)                                                                                # | || [O.3] EXP_ASM   ||
 set(OMNI_T0_HDR_FLR0_EXP 9)                                                                                           # | || [O.3] EXP_F0    ||
 set(OMNI_T0_HDR_FLR1_EXP 5)                                                                                           # | || [O.3] EXP_F1    ||
 set(OMNI_T0_HDR_FLR2_EXP 34)                                                                                          # | || [O.3] EXP_F2    ||
 set(OMNI_T0_HDR_FLR3_EXP 9)                                                                                           # | || [O.3] EXP_F3    ||
-set(OMNI_T0_HDR_FLR4_EXP 19)                                                                                          # | || [O.3] EXP_F4    ||
-set(OMNI_T0_HDR_FLR4_P2_EXP 4)                                                                                        # | || [O.3] EXP_F4P2  ||
-set(OMNI_T0_HDR_FLR5_EXP 4)                                                                                           # | || [O.3] EXP_F5    ||
-set(OMNI_T0_HDR_FLR5_P2_EXP 5)                                                                                        # | || [O.3] EXP_F5P2  ||
+set(OMNI_T0_HDR_FLR4_EXP 27)                                                                                          # | || [O.3] EXP_F4    ||
+set(OMNI_T0_HDR_FLR4_P2_EXP 0)                                                                                        # | || [O.3] EXP_F4P2  ||
+set(OMNI_T0_HDR_FLR5_EXP 18)                                                                                          # | || [O.3] EXP_F5    ||
+set(OMNI_T0_HDR_FLR5_P2_EXP 0)                                                                                        # | || [O.3] EXP_F5P2  ||
 set(OMNI_T0_HDR_FLR6_EXP 1)                                                                                           # | || [O.3] EXP_F6    ||
-set(OMNI_T0_HDR_PASS2_EXP 9)                                                                                          # | || [O.3] EXP_P2    ||
+set(OMNI_T0_HDR_PASS2_EXP 0)                                                                                          # | || [O.3] EXP_P2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Track 0 Include Root Seam & Floor 0 Baton Intake | Z=0 SEAM ]-------------------------------------------+ || [O.4] SEAM      ||
 # || | DOC: WHAT - Binds `OMNI_TRACK0_INCLUDE_DIR` to caller Track 0 root & snapshots Floor 0 toolchain baton.          | || [O.4] DOC_WHAT  ||
@@ -123,7 +123,7 @@ set(_h_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                      
 # ||   :   boundaries matching `include/registry.toml` Floors 0..6 ahead of Body list construction and target binding.  : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=1 | floor=2 | rank=2 | expected_hdrs=81 | pass2_fenced=9 | wx_safe=true | t4_rails=3      : || [O.6] POSTURE   ||
+# ||   : @intake_posture deps=1 | floor=2 | rank=2 | expected_hdrs=103 | pass2_fenced=0 | wx_safe=true | t4_rails=3     : || [O.6] POSTURE   ||
 # ||   : Floor 0 baton snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                                : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -178,27 +178,33 @@ set(OMNI_T0_HDR_FLOOR4                                                          
     "bedrock/capabilities/capabilities.h"                                                                             # | || [B.1.1] F4_ACT3 ||
     "bedrock/fs/types.h" "bedrock/fs/sector.h" "bedrock/fs/ofd.h"                                                     # | || [B.1.1] F4_ACT4 ||
     "bedrock/fs/zone.h" "bedrock/fs/fs.h"                                                                             # | || [B.1.1] F4_ACT5 ||
+    "bedrock/landmarks/types.h" "bedrock/landmarks/addresses.h"                                                       # | || [B.1.1] F4_LMK1 ||
+    "bedrock/landmarks/firmware.h" "bedrock/landmarks/topology.h"                                                     # | || [B.1.1] F4_LMK2 ||
+    "bedrock/landmarks/modules.h" "bedrock/landmarks/flight_recorder.h"                                               # | || [B.1.1] F4_LMK3 ||
+    "bedrock/landmarks/handoff.h" "bedrock/landmarks/landmarks.h"                                                     # | || [B.1.1] F4_LMK4 ||
     "bedrock/embodiment/sense_bridge.h" "bedrock/embodiment/presence.h"                                               # | || [B.1.1] F4_ACT6 ||
     "bedrock/embodiment/embodiment.h"                                                                                 # | || [B.1.1] F4_ACT7 ||
     "bedrock/sabbath/lifecycle.h" "bedrock/sabbath/quiesce.h"                                                         # | || [B.1.1] F4_ACT8 ||
     "bedrock/sabbath/sabbath.h"                                                                                       # | || [B.1.1] F4_ACT9 ||
     "bedrock/quarantine/catch_all.h" "bedrock/quarantine/choice.h"                                                    # | || [B.1.1] F4_ACTA ||
     "bedrock/quarantine/quarantine.h")                                                                                # | || [B.1.1] F4_ACTE ||
-set(OMNI_T0_HDR_FLOOR4_RESERVED                                                                                       # | || [B.1.1] F4_BEG  ||
-    "bedrock/landmarks/addresses.h" "bedrock/landmarks/flight_recorder.h"                                             # | || [B.1.1] F4_2    ||
-    "bedrock/landmarks/handoff.h" "bedrock/landmarks/landmarks.h")                                                    # | || [B.1.1] F4_END  ||
+set(OMNI_T0_HDR_FLOOR4_RESERVED "")                                                                                   # | || [B.1.1] F4_BEG  ||
 set(OMNI_T0_HDR_FLOOR5                                                                                                # | || [B.1.1] F5_BEG  ||
     "bedrock/readers/tablet.h" "bedrock/readers/sentinels.h"                                                          # | || [B.1.1] F5_1    ||
-    "bedrock/readers/registers.h" "bedrock/readers/readers.h")                                                        # | || [B.1.1] F5_END  ||
-set(OMNI_T0_HDR_FLOOR5_RESERVED                                                                                       # | || [B.1.1] F5R_BEG ||
-    "bedrock/readers/trit.h" "bedrock/readers/capabilities.h"                                                         # | || [B.1.1] F5R_1   ||
-    "bedrock/readers/landmarks.h" "bedrock/readers/config.h"                                                          # | || [B.1.1] F5R_2   ||
-    "bedrock/readers/profiles.h")                                                                                     # | || [B.1.1] F5R_END ||
+    "bedrock/readers/registers.h" "bedrock/readers/trit.h"                                                            # | || [B.1.1] F5_2    ||
+    "bedrock/readers/integrity.h" "bedrock/readers/time.h"                                                            # | || [B.1.1] F5_3    ||
+    "bedrock/readers/std.h" "bedrock/readers/vault.h"                                                                 # | || [B.1.1] F5_4    ||
+    "bedrock/readers/isa.h" "bedrock/readers/capabilities.h"                                                          # | || [B.1.1] F5_5    ||
+    "bedrock/readers/fs.h" "bedrock/readers/landmarks.h"                                                              # | || [B.1.1] F5_6    ||
+    "bedrock/readers/embodiment.h" "bedrock/readers/sabbath.h"                                                        # | || [B.1.1] F5_7    ||
+    "bedrock/readers/quarantine.h" "bedrock/readers/config.h"                                                         # | || [B.1.1] F5_8    ||
+    "bedrock/readers/profiles.h" "bedrock/readers/readers.h")                                                         # | || [B.1.1] F5_END  ||
+set(OMNI_T0_HDR_FLOOR5_RESERVED "")                                                                                   # | || [B.1.1] F5R_BEG ||
 set(OMNI_T0_HDR_FLOOR6 "bedrock/bedrock.h")                                                                           # | || [B.1.1] F6_ORCH ||
 set(OMNI_T0_HDR_PASS2_RESERVED ${OMNI_T0_HDR_FLOOR4_RESERVED} ${OMNI_T0_HDR_FLOOR5_RESERVED})                         # | || [B.1.1] P2_ALL  ||
 set(OMNI_T0_ACTIVE_FLOOR_LIST                                                                                         # | || [B.1.1] FLR_LS1 ||
     prelude chassis sentinels scan trit integrity time std vault                                                      # | || [B.1.1] FLR_LS2 ||
-    registers isa capabilities fs embodiment sabbath quarantine                                                       # | || [B.1.1] FLR_LS3 ||
+    registers isa capabilities fs landmarks embodiment sabbath quarantine                                             # | || [B.1.1] FLR_LS3 ||
     readers umbrella)                                                                                                 # | || [B.1.1] FLR_LS4 ||
 # || | ---[ B.1.2: Derived Public & ASM Header Rosters (Zero 66-Line Duplication) ]------------------------------------ | || [B.1.2] DERIVE  ||
 set(OMNI_BEDROCK_PUBLIC_HEADERS "")                                                                                   # | || [B.1.2] PUB_0   ||
@@ -345,11 +351,29 @@ omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR1}" "${OMNI_T0_HDR_FLR1_EXP}
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR2}" "${OMNI_T0_HDR_FLR2_EXP}" _h_f2_st)                           # | || [A.3] V_F2      ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR3}" "${OMNI_T0_HDR_FLR3_EXP}" _h_f3_st)                           # | || [A.3] V_F3      ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR4}" "${OMNI_T0_HDR_FLR4_EXP}" _h_f4_st)                           # | || [A.3] V_F4      ||
-omnicode_t0_verify_header_floor(                                                                                      # | || [A.3] V_F4PA    ||
-    "${OMNI_T0_HDR_FLOOR4_RESERVED}" "${OMNI_T0_HDR_FLR4_P2_EXP}" _h_f4p_st)                                          # | || [A.3] V_F4PB    ||
+if(OMNI_T0_HDR_FLR4_P2_EXP GREATER 0)                                                                                 # | || [A.3] V_F4P0    ||
+    omnicode_t0_verify_header_floor(                                                                                  # | || [A.3] V_F4PA    ||
+        "${OMNI_T0_HDR_FLOOR4_RESERVED}" "${OMNI_T0_HDR_FLR4_P2_EXP}" _h_f4p_st)                                      # | || [A.3] V_F4PB    ||
+else()                                                                                                                # | || [A.3] V_F4PE    ||
+    list(LENGTH OMNI_T0_HDR_FLOOR4_RESERVED _h_f4p_len)                                                               # | || [A.3] V_F4PL    ||
+    if(_h_f4p_len EQUAL 0)                                                                                            # | || [A.3] V_F4PZ    ||
+        set(_h_f4p_st "+1:CLEAR")                                                                                     # | || [A.3] V_F4PC    ||
+    else()                                                                                                            # | || [A.3] V_F4PX    ||
+        set(_h_f4p_st "-1:THROW")                                                                                     # | || [A.3] V_F4PT    ||
+    endif()                                                                                                           # | || [A.3] V_F4PF    ||
+endif()                                                                                                               # | || [A.3] V_F4PD    ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR5}" "${OMNI_T0_HDR_FLR5_EXP}" _h_f5_st)                           # | || [A.3] V_F5      ||
-omnicode_t0_verify_header_floor(                                                                                      # | || [A.3] V_F5PA    ||
-    "${OMNI_T0_HDR_FLOOR5_RESERVED}" "${OMNI_T0_HDR_FLR5_P2_EXP}" _h_f5p_st)                                          # | || [A.3] V_F5PB    ||
+if(OMNI_T0_HDR_FLR5_P2_EXP GREATER 0)                                                                                 # | || [A.3] V_F5P0    ||
+    omnicode_t0_verify_header_floor(                                                                                  # | || [A.3] V_F5PA    ||
+        "${OMNI_T0_HDR_FLOOR5_RESERVED}" "${OMNI_T0_HDR_FLR5_P2_EXP}" _h_f5p_st)                                      # | || [A.3] V_F5PB    ||
+else()                                                                                                                # | || [A.3] V_F5PE    ||
+    list(LENGTH OMNI_T0_HDR_FLOOR5_RESERVED _h_f5p_len)                                                               # | || [A.3] V_F5PL    ||
+    if(_h_f5p_len EQUAL 0)                                                                                            # | || [A.3] V_F5PZ    ||
+        set(_h_f5p_st "+1:CLEAR")                                                                                     # | || [A.3] V_F5PC    ||
+    else()                                                                                                            # | || [A.3] V_F5PX    ||
+        set(_h_f5p_st "-1:THROW")                                                                                     # | || [A.3] V_F5PT    ||
+    endif()                                                                                                           # | || [A.3] V_F5PF    ||
+endif()                                                                                                               # | || [A.3] V_F5PD    ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR6}" "${OMNI_T0_HDR_FLR6_EXP}" _h_f6_st)                           # | || [A.3] V_F6      ||
 list(LENGTH OMNI_BEDROCK_PUBLIC_HEADERS _t0_pub_cnt)                                                                  # | || [A.3] PUB_LEN   ||
 list(LENGTH OMNI_BEDROCK_ASM_HEADERS _t0_asm_cnt)                                                                     # | || [A.3] ASM_LEN   ||
@@ -376,21 +400,21 @@ endif()                                                                         
 # || | ---[ A.4.1: One-Layer-Up Pass-2 Quota & Active Floor Roster Check ]--------------------------------------------- | || [A.4.1] SIG_MAP ||
 list(LENGTH OMNI_T0_HDR_PASS2_RESERVED _h_p2_cnt)                                                                     # | || [A.4.1] P2_LEN  ||
 list(LENGTH OMNI_T0_ACTIVE_FLOOR_LIST _h_act_flrs)                                                                    # | || [A.4.1] ACT_LEN ||
-if(NOT _h_p2_cnt EQUAL OMNI_T0_HDR_PASS2_EXP OR NOT _h_act_flrs EQUAL 18)                                             # | || [A.4.1] CHK_P2C ||
+if(NOT _h_p2_cnt EQUAL OMNI_T0_HDR_PASS2_EXP OR NOT _h_act_flrs EQUAL 19)                                             # | || [A.4.1] CHK_P2C ||
     set(_h_sec4 "-1:THROW")                                                                                           # | || [A.4.1] S4_F5   ||
     if(NOT _h_dar_sec)                                                                                                # | || [A.4.1] DAR_G4  ||
         set(_h_dar_sec "A.4")                                                                                         # | || [A.4.1] DS_F5   ||
         set(_h_dar_target "pass2_reserved_list")                                                                      # | || [A.4.1] DT_F5   ||
-        set(_h_dar_restore "restore B.1.1 PASS2_RESERVED (9) and ACTIVE_FLOOR_LIST (18)")                             # | || [A.4.1] DR_F5   ||
+        set(_h_dar_restore "restore B.1.1 PASS2_RESERVED (0) and ACTIVE_FLOOR_LIST (19)")                             # | || [A.4.1] DR_F5   ||
         set(_h_fault_msg                                                                                              # | || [A.4.1] MSG_F5A ||
-            "Header floor drift: p2=${_h_p2_cnt}/${OMNI_T0_HDR_PASS2_EXP} active=${_h_act_flrs}/18")                  # | || [A.4.1] MSG_F5B ||
+            "Header floor drift: p2=${_h_p2_cnt}/${OMNI_T0_HDR_PASS2_EXP} active=${_h_act_flrs}/19")                  # | || [A.4.1] MSG_F5B ||
     endif()                                                                                                           # | || [A.4.1] END_D4  ||
 endif()                                                                                                               # | || [A.4.1] END_S4  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
 # || | DAR_MAP 1: sec=A.1 -> target=floor0_baton+tgt | fix=repair Floor 0 baton, include dir, or target                 | || [A.4.2] DAR_1   ||
-# || | DAR_MAP 2: sec=A.2 -> target=pass2_fence+guard | fix=keep all 9 Pass-2 stubs 0-byte & check B.2.2 guard          | || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 -> target=header_counts | fix=sync B.1.1 Include House floors to 81 active + 9 Pass-2 = 90    | || [A.4.2] DAR_3   ||
-# || | DAR_MAP 4: sec=A.4 -> target=pass2_reserved_list | fix=keep 4 Floor 4 + 5 Floor 5 stubs & 18 active floor tokens | || [A.4.2] DAR_4   ||
+# || | DAR_MAP 2: sec=A.2 -> target=pass2_fence+guard | fix=keep all 0 Pass-2 stubs fenced & check B.2.2 guard          | || [A.4.2] DAR_2   ||
+# || | DAR_MAP 3: sec=A.3 -> target=header_counts | fix=sync B.1.1 Include House floors to 103 active + 0 Pass-2 = 103  | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 4: sec=A.4 -> target=pass2_reserved_list | fix=keep 0 Floor 4 + 0 Floor 5 stubs & 19 active floor tokens | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Reduces `A.1..A.4` via Floor 0 `omnicode_t4_reduce` into `OMNI_TRACK0_HEADERS_T4_VERDICT`.           | || [A.5] DOC_WHAT  ||
@@ -476,7 +500,7 @@ endif()                                                                         
 # || | DOC: WHY  - Halts downstream Track 0 probes cleanly via DAR if any header, Pass-2 fence, or floor count skews.   | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_T0_HDRS_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body` reverse walk.      | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Header Manifest Exit Positions (OMNI_T0_HDRS_T4_*) ]------------------------------ | || [C.2.1] EXITS   ||
-set(OMNI_T0_HDRS_T4_PROCEED "+1:PROCEED -> 81/81 active + 9/9 Pass-2 fenced & target clear")                          # | || [C.2.1] POS_1   ||
+set(OMNI_T0_HDRS_T4_PROCEED "+1:PROCEED -> 103/103 active + 0/0 Pass-2 fenced & target clear")                        # | || [C.2.1] POS_1   ||
 set(OMNI_T0_HDRS_T4_AWAIT "0:AWAIT -> deferred Pass-2 headers remain unmounted cleanly")                              # | || [C.2.1] POS_2   ||
 set(OMNI_T0_HDRS_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches missing or leaked hdr")                   # | || [C.2.1] POS_3   ||
 set(OMNI_T0_HDRS_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                       # | || [C.2.1] POS_4   ||

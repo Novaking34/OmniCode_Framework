@@ -1,0 +1,230 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 4C Landmarks Error Codes [Option A]                 || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7..M.9] Triadic V2 Seal, Dual-Audience Purpose & @metadata_contract handoff lock.                             | || [M.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/error_codes/landmarks.tablet                | || [M.1] FILE      ||
+|| | @id             omnicode.track0.data.abi.error_codes.landmarks.tablet                                              | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi.error_codes                                                                        | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Floor 4C Landmarks Rank-0 File-Derived Error Codes Stone Twin                    | || [M.2] LAYER     ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | 8 .h Rooms -> 48 Codes                             | || [M.2] ONTOLOGY  ||
+|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | @created        2026-12-21                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-12-21                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: FLOOR 4C ERROR ABI ROLE, CHASSIS, SEAMS & FILE-DERIVED INVARIANTS                                        | || [ROOM 1.2] INVAR||
+|| | @system         OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                             | || [M.4] SYSTEM    ||
+|| | @role           Stone Twin for Floor 4C Landmarks (8 per-.h rooms -> 48 atomic codes 0x0441..0x0470)               | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of landmarks.toml)                       | || [M.4] MATURITY  ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
+|| | @scale          8 per-.h rooms (0 staged) -> 48 file-derived codes (0 on 0xF6 PROCEED)                             | || [M.5] SCALE     ||
+|| | @seams          pairs: ./landmarks.toml | trunks: ../sentinels/sentinels.tablet | reg: err_codes                   | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, L(10)=121, X=72).                              | || [M.6] INVAR 1   ||
+|| |                 2. Strict 1:1 per-.h ROOM 3.1..3.8 + exact T4 weight bijection (c_branch_exact).                   | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Proverbs 23:10                                                                                    : || [Z:-1] KJV (0)  ||
+||   :   "Remove not the old landmark; and enter not into the fields of the fatherless:"                                : || [Z:-1] ANCHOR   ||
+||   : @scripture_web Deuteronomy 27:18                                                                                 : || [Z:-1] WEB (+1) ||
+||   :   "Cursed be he who makes the blind to wander out of the way. All the people shall say, Amen."                   : || [Z:-1] LIGHT    ||
+||   : @principle     Stone Landmarks alarms guard all 8 Floor 4C headers with 0x0441..0x0470 T4 weight bijection       : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:b4aba099ba220a5b583d63d1:193cee7b3c2f9966e4b56a36f739bf6aa03e55964508df99         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - --+ || [Z:-1] M.8 BRIEF||
+||   : For Everyday Builders: Exact file-derived alarms for all 8 Floor 4C landmarks headers (types through hub).       : || [Z:-1] HUMAN    ||
+||   : For Systems Architects: Rank-0 Floor 4C shard with 8 per-header sections paired 1:1 with stone twin.             : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 4C Landmarks Error Shard Bounds                 || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Bounds | O.4 Counts | O.5..O.6 Gate                    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & FLOOR 4C ERROR SHARD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (data/abi/error_codes) & W^X Passivity Lock paired 1:1 with landmarks.toml   | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 Floor 4C error band (0x0441..0x0470, 8 rooms, 48 codes, 0 on +1) & per-header counts.        | || [O.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | id : omnicode.track0.data.abi.error_codes.landmarks | name : bedrock_landmarks_error_codes_abi                     | || [O.1] SCHEMA    ||
+|| | layer : data/abi/error_codes | version : 0.1.3-dev | rank : 0 | toml_pair : landmarks.toml | rev : Rev 5           | || [O.1] LAYER/VER ||
+|| | status : active_standard | passivity : pure_data_wx_safe | reg : include/error_codes.toml                          | || [O.1] MODE      ||
+|| | python_allowed : false | allow_global_egress : false | derivation : c_branch_exact | t4_bijection : true           | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: FLOOR 4C SHARD BOUNDS & O.4: PER-HEADER DERIVED COUNTS | Z=0 BOUNDS ]-------------------------------------+ || [O.3/O.4] Z=0   ||
+|| | ROOM 2.2: FLOOR 4C LANDMARKS ERROR SHARD BOUNDS & PER-HEADER FILE-DERIVED COUNTS                                   | || [O.3] HEADER    ||
+|| | floor : Floor 4C Landmarks | rev : 5 | band : 0x0441..0x0470 | rooms : 8 | staged : 0 | codes : 48 | prd : 0       | || [O.3] COUNTS    ||
+|| | trunks : [0xF3, 0xF4, 0xF5, 0xF9, 0xFB, 0xFF]                                                                      | || [O.4] TRUNKS    ||
+|| | counts : types=6, addresses=6, firmware=6, topology=6, modules=6, flight_recorder=6, handoff=6, landmarks=6        | || [O.4] COUNTS    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
+||   : For Everyday Builders: Exact file-derived alarms for all 8 Floor 4C landmarks headers (types through hub).       : || [O.5] HUMAN     ||
+||   : For Systems Architects: Rank-0 Floor 4C shard with 8 per-header sections paired 1:1 with stone twin.             : || [O.5] ENGINE    ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|derivation=c_branch_exact|read_only=true : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 4C 8 Rooms (48 Atomic Codes)                            || [Z:+1] BODY     ||
+|| Level 2 Rooms: [B.0] Org | [B.1..B.8] ROOM 3.1..ROOM 3.8 (1 Per .h File) | [B.9] WHY & Contract                        || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & FLOOR 4C PER-HEADER ROOM MAP (ROOM 3.1..3.8) | Z=0 MAP ]-----------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 4C LANDMARKS PER-HEADER ERROR ROOM INDEX (0x0441..0x0470 | 8 ROOMS -> 48 CODES)                    | || [B.0] MAP       ||
+|| | - [B.1] [Square] ROOM 3.1 : bedrock/landmarks/types.h           (6 codes | 0x0441..0x0446)                         | || [B.0] R3.1      ||
+|| | - [B.2] [Square] ROOM 3.2 : bedrock/landmarks/addresses.h       (6 codes | 0x0447..0x044C)                         | || [B.0] R3.2      ||
+|| | - [B.3] [Square] ROOM 3.3 : bedrock/landmarks/firmware.h        (6 codes | 0x044D..0x0452)                         | || [B.0] R3.3      ||
+|| | - [B.4] [Square] ROOM 3.4 : bedrock/landmarks/topology.h        (6 codes | 0x0453..0x0458)                         | || [B.0] R3.4      ||
+|| | - [B.5] [Square] ROOM 3.5 : bedrock/landmarks/modules.h         (6 codes | 0x0459..0x045E)                         | || [B.0] R3.5      ||
+|| | - [B.6] [Square] ROOM 3.6 : bedrock/landmarks/flight_recorder.h (6 codes | 0x045F..0x0464)                         | || [B.0] R3.6      ||
+|| | - [B.7] [Square] ROOM 3.7 : bedrock/landmarks/handoff.h         (6 codes | 0x0465..0x046A)                         | || [B.0] R3.7      ||
+|| | - [B.8] [Square] ROOM 3.8 : bedrock/landmarks/landmarks.h       (6 codes | 0x046B..0x0470)                         | || [B.0] R3.8      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: [Square] bedrock/landmarks/types.h (6 CODES | 0x0441..0x0446) | Z=0 CHAMBER ]-----------------------------+ || [B.1] HEADER    ||
+|| | ROOM 3.1: bedrock/landmarks/types.h ATOMIC ERROR CODES (0x0441..0x0446)                                            | || [ROOM 3.1]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x0441 | 0xFF | -2  | TRIP | no  | T0.F4C.TYPES.VOID_REV                          | bedrock/landmarks/types.h      | || [EC 0441]       ||
+|| | 0x0442 | 0xF3 | -2  | TRIP | no  | T0.F4C.TYPES.WX_OR_LOCK_BREACH                 | bedrock/landmarks/types.h      | || [EC 0442]       ||
+|| | 0x0443 | 0xF9 | -1  | THRW | yes | T0.F4C.TYPES.ADDR_OR_CANON_BOUNDS              | bedrock/landmarks/types.h      | || [EC 0443]       ||
+|| | 0x0444 | 0xFB | -1  | THRW | yes | T0.F4C.TYPES.SPEC_TABLE_PARITY                 | bedrock/landmarks/types.h      | || [EC 0444]       ||
+|| | 0x0445 | 0xF4 | -1  | THRW | yes | T0.F4C.TYPES.CFG_CORRIDOR                      | bedrock/landmarks/types.h      | || [EC 0445]       ||
+|| | 0x0446 | 0xF5 |  0  | CTCH | yes | T0.F4C.TYPES.AWAIT_HOLD                        | bedrock/landmarks/types.h      | || [EC 0446]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: [Square] bedrock/landmarks/addresses.h (6 CODES | 0x0447..0x044C) | Z=0 CHAMBER ]-------------------------+ || [B.2] HEADER    ||
+|| | ROOM 3.2: bedrock/landmarks/addresses.h ATOMIC ERROR CODES (0x0447..0x044C)                                        | || [ROOM 3.2]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x0447 | 0xFF | -2  | TRIP | no  | T0.F4C.ADDRESSES.VOID_REV                      | bedrock/landmarks/addresses.h  | || [EC 0447]       ||
+|| | 0x0448 | 0xF3 | -2  | TRIP | no  | T0.F4C.ADDRESSES.WX_OR_ZERO_PAGE_BREACH        | bedrock/landmarks/addresses.h  | || [EC 0448]       ||
+|| | 0x0449 | 0xF9 | -1  | THRW | yes | T0.F4C.ADDRESSES.SPAN_OVERLAP_OR_ALIGN         | bedrock/landmarks/addresses.h  | || [EC 0449]       ||
+|| | 0x044A | 0xFB | -1  | THRW | yes | T0.F4C.ADDRESSES.MEM_MAP_OR_SECTION_SKEW       | bedrock/landmarks/addresses.h  | || [EC 044A]       ||
+|| | 0x044B | 0xF4 | -1  | THRW | yes | T0.F4C.ADDRESSES.CFG_CORRIDOR                  | bedrock/landmarks/addresses.h  | || [EC 044B]       ||
+|| | 0x044C | 0xF5 |  0  | CTCH | yes | T0.F4C.ADDRESSES.AWAIT_HOLD                    | bedrock/landmarks/addresses.h  | || [EC 044C]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: [Square] bedrock/landmarks/firmware.h (6 CODES | 0x044D..0x0452) | Z=0 CHAMBER ]--------------------------+ || [B.3] HEADER    ||
+|| | ROOM 3.3: bedrock/landmarks/firmware.h ATOMIC ERROR CODES (0x044D..0x0452)                                         | || [ROOM 3.3]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x044D | 0xFF | -2  | TRIP | no  | T0.F4C.FIRMWARE.VOID_REV                       | bedrock/landmarks/firmware.h   | || [EC 044D]       ||
+|| | 0x044E | 0xF3 | -2  | TRIP | no  | T0.F4C.FIRMWARE.LOCK_OR_FB_WX_BREACH           | bedrock/landmarks/firmware.h   | || [EC 044E]       ||
+|| | 0x044F | 0xF9 | -1  | THRW | yes | T0.F4C.FIRMWARE.APERTURE_OR_FB_BOUNDS          | bedrock/landmarks/firmware.h   | || [EC 044F]       ||
+|| | 0x0450 | 0xFB | -1  | THRW | yes | T0.F4C.FIRMWARE.ROOT_SIG_OR_CHECKSUM           | bedrock/landmarks/firmware.h   | || [EC 0450]       ||
+|| | 0x0451 | 0xF4 | -1  | THRW | yes | T0.F4C.FIRMWARE.CFG_CORRIDOR                   | bedrock/landmarks/firmware.h   | || [EC 0451]       ||
+|| | 0x0452 | 0xF5 |  0  | CTCH | yes | T0.F4C.FIRMWARE.AWAIT_HOLD                     | bedrock/landmarks/firmware.h   | || [EC 0452]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.4: [Square] bedrock/landmarks/topology.h (6 CODES | 0x0453..0x0458) | Z=0 CHAMBER ]--------------------------+ || [B.4] HEADER    ||
+|| | ROOM 3.4: bedrock/landmarks/topology.h ATOMIC ERROR CODES (0x0453..0x0458)                                         | || [ROOM 3.4]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x0453 | 0xFF | -2  | TRIP | no  | T0.F4C.TOPOLOGY.VOID_REV                       | bedrock/landmarks/topology.h   | || [EC 0453]       ||
+|| | 0x0454 | 0xF3 | -2  | TRIP | no  | T0.F4C.TOPOLOGY.LOCK_OR_TRAMPOLINE_CLASH       | bedrock/landmarks/topology.h   | || [EC 0454]       ||
+|| | 0x0455 | 0xF9 | -1  | THRW | yes | T0.F4C.TOPOLOGY.CPU_OR_NUMA_BOUNDS             | bedrock/landmarks/topology.h   | || [EC 0455]       ||
+|| | 0x0456 | 0xFB | -1  | THRW | yes | T0.F4C.TOPOLOGY.NUMA_MATRIX_OR_IRQ_SKEW        | bedrock/landmarks/topology.h   | || [EC 0456]       ||
+|| | 0x0457 | 0xF4 | -1  | THRW | yes | T0.F4C.TOPOLOGY.CFG_CORRIDOR                   | bedrock/landmarks/topology.h   | || [EC 0457]       ||
+|| | 0x0458 | 0xF5 |  0  | CTCH | yes | T0.F4C.TOPOLOGY.WARM_OR_AWAIT_HOLD             | bedrock/landmarks/topology.h   | || [EC 0458]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.5: [Square] bedrock/landmarks/modules.h (6 CODES | 0x0459..0x045E) | Z=0 CHAMBER ]---------------------------+ || [B.5] HEADER    ||
+|| | ROOM 3.5: bedrock/landmarks/modules.h ATOMIC ERROR CODES (0x0459..0x045E)                                          | || [ROOM 3.5]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x0459 | 0xFF | -2  | TRIP | no  | T0.F4C.MODULES.VOID_REV                        | bedrock/landmarks/modules.h    | || [EC 0459]       ||
+|| | 0x045A | 0xF3 | -2  | TRIP | no  | T0.F4C.MODULES.MODULE_WX_WRITE_EXEC_BREACH     | bedrock/landmarks/modules.h    | || [EC 045A]       ||
+|| | 0x045B | 0xF9 | -1  | THRW | yes | T0.F4C.MODULES.CATALOG_OVERLAP_OR_CAP          | bedrock/landmarks/modules.h    | || [EC 045B]       ||
+|| | 0x045C | 0xFB | -1  | THRW | yes | T0.F4C.MODULES.VX02_OR_FNV_DIGEST_DRIFT        | bedrock/landmarks/modules.h    | || [EC 045C]       ||
+|| | 0x045D | 0xF4 | -1  | THRW | yes | T0.F4C.MODULES.CFG_CORRIDOR                    | bedrock/landmarks/modules.h    | || [EC 045D]       ||
+|| | 0x045E | 0xF5 |  0  | CTCH | yes | T0.F4C.MODULES.AWAIT_HOLD                      | bedrock/landmarks/modules.h    | || [EC 045E]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.6: [Square] bedrock/landmarks/flight_recorder.h (6 CODES | 0x045F..0x0464) | Z=0 CHAMBER ]-------------------+ || [B.6] HEADER    ||
+|| | ROOM 3.6: bedrock/landmarks/flight_recorder.h ATOMIC ERROR CODES (0x045F..0x0464)                                  | || [ROOM 3.6]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                   | MODULE                              | || [HDR]           ||
+|| +--------+------+-----+------+-----+-------------------------------------------+-------------------------------------+ || [DIV]           ||
+|| | 0x045F | 0xFF | -2  | TRIP | no  | T0.F4C.RECORDER.VOID_REV                  | bedrock/landmarks/flight_recorder.h | || [EC 045F]       ||
+|| | 0x0460 | 0xF3 | -2  | TRIP | no  | T0.F4C.RECORDER.LOCK_OR_FROZEN_HALT_LATCH | bedrock/landmarks/flight_recorder.h | || [EC 0460]       ||
+|| | 0x0461 | 0xF9 | -1  | THRW | yes | T0.F4C.RECORDER.RING_CAP_OR_SECTOR_BOUNDS | bedrock/landmarks/flight_recorder.h | || [EC 0461]       ||
+|| | 0x0462 | 0xFB | -1  | THRW | yes | T0.F4C.RECORDER.SLOT_FNV_OR_CTRL_MAGIC    | bedrock/landmarks/flight_recorder.h | || [EC 0462]       ||
+|| | 0x0463 | 0xF4 | -1  | THRW | yes | T0.F4C.RECORDER.CFG_CORRIDOR              | bedrock/landmarks/flight_recorder.h | || [EC 0463]       ||
+|| | 0x0464 | 0xF5 |  0  | CTCH | yes | T0.F4C.RECORDER.EMPTY_OR_COLD_AWAIT       | bedrock/landmarks/flight_recorder.h | || [EC 0464]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.7: [Square] bedrock/landmarks/handoff.h (6 CODES | 0x0465..0x046A) | Z=0 CHAMBER ]---------------------------+ || [B.7] HEADER    ||
+|| | ROOM 3.7: bedrock/landmarks/handoff.h ATOMIC ERROR CODES (0x0465..0x046A)                                          | || [ROOM 3.7]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x0465 | 0xFF | -2  | TRIP | no  | T0.F4C.HANDOFF.VOID_REV                        | bedrock/landmarks/handoff.h    | || [EC 0465]       ||
+|| | 0x0466 | 0xF3 | -2  | TRIP | no  | T0.F4C.HANDOFF.CAP_HI16_OR_LOCK_BREACH         | bedrock/landmarks/handoff.h    | || [EC 0466]       ||
+|| | 0x0467 | 0xF9 | -1  | THRW | yes | T0.F4C.HANDOFF.CSR_PRIV_OR_CAPSULE_BOUNDS      | bedrock/landmarks/handoff.h    | || [EC 0467]       ||
+|| | 0x0468 | 0xFB | -1  | THRW | yes | T0.F4C.HANDOFF.BATON_MAGIC_OR_FNV_SEAL         | bedrock/landmarks/handoff.h    | || [EC 0468]       ||
+|| | 0x0469 | 0xF4 | -1  | THRW | yes | T0.F4C.HANDOFF.CFG_CORRIDOR                    | bedrock/landmarks/handoff.h    | || [EC 0469]       ||
+|| | 0x046A | 0xF5 |  0  | CTCH | yes | T0.F4C.HANDOFF.SCRUBBED_OR_AWAIT_HOLD          | bedrock/landmarks/handoff.h    | || [EC 046A]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.8: [Square] bedrock/landmarks/landmarks.h (6 CODES | 0x046B..0x0470) | Z=0 CHAMBER ]-------------------------+ || [B.8] HEADER    ||
+|| | ROOM 3.8: bedrock/landmarks/landmarks.h ATOMIC ERROR CODES (0x046B..0x0470)                                        | || [ROOM 3.8]      ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                        | MODULE                         | || [HDR]           ||
+|| +--------+------+-----+------+-----+------------------------------------------------+--------------------------------+ || [DIV]           ||
+|| | 0x046B | 0xFF | -2  | TRIP | no  | T0.F4C.LANDMARKS.VOID_REV                      | bedrock/landmarks/landmarks.h  | || [EC 046B]       ||
+|| | 0x046C | 0xF3 | -2  | TRIP | no  | T0.F4C.LANDMARKS.UPSTREAM_OR_FRONTIER          | bedrock/landmarks/landmarks.h  | || [EC 046C]       ||
+|| | 0x046D | 0xF9 | -1  | THRW | yes | T0.F4C.LANDMARKS.INCOHERENT_STAGE_MASK         | bedrock/landmarks/landmarks.h  | || [EC 046D]       ||
+|| | 0x046E | 0xFB | -1  | THRW | yes | T0.F4C.LANDMARKS.SPEC_TABLE_PARITY             | bedrock/landmarks/landmarks.h  | || [EC 046E]       ||
+|| | 0x046F | 0xF4 | -1  | THRW | yes | T0.F4C.LANDMARKS.CFG_CORRIDOR                  | bedrock/landmarks/landmarks.h  | || [EC 046F]       ||
+|| | 0x0470 | 0xF5 |  0  | CTCH | yes | T0.F4C.LANDMARKS.PARTIAL_AWAIT                 | bedrock/landmarks/landmarks.h  | || [EC 0470]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.9: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Exact file-derived alarms for all 8 Floor 4C landmarks headers (types through hub).       : || [B.END] HUMAN   ||
+||   : For Systems Architects: Rank-0 Floor 4C shard with 8 per-header sections paired 1:1 with stone twin.             : || [B.END] ENGINE  ||
+||   : @body_contract archetype=data_contract | rooms=8 | modules=8 | codes=48 | no_leak=true                           : || [BODY CONTRACT] ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation                        || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | ROOM 4.1: S.1..S.4 FLOOR 4C ERROR SHARD VERIFICATION & VALIDATION BENCH                                            | || [A.0] HEADER    ||
+|| | WHY Everyday: Confirms all 48 Floor 4C alarms agree across landmarks.toml and stone.                               | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verify (8 .h rooms, 48 codes, 0x0441..0x0470, T4) + Validate (landmarks.toml <-> stone)               | || [A.0] SYS WHY   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1) : rooms=8 | staged=0 | codes=48 | band=0x0441..0x0470 | trunks=6 | prd=0                   | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | t4_weight_bijection=true         | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.8 | rank=0          | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | register_indexed=true | T4 Catch/Throw/Trip=active       | || [S.4] PARITY    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/error_codes/landmarks.tablet | seal --verify | track --no-tools          | || [A.2] COMMANDS  ||
+|| | proceed : +1:PROCEED -> 48 codes ok | await : 0:AWAIT -> 0 staged | rollback : -1 | halt : NULL                    | || [A.2] TRIPWIRES ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
+||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix | t4_tripwires=true             : || [AUDIT CONTRACT]||
+||   : @audit_contract+ non_destructive=true | no_leak=true | per_header_rooms=true                                     : || [AUDIT+ CTR]    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton                      || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] Echo        || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
+|| | C.1: proceed : +1:PROCEED -> 8 Floor 4C rooms (48 codes) exact | await : 0:AWAIT -> 0 staged                       | || [POS +1/0]      ||
+|| | C.1: rollback : -1:ROLLBACK -> subcode, room, or T4 weight skew | halt : NULL:HALT -> bad seal or W^X breach       | || [POS -1/NULL]   ||
+|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : landmarks.toml | status : TRACK_0_DATA_ERROR_LANDMARKS_SEALED  | || [C.1] STATE     ||
+|| | C.1: Baton    | downstream_consumers : [track_0:landmarks, track_0:error_register, track_0:playtest, track_7]      | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
+||   : For Everyday Builders: Shipping sign-off confirming all 48 Floor 4C file-derived error codes match TOML 1:1.     : || [C.2] HUMAN WHY ||
+||   : For Systems Programmers: Releases verified Floor 4C stone shard across 4 consumers and 4 T4 switches.            : || [C.2] SYS WHY   ||
+||   : @closing_contract archetype=data_contract_closing | baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
+||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key 2 Chronicles 30:25 (open:WEB) [C48.190[+0--0]]                                              : || [Z:-1] 3RD KEY  ||
+||   :   "All the assembly of Judah, with the priests and the Levites, and all the assembly who came out of Israel,     : || [Z:-1] VERSE    ||
+||   :    and the foreigners who came out of the land of Israel, and who lived in Judah, rejoiced."                     : || [Z:-1] VERSE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

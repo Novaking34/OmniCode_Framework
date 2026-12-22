@@ -167,6 +167,14 @@
 #define OMNI_PRELUDE_POD_CFG_BYTES OMNI_U_CONST(8)                                                                   // | || [PIN] CFG=8B    ||
 /** @brief Exact ABI byte size of stack-only omnicode_prelude_flight_card_t POD (20B, 0 pad). */                     // | || [O.3.1] DOC_FC2 ||
 #define OMNI_PRELUDE_POD_FC_BYTES OMNI_U_CONST(20)                                                                   // | || [PIN] FC=20B    ||
+/** @brief Stage-0 Floor 0 limb bit in bedrock.h 16-bit mask (0x0000 = unconditional root). */                       // | || [O.3.1] DOC_LMB ||
+#define OMNI_PRELUDE_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0000)                                                           // | || [PIN] LIMB_0000 ||
+/** @brief Stage-0 Floor 0 prerequisite limb mask in bedrock.h 16-bit DAG (0x0000 = none). */                        // | || [O.3.1] DOC_REQ ||
+#define OMNI_PRELUDE_REQ_LIMB_MASK OMNI_U_CONST(0x0000)                                                              // | || [PIN] REQ_0000  ||
+/** @brief Exact ABI byte size of Floor 5 hydration POD omnicode_prelude_spec_table_t (128B). */                     // | || [O.3.1] DOC_SPB ||
+#define OMNI_PRELUDE_SPEC_TABLE_BYTES OMNI_U_CONST(128)                                                            // ==| || [PIN] SPEC=128B ||
+/** @brief Little-endian 4-byte ASCII magic for prelude spec table ("PRE5" = 0x35455250). */                         // | || [O.3.1] DOC_SPM ||
+#define OMNI_PRELUDE_SPEC_MAGIC OMNI_U_CONST(0x35455250)                                                           // ==| || [PIN] MAG_PRE5  ||
 // || | ---[ O.3.2: Hoverable Hub Axiom Enumeration & Fault-Probe Constants (!__ASSEMBLER__) ]------------------------- | || [O.3.2] AX_ENUM ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Hoverable enum mirroring immutable Floor 0 Hub ABI pins (0 runtime footprint). */                         // | || [O.3.2] DOC_AXE ||
@@ -355,6 +363,50 @@ typedef struct omnicode_prelude_flight_card {                                   
   int8_t final_t4;        /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                      // | || [FC] FINAL_T4   ||
   uint8_t baton_mask;     /**< Cumulative Floor 0 baton (0xFF on commit_ok=1, else 0, byte 19). */                   // | || [FC] BATON_MSK  ||
 } omnicode_prelude_flight_card_t;                                                                                  // ==| || [FC] END_FC     ||
+/** @brief Stack-only 128B Floor 5 hydration POD pinning Floor 0 prelude.toml ABI constants. */                      // | || [O.4.3] DOC_SPT ||
+typedef struct omnicode_prelude_spec_table {                                                                         // | || [O.4.3] SPT_STR ||
+  uint64_t bytes_bulk_abs_max;   /**< Bulk memcpy/memmove absolute ceiling 1 GiB (bytes 0..7). */                    // | || [POD] SP_BMX    ||
+  uint64_t bytes_bulk_default;   /**< Bulk memcpy/memmove default ceiling 64 MiB (bytes 8..15). */                   // | || [POD] SP_BDF    ||
+  uint32_t spec_magic;           /**< Little-endian magic "PRE5" 0x35455250 (bytes 16..19). */                       // | || [POD] SP_MAG    ||
+  uint32_t bytes_span_abs_max;   /**< Bounded CT/freeze span ceiling 65536 B (bytes 20..23). */                      // | || [POD] SP_SPN    ||
+  uint16_t interface_rev;        /**< Interface rev pinned at Rev 5 (bytes 24..25). */                               // | || [POD] SP_REV    ||
+  uint16_t mask_space;           /**< Floor 0 8-bit mask power set 256 (bytes 26..27). */                            // | || [POD] SP_SPC    ||
+  uint16_t tryte_states;         /**< Tryte5 payload states 3^5 = 243 (bytes 28..29). */                             // | || [POD] SP_T5S    ||
+  uint16_t byte_states;          /**< Byte states 2^8 = 256 (bytes 30..31). */                                       // | || [POD] SP_B8S    ||
+  uint16_t bits_align_max;       /**< Max pow2 alignment ceiling 4096 B (bytes 32..33). */                           // | || [POD] SP_ALN    ||
+  uint16_t bits_endian_little;   /**< Little-endian tag 1234 (bytes 34..35). */                                      // | || [POD] SP_ELE    ||
+  uint16_t bits_endian_big;      /**< Big-endian tag 4321 (bytes 36..37). */                                         // | || [POD] SP_EBE    ||
+  uint16_t bedrock_limb_bit;     /**< Stage-0 bedrock limb bit 0x0000 (bytes 38..39). */                             // | || [POD] SP_LMB    ||
+  uint16_t bedrock_req_mask;     /**< Stage-0 bedrock prerequisite mask 0x0000 (bytes 40..41). */                    // | || [POD] SP_REQ    ||
+  uint16_t tryte_sentinel_floor; /**< Tryte5 sentinel floor 243 (bytes 42..43). */                                   // | || [POD] SP_SFL    ||
+  uint16_t tryte_sentinel_ceil;  /**< Tryte5 sentinel ceiling 255 (bytes 44..45). */                                 // | || [POD] SP_SCL    ||
+  uint16_t tryte_max_payload;    /**< Tryte5 max payload value 242 (bytes 46..47). */                                // | || [POD] SP_TPL    ||
+  uint8_t leaf_count;            /**< Floor 0 governed atomic leaves 8 (byte 48). */                                 // | || [POD] SP_LVS    ||
+  uint8_t coherent_dag_states;   /**< Coherent Floor 0 DAG subsets 15 (byte 49). */                                  // | || [POD] SP_COH    ||
+  uint8_t leaf_mask_all;         /**< Full Floor 0 active mask 0xFF (byte 50). */                                    // | || [POD] SP_ALL    ||
+  uint8_t diamond_tip_count;     /**< Twin-wing diamond tip count 2 (byte 51). */                                    // | || [POD] SP_TPC    ||
+  uint8_t diamond_tip_bytes;     /**< Wing tip 1 bytes.h mask 0x57 (byte 52). */                                     // | || [POD] SP_TBY    ||
+  uint8_t diamond_tip_lift;      /**< Wing tip 2 trit_lift.h mask 0xAF (byte 53). */                                 // | || [POD] SP_TLF    ||
+  uint8_t byte_bits;             /**< Bits per byte 8 (byte 54). */                                                  // | || [POD] SP_BB8    ||
+  uint8_t trit_bits;             /**< Dual-rail bits per trit 2 (byte 55). */                                        // | || [POD] SP_TB2    ||
+  uint8_t word_min_bits;         /**< Minimum word rung 16 bits (byte 56). */                                        // | || [POD] SP_W16    ||
+  uint8_t word_mid_bits;         /**< Mid word rung 32 bits (byte 57). */                                            // | || [POD] SP_W32    ||
+  uint8_t word_max_bits;         /**< Ideal/max word rung 64 bits (byte 58). */                                      // | || [POD] SP_W64    ||
+  uint8_t trit_min_lanes;        /**< Minimum trit lanes 8 (byte 59). */                                             // | || [POD] SP_T08    ||
+  uint8_t trit_mid_lanes;        /**< Mid trit lanes 16 (byte 60). */                                                // | || [POD] SP_T16    ||
+  uint8_t trit_max_lanes;        /**< Ideal/max trit lanes 32 (byte 61). */                                          // | || [POD] SP_T32    ||
+  uint8_t ptr_min_bytes;         /**< Min pointer width 2 B (byte 62). */                                            // | || [POD] SP_P02    ||
+  uint8_t ptr_ideal_bytes;       /**< Ideal pointer width 8 B (byte 63). */                                          // | || [POD] SP_P08    ||
+  uint8_t ptr_max_bytes;         /**< CHERI max pointer width 16 B (byte 64). */                                     // | || [POD] SP_P16    ||
+  uint8_t bytes_copy_abs_max;    /**< Fixed copy ceiling 255 B (byte 65). */                                         // | || [POD] SP_CPY    ||
+  uint8_t tryte_trits;           /**< Trits per Tryte5 5 (byte 66). */                                               // | || [POD] SP_TT5    ||
+  uint8_t tryte_spare_states;    /**< Tryte5 spare sentinel count 13 (byte 67). */                                   // | || [POD] SP_S13    ||
+  uint8_t pod_cfg_bytes;         /**< Hub cfg POD width 8 B (byte 68). */                                            // | || [POD] SP_CF8    ||
+  uint8_t pod_fc_bytes;          /**< Hub Flight Card width 20 B (byte 69). */                                       // | || [POD] SP_FC2    ||
+  uint8_t rail_states;           /**< Dual-rail states 4 (byte 70). */                                               // | || [POD] SP_RS4    ||
+  uint8_t t3_states;             /**< T3 bit-tag states 8 (byte 71). */                                              // | || [POD] SP_T38    ||
+  uint8_t reserved_tail[56];     /**< Zero-initialized ABI tail pad (bytes 72..127). */                              // | || [POD] SP_TL0    ||
+} omnicode_prelude_spec_table_t;                                                                                   // ==| || [POD] END_SPT   ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_PRELUDE_DEFAULT_CFG. */                                // | || [O.4.3] DOC_DRV ||
 #define OMNI_PRE_DFLT_REV OMNI_PRELUDE_AXIOM_REV                                                                     // | || [O.4.3] D_REV   ||
 /** @brief Short internal alias for O.4 target mask inside OMNI_PRELUDE_DEFAULT_CFG. */                              // | || [O.4.3] DOC_DMK ||
@@ -1025,8 +1077,10 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CFG_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] FC_OPN  ||
     (sizeof(omnicode_prelude_flight_card_t) == OMNI_PRELUDE_POD_FC_BYTES)                                            // | || [A.1.1] FC_A    ||
-        && (OMNI_ALIGNOF(omnicode_prelude_flight_card_t) == OMNI_U_CONST(4)),                                        // | || [A.1.1] FC_B    ||
-    prelude_hub_fc_pod_pin, "omnicode_prelude_flight_card_t must remain 20B size with 4B alignment"                  // | || [A.1.1] FC_MSG  ||
+        && (OMNI_ALIGNOF(omnicode_prelude_flight_card_t) == OMNI_U_CONST(4))                                         // | || [A.1.1] FC_B    ||
+        && (sizeof(omnicode_prelude_spec_table_t) == OMNI_PRELUDE_SPEC_TABLE_BYTES)                                  // | || [A.1.1] FC_C    ||
+        && (OMNI_ALIGNOF(omnicode_prelude_spec_table_t) == OMNI_U_CONST(8)),                                         // | || [A.1.1] FC_D    ||
+    prelude_hub_fc_pod_pin, "FlightCard 20B/4B and PRE5 SpecTable 128B/8B ABI must hold"                             // | || [A.1.1] FC_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_PRELUDE_HALT == -2) && (OMNI_PRELUDE_ROLLBACK == -1)                                                       // | || [A.1.1] SI_NEG  ||
@@ -1329,6 +1383,72 @@ omni_prelude_protocol_status(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT { 
   omnicode_prelude_source_t src = OMNI_PRELUDE_SRC_FALLBACK;                                                         // | || [A.2.2] PRO_SR  ||
   return omni_prelude_resolve_cfg(cfg, &res, &src);                                                                // ==| || [A.2.2] PRO_RET ||
 }                                                                                                                    // | || [A.2.2] END_PRO ||
+/** @brief Populate 128B PRE5 hydration POD with canonical Floor 0 prelude.toml fallback values. */                  // | || [A.2.2] DOC_TFB ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_TFB ||
+omni_prelude_table_fallback(omnicode_prelude_spec_table_t *out_tbl) OMNI_NOEXCEPT {                                  // | || [A.2.2] FN_TFB  ||
+  if (out_tbl == OMNI_NULL) { return OMNI_PRELUDE_ROLLBACK; }                                                        // | || [A.2.2] TFB_NL  ||
+  omni_zero_bytes(out_tbl, sizeof(*out_tbl));                                                                        // | || [A.2.2] TFB_ZR  ||
+  out_tbl->bytes_bulk_abs_max = (uint64_t)OMNI_BYTES_BULK_ABS_MAX;                                                   // | || [A.2.2] TFB_BM  ||
+  out_tbl->bytes_bulk_default = (uint64_t)OMNI_U_CONST(67108864);                                                    // | || [A.2.2] TFB_BD  ||
+  out_tbl->spec_magic = (uint32_t)OMNI_PRELUDE_SPEC_MAGIC;                                                           // | || [A.2.2] TFB_MG  ||
+  out_tbl->bytes_span_abs_max = (uint32_t)OMNI_BYTES_SPAN_ABS_MAX;                                                   // | || [A.2.2] TFB_SP  ||
+  out_tbl->interface_rev = (uint16_t)OMNI_PRELUDE_AXIOM_REV;                                                         // | || [A.2.2] TFB_RV  ||
+  out_tbl->mask_space = (uint16_t)OMNI_PRELUDE_MASK_SPACE;                                                           // | || [A.2.2] TFB_MS  ||
+  out_tbl->tryte_states = (uint16_t)OMNI_U_CONST(243);                                                               // | || [A.2.2] TFB_T5  ||
+  out_tbl->byte_states = (uint16_t)OMNI_U_CONST(256);                                                                // | || [A.2.2] TFB_B8  ||
+  out_tbl->bits_align_max = (uint16_t)OMNI_BITS_ALIGN_ABS_MAX;                                                       // | || [A.2.2] TFB_AL  ||
+  out_tbl->bits_endian_little = (uint16_t)OMNI_U_CONST(1234);                                                        // | || [A.2.2] TFB_LE  ||
+  out_tbl->bits_endian_big = (uint16_t)OMNI_U_CONST(4321);                                                           // | || [A.2.2] TFB_BE  ||
+  out_tbl->bedrock_limb_bit = (uint16_t)OMNI_PRELUDE_BEDROCK_LIMB_BIT;                                               // | || [A.2.2] TFB_LB  ||
+  out_tbl->bedrock_req_mask = (uint16_t)OMNI_PRELUDE_REQ_LIMB_MASK;                                                  // | || [A.2.2] TFB_RQ  ||
+  out_tbl->tryte_sentinel_floor = (uint16_t)OMNI_U_CONST(243);                                                       // | || [A.2.2] TFB_SF  ||
+  out_tbl->tryte_sentinel_ceil = (uint16_t)OMNI_U_CONST(255);                                                        // | || [A.2.2] TFB_SC  ||
+  out_tbl->tryte_max_payload = (uint16_t)OMNI_U_CONST(242);                                                          // | || [A.2.2] TFB_PL  ||
+  out_tbl->leaf_count = (uint8_t)OMNI_PRELUDE_LEAF_COUNT;                                                            // | || [A.2.2] TFB_LV  ||
+  out_tbl->coherent_dag_states = (uint8_t)OMNI_PRELUDE_COHERENT_STATES;                                              // | || [A.2.2] TFB_CH  ||
+  out_tbl->leaf_mask_all = (uint8_t)OMNI_PRELUDE_MASK_ALL;                                                           // | || [A.2.2] TFB_MA  ||
+  out_tbl->diamond_tip_count = (uint8_t)OMNI_U_CONST(2);                                                             // | || [A.2.2] TFB_TC  ||
+  out_tbl->diamond_tip_bytes = (uint8_t)OMNI_PRELUDE_TIP_BYTES_MASK;                                                 // | || [A.2.2] TFB_TB  ||
+  out_tbl->diamond_tip_lift = (uint8_t)OMNI_PRELUDE_TIP_LIFT_MASK;                                                   // | || [A.2.2] TFB_TL  ||
+  out_tbl->byte_bits = (uint8_t)OMNI_U_CONST(8);                                                                     // | || [A.2.2] TFB_BB  ||
+  out_tbl->trit_bits = (uint8_t)OMNI_U_CONST(2);                                                                     // | || [A.2.2] TFB_TR  ||
+  out_tbl->word_min_bits = (uint8_t)OMNI_WIDTH_WORD_ABS_MIN;                                                         // | || [A.2.2] TFB_W1  ||
+  out_tbl->word_mid_bits = (uint8_t)OMNI_WIDTH_WORD_MID_BITS;                                                        // | || [A.2.2] TFB_W3  ||
+  out_tbl->word_max_bits = (uint8_t)OMNI_WIDTH_WORD_ABS_MAX;                                                         // | || [A.2.2] TFB_W6  ||
+  out_tbl->trit_min_lanes = (uint8_t)OMNI_U_CONST(8);                                                                // | || [A.2.2] TFB_L8  ||
+  out_tbl->trit_mid_lanes = (uint8_t)OMNI_U_CONST(16);                                                               // | || [A.2.2] TFB_L1  ||
+  out_tbl->trit_max_lanes = (uint8_t)OMNI_U_CONST(32);                                                               // | || [A.2.2] TFB_L3  ||
+  out_tbl->ptr_min_bytes = (uint8_t)OMNI_WIDTH_PTR_ABS_MIN;                                                          // | || [A.2.2] TFB_P2  ||
+  out_tbl->ptr_ideal_bytes = (uint8_t)OMNI_U_CONST(8);                                                               // | || [A.2.2] TFB_P8  ||
+  out_tbl->ptr_max_bytes = (uint8_t)OMNI_WIDTH_PTR_ABS_MAX;                                                          // | || [A.2.2] TFB_PX  ||
+  out_tbl->bytes_copy_abs_max = (uint8_t)OMNI_BYTES_COPY_ABS_MAX;                                                    // | || [A.2.2] TFB_CP  ||
+  out_tbl->tryte_trits = (uint8_t)OMNI_U_CONST(5);                                                                   // | || [A.2.2] TFB_TT  ||
+  out_tbl->tryte_spare_states = (uint8_t)OMNI_U_CONST(13);                                                           // | || [A.2.2] TFB_S3  ||
+  out_tbl->pod_cfg_bytes = (uint8_t)OMNI_PRELUDE_POD_CFG_BYTES;                                                      // | || [A.2.2] TFB_C8  ||
+  out_tbl->pod_fc_bytes = (uint8_t)OMNI_PRELUDE_POD_FC_BYTES;                                                        // | || [A.2.2] TFB_F2  ||
+  out_tbl->rail_states = (uint8_t)OMNI_U_CONST(4);                                                                   // | || [A.2.2] TFB_R4  ||
+  out_tbl->t3_states = (uint8_t)OMNI_U_CONST(8);                                                                     // | || [A.2.2] TFB_T8  ||
+  return OMNI_PRELUDE_PROCEED;                                                                                     // ==| || [A.2.2] TFB_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TFB ||
+/** @brief Validate a 128B PRE5 prelude spec table against Floor 0 compiled axioms. */                               // | || [A.2.2] DOC_TVL ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_TVL ||
+omni_prelude_table_validate(const omnicode_prelude_spec_table_t *tbl) OMNI_NOEXCEPT {                                // | || [A.2.2] FN_TVL  ||
+  omnicode_prelude_spec_table_t ref;                                                                                 // | || [A.2.2] TVL_RF  ||
+  if (tbl == OMNI_NULL) { return OMNI_PRELUDE_ROLLBACK; }                                                            // | || [A.2.2] TVL_NL  ||
+  if ((tbl->spec_magic == 0U) || (tbl->spec_magic == OMNI_PRELUDE_VOID_REV32)                                        // | || [A.2.2] TVL_P1  ||
+      || (tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_PRELUDE_VOID_U16)) {                              // | || [A.2.2] TVL_P2  ||
+    return OMNI_PRELUDE_HALT;                                                                                        // | || [A.2.2] TVL_HL  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EP  ||
+  if (omni_prelude_table_fallback(&ref) != OMNI_PRELUDE_PROCEED) { return OMNI_PRELUDE_HALT; }                       // | || [A.2.2] TVL_FB  ||
+  if (!omni_bytes_is_all_zero(tbl->reserved_tail, sizeof(tbl->reserved_tail))) {                                     // | || [A.2.2] TVL_TL  ||
+    return OMNI_PRELUDE_ROLLBACK;                                                                                    // | || [A.2.2] TVL_TR  ||
+  }                                                                                                                  // | || [A.2.2] TVL_ET  ||
+  if (!omni_ct_bytes_eq((const uint8_t *)(const void *)tbl,                                                          // | || [A.2.2] TVL_E1  ||
+          (const uint8_t *)(const void *)&ref, sizeof(ref))) {                                                       // | || [A.2.2] TVL_E2  ||
+    return OMNI_PRELUDE_ROLLBACK;                                                                                    // | || [A.2.2] TVL_ER  ||
+  }                                                                                                                  // | || [A.2.2] TVL_EE  ||
+  return OMNI_PRELUDE_PROCEED;                                                                                     // ==| || [A.2.2] TVL_OK  ||
+}                                                                                                                    // | || [A.2.2] END_TVL ||
 /** @brief Sweep all 256 masks (15 coherent) & prove fault-inversion + zero-mutation invariants. */                  // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_S2  ||
 omni_prelude_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                               // | || [A.2.2] FN_S2   ||
@@ -1415,6 +1535,14 @@ omni_prelude_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                          
       && (omni_prelude_resolve_cfg(&full_cfg, &tmp_cfg, &tmp_src) == OMNI_PRELUDE_PROCEED)                           // | || [A.2.2] NOM_6   ||
       && (tmp_cfg.target_mask == (uint16_t)OMNI_PRELUDE_MASK_ALL)                                                    // | || [A.2.2] NOM_7A  ||
       && (tmp_src == OMNI_PRELUDE_SRC_DATA);                                                                         // | || [A.2.2] NOM_7B  ||
+  {                                                                                                                  // | || [A.2.2] SPT_OPN ||
+    omnicode_prelude_spec_table_t stbl;                                                                              // | || [A.2.2] SPT_T   ||
+    nom_ok = nom_ok && (omni_prelude_table_fallback(&stbl) == OMNI_PRELUDE_PROCEED)                                  // | || [A.2.2] SPT_F   ||
+        && (omni_prelude_table_validate(&stbl) == OMNI_PRELUDE_PROCEED);                                             // | || [A.2.2] SPT_V   ||
+    stbl.reserved_tail[0] = 1U;                                                                                      // | || [A.2.2] SPT_M   ||
+    rbk_ok = rbk_ok && (omni_prelude_table_validate(&stbl) == OMNI_PRELUDE_ROLLBACK)                                 // | || [A.2.2] SPT_R   ||
+        && (omni_prelude_table_validate(OMNI_NULL) == OMNI_PRELUDE_ROLLBACK);                                        // | || [A.2.2] SPT_N   ||
+  }                                                                                                                  // | || [A.2.2] SPT_CLS ||
   sink_ok = (guard_cfg.version_tag == seed.version_tag)                                                              // | || [A.2.2] SNK_1A  ||
       && (guard_cfg.target_mask == seed.target_mask)                                                                 // | || [A.2.2] SNK_1B  ||
       && (guard_cfg.stage_flags == seed.stage_flags) && (guard_src == OMNI_PRELUDE_SRC_DATA);                        // | || [A.2.2] SNK_2   ||

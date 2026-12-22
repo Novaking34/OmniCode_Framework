@@ -127,6 +127,16 @@ hub_header = "include/bedrock/chassis/chassis.h"                                
 hub_seal_macro = "OMNI_CHASSIS_SEALED"                                                                                # | || [O.3] HUB_SL    ||
 c_hub_cfg_struct = "omnicode_chassis_cfg_t"                                                                           # | || [O.3] HUB_CFG   ||
 c_hub_card_struct = "omnicode_chassis_flight_card_t"                                                                  # | || [O.3] HUB_CARD  ||
+c_spec_table_struct = "omnicode_chassis_spec_table_t"                                                                 # | || [O.3] CSPEC_STR ||
+spec_table_magic = "CHS5"                                                                                             # | || [O.3] CSPEC_MAG ||
+spec_table_magic_hex = "0x35534843"                                                                                   # | || [O.3] CSPEC_HEX ||
+spec_table_bytes = 128                                                                                                # | || [O.3] CSPEC_128 ||
+c_profile_spec_struct = "omnicode_profile_spec_table_t"                                                               # | || [O.3] PSPEC_STR ||
+profile_spec_magic = "PRF5"                                                                                           # | || [O.3] PSPEC_MAG ||
+profile_spec_magic_hex = "0x35465250"                                                                                 # | || [O.3] PSPEC_HEX ||
+profile_spec_bytes = 128                                                                                              # | || [O.3] PSPEC_128 ||
+bedrock_limb_bit_hex = "0x0000"                                                                                       # | || [O.3] LIMB_0000 ||
+bedrock_req_mask_hex = "0x0000"                                                                                       # | || [O.3] REQ_0000  ||
 chassis_probe_bytes = 12                                                                                              # | || [O.3] PROBE=12B ||
 pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
 pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||

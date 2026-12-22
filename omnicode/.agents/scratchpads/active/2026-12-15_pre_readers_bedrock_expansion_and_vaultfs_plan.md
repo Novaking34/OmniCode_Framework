@@ -1,10 +1,13 @@
 # Master Interlude Plan: Track 0 Pre-Readers Consolidation, 16/16 DualRail16 Bedrock Limbs, CS Stdlib, 8-Header Landmarks & VaultFS
 
-- **Date:** `2026-12-15` (Updated `2026-12-21` -- Wave A, Waves B.1..B.9 `integrity/`..`quarantine/`,
-  `prelude/ -> quarantine/` Lookback Pass `100%` `5/5 +1:STANDARD`, and Antigravity Mobile
-  `Remote Control` + `Remote Agents` Cloud Sandbox Repo Setup DONE & wave-committed locally)
-- **Status:** `PROCEED:AWAIT` (All Wave B sub-waves `B.1..B.9` + `prelude/ -> quarantine/` lookback
-  COMPLETE; **Wave C** `include/bedrock/landmarks/` Limb `0x0800` next at `0:AWAIT`)
+- **Date:** `2026-12-15` (Updated `2026-12-22` -- Waves A, B.1..B.9, C `landmarks/`, Part I
+  `prelude/ -> landmarks/` + `PRF5` + data/config expansion, and **Wave D** Floor 5 `readers/`
+  `18/18` `0x1FFFF` + Floor 6 `bedrock.h` `0xFFFF` `16/16` `DualRail16` `"BDK5"` ALL DONE `100%`
+  `5/5 +1:STANDARD`)
+- **Status:** `CLEAR:AWAIT` (ALL Waves A..D COMPLETE: `103/103` active headers, `0` Pass-2 stubs,
+  `40/40` schema pairs, `19` error shards / `599` codes, `21` policy tables / `307` valves, `142`
+  ASM consts, `221/65,536` coherent DAG states; parked cleanly ahead of Post-Wave-D Final Slow
+  Block-by-Block Polish)
 - **Coordinate:** `v0.1.3-dev` (`13% of Cycle 0 toward 1.0.0`)
 - **Session / Source:** Session `d768583a` (`read_this.txt` L1-L171 + Operator `()` decisions +
   Inaugural `Decision Duel` #1 scored `DRAW` `0-0-1` + Earth-Body-Mind-Soul & Negative-Space audit)
@@ -558,7 +561,7 @@ while zero bits of `0xFFFF` remain unguarded (`readers/` sits cleanly at `0x4000
 
 ---
 
-## 4. Wave C -- Floor 4C `landmarks/` (`8` Headers, `0x00..0x7F`, Limb `0x0800`)
+## 4. [COMPLETE `2026-12-21`] Wave C -- Floor 4C `landmarks/` (`8` Headers, `0x00..0x7F`, Limb `0x0800`)
 
 ### 4.1 Six Locked Pre-Wave Traps to Fix Upfront in Wave C.1 (`read_this.txt` L1-L10)
 
@@ -594,7 +597,27 @@ while zero bits of `0xFFFF` remain unguarded (`readers/` sits cleanly at `0x4000
 | `0x10` | `landmarks/modules.h` | Bounded `8..16`-slot `omnicode_boot_module_t` catalog (`SCRIPTURE_VX02` `"VX02"` `0x32305856` via `vault/scripture.h`, `TABLET_VAULT`, `CONFIG_BLOB`, `OMNI_TAPE_SEED`, `INITRD`, `CARTRIDGE_ROM`) consuming `vault/`, `fs/`, `integrity/fnv.h`; strict `PERM_R 0x01` `W^X`, bounded cmdline slice, non-overlap vs. writable arenas/GOP, zero-copy span lookup for Floor 5 `readers/`. |
 | `0x20` | `landmarks/flight_recorder.h` | `32B` sealed slots (`16/sector`: `20B` Flight Card + `seq_u32` + Tryte5 `sentinel_u8` + `module_id_u8` + `error_code_u16` + `fnv1a32`), `64B` `"OMFR"` ctrl (using `std/ring_bitset.h` cursor math), `freeze_on_halt`, `topology.h` `reset_cause`-driven `recover_warm` headerless raw-sector DRAM recovery, `time/` stamps, FIFO drain. |
 | `0x40` | `landmarks/handoff.h` | Exact `64B` `"OMNI05LM"` cacheline baton (`@+24` `capabilities/probe.h` 48b mask `hi16 == 0`, `@+56` `FNV-1a64`), composite `BootHandoffCapsule` (Baton 1: `BootInfo` sealing all 6 lower leaves for Track 1), volatile `scrub_on_abort`, atomic supervisor Floor 3 `RegBank` bind of 4 Landmark CSRs (`@-1 ground`, `@-2 domain`, `@-4 truth` via `isa/syndrome.h`, `@-5 shield`) joining Floor 4A's 6 CSRs (`10` boot-verified negative CSRs total!). |
-| `0x7F` | `landmarks/landmarks.h` | Floor 4B Split-Guard re-entrant sub-hub: `8/128` coherent linear states (`0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F -> 0x1F -> 0x3F -> 0x7F`), Stage-0 `NEED_NONE` safe, `TIP_MASK` `0x00..0x40` pruning, `omni_landmarks_require_all` Twin-Rail `0:CATCH` hub. |
+| `0x7F` | `landmarks/landmarks.h` | Floor 4C Split-Guard re-entrant sub-hub: `8/128` coherent linear states (`0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F -> 0x1F -> 0x3F -> 0x7F`), Stage-0 `NEED_NONE` safe, `TIP_MASK` `0x00..0x40` pruning, `omni_landmarks_require_all` Twin-Rail `0:CATCH` hub + compat `omni_landmarks_self_audit()`. |
+
+### 4.3 Verified Receipts (`2026-12-21`)
+
+- **Board & Registries:** `94` total headers = `89` active (`84` Floor `0..4F` Rev-5 C headers +
+  `4` Pass-1 Floor 5 readers + frozen `bedrock.h` `0x3F` `0` diff) + `5/5` Floor 5 Pass-2 `0`-byte
+  stubs (`readers/{trit,capabilities,landmarks,config,profiles}.h`).
+- **Data, Config & Error ABI:** `39/39` `.toml <-> .tablet` twins (`78` files); `19` config tables
+  / `298` valves / `188` clamps (`25` `[landmarks_policy]` valves incl.
+  `omni_landmarks_require_all`); `138` ASM consts; `18` Rank-0 error shards / `88` wired headers /
+  `537` atomic codes (`0x0441..0x0470`, `8` `T0.F4C.*` rooms, `48` `c_branch_exact` codes, `0` on
+  `0xF6`/`0xFE`).
+- **Gates (All Green):** `make cmake-audit` (`9/9` `5/5 +1:STANDARD`), `ctest` `117/117` x3
+  (`351/351`: GCC Debug `0.16s`, Clang Debug `0.27s`, GCC Release `0.14s`), `ctest-config` `2/2`
+  (`298/298` valves), `ninja -n` no-op, `make bare-metal` OK, `make analyze` (`stage1_gcc=17/17`,
+  `stage2_tidy=19/19`, `0` warnings), `make playtest` (`84 hdr`, `13` trunks, `18` shards, `88`
+  rooms, `537` codes, `dar=OK`, `39id`, `10/10` traps, `READY +1:PROCEED`, `checked=39`),
+  `make watchman-sync`/`watchman` (`88 hdrs`, `hash=0xCBDB9DC5`, `CLEAR` Ring 3), `make verify`
+  (`verify t0` `274` sealed + `system_tests` `72/72` incl. `landmarks.rs` + `verify t7` `+1:PROCEED`,
+  `go test -race ./...` `1.750s`). **Next at `0:AWAIT`: `prelude/ -> landmarks/` Lookback or Wave D
+  (`readers/` Limb `0x4000` + `bedrock.h` `0xFFFF` closure).**
 
 ---
 

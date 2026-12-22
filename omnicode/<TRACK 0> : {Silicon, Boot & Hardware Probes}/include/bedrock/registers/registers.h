@@ -146,6 +146,10 @@
 #define OMNI_REG_MASK_SPACE OMNI_U_CONST(8)                                                                          // | || [PIN] SPACE=8   ||
 /** @brief Exact ABI byte size of stack-only omnicode_registers_cfg_t policy POD (8B, 0 pad). */                     // | || [O.3.1] DOC_CF8 ||
 #define OMNI_REG_POD_CFG_BYTES OMNI_U_CONST(8)                                                                       // | || [PIN] CFG=8B    ||
+/** @brief Floor 3 Limb 7 bit in bedrock.h 16-bit mask (0x0080). */                                                  // | || [O.3.1] DOC_LMB ||
+#define OMNI_REGISTERS_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0080)                                                       // ==| || [PIN] LIMB_0080 ||
+/** @brief Floor 3 prerequisite limb mask in bedrock.h 16-bit DAG (0x000D = sent|trit|intg). */                      // | || [O.3.1] DOC_RLM ||
+#define OMNI_REGISTERS_REQ_LIMB_MASK OMNI_U_CONST(0x000D)                                                            // | || [PIN] REQ_000D  ||
 /** @brief Exact ABI byte size of stack-only omnicode_registers_flight_card_t POD (20B, 0 pad). */                   // | || [O.3.1] DOC_FC2 ||
 #define OMNI_REG_POD_FC_BYTES OMNI_U_CONST(20)                                                                       // | || [PIN] FC=20B    ||
 // || | ---[ O.3.2: Hoverable Hub Axiom Enumeration & Fault-Probe Constants (!__ASSEMBLER__) ]------------------------- | || [O.3.2] AX_ENUM ||

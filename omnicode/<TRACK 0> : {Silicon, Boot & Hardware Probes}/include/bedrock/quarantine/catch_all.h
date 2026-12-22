@@ -96,6 +96,7 @@
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/sentinels/codes.h"                                                                                 // | || [O.2] CODES     ||
 #include "bedrock/integrity/crc.h"                                                                                   // | || [O.2] CRC       ||
+#include "bedrock/landmarks/flight_recorder.h"                                                                       // | || [O.2] FLTREC    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
@@ -128,6 +129,12 @@ extern "C" {                                                                    
 #define OMNI_CATCH_ALL_PERM_WRITE OMNI_U_CONST(0x02)                                                                 // | || [PIN] PRM_WR    ||
 #define OMNI_CATCH_ALL_PERM_EXEC OMNI_U_CONST(0x04)                                                                  // | || [PIN] PRM_EX    ||
 #define OMNI_CATCH_ALL_SEAL_SCRUBBED OMNI_U_CONST(0)                                                                 // | || [PIN] SL_SCRB   ||
+#define OMNI_CATCH_ALL_WIT_OFF_ORIG OMNI_U_CONST(4)                                                                  // | || [PIN] WO_ORIG   ||
+#define OMNI_CATCH_ALL_WIT_OFF_PERM OMNI_U_CONST(8)                                                                  // | || [PIN] WO_PERM   ||
+#define OMNI_CATCH_ALL_WIT_OFF_SEAL OMNI_U_CONST(9)                                                                  // | || [PIN] WO_SEAL   ||
+#define OMNI_CATCH_ALL_WIT_OFF_LEN OMNI_U_CONST(10)                                                                  // | || [PIN] WO_LEN    ||
+#define OMNI_CATCH_ALL_WIT_OFF_GEN OMNI_U_CONST(12)                                                                  // | || [PIN] WO_GEN    ||
+#define OMNI_CATCH_ALL_WIT_OFF_CRC OMNI_U_CONST(16)                                                                  // | || [PIN] WO_CRC    ||
 #define OMNI_CATCH_ALL_SEAL_CONTAINMENT OMNI_U_CONST(1)                                                              // | || [PIN] SL_CONT   ||
 #define OMNI_CATCH_ALL_SEAL_VISION_SANDBOX OMNI_U_CONST(2)                                                           // | || [PIN] SL_VISN   ||
 #define OMNI_CATCH_ALL_MODE_CAPTURE OMNI_U_CONST(0x01)                                                               // | || [PIN] M_CAP     ||
@@ -464,12 +471,10 @@ OMNI_NODISCARD static inline enum omnicode_catch_all_status omni_catch_all_verif
 /** @brief Constant-time proof that cap is unsealed, empty & all 64 capture bytes are zeroed. */                     // | || [B.2.1] DOC_CL  ||
 OMNI_NODISCARD static inline bool omni_catch_all_is_scrub_clean(                                                     // | || [B.2.1] FN_CL1  ||
     const omnicode_quarantine_capsule_t *cap) OMNI_NOEXCEPT {                                                        // | || [B.2.1] FN_CL2  ||
-  uint8_t zero_buf[OMNI_CATCH_ALL_CAPTURE_BYTES];                                                                    // | || [B.2.1] CL_ZBF  ||
   if (cap == OMNI_NULL) { return false; }                                                                            // | || [B.2.1] CL_NL   ||
-  omni_memzero_fixed((void *)zero_buf, sizeof(zero_buf));                                                            // | || [B.2.1] CL_ZRO  ||
   return (cap->sealed_flag == (uint8_t)OMNI_CATCH_ALL_SEAL_SCRUBBED) && (cap->payload_len == 0U)                     // | || [B.2.1] CL_CK1  ||
       && (cap->perm_mask == (uint8_t)OMNI_CATCH_ALL_PERM_NONE)                                                       // | || [B.2.1] CL_CK2  ||
-      && omni_ct_bytes_eq(cap->capture_buf, zero_buf, (size_t)OMNI_CATCH_ALL_CAPTURE_BYTES);                       // ==| || [B.2.1] CL_CK3  ||
+      && omni_bytes_is_all_zero(cap->capture_buf, (size_t)OMNI_CATCH_ALL_CAPTURE_BYTES);                           // ==| || [B.2.1] CL_CK3  ||
 }                                                                                                                    // | || [B.2.1] END_CL  ||
 /** @brief Volatile-zero all 64 capture bytes, advance scrub_gen, unseal & hold 0:AWAIT (0x04D6). */                 // | || [B.2.1] DOC_SC  ||
 OMNI_NODISCARD static inline enum omnicode_catch_all_status omni_catch_all_scrub_release(                            // | || [B.2.1] FN_SC1  ||
@@ -495,6 +500,39 @@ OMNI_NODISCARD static inline enum omnicode_catch_all_status omni_catch_all_scrub
   if (out_err != OMNI_NULL) { *out_err = (uint16_t)OMNI_CATCH_ALL_ERR_AIRLOCK_AWAIT_HOLD; }                          // | || [B.2.1] SC_ER   ||
   return OMNI_CATCH_ALL_AWAIT;                                                                                     // ==| || [B.2.1] SC_OK   ||
 }                                                                                                                    // | || [B.2.1] END_SC  ||
+/** @brief Pack a 32B FlightRecorder containment witness slot from a quarantine capsule. */                          // | || [B.2.1] DOC_QW  ||
+OMNI_NODISCARD static inline enum omnicode_catch_all_status omni_qnt_pack_flight_witness(                            // | || [B.2.1] FN_QW1  ||
+    const omnicode_quarantine_capsule_t *cap, uint32_t seq_no, uint8_t module_id,                                    // | || [B.2.1] FN_QW2  ||
+    uint16_t subcode_hex, omnicode_flight_slot_t *OMNI_RESTRICT out_slot,                                            // | || [B.2.1] FN_QW3  ||
+    uint16_t *OMNI_RESTRICT out_err) OMNI_NOEXCEPT {                                                                 // | || [B.2.1] FN_QW4  ||
+  uint8_t bad_wx = 0U;                                                                                               // | || [B.2.1] QW_BW   ||
+  if ((cap == OMNI_NULL) || (out_slot == OMNI_NULL)) {                                                               // | || [B.2.1] QW_NL   ||
+    if (out_err != OMNI_NULL) { *out_err = (uint16_t)OMNI_CATCH_ALL_ERR_CFG_CORRIDOR; }                              // | || [B.2.1] QW_NE   ||
+    return OMNI_CATCH_ALL_ROLLBACK;                                                                                  // | || [B.2.1] QW_NR   ||
+  }                                                                                                                  // | || [B.2.1] QW_ENL  ||
+  omni_zero_bytes((uint8_t *)(void *)out_slot, sizeof(*out_slot));                                                   // | || [B.2.1] QW_ZR   ||
+  omni_store_le32_unaligned(out_slot->card_bytes, cap->capsule_magic);                                               // | || [B.2.1] QW_MG   ||
+  omni_store_le32_unaligned(                                                                                         // | || [B.2.1] QW_OR1  ||
+      out_slot->card_bytes + (size_t)OMNI_CATCH_ALL_WIT_OFF_ORIG, (uint32_t)cap->source_origin_id);                  // | || [B.2.1] QW_OR2  ||
+  out_slot->card_bytes[OMNI_CATCH_ALL_WIT_OFF_PERM] = cap->perm_mask;                                                // | || [B.2.1] QW_PM   ||
+  out_slot->card_bytes[OMNI_CATCH_ALL_WIT_OFF_SEAL] = cap->sealed_flag;                                              // | || [B.2.1] QW_SL   ||
+  omni_store_le16_unaligned(                                                                                         // | || [B.2.1] QW_LN1  ||
+      out_slot->card_bytes + (size_t)OMNI_CATCH_ALL_WIT_OFF_LEN, cap->payload_len);                                  // | || [B.2.1] QW_LN2  ||
+  omni_store_le32_unaligned(                                                                                         // | || [B.2.1] QW_GN1  ||
+      out_slot->card_bytes + (size_t)OMNI_CATCH_ALL_WIT_OFF_GEN, cap->scrub_gen);                                    // | || [B.2.1] QW_GN2  ||
+  omni_store_le32_unaligned(                                                                                         // | || [B.2.1] QW_CR1  ||
+      out_slot->card_bytes + (size_t)OMNI_CATCH_ALL_WIT_OFF_CRC, cap->crc32c);                                       // | || [B.2.1] QW_CR2  ||
+  out_slot->seq_no = seq_no;                                                                                         // | || [B.2.1] QW_SQ   ||
+  bad_wx = (uint8_t)(cap->perm_mask                                                                                  // | || [B.2.1] QW_WX1  ||
+      & (uint8_t)(OMNI_CATCH_ALL_PERM_WRITE | OMNI_CATCH_ALL_PERM_EXEC));                                            // | || [B.2.1] QW_WX2  ||
+  out_slot->sentinel_byte =                                                                                          // | || [B.2.1] QW_SN1  ||
+      (bad_wx != 0U) ? (uint8_t)OMNI_SENTINEL_HALT : (uint8_t)OMNI_SENTINEL_AWAIT;                                   // | || [B.2.1] QW_SN2  ||
+  out_slot->module_id = module_id;                                                                                   // | || [B.2.1] QW_MD   ||
+  out_slot->subcode_hex = subcode_hex;                                                                               // | || [B.2.1] QW_SB   ||
+  out_slot->fnv1a32 = omni_lmk_flight_slot_digest_(out_slot);                                                        // | || [B.2.1] QW_FN   ||
+  if (out_err != OMNI_NULL) { *out_err = 0U; }                                                                       // | || [B.2.1] QW_E0   ||
+  return OMNI_CATCH_ALL_PROCEED;                                                                                   // ==| || [B.2.1] QW_OK   ||
+}                                                                                                                    // | || [B.2.1] END_QW  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} T4 Meet-Lattice, Twin-Rail Transducers & Policy Resolver | Z=0 POLICY ]-----------------------+ || [B.3] POLICY    ||
 // || | DOC: WHAT - Provides monotone T4 meet, CPI<->SI transducers, cfg validator & zero-mutation resolver core.       | || [B.3] DOC_WHAT  ||
@@ -773,6 +811,12 @@ omni_catch_all_edge_probe(void) OMNI_NOEXCEPT {                                 
                                           (uint8_t)OMNI_CATCH_ALL_PERM_READ, &fb, &cap, &err)                        // | || [A.4.1] E_SL2   ||
               == OMNI_CATCH_ALL_PROCEED)                                                                             // | || [A.4.1] E_SL3   ||
       && (omni_catch_all_verify_capsule(&cap, &fb, &err) == OMNI_CATCH_ALL_PROCEED);                                 // | || [A.4.1] E_VL    ||
+  {                                                                                                                  // | || [A.4.1] QW_BLK  ||
+    omnicode_flight_slot_t slot;                                                                                     // | || [A.4.1] QW_SL   ||
+    ok = ok && (omni_qnt_pack_flight_witness(&cap, 1U, 0x4FU, 0x04D6U, &slot, &err)                                  // | || [A.4.1] QW_PK1  ||
+                == OMNI_CATCH_ALL_PROCEED)                                                                           // | || [A.4.1] QW_PK2  ||
+        && (slot.fnv1a32 == omni_lmk_flight_slot_digest_(&slot)) && (err == 0U);                                     // | || [A.4.1] QW_PK3  ||
+  }                                                                                                                  // | || [A.4.1] QW_END  ||
   return ok ? OMNI_CATCH_ALL_PROCEED : OMNI_CATCH_ALL_HALT;                                                        // ==| || [A.4.1] E_RET   ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 0x04D1..0x04D6) ]----------------------- | || [A.4.2] DAR_MAP ||

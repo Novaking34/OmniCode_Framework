@@ -1102,7 +1102,8 @@ OMNI_NODISCARD static inline bool omni_sentinels_self_audit(void) OMNI_NOEXCEPT 
   omnicode_sentinel_table_t tbl;                                                                                     // | || [A.2.1] LG_TBL  ||
   omnicode_sentinel_table_t bad;                                                                                     // | || [A.2.1] LG_BAD  ||
   size_t i = 0U;                                                                                                     // | || [A.2.1] LG_I    ||
-  if (!omni_sentinels_codes_self_audit() || !omni_sentinels_dispatch_self_audit()                                    // | || [A.2.1] LG_LVS1 ||
+  if (((unsigned int)OMNI_SENTINELS_CODES_SEALED == 0U)                                                              // | || [A.2.1] LG_LV1  ||
+      || ((unsigned int)OMNI_SENTINELS_DISPATCH_SEALED == 0U)                                                        // | || [A.2.1] LG_LV2  ||
       || (omni_table_self_audit() < OMNI_TABLE_AWAIT)) {                                                             // | || [A.2.1] LG_LVS2 ||
     return false;                                                                                                    // | || [A.2.1] LG_RF1  ||
   }                                                                                                                  // | || [A.2.1] LG_ELV  ||

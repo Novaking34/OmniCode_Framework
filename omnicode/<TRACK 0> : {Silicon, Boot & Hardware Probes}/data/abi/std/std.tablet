@@ -67,7 +67,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 2F STD BOUNDS & POD GEOMETRY | Z=0 RULER ]----------------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 2F STD POD GEOMETRY, STD5 MAGIC & SUB-HUB CORRIDOR                                                 | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x0020 (Wave D) | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4 (00, 01, 03, 07)   | || [O.3] BASE      ||
+|| | rev : 5 | limb_bit : 0x0020 | req_limb : 0x0001 | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4         | || [O.3] BASE      ||
 || | arena : cfg=8 B | mark=16 B | bytes=[64..1073741824] def=64M | align=[1..4096] def=8 | slots=[1..65534] def=8192   | || [O.3] ARENA     ||
 || | ring_bitset : cfg=8 B | ring=16 B (pow2 [2..32768]) | seqlatch=8 B ([1..4096]) | doorbell=8 B | bitset=[1..128]x64b| || [O.3] RING_BS   ||
 || | algo_fmt : cfg=8 B | splitmix64=8 B | sort=[1..65535] def=32768 | fmt=[16..65535] def=16384 | atomic rollback      | || [O.3] ALGO_FMT  ||

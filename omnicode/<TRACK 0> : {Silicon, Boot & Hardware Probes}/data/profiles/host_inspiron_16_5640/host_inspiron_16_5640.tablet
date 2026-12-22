@@ -158,7 +158,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
 || | [S.1] Always Pass (S.1)  : vram_partition_check: 2048 - 311 - 350 == 1387 | cpu_threads: 4+8==12 | cores: 2+8==10  | || [S.1] VERIFY    ||
-|| | [S.1] Silicon Sums (S.1) : L1d: 2*48+8*32==352 | L1i: 2*32+8*64==576 | L2: 2*1280+2*2048==6656                     | || [S.1] CACHE SUM ||
+|| | [S.1] Silicon Sums (S.1) : L1d=352 | L1i=576 | L2=6656 | PRF5=128B (chassis.h)                                     | || [S.1] CACHE SUM ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | parallel_jobs: 8 <= 12          | || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : non_headless_ram_reserve_mib=3072 | zero_brick_network_guard=true | zero_ext_deps=true  | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

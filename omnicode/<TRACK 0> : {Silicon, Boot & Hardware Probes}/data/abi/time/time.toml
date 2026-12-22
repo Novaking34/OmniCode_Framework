@@ -116,6 +116,7 @@ zero_int128_extensions = true                                                   
 [time_bounds]                                                                                                         # | || [O.3] BOUNDS    ||
 time_interface_rev = 5                                                                                                # | || [O.3] REV=5     ||
 bedrock_limb_bit_hex = "0x0010"                                                                                       # | || [O.3] LIMB=0010 ||
+req_limb_mask_hex = "0x0001"                                                                                          # | || [O.3] REQ=0001  ||
 bedrock_mount_deferred_wave = "Wave D (bedrock.h frozen at 0x3F in Wave B.2)"                                         # | || [O.3] DEFER_WD  ||
 leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
 header_count = 4                                                                                                      # | || [O.3] HDRS=4    ||

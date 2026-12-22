@@ -72,8 +72,8 @@ const C_PROBE_BATON_MAX_REUSES: u32 = 12;                                       
 const FNV64_OFF_A: u64 = 0xcbf2_9ce4_8422_2325;                                                                      // | || [O.3] FNV_OA    ||
 const FNV64_OFF_B: u64 = 0x8422_2325_cbf2_9ce4;                                                                      // | || [O.3] FNV_OB    ||
 const FNV64_PRIME: u64 = 0x0000_0100_0000_01b3;                                                                      // | || [O.3] FNV_PR    ||
-/** All thirty-eight Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                          // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 38] = [                                                           // | || [O.3] PAIRS_1   ||
+/** All forty Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                                 // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 40] = [                                                           // | || [O.3] PAIRS_1   ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
@@ -147,7 +147,9 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 38] = [                      
         "data/abi/error_codes/quarantine.toml",                                                                      // | || [O.3] PAIRS_7Q2 ||
         "data/abi/error_codes/quarantine.tablet",                                                                    // | || [O.3] PAIRS_7Q3 ||
     ),                                                                                                               // | || [O.3] PAIRS_7Q4 ||
+    ("data/abi/error_codes/landmarks.toml", "data/abi/error_codes/landmarks.tablet"),                                // | || [O.3] PAIRS_7LM ||
     ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet"),                                    // | || [O.3] PAIRS_7H  ||
+    ("data/abi/error_codes/bedrock.toml", "data/abi/error_codes/bedrock.tablet"),                                    // | || [O.3] PAIRS_7I  ||
 ];                                                                                                                   // | || [O.3] PAIRS_END ||
 /** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
 pub const TRACK0_BEDROCK_OMNI_FILES: [&str; 6] = [                                                                   // | || [O.3] OMNI_1    ||
@@ -661,6 +663,12 @@ pub fn compile_and_run_c_quarantine(compiler: &str, std_flag: &str) -> (i32, Str
         "tests/unit/bedrock/quarantine/c_quarantine_test.c", compiler, std_flag, &[],                                // | || [B.3] FN_CQRN3  ||
     )                                                                                                                // | || [B.3] FN_CQRN4  ||
 }                                                                                                                    // | || [B.3] FN_CQRNE  ||
+/** Compiles and executes `tests/unit/bedrock/landmarks/c_landmarks_test.c` cleanly. */                              // | || [B.3] DOC_CLMK  ||
+pub fn compile_and_run_c_landmarks(compiler: &str, std_flag: &str) -> (i32, String, String) {                        // | || [B.3] FN_CLMK1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CLMK2  ||
+        "tests/unit/bedrock/landmarks/c_landmarks_test.c", compiler, std_flag, &[],                                  // | || [B.3] FN_CLMK3  ||
+    )                                                                                                                // | || [B.3] FN_CLMK4  ||
+}                                                                                                                    // | || [B.3] FN_CLMKE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
@@ -685,7 +693,7 @@ pub fn compile_and_run_c_quarantine(compiler: &str, std_flag: &str) -> (i32, Str
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 38);                                                         // | || [A.1] PIN_SCH38 ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 40);                                                         // | || [A.1] PIN_SCH40 ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -709,6 +717,7 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
         || !track0_include_dir().join("bedrock/embodiment/embodiment.h").is_file()                                   // | || [A.2] SA_H1H    ||
         || !track0_include_dir().join("bedrock/sabbath/sabbath.h").is_file()                                         // | || [A.2] SA_H1I    ||
         || !track0_include_dir().join("bedrock/quarantine/quarantine.h").is_file()                                   // | || [A.2] SA_H1J    ||
+        || !track0_include_dir().join("bedrock/landmarks/landmarks.h").is_file()                                     // | || [A.2] SA_H1K    ||
         || !track0_include_dir().join("bedrock/readers/readers.h").is_file()                                         // | || [A.2] SA_H2     ||
         || !track0_include_dir().join("bedrock/readers/tablet.h").is_file()                                          // | || [A.2] SA_H2B    ||
     {                                                                                                                // | || [A.2] SA_HB     ||

@@ -96,6 +96,7 @@
 // || | DOC: HOW  - Includes sense_bridge.h & time/ticks.h before !__ASSEMBLER__ so GAS shares Floor 4D/2E constants.   | || [O.2] DOC_HOW   ||
 #include "bedrock/embodiment/sense_bridge.h"                                                                         // | || [O.2] SENSE_BR  ||
 #include "bedrock/time/ticks.h"                                                                                      // | || [O.2] TICKS     ||
+#include "bedrock/registers/bank.h"                                                                                  // | || [O.2] REGBANK   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
@@ -627,6 +628,20 @@ OMNI_NODISCARD static inline enum omnicode_presence_status omni_presence_heartbe
   if (out_err != OMNI_NULL) { *out_err = 0U; }                                                                       // | || [B.2.1] HC_E0   ||
   return OMNI_PRESENCE_PROCEED;                                                                                    // ==| || [B.2.1] HC_OK   ||
 }                                                                                                                    // | || [B.2.1] END_HC  ||
+/** @brief Read @-3 its/local SMP/NUMA/APIC/flags from RegBank via Floor 3 CSR accessor. */                          // | || [B.2.1] DOC_IL  ||
+OMNI_NODISCARD static inline enum omnicode_presence_status omni_emb_presence_read_its_local(                         // | || [B.2.1] FN_IL1  ||
+    const omnicode_regbank_t *bank, uint8_t *OMNI_RESTRICT out_numa,                                                 // | || [B.2.1] FN_IL2  ||
+    uint8_t *OMNI_RESTRICT out_smt, uint16_t *OMNI_RESTRICT out_apic,                                                // | || [B.2.1] FN_IL3  ||
+    uint16_t *OMNI_RESTRICT out_cpu_slot, uint16_t *OMNI_RESTRICT out_flags,                                         // | || [B.2.1] FN_IL4  ||
+    uint16_t *OMNI_RESTRICT out_err) OMNI_NOEXCEPT {                                                                 // | || [B.2.1] FN_IL5  ||
+  if (omni_regbank_read_its_local(bank, out_numa, out_smt, out_apic, out_cpu_slot, out_flags)                        // | || [B.2.1] IL_RD1  ||
+      != OMNI_REG_BANK_PROCEED) {                                                                                    // | || [B.2.1] IL_RD2  ||
+    if (out_err != OMNI_NULL) { *out_err = (uint16_t)OMNI_PRESENCE_ERR_CFG_CORRIDOR; }                               // | || [B.2.1] IL_ER   ||
+    return OMNI_PRESENCE_ROLLBACK;                                                                                   // | || [B.2.1] IL_RB   ||
+  }                                                                                                                  // | || [B.2.1] IL_END  ||
+  if (out_err != OMNI_NULL) { *out_err = 0U; }                                                                       // | || [B.2.1] IL_E0   ||
+  return OMNI_PRESENCE_PROCEED;                                                                                    // ==| || [B.2.1] IL_OK   ||
+}                                                                                                                    // | || [B.2.1] END_IL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} T4 Meet-Lattice, Twin-Rail Transducers & Policy Resolver | Z=0 POLICY ]-----------------------+ || [B.3] POLICY    ||
 // || | DOC: WHAT - Provides monotone T4 meet, CPI<->SI transducers, cfg validator & zero-mutation resolver core.       | || [B.3] DOC_WHAT  ||
@@ -875,6 +890,22 @@ omni_presence_sec2_never_fail(void) OMNI_NOEXCEPT {                             
   bad.mode_mask = OMNI_PRESENCE_NARROWED_MODE;                                                                       // | || [A.2.1] C_AW1   ||
   ok = ok && (omni_presence_validate_cfg(&bad, &err) == OMNI_PRESENCE_AWAIT)                                         // | || [A.2.1] C_AW2   ||
       && (err == (uint16_t)OMNI_PRESENCE_ERR_AWAIT_HOLD);                                                            // | || [A.2.1] C_AW3   ||
+  {                                                                                                                  // | || [A.2.1] IL_BLK  ||
+    omnicode_regbank_t rb;                                                                                           // | || [A.2.1] IL_RB   ||
+    const omnicode_reg_bank_cfg_t rcfg = omni_reg_bank_fallback_cfg();                                               // | || [A.2.1] IL_CF   ||
+    uint8_t nid = 0U;                                                                                                // | || [A.2.1] IL_NID  ||
+    uint8_t smt = 0U;                                                                                                // | || [A.2.1] IL_SMT  ||
+    uint16_t apic = 0U;                                                                                              // | || [A.2.1] IL_APC  ||
+    uint16_t cid = 0U;                                                                                               // | || [A.2.1] IL_CID  ||
+    uint16_t flg = 0U;                                                                                               // | || [A.2.1] IL_FLG  ||
+    omni_regbank_init(&rb);                                                                                          // | || [A.2.1] IL_ZR   ||
+    ok = ok && (omni_regbank_write_its_local(                                                                        // | || [A.2.1] IL_W1   ||
+        &rb, 1U, 2U, 4U, 7U, 0x05U, OMNI_REG_PRIV_SUPERVISOR, &rcfg) == OMNI_REG_BANK_PROCEED)                       // | || [A.2.1] IL_W2   ||
+        && (omni_emb_presence_read_its_local(&rb, &nid, &smt, &apic, &cid, &flg, &err)                               // | || [A.2.1] IL_R1   ||
+            == OMNI_PRESENCE_PROCEED)                                                                                // | || [A.2.1] IL_R2   ||
+        && (nid == 1U) && (smt == 2U) && (apic == 4U)                                                                // | || [A.2.1] IL_R3A  ||
+        && (cid == 7U) && (flg == 0x05U) && (err == 0U);                                                             // | || [A.2.1] IL_R3B  ||
+  }                                                                                                                  // | || [A.2.1] IL_END  ||
   return ok ? OMNI_PRESENCE_PROCEED : OMNI_PRESENCE_HALT;                                                          // ==| || [A.2.1] S2_RET  ||
 }                                                                                                                    // | || [A.2.1] END_S2  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||

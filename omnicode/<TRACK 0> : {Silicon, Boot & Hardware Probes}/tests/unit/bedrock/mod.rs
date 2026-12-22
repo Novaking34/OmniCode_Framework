@@ -71,8 +71,8 @@ use omnicode_track0::{                                                          
 };                                                                                                                   // | || [O.2] USE_HBE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Canonical 81 Separated Track 0 Header Relpaths | Z=0 BOUNDS ]------------------------------------------+ || [O.3] Z=0 BOX   ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 81] = [                                                                       // | || [O.3] HDR_DEF   ||
+// || +---[ O.3: Canonical 103 Separated Track 0 Header Relpaths | Z=0 BOUNDS ]-----------------------------------------+ || [O.3] Z=0 BOX   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 103] = [                                                                      // | || [O.3] HDR_DEF   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.3] HDR_0A    ||
     "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.3] HDR_0B    ||
     "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.3] HDR_0C    ||
@@ -95,10 +95,18 @@ const EXPECTED_BEDROCK_HEADERS: [&str; 81] = [                                  
     "capabilities/types.h", "capabilities/envelope.h", "capabilities/bus.h",                                         // | || [O.3] HDR_4A1   ||
     "capabilities/probe.h", "capabilities/capabilities.h",                                                           // | || [O.3] HDR_4A2   ||
     "fs/types.h", "fs/sector.h", "fs/ofd.h", "fs/zone.h", "fs/fs.h",                                                 // | || [O.3] HDR_4B    ||
+    "landmarks/types.h", "landmarks/addresses.h", "landmarks/firmware.h",                                            // | || [O.3] HDR_4C1   ||
+    "landmarks/topology.h", "landmarks/modules.h", "landmarks/flight_recorder.h",                                    // | || [O.3] HDR_4C2   ||
+    "landmarks/handoff.h", "landmarks/landmarks.h",                                                                  // | || [O.3] HDR_4C3   ||
     "embodiment/presence.h", "embodiment/sense_bridge.h", "embodiment/embodiment.h",                                 // | || [O.3] HDR_4D    ||
     "sabbath/lifecycle.h", "sabbath/quiesce.h", "sabbath/sabbath.h",                                                 // | || [O.3] HDR_4E    ||
     "quarantine/catch_all.h", "quarantine/choice.h", "quarantine/quarantine.h",                                      // | || [O.3] HDR_4F    ||
-    "readers/sentinels.h", "readers/registers.h", "readers/tablet.h", "readers/readers.h",                           // | || [O.3] HDR_5     ||
+    "readers/tablet.h", "readers/sentinels.h", "readers/registers.h",                                                // | || [O.3] HDR_5A    ||
+    "readers/trit.h", "readers/integrity.h", "readers/time.h", "readers/std.h",                                      // | || [O.3] HDR_5B    ||
+    "readers/vault.h", "readers/isa.h", "readers/capabilities.h", "readers/fs.h",                                    // | || [O.3] HDR_5C    ||
+    "readers/landmarks.h", "readers/embodiment.h", "readers/sabbath.h",                                              // | || [O.3] HDR_5D    ||
+    "readers/quarantine.h", "readers/config.h", "readers/profiles.h",                                                // | || [O.3] HDR_5E    ||
+    "readers/readers.h",                                                                                             // | || [O.3] HDR_5     ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
@@ -108,12 +116,12 @@ const BEDROCK_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock";      
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [Z:-1] M_O5     ||
 // ||   : For Everyday Builders: Mounts all six bedrock unit test benches cleanly inside one umbrella module.           : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Imports 81 separated header paths and crate hub probes for Block 4.     : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Imports 103 separated header paths and crate hub probes for Block 4.    : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [Z:-1] M_O6     ||
 // ||   : @intake_posture hosted_std=true|zero_deps=true|zero_heap=true                                                 : || [Z:-1] PROMISE  ||
-// ||   : Six child unit benches and 81-entry checklist staged cleanly; yielding to Block 3 pure helper.                : || [Z:-1] READY    ||
+// ||   : Six child unit benches and 103-entry checklist staged cleanly; yielding to Block 3 pure helper.               : || [Z:-1] READY    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -145,7 +153,7 @@ const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }    
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
-// || | WHY Everyday: Checks all 6 bedrock machine sheets and all 81 headers live cleanly in their proper directories.  | || [A.0] HUMAN     ||
+// || | WHY Everyday: Checks all 6 bedrock machine sheets and all 103 headers live cleanly in their proper directories. | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; runs bedrock_unit_self_audit() + 4 tests covering 143-col omni & header root. | || [A.0] ENGINE    ||
 // || | Signal Triad: Catch=5-block scan | Throw=panic on stale hdr/omni | Tripwire=len!=143/missing (+1/0/-1/NULL T4)  | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
@@ -155,7 +163,7 @@ const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }    
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Subbench & Header Count Pins | Z=0 PINS ]-------------------------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(UNIT_SUBBENCH_COUNT == 6);                                                                     // | || [A.1] PIN_SB6   ||
-const _: () = assert!(expected_header_count() == 81);                                                                // | || [A.1] PIN_HD81  ||
+const _: () = assert!(expected_header_count() == 103);                                                               // | || [A.1] PIN_HD103 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Unit Bedrock Umbrella Self-Audit Probe | Z=0 AUDIT ]---------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -192,7 +200,7 @@ fn test_bedrock_unit_sec2_never_fail_envelope_check_requires_five_blocks() {    
     assert!(rejected.is_err());                                                                                      // | || [A.3] T2_ERR    ||
     assert_ne!(TRACK0_CRATE_VERSION, "");                                                                            // | || [A.3] T2_NE     ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (81 Headers in include/bedrock/ & 6 Clean bedrock/omni/ Files)                              // | || [A.3] SEC3      ||
+// Section 3: Invariants (103 Headers in include/bedrock/ & 6 Clean bedrock/omni/ Files)                             // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_bedrock_unit_sec3_invariants_headers_moved_cleanly_out_of_bedrock() {                                        // | || [A.3] T3_FN     ||
     let bedrock_dir = common::track0_root().join("bedrock");                                                         // | || [A.3] T3_BDR    ||
@@ -227,7 +235,7 @@ fn test_bedrock_unit_sec4_emergence_readiness() {                               
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [C.0] OPEN      ||
 // || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms all six unit benches, 6 blueprint sheets, and 81 header paths passed cleanly.            | || [C.0] HUMAN     ||
+// || | WHY Everyday: Confirms all six unit benches, 6 blueprint sheets, and 103 header paths passed cleanly.           | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_bedrock_unit_ready(), bedrock_unit_status(), BEDROCK_UNIT_UMBRELLA_MODULE_ID & T4.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 unit tests in Block 4.                    | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||

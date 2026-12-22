@@ -80,6 +80,7 @@
 || | bytes_bulk : default=64MiB (67108864) | abs_max=1GiB (1073741824) | endian_owner : prelude/dialect.h (LE/BE)       | || [O.3] BULK/END  ||
 || | tryte5 : trits=5 | tail=3 | low5_max=31 | max_payload=242 | states=243 | spare=13                                  | || [O.3] TRYTE5    ||
 || | sentinels : floor=243 (0xF3) | ceil=255 (0xFF) | byte_states=256 | rail_states=4 | t3_states=8                     | || [O.3] T3_RAILS  ||
+|| | spec_pod : omnicode_prelude_spec_table_t | magic=PRE5 (0x35455250) | bytes=128 | limb=0x0000 | req=0x0000          | || [O.3] PRE5_POD  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: POLYGLOT DIALECT TIER CORRIDOR | Z=0 DIALECTS ]-----------------------------------------------------------+ || [O.4] DIALECTS  ||
 || | ROOM 2.3: ISO C, ISO C++ & ASSEMBLER DIALECT CORRIDOR                                                              | || [O.4] HEADER    ||
@@ -115,8 +116,8 @@
 || |   2 | 0x04 | triad     | include/bedrock/prelude/triad.h     | OMNI_CLEAR_IF, CATCH_OR, THROW_IF, TRIPWIRE*        | || [LEAF 2]        ||
 || |   3 | 0x08 | width     | include/bedrock/prelude/width.h     | OMNI_HOST_{WORD,TRIT,PTR}, BITS<->TRITS, lane_trits | || [LEAF 3]        ||
 || |   4 | 0x10 | order     | include/bedrock/prelude/order.h     | BARRIER, READ/WRITE_ONCE, nospec, atomic_rlx/xchg   | || [LEAF 4]        ||
-|| |   5 | 0x20 | bits      | include/bedrock/prelude/bits.h      | bswap, mul_wide/div128, align_down_u64, next_pow2   | || [LEAF 5]        ||
-|| |   6 | 0x40 | bytes     | include/bedrock/prelude/bytes.h     | copy, span_cmp/pfx/sfx, ct_eq, hex_bytes, dec_u64   | || [LEAF 6]        ||
+|| |   5 | 0x20 | bits      | include/bedrock/prelude/bits.h      | bswap, mul_wide/div128, range_u64_checked, next_pow2| || [LEAF 5]        ||
+|| |   6 | 0x40 | bytes     | include/bedrock/prelude/bytes.h     | copy, ct_eq, magic4/8_matches, is_all_zero, dec_u64 | || [LEAF 6]        ||
 || |   7 | 0x80 | trit_lift | include/bedrock/prelude/trit_lift.h | OMNI_RAIL_*, T3_MAKE/FLIP, PACK_5_3, eval_t3, pack53| || [LEAF 7]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: <Triangle> QUAD-STATE SIGNAL TRIAD TRUTH MAP (`+1 / 0 / -1 / -2`) | Z=0 CHAMBER ]-------------------------+ || [B.2] TRIAD     ||

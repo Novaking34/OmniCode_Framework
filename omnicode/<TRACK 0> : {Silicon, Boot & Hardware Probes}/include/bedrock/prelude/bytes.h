@@ -218,6 +218,16 @@ enum omnicode_prelude_bytes_axioms {                                            
 #define OMNI_BYTES_OVER_SPAN65537 ((size_t)OMNI_U_CONST(65537))                                                      // | || [PIN] OVER_65K  ||
 /** @brief Legacy alias retaining 4097B constant name mapped to over-64KiB probe (65537B). */                        // | || [O.3.2] DOC_O4K ||
 #define OMNI_BYTES_OVER_SPAN4097 OMNI_BYTES_OVER_SPAN65537                                                           // | || [PIN] OVER_4097 ||
+/** @brief Canonical byte width of a 4-byte ASCII magic signature (4 B). */                                          // | || [O.3.2] DOC_M4B ||
+#define OMNI_BYTES_MAGIC4_BYTES ((size_t)OMNI_U_CONST(4))                                                            // | || [PIN] MAG4_4B   ||
+/** @brief Canonical byte width of an 8-byte ASCII magic signature (8 B). */                                         // | || [O.3.2] DOC_M8B ||
+#define OMNI_BYTES_MAGIC8_BYTES ((size_t)OMNI_U_CONST(8))                                                            // | || [PIN] MAG8_8B   ||
+/** @brief Internal helper packing bytes 0..1 of a 4-byte little-endian ASCII magic word. */                         // | || [O.3.2] DOC_MGL ||
+#define OMNI_MG4_LO_(a, b) (((uint32_t)(uint8_t)(a)) | (((uint32_t)(uint8_t)(b)) << 8U))                             // | || [O.3.2] MG4_LO  ||
+/** @brief Internal helper packing bytes 2..3 of a 4-byte little-endian ASCII magic word. */                         // | || [O.3.2] DOC_MGH ||
+#define OMNI_MG4_HI_(c, d) ((((uint32_t)(uint8_t)(c)) << 16U) | (((uint32_t)(uint8_t)(d)) << 24U))                   // | || [O.3.2] MG4_HI  ||
+/** @brief Pack four 7-bit ASCII bytes into a canonical little-endian uint32_t magic word. */                        // | || [O.3.2] DOC_MG4 ||
+#define OMNI_MAGIC4_LE(a, b, c, d) (OMNI_MG4_LO_(a, b) | OMNI_MG4_HI_(c, d))                                         // | || [PIN] MAGIC4_LE ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Copy-Capacity Corridor, Scrub Lock & Byte Policy POD Ontology | Z=0 FALLBACK ]------------+ || [O.4] FALLBACK  ||
@@ -945,6 +955,26 @@ OMNI_NODISCARD static inline enum omnicode_bytes_status omni_freeze_span_once(  
   OMNI_CLEAR_IF(len > 0U, OMNI_BYTES_PROCEED);                                                                       // | || [B.2.1] FRZ_CLR ||
   return OMNI_BYTES_AWAIT;                                                                                         // ==| || [B.2.1] FRZ_AWT ||
 }                                                                                                                    // | || [B.2.1] END_FRZ ||
+/** @brief Constant-time 4-byte ASCII magic match (returns false on OMNI_NULL). */                                   // | || [B.2.1] DOC_M4M ||
+OMNI_NODISCARD static inline bool omni_magic4_matches(                                                               // | || [B.2.1] FN_M4M1 ||
+    const void *buf4, char c0, char c1, char c2, char c3) OMNI_NOEXCEPT {                                            // | || [B.2.1] FN_M4M2 ||
+  const uint8_t exp[OMNI_BYTES_MAGIC4_BYTES] = {                                                                     // | || [B.2.1] M4M_EX1 ||
+      (uint8_t)c0, (uint8_t)c1, (uint8_t)c2, (uint8_t)c3};                                                           // | || [B.2.1] M4M_EX2 ||
+  if (buf4 == OMNI_NULL) { return false; }                                                                           // | || [B.2.1] M4M_NL  ||
+  return omni_ct_bytes_eq((const uint8_t *)buf4, exp, OMNI_BYTES_MAGIC4_BYTES);                                    // ==| || [B.2.1] M4M_RET ||
+}                                                                                                                    // | || [B.2.1] END_M4M ||
+/** @brief Constant-time 8-byte ASCII magic match (returns false on OMNI_NULL). */                                   // | || [B.2.1] DOC_M8M ||
+OMNI_NODISCARD static inline bool omni_magic8_matches(                                                               // | || [B.2.1] FN_M8M1 ||
+    const void *buf8, const char *magic8) OMNI_NOEXCEPT {                                                            // | || [B.2.1] FN_M8M2 ||
+  if ((buf8 == OMNI_NULL) || (magic8 == OMNI_NULL)) { return false; }                                                // | || [B.2.1] M8M_NL  ||
+  return omni_ct_bytes_eq((const uint8_t *)buf8,                                                                     // | || [B.2.1] M8M_RT1 ||
+      (const uint8_t *)(const void *)magic8, OMNI_BYTES_MAGIC8_BYTES);                                             // ==| || [B.2.1] M8M_RT2 ||
+}                                                                                                                    // | || [B.2.1] END_M8M ||
+/** @brief Constant-time all-zero span check delegating canonically to omni_ct_is_zero(). */                         // | || [B.2.1] DOC_AZR ||
+OMNI_NODISCARD static inline bool omni_bytes_is_all_zero(                                                            // | || [B.2.1] FN_AZR1 ||
+    const void *buf, size_t len) OMNI_NOEXCEPT {                                                                     // | || [B.2.1] FN_AZR2 ||
+  return omni_ct_is_zero(buf, len);                                                                                // ==| || [B.2.1] AZR_RET ||
+}                                                                                                                    // | || [B.2.1] END_AZR ||
 // || | ---[ B.2.2: Stack-Only 8B Byte Policy Validator & Validate-Before-Write Atomic Resolver ]---------------------- | || [B.2.2] RESOLVE ||
 /** @brief Validate 8B byte policy card: +1 PROCEED, -1 ROLLBACK (skew/cap), -2 HALT (no scrub). */                  // | || [B.2.2] DOC_VAL ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [B.2.2] RET_VAL ||
@@ -1329,7 +1359,14 @@ omni_bytes_sec2_never_fail(void) OMNI_NOEXCEPT {                                
     omni_zero_bytes(sp_buf, sizeof(sp_buf));                                                                         // | || [A.2.1] SP_ZRO  ||
     ops_a = ops_a && (sp_buf[0] == '\0') && (sp_buf[3] == '\0')                                                      // | || [A.2.1] SP_ZCK  ||
         && omni_ct_is_zero(sp_buf, sizeof(sp_buf)) && omni_ct_is_zero(OMNI_NULL, 0U)                                 // | || [A.2.1] CZ_OK   ||
-        && !omni_ct_is_zero(OMNI_NULL, 4U) && !omni_ct_is_zero(raw_a, sizeof(raw_a));                                // | || [A.2.1] CZ_BAD  ||
+        && !omni_ct_is_zero(OMNI_NULL, 4U) && !omni_ct_is_zero(raw_a, sizeof(raw_a))                                 // | || [A.2.1] CZ_BAD  ||
+        && omni_bytes_is_all_zero(sp_buf, sizeof(sp_buf)) && !omni_bytes_is_all_zero(raw_a, 4U)                      // | || [A.2.1] AZ_CK   ||
+        && (OMNI_MAGIC4_LE('P', 'R', 'E', '5') == (uint32_t)0x35455250U)                                             // | || [A.2.1] MG4_LE  ||
+        && omni_magic4_matches("PRE5", 'P', 'R', 'E', '5')                                                           // | || [A.2.1] MG4_OK  ||
+        && !omni_magic4_matches("PRE4", 'P', 'R', 'E', '5')                                                          // | || [A.2.1] MG4_NO  ||
+        && !omni_magic4_matches(OMNI_NULL, 'P', 'R', 'E', '5')                                                       // | || [A.2.1] MG4_NL  ||
+        && omni_magic8_matches("OMNI0123", "OMNI0123")                                                               // | || [A.2.1] MG8_OK  ||
+        && !omni_magic8_matches("OMNI0124", "OMNI0123");                                                             // | || [A.2.1] MG8_NO  ||
     {                                                                                                                // | || [A.2.1] HX_OPN  ||
       uint8_t nib = 0x5AU;                                                                                           // | || [A.2.1] HX_NIB  ||
       char hx2[2] = {'?', '?'};                                                                                      // | || [A.2.1] HX_H2   ||
@@ -1416,7 +1453,8 @@ omni_bytes_self_audit(void) OMNI_NOEXCEPT {                                     
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 /** @brief Legacy bool self-audit bridge for Floor 0 prelude.h & c_prelude_test.c consumers. */                      // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_prelude_bytes_self_audit(void) OMNI_NOEXCEPT {                                // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_order_self_audit() && (omni_bytes_self_audit() == OMNI_BYTES_PROCEED);                       // ==| || [A.2.1] LEG_RET ||
+  return ((unsigned int)OMNI_PRELUDE_ORDER_SEALED != 0U)                                                             // | || [A.2.1] LEG_UP  ||
+      && (omni_bytes_self_audit() == OMNI_BYTES_PROCEED);                                                          // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Signal Triad Gate | AUDIT --> CLOSING ]---------------+ || [A.3] TRIAD     ||

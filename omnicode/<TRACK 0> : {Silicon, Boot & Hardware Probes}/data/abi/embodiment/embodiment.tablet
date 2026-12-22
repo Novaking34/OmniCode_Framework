@@ -68,7 +68,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 4D EMBODIMENT BOUNDS & POD GEOMETRY | Z=0 RULER ]---------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4D EMBODIMENT POD GEOMETRY, EMB5/HUD5 MAGICS & SUB-HUB CORRIDOR                                    | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x1000 (Wave D) | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coherent_dag : 3 (00, 01, 03)       | || [O.3] BASE      ||
+|| | rev : 5 | limb : 0x1000 | req : 0x009D | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coh_dag : 3 (00, 01, 03)          | || [O.3] BASE      ||
 || | senses/hud: channels=8 (2Ch+2Ph+1Br+2Mn+1Sp=0xFF) | layers=3 (L0..L2) | conf_max=1000 | pkt=32B | proprio=32B      | || [O.3] SNS_HUD   ||
 || | hub/wire  : hud=32B (HUD5=0x48554435) | presence=32B | cfg=8B | fc=20B | spec_tbl=128B (EMB5=0x454D4235) | heap=0  | || [O.3] HUB_PASS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -131,7 +131,7 @@
 || | WHY Systems: Verify (2 leaves, 0x03, Limb 0x1000, 32B/128B PODs) + Validate (C99..C23/C++20..23 Flr 4D).           | || [A.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coherent=3/4 | limb=0x1000 | ch=8 | layers=3 | EMB5/HUD5            | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coh=3/4 | limb=0x1000 | req=0x009D | ch=8 | layers=3 | EMB5/HUD5    | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true| || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : pkt=32B | proprio=32B | hud=32B | presence=32B | spec=128B | vectors=12                 | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

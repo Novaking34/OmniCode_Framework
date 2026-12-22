@@ -1,31 +1,31 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Tier-4 System Suite: 81+9 Headers, 6 Stds & Playtest          | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Tier-4 System Suite: 103 Headers, 6 Stds & Playtest           | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
 // || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/bedrock.rs                    | || [M.1] FILE      ||
 // || | @id            omnicode.track0.tests.system.bedrock                                                             | || [M.2] IDENTITY  ||
 // || | @group         track0.tests.system                                                                              | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 5 - Tier 4 Bedrock C/C++ Matrix, 90-Header Board & Playtest Gate                   | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 5 - Tier 4 Bedrock C/C++ Matrix, 103-Header Board & Playtest Gate                  | || [M.2] LAYER     ||
 // || | @archetype     verification | system_test_module                                                                | || [M.2] KIND      ||
 // || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-22                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Bedrock Cross-Language System Suite                                             | || [M.4] SYSTEM    ||
-// || | @role          Enforce 6-Std C99..C23/C++20..23 Compilation, 81+9 Headers & 12-Gate Playtest                    | || [M.4] ROLE      ||
+// || | @role          Enforce 6-Std C99..C23/C++20..23 Compilation, 103 Headers & 12-Gate Playtest                     | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Section Full Bedrock System Matrix)                         | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 + GCC/G++ (-Wall -Wextra -Wpedantic -Werror) matrix                        | || [M.5] CHASSIS   ||
-// || | @scale         O(6) C/C++ builds x 2 binaries + 81 active + 9 0:AWAIT header hygiene + live playtest            | || [M.5] SCALE     ||
-// || | @seams         compiles: c_dual_reader_parity.c + orchestrator | runs: track0_playtest | checks: 90 headers     | || [M.6] SEAMS     ||
+// || | @scale         O(6) C/C++ builds x 2 binaries + 103 active + 0 stub header hygiene + live playtest              | || [M.5] SCALE     ||
+// || | @seams         compiles: c_dual_reader_parity.c + orchestrator | runs: track0_playtest | checks: 103 headers    | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol & keeps #[test] strictly inside Block 4.                    | || [M.6] INVAR 2   ||
-// || |                3. Verifies 6 C/C++ standards, 81 active + 9 0-byte Pass-2 headers, and 12-gate playtest.        | || [M.6] INVAR 3   ||
+// || |                3. Verifies 6 C/C++ standards, 103 active + 0 Pass-2 stub headers, and 12-gate playtest.         | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv 2 Samuel 22:31                                                                                 : || [Z:-1] KJV (0)  ||
@@ -40,7 +40,7 @@
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Automates full C/C++ header checks and live playtest verification in cargo test.     : || [Z:-1] HUMAN    ||
-// ||   :   For Systems Programmers & Architects: Exercises c99..c++23 parity, 81+9 headers & checked=38 playtest.      : || [Z:-1] ENGINE   ||
+// ||   :   For Systems Programmers & Architects: Exercises c99..c++23 parity, 103 headers & checked=40 playtest.       : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -59,8 +59,8 @@ use crate::common;                                                              
 use omnicode_track0::bedrock_self_audit;                                                                             // | || [O.2] USE_BSA   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Canonical 81 Active + 9 Pass-2 0:AWAIT Track 0 C/C++ Headers | Z=0 BOUNDS ]----------------------------+ || [O.3] Z=0 BOX   ||
-const TRACK0_HEADERS: [&str; 81] = [                                                                                 // | || [O.3] HDR_ARR   ||
+// || +---[ O.3: Canonical 103 Active + 0 Pass-2 Stub Track 0 C/C++ Headers | Z=0 BOUNDS ]------------------------------+ || [O.3] Z=0 BOX   ||
+const TRACK0_HEADERS: [&str; 103] = [                                                                                // | || [O.3] HDR_ARR   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.3] HDR_0A    ||
     "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.3] HDR_0B    ||
     "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.3] HDR_0C    ||
@@ -82,18 +82,21 @@ const TRACK0_HEADERS: [&str; 81] = [                                            
     "capabilities/types.h", "capabilities/envelope.h", "capabilities/bus.h",                                         // | || [O.3] HDR_4A    ||
     "capabilities/probe.h", "capabilities/capabilities.h",                                                           // | || [O.3] HDR_4A2   ||
     "fs/types.h", "fs/sector.h", "fs/ofd.h", "fs/zone.h", "fs/fs.h",                                                 // | || [O.3] HDR_4B    ||
+    "landmarks/types.h", "landmarks/addresses.h", "landmarks/firmware.h",                                            // | || [O.3] HDR_4C1   ||
+    "landmarks/topology.h", "landmarks/modules.h", "landmarks/flight_recorder.h",                                    // | || [O.3] HDR_4C2   ||
+    "landmarks/handoff.h", "landmarks/landmarks.h",                                                                  // | || [O.3] HDR_4C3   ||
     "embodiment/sense_bridge.h", "embodiment/presence.h", "embodiment/embodiment.h",                                 // | || [O.3] HDR_4D    ||
     "sabbath/lifecycle.h", "sabbath/quiesce.h", "sabbath/sabbath.h",                                                 // | || [O.3] HDR_4E    ||
     "quarantine/catch_all.h", "quarantine/choice.h", "quarantine/quarantine.h",                                      // | || [O.3] HDR_4F    ||
-    "readers/tablet.h", "readers/sentinels.h", "readers/registers.h", "readers/readers.h",                           // | || [O.3] HDR_5     ||
+    "readers/tablet.h", "readers/sentinels.h", "readers/registers.h",                                                // | || [O.3] HDR_5A    ||
+    "readers/trit.h", "readers/integrity.h", "readers/time.h", "readers/std.h",                                      // | || [O.3] HDR_5B    ||
+    "readers/vault.h", "readers/isa.h", "readers/capabilities.h", "readers/fs.h",                                    // | || [O.3] HDR_5C    ||
+    "readers/landmarks.h", "readers/embodiment.h", "readers/sabbath.h",                                              // | || [O.3] HDR_5D    ||
+    "readers/quarantine.h", "readers/config.h", "readers/profiles.h",                                                // | || [O.3] HDR_5E    ||
+    "readers/readers.h",                                                                                             // | || [O.3] HDR_5     ||
     "bedrock.h",                                                                                                     // | || [O.3] HDR_6     ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
-const TRACK0_PASS2_PLACEHOLDERS: [&str; 9] = [                                                                       // | || [O.3] P2_ARR    ||
-    "landmarks/addresses.h", "landmarks/flight_recorder.h",                                                          // | || [O.3] P2_4B1    ||
-    "landmarks/handoff.h", "landmarks/landmarks.h",                                                                  // | || [O.3] P2_4B2    ||
-    "readers/trit.h", "readers/capabilities.h", "readers/landmarks.h",                                               // | || [O.3] P2_5A     ||
-    "readers/config.h", "readers/profiles.h",                                                                        // | || [O.3] P2_5B     ||
-];                                                                                                                   // | || [O.3] P2_END    ||
+const TRACK0_PASS2_PLACEHOLDERS: [&str; 0] = [];                                                                     // | || [O.3] P2_ARR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Strict Polyglot C/C++ Standard Tiers | Z=0 SURFACE ]---------------------------------------------------+ || [O.4] Z=0 BOX   ||
@@ -147,9 +150,9 @@ const SYS_BEDROCK_ID: &str = "omnicode.track0.tests.system.bedrock";            
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: Compile-Time 81 Active + 9 Pass-2 Placeholder Header Pins | Z=0 PINS ]---------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_HEADERS.len() == 81);                                                                   // | || [A.1] PIN_HDR81 ||
-const _: () = assert!(TRACK0_PASS2_PLACEHOLDERS.len() == 9);                                                         // | || [A.1] PIN_P2_9  ||
+// || +---[ A.1: Compile-Time 103 Active + 0 Pass-2 Placeholder Header Pins | Z=0 PINS ]--------------------------------+ || [A.1] Z=0 BOX   ||
+const _: () = assert!(TRACK0_HEADERS.len() == 103);                                                                  // | || [A.1] PIN_HDR   ||
+const _: () = assert!(TRACK0_PASS2_PLACEHOLDERS.is_empty());                                                         // | || [A.1] PIN_P2_0  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Bedrock Self-Audit Probe | Z=0 AUDIT ]----------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -171,7 +174,8 @@ fn test_sys_bedrock_sec1_always_pass_six_std_c_cpp_parity_and_playtest() {      
         let (ocode, oout, oerr) = common::compile_and_run_c_orchestrator("gcc", std);                                // | || [A.3] T1_CO     ||
         assert_eq!(ocode, 0, "gcc -std={std} orchestrator failed: {oerr}");                                          // | || [A.3] T1_COA    ||
         assert!(                                                                                                     // | || [A.3] T1_COO1   ||
-            oout.contains("TRACK0_C_ORCHESTRATOR_OK (+1:PROCEED") && oout.contains("s4=0x3F"),                       // | || [A.3] T1_COO2   ||
+            oout.contains("TRACK0_C_ORCHESTRATOR_OK (+1:PROCEED")                                                    // | || [A.3] T1_COO2   ||
+                && oout.contains("s3=0x408F") && oout.contains("s4=0xFFFF"),                                         // | || [A.3] T1_COO2B  ||
         );                                                                                                           // | || [A.3] T1_COO3   ||
     }                                                                                                                // | || [A.3] T1_CLPE   ||
     for std in CPP_STDS {                                                                                            // | || [A.3] T1_XLP    ||
@@ -181,7 +185,8 @@ fn test_sys_bedrock_sec1_always_pass_six_std_c_cpp_parity_and_playtest() {      
         let (ocode, oout, oerr) = common::compile_and_run_c_orchestrator("g++", std);                                // | || [A.3] T1_XO     ||
         assert_eq!(ocode, 0, "g++ -std={std} orchestrator failed: {oerr}");                                          // | || [A.3] T1_XOA    ||
         assert!(                                                                                                     // | || [A.3] T1_XOO1   ||
-            oout.contains("TRACK0_C_ORCHESTRATOR_OK (+1:PROCEED") && oout.contains("s4=0x3F"),                       // | || [A.3] T1_XOO2   ||
+            oout.contains("TRACK0_C_ORCHESTRATOR_OK (+1:PROCEED")                                                    // | || [A.3] T1_XOO2   ||
+                && oout.contains("s3=0x408F") && oout.contains("s4=0xFFFF"),                                         // | || [A.3] T1_XOO2B  ||
         );                                                                                                           // | || [A.3] T1_XOO3   ||
     }                                                                                                                // | || [A.3] T1_XLPE   ||
     if let Some(bin) = common::resolve_playtest_bin() {                                                              // | || [A.3] T1_PT1    ||
@@ -191,9 +196,9 @@ fn test_sys_bedrock_sec1_always_pass_six_std_c_cpp_parity_and_playtest() {      
         assert!(out.status.success());                                                                               // | || [A.3] T1_PT5    ||
         let txt = String::from_utf8_lossy(&out.stdout);                                                              // | || [A.3] T1_PT6    ||
         assert!(txt.contains("[0] HOST CHASSIS, SILICON-CELL RESONANCE & 8-BIT LIMB DAG"));                          // | || [A.3] T1_PT7    ||
-        assert!(txt.contains("[3] THIRTY-EIGHT-SCHEMA DATA IDENTITY PARITY"));                                       // | || [A.3] T1_PT7B   ||
+        assert!(txt.contains("[3] FORTY-SCHEMA DATA IDENTITY PARITY"));                                              // | || [A.3] T1_PT7B   ||
         assert!(txt.contains("10/10 traps | 6 omni"));                                                               // | || [A.3] T1_PT8    ||
-        assert!(txt.contains("TRACK0_PLAYTEST checked=38 parity=exact VERDICT: +1:PROCEED"));                        // | || [A.3] T1_PT9    ||
+        assert!(txt.contains("TRACK0_PLAYTEST checked=40 parity=exact VERDICT: +1:PROCEED"));                        // | || [A.3] T1_PT9    ||
     }                                                                                                                // | || [A.3] T1_PTE    ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (Non-Existent Track Root Rejection by Compiled C23 Harness)                                 // | || [A.3] SEC2      ||

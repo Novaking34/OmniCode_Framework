@@ -155,6 +155,7 @@
 || | 8..9 |    2 | u16  | view_cols_min  | 80 (`VIEW_COLS_RESCUE`)                                                      | || [PROBE 8..9]    ||
 || |10..11|    2 | u16  | view_cols_max  | 143 (`VIEW_COLS_SOVEREIGN`)                                                  | || [PROBE 10..11]  ||
 || | REV5 | 8/20 | POD  | cfg / fc       | 8B cfg (tier=0, req64=0, up=0x07/0xFF) & 20B Flight Card (baton 0x08)        | || [POD 8B/20B]    ||
+|| | POD  | 128B | SPEC | CHS5 / PRF5    | chassis_spec_table (CHS5 0x35534843) & profile_spec_table (PRF5 0x35465250)  | || [POD 128B x2]   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
 ||   : @body_contract archetype=data_contract|subsystems=4|no_leak=true                                                 : || [BODY CONTRACT] ||

@@ -191,6 +191,44 @@ extern "C" {                                                                    
 #define OMNI_REG_OPTION4_BUS_SLOT (-7)                                                                             // ==| || [PIN] OPT4_BUS  ||
 /** @brief Option 4 fixed signed slot index for 48-bit CPU capability mask (@-8 whose/rights). */                    // | || [O.3.1] DOC_OC8 ||
 #define OMNI_REG_OPTION4_RIGHTS_SLOT (-8)                                                                          // ==| || [PIN] OPT4_CAP  ||
+/** @brief Architectural signed CSR slot index for @-3 its/local topology word (-3). */                              // | || [O.3.1] DOC_CS3 ||
+#define OMNI_REG_CSR_ITS_LOCAL (-3)                                                                                // ==| || [PIN] CSR_M3    ||
+/** @brief Architectural signed CSR slot index for @-6 yourself/clock monotonic word (-6). */                        // | || [O.3.1] DOC_CS6 ||
+#define OMNI_REG_CSR_YOURSELF_CLOCK (-6)                                                                           // ==| || [PIN] CSR_M6    ||
+/** @brief Bit shift for cpu_slot_u16 inside @-3 its/local packed 64b CSR word (16). */                              // | || [O.3.1] DOC_LCP ||
+#define OMNI_REG_ITS_LOCAL_CPU_SHIFT OMNI_U_CONST(16)                                                                // | || [PIN] LCP_SH16  ||
+/** @brief Bit shift for apic_u16 inside @-3 its/local packed 64b CSR word (32). */                                  // | || [O.3.1] DOC_LAP ||
+#define OMNI_REG_ITS_LOCAL_APIC_SHIFT OMNI_U_CONST(32)                                                               // | || [PIN] LAP_SH32  ||
+/** @brief Bit shift for smt_u8 inside @-3 its/local packed 64b CSR word (48). */                                    // | || [O.3.1] DOC_LSM ||
+#define OMNI_REG_ITS_LOCAL_SMT_SHIFT OMNI_U_CONST(48)                                                                // | || [PIN] LSM_SH48  ||
+/** @brief Bit shift for numa_u8 inside @-3 its/local packed 64b CSR word (56). */                                   // | || [O.3.1] DOC_LNM ||
+#define OMNI_REG_ITS_LOCAL_NUMA_SHIFT OMNI_U_CONST(56)                                                               // | || [PIN] LNM_SH56  ||
+/** @brief 8-bit field mask for @-3 its/local numa_u8 & smt_u8 lanes (0xFF). */                                      // | || [O.3.1] DOC_LM8 ||
+#define OMNI_REG_ITS_LOCAL_U8_MASK OMNI_U_CONST(0xFF)                                                                // | || [PIN] LCL_M8    ||
+/** @brief 16-bit field mask for @-3 its/local apic/cpu/flags lanes (0xFFFF). */                                     // | || [O.3.1] DOC_LM6 ||
+#define OMNI_REG_ITS_LOCAL_U16_MASK OMNI_U_CONST(0xFFFF)                                                             // | || [PIN] LCL_M16   ||
+/** @brief @-3 its/local flag bit 0: logical CPU online (0x0001). */                                                 // | || [O.3.1] DOC_LF0 ||
+#define OMNI_REG_ITS_LOCAL_FLAG_ONLINE OMNI_U_CONST(0x0001)                                                          // | || [PIN] LFL_ON    ||
+/** @brief @-3 its/local flag bit 1: bootstrap processor BSP (0x0002). */                                            // | || [O.3.1] DOC_LF1 ||
+#define OMNI_REG_ITS_LOCAL_FLAG_BSP OMNI_U_CONST(0x0002)                                                             // | || [PIN] LFL_BSP   ||
+/** @brief @-3 its/local flag bit 2: performance P-core class (0x0004). */                                           // | || [O.3.1] DOC_LF2 ||
+#define OMNI_REG_ITS_LOCAL_FLAG_PCORE OMNI_U_CONST(0x0004)                                                           // | || [PIN] LFL_PCR   ||
+/** @brief Valid low-byte flags mask for @-3 its/local (bits 8..15 must stay zero: 0x00FF). */                       // | || [O.3.1] DOC_LFM ||
+#define OMNI_REG_ITS_LOCAL_FLAG_MASK OMNI_U_CONST(0x00FF)                                                            // | || [PIN] LFL_MSK   ||
+/** @brief Low 48-bit monotonic tick field width inside @-6 yourself/clock CSR word (48). */                         // | || [O.3.1] DOC_YCB ||
+#define OMNI_REG_YCLK_TICKS_BITS OMNI_U_CONST(48)                                                                    // | || [PIN] YCK_B48   ||
+/** @brief Bit shift for 16-bit clock flags inside @-6 yourself/clock CSR word (48). */                              // | || [O.3.1] DOC_YCS ||
+#define OMNI_REG_YCLK_FLAGS_SHIFT OMNI_U_CONST(48)                                                                   // | || [PIN] YCK_SH48  ||
+/** @brief 48-bit mask isolating monotonic tick lane inside @-6 yourself/clock. */                                   // | || [O.3.1] DOC_YCM ||
+#define OMNI_REG_YCLK_TICKS_MASK ((((uint64_t)1U) << OMNI_REG_YCLK_TICKS_BITS) - (uint64_t)1U)                       // | || [PIN] YCK_M48   ||
+/** @brief @-6 yourself/clock flag bit 0: monotonic clock active (0x0001). */                                        // | || [O.3.1] DOC_YF0 ||
+#define OMNI_REG_YCLK_FLAG_MONOTONIC OMNI_U_CONST(0x0001)                                                            // | || [PIN] YFL_MON   ||
+/** @brief @-6 yourself/clock flag bit 1: tick frequency calibrated (0x0002). */                                     // | || [O.3.1] DOC_YF1 ||
+#define OMNI_REG_YCLK_FLAG_CALIBRATED OMNI_U_CONST(0x0002)                                                           // | || [PIN] YFL_CAL   ||
+/** @brief @-6 yourself/clock flag bit 2: Sabbath epoch marker active (0x0004). */                                   // | || [O.3.1] DOC_YF2 ||
+#define OMNI_REG_YCLK_FLAG_SABBATH_EPOCH OMNI_U_CONST(0x0004)                                                        // | || [PIN] YFL_SAB   ||
+/** @brief Valid low-byte flags mask for @-6 yourself/clock (bits 8..15 must stay zero: 0x00FF). */                  // | || [O.3.1] DOC_YFM ||
+#define OMNI_REG_YCLK_FLAG_MASK OMNI_U_CONST(0x00FF)                                                                 // | || [PIN] YFL_MSK   ||
 /** @brief Active low capability-rights bit width inside @-8 whose/rights (48 bits). */                              // | || [O.3.1] DOC_C48 ||
 #define OMNI_REG_CAP48_BITS OMNI_U_CONST(48)                                                                         // | || [PIN] CAP48=48  ||
 /** @brief Reserved high bits [48..63] inside @-8 whose/rights that must stay zero (16 bits). */                     // | || [O.3.1] DOC_C16 ||
@@ -986,6 +1024,65 @@ OMNI_NODISCARD static inline enum omnicode_reg_types_status omni_reg_types_resol
 // || | DOC: WHY  - Dogfoods Floor 0 width.h lanes and pins Zero-Upper default cleanly before bank.h writes RAM words.  | || [B.3] DOC_WHY   ||
 // || | DOC: HOW  - B.3.1 runs non-mutating lane classification, canary-safe sub-word writes & protocol status probes.  | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Policy Constructors, 4..128b Lane Classifier, Zero-Upper/Merge Sub-Word Write & Status ]----------- | || [B.3.1] OPS     ||
+/** @brief Pack @-3 its/local CSR word [numa8|smt8|apic16|cpu_slot16|flags16]. */                                    // | || [B.3.1] DOC_PIL ||
+OMNI_NODISCARD static inline uint64_t omni_reg_pack_its_local(                                                       // | || [B.3.1] FN_PIL1 ||
+    uint8_t numa_node, uint8_t smt_sibling, uint16_t apic_id, uint16_t cpu_slot, uint16_t flags                      // | || [B.3.1] FN_PIL2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_PIL3 ||
+  return (((uint64_t)numa_node) << OMNI_REG_ITS_LOCAL_NUMA_SHIFT)                                                    // | || [B.3.1] PIL_NM  ||
+      | (((uint64_t)smt_sibling) << OMNI_REG_ITS_LOCAL_SMT_SHIFT)                                                    // | || [B.3.1] PIL_SM  ||
+      | (((uint64_t)apic_id) << OMNI_REG_ITS_LOCAL_APIC_SHIFT)                                                       // | || [B.3.1] PIL_AP  ||
+      | (((uint64_t)cpu_slot) << OMNI_REG_ITS_LOCAL_CPU_SHIFT)                                                       // | || [B.3.1] PIL_CP  ||
+      | ((uint64_t)(flags & (uint16_t)OMNI_REG_ITS_LOCAL_FLAG_MASK));                                              // ==| || [B.3.1] PIL_FL  ||
+}                                                                                                                    // | || [B.3.1] END_PIL ||
+/** @brief Unpack @-3 its/local CSR word, rejecting dirty upper flag bits (bits 8..15 != 0). */                      // | || [B.3.1] DOC_UIL ||
+OMNI_NODISCARD static inline bool omni_reg_unpack_its_local(                                                         // | || [B.3.1] FN_UIL1 ||
+    uint64_t word,                                                                                                   // | || [B.3.1] FN_UIL2 ||
+    uint8_t *OMNI_RESTRICT out_numa,                                                                                 // | || [B.3.1] FN_UIL3 ||
+    uint8_t *OMNI_RESTRICT out_smt,                                                                                  // | || [B.3.1] FN_UIL4 ||
+    uint16_t *OMNI_RESTRICT out_apic,                                                                                // | || [B.3.1] FN_UIL5 ||
+    uint16_t *OMNI_RESTRICT out_cpu_slot,                                                                            // | || [B.3.1] FN_UIL6 ||
+    uint16_t *OMNI_RESTRICT out_flags                                                                                // | || [B.3.1] FN_UIL7 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_UIL8 ||
+  const uint16_t raw_fl = (uint16_t)(word & (uint64_t)OMNI_REG_ITS_LOCAL_U16_MASK);                                  // | || [B.3.1] UIL_FL  ||
+  if ((raw_fl & (uint16_t)(~OMNI_REG_ITS_LOCAL_FLAG_MASK)) != 0U) { return false; }                                  // | || [B.3.1] UIL_CK  ||
+  if (out_numa != OMNI_NULL) {                                                                                       // | || [B.3.1] UIL_NM1 ||
+    const uint64_t nm = (word >> OMNI_REG_ITS_LOCAL_NUMA_SHIFT);                                                     // | || [B.3.1] UIL_NM2 ||
+    *out_numa = (uint8_t)(nm & (uint64_t)OMNI_REG_ITS_LOCAL_U8_MASK);                                                // | || [B.3.1] UIL_NM3 ||
+  }                                                                                                                  // | || [B.3.1] UIL_NME ||
+  if (out_smt != OMNI_NULL) {                                                                                        // | || [B.3.1] UIL_SM1 ||
+    const uint64_t sm = (word >> OMNI_REG_ITS_LOCAL_SMT_SHIFT);                                                      // | || [B.3.1] UIL_SM2 ||
+    *out_smt = (uint8_t)(sm & (uint64_t)OMNI_REG_ITS_LOCAL_U8_MASK);                                                 // | || [B.3.1] UIL_SM3 ||
+  }                                                                                                                  // | || [B.3.1] UIL_SME ||
+  if (out_apic != OMNI_NULL) {                                                                                       // | || [B.3.1] UIL_AP1 ||
+    const uint64_t ap = (word >> OMNI_REG_ITS_LOCAL_APIC_SHIFT);                                                     // | || [B.3.1] UIL_AP2 ||
+    *out_apic = (uint16_t)(ap & (uint64_t)OMNI_REG_ITS_LOCAL_U16_MASK);                                              // | || [B.3.1] UIL_AP3 ||
+  }                                                                                                                  // | || [B.3.1] UIL_APE ||
+  if (out_cpu_slot != OMNI_NULL) {                                                                                   // | || [B.3.1] UIL_CP1 ||
+    const uint64_t cp = (word >> OMNI_REG_ITS_LOCAL_CPU_SHIFT);                                                      // | || [B.3.1] UIL_CP2 ||
+    *out_cpu_slot = (uint16_t)(cp & (uint64_t)OMNI_REG_ITS_LOCAL_U16_MASK);                                          // | || [B.3.1] UIL_CP3 ||
+  }                                                                                                                  // | || [B.3.1] UIL_CPE ||
+  if (out_flags != OMNI_NULL) { *out_flags = raw_fl; }                                                               // | || [B.3.1] UIL_WF  ||
+  return true;                                                                                                     // ==| || [B.3.1] UIL_OK  ||
+}                                                                                                                    // | || [B.3.1] END_UIL ||
+/** @brief Pack @-6 yourself/clock CSR word [flags16 (bits 48..63) | ticks48 (bits 0..47)]. */                       // | || [B.3.1] DOC_PYC ||
+OMNI_NODISCARD static inline uint64_t omni_reg_pack_yourself_clock(                                                  // | || [B.3.1] FN_PYC1 ||
+    uint64_t ticks48, uint16_t flags                                                                                 // | || [B.3.1] FN_PYC2 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_PYC3 ||
+  return (ticks48 & OMNI_REG_YCLK_TICKS_MASK)                                                                        // | || [B.3.1] PYC_TK  ||
+      | (((uint64_t)(flags & (uint16_t)OMNI_REG_YCLK_FLAG_MASK)) << OMNI_REG_YCLK_FLAGS_SHIFT);                    // ==| || [B.3.1] PYC_FL  ||
+}                                                                                                                    // | || [B.3.1] END_PYC ||
+/** @brief Unpack @-6 yourself/clock CSR word, rejecting dirty upper clock flag bits. */                             // | || [B.3.1] DOC_UYC ||
+OMNI_NODISCARD static inline bool omni_reg_unpack_yourself_clock(                                                    // | || [B.3.1] FN_UYC1 ||
+    uint64_t word,                                                                                                   // | || [B.3.1] FN_UYC2 ||
+    uint64_t *OMNI_RESTRICT out_ticks48,                                                                             // | || [B.3.1] FN_UYC3 ||
+    uint16_t *OMNI_RESTRICT out_flags                                                                                // | || [B.3.1] FN_UYC4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_UYC5 ||
+  const uint16_t raw_fl = (uint16_t)(word >> OMNI_REG_YCLK_FLAGS_SHIFT);                                             // | || [B.3.1] UYC_FL  ||
+  if ((raw_fl & (uint16_t)(~OMNI_REG_YCLK_FLAG_MASK)) != 0U) { return false; }                                       // | || [B.3.1] UYC_CK  ||
+  if (out_ticks48 != OMNI_NULL) { *out_ticks48 = word & OMNI_REG_YCLK_TICKS_MASK; }                                  // | || [B.3.1] UYC_TK  ||
+  if (out_flags != OMNI_NULL) { *out_flags = raw_fl; }                                                               // | || [B.3.1] UYC_WF  ||
+  return true;                                                                                                     // ==| || [B.3.1] UYC_OK  ||
+}                                                                                                                    // | || [B.3.1] END_UYC ||
 /** @brief Return compiled active Leaf 0 Register Types policy card (reflecting O.4.1/O.4.2). */                     // | || [B.3.1] DOC_DCF ||
 OMNI_NODISCARD static inline omnicode_reg_types_cfg_t                                                                // | || [B.3.1] RET_DCF ||
 omni_reg_types_default_cfg(void) OMNI_NOEXCEPT {                                                                     // | || [B.3.1] FN_DCF  ||

@@ -70,6 +70,8 @@ mod fs;                                                                         
 mod integrity;                                                                                                       // | || [O.2] MOD_INT   ||
 #[path = "bedrock/isa.rs"]                                                                                           // | || [O.2] PTH_ISA   ||
 mod isa;                                                                                                             // | || [O.2] MOD_ISA   ||
+#[path = "bedrock/landmarks.rs"]                                                                                     // | || [O.2] PTH_LMK   ||
+mod landmarks;                                                                                                       // | || [O.2] MOD_LMK   ||
 #[path = "bedrock/quarantine.rs"]                                                                                    // | || [O.2] PTH_QRN   ||
 mod quarantine;                                                                                                      // | || [O.2] MOD_QRN   ||
 #[path = "bedrock/registers.rs"]                                                                                     // | || [O.2] PTH_REG   ||
@@ -97,7 +99,7 @@ const SYS_TIER: u8 = 4;                                                         
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Header Inventory & Active Mask Exports | Z=0 SURFACE ]-------------------------------------------------+ || [O.4] Z=0 BOX   ||
 use omnicode_track0::{BEDROCK_ACTIVE_MASK_RUST, bedrock_mask_is_coherent};                                           // | || [O.4] USE_HB    ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 81] = [                                                                       // | || [O.4] HDR_ARR   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 103] = [                                                                      // | || [O.4] HDR_ARR   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.4] HDR_0A    ||
     "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.4] HDR_0B    ||
     "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.4] HDR_0C    ||
@@ -120,10 +122,18 @@ const EXPECTED_BEDROCK_HEADERS: [&str; 81] = [                                  
     "capabilities/types.h", "capabilities/envelope.h", "capabilities/bus.h",                                         // | || [O.4] HDR_4A1   ||
     "capabilities/probe.h", "capabilities/capabilities.h",                                                           // | || [O.4] HDR_4A2   ||
     "fs/types.h", "fs/sector.h", "fs/ofd.h", "fs/zone.h", "fs/fs.h",                                                 // | || [O.4] HDR_4B    ||
+    "landmarks/types.h", "landmarks/addresses.h", "landmarks/firmware.h",                                            // | || [O.4] HDR_4C1   ||
+    "landmarks/topology.h", "landmarks/modules.h", "landmarks/flight_recorder.h",                                    // | || [O.4] HDR_4C2   ||
+    "landmarks/handoff.h", "landmarks/landmarks.h",                                                                  // | || [O.4] HDR_4C3   ||
     "embodiment/sense_bridge.h", "embodiment/presence.h", "embodiment/embodiment.h",                                 // | || [O.4] HDR_4D    ||
     "sabbath/lifecycle.h", "sabbath/quiesce.h", "sabbath/sabbath.h",                                                 // | || [O.4] HDR_4E    ||
     "quarantine/catch_all.h", "quarantine/choice.h", "quarantine/quarantine.h",                                      // | || [O.4] HDR_4F    ||
-    "readers/sentinels.h", "readers/registers.h", "readers/tablet.h", "readers/readers.h",                           // | || [O.4] HDR_5     ||
+    "readers/tablet.h", "readers/sentinels.h", "readers/registers.h",                                                // | || [O.4] HDR_5A    ||
+    "readers/trit.h", "readers/integrity.h", "readers/time.h", "readers/std.h",                                      // | || [O.4] HDR_5B    ||
+    "readers/vault.h", "readers/isa.h", "readers/capabilities.h", "readers/fs.h",                                    // | || [O.4] HDR_5C    ||
+    "readers/landmarks.h", "readers/embodiment.h", "readers/sabbath.h",                                              // | || [O.4] HDR_5D    ||
+    "readers/quarantine.h", "readers/config.h", "readers/profiles.h",                                                // | || [O.4] HDR_5E    ||
+    "readers/readers.h",                                                                                             // | || [O.4] HDR_5     ||
 ];                                                                                                                   // | || [O.4] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
@@ -175,9 +185,9 @@ const fn sys_tier_bounds_ok() -> bool {                                         
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: Compile-Time Tier-4 Identity & 72-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
+// || +---[ A.1: Compile-Time Tier-4 Identity & 103-Header List Inventory Pins | Z=0 PINS ]-----------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(SYS_TIER == 4);                                                                                // | || [A.1] PIN_T4    ||
-const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 81);                                                         // | || [A.1] PIN_HD81  ||
+const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 103);                                                        // | || [A.1] PIN_HD103 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Runner Self-Audit Probe | Z=0 AUDIT ]-----------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -212,11 +222,11 @@ fn test_sys_harness_sec2_never_fail_tier_bounds() {                             
     assert_ne!(SYS_TIER, 2);                                                                                         // | || [A.3] T2_NE2    ||
     assert_ne!(SYS_TIER, 3);                                                                                         // | || [A.3] T2_NE3    ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (Runner Identity, 72-Header List & 0x3F Active Mask Closure)                                // | || [A.3] SEC3      ||
+// Section 3: Invariants (Runner Identity, 103-Header List & 0x3F Active Mask Closure)                               // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_sys_harness_sec3_invariants_id() {                                                                           // | || [A.3] T3_FN     ||
     assert_eq!(SYS_HARNESS_ID, "omnicode.track0.tests.system");                                                      // | || [A.3] T3_ID     ||
-    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 81);                                                                  // | || [A.3] T3_HD81   ||
+    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 103);                                                                 // | || [A.3] T3_HD103  ||
     assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_M3F    ||
     assert!(sys_tier_bounds_ok());                                                                                   // | || [A.3] T3_BND    ||
 }                                                                                                                    // | || [A.3] T3_END    ||

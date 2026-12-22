@@ -145,6 +145,11 @@ shed_to_scalar_mask_hex = "0x00000000001000FF"                                  
 shed_all_mask_hex = "0x0000FFFFFFFFFFFF"                                                                              # | || [O.3] SHD_ALL   ||
 workstation_class_ram_mib = 65536                                                                                     # | || [O.3] WK_RAM    ||
 zero_brick_ram_reserve_mib = 3072                                                                                     # | || [O.3] ZB_RAM    ||
+c_profile_spec_owner = "include/bedrock/chassis/chassis.h"                                                            # | || [O.3] PRF_OWN   ||
+c_profile_spec_struct = "omnicode_profile_spec_table_t"                                                               # | || [O.3] PRF_STR   ||
+profile_spec_magic = "PRF5"                                                                                           # | || [O.3] PRF_MAG   ||
+profile_spec_magic_hex = "0x35465250"                                                                                 # | || [O.3] PRF_HEX   ||
+profile_spec_bytes = 128                                                                                              # | || [O.3] PRF_128   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: SIXTEEN HAL PERIPHERAL READINESS BITS IN SRAM HalBusDescriptor (`@-7 them/bus`) | Z=0 CHAMBER ]---------+ || [O.4] CAP       ||
 # || | DOC: WHAT - Latches 16 HAL readiness bits (`0..15`, expandable `64+`) in `HalBusDescriptor` (`@-7 them/bus`).    | || [O.4] DOC_WHAT  ||

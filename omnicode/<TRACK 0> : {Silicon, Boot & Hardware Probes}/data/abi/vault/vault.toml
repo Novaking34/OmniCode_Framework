@@ -118,6 +118,7 @@ zero_raw_landmark_deref = true                                                  
 [vault_bounds]                                                                                                        # | || [O.3] BOUNDS    ||
 vault_interface_rev = 5                                                                                               # | || [O.3] REV=5     ||
 bedrock_limb_bit_hex = "0x0040"                                                                                       # | || [O.3] LIMB=0040 ||
+req_limb_mask_hex = "0x000F"                                                                                          # | || [O.3] REQ=000F  ||
 bedrock_mount_deferred_wave = "Wave D (bedrock.h frozen at 0x3F in Wave B.4)"                                         # | || [O.3] DEFER_WD  ||
 leaf_count = 6                                                                                                        # | || [O.3] LEAVES=6  ||
 header_count = 7                                                                                                      # | || [O.3] HDRS=7    ||

@@ -19,21 +19,21 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-06                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-21                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-22                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Immune Verification System                         | || [M.4] SYSTEM    ||
-# || | @role          Index 13 Tryte5 Trunks, 17 Per-Header Shards (489 codes) & 80 Active Header Bindings              | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Pure Rank-1 Register -> 17 Rank-0 Shards)        | || [M.4] MATURITY  ||
+# || | @role          Index 13 Tryte5 Trunks, 19 Per-Header Shards (599 codes) & 103 Active Header Bindings             | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Pure Rank-1 Register -> 19 Rank-0 Shards)        | || [M.4] MATURITY  ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
-# || | @scale         13 Trunks -> 17 Floor Shards (489 file-derived codes) -> 80 active .h (+9 0B stubs)               | || [M.5] SCALE     ||
+# || | @scale         13 Trunks -> 19 Floor Shards (599 file-derived codes) -> 103 active .h (+0 0B stubs)              | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @seams         sibling: include/registry.toml | shards: data/abi/error_codes/ | policy: verify/registry.toml     | || [M.6] WIRING    ||
 # || | @invariants    1. Zero legacy Watchman policy shim: [watchman_policy] lives cleanly in verify/registry.toml.     | || [M.6] INVAR 1   ||
-# || |                2. Zero monolith duplication: all 489 atomic codes live in 17 Rank-0 per-.h shards.               | || [M.6] INVAR 2   ||
-# || |                3. Every one of 80 active headers matches its shard code_count, band & trunks_used 1:1.           | || [M.6] INVAR 3   ||
+# || |                2. Zero monolith duplication: all 599 atomic codes live in 19 Rank-0 per-.h shards.               | || [M.6] INVAR 2   ||
+# || |                3. Every one of 103 active headers matches its shard code_count, band & trunks_used 1:1.          | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 # ||   : @scripture_kjv Ezekiel 33:6                                                                                    : || [Z:-1] KJV (0)  ||
@@ -43,11 +43,11 @@
 # ||   : @scripture_web Ezekiel 33:3                                                                                    : || [Z:-1] WEB (+1) ||
 # ||   :   "if, when he sees the sword come on the land, he blow the trumpet, and warn the people;" [C87.147]           : || [Z:-1] LIGHT    ||
 # ||   : @principle     A faithful watchman ledger sounds distinct error codes and warnings before faults cascade       : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:46cfa13301dc306251f1772c:db0a65b4664841eba3682ccb8dce2326963e8692ae598584       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:bdafc354c86ede8db0dd5b3a:69c2c11cdb572e82a76d88df5c64582ece8cb9b47ccec3c3       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
-# ||   : For Everyday Builders: Pure breaker-panel directory next to include/registry.toml mapping all 17 error charts. : || [M.8] HUMAN     ||
-# ||   : For Systems Architects: Pure Rank-1 register linking 13 trunks, 17 Rank-0 shards (489 codes) & 80 headers.     : || [M.8] ENGINE    ||
+# ||   : For Everyday Builders: Pure breaker-panel directory next to include/registry.toml mapping all 19 error charts. : || [M.8] HUMAN     ||
+# ||   : For Systems Architects: Pure Rank-1 register linking 13 trunks, 19 Rank-0 shards (599 codes) & 103 headers.    : || [M.8] ENGINE    ||
 # ||   : @metadata_contract archetype=toml_registry | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -58,7 +58,7 @@
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Pure Rank-1 Error Register Map (O.0 -> O.1..O.6) | Z=0 INDEX ]--------------------------+ || [REQ] O.0 INDEX ||
 # || | - [O.1..O.2] [schema] + [opening.policy] (pure Rank-1 register; Watchman policy lives in verify/registry.toml).  | || [O.0] ITEM_1    ||
-# || | - [O.3..O.4] [ledger_bounds] + [error_register_bounds] (80 active .h, 9 0B stubs, 489 codes, 0 on +1).           | || [O.0] ITEM_2    ||
+# || | - [O.3..O.4] [ledger_bounds] + [error_register_bounds] (103 active .h, 0 stubs, 599 codes, 0 on +1).             | || [O.0] ITEM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Identifies this pure Rank-1 error-code register alongside include/registry.toml.                     | || [O.1] DOC_WHAT  ||
@@ -92,47 +92,47 @@ legacy_stale_policy_retired = true                                              
 wired_to_parsers = false                                                                                              # | || Z=0 | UNWIRED   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: REGISTER CAPACITY ([ledger_bounds]) | Z=0 CHAMBER ]-----------------------------------------------------+ || [REQ] O.3 BOUNDS||
-# || | DOC: WHAT - Pins 13 Tryte5 trunks, 17 per-header shards, 80 active headers & 489 atomic codes.                   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Pins 13 Tryte5 trunks, 19 per-header shards, 103 active headers & 599 atomic codes.                  | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Stage 3 Rust wiring debt explicit without inflating Rank-1 counts.                             | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Cross-checked against Block 3 tables and Block 4 [audit.invariants].                                 | || [O.3] DOC_HOW   ||
 [ledger_bounds]                                                                                                       # | || Z=+1 | TABLE    ||
 macro_sentinel_count = 13                                                                                             # | || Z=0 | TRUNKS=13 ||
-floor_error_shards = 17                                                                                               # | || [O.3] SHARDS=17 ||
-registered_headers = 80                                                                                               # | || [O.3] HDRS=80   ||
-total_error_codes = 489                                                                                               # | || [O.3] CODES     ||
-c_aligned_count = 489                                                                                                 # | || [O.3] C_ALN     ||
+floor_error_shards = 19                                                                                               # | || [O.3] SHARDS=19 ||
+registered_headers = 103                                                                                              # | || [O.3] HDRS=103  ||
+total_error_codes = 599                                                                                               # | || [O.3] CODES     ||
+c_aligned_count = 599                                                                                                 # | || [O.3] C_ALN     ||
 rust_wired_count = 0                                                                                                  # | || Z=0 | RS_WIR=0  ||
 cargo_tier_binaries = 4                                                                                               # | || Z=0 | TIERS=4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: FILE-DERIVED ERROR REGISTER BOUNDS ([error_register_bounds]) | Z=0 CHAMBER ]----------------------------+ || [O.4] BOUNDS    ||
 # || | DOC: WHAT - Locks c_branch_exact derivation, active T4 weights [-2,-1,0] & 0 on +1:PROCEED.                      | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Replaces legacy [stale_policy] shim cleanly; Watchman policy lives in verify/.                       | || [O.4] DOC_WHY   ||
-# || | DOC: HOW  - Enforced live by playtest_abi.rs and watchman.rs across all 17 shards.                               | || [O.4] DOC_HOW   ||
+# || | DOC: HOW  - Enforced live by playtest_abi.rs and watchman.rs across all 19 shards.                               | || [O.4] DOC_HOW   ||
 [error_register_bounds]                                                                                               # | || [O.4] TABLE     ||
-registered_modules = 80                                                                                               # | || [O.4] MODS=80   ||
-staged_pass2_stubs = 9                                                                                                # | || [O.4] STUBS=9   ||
-deferred_umbrella = 1                                                                                                 # | || [O.4] UMB=1     ||
-total_error_codes = 489                                                                                               # | || [O.4] TOTAL     ||
+registered_modules = 103                                                                                              # | || [O.4] MODS=103  ||
+staged_pass2_stubs = 0                                                                                                # | || [O.4] STUBS=0   ||
+deferred_umbrella = 0                                                                                                 # | || [O.4] UMB=0     ||
+total_error_codes = 599                                                                                               # | || [O.4] TOTAL     ||
 derivation = "c_branch_exact"                                                                                         # | || [O.4] DERIV     ||
 weights_active = [-2, -1, 0]                                                                                          # | || [O.4] WGTS      ||
 proceed_error_codes = 0                                                                                               # | || [O.4] PRD=0     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-# ||   : For Everyday Builders: Clean directory linking 13 root tones to 17 floor charts & 80 header bindings.          : || [O.5] HUMAN     ||
-# ||   : For Systems Architects: Pure Rank-1 register delegating 489 atomic codes to Rank-0 shards; policy in verify/.  : || [O.5] ENGINE    ||
+# ||   : For Everyday Builders: Clean directory linking 13 root tones to 19 floor charts & 103 header bindings.         : || [O.5] HUMAN     ||
+# ||   : For Systems Architects: Pure Rank-1 register delegating 599 atomic codes to Rank-0 shards; policy in verify/.  : || [O.5] ENGINE    ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
-# ||   : @intake_posture+ egress=false | legacy_shims=0 | headers=80 | codes=489 | no_leak=true                         : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ egress=false | legacy_shims=0 | headers=103 | codes=599 | no_leak=true                        : || [O.6] PROMISE+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 13 Trunks, 17 Shards & 80 Header Bindings                   || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Org | [B.1] 13 Trunks (t4_weight) | [B.2] 17 Shards | [B.3] 80 Header Wiring | [B.4]            || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 13 Trunks, 19 Shards & 103 Header Bindings                  || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] 13 Trunks (t4_weight) | [B.2] 19 Shards | [B.3] 103 Header Wiring | [B.4]           || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: INTERNAL ORG CHART (13 TRUNKS -> 17 SHARDS -> 80 HEADERS) | Z=0 NAVIGATION ]----------------------------+ || [B.0] VISUAL    ||
+# || +---[ B.0: INTERNAL ORG CHART (13 TRUNKS -> 19 SHARDS -> 103 HEADERS) | Z=0 NAVIGATION ]---------------------------+ || [B.0] VISUAL    ||
 # || | - [B.1] [Square]   Thirteen Tryte5 Sentinel Trunks (0xF3..0xFF) with explicit t4_weight.                         | || [B.0] COG_1     ||
-# || | - [B.2] <Triangle> Seventeen Per-Floor Rank-0 Error Shard Pointers (489 file-derived codes).                     | || [B.0] COG_2     ||
-# || | - [B.3] [Square]   80 Active Header Wiring Bindings (O.x, B.x, Rust target, pinpoints & caps).                   | || [B.0] COG_3     ||
+# || | - [B.2] <Triangle> Nineteen Per-Floor Rank-0 Error Shard Pointers (599 file-derived codes).                      | || [B.0] COG_2     ||
+# || | - [B.3] [Square]   103 Active Header Wiring Bindings (O.x, B.x, Rust target, pinpoints & caps).                  | || [B.0] COG_3     ||
 # || | - [B.4] {Circle}   Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                | || [B.0] COG_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Thirteen Tryte5 Sentinel Trunks With Explicit T4 Weights (0xF3..0xFF) | Z=0 CHAMBER ]----------+ || [B.1] TRUNKS    ||
@@ -245,11 +245,11 @@ t4_state = "NULL:TRIPWIRE"                                                      
 recoverable = false                                                                                                   # | || [B.1] FF_REC    ||
 csr_slot = "@0 none (sink)"                                                                                           # | || [B.1] FF_CSR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# || +---[ B.2: <Triangle> Seventeen Per-Floor Rank-0 Error Shard Pointers ([[error_shards]]) | Z=0 SHARDS ]------------+ || [B.2] SHARDS    ||
-# || | DOC: WHAT - Points cleanly to all 17 Rank-0 per-floor .toml/.tablet error shard pairs.                           | || [B.2] DOC_WHAT  ||
-# || | DOC: WHY  - Keeps atomic error payloads modular without duplicating 489 cards into Rank 1.                       | || [B.2] DOC_WHY   ||
+# || +---[ B.2: <Triangle> Nineteen Per-Floor Rank-0 Error Shard Pointers ([[error_shards]]) | Z=0 SHARDS ]-------------+ || [B.2] SHARDS    ||
+# || | DOC: WHAT - Points cleanly to all 19 Rank-0 per-floor .toml/.tablet error shard pairs.                           | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps atomic error payloads modular without duplicating 599 cards into Rank 1.                       | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Verified 1:1 against shard module counts, code totals & disjoint hex bands.                          | || [B.2] DOC_HOW   ||
-# || | ---[ B.2.1: Seventeen Rank-0 Error Shard Pointers ]------------------------------------------------------------- | || [B.2.1] SHARDS  ||
+# || | ---[ B.2.1: Nineteen Rank-0 Error Shard Pointers ]-------------------------------------------------------------- | || [B.2.1] SHARDS  ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S1     ||
 floor = "Floor 0 Prelude"                                                                                             # | || [B.2] S1_FLR    ||
 data_toml = "data/abi/error_codes/prelude.toml"                                                                       # | || [B.2] S1_TML    ||
@@ -354,6 +354,14 @@ subcode_band = "0x0381..0x039E"                                                 
 module_count = 5                                                                                                      # | || [B.2] S7B_MOD   ||
 code_count = 30                                                                                                       # | || [B.2] S7B_COD   ||
 status = "active_standard"                                                                                            # | || [B.2] S7B_ST    ||
+[[error_shards]]                                                                                                      # | || [B.2] SH_S7C    ||
+floor = "Floor 4C Landmarks"                                                                                          # | || [B.2] S7C_FLR   ||
+data_toml = "data/abi/error_codes/landmarks.toml"                                                                     # | || [B.2] S7C_TML   ||
+data_tablet = "data/abi/error_codes/landmarks.tablet"                                                                 # | || [B.2] S7C_TBL   ||
+subcode_band = "0x0441..0x0470"                                                                                       # | || [B.2] S7C_BND   ||
+module_count = 8                                                                                                      # | || [B.2] S7C_MOD   ||
+code_count = 48                                                                                                       # | || [B.2] S7C_COD   ||
+status = "active_standard"                                                                                            # | || [B.2] S7C_ST    ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S7D    ||
 floor = "Floor 4D Embodiment"                                                                                         # | || [B.2] S7D_FLR   ||
 data_toml = "data/abi/error_codes/embodiment.toml"                                                                    # | || [B.2] S7D_TML   ||
@@ -382,13 +390,21 @@ status = "active_standard"                                                      
 floor = "Floor 5 Readers"                                                                                             # | || [B.2] S8_FLR    ||
 data_toml = "data/abi/error_codes/readers.toml"                                                                       # | || [B.2] S8_TML    ||
 data_tablet = "data/abi/error_codes/readers.tablet"                                                                   # | || [B.2] S8_TBL    ||
-subcode_band = "0x0501..0x0512"                                                                                       # | || [B.2] S8_BND    ||
-module_count = 4                                                                                                      # | || [B.2] S8_MOD    ||
-code_count = 18                                                                                                       # | || [B.2] S8_COD    ||
-status = "pass1_active_4_mods_5_stubs_0_await"                                                                        # | || [B.2] S8_ST     ||
+subcode_band = "0x0501..0x054A"                                                                                       # | || [B.2] S8_BND    ||
+module_count = 18                                                                                                     # | || [B.2] S8_MOD    ||
+code_count = 74                                                                                                       # | || [B.2] S8_COD    ||
+status = "active_standard"                                                                                            # | || [B.2] S8_ST     ||
+[[error_shards]]                                                                                                      # | || [B.2] SH_S9     ||
+floor = "Floor 6 Bedrock Orchestrator"                                                                                # | || [B.2] S9_FLR    ||
+data_toml = "data/abi/error_codes/bedrock.toml"                                                                       # | || [B.2] S9_TML    ||
+data_tablet = "data/abi/error_codes/bedrock.tablet"                                                                   # | || [B.2] S9_TBL    ||
+subcode_band = "0x05E1..0x05E6"                                                                                       # | || [B.2] S9_BND    ||
+module_count = 1                                                                                                      # | || [B.2] S9_MOD    ||
+code_count = 6                                                                                                        # | || [B.2] S9_COD    ||
+status = "active_standard"                                                                                            # | || [B.2] S9_ST     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# || +---[ B.3: [Square] 80 Active Header Wiring Bindings ([[header_wiring]]) | Z=0 WIRING REGISTER ]-------------------+ || [B.3] WIRING    ||
-# || | DOC: WHAT - Maps all 80 active Track 0 headers to shards, O.x/B.x coords, tests & skip caps.                     | || [B.3] DOC_WHAT  ||
+# || +---[ B.3: [Square] 103 Active Header Wiring Bindings ([[header_wiring]]) | Z=0 WIRING REGISTER ]------------------+ || [B.3] WIRING    ||
+# || | DOC: WHAT - Maps all 103 active Track 0 headers to shards, O.x/B.x coords, tests & skip caps.                    | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Enables deterministic DAR fault tracing, TIA pinpointing & Stage 3 Rust parity.                      | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Grouped by floor (B.3.1..B.3.8); every band, count & trunk list matches shard 1:1.                   | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Floor 0 Prelude Header Wiring (9 Modules -> 56 Codes in prelude.toml) ]----------------------------- | || [B.3.1] FLOOR   ||
@@ -1440,6 +1456,127 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::fs"                   
 ring = "minor"                                                                                                        # | || [B.3.7B] M33I_I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7B] M33I_K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7B] M33I_W ||
+# || | ---[ B.3.7C: Floor 4C Landmarks Header Wiring (8 Modules -> 48 Codes in landmarks.toml) ]------------------------| || [B.3.7C] FLOOR  ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C1  ||
+module_prefix = "T0.F4C.TYPES"                                                                                        # | || [B.3.7C] M33C1P ||
+c_header = "bedrock/landmarks/types.h"                                                                                # | || [B.3.7C] M33C1H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C1S ||
+subcode_band = "0x0441..0x0446"                                                                                       # | || [B.3.7C] M33C1B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C1C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C1T ||
+opening_axioms = ["O3::OMNI_LMK_TYPES_INTERFACE_REV", "O3::OMNI_LMK_ZERO_PAGE_GUARD_BYTES"]                           # | || [B.3.7C] M33C1O ||
+body_functions = ["B1::omni_lmk_hhdm_phys_to_virt", "B2::omni_lmk_region_spec_table_validate"]                        # | || [B.3.7C] M33C1F ||
+rust_target = "bedrock/landmarks/types.rs::lmk_types_abi"                                                             # | || [B.3.7C] M33C1R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C1X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C1G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C1I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C1K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C1W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C2  ||
+module_prefix = "T0.F4C.ADDRESSES"                                                                                    # | || [B.3.7C] M33C2P ||
+c_header = "bedrock/landmarks/addresses.h"                                                                            # | || [B.3.7C] M33C2H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C2S ||
+subcode_band = "0x0447..0x044C"                                                                                       # | || [B.3.7C] M33C2B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C2C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C2T ||
+opening_axioms = ["O3::OMNI_LMK_ADDRESSES_INTERFACE_REV", "O3::OMNI_LMK_MEM_MAP_MAX_SLOTS"]                           # | || [B.3.7C] M33C2O ||
+body_functions = ["B1::omni_lmk_span_validate", "B2::omni_lmk_span_within_usable_ram"]                                # | || [B.3.7C] M33C2F ||
+rust_target = "bedrock/landmarks/addresses.rs::lmk_addresses_abi"                                                     # | || [B.3.7C] M33C2R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C2X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C2G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C2I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C2K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C2W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C3  ||
+module_prefix = "T0.F4C.FIRMWARE"                                                                                     # | || [B.3.7C] M33C3P ||
+c_header = "bedrock/landmarks/firmware.h"                                                                             # | || [B.3.7C] M33C3H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C3S ||
+subcode_band = "0x044D..0x0452"                                                                                       # | || [B.3.7C] M33C3B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C3C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C3T ||
+opening_axioms = ["O3::OMNI_LMK_FIRMWARE_INTERFACE_REV", "O3::OMNI_LMK_FDT_MAGIC_BE32"]                               # | || [B.3.7C] M33C3O ||
+body_functions = ["B1::omni_lmk_rsdp_validate", "B2::omni_lmk_gop_fb_validate"]                                       # | || [B.3.7C] M33C3F ||
+rust_target = "bedrock/landmarks/firmware.rs::lmk_firmware_abi"                                                       # | || [B.3.7C] M33C3R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C3X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C3G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C3I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C3K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C3W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C4  ||
+module_prefix = "T0.F4C.TOPOLOGY"                                                                                     # | || [B.3.7C] M33C4P ||
+c_header = "bedrock/landmarks/topology.h"                                                                             # | || [B.3.7C] M33C4H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C4S ||
+subcode_band = "0x0453..0x0458"                                                                                       # | || [B.3.7C] M33C4B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C4C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C4T ||
+opening_axioms = ["O3::OMNI_LMK_TOPOLOGY_INTERFACE_REV", "O3::OMNI_LMK_MAX_CPUS_ABS"]                                 # | || [B.3.7C] M33C4O ||
+body_functions = ["B1::omni_lmk_smp_topology_validate", "B2::omni_lmk_numa_slit_validate"]                            # | || [B.3.7C] M33C4F ||
+rust_target = "bedrock/landmarks/topology.rs::lmk_topology_abi"                                                       # | || [B.3.7C] M33C4R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C4X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C4G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C4I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C4K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C4W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C5  ||
+module_prefix = "T0.F4C.MODULES"                                                                                      # | || [B.3.7C] M33C5P ||
+c_header = "bedrock/landmarks/modules.h"                                                                              # | || [B.3.7C] M33C5H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C5S ||
+subcode_band = "0x0459..0x045E"                                                                                       # | || [B.3.7C] M33C5B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C5C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C5T ||
+opening_axioms = ["O3::OMNI_LMK_MODULES_INTERFACE_REV", "O3::OMNI_LMK_BOOT_MODULES_MAX"]                              # | || [B.3.7C] M33C5O ||
+body_functions = ["B1::omni_lmk_module_validate", "B2::omni_lmk_modules_catalog_validate"]                            # | || [B.3.7C] M33C5F ||
+rust_target = "bedrock/landmarks/modules.rs::lmk_modules_abi"                                                         # | || [B.3.7C] M33C5R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C5X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C5G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C5I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C5K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C5W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C6  ||
+module_prefix = "T0.F4C.RECORDER"                                                                                     # | || [B.3.7C] M33C6P ||
+c_header = "bedrock/landmarks/flight_recorder.h"                                                                      # | || [B.3.7C] M33C6H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C6S ||
+subcode_band = "0x045F..0x0464"                                                                                       # | || [B.3.7C] M33C6B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C6C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C6T ||
+opening_axioms = ["O3::OMNI_LMK_RECORDER_INTERFACE_REV", "O3::OMNI_LMK_FLIGHT_SLOT_BYTES"]                            # | || [B.3.7C] M33C6O ||
+body_functions = ["B1::omni_lmk_flight_append", "B2::omni_lmk_flight_recover_warm"]                                   # | || [B.3.7C] M33C6F ||
+rust_target = "bedrock/landmarks/flight_recorder.rs::lmk_recorder_abi"                                                # | || [B.3.7C] M33C6R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C6X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C6G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C6I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C6K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C6W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C7  ||
+module_prefix = "T0.F4C.HANDOFF"                                                                                      # | || [B.3.7C] M33C7P ||
+c_header = "bedrock/landmarks/handoff.h"                                                                              # | || [B.3.7C] M33C7H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C7S ||
+subcode_band = "0x0465..0x046A"                                                                                       # | || [B.3.7C] M33C7B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C7C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C7T ||
+opening_axioms = ["O3::OMNI_LMK_HANDOFF_BATON_BYTES", "O3::OMNI_LMK_HANDOFF_CAPSULE_BYTES"]                           # | || [B.3.7C] M33C7O ||
+body_functions = ["B1::omni_lmk_handoff_baton_seal", "B2::omni_lmk_handoff_bind_regbank"]                             # | || [B.3.7C] M33C7F ||
+rust_target = "bedrock/landmarks/handoff.rs::lmk_handoff_abi"                                                         # | || [B.3.7C] M33C7R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C7X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C7G ||
+ring = "micro"                                                                                                        # | || [B.3.7C] M33C7I ||
+stale_max_skips = 12                                                                                                  # | || [B.3.7C] M33C7K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C7W ||
+[[header_wiring]]                                                                                                     # | || [B.3.7C] M33C8  ||
+module_prefix = "T0.F4C.LANDMARKS"                                                                                    # | || [B.3.7C] M33C8P ||
+c_header = "bedrock/landmarks/landmarks.h"                                                                            # | || [B.3.7C] M33C8H ||
+error_shard = "data/abi/error_codes/landmarks.toml"                                                                   # | || [B.3.7C] M33C8S ||
+subcode_band = "0x046B..0x0470"                                                                                       # | || [B.3.7C] M33C8B ||
+code_count = 6                                                                                                        # | || [B.3.7C] M33C8C ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFB", "0xFF"]                                                        # | || [B.3.7C] M33C8T ||
+opening_axioms = ["O3::OMNI_LANDMARKS_MASK_ALL", "O3::OMNI_LANDMARKS_BEDROCK_LIMB_BIT"]                               # | || [B.3.7C] M33C8O ||
+body_functions = ["O4::omni_landmarks_mask_is_coherent", "A3::omni_landmarks_orch_triad_gate"]                        # | || [B.3.7C] M33C8F ||
+rust_target = "bedrock/landmarks/mod.rs::landmarks_hub"                                                               # | || [B.3.7C] M33C8R ||
+ctest_pinpoint = "ctest -L floor4_landmarks"                                                                          # | || [B.3.7C] M33C8X ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"                                                  # | || [B.3.7C] M33C8G ||
+ring = "minor"                                                                                                        # | || [B.3.7C] M33C8I ||
+stale_max_skips = 5                                                                                                   # | || [B.3.7C] M33C8K ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C8W ||
 # || | ---[ B.3.7D: Floor 4D Embodiment Header Wiring (3 Modules -> 18 Codes in embodiment.toml) ]--------------------- | || [B.3.7D] FLOOR  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7D] M33J   ||
 module_prefix = "T0.F4D.SENSE_BRIDGE"                                                                                 # | || [B.3.7D] M33J_P ||
@@ -1582,7 +1719,7 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::quarantine"           
 ring = "minor"                                                                                                        # | || [B.3.7F] M33R_I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7F] M33R_K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7F] M33R_W ||
-# || | ---[ B.3.8: Floor 5 Readers Header Wiring (4 Modules -> 18 Codes in readers.toml) ]----------------------------- | || [B.3.8] FLOOR   ||
+# || | ---[ B.3.8: Floor 5 Readers Header Wiring (18 Modules -> 74 Codes in readers.toml) ]---------------------------- | || [B.3.8] FLOOR   ||
 [[header_wiring]]                                                                                                     # | || [B.3.8] M34     ||
 module_prefix = "T0.F5.TABLET"                                                                                        # | || [B.3.8] M34_PX  ||
 c_header = "bedrock/readers/tablet.h"                                                                                 # | || [B.3.8] M34_HD  ||
@@ -1597,7 +1734,7 @@ ctest_pinpoint = "ctest -L floor5_readers"                                      
 cargo_pinpoint = "cargo test --test integrated_tests bedrock"                                                         # | || [B.3.8] M34_CG  ||
 ring = "micro"                                                                                                        # | || [B.3.8] M34_RG  ||
 stale_max_skips = 12                                                                                                  # | || [B.3.8] M34_SK  ||
-wiring_status = "pass1_c_derived_awaiting_wave25"                                                                     # | || [B.3.8] M34_ST  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M34_ST  ||
 [[header_wiring]]                                                                                                     # | || [B.3.8] M35     ||
 module_prefix = "T0.F5.SENT_RDR"                                                                                      # | || [B.3.8] M35_PX  ||
 c_header = "bedrock/readers/sentinels.h"                                                                              # | || [B.3.8] M35_HD  ||
@@ -1612,7 +1749,7 @@ ctest_pinpoint = "ctest -L floor5_readers"                                      
 cargo_pinpoint = "cargo test --test unit_tests bedrock::sentinels"                                                    # | || [B.3.8] M35_CG  ||
 ring = "micro"                                                                                                        # | || [B.3.8] M35_RG  ||
 stale_max_skips = 12                                                                                                  # | || [B.3.8] M35_SK  ||
-wiring_status = "pass1_c_derived_awaiting_wave25"                                                                     # | || [B.3.8] M35_ST  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M35_ST  ||
 [[header_wiring]]                                                                                                     # | || [B.3.8] M36     ||
 module_prefix = "T0.F5.REG_RDR"                                                                                       # | || [B.3.8] M36_PX  ||
 c_header = "bedrock/readers/registers.h"                                                                              # | || [B.3.8] M36_HD  ||
@@ -1627,7 +1764,7 @@ ctest_pinpoint = "ctest -L floor5_readers"                                      
 cargo_pinpoint = "cargo test --test unit_tests bedrock::registers"                                                    # | || [B.3.8] M36_CG  ||
 ring = "micro"                                                                                                        # | || [B.3.8] M36_RG  ||
 stale_max_skips = 12                                                                                                  # | || [B.3.8] M36_SK  ||
-wiring_status = "pass1_c_derived_awaiting_wave25"                                                                     # | || [B.3.8] M36_ST  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M36_ST  ||
 [[header_wiring]]                                                                                                     # | || [B.3.8] M37     ||
 module_prefix = "T0.F5.READERS"                                                                                       # | || [B.3.8] M37_PX  ||
 c_header = "bedrock/readers/readers.h"                                                                                # | || [B.3.8] M37_HD  ||
@@ -1636,18 +1773,253 @@ subcode_band = "0x0510..0x0512"                                                 
 code_count = 3                                                                                                        # | || [B.3.8] M37_CN  ||
 trunks_used = ["0xF3", "0xF5", "0xF9"]                                                                                # | || [B.3.8] M37_TK  ||
 opening_axioms = ["O3::OMNI_READERS_MASK_ALL", "O3::OMNI_READERS_INTERFACE_REV"]                                      # | || [B.3.8] M37_OA  ||
-body_functions = ["O5::omni_readers_mask_is_coherent", "A3::omni_readers_orch_triad_gate"]                            # | || [B.3.8] M37_BF  ||
+body_functions = ["O4::omni_readers_mask_is_coherent", "A2::omni_readers_self_audit"]                                 # | || [B.3.8] M37_BF  ||
 rust_target = "bedrock/readers/mod.rs::readers_hub"                                                                   # | || [B.3.8] M37_RS  ||
 ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M37_CT  ||
 cargo_pinpoint = "cargo test --test integrated_tests bedrock"                                                         # | || [B.3.8] M37_CG  ||
 ring = "minor"                                                                                                        # | || [B.3.8] M37_RG  ||
 stale_max_skips = 5                                                                                                   # | || [B.3.8] M37_SK  ||
-wiring_status = "pass1_c_derived_awaiting_wave25"                                                                     # | || [B.3.8] M37_ST  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M37_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M38     ||
+module_prefix = "T0.F5.TRIT_RDR"                                                                                      # | || [B.3.8] M38_PX  ||
+c_header = "bedrock/readers/trit.h"                                                                                   # | || [B.3.8] M38_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M38_SH  ||
+subcode_band = "0x0513..0x0516"                                                                                       # | || [B.3.8] M38_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M38_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M38_TK  ||
+opening_axioms = ["O3::OMNI_TRIT_READER_INTERFACE_REV", "O3::OMNI_TRIT_READER_BIT"]                                   # | || [B.3.8] M38_OA  ||
+body_functions = ["B1::omni_parse_trit_toml", "B2::omni_parse_trit_tablet"]                                           # | || [B.3.8] M38_BF  ||
+rust_target = "bedrock/readers/trit.rs"                                                                               # | || [B.3.8] M38_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M38_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M38_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M38_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M38_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M38_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M39     ||
+module_prefix = "T0.F5.INTG_RDR"                                                                                      # | || [B.3.8] M39_PX  ||
+c_header = "bedrock/readers/integrity.h"                                                                              # | || [B.3.8] M39_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M39_SH  ||
+subcode_band = "0x0517..0x051A"                                                                                       # | || [B.3.8] M39_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M39_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M39_TK  ||
+opening_axioms = ["O3::OMNI_INTEGRITY_READER_INTERFACE_REV", "O3::OMNI_INTEGRITY_READER_BIT"]                         # | || [B.3.8] M39_OA  ||
+body_functions = ["B1::omni_parse_integrity_toml", "B2::omni_parse_integrity_tablet"]                                 # | || [B.3.8] M39_BF  ||
+rust_target = "bedrock/readers/integrity.rs"                                                                          # | || [B.3.8] M39_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M39_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M39_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M39_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M39_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M39_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M40     ||
+module_prefix = "T0.F5.TIME_RDR"                                                                                      # | || [B.3.8] M40_PX  ||
+c_header = "bedrock/readers/time.h"                                                                                   # | || [B.3.8] M40_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M40_SH  ||
+subcode_band = "0x051B..0x051E"                                                                                       # | || [B.3.8] M40_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M40_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M40_TK  ||
+opening_axioms = ["O3::OMNI_TIME_READER_INTERFACE_REV", "O3::OMNI_TIME_READER_BIT"]                                   # | || [B.3.8] M40_OA  ||
+body_functions = ["B1::omni_parse_time_toml", "B2::omni_parse_time_tablet"]                                           # | || [B.3.8] M40_BF  ||
+rust_target = "bedrock/readers/time.rs"                                                                               # | || [B.3.8] M40_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M40_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M40_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M40_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M40_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M40_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M41     ||
+module_prefix = "T0.F5.STD_RDR"                                                                                       # | || [B.3.8] M41_PX  ||
+c_header = "bedrock/readers/std.h"                                                                                    # | || [B.3.8] M41_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M41_SH  ||
+subcode_band = "0x051F..0x0522"                                                                                       # | || [B.3.8] M41_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M41_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M41_TK  ||
+opening_axioms = ["O3::OMNI_STD_READER_INTERFACE_REV", "O3::OMNI_STD_READER_BIT"]                                     # | || [B.3.8] M41_OA  ||
+body_functions = ["B1::omni_parse_std_toml", "B2::omni_parse_std_tablet"]                                             # | || [B.3.8] M41_BF  ||
+rust_target = "bedrock/readers/std.rs"                                                                                # | || [B.3.8] M41_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M41_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M41_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M41_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M41_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M41_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M42     ||
+module_prefix = "T0.F5.VAULT_RDR"                                                                                     # | || [B.3.8] M42_PX  ||
+c_header = "bedrock/readers/vault.h"                                                                                  # | || [B.3.8] M42_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M42_SH  ||
+subcode_band = "0x0523..0x0526"                                                                                       # | || [B.3.8] M42_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M42_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M42_TK  ||
+opening_axioms = ["O3::OMNI_VAULT_READER_INTERFACE_REV", "O3::OMNI_VAULT_READER_BIT"]                                 # | || [B.3.8] M42_OA  ||
+body_functions = ["B1::omni_parse_vault_toml", "B2::omni_parse_vault_tablet"]                                         # | || [B.3.8] M42_BF  ||
+rust_target = "bedrock/readers/vault.rs"                                                                              # | || [B.3.8] M42_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M42_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M42_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M42_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M42_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M42_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M43     ||
+module_prefix = "T0.F5.ISA_RDR"                                                                                       # | || [B.3.8] M43_PX  ||
+c_header = "bedrock/readers/isa.h"                                                                                    # | || [B.3.8] M43_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M43_SH  ||
+subcode_band = "0x0527..0x052A"                                                                                       # | || [B.3.8] M43_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M43_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M43_TK  ||
+opening_axioms = ["O3::OMNI_ISA_READER_INTERFACE_REV", "O3::OMNI_ISA_READER_BIT"]                                     # | || [B.3.8] M43_OA  ||
+body_functions = ["B1::omni_parse_isa_toml", "B2::omni_parse_isa_tablet"]                                             # | || [B.3.8] M43_BF  ||
+rust_target = "bedrock/readers/isa.rs"                                                                                # | || [B.3.8] M43_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M43_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M43_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M43_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M43_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M43_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M44     ||
+module_prefix = "T0.F5.CAP_RDR"                                                                                       # | || [B.3.8] M44_PX  ||
+c_header = "bedrock/readers/capabilities.h"                                                                           # | || [B.3.8] M44_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M44_SH  ||
+subcode_band = "0x052B..0x052E"                                                                                       # | || [B.3.8] M44_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M44_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M44_TK  ||
+opening_axioms = [                                                                                                    # | || [B.3.8] M44_OA  ||
+    "O3::OMNI_CAPABILITIES_READER_INTERFACE_REV",                                                                     # | || [B.3.8] M44_O1  ||
+    "O3::OMNI_CAPABILITIES_READER_BIT",                                                                               # | || [B.3.8] M44_O2  ||
+]                                                                                                                     # | || [B.3.8] M44_OE  ||
+body_functions = ["B1::omni_parse_capabilities_toml", "B2::omni_parse_capabilities_tablet"]                           # | || [B.3.8] M44_BF  ||
+rust_target = "bedrock/readers/capabilities.rs"                                                                       # | || [B.3.8] M44_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M44_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M44_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M44_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M44_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M44_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M45     ||
+module_prefix = "T0.F5.FS_RDR"                                                                                        # | || [B.3.8] M45_PX  ||
+c_header = "bedrock/readers/fs.h"                                                                                     # | || [B.3.8] M45_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M45_SH  ||
+subcode_band = "0x052F..0x0532"                                                                                       # | || [B.3.8] M45_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M45_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M45_TK  ||
+opening_axioms = ["O3::OMNI_FS_READER_INTERFACE_REV", "O3::OMNI_FS_READER_BIT"]                                       # | || [B.3.8] M45_OA  ||
+body_functions = ["B1::omni_parse_fs_toml", "B2::omni_parse_fs_tablet"]                                               # | || [B.3.8] M45_BF  ||
+rust_target = "bedrock/readers/fs.rs"                                                                                 # | || [B.3.8] M45_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M45_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M45_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M45_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M45_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M45_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M46     ||
+module_prefix = "T0.F5.LMK_RDR"                                                                                       # | || [B.3.8] M46_PX  ||
+c_header = "bedrock/readers/landmarks.h"                                                                              # | || [B.3.8] M46_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M46_SH  ||
+subcode_band = "0x0533..0x0536"                                                                                       # | || [B.3.8] M46_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M46_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M46_TK  ||
+opening_axioms = ["O3::OMNI_LANDMARKS_READER_INTERFACE_REV", "O3::OMNI_LANDMARKS_READER_BIT"]                         # | || [B.3.8] M46_OA  ||
+body_functions = ["B1::omni_parse_landmarks_toml", "B2::omni_parse_landmarks_tablet"]                                 # | || [B.3.8] M46_BF  ||
+rust_target = "bedrock/readers/landmarks.rs"                                                                          # | || [B.3.8] M46_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M46_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M46_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M46_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M46_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M46_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M47     ||
+module_prefix = "T0.F5.EMB_RDR"                                                                                       # | || [B.3.8] M47_PX  ||
+c_header = "bedrock/readers/embodiment.h"                                                                             # | || [B.3.8] M47_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M47_SH  ||
+subcode_band = "0x0537..0x053A"                                                                                       # | || [B.3.8] M47_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M47_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M47_TK  ||
+opening_axioms = [                                                                                                    # | || [B.3.8] M47_OA  ||
+    "O3::OMNI_EMBODIMENT_READER_INTERFACE_REV",                                                                       # | || [B.3.8] M47_O1  ||
+    "O3::OMNI_EMBODIMENT_READER_BIT",                                                                                 # | || [B.3.8] M47_O2  ||
+]                                                                                                                     # | || [B.3.8] M47_OE  ||
+body_functions = ["B1::omni_parse_embodiment_toml", "B2::omni_parse_embodiment_tablet"]                               # | || [B.3.8] M47_BF  ||
+rust_target = "bedrock/readers/embodiment.rs"                                                                         # | || [B.3.8] M47_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M47_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M47_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M47_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M47_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M47_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M48     ||
+module_prefix = "T0.F5.SAB_RDR"                                                                                       # | || [B.3.8] M48_PX  ||
+c_header = "bedrock/readers/sabbath.h"                                                                                # | || [B.3.8] M48_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M48_SH  ||
+subcode_band = "0x053B..0x053E"                                                                                       # | || [B.3.8] M48_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M48_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M48_TK  ||
+opening_axioms = ["O3::OMNI_SABBATH_READER_INTERFACE_REV", "O3::OMNI_SABBATH_READER_BIT"]                             # | || [B.3.8] M48_OA  ||
+body_functions = ["B1::omni_parse_sabbath_toml", "B2::omni_parse_sabbath_tablet"]                                     # | || [B.3.8] M48_BF  ||
+rust_target = "bedrock/readers/sabbath.rs"                                                                            # | || [B.3.8] M48_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M48_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M48_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M48_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M48_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M48_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M49     ||
+module_prefix = "T0.F5.QRN_RDR"                                                                                       # | || [B.3.8] M49_PX  ||
+c_header = "bedrock/readers/quarantine.h"                                                                             # | || [B.3.8] M49_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M49_SH  ||
+subcode_band = "0x053F..0x0542"                                                                                       # | || [B.3.8] M49_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M49_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M49_TK  ||
+opening_axioms = [                                                                                                    # | || [B.3.8] M49_OA  ||
+    "O3::OMNI_QUARANTINE_READER_INTERFACE_REV",                                                                       # | || [B.3.8] M49_O1  ||
+    "O3::OMNI_QUARANTINE_READER_BIT",                                                                                 # | || [B.3.8] M49_O2  ||
+]                                                                                                                     # | || [B.3.8] M49_OE  ||
+body_functions = ["B1::omni_parse_quarantine_toml", "B2::omni_parse_quarantine_tablet"]                               # | || [B.3.8] M49_BF  ||
+rust_target = "bedrock/readers/quarantine.rs"                                                                         # | || [B.3.8] M49_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M49_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M49_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M49_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M49_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M49_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M50     ||
+module_prefix = "T0.F5.CFG_RDR"                                                                                       # | || [B.3.8] M50_PX  ||
+c_header = "bedrock/readers/config.h"                                                                                 # | || [B.3.8] M50_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M50_SH  ||
+subcode_band = "0x0543..0x0546"                                                                                       # | || [B.3.8] M50_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M50_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M50_TK  ||
+opening_axioms = ["O3::OMNI_CONFIG_READER_INTERFACE_REV", "O3::OMNI_CONFIG_READER_BIT"]                               # | || [B.3.8] M50_OA  ||
+body_functions = ["B1::omni_parse_prelude_toml", "B2::omni_parse_prelude_tablet"]                                     # | || [B.3.8] M50_BF  ||
+rust_target = "bedrock/readers/config.rs"                                                                             # | || [B.3.8] M50_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M50_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M50_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M50_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M50_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M50_ST  ||
+[[header_wiring]]                                                                                                     # | || [B.3.8] M51     ||
+module_prefix = "T0.F5.PRF_RDR"                                                                                       # | || [B.3.8] M51_PX  ||
+c_header = "bedrock/readers/profiles.h"                                                                               # | || [B.3.8] M51_HD  ||
+error_shard = "data/abi/error_codes/readers.toml"                                                                     # | || [B.3.8] M51_SH  ||
+subcode_band = "0x0547..0x054A"                                                                                       # | || [B.3.8] M51_BN  ||
+code_count = 4                                                                                                        # | || [B.3.8] M51_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xFB"]                                                                        # | || [B.3.8] M51_TK  ||
+opening_axioms = ["O3::OMNI_PROFILES_READER_INTERFACE_REV", "O3::OMNI_PROFILES_READER_BIT"]                           # | || [B.3.8] M51_OA  ||
+body_functions = ["B1::omni_parse_chassis_toml", "B2::omni_parse_chassis_tablet"]                                     # | || [B.3.8] M51_BF  ||
+rust_target = "bedrock/readers/profiles.rs"                                                                           # | || [B.3.8] M51_RS  ||
+ctest_pinpoint = "ctest -L floor5_readers"                                                                            # | || [B.3.8] M51_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.8] M51_CG  ||
+ring = "micro"                                                                                                        # | || [B.3.8] M51_RG  ||
+stale_max_skips = 12                                                                                                  # | || [B.3.8] M51_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M51_ST  ||
+# || | ---[ B.3.9: Floor 6 Bedrock Orchestrator Header Wiring (1 Module -> 6 Codes in bedrock.toml) ]------------------ | || [B.3.9] FLOOR   ||
+[[header_wiring]]                                                                                                     # | || [B.3.9] M52     ||
+module_prefix = "T0.F6.BEDROCK"                                                                                       # | || [B.3.9] M52_PX  ||
+c_header = "bedrock/bedrock.h"                                                                                        # | || [B.3.9] M52_HD  ||
+error_shard = "data/abi/error_codes/bedrock.toml"                                                                     # | || [B.3.9] M52_SH  ||
+subcode_band = "0x05E1..0x05E6"                                                                                       # | || [B.3.9] M52_BN  ||
+code_count = 6                                                                                                        # | || [B.3.9] M52_CN  ||
+trunks_used = ["0xF3", "0xF4", "0xF5", "0xF9", "0xFF"]                                                                # | || [B.3.9] M52_TK  ||
+opening_axioms = ["O3::OMNI_BEDROCK_INTERFACE_REV", "O3::OMNI_BEDROCK_MASK_ALL"]                                      # | || [B.3.9] M52_OA  ||
+body_functions = ["O4::omni_bedrock_mask_is_coherent", "O4::omni_bedrock_dual_rail16_validate"]                       # | || [B.3.9] M52_BF  ||
+rust_target = "bedrock/lib.rs::bedrock_orchestrator"                                                                  # | || [B.3.9] M52_RS  ||
+ctest_pinpoint = "ctest -L floor6_orchestrator"                                                                       # | || [B.3.9] M52_CT  ||
+cargo_pinpoint = "cargo test --test system_tests bedrock"                                                             # | || [B.3.9] M52_CG  ||
+ring = "major"                                                                                                        # | || [B.3.9] M52_RG  ||
+stale_max_skips = 2                                                                                                   # | || [B.3.9] M52_SK  ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.9] M52_ST  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Pure directory of 17 per-header floor error charts and 80 active header bindings.       : || [B.4] HUMAN     ||
-# ||   : For Systems Architects: Rank-1 register linking 13 trunks, 17 Rank-0 shards (489 codes) & 80 headers.          : || [B.4] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | trunks=13 | shards=17 | headers=80 | no_leak=true   : || [B.4] CONTRACT  ||
+# ||   : For Everyday Builders: Pure directory of 19 per-header floor error charts and 103 active header bindings.      : || [B.4] HUMAN     ||
+# ||   : For Systems Architects: Rank-1 register linking 13 trunks, 19 Rank-0 shards (599 codes) & 103 headers.         : || [B.4] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | trunks=13 | shards=19 | headers=103 | no_leak=true  : || [B.4] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -1656,19 +2028,19 @@ wiring_status = "pass1_c_derived_awaiting_wave25"                               
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | A.6        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Rank-1 Error Register 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 BENCH ]----------------------+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (80 mods).     | || [A.0] MAP       ||
+# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (103 mods).    | || [A.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Pins 13 trunks, 17 shards, 80 headers, 489 codes & retired [stale_policy] flag.                      | || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Pins 13 trunks, 19 shards, 103 headers, 599 codes & retired [stale_policy] flag.                     | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Stops register count drift or legacy shim re-entry immediately at Ring 0.                            | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Mirrors Block 2 [ledger_bounds] & [error_register_bounds] 1:1.                                       | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Checked Register Bounds ([audit.invariants]) ]---------------------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
 macro_sentinel_count = 13                                                                                             # | || [A.1.1] TRUNKS  ||
-floor_error_shards = 17                                                                                               # | || [A.1.1] SHARDS  ||
-registered_headers = 80                                                                                               # | || [A.1.1] HDRS    ||
-total_error_codes = 489                                                                                               # | || [A.1.1] CODES   ||
-c_aligned_count = 489                                                                                                 # | || [A.1.1] C_ALN   ||
+floor_error_shards = 19                                                                                               # | || [A.1.1] SHARDS  ||
+registered_headers = 103                                                                                              # | || [A.1.1] HDRS    ||
+total_error_codes = 599                                                                                               # | || [A.1.1] CODES   ||
+c_aligned_count = 599                                                                                                 # | || [A.1.1] C_ALN   ||
 rust_wired_count = 0                                                                                                  # | || [A.1.1] RS_WIR  ||
 proceed_error_codes = 0                                                                                               # | || [A.1.1] PRD_0   ||
 legacy_stale_policy_retired = true                                                                                    # | || [A.1.1] NOSHIM  ||
@@ -1696,9 +2068,9 @@ reject_weight_inversion = "triggers NULL:HALT if any shard code violates trunk T
 omnicheck_fmt = "omnicheck fmt -v --check include/error_codes.toml"                                                   # | || [A.3.1] FMTCHK  ||
 omnicheck_toml = "omnicheck toml include/error_codes.toml -v"                                                         # | || [A.3.1] TOMLCHK ||
 omnicheck_seal = "omnicheck seal --verify include/error_codes.toml"                                                   # | || [A.3.1] SEALCHK ||
-playtest_shards = "make playtest (17 shards, 489 codes, 13 trunks, 80 wiring, T4 bijection)"                          # | || [A.3.1] PLYTST  ||
+playtest_shards = "make playtest (19 shards, 599 codes, 13 trunks, 103 wiring, T4 bijection)"                         # | || [A.3.1] PLYTST  ||
 watchman_policy = "make watchman (reads [watchman_policy] from verify/registry.toml)"                                 # | || [A.3.1] WTCHMN  ||
-relational_invariant = "sum(error_shards.code_count) == sum(header_wiring.code_count) == 489"                         # | || [A.3.1] REL_INV ||
+relational_invariant = "sum(error_shards.code_count) == sum(header_wiring.code_count) == 599"                         # | || [A.3.1] REL_INV ||
 below_clear_action = "hold 0:AWAIT (VALID/UNSOUND) until Stage 3 wires bedrock/*.rs"                                  # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------------------+ || [A.4] EMERGE    ||
@@ -1709,14 +2081,14 @@ below_clear_action = "hold 0:AWAIT (VALID/UNSOUND) until Stage 3 wires bedrock/*
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 0 Rank-1 Register -> bedrock/*.rs wiring, watchman.rs & Track 7 TIA"                              # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_rank0_shards_to_rank1_register_to_rust_and_tia"                                         # | || [A.4.1] DAG     ||
-halting_gate = "NULL:TRIPWIRE if shard sum != 489, weight inverts, or seal breaks"                                    # | || [A.4.1] HALT_GT ||
+halting_gate = "NULL:TRIPWIRE if shard sum != 599, weight inverts, or seal breaks"                                    # | || [A.4.1] HALT_GT ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> 13 trunks, 17 shards (489 codes), 80 C/Rust targets & Cargo gates"                          # | || [A.4.2] SIG_P1  ||
-catch_0 = "0:CATCH -> 17 Rank-0 shards & 80 C headers aligned while Stage 3 Rust waits"                               # | || [A.4.2] SIG_0   ||
+clear_pos1 = "+1:CLEAR -> 13 trunks, 19 shards (599 codes), 103 C/Rust targets & Cargo gates"                         # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> 19 Rank-0 shards & 103 C headers aligned while Stage 3 Rust waits"                              # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> missing O.x/B.x coordinate, shard count skew, or trunk drift"                               # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> broken V2 seal, W^X breach, or legacy shim regression"                              # | || [A.4.2] SIG_NL  ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
-check_verify = "sec=A.1 | target=[ledger_bounds] | res=R20 | restore=sync 13/17/80/489"                               # | || [A.4.3] DAR_VFY ||
+check_verify = "sec=A.1 | target=[ledger_bounds] | res=R20 | restore=sync 13/19/103/599"                              # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=[[header_wiring]] | res=R10 | restore=sync shard+O.x+B.x"                          # | || [A.4.3] DAR_VAL ||
 check_assertions = "sec=A.3 | target=data/abi/error_codes/ | res=R15 | restore=run playtest"                          # | || [A.4.3] DAR_ASR ||
 check_emergence = "sec=A.4 | target=bedrock/*.rs | res=R5 | restore=wire Stage 3 Rust"                                # | || [A.4.3] DAR_EMR ||
@@ -1737,7 +2109,7 @@ escalations = "STAGE_3_RUST_WIRING_QUEUED"                                      
 t4_verdict = "0:AWAIT"                                                                                                # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms all 17 per-header shards & 80 modules match cleanly ahead of Stage 3.          : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 19 per-header shards & 103 modules match cleanly ahead of Stage 3.         : || [A.6] HUMAN     ||
 # ||   : For Verifiers & Systems Architects: Holds VALID/UNSOUND (0:AWAIT) cleanly until Stage 3 wires bedrock/*.rs.    : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
@@ -1766,8 +2138,8 @@ downstream_consumers = [                                                        
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
-proceed_pos1 = "+1:PROCEED -> 17 shards, 80 C/Rust targets & 4x4 Cargo pinpoints green"                               # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> 13 trunks, 17 shards (489 codes) & 80 C headers aligned ahead of Stage 3"                       # | || [C.2.1] POS_2   ||
+proceed_pos1 = "+1:PROCEED -> 19 shards, 103 C/Rust targets & 4x4 Cargo pinpoints green"                              # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> 13 trunks, 19 shards (599 codes) & 103 C headers aligned ahead of Stage 3"                      # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches shard drift, weight skew, or missing O.x"                   # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Error Register"                         # | || [C.2.1] POS_4   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
@@ -1780,7 +2152,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Error Register for O
 # || +---[ C.3: [RECORD] Proof Card & Authoritative Register Seal ([closing.seal]) | Z=0 RECORD ]-----------------------+ || [C.3] RECORD    ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+UNSOUND)"                                                   # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.3 (13 trunks | 17 Rank-0 shards | 80 headers | 489 codes)"                                 # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.3 (13 trunks | 19 Rank-0 shards | 103 headers | 599 codes)"                                # | || [C.3.1] BODY    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "0:AWAIT"                                                                                                  # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
@@ -1793,10 +2165,10 @@ status = "TRACK0_ERROR_REGISTER_RANK1_ACTIVE"                                   
 # ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - --+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Pure Rank-1 register pointing cleanly at all 17 floor charts & 80 header bindings.      : || [C.5] HUMAN     ||
-# ||   : For Systems Consumers: Holds 0:AWAIT across 4 consumers, 13 trunks, 17 shards (489 codes) & 80 headers.        : || [C.5] ENGINE    ||
-# ||   : - witness_proceed  (+1:PROCEED)  : All 17 shards, 80 C/Rust modules & 4x4 Cargo gates green.                   : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : 13 trunks, 17 shards (489 codes) & 80 C headers aligned cleanly.            : || [C.5] WIT_0     ||
+# ||   : For Everyday Builders: Pure Rank-1 register pointing cleanly at all 19 floor charts & 103 header bindings.     : || [C.5] HUMAN     ||
+# ||   : For Systems Consumers: Holds 0:AWAIT across 4 consumers, 13 trunks, 19 shards (599 codes) & 103 headers.       : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : All 19 shards, 103 C/Rust modules & 4x4 Cargo gates green.                  : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : 13 trunks, 19 shards (599 codes) & 103 C headers aligned cleanly.           : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags shard drift, weight skew, or missing O.x/B.x.            : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Legacy shim regression, W^X breach, or broken V2 seal locks file.           : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Mark 13:13 (open:WEB) [C101.195[+0-+-]]                                                   : || [C.5] 3RD_KEY   ||

@@ -98,6 +98,8 @@
 #ifndef OMNI_QUARANTINE_BEDROCK_LIMB_BIT                                                                             // | || [O.3.1] IF_LMB  ||
 #define OMNI_QUARANTINE_BEDROCK_LIMB_BIT OMNI_U_CONST(0x8000)                                                      // ==| || [PIN] LIMB_8000 ||
 #endif                                                                                                               // | || [O.3.1] END_LMB ||
+/** @brief Floor 4F prerequisite limb mask in bedrock.h 16-bit DAG (0x0FDF). */                                      // | || [O.3.1] DOC_RLM ||
+#define OMNI_QUARANTINE_REQ_LIMB_MASK OMNI_U_CONST(0x0FDF)                                                           // | || [PIN] REQ_0FDF  ||
 #define OMNI_QUARANTINE_LEAF_COUNT OMNI_U_CONST(2)                                                                   // | || [PIN] LVS=2     ||
 #define OMNI_QUARANTINE_COHERENT_STATES OMNI_U_CONST(3)                                                            // ==| || [PIN] COH=3     ||
 #define OMNI_QUARANTINE_MASK_SPACE OMNI_U_CONST(4)                                                                   // | || [PIN] SPACE=4   ||

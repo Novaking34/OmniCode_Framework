@@ -419,13 +419,6 @@ omni_triad_validate_cfg(const omnicode_triad_cfg_t *cfg) OMNI_NOEXCEPT {        
   return OMNI_TRIAD_PROCEED;                                                                                       // ==| || [B.2.1] OK_RET  ||
 }                                                                                                                    // | || [B.2.1] END_VAL ||
 // || | ---[ B.2.2: Validate-Before-Write Signal Triad Policy & Provenance Resolver ]---------------------------------- | || [B.2.2] RESOLVE ||
-/**
- * @brief Resolve Leaf 2 4-Signal Quad policy card and provenance atomically into stack sinks.
- * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback rung).
- * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
- * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
- * @return PROCEED (+1) full 0x0F quad & ideal catch, AWAIT (0) fallback/step-down, -1, or -2.
- */                                                                                                                  // | || [B.2.2] DOC_RES ||
 /** @brief Return true iff src is a legal 2-bit triad provenance tag in {0,1,2,3}. */                                // | || [B.2.2] DOC_SVL ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RT_SVL  ||
 omni_triad_source_is_valid(omnicode_triad_source_t src) OMNI_NOEXCEPT {                                              // | || [B.2.2] FN_SVL  ||
@@ -742,7 +735,8 @@ OMNI_NODISCARD static inline int omni_prelude_triad_gate_probe(                 
 /** @brief Legacy bool self-audit bridge for Floor 0 width.h, bytes.h & prelude.h consumers. */                      // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [A.2.1] RET_LEG ||
 omni_prelude_triad_self_audit(void) OMNI_NOEXCEPT {                                                                  // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_attrs_self_audit() && (omni_triad_self_audit() == OMNI_TRIAD_PROCEED);                       // ==| || [A.2.1] LEG_RET ||
+  return ((unsigned int)OMNI_PRELUDE_ATTRS_SEALED != 0U)                                                             // | || [A.2.1] LEG_UP  ||
+      && (omni_triad_self_audit() == OMNI_TRIAD_PROCEED);                                                          // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Signal Triad Gate | AUDIT --> CLOSING ]---------------+ || [A.3] TRIAD     ||

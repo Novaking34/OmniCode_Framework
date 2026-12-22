@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -222,8 +222,8 @@ func TestConcSec1AlwaysPassNominalAndDryRun(t *testing.T) {                     
         !strings.Contains(anPlan.Stdout, "-fanalyzer") ||                                                            // | || [A.1.1] CHK_AP2 ||
         !strings.Contains(anPlan.Stdout, "-c -o "+os.DevNull) ||                                                     // | || [A.1.1] CHK_AP3 ||
         !strings.Contains(anPlan.Stdout, "clang-tidy") ||                                                            // | || [A.1.1] CHK_AP4 ||
-        !strings.Contains(anPlan.Stdout, "stage1_gcc=16/16") ||                                                      // | || [A.1.1] CHK_AP5 ||
-        !strings.Contains(anPlan.Stdout, "stage2_tidy=18/18") {                                                      // | || [A.1.1] CHK_AP6 ||
+        !strings.Contains(anPlan.Stdout, "stage1_gcc=17/17") ||                                                      // | || [A.1.1] CHK_AP5 ||
+        !strings.Contains(anPlan.Stdout, "stage2_tidy=19/19") {                                                      // | || [A.1.1] CHK_AP6 ||
         t.Fatalf("dry-run analyze t0 bad: code=%d out=%s err=%s",                                                    // | || [A.1.1] FAT_AP  ||
             anPlan.Code, anPlan.Stdout, anPlan.Stderr)                                                               // | || [A.1.1] FAT_AP2 ||
     }                                                                                                                // | || [A.1.1] END_AP  ||

@@ -1396,7 +1396,7 @@ omni_scan_parse_sec2_never_fail(void) OMNI_NOEXCEPT {                           
       && !omni_parse_i8_range(OMNI_SLICE_LIT("-13..+13"), (int8_t *)OMNI_NULL, &cny_rmax)                            // | || [A.2.1] DEC_12  ||
       && (omni_scan_parse_validate_cfg(&void_rev) == OMNI_SCAN_PARSE_HALT);                                          // | || [A.2.1] DEC_VR  ||
   {                                                                                                                  // | || [A.2.1] FRZ_OPN ||
-    char fz_buf[16];                                                                                                 // | || [A.2.1] FZ_BUF  ||
+    char fz_buf[16] = {'Z'};                                                                                         // | || [A.2.1] FZ_BUF  ||
     omni_slice_t fz_sl = cny_sl;                                                                                     // | || [A.2.1] FZ_SL   ||
     size_t wrap_cur = 0U;                                                                                            // | || [A.2.1] FZ_CUR  ||
     dec_ok = dec_ok                                                                                                  // | || [A.2.1] FZ_C0   ||

@@ -68,7 +68,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 3B ISA BOUNDS & POD GEOMETRY | Z=0 RULER ]----------------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 3B ISA POD GEOMETRY, ISA5 MAGIC & SUB-HUB CORRIDOR                                                 | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x0100 (Wave D) | leaves : 4 | hdrs : 5 | mask : 0x0F/16 | coherent_dag : 5 (00..0F linear)   | || [O.3] BASE      ||
+|| | rev : 5 | limb : 0x0100 | req : 0x008D | leaves : 4 | hdrs : 5 | mask : 0x0F/16 | coh_dag : 5 (00..0F linear)      | || [O.3] BASE      ||
 || | opcodes     : seed=29 (5 fam: 7+7+6+4+5) | pages=0x00..0xEF (240) | fence=0xF0..0xFF | desc=16B | inst=32B (<=15B) | || [O.3] OPC_POD   ||
 || | syndrome/dar: csr=@-4 (itself/truth) 64b | syn_pod=16 B | dar_ticket=24 B | rings=0..4 | grace=3 | academy=0x04    | || [O.3] SYN_DAR   ||
 || | frame/hub   : csr=@-9 (any/irq) | trap_frame=256 B (208B RegBank + 48B hdr) | spec_tbl=128 B (ISA5=0x49534135)     | || [O.3] FRM_HUB   ||
@@ -147,7 +147,7 @@
 || | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=4 | hdrs=5 | coherent=5/16 | limb=0x0100 | inst=32B | dar=24B | fr=256B | ISA5   | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : leaves=4 | hdrs=5 | coh=5/16 | limb=0x0100 | req=0x008D | dar=24B | fr=256B | ISA5      | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_raw=true  | || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : seed=29 | ext_pages=239 | fence=0xF0..0xFF | grace=3 | csr=-4/-9 | vectors=16           | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

@@ -14,7 +14,7 @@
 // @updated       2026-12-21
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Living Bridge (53 Workspace Drive Targets + Atomic WAL)
+// @system        OmniCode Living Bridge (54 Workspace Drive Targets + Atomic WAL)
 // @role          SHA-256 Gated, Per-Tool Quota Probed, Exponential-Backoff Sync
 // @maturity      Rev 5 Operational Hardening (Post-Interrupted-Sync Fire-Drill)
 // @chassis       go1.26-stdlib | zero-external-deps | atomic-rename-wal
@@ -57,7 +57,7 @@ import (
 const (
 	defaultManifestRel   = "scripts/drive_bridge_targets.json"
 	defaultMaxRetries    = 4
-	expectedTargets      = 53
+	expectedTargets      = 54
 	pendingCreateDriveID = "PENDING_CREATE"
 	walSchemaVersion     = "1.1.0"
 

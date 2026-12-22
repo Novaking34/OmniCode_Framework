@@ -69,7 +69,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 2E TIME BOUNDS & POD GEOMETRY | Z=0 RULER ]---------------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 2E TIME POD GEOMETRY, @-6 CSR & SUB-HUB CORRIDOR                                                   | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x0010 (Wave D) | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4 (00, 01, 03, 07)   | || [O.3] BASE      ||
+|| | rev : 5 | limb_bit : 0x0010 | req_limb : 0x0001 | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4         | || [O.3] BASE      ||
 || | csr_slot : @-6 (yourself/clock) | hal_surface : 0 (clock_entropy) | cap_mono : 0x0001 | ext_rtc : 0x04             | || [O.3] CSR_HAL   ||
 || | ticks : cfg=8 B | chronos=24 B | kHz=[1..10000000] def=1000000 | 128b limb mul_div | [0..now] horizon + 9 lenses   | || [O.3] TICKS     ||
 || | calendar : cfg=8 B (sunset_hr=18) | civil=16 B | biblical=16 B | era_span=24 B | ISO-8601 21B/31B + Chalakim 1080  | || [O.3] CALENDAR  ||

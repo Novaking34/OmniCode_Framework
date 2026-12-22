@@ -135,6 +135,12 @@ hub_header = "include/bedrock/prelude.h"                                        
 hub_seal_macro = "OMNI_PRELUDE_SEALED"                                                                                # | || [O.3] HUB_SL    ||
 c_hub_cfg_struct = "omnicode_prelude_cfg_t"                                                                           # | || [O.3] HUB_CFG   ||
 c_hub_card_struct = "omnicode_prelude_flight_card_t"                                                                  # | || [O.3] HUB_CARD  ||
+c_spec_table_struct = "omnicode_prelude_spec_table_t"                                                                 # | || [O.3] SPEC_STR  ||
+spec_table_magic = "PRE5"                                                                                             # | || [O.3] SPEC_MAG  ||
+spec_table_magic_hex = "0x35455250"                                                                                   # | || [O.3] SPEC_HEX  ||
+spec_table_bytes = 128                                                                                                # | || [O.3] SPEC_128  ||
+bedrock_limb_bit_hex = "0x0000"                                                                                       # | || [O.3] LIMB_0000 ||
+bedrock_req_mask_hex = "0x0000"                                                                                       # | || [O.3] REQ_0000  ||
 byte_bits = 8                                                                                                         # | || [O.3] BYTE=8b   ||
 trit_bits = 2                                                                                                         # | || [O.3] TRIT=2b   ||
 word_min_bits = 16                                                                                                    # | || [O.3] W_MIN=16  ||
@@ -315,6 +321,7 @@ symbols = [                                                                     
   "omni_mul_u64_wide", "omni_div_u128_by_u64", "omni_add_i64_checked", "omni_sub_i64_checked",                        # | || [B.1.2] L5_S6   ||
   "omni_divmod_floor_i64", "omni_min_u64", "omni_max_u64", "omni_clamp_u64", "omni_add_u16_sat",                      # | || [B.1.2] L5_S7   ||
   "omni_log2_floor_u64", "omni_next_pow2_u64", "omni_next_pow2_size", "omni_align_down_u64",                          # | || [B.1.2] L5_S8   ||
+  "omni_range_end_u64_checked", "omni_ranges_overlap_u64", "omni_range_contains_u64",                                 # | || [B.1.2] L5_S9   ||
 ]                                                                                                                     # | || [B.1.2] L5_END  ||
                                                                                                                       # | || [B.1.2] GAP_56  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_6  ||

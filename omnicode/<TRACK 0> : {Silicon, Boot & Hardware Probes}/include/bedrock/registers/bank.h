@@ -599,7 +599,7 @@ OMNI_NODISCARD static inline bool omni_aligned_regbank_write(                   
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.1.2] RET_PZ  ||
 omni_aligned_regbank_pad_is_zero(const omnicode_aligned_regbank_t *abank) OMNI_NOEXCEPT {                            // | || [B.1.2] FN_PZ   ||
   if (abank == OMNI_NULL) { return false; }                                                                          // | || [B.1.2] PZ_NUL  ||
-  return omni_ct_is_zero(abank->pad, sizeof(abank->pad));                                                          // ==| || [B.1.2] PZ_RET  ||
+  return omni_bytes_is_all_zero(abank->pad, sizeof(abank->pad));                                                   // ==| || [B.1.2] PZ_RET  ||
 }                                                                                                                    // | || [B.1.2] END_PZ  ||
 /** @brief Internal cacheline-tier classifier (32->0, 64->1, 128->2, else 3) for bank LUTs. */                       // | || [B.1.2] DOC_CSL ||
 OMNI_NODISCARD static inline uint8_t                                                                                 // | || [B.1.2] RET_CSL ||
@@ -803,6 +803,71 @@ OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_regbank_write_ch
   OMNI_THROW_IF(!omni_regbank_write(bank, index, value), OMNI_REG_BANK_ROLLBACK);                                    // | || [B.2.2] WR_COM  ||
   return OMNI_REG_BANK_PROCEED;                                                                                    // ==| || [B.2.2] WR_OK   ||
 }                                                                                                                    // | || [B.2.2] END_WRC ||
+/** @brief Supervisor-checked write of packed @-3 its/local topology CSR word. */                                    // | || [B.2.2] DOC_WIL ||
+OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_regbank_write_its_local(                             // | || [B.2.2] FN_WIL1 ||
+    omnicode_regbank_t *bank,                                                                                        // | || [B.2.2] FN_WIL2 ||
+    uint8_t numa_node,                                                                                               // | || [B.2.2] FN_WIL3 ||
+    uint8_t smt_sibling,                                                                                             // | || [B.2.2] FN_WIL4 ||
+    uint16_t apic_id,                                                                                                // | || [B.2.2] FN_WIL5 ||
+    uint16_t cpu_slot,                                                                                               // | || [B.2.2] FN_WIL6 ||
+    uint16_t flags,                                                                                                  // | || [B.2.2] FN_WIL7 ||
+    uint8_t priv_mode,                                                                                               // | || [B.2.2] FN_WIL8 ||
+    const omnicode_reg_bank_cfg_t *cfg                                                                               // | || [B.2.2] FN_WIL9 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_WILA ||
+  uint64_t packed;                                                                                                   // | || [B.2.2] WIL_PK  ||
+  OMNI_THROW_IF((flags & (uint16_t)(~OMNI_REG_ITS_LOCAL_FLAG_MASK)) != 0U, OMNI_REG_BANK_ROLLBACK);                  // | || [B.2.2] WIL_FL  ||
+  packed = omni_reg_pack_its_local(numa_node, smt_sibling, apic_id, cpu_slot, flags);                                // | || [B.2.2] WIL_MK  ||
+  return omni_regbank_write_checked(bank, (int8_t)OMNI_REG_CSR_ITS_LOCAL, packed, priv_mode, cfg);                 // ==| || [B.2.2] WIL_GO  ||
+}                                                                                                                    // | || [B.2.2] END_WIL ||
+/** @brief Read and unpack @-3 its/local topology CSR word from RegBank cleanly. */                                  // | || [B.2.2] DOC_RIL ||
+OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_regbank_read_its_local(                              // | || [B.2.2] FN_RIL1 ||
+    const omnicode_regbank_t *bank,                                                                                  // | || [B.2.2] FN_RIL2 ||
+    uint8_t *OMNI_RESTRICT out_numa,                                                                                 // | || [B.2.2] FN_RIL3 ||
+    uint8_t *OMNI_RESTRICT out_smt,                                                                                  // | || [B.2.2] FN_RIL4 ||
+    uint16_t *OMNI_RESTRICT out_apic,                                                                                // | || [B.2.2] FN_RIL5 ||
+    uint16_t *OMNI_RESTRICT out_cpu_slot,                                                                            // | || [B.2.2] FN_RIL6 ||
+    uint16_t *OMNI_RESTRICT out_flags                                                                                // | || [B.2.2] FN_RIL7 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_RIL8 ||
+  uint64_t raw = (uint64_t)0U;                                                                                       // | || [B.2.2] RIL_RW  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.2] RIL_C1  ||
+      (bank == OMNI_NULL) || !omni_regbank_read(bank, (int8_t)OMNI_REG_CSR_ITS_LOCAL, &raw),                         // | || [B.2.2] RIL_C2  ||
+      OMNI_REG_BANK_ROLLBACK);                                                                                       // | || [B.2.2] RIL_C3  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.2] RIL_U1  ||
+      !omni_reg_unpack_its_local(raw, out_numa, out_smt, out_apic, out_cpu_slot, out_flags),                         // | || [B.2.2] RIL_U2  ||
+      OMNI_REG_BANK_ROLLBACK);                                                                                       // | || [B.2.2] RIL_U3  ||
+  return OMNI_REG_BANK_PROCEED;                                                                                    // ==| || [B.2.2] RIL_OK  ||
+}                                                                                                                    // | || [B.2.2] END_RIL ||
+/** @brief Supervisor-checked write of packed @-6 yourself/clock monotonic CSR word. */                              // | || [B.2.2] DOC_WYC ||
+OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_regbank_write_yourself_clock(                        // | || [B.2.2] FN_WYC1 ||
+    omnicode_regbank_t *bank,                                                                                        // | || [B.2.2] FN_WYC2 ||
+    uint64_t ticks48,                                                                                                // | || [B.2.2] FN_WYC3 ||
+    uint16_t flags,                                                                                                  // | || [B.2.2] FN_WYC4 ||
+    uint8_t priv_mode,                                                                                               // | || [B.2.2] FN_WYC5 ||
+    const omnicode_reg_bank_cfg_t *cfg                                                                               // | || [B.2.2] FN_WYC6 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_WYC7 ||
+  uint64_t packed;                                                                                                   // | || [B.2.2] WYC_PK  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.2] WYC_C1  ||
+      ((ticks48 >> OMNI_REG_YCLK_TICKS_BITS) != (uint64_t)0U)                                                        // | || [B.2.2] WYC_C2  ||
+          || ((flags & (uint16_t)(~OMNI_REG_YCLK_FLAG_MASK)) != 0U),                                                 // | || [B.2.2] WYC_C3  ||
+      OMNI_REG_BANK_ROLLBACK);                                                                                       // | || [B.2.2] WYC_C4  ||
+  packed = omni_reg_pack_yourself_clock(ticks48, flags);                                                             // | || [B.2.2] WYC_MK  ||
+  return omni_regbank_write_checked(                                                                                 // | || [B.2.2] WYC_GO1 ||
+      bank, (int8_t)OMNI_REG_CSR_YOURSELF_CLOCK, packed, priv_mode, cfg);                                          // ==| || [B.2.2] WYC_GO2 ||
+}                                                                                                                    // | || [B.2.2] END_WYC ||
+/** @brief Read and unpack @-6 yourself/clock monotonic CSR word from RegBank cleanly. */                            // | || [B.2.2] DOC_RYC ||
+OMNI_NODISCARD static inline enum omnicode_reg_bank_status omni_regbank_read_yourself_clock(                         // | || [B.2.2] FN_RYC1 ||
+    const omnicode_regbank_t *bank,                                                                                  // | || [B.2.2] FN_RYC2 ||
+    uint64_t *OMNI_RESTRICT out_ticks48,                                                                             // | || [B.2.2] FN_RYC3 ||
+    uint16_t *OMNI_RESTRICT out_flags                                                                                // | || [B.2.2] FN_RYC4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_RYC5 ||
+  uint64_t raw = (uint64_t)0U;                                                                                       // | || [B.2.2] RYC_RW  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.2] RYC_C1  ||
+      (bank == OMNI_NULL) || !omni_regbank_read(bank, (int8_t)OMNI_REG_CSR_YOURSELF_CLOCK, &raw),                    // | || [B.2.2] RYC_C2  ||
+      OMNI_REG_BANK_ROLLBACK);                                                                                       // | || [B.2.2] RYC_C3  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.2] RYC_U1  ||
+      !omni_reg_unpack_yourself_clock(raw, out_ticks48, out_flags), OMNI_REG_BANK_ROLLBACK);                         // | || [B.2.2] RYC_U2  ||
+  return OMNI_REG_BANK_PROCEED;                                                                                    // ==| || [B.2.2] RYC_OK  ||
+}                                                                                                                    // | || [B.2.2] END_RYC ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Sub-Word 4..64b, Atomic 128b Pair & DualRail32 Bank Views + Defaults | Z=0 DISPATCH ]---------+ || [B.3] MULTI_LN  ||
 // || | DOC: WHAT - Exposes default/fallback_cfg, 4..64b sub-word R/W, atomic pair128, DualRail32 & protocol_status.    | || [B.3] DOC_WHAT  ||
@@ -1239,6 +1304,41 @@ omni_reg_bank_sec2_never_fail(void) OMNI_NOEXCEPT {                             
       && (omni_regbank_write_dual_rail32(                                                                            // | || [A.2.1] DR_BD1  ||
               &bank, (int8_t)OMNI_REG_IT, bad_dr, true, (uint8_t)OMNI_REG_PRIV_GUEST, &nom)                          // | || [A.2.1] DR_BD2  ||
           == OMNI_REG_BANK_ROLLBACK);                                                                                // | || [A.2.1] DR_BD3  ||
+  {                                                                                                                  // | || [A.2.1] CSR_OPN ||
+    uint8_t c_nm = 0U;                                                                                               // | || [A.2.1] CSR_NM  ||
+    uint8_t c_sm = 0U;                                                                                               // | || [A.2.1] CSR_SM  ||
+    uint16_t c_ap = 0U;                                                                                              // | || [A.2.1] CSR_AP  ||
+    uint16_t c_cp = 0U;                                                                                              // | || [A.2.1] CSR_CP  ||
+    uint16_t c_fl = 0U;                                                                                              // | || [A.2.1] CSR_FL  ||
+    uint64_t c_tk = (uint64_t)0U;                                                                                    // | || [A.2.1] CSR_TK  ||
+    uint16_t c_yf = 0U;                                                                                              // | || [A.2.1] CSR_YF  ||
+    const uint16_t lf = (uint16_t)(OMNI_REG_ITS_LOCAL_FLAG_ONLINE | OMNI_REG_ITS_LOCAL_FLAG_BSP);                    // | || [A.2.1] CSR_LF  ||
+    const uint16_t yf = (uint16_t)(OMNI_REG_YCLK_FLAG_MONOTONIC | OMNI_REG_YCLK_FLAG_CALIBRATED);                    // | || [A.2.1] CSR_YCF ||
+    pol_ok = pol_ok                                                                                                  // | || [A.2.1] CSR_PK0 ||
+        && (omni_regbank_write_its_local(                                                                            // | || [A.2.1] CSR_ILG ||
+                &bank, 1U, 2U, 7U, 3U, lf, (uint8_t)OMNI_REG_PRIV_GUEST, &nom)                                       // | || [A.2.1] CSR_IG2 ||
+            == OMNI_REG_BANK_ROLLBACK)                                                                               // | || [A.2.1] CSR_IG3 ||
+        && (omni_regbank_write_its_local(                                                                            // | || [A.2.1] CSR_ILD ||
+                &bank, 1U, 2U, 7U, 3U, (uint16_t)0x0100U, (uint8_t)OMNI_REG_PRIV_SUPERVISOR, &nom)                   // | || [A.2.1] CSR_ID2 ||
+            == OMNI_REG_BANK_ROLLBACK)                                                                               // | || [A.2.1] CSR_ID3 ||
+        && (omni_regbank_write_its_local(                                                                            // | || [A.2.1] CSR_ILS ||
+                &bank, 1U, 2U, 7U, 3U, lf, (uint8_t)OMNI_REG_PRIV_SUPERVISOR, &nom)                                  // | || [A.2.1] CSR_IS2 ||
+            == OMNI_REG_BANK_PROCEED)                                                                                // | || [A.2.1] CSR_IS3 ||
+        && (omni_regbank_read_its_local(&bank, &c_nm, &c_sm, &c_ap, &c_cp, &c_fl)                                    // | || [A.2.1] CSR_ILR ||
+            == OMNI_REG_BANK_PROCEED)                                                                                // | || [A.2.1] CSR_IR2 ||
+        && (c_nm == 1U) && (c_sm == 2U) && (c_ap == 7U) && (c_cp == 3U) && (c_fl == lf)                              // | || [A.2.1] CSR_IR3 ||
+        && (omni_regbank_write_yourself_clock(                                                                       // | || [A.2.1] CSR_YCG ||
+                &bank, (uint64_t)123456U, yf, (uint8_t)OMNI_REG_PRIV_GUEST, &nom)                                    // | || [A.2.1] CSR_YG2 ||
+            == OMNI_REG_BANK_ROLLBACK)                                                                               // | || [A.2.1] CSR_YG3 ||
+        && (omni_regbank_write_yourself_clock(                                                                       // | || [A.2.1] CSR_YCO ||
+                &bank, ((uint64_t)1U << OMNI_REG_YCLK_TICKS_BITS), yf,                                               // | || [A.2.1] CSR_YO2 ||
+                (uint8_t)OMNI_REG_PRIV_SUPERVISOR, &nom) == OMNI_REG_BANK_ROLLBACK)                                  // | || [A.2.1] CSR_YO3 ||
+        && (omni_regbank_write_yourself_clock(                                                                       // | || [A.2.1] CSR_YCS ||
+                &bank, (uint64_t)123456U, yf, (uint8_t)OMNI_REG_PRIV_SUPERVISOR, &nom)                               // | || [A.2.1] CSR_YS2 ||
+            == OMNI_REG_BANK_PROCEED)                                                                                // | || [A.2.1] CSR_YS3 ||
+        && (omni_regbank_read_yourself_clock(&bank, &c_tk, &c_yf) == OMNI_REG_BANK_PROCEED)                          // | || [A.2.1] CSR_YCR ||
+        && (c_tk == (uint64_t)123456U) && (c_yf == yf);                                                              // | || [A.2.1] CSR_YR2 ||
+  }                                                                                                                  // | || [A.2.1] CSR_CLS ||
   omni_regbank_scrub(&bank);                                                                                         // | || [A.2.1] SCR_BN  ||
   omni_aligned_regbank_reset(&abank);                                                                                // | || [A.2.1] SCR_AB  ||
   adv_ok = adv_ok && omni_regbank_read(&bank, (int8_t)OMNI_REG_IT, &val) && (val == (uint64_t)0U)                    // | || [A.2.1] SCR_C1  ||

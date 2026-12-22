@@ -69,7 +69,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: FLOOR 2D INTEGRITY BOUNDS & POD GEOMETRY | Z=0 RULER ]----------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 2D INTEGRITY POD GEOMETRY & SUB-HUB CORRIDOR                                                       | || [O.3] HEADER    ||
-|| | rev : 5 | limb_bit : 0x0008 | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4 (0x00, 0x01, 0x03, 0x07)    | || [O.3] BASE      ||
+|| | rev : 5 | limb_bit : 0x0008 | req_limb : 0x0001 | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4         | || [O.3] BASE      ||
 || | mode_all : 0x0F | null_lock : 0x08 | span_abs : [64 .. 1073741824] B | span_def : 67108864 B (64 MiB)              | || [O.3] CORRIDOR  ||
 || | fnv_state : 16 B | crc_state : 16 B | sha256_ctx : 112 B (magic 0x5348, 64B blk, 32B dig) | hmac : 32B / 12B       | || [O.3] DIGESTS   ||
 || | seal_v2 : 88 B ASCII wire <-> 48 B binary POD (0x534C5632 "SLV2", 12B witness + 24B cipher + 4B IEEE CRC32 guard)  | || [O.3] SEAL_V2   ||

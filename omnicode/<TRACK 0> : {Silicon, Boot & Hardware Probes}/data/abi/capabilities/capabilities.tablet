@@ -20,14 +20,14 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-11                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-22                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: FLOOR 4A CAPABILITY DOMAINS, OPERATING ENVELOPES & LEAF INVARIANTS                                       | || [ROOM 1.2] INVAR||
-|| | @system         OmniCode Track 0 Bedrock Floor 4A (Hardware Capabilities & Operating Envelope ABI, Limb 0x40)      | || [M.4] SYSTEM    ||
+|| | @system         OmniCode Track 0 Bedrock Floor 4A (Hardware Capabilities & Operating Envelope ABI, Limb 0x0200)    | || [M.4] SYSTEM    ||
 || | @role           Stone Schematic Twin for 6 Feature-Mask Domains, 4 Thermal Envelopes & Floor 4A Active Leaves      | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of capabilities.toml)                    | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
@@ -57,7 +57,7 @@
 +=========================================================================================================================+===================+
 || +---[ O.0: OPENING INDEX & FLOOR 4A CAPABILITIES AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------+ || [O.0] INDEX     ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `capabilities.toml`.       | || [O.0] ITEM_1    ||
-|| | - [O.3..O.4] ROOM 2.2 Limb `0x40`, sub-hub `0x0F`, upstream masks, traps `0xF9/FB/FD/F3/FF` & POD byte sizes.      | || [O.0] ITEM_2    ||
+|| | - [O.3..O.4] ROOM 2.2 Limb `0x0200` (req `0x008D`), sub-hub `0x0F`, `CAP5` 128B, traps & POD byte sizes.           | || [O.0] ITEM_2    ||
 || | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
@@ -68,8 +68,8 @@
 || | python_allowed : false | allow_global_egress : false | zero_exec_lines : true | O.2 Firewall Verified              | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: CAPABILITIES AXIOMS & O.4: FLOOR 4A SUB-HUB LEAF BITS | Z=0 SILICON BOUNDS ]------------------------------+ || [O.3/O.4] Z=0   ||
-|| | ROOM 2.2: LIMB 0x40 BOUNDS, UPSTREAM MASKS, TRYTE5 TRAPS & POD FOOTPRINT                                           | || [O.3] HEADER    ||
-|| | interface_rev : 5 | limb_bit : 0x40 | leaf_count : 4 | sub_hub_mask : 0x0F | coherent : [0x00,0x01,0x03,0x07,0x0F] | || [O.3] LIMB_MSK  ||
+|| | ROOM 2.2: LIMB 0x0200 (REQ 0x008D) BOUNDS, UPSTREAM MASKS, TRYTE5 TRAPS, CAP5 128B & POD FOOTPRINT                 | || [O.3] HEADER    ||
+|| | rev : 5 | limb : 0x0200 | req : 0x008D | leaves : 4 | sub_hub : 0x0F | cap5_spec : 128B (0x35504143) | coh : 5/16  | || [O.3] LIMB_MSK  ||
 || | upstream_masks : hub=FF/0F/07/07/07 (intg) | types_c=0x05 | env/bus_c=0x04 | leaf_s=0x01 | 6 doms (48b; 48..63=0)  | || [O.3] UP_MASKS  ||
 || | traps : BND=249 (0xF9) | PAR=251 (0xFB) | THRM=253 (0xFD) | WX=243 (0xF3) | NULL=255 (0xFF) | -8/-7/-10..-13       | || [O.3] TRAPS     ||
 || | reserves : ram=64/3072..16384MiB | vram=350..4096MiB | thermal_ceil=100% (clamp_hi=80%) | simd=[8,16,32,64]B       | || [O.3] RESERVES  ||
@@ -118,7 +118,7 @@
 || |  255 | ENV_THERMAL_FAULT_NULL |   0 |   0 |   0 |      0 |   0 | 0x0000FFFFFFFFFFFF | Fail-closed 0xF3/0xFF lock   | || [ENV 255]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.3: {Circle} FLOOR 4A CAPABILITIES LEAF TOPOLOGY (`0x0F`, 5/5 ACTIVE: 4 LEAVES + 1 HUB) | Z=0 CHAMBER ]-------+ || [B.3] LEAVES    ||
-|| | ROOM 3.3: FLOOR 4A HEADER LEAVES & SUB-HUB (`0x0F`, LIMB `0x40`)                                                   | || [B.3] HEADER    ||
+|| | ROOM 3.3: FLOOR 4A HEADER LEAVES & SUB-HUB (`0x0F`, LIMB `0x0200`, REQ `0x008D`, CAP5 128B)                        | || [B.3] HEADER    ||
 || | IDX | NAME         | MASK | HEADER                                        | STATUS          | ROLE                 | || [HDR]           ||
 || +-----+--------------+------+-----------------------------------------------+-----------------+----------------------+ || [DIV]           ||
 || |   0 | types        | 0x01 | include/bedrock/capabilities/types.h          | active_standard | 48b ISA & 24B CapSet | || [LF 0]          ||
@@ -155,7 +155,7 @@
 || | Index : [A.1] [VERIFY] Calipers | [A.2] [VALIDATE] [ASSERT] [EMERGE] Parity & T4 | [A.3] [PROOF] Audit Contract    | || [A.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : domains=6 | bits=48 | envs=4 | header_entries=5 (5 active) | limb=0x40 | sub_hub=0x0F   | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : domains=6 | bits=48 | envs=4 | hdrs=5 | limb=0x0200 | req=0x008D | hub=0x0F | CAP5=128B | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | reserved_48_63_zero=true        | || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : active_5_staged_0=true | up=FF/0F/07/07/07 | policy_in_cfg=true | zero_ext_deps=true    | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

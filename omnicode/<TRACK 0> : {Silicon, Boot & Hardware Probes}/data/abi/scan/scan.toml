@@ -111,6 +111,12 @@ tablet_pair = "scan.tablet"                                                     
 # || | DOC: HOW  - Expressed as flat scalar integers and ASCII tokens so C/Rust codegen consumes them verbatim.         | || [O.3] DOC_HOW   ||
 [scan_axioms]                                                                                                         # | || [O.3] AXIOMS    ||
 interface_rev = 5                                                                                                     # | || [O.3] REV       ||
+bedrock_limb_bit_hex = "0x0002"                                                                                       # | || [O.3] LIMB=0002 ||
+req_limb_mask_hex = "0x0001"                                                                                          # | || [O.3] REQ=0001  ||
+scan_spec_table_bytes = 128                                                                                           # | || [O.3] SPEC=128B ||
+scan_spec_magic = "SCN5"                                                                                              # | || [O.3] MAG=SCN5  ||
+stream_max_bytes = 1048576                                                                                            # | || [O.3] STRM=1MIB ||
+c_spec_table_struct = "omnicode_scan_spec_table_t"                                                                    # | || [O.3] SPEC_POD  ||
 leaf_count = 5                                                                                                        # | || [O.3] LEAVES=5  ||
 scan_mask_space = 32                                                                                                  # | || [O.3] SPACE=32  ||
 coherent_dag_states = 6                                                                                               # | || [O.3] COH_DAG=6 ||

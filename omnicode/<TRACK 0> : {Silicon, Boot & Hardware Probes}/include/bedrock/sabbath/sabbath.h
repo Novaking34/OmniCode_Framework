@@ -108,6 +108,8 @@
 #ifndef OMNI_SABBATH_BEDROCK_LIMB_BIT                                                                                // | || [O.3.1] IF_LMB  ||
 #define OMNI_SABBATH_BEDROCK_LIMB_BIT OMNI_U_CONST(0x2000)                                                         // ==| || [PIN] LIMB_2000 ||
 #endif                                                                                                               // | || [O.3.1] END_LMB ||
+/** @brief Floor 4E prerequisite limb mask in bedrock.h 16-bit DAG (0x0FDF). */                                      // | || [O.3.1] DOC_RLM ||
+#define OMNI_SABBATH_REQ_LIMB_MASK OMNI_U_CONST(0x0FDF)                                                              // | || [PIN] REQ_0FDF  ||
 #define OMNI_SABBATH_LEAF_COUNT OMNI_U_CONST(2)                                                                      // | || [PIN] LVS=2     ||
 #define OMNI_SABBATH_COHERENT_STATES OMNI_U_CONST(3)                                                               // ==| || [PIN] COH=3     ||
 #define OMNI_SABBATH_MASK_SPACE OMNI_U_CONST(4)                                                                      // | || [PIN] SPACE=4   ||

@@ -114,9 +114,11 @@
 #error "O.3 OMNI_TIME_INTERFACE_REV diverged from Rev 5 time hub pin"                                                // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_CHK ||
 #ifndef OMNI_TIME_BEDROCK_LIMB_BIT                                                                                   // | || [O.3.1] LMB_IF  ||
-/** @brief Future Bedrock Bit 4 limb assignment for Floor 2E time/ (0x0010 = 16, Wave D mount). */                   // | || [O.3.1] DOC_LMB ||
+/** @brief Bedrock Bit 4 limb assignment for Floor 2E time/ (0x0010 = 16). */                                        // | || [O.3.1] DOC_LMB ||
 #define OMNI_TIME_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0010)                                                            // ==| || [PIN] LIMB_10   ||
 #endif /* OMNI_TIME_BEDROCK_LIMB_BIT */                                                                              // | || [O.3.1] LMB_END ||
+/** @brief Floor 2E prerequisite limb mask in bedrock.h 16-bit DAG (0x0001 = sentinels). */                          // | || [O.3.1] DOC_RLM ||
+#define OMNI_TIME_REQ_LIMB_MASK OMNI_U_CONST(0x0001)                                                                 // | || [PIN] REQ_0001  ||
 /** @brief Symbolic off/false routing flag value (0) eliminating bare literals in Block 3..5. */                     // | || [O.3.1] DOC_OFF ||
 #define OMNI_TIME_FLAG_OFF OMNI_U_CONST(0)                                                                           // | || [PIN] FLAG_OFF  ||
 /** @brief Symbolic on/true routing flag value (1) eliminating bare literals in Block 3..5. */                       // | || [O.3.1] DOC_ON  ||

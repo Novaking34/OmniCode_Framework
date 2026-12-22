@@ -930,7 +930,8 @@ OMNI_NODISCARD static inline bool omni_prelude_word_roundtrip_ok(unsigned bits) 
 }                                                                                                                    // | || [A.2.1] END_RT  ||
 /** @brief Legacy bool self-audit bridge for Floor 0 trit_lift.h & prelude.h consumers. */                           // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_prelude_width_self_audit(void) OMNI_NOEXCEPT {                                // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_triad_self_audit() && (omni_width_self_audit() == OMNI_WIDTH_PROCEED);                       // ==| || [A.2.1] LEG_RET ||
+  return ((unsigned int)OMNI_PRELUDE_TRIAD_SEALED != 0U)                                                             // | || [A.2.1] LEG_UP  ||
+      && (omni_width_self_audit() == OMNI_WIDTH_PROCEED);                                                          // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Signal Triad Gate | AUDIT --> CLOSING ]---------------+ || [A.3] TRIAD     ||

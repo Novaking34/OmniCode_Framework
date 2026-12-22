@@ -194,7 +194,7 @@
 || | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
 || +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : expected_tiers=3 | expected_surfaces=7 | expected_capability_bits=16                    | || [S.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : tiers=3 | surfaces=7 | capability_bits=16 | PRF5=128B (chassis.h)                       | || [S.1] VERIFY    ||
 || | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap_surfaces=true         | || [S.2] GUARD     ||
 || | [S.3] Invariants  (S.3)  : monotonic_envelopes=true | mandatory_min_fallback=true | global_egress_default=false    | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||

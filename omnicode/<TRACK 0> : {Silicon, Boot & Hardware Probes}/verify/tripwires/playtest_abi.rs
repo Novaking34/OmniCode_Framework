@@ -21,7 +21,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-22                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -149,7 +149,7 @@ use omnicode_track0::{                                                          
 // || | DOC: HOW  - Binds static arrays checked by Block 4 A.1 pins & stack-only StackBuf<N> formatting helper.         | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Canonical 32-Schema, 6-Omni, 67-Floor-0..4B-Header & 14-Shard Error Register Tables ]-------------- | || [O.3.1] TABLES  ||
 const PLAYTEST_CARD_WIDTH: usize = 62;                                                                               // | || [O.3] CARD_W    ||
-const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 38] = [                                                                  // | || [O.3] TBL_SCH1  ||
+const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 40] = [                                                                  // | || [O.3] TBL_SCH1  ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] TBL_SCH2  ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] TBL_SCH3  ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] TBL_SCH3B ||
@@ -214,6 +214,10 @@ const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 38] = [                             
         "data/abi/error_codes/capabilities.tablet",                                                                  // | || [O.3] TBL_SCH9O ||
     ),                                                                                                               // | || [O.3] TBL_SCH9P ||
     ("data/abi/error_codes/fs.toml", "data/abi/error_codes/fs.tablet"),                                              // | || [O.3] TBL_SCH9F ||
+    (                                                                                                                // | || [O.3] TBL_SCH9L1||
+        "data/abi/error_codes/landmarks.toml",                                                                       // | || [O.3] TBL_SCH9L2||
+        "data/abi/error_codes/landmarks.tablet",                                                                     // | || [O.3] TBL_SCH9L3||
+    ),                                                                                                               // | || [O.3] TBL_SCH9L4||
     (                                                                                                                // | || [O.3] TBL_SCH9G1||
         "data/abi/error_codes/embodiment.toml",                                                                      // | || [O.3] TBL_SCH9G2||
         "data/abi/error_codes/embodiment.tablet",                                                                    // | || [O.3] TBL_SCH9G3||
@@ -224,6 +228,7 @@ const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 38] = [                             
         "data/abi/error_codes/quarantine.tablet",                                                                    // | || [O.3] TBL_SCH9J3||
     ),                                                                                                               // | || [O.3] TBL_SCH9J4||
     ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet"),                                    // | || [O.3] TBL_SCH9Q ||
+    ("data/abi/error_codes/bedrock.toml", "data/abi/error_codes/bedrock.tablet"),                                    // | || [O.3] TBL_SCH9R ||
 ];                                                                                                                   // | || [O.3] TBL_SCHE  ||
 const PLAYTEST_OMNI_FILES: [&str; 6] = [                                                                             // | || [O.3] TBL_OMN1  ||
     "bedrock/omni/tablet_reader/tablet_reader.tape",                                                                 // | || [O.3] TBL_OMN2  ||
@@ -326,6 +331,16 @@ const PLAYTEST_FLOOR4B_HEADERS: [&str; 5] = [                                   
     "include/bedrock/fs/zone.h",                                                                                     // | || [O.3] TBL_F4B_5 ||
     "include/bedrock/fs/fs.h",                                                                                       // | || [O.3] TBL_F4B_6 ||
 ];                                                                                                                   // | || [O.3] TBL_F4B_E ||
+const PLAYTEST_FLOOR4C_HEADERS: [&str; 8] = [                                                                        // | || [O.3] TBL_F4C_1 ||
+    "include/bedrock/landmarks/types.h",                                                                             // | || [O.3] TBL_F4C_2 ||
+    "include/bedrock/landmarks/addresses.h",                                                                         // | || [O.3] TBL_F4C_3 ||
+    "include/bedrock/landmarks/firmware.h",                                                                          // | || [O.3] TBL_F4C_4 ||
+    "include/bedrock/landmarks/topology.h",                                                                          // | || [O.3] TBL_F4C_5 ||
+    "include/bedrock/landmarks/modules.h",                                                                           // | || [O.3] TBL_F4C_6 ||
+    "include/bedrock/landmarks/flight_recorder.h",                                                                   // | || [O.3] TBL_F4C_7 ||
+    "include/bedrock/landmarks/handoff.h",                                                                           // | || [O.3] TBL_F4C_8 ||
+    "include/bedrock/landmarks/landmarks.h",                                                                         // | || [O.3] TBL_F4C_9 ||
+];                                                                                                                   // | || [O.3] TBL_F4C_E ||
 const PLAYTEST_FLOOR4D_HEADERS: [&str; 3] = [                                                                        // | || [O.3] TBL_F4D_1 ||
     "include/bedrock/embodiment/sense_bridge.h",                                                                     // | || [O.3] TBL_F4D_2 ||
     "include/bedrock/embodiment/presence.h",                                                                         // | || [O.3] TBL_F4D_3 ||
@@ -341,7 +356,30 @@ const PLAYTEST_FLOOR4F_HEADERS: [&str; 3] = [                                   
     "include/bedrock/quarantine/choice.h",                                                                           // | || [O.3] TBL_F4F_3 ||
     "include/bedrock/quarantine/quarantine.h",                                                                       // | || [O.3] TBL_F4F_4 ||
 ];                                                                                                                   // | || [O.3] TBL_F4F_E ||
-const PLAYTEST_C_UNIT_SUITES: [&str; 16] = [                                                                         // | || [O.3] TBL_CU0   ||
+const PLAYTEST_FLOOR5_HEADERS: [&str; 18] = [                                                                        // | || [O.3] TBL_F5_0  ||
+    "include/bedrock/readers/tablet.h",                                                                              // | || [O.3] TBL_F5_1  ||
+    "include/bedrock/readers/sentinels.h",                                                                           // | || [O.3] TBL_F5_2  ||
+    "include/bedrock/readers/registers.h",                                                                           // | || [O.3] TBL_F5_3  ||
+    "include/bedrock/readers/trit.h",                                                                                // | || [O.3] TBL_F5_4  ||
+    "include/bedrock/readers/integrity.h",                                                                           // | || [O.3] TBL_F5_5  ||
+    "include/bedrock/readers/time.h",                                                                                // | || [O.3] TBL_F5_6  ||
+    "include/bedrock/readers/std.h",                                                                                 // | || [O.3] TBL_F5_7  ||
+    "include/bedrock/readers/vault.h",                                                                               // | || [O.3] TBL_F5_8  ||
+    "include/bedrock/readers/isa.h",                                                                                 // | || [O.3] TBL_F5_9  ||
+    "include/bedrock/readers/capabilities.h",                                                                        // | || [O.3] TBL_F5_10 ||
+    "include/bedrock/readers/fs.h",                                                                                  // | || [O.3] TBL_F5_11 ||
+    "include/bedrock/readers/landmarks.h",                                                                           // | || [O.3] TBL_F5_12 ||
+    "include/bedrock/readers/embodiment.h",                                                                          // | || [O.3] TBL_F5_13 ||
+    "include/bedrock/readers/sabbath.h",                                                                             // | || [O.3] TBL_F5_14 ||
+    "include/bedrock/readers/quarantine.h",                                                                          // | || [O.3] TBL_F5_15 ||
+    "include/bedrock/readers/config.h",                                                                              // | || [O.3] TBL_F5_16 ||
+    "include/bedrock/readers/profiles.h",                                                                            // | || [O.3] TBL_F5_17 ||
+    "include/bedrock/readers/readers.h",                                                                             // | || [O.3] TBL_F5_18 ||
+];                                                                                                                   // | || [O.3] TBL_F5_E  ||
+const PLAYTEST_FLOOR6_HEADERS: [&str; 1] = [                                                                         // | || [O.3] TBL_F6_0  ||
+    "include/bedrock/bedrock.h",                                                                                     // | || [O.3] TBL_F6_1  ||
+];                                                                                                                   // | || [O.3] TBL_F6_E  ||
+const PLAYTEST_C_UNIT_SUITES: [&str; 19] = [                                                                         // | || [O.3] TBL_CU0   ||
     "tests/unit/bedrock/prelude/c_prelude_test.c",                                                                   // | || [O.3] TBL_CU1   ||
     "tests/unit/bedrock/chassis/c_chassis_test.c",                                                                   // | || [O.3] TBL_CU2   ||
     "tests/unit/bedrock/sentinels/c_sentinels_test.c",                                                               // | || [O.3] TBL_CU3   ||
@@ -355,15 +393,18 @@ const PLAYTEST_C_UNIT_SUITES: [&str; 16] = [                                    
     "tests/unit/bedrock/isa/c_isa_test.c",                                                                           // | || [O.3] TBL_CU7B  ||
     "tests/unit/bedrock/capabilities/c_capabilities_test.c",                                                         // | || [O.3] TBL_CU8   ||
     "tests/unit/bedrock/fs/c_fs_test.c",                                                                             // | || [O.3] TBL_CU9   ||
+    "tests/unit/bedrock/landmarks/c_landmarks_test.c",                                                               // | || [O.3] TBL_CU9C  ||
     "tests/unit/bedrock/embodiment/c_embodiment_test.c",                                                             // | || [O.3] TBL_CU10  ||
     "tests/unit/bedrock/sabbath/c_sabbath_test.c",                                                                   // | || [O.3] TBL_CU11  ||
     "tests/unit/bedrock/quarantine/c_quarantine_test.c",                                                             // | || [O.3] TBL_CU12  ||
+    "tests/unit/bedrock/readers/c_dual_reader_parity.c",                                                             // | || [O.3] TBL_CU13  ||
+    "tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c",                                                 // | || [O.3] TBL_CU14  ||
 ];                                                                                                                   // | || [O.3] TBL_CUE   ||
-const PLAYTEST_REV5_C_HEADER_TOTAL: usize = 76;                                                                      // | || [O.3] HDR_TOT   ||
-const PLAYTEST_EXPECTED_ERROR_CODES: usize = 489;                                                                    // | || [O.3] ERR_TOT   ||
-const PLAYTEST_EXPECTED_HEADER_WIRING: usize = 80;                                                                   // | || [O.3] ERR_WIR   ||
+const PLAYTEST_REV5_C_HEADER_TOTAL: usize = 103;                                                                     // | || [O.3] HDR_TOT   ||
+const PLAYTEST_EXPECTED_ERROR_CODES: usize = 599;                                                                    // | || [O.3] ERR_TOT   ||
+const PLAYTEST_EXPECTED_HEADER_WIRING: usize = 103;                                                                  // | || [O.3] ERR_WIR   ||
 const PLAYTEST_ERROR_LEDGER: &str = "include/error_codes.toml";                                                      // | || [O.3] ERR_LDG   ||
-const PLAYTEST_ERROR_SHARDS: [(&str, &str, usize, usize, &str); 17] = [                                              // | || [O.3] ERR_SH0   ||
+const PLAYTEST_ERROR_SHARDS: [(&str, &str, usize, usize, &str); 19] = [                                              // | || [O.3] ERR_SH0   ||
     ("data/abi/error_codes/prelude.toml", "data/abi/error_codes/prelude.tablet", 9, 56, "T0.F0."),                   // | || [O.3] ERR_SH1   ||
     ("data/abi/error_codes/chassis.toml", "data/abi/error_codes/chassis.tablet", 5, 30, "T0.F1."),                   // | || [O.3] ERR_SH2   ||
     (                                                                                                                // | || [O.3] ERR_SH3A  ||
@@ -389,6 +430,10 @@ const PLAYTEST_ERROR_SHARDS: [(&str, &str, usize, usize, &str); 17] = [         
         "data/abi/error_codes/capabilities.tablet", 5, 36, "T0.F4A.",                                                // | || [O.3] ERR_SH7C  ||
     ),                                                                                                               // | || [O.3] ERR_SH7D  ||
     ("data/abi/error_codes/fs.toml", "data/abi/error_codes/fs.tablet", 5, 30, "T0.F4B."),                            // | || [O.3] ERR_SH7E  ||
+    (                                                                                                                // | || [O.3] ERR_SH7L1 ||
+        "data/abi/error_codes/landmarks.toml",                                                                       // | || [O.3] ERR_SH7L2 ||
+        "data/abi/error_codes/landmarks.tablet", 8, 48, "T0.F4C.",                                                   // | || [O.3] ERR_SH7L3 ||
+    ),                                                                                                               // | || [O.3] ERR_SH7L4 ||
     (                                                                                                                // | || [O.3] ERR_SH7F1 ||
         "data/abi/error_codes/embodiment.toml",                                                                      // | || [O.3] ERR_SH7F2 ||
         "data/abi/error_codes/embodiment.tablet", 3, 18, "T0.F4D.",                                                  // | || [O.3] ERR_SH7F3 ||
@@ -398,7 +443,8 @@ const PLAYTEST_ERROR_SHARDS: [(&str, &str, usize, usize, &str); 17] = [         
         "data/abi/error_codes/quarantine.toml",                                                                      // | || [O.3] ERR_SH7H2 ||
         "data/abi/error_codes/quarantine.tablet", 3, 18, "T0.F4F.",                                                  // | || [O.3] ERR_SH7H3 ||
     ),                                                                                                               // | || [O.3] ERR_SH7H4 ||
-    ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet", 4, 18, "T0.F5."),                   // | || [O.3] ERR_SH8   ||
+    ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet", 18, 74, "T0.F5."),                  // | || [O.3] ERR_SH8   ||
+    ("data/abi/error_codes/bedrock.toml", "data/abi/error_codes/bedrock.tablet", 1, 6, "T0.F6."),                    // | || [O.3] ERR_SH9   ||
 ];                                                                                                                   // | || [O.3] ERR_SHE   ||
 // || | ---[ O.3.2: Fixed-Capacity StackBuf<N> Formatter POD ]--------------------------------------------------------- | || [O.3.2] STKBUF  ||
 struct StackBuf<const N: usize> {                                                                                    // | || [O.3] ST_BUF    ||
@@ -663,7 +709,7 @@ pub fn format_playtest_card(                                                    
     };                                                                                                               // | || [B.1] CRD_VE    ||
     let mut sum = StackBuf::<64>::new();                                                                             // | || [B.1] CRD_SB    ||
     let hdrs = PLAYTEST_REV5_C_HEADER_TOTAL;                                                                         // | || [B.1] CRD_HDR   ||
-    let _ = write!(sum, "13s | 27r | 38id | {faults_caught}/10 traps | 6 omni | {hdrs} hdr");                        // | || [B.1] CRD_SW    ||
+    let _ = write!(sum, "13s | 27r | 40id | {faults_caught}/10 traps | 6 omni | {hdrs}hdr");                         // | || [B.1] CRD_SW    ||
     let summary = core::str::from_utf8(&sum.buf[..sum.len]).unwrap_or("");                                           // | || [B.1] CRD_SS    ||
     let rule = "+------------------------------------------------------------+";                                     // | || [B.1] CRD_RL    ||
     let mut out = StackBuf::<640>::new();                                                                            // | || [B.1] CRD_OB    ||
@@ -1007,8 +1053,10 @@ fn verify_c_dar_maps_against_codes(                                             
         .chain(PLAYTEST_FLOOR2F_HEADERS).chain(PLAYTEST_FLOOR2G_HEADERS)                                             // | || [B.2.1] DAR_L3C ||
         .chain(PLAYTEST_FLOOR3_HEADERS).chain(PLAYTEST_FLOOR3B_HEADERS)                                              // | || [B.2.1] DAR_L4  ||
         .chain(PLAYTEST_FLOOR4A_HEADERS).chain(PLAYTEST_FLOOR4B_HEADERS)                                             // | || [B.2.1] DAR_L4A ||
+        .chain(PLAYTEST_FLOOR4C_HEADERS)                                                                             // | || [B.2.1] DAR_L4E ||
         .chain(PLAYTEST_FLOOR4D_HEADERS).chain(PLAYTEST_FLOOR4E_HEADERS)                                             // | || [B.2.1] DAR_L4C ||
         .chain(PLAYTEST_FLOOR4F_HEADERS)                                                                             // | || [B.2.1] DAR_L4D ||
+        .chain(PLAYTEST_FLOOR5_HEADERS).chain(PLAYTEST_FLOOR6_HEADERS)                                               // | || [B.2.1] DAR_L56 ||
         .chain(PLAYTEST_C_UNIT_SUITES)                                                                               // | || [B.2.1] DAR_L4B ||
     {                                                                                                                // | || [B.2.1] DAR_L5  ||
         let raw = read_rel(base, rel)?;                                                                              // | || [B.2.1] DAR_RD  ||
@@ -1042,6 +1090,7 @@ fn verify_floor01_headers_and_ledger(base: &Path) -> Result<bool, String> {     
         .chain(PLAYTEST_FLOOR2F_HEADERS).chain(PLAYTEST_FLOOR2G_HEADERS)                                             // | || [B.2.1] F0_LP2F ||
         .chain(PLAYTEST_FLOOR3_HEADERS).chain(PLAYTEST_FLOOR3B_HEADERS)                                              // | || [B.2.1] F0_LP2C ||
         .chain(PLAYTEST_FLOOR4A_HEADERS).chain(PLAYTEST_FLOOR4B_HEADERS)                                             // | || [B.2.1] F0_LP2G ||
+        .chain(PLAYTEST_FLOOR4C_HEADERS)                                                                             // | || [B.2.1] F0_LP2J ||
         .chain(PLAYTEST_FLOOR4D_HEADERS).chain(PLAYTEST_FLOOR4E_HEADERS)                                             // | || [B.2.1] F0_LP2H ||
         .chain(PLAYTEST_FLOOR4F_HEADERS)                                                                             // | || [B.2.1] F0_LP2I ||
     {                                                                                                                // | || [B.2.1] F0_LP3  ||
@@ -1055,6 +1104,18 @@ fn verify_floor01_headers_and_ledger(base: &Path) -> Result<bool, String> {     
             if has_seam { "OK  " } else { "DIFF" },                                                                  // | || [B.2.1] F0_PR3  ||
         );                                                                                                           // | || [B.2.1] F0_PRE  ||
     }                                                                                                                // | || [B.2.1] F0_LPE  ||
+    for rel in PLAYTEST_FLOOR5_HEADERS.into_iter().chain(PLAYTEST_FLOOR6_HEADERS) {                                  // | || [B.2.1] F56_LP  ||
+        let raw = read_rel(base, rel)?;                                                                              // | || [B.2.1] F56_RD  ||
+        let lines = check_c_header_envelope(&raw).map_err(str::to_owned)?;                                           // | || [B.2.1] F56_CHK ||
+        let txt = core::str::from_utf8(&raw).map_err(|_| "bad utf8 f56 hdr".to_owned())?;                            // | || [B.2.1] F56_U8  ||
+        let has_seam = txt.contains("_INTERFACE_REV")                                                                // | || [B.2.1] F56_S1  ||
+            && (txt.contains("omni_parse_") || txt.contains("_SRC_CONFIG_DATA"));                                    // | || [B.2.1] F56_S2  ||
+        prov_ok &= has_seam;                                                                                         // | || [B.2.1] F56_AND ||
+        println!(                                                                                                    // | || [B.2.1] F56_PR1 ||
+            "  [{}] {rel:<38} : {lines} lines | Rev 5 143-col + f56-seam",                                           // | || [B.2.1] F56_PR2 ||
+            if has_seam { "OK  " } else { "DIFF" },                                                                  // | || [B.2.1] F56_PR3 ||
+        );                                                                                                           // | || [B.2.1] F56_PRE ||
+    }                                                                                                                // | || [B.2.1] F56_LPE ||
     let bcfg_tm = read_rel(base, "config/bedrock_config/bedrock_config.toml")?;                                      // | || [B.2.1] BC_RD1  ||
     let bcfg_tb = read_rel(base, "config/bedrock_config/bedrock_config.tablet")?;                                    // | || [B.2.1] BC_RD2  ||
     let bcfg_tm_s = core::str::from_utf8(&bcfg_tm).map_err(|_| "bad utf8 cfg toml".to_owned())?;                     // | || [B.2.1] BC_U81  ||
@@ -1219,6 +1280,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
     println!("  CapabilitiesHub(0x00..0x0F): c_leaves=4 | limb=0x{:02X} | c_abi=ACTIVE",                             // | || [B.2] PR_S0CP1  ||
         BEDROCK_BIT_CAPABILITIES);                                                                                   // | || [B.2] PR_S0CP2  ||
     println!("  FsHub(0x00..0x0F): c_leaves=4 | limb=0x0400 | c_abi=ACTIVE");                                        // | || [B.2] PR_S0FS1  ||
+    println!("  LandmarksHub(0x00..0x7F): c_leaves=7 | limb=0x0800 | c_abi=ACTIVE");                                 // | || [B.2] PR_S0LM1  ||
     println!("\n[1] SENTINELS TRIANGLE (243..255 | 13 SLOTS):");                                                     // | || [B.2] PR_S1     ||
     println!("  DEC | HEX  | SYMBOL             | T4          | TABLET               | TOML");                       // | || [B.2] PR_S1H    ||
     for i in 0..s_tab.entries.len() {                                                                                // | || [B.2] PR_S1L    ||
@@ -1241,7 +1303,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
             e.x86_64.as_str(), fmt_origin(&r_tab_tr.entry_origins[i]),                                               // | || [B.2] PR_S2B    ||
             fmt_origin(&r_toml_tr.entry_origins[i]), if eq { "OK" } else { "DIFF" });                                // | || [B.2] PR_S2C    ||
     }                                                                                                                // | || [B.2] PR_S2LE   ||
-    println!("\n[3] THIRTY-EIGHT-SCHEMA DATA IDENTITY PARITY (.toml <-> .tablet):");                                 // | || [B.2] PR_S3     ||
+    println!("\n[3] FORTY-SCHEMA DATA IDENTITY PARITY (.toml <-> .tablet):");                                        // | || [B.2] PR_S3     ||
     let schemas_ok = verify_twenty_schemas(base)?;                                                                   // | || [B.2] RUN_SCH   ||
     println!("\n[3B] GENERIC FALLBACK READER (readers::tablet) PARITY:");                                            // | || [B.2] PR_S3B0   ||
     let fallback_ok = verify_generic_fallback(base)?;                                                                // | || [B.2] RUN_GFB   ||
@@ -1266,7 +1328,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
     println!("  Tribble negation symmetry pairs verified: {sym}/13 (64B lines={})",                                  // | || [B.2] PR_SYM    ||
         RegBank::cacheline_count(64));                                                                               // | || [B.2] PR_SYM2   ||
     let faults_caught = run_fault_probes(&s_tab_raw, &s_toml_raw, &r_tab_raw, &r_toml_raw)?;                         // | || [B.2] RUN_FLT   ||
-    println!("\n[5] PAIRED .TAPE/.OMNI & FL 0..4F ENVELOPES (6 OMNI + 76 HEADERS + LEDGER):");                       // | || [B.2] PR_S5     ||
+    println!("\n[5] PAIRED .TAPE/.OMNI & FL 0..6 ENVELOPES (6 OMNI + 103 HEADERS + LEDGER):");                       // | || [B.2] PR_S5     ||
     let omni_ok = verify_all_omni_envelopes(base)?;                                                                  // | || [B.2] RUN_OMN   ||
     let headers_ok = verify_floor01_headers_and_ledger(base)?;                                                       // | || [B.2] RUN_HDR   ||
     let bank_ok = aligned_mod64 == 0 && z0 == 0                                                                      // | || [B.2] RUN_BOK1  ||
@@ -1279,7 +1341,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
         && fallback_ok && silicon_ok && scan_ok && bank_ok && faults_caught == 10                                    // | || [B.2] RUN_WIN2  ||
         && trit_ok && omni_ok && headers_ok                                                                          // | || [B.2] RUN_WIN2B ||
     {                                                                                                                // | || [B.2] RUN_WIN3  ||
-        println!("TRACK0_PLAYTEST checked=38 parity=exact VERDICT: +1:PROCEED");                                     // | || [B.2] PR_WIN    ||
+        println!("TRACK0_PLAYTEST checked=40 parity=exact VERDICT: +1:PROCEED");                                     // | || [B.2] PR_WIN    ||
         Ok(())                                                                                                       // | || [B.2] RUN_OK    ||
     } else {                                                                                                         // | || [B.2] RUN_EL    ||
         Err("playtest invariant failure".to_owned())                                                                 // | || [B.2] RUN_NO    ||
@@ -1383,8 +1445,8 @@ fn run_fault_probes(                                                            
 // || | DOC: HOW  - Emits 10 compile-time const assertions over O.2/O.3 constants and omnicode_track0 ABI types.        | || [A.1] DOC_HOW   ||
 // || | T4_COND A.1: +1=PROCEED (all 10 const pins hold) | 0=AWAIT (N/A) | -1=ROLLBACK/NULL=HALT (compile failure)      | || [A.1] T4_COND   ||
 // || | ---[ A.1.1: Ten Compile-Time Table, Geometry, Silicon & Sentinel Calipers ]------------------------------------ | || [A.1.1] CALIPER ||
-const _: () = assert!(PLAYTEST_SCHEMA_PAIRS.len() == 38);                                                            // | || [A.1] PIN_SCH38 ||
-const _: () = assert!(PLAYTEST_C_UNIT_SUITES.len() == 16);                                                           // | || [A.1] PIN_CU16  ||
+const _: () = assert!(PLAYTEST_SCHEMA_PAIRS.len() == 40);                                                            // | || [A.1] PIN_SCH40 ||
+const _: () = assert!(PLAYTEST_C_UNIT_SUITES.len() == 19);                                                           // | || [A.1] PIN_CU19  ||
 const _: () = assert!(PLAYTEST_FLOOR0_HEADERS.len() == 9);                                                           // | || [A.1] PIN_HDR9  ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_H15A  ||
     PLAYTEST_FLOOR0_HEADERS.len() + PLAYTEST_FLOOR1_HEADERS.len()                                                    // | || [A.1] PIN_H15B  ||
@@ -1394,8 +1456,10 @@ const _: () = assert!(                                                          
         + PLAYTEST_FLOOR2G_HEADERS.len()                                                                             // | || [A.1] PIN_H15C3G||
         + PLAYTEST_FLOOR3_HEADERS.len() + PLAYTEST_FLOOR3B_HEADERS.len()                                             // | || [A.1] PIN_H15C4 ||
         + PLAYTEST_FLOOR4A_HEADERS.len() + PLAYTEST_FLOOR4B_HEADERS.len()                                            // | || [A.1] PIN_H15C4B||
+        + PLAYTEST_FLOOR4C_HEADERS.len()                                                                             // | || [A.1] PIN_H15C4C||
         + PLAYTEST_FLOOR4D_HEADERS.len() + PLAYTEST_FLOOR4E_HEADERS.len()                                            // | || [A.1] PIN_H15C4D||
         + PLAYTEST_FLOOR4F_HEADERS.len()                                                                             // | || [A.1] PIN_H15C4F||
+        + PLAYTEST_FLOOR5_HEADERS.len() + PLAYTEST_FLOOR6_HEADERS.len()                                              // | || [A.1] PIN_H15C56||
         == PLAYTEST_REV5_C_HEADER_TOTAL                                                                              // | || [A.1] PIN_H15C5 ||
 );                                                                                                                   // | || [A.1] PIN_H15D  ||
 const _: () = assert!(core::mem::size_of::<ChassisProbe>() == 12);                                                   // | || [A.1] PIN_CP    ||
@@ -1485,7 +1549,7 @@ mod tests {                                                                     
         let card = format_playtest_card(true, true, true, true, 10, true);                                           // | || [A.3] T3_C      ||
         assert!(card.is_ascii());                                                                                    // | || [A.3] T3_A1     ||
         assert!(card.contains("READY (+1:PROCEED)"));                                                                // | || [A.3] T3_A2     ||
-        assert!(card.contains("13s | 27r | 38id | 10/10 traps | 6 omni | 76 hdr"));                                  // | || [A.3] T3_A3     ||
+        assert!(card.contains("13s | 27r | 40id | 10/10 traps | 6 omni | 103hdr"));                                  // | || [A.3] T3_A3     ||
         assert!(card.lines().all(|l| l.len() == PLAYTEST_CARD_WIDTH));                                               // | || [A.3] T3_A4     ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Self-Audit & Epilogue Readiness)                                                        // | || [A.3] SEC4      ||

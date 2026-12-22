@@ -73,6 +73,7 @@
 || | DualRail2 : 4b/1B (-4..+4) | DualRail4 : 8b/1B (-40..+40) | 6 rungs: {4..128}b <-> {2..64}t                        | || [O.3] SUBWORD   ||
 || | DualRail8 : 2B (+-3280) | DualRail16 : 4B (+-21.5M) | DualRail32 : 8B (+-9.26e14) | DualRail64 : 16B | Word27 : 27T| || [O.3] WORKBENCH ||
 || | trit_hub : rev=5 | leaves=4 | mask=0x0F/16 | dag=5 | tip=0x08 | cfg=8B | fc=20B | omnicode_trit_{cfg,flight_card}_t| || [HUB: CFG/CARD] ||
+|| | trit_limb : limb=0x0004 | req=0x0001 | spec=128B TRT5 (omnicode_trit_spec_table_t, 8B aln, 0 pad)                  | || [O.3] LIMB_TRT5 ||
 || | leaf_axioms : trib_trap=31 | pad_sh=27 | win=27 | ops=7+2=9 | status=0/F3/F8/F9/FB | mode=0x0F (null_lock=0x08)    | || [O.3] LEAF_AX   ||
 || | bridge_cube : FaithNet 6T/1B bias=128 (-128..+127) | glyph='-0+' | VX02 1..31102 = 128x243 (9x27) {-1,0,+1}^3      | || [O.3] BRDG_CUBE ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||

@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-12-14
-// @updated       2026-12-21
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Seam-to-Web/Mobile Visual Bridge (.links/ Atlas)
@@ -553,7 +553,7 @@ func renderReadme(
 	b.WriteString("@coordinate    13% of Cycle 0 toward 1.0.0\n")
 	b.WriteString("@interface_rev Rev 5\n")
 	b.WriteString("@created       2026-12-14\n")
-	b.WriteString("@updated       2026-12-21\n")
+	b.WriteString("@updated       2026-12-22\n")
 	b.WriteString("@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren\n")
 	b.WriteString("@repository    https://github.com/Novaking34/OmniCode_Framework\n")
 	b.WriteString("@system        OmniCode + FaithNet + Tenebris-and-Lux + Gemini Notebook Bridge\n")
@@ -597,7 +597,7 @@ func renderReadme(
 	b.WriteString("| :--- | :--- | :--- |\n")
 	catalogs := []struct{ file, desc string }{
 		{".links/README.md", "This hub, ecosystem Mermaid diagram, Golden Core paste block & Gemini Chat Last-Stop links"},
-		{".links/01_clean_room_track0_bedrock.md", "Track 0 7-Floor Include House, 81 active headers, 9 Pass-2 0:AWAIT stubs, 284 valves, 17 error shards (489 codes) & 111-probe CTest"},
+		{".links/01_clean_room_track0_bedrock.md", "Track 0 7-Floor Include House, 103/103 active headers, 0 stubs, 307 valves (196 clamps), 19 error shards (599 codes) & 117-probe CTest"},
 		{".links/02_clean_room_track7_and_build_house.md", "AGENTS.md, .agents/environment.json, Remote/Codespaces bootstrap, Makefiles, 7-Floor CMake House, Open-Source-Era Go substrate, docs/ & Track 7"},
 		{".links/03_portable_bios_and_living_language.md", "Canonical omnicode/.agents/ BIOS, 4 language pillars (SYNTAX/KEYWORD/TERMINOLOGY/GRAMMAR), 6 games, 16 skills & Go cpi-si"},
 		{".links/04_legacy_root_tracks_and_manuals.md", "Root manifests, Stage-0/1 root Tracks 0..5 & docs/notebooklm/ PDF manuals"},
@@ -645,7 +645,7 @@ func renderReadme(
 		{".links/README.md", "Static GitHub Visual Atlas Hub & Gemini Notebook Batch Index"},
 		{".links/batches/batch_00_golden_core_40.txt", "Single-Paste Golden Core Raw URL Batch for Fresh Notebooks"},
 		{biosPrefix + "identity/profiles/silas_oren/profile.md", "Silas Oren Voice, Posture & Covenant Partnered Intelligence Profile"},
-		{biosPrefix + "scratchpads/active/stage2_track0_headers_wave.md", "Live Track 0 Wave Frontier Ledger (Waves A + B.1..B.9 -> Wave C)"},
+		{biosPrefix + "scratchpads/active/stage2_track0_headers_wave.md", "Live Track 0 Wave Frontier Ledger (Waves A..D Complete -> Post-Wave-D Polish)"},
 		{biosPrefix + "language/reference/TERMINOLOGY.md", "OmniCode Living Language & Double-Rail State Canon"},
 	}
 	for _, a := range lastStopAnchors {
@@ -684,10 +684,10 @@ func renderTrack0Atlas(rootFiles []fileEntry) string {
 	b.WriteString("    F2A --> F3[\"Floor 3: registers/ (4/4, 27 slots / 54 tokens)\"]\n")
 	b.WriteString("    F2D --> F3\n")
 	b.WriteString("    F3 --> F4A[\"Floor 4A..4F: capabilities/ (5), integrity/ (4), embodiment/ (3), sabbath/ (3), quarantine/ (3)\"]\n")
-	b.WriteString("    F3 --> F4C[\"Floor 4C: landmarks/ (4 Pass-2 0:AWAIT stubs)\"]\n")
-	b.WriteString("    F4A --> F5[\"Floor 5: readers/ (4 active + 5 Pass-2 0:AWAIT stubs)\"]\n")
+	b.WriteString("    F3 --> F4C[\"Floor 4C: landmarks/ (8/8 active, 0x0800)\"]\n")
+	b.WriteString("    F4A --> F5[\"Floor 5: readers/ (18/18 active, 0x1FFFF, RDR5)\"]\n")
 	b.WriteString("    F4C --> F5\n")
-	b.WriteString("    F5 --> F6[\"Floor 6: bedrock.h (0x3F frozen) + 111-Probe CTest Matrix\"]\n")
+	b.WriteString("    F5 --> F6[\"Floor 6: bedrock.h (0xFFFF DualRail16, BDK5) + 117-Probe CTest Matrix\"]\n")
 	b.WriteString("```\n\n")
 
 	var manifests, cfgFiles, dataAbi, dataErr, dataProf, incReg, hdrs, rustBedrock, tests, verify []fileEntry
@@ -728,11 +728,11 @@ func renderTrack0Atlas(rootFiles []fileEntry) string {
 	}{
 		{"## Track 0 Manifests & Build Entrypoints", manifests},
 		{"## Include Registries (`registry.toml` & `error_codes.toml`)", incReg},
-		{"## Config Valves (`config/bedrock_config/` -- 284 Valves / 177 Clamps)", cfgFiles},
+		{"## Config Valves (`config/bedrock_config/` -- 307 Valves / 196 Clamps)", cfgFiles},
 		{"## Rank-0 Data ABI Twins (`data/abi/`)", dataAbi},
-		{"## Rank-0 Per-Floor Error ABI Shards (`data/abi/error_codes/` -- 17 Shards / 489 Codes)", dataErr},
+		{"## Rank-0 Per-Floor Error ABI Shards (`data/abi/error_codes/` -- 19 Shards / 599 Codes)", dataErr},
 		{"## Hardware & Elasticity Profiles (`data/profiles/`)", dataProf},
-		{"## Track 0 Include House (`include/bedrock/` -- 81 Active + 9 Pass-2 `0:AWAIT` Stubs)", hdrs},
+		{"## Track 0 Include House (`include/bedrock/` -- 103/103 Active + 0 Pass-2 Stubs)", hdrs},
 		{"## Rust Bedrock Mirrors (`bedrock/`)", rustBedrock},
 		{"## Unit, Functional, Integrated & System Tests (`tests/`)", tests},
 		{"## Verification Harnesses & Tripwires (`verify/`)", verify},
@@ -750,12 +750,12 @@ func renderTrack7AndBuildAtlas(rootFiles []fileEntry) string {
 	b.WriteString("```mermaid\n")
 	b.WriteString("flowchart BT\n")
 	b.WriteString("    C0[\"Floor 0: cmake/toolchain.cmake\"] --> C1[\"Floor 1: cmake/probe_factory.cmake\"]\n")
-	b.WriteString("    C0 --> C2[\"Floor 2: track_0/headers.cmake (81 active + 9 stubs)\"]\n")
-	b.WriteString("    C1 --> C3[\"Floor 3: track_0/config_seam.cmake (284 valves)\"]\n")
+	b.WriteString("    C0 --> C2[\"Floor 2: track_0/headers.cmake (103/103 active + 0 stubs)\"]\n")
+	b.WriteString("    C1 --> C3[\"Floor 3: track_0/config_seam.cmake (307 valves / 196 clamps)\"]\n")
 	b.WriteString("    C2 --> C3\n")
-	b.WriteString("    C1 --> C4[\"Floor 4: track_0/asm_probes.cmake (36 ASM consts)\"]\n")
+	b.WriteString("    C1 --> C4[\"Floor 4: track_0/asm_probes.cmake (142 ASM consts)\"]\n")
 	b.WriteString("    C2 --> C4\n")
-	b.WriteString("    C3 --> C5[\"Floor 5: track_0/probe_matrix.cmake (111 CTest probes)\"]\n")
+	b.WriteString("    C3 --> C5[\"Floor 5: track_0/probe_matrix.cmake (117 CTest probes)\"]\n")
 	b.WriteString("    C4 --> C5\n")
 	b.WriteString("    C5 --> C6[\"Floor 6: <TRACK 0>/CMakeLists.txt + cmake.slate\"]\n")
 	b.WriteString("    C6 --> OMNI[\"Track 7 Go omni + Open-Source-Era + AGENTS.md + Remote Sandbox\"]\n")

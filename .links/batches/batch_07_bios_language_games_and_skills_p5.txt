@@ -25,6 +25,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/report_outs/2026-12-20_earned_verification_batons_and_prelude_to_fs_refactor.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/report_outs/2026-12-21_prelude_to_quarantine_lookback_and_antigravity_mobile_remote_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/report_outs/2026-12-21_waves_b7_b8_b9_sensorium_sabbath_and_vision_of_choice.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/report_outs/2026-12-22_part1_landmarks_lookback_and_wave_d_bedrock_closure_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/studies/manifest_omni_translation_scratchpad.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cornerstone-workflows/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-concept-evolution/SKILL.md
@@ -42,4 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/omnicode-doc-publishing/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/omnicode-language-and-lineage/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/omnicode-workflows/SKILL.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/README.md

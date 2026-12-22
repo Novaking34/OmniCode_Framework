@@ -122,8 +122,8 @@ extern "C" {                                                                    
 #if (OMNI_CAPABILITIES_INTERFACE_REV != OMNI_CAP_TYPES_INTERFACE_REV)                                                // | || [O.3.1] CLM_CRV ||
 #error "O.3 OMNI_CAPABILITIES_INTERFACE_REV diverged from OMNI_CAP_TYPES_INTERFACE_REV (5)"                          // | || [O.3.1] ERR_CRV ||
 #endif                                                                                                               // | || [O.3.1] END_CLM ||
-/** @brief Floor 6 bedrock.h limb bit assigned to Floor 4A capabilities (bit 6 = 0x40). */                           // | || [O.3.1] DOC_LMB ||
-#define OMNI_CAP_BEDROCK_LIMB_BIT OMNI_U_CONST(0x40)                                                               // ==| || [PIN] LIMB_40   ||
+/** @brief Floor 6 bedrock.h limb bit assigned to Floor 4A capabilities (bit 9 = 0x0200). */                         // | || [O.3.1] DOC_LMB ||
+#define OMNI_CAP_BEDROCK_LIMB_BIT OMNI_U_CONST(0x0200)                                                             // ==| || [PIN] LIMB_0200 ||
 /** @brief Option 4 fixed signed CSR slot for 48-bit CPU capability rights (@-8 whose/rights). */                    // | || [O.3.1] DOC_SR8 ||
 #define OMNI_CAP_CSR_RIGHTS_SLOT (-8)                                                                              // ==| || [PIN] CSR_R=-8  ||
 /** @brief Option 4 fixed signed CSR slot for HalBusDescriptor SRAM pointer (@-7 them/bus). */                       // | || [O.3.1] DOC_SB7 ||
@@ -1250,9 +1250,9 @@ OMNI_STATIC_ASSERT(                                                             
         && ((int)OMNI_CAP_TYPES_SRC_CONFIG_DATA == 3)                                                                // | || [A.1.1] SA10_C0 ||
         && ((((unsigned)OMNI_CAP_TYPES_SRC_CONFIG | (unsigned)OMNI_CAP_TYPES_SRC_DATA)                               // | || [A.1.1] SA10_M1 ||
              == (unsigned)OMNI_CAP_TYPES_SRC_CONFIG_DATA))                                                           // | || [A.1.1] SA10_M2 ||
-        && (OMNI_CAP_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x40)),                                                        // | || [A.1.1] SA10_CA ||
+        && (OMNI_CAP_BEDROCK_LIMB_BIT == OMNI_U_CONST(0x0200)),                                                      // | || [A.1.1] SA10_CA ||
     cap_types_twin_rail_lattice_pin,                                                                                 // | || [A.1.1] SA10_NM ||
-    "Twin-Rail -SI/CPI- lattices, provenance tags and 0x40 Floor 6 limb bit must stay monotone");                    // | || [A.1.1] SA10_MS ||
+    "Twin-Rail -SI/CPI- lattices, provenance tags & 0x0200 Floor 6 limb bit must stay monotone");                    // | || [A.1.1] SA10_MS ||
 /** @brief O(1) Section 1 Always-Pass geometry, upstream seal & injected-config posture check. */                    // | || [A.1.1] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_cap_types_status                                                          // | || [A.1.1] RET_S1  ||
 omni_cap_types_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                         // | || [A.1.1] FN_S1   ||
