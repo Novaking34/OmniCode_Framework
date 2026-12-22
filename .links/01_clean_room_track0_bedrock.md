@@ -2,18 +2,16 @@
 
 ```mermaid
 flowchart BT
-    F0["Floor 0: prelude/ (9/9 active, 0xFF)"] --> F1["Floor 1: chassis/ (5/5 active, 0x0F)"]
-    F1 --> F2A["Floor 2A: sentinels/ (4/4)"]
-    F1 --> F2B["Floor 2B: scan/ (5/5)"]
-    F1 --> F2C["Floor 2C: trit/ (4/4)"]
+    F0["Floor 0: prelude/ (8+1 active)"] --> F1["Floor 1: chassis/ (5/5 active)"]
+    F1 --> F2A["Floor 2A..2C: sentinels/ (4), scan/ (6), trit/ (5)"]
+    F1 --> F2D["Floor 2D..2G: time/ (4), std/ (4), vault/ (7), isa/ (5), fs/ (5)"]
     F2A --> F3["Floor 3: registers/ (4/4, 27 slots / 54 tokens)"]
-    F2B --> F3
-    F2C --> F3
-    F3 --> F4A["Floor 4A: capabilities/ (3 active: types, envelope, bus | 2 stubs)"]
-    F3 --> F4B["Floor 4B: landmarks/ (4 Pass-2 0:AWAIT stubs)"]
+    F2D --> F3
+    F3 --> F4A["Floor 4A..4F: capabilities/ (5), integrity/ (4), embodiment/ (3), sabbath/ (3), quarantine/ (3)"]
+    F3 --> F4C["Floor 4C: landmarks/ (4 Pass-2 0:AWAIT stubs)"]
     F4A --> F5["Floor 5: readers/ (4 active + 5 Pass-2 0:AWAIT stubs)"]
-    F4B --> F5
-    F5 --> F6["Floor 6: bedrock.h + 57-Probe CTest Matrix"]
+    F4C --> F5
+    F5 --> F6["Floor 6: bedrock.h (0x3F frozen) + 111-Probe CTest Matrix"]
 ```
 
 ## Track 0 Manifests & Build Entrypoints
@@ -40,7 +38,7 @@ flowchart BT
 | `include/error_codes.toml` | 1805 L / 253.3 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/error_codes.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/error_codes.toml) |
 | `include/registry.toml` | 1765 L / 247.6 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/registry.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/registry.toml) |
 
-## Config Valves (`config/bedrock_config/` -- 146 Valves / 72 Clamps)
+## Config Valves (`config/bedrock_config/` -- 284 Valves / 177 Clamps)
 
 | File | Size / Status | Static Links |
 | :--- | :--- | :--- |
@@ -88,7 +86,7 @@ flowchart BT
 | `data/abi/vault/vault.tablet` | 189 L / 26.6 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/vault/vault.tablet) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/vault/vault.tablet) |
 | `data/abi/vault/vault.toml` | 496 L / 69.2 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/vault/vault.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/vault/vault.toml) |
 
-## Rank-0 Per-Floor Error ABI Shards (`data/abi/error_codes/` -- 8 Shards / 232 Codes)
+## Rank-0 Per-Floor Error ABI Shards (`data/abi/error_codes/` -- 17 Shards / 489 Codes)
 
 | File | Size / Status | Static Links |
 | :--- | :--- | :--- |
@@ -136,7 +134,7 @@ flowchart BT
 | `data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet` | 196 L / 27.6 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet) |
 | `data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml` | 553 L / 77.2 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml) |
 
-## Track 0 Include House (`include/bedrock/` -- 39 Active + 11 Pass-2 `0:AWAIT` Stubs)
+## Track 0 Include House (`include/bedrock/` -- 81 Active + 9 Pass-2 `0:AWAIT` Stubs)
 
 | File | Size / Status | Static Links |
 | :--- | :--- | :--- |

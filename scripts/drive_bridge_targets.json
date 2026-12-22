@@ -8,11 +8,11 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-12-16",
-    "updated": "2026-12-16",
+    "updated": "2026-12-21",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
-    "role": "Canonical 50-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference & .links/ mirrors.",
-    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 50 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating) are tracked here."
+    "role": "Canonical 53-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference & .links/ mirrors.",
+    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 53 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating and PENDING_CREATE auto-upload targets for newly split .links/ batches) are tracked here."
   },
   "gcp_project_id": "gen-lang-client-0301097218",
   "wal_rel_path": "omnicode/target/drive_bridge_wal.json",
@@ -301,11 +301,19 @@
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
-      "id": "links_batch_01",
+      "id": "links_batch_01_p1",
       "group": "links_batches",
       "kind": "gdrive_raw",
-      "local_path": ".links/batches/batch_01_track0_manifests_data_config.txt",
+      "local_path": ".links/batches/batch_01_track0_manifests_data_config_p1.txt",
       "drive_id": "1ga9JXh3bzVWgj_IEUdE_-_YaeTmw37su",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_01_p2",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_01_track0_manifests_data_config_p2.txt",
+      "drive_id": "PENDING_CREATE",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
@@ -317,11 +325,19 @@
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
-      "id": "links_batch_03",
+      "id": "links_batch_03_p1",
       "group": "links_batches",
       "kind": "gdrive_raw",
-      "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify.txt",
+      "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p1.txt",
       "drive_id": "1g10Ne2hpxM0zzKubKz6Y_bygV-pNYPVP",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_03_p2",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p2.txt",
+      "drive_id": "PENDING_CREATE",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
@@ -362,6 +378,14 @@
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p3.txt",
       "drive_id": "17QKtuxNAsgItsYeXUB0LFbQuYum2O9kH",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_05_p4",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p4.txt",
+      "drive_id": "PENDING_CREATE",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {

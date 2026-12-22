@@ -1637,6 +1637,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/formatting/OPENING_BLOCK_STANDARD.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/styles_and_shapes.omni
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/plans/track_0/2026-12-15_track0_pre_readers_audit_and_tuning_forks_read_this.txt
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc
@@ -1650,7 +1651,6 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture/chapter_01_vision_and_baseline/page_058-072_five_architectural_pillars_and_four_rung_router.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture/chapter_01_vision_and_baseline/page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture/chapter_01_vision_and_baseline/page_088-101_creation_through_dictation_and_covenant_thought.adoc
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/read_this.txt
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/agy_cloud_setup.sh
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/build_notebooklm_pdf.sh
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/cpi_si_airlock_pickup.sh

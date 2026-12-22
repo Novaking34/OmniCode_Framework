@@ -1,9 +1,236 @@
 {
-  "install": "bash scripts/agy_cloud_setup.sh",
+  "install": "bash scripts/agy_cloud_setup.sh --calibrate",
   "terminals": [
     {
-      "name": "CPI-SI Session Boot",
-      "command": "bash omnicode/.agents/tools/cpi-si/runners/run.sh boot"
+      "name": "CPI-SI Session Boot & Chassis Card",
+      "command": "bash scripts/agy_cloud_setup.sh --status",
+      "autoRestart": false
     }
-  ]
+  ],
+  "block_1_metadata": {
+    "project": "OmniCode Framework / MillenniumOS (Big House Ecosystem)",
+    "file": ".agents/environment.json",
+    "id": "root.agents.environment",
+    "layer": "Root Cloud Sandbox & Antigravity Remote Agents Environment Contract",
+    "archetype": "cloud_environment_contract | min_ideal_max_chassis_ssot",
+    "version": "0.1.3-dev",
+    "coordinate": "13% of Cycle 0 toward 1.0.0",
+    "interface_rev": "Rev 5",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
+    "repository": "https://github.com/Novaking34/OmniCode_Framework",
+    "role": "Bootstrap Antigravity Remote Agents & Cloud Sandboxes with MIN/IDEAL/MAX Workstation Parity",
+    "m0_json_grain_contract": {
+      "format": "RFC_8259_NATIVE_5BLOCK_JSON",
+      "antigravity_schema_compat": "Preserves exact top-level install and terminals keys (autoRestart=false for one-shot boot) while embedding strict RFC 8259 block_1_metadata..block_5_closing blocks actively read and audited by scripts/agy_cloud_setup.sh.",
+      "room_commenting_layer": "Uses co-located _doc objects (room/what/why/how) as strict RFC 8259 equivalents of Option A walls so jq and Antigravity Remote Agents parse with zero errors."
+    },
+    "seams": {
+      "agent_contract": "AGENTS.md",
+      "bootstrap_script": "scripts/agy_cloud_setup.sh",
+      "devcontainer": ".devcontainer/devcontainer.json",
+      "ci_workflow": ".github/workflows/bridge-links-check.yml",
+      "host_calibration": "omnicode/.agents/host/hardware_calibration.json",
+      "track0_chassis_abi": "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.toml",
+      "links_atlas": ".links/README.md"
+    },
+    "invariants": [
+      "1. Universal 5-Block JSON lifecycle protocol enforced in strict RFC 8259 grain.",
+      "2. Zero secrets, API keys, or tokens stored in this file (use Antigravity Network secrets or Settings > Environment).",
+      "3. Startup terminal sets autoRestart=false so one-shot CPI-SI boot exits cleanly without looping.",
+      "4. Does not collide with root BIOS mirror ![.agents]/ (canonical BIOS stays in omnicode/.agents/).",
+      "5. Scales build/test concurrency strictly within container cgroup + host MIN/IDEAL/MAX bounds."
+    ]
+  },
+  "block_2_opening": {
+    "_doc": {
+      "room": "O.1..O.4 Reference Workstation Baseline & Toolchain Floor",
+      "what": "Pins the physical Inspiron 16 5640 Linux workstation reference specs and required 4-Language toolchain minimums.",
+      "why": "Allows cloud sandboxes, GitHub Codespaces, and CI runners to calibrate as closely as possible to local hardware truth.",
+      "how": "scripts/agy_cloud_setup.sh reads these bounds via jq (with safe integer fallbacks) before provisioning or tuning."
+    },
+    "reference_workstation": {
+      "hostname": "professorseanex-Inspiron-16-5640",
+      "chassis": "Dell Inspiron 16 5640 (BIOS 1.24.0)",
+      "os": "Ubuntu 26.04.1 LTS (x86_64)",
+      "cpu": "Intel(R) Core(TM) 7 150U",
+      "physical_cores": 10,
+      "logical_threads": 12,
+      "ram_mib": 15672,
+      "non_headless_reserve_mib": 3072,
+      "vram_usable_mib": 1387,
+      "cacheline_bytes": 64,
+      "simd_bytes": 32,
+      "sector_bytes": 512,
+      "page_bytes": 4096,
+      "vault_slab_bytes": 576,
+      "reference_tier": "IDEAL"
+    },
+    "toolchain_targets": {
+      "c_compilers": ["gcc", "clang"],
+      "cxx_compilers": ["g++", "clang++"],
+      "gcc_major_ideal": 15,
+      "clang_major_ideal": 21,
+      "cmake_min": "3.25",
+      "ninja_required": true,
+      "go_version_target": "1.26.8",
+      "go_min_minor": 26,
+      "rust_edition": "2024",
+      "rustc_min_minor": 85,
+      "c_dialects": ["c99", "c11", "c17", "c23"],
+      "cxx_dialects": ["c++20", "c++23"],
+      "python_in_durable_workflows": false
+    }
+  },
+  "block_3_body": {
+    "_doc": {
+      "room": "B.1..B.3 MIN/IDEAL/MAX Chassis Tiers, Remote Surfaces & Gemini Chat Continuity",
+      "what": "Defines Track 0 Floor 1 MIN/IDEAL/MAX scaling envelopes, Mode A/B boundaries, and raw GitHub continuity URLs.",
+      "why": "Prevents OOM crashes on tight MIN cloud microVMs while matching workstation speed on IDEAL/MAX containers and keeping Gemini Chat grounded.",
+      "how": "Maps effective cgroup/host CPU and RAM into tier 0 (MIN), tier 1 (IDEAL), or tier 2 (MAX) and exports calibrated env vars."
+    },
+    "chassis_tiers": {
+      "min": {
+        "tier_id": 0,
+        "label": "MIN",
+        "min_cpus": 1,
+        "min_ram_mib": 2048,
+        "headless_reserve_mib": 1024,
+        "desktop_reserve_mib": 3072,
+        "max_build_jobs": 2,
+        "analyze_gcc_jobs": 1,
+        "analyze_tidy_jobs": 1,
+        "cacheline_bytes": 32,
+        "simd_bytes": 16,
+        "vault_slab_bytes": 288,
+        "notes": "Tight cloud microVMs or 2-vCPU CI runners; protects against rustc/gcc-fanalyzer cgroup OOM."
+      },
+      "ideal": {
+        "tier_id": 1,
+        "label": "IDEAL",
+        "min_cpus": 4,
+        "min_ram_mib": 6144,
+        "headless_reserve_mib": 1536,
+        "desktop_reserve_mib": 3072,
+        "max_build_jobs": 8,
+        "analyze_gcc_jobs": 1,
+        "analyze_tidy_jobs": 4,
+        "cacheline_bytes": 64,
+        "simd_bytes": 32,
+        "vault_slab_bytes": 576,
+        "notes": "Workstation parity tier matching Inspiron 16 5640 (12T/15672 MiB) and 4C/16GB GitHub Codespaces."
+      },
+      "max": {
+        "tier_id": 2,
+        "label": "MAX",
+        "min_cpus": 16,
+        "min_ram_mib": 24576,
+        "headless_reserve_mib": 3072,
+        "desktop_reserve_mib": 3072,
+        "max_build_jobs": 16,
+        "analyze_gcc_jobs": 2,
+        "analyze_tidy_jobs": 8,
+        "cacheline_bytes": 128,
+        "simd_bytes": 64,
+        "vault_slab_bytes": 1152,
+        "notes": "High-core cloud sandboxes, 16-core Codespaces, or dedicated Linux build servers."
+      }
+    },
+    "remote_surfaces": {
+      "mode_a_remote_control": {
+        "rung": 0,
+        "host_required": "awake_workstation",
+        "transport": "encrypted_webrtc_qr_biometric",
+        "scripture_v2_seal_active": true
+      },
+      "mode_b_remote_agents": {
+        "rung": 1,
+        "host_required": "none_google_cloud_vm",
+        "account_requirement": "personal_google_account_for_github_oauth",
+        "branch_convention": "remote/<topic>",
+        "scripture_v2_seal_active": false,
+        "seal_handoff": "PC Airlock PR review (agy-bridge stage-review + omnicheck seal --remint)"
+      },
+      "github_codespaces": {
+        "rung": 1,
+        "config": ".devcontainer/devcontainer.json",
+        "requested_machine": "4_cpus_16gb_ram_32gb_storage_ideal"
+      },
+      "github_actions_ci": {
+        "rung": 1,
+        "workflow": ".github/workflows/bridge-links-check.yml",
+        "branches": ["master", "remote/**"]
+      },
+      "gemini_chat_last_stop": {
+        "rung": 4,
+        "notebook_source": ".links/README.md + BigHouse_Living_Bridge Docs 01..08",
+        "gem_profile": "Silas Oren -- Big House Last Stop"
+      }
+    },
+    "gemini_chat_continuity_urls": {
+      "agents_contract_raw": "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md",
+      "environment_json_raw": "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.agents/environment.json",
+      "links_readme_raw": "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/README.md",
+      "golden_core_batch_raw": "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_00_golden_core_40.txt",
+      "silas_profile_raw": "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md",
+      "active_wave_board_raw": "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/stage2_track0_headers_wave.md"
+    }
+  },
+  "block_4_audit": {
+    "_doc": {
+      "room": "A.1..A.5 Environment Verification, Security Tripwires & Proof Sheet",
+      "what": "Pins non-destructive audit commands, secret-hygiene tripwires, and 4-Signal T4 verdicts.",
+      "why": "Ensures cloud sandboxes verify 5-Block integrity and never leak secrets or breach cgroup memory bounds.",
+      "how": "Executed via bash scripts/agy_cloud_setup.sh --audit-only and jq -e ."
+    },
+    "audit_commands": {
+      "json_syntax": "jq -e . .agents/environment.json",
+      "non_destructive_audit": "bash scripts/agy_cloud_setup.sh --audit-only",
+      "status_card": "bash scripts/agy_cloud_setup.sh --status",
+      "cloud_safe_verify": "bash scripts/agy_cloud_setup.sh --verify"
+    },
+    "security_guards": {
+      "secrets_hardcoded": false,
+      "auto_restart_one_shot_false": true,
+      "secret_storage": "Antigravity Network secrets or Settings > Environment (/credentials)",
+      "sovereign_pc_only_files": [
+        ".env",
+        "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture.rs"
+      ]
+    },
+    "signals": {
+      "clear_pos1": "+1:CLEAR -> valid RFC 8259 JSON, 5 blocks present, install/terminals wired, tier calibrated",
+      "catch_0": "0:CATCH -> Mode B cloud sandbox active without scripture.rs; V2 sealing parked for PC Airlock",
+      "throw_neg1": "-1:THROW -> missing toolchain or low cgroup RAM triggers automatic fallback to TIER_MIN",
+      "tripwire_null": "NULL:TRIPWIRE -> hardcoded secret, malformed JSON, or freeze-guard breach"
+    },
+    "proof_sheet": {
+      "validity": "VALID",
+      "soundness": "SOUND",
+      "t4_verdict": "+1:PROCEED"
+    }
+  },
+  "block_5_closing": {
+    "_doc": {
+      "room": "C.1..C.5 Runtime Outputs, PC Airlock Handoff & Closing Seal",
+      "what": "Records generated gitignored chassis calibration artifacts and downstream consumers.",
+      "why": "Closes the environment contract cleanly into scripts/agy_cloud_setup.sh and every remote agent session.",
+      "how": "Outputs omnicode/target/cloud_chassis_env.sh and cloud_chassis_card.json on --calibrate."
+    },
+    "runtime_outputs": {
+      "shell_env_exports": "omnicode/target/cloud_chassis_env.sh",
+      "json_chassis_card": "omnicode/target/cloud_chassis_card.json"
+    },
+    "pc_airlock_signoff": "agy-bridge stage-review --repo omnicode --pr <N> && omnicheck fmt --write && omnicheck seal --remint",
+    "downstream_consumers": [
+      "antigravity_remote_agents",
+      "antigravity_mobile_android_ios",
+      "github_codespaces",
+      "github_actions_ci",
+      "scripts/agy_cloud_setup.sh"
+    ],
+    "t4_verdict": "+1:PROCEED",
+    "closing_signal": "CPI- : -SI (CLEAR:AWAIT)"
+  }
 }

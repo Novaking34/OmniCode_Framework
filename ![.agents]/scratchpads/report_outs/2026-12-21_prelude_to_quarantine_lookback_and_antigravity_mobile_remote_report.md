@@ -178,15 +178,33 @@ BLOCK 5: CLOSING BLOCK (Wave Commit Status & Next Frontier)
 ================================================================================
 -->
 
-## 4. Wave Commit Posture & Next Frontier (`CPI- : -SI` -> `CLEAR:AWAIT`)
+## 4. Wave Commit Posture, Remote Parity Addendum & Push (`CPI- : -SI` -> `CLEAR:AWAIT`)
 
-- **Local Wave Commit:** Captures Waves B.4-B.9 (`vault/`, `isa/`, `fs/`, `embodiment/`,
-  `sabbath/`, `quarantine/`), the `prelude/ -> quarantine/` `5/5 +1:STANDARD` lookback pass, Track
-  7 `baton.go`, `omnicode/.[open-source-era]/`, BIOS/Game `004`/Papers/Decisions/Journals, and
-  Antigravity Mobile + GitHub Cloud Sandbox setup, while keeping `read_this.txt`,
-  `omnicode/docs/side_work/`, `.env`, `_INCOMING/`, `_PHONE_REVIEW/`, and `scripture.rs` strictly
-  uncommitted.
-- **Push Guard:** Local commit only (`git push` held strictly for Seanje's explicit approval so
-  GitHub & Antigravity Mobile Remote Agents receive the update on cue).
+- **Local Wave Commit (`04b4c5be`):** Captured Waves B.4-B.9 (`vault/`, `isa/`, `fs/`,
+  `embodiment/`, `sabbath/`, `quarantine/`), the `prelude/ -> quarantine/` `5/5 +1:STANDARD`
+  lookback pass, Track 7 `baton.go`, `omnicode/.[open-source-era]/`, BIOS/Game `004`/Papers/
+  Decisions/Journals, and initial Antigravity Mobile + GitHub Cloud Sandbox setup.
+- **Remote Hardware Parity, Archival, Side Work & Bridge Continuity Follow-Up (`2026-12-21`):**
+  1. **Archived `read_this.txt`:** Moved repo-root `read_this.txt` verbatim to
+     `omnicode/docs/archive/plans/track_0/2026-12-15_track0_pre_readers_audit_and_tuning_forks_read_this.txt`.
+  2. **Tracked `omnicode/docs/side_work/`:** Added `From_Brackets_to_Silicon_Bedrock.pdf` and
+     `The_Eighteen_Errors_in_a_Green_Build.m4a` cleanly to Git tracking (marked binary in
+     `scripts/sync_links.go` so NotebookLM raw batches stay `100%` UTF-8).
+  3. **Full 5-Block Remote Continuity Surface:** Upgraded `AGENTS.md` (Rev-5 5-Block Markdown,
+     `omnicheck md -v` `0` errors), `.agents/environment.json` (`RFC_8259_NATIVE_5BLOCK_JSON` +
+     official Antigravity `install`/`terminals`), `.devcontainer/devcontainer.json` (`TIER_IDEAL`
+     `4` CPUs / `16gb` RAM / `32gb` storage), and `scripts/agy_cloud_setup.sh` (exact `143`-col
+     Option A 5-Block Bash, `0` `shellcheck` warnings, cgroup v2/v1 + `MIN/IDEAL/MAX` silicon
+     calibration matching the Inspiron 16 5640 `TIER_IDEAL` baseline).
+  4. **Gemini Chat (`Last-Stop` Gem) & `.links/` / Drive Bridge Continuity:** Updated
+     `scripts/sync_links.go` (current Wave B.9 counts, `AGENTS.md` + `environment.json` +
+     `omnicode/.[open-source-era]/` + dedicated Section `3.4` Gemini Chat `Last-Stop` raw anchor
+     links), aligned `scripts/drive_bridge_targets.json` (`53` targets matching all `21`
+     `.links/batches/*.txt` 1:1 with `PENDING_CREATE` auto-upload support in
+     `scripts/sync_drive_bridge.go`), refreshed local `omnicode/target/knowledge_pack/`, and
+     verified `sync_drive_bridge.go --self-test` **`PASS 8/8`** + `--status --offline` **`0`
+     `missing_local`**.
+  5. **Explicit `git push origin master`:** Authorized by Seanje; pushed clean verified commits
+     while keeping `.env`, `_INCOMING/`, `_PHONE_REVIEW/`, and `scripture.rs` strictly local.
 - **Next Frontier:** Track 0 **Wave C -- Floor `4C` `include/bedrock/landmarks/`** (Limb `0x0800`,
   lifting the `4` `0`-byte Pass-2 placeholders) at `0:AWAIT`.

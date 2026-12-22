@@ -11,10 +11,10 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-12-16
-// @updated       2026-12-18
+// @updated       2026-12-21
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Living Bridge (50 Workspace Drive Targets + Atomic WAL)
+// @system        OmniCode Living Bridge (53 Workspace Drive Targets + Atomic WAL)
 // @role          SHA-256 Gated, Per-Tool Quota Probed, Exponential-Backoff Sync
 // @maturity      Rev 5 Operational Hardening (Post-Interrupted-Sync Fire-Drill)
 // @chassis       go1.26-stdlib | zero-external-deps | atomic-rename-wal
@@ -55,10 +55,11 @@ import (
 )
 
 const (
-	defaultManifestRel = "scripts/drive_bridge_targets.json"
-	defaultMaxRetries  = 4
-	expectedTargets    = 50
-	walSchemaVersion   = "1.1.0"
+	defaultManifestRel   = "scripts/drive_bridge_targets.json"
+	defaultMaxRetries    = 4
+	expectedTargets      = 53
+	pendingCreateDriveID = "PENDING_CREATE"
+	walSchemaVersion     = "1.1.0"
 
 	kindGDoc      = "gdoc"
 	kindGDriveRaw = "gdrive_raw"
@@ -70,6 +71,7 @@ const (
 	syncModeDeltaBatch = "delta_batch"
 	syncModeFullImport = "full_import"
 	syncModeRawUpdate  = "raw_update"
+	syncModeRawCreate  = "raw_create"
 	syncModeBackfilled = "backfilled"
 
 	maxDeltaEditSpans = 25
@@ -82,6 +84,7 @@ var defaultBackoffSchedule = []time.Duration{
 }
 
 type bridgeManifest struct {
+	Metadata     json.RawMessage   `json:"_metadata,omitempty"`
 	GCPProjectID string            `json:"gcp_project_id"`
 	WALRelPath   string            `json:"wal_rel_path"`
 	Folders      map[string]string `json:"folders"`
@@ -165,6 +168,7 @@ type targetSyncOutcome struct {
 	SentBytes       int64
 	ChangedSections int
 	TotalSections   int
+	CreatedDriveID  string
 }
 
 type bridgeWAL struct {
@@ -207,6 +211,7 @@ type sleepFunc func(d time.Duration)
 
 type syncEngine struct {
 	repoRoot       string
+	manifestPath   string
 	manifest       bridgeManifest
 	walPath        string
 	runner         cmdRunner
@@ -246,6 +251,26 @@ func loadManifest(path string) (bridgeManifest, error) {
 		return bridgeManifest{}, fmt.Errorf("manifest %s contains zero targets", path)
 	}
 	return m, nil
+}
+
+func saveManifestAtomic(path string, m bridgeManifest) error {
+	if strings.TrimSpace(path) == "" {
+		return nil
+	}
+	data, err := json.MarshalIndent(m, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal manifest: %w", err)
+	}
+	data = append(data, '\n')
+	tmpPath := path + ".tmp"
+	if err := os.WriteFile(tmpPath, data, 0o644); err != nil {
+		return fmt.Errorf("write manifest tmp %s: %w", tmpPath, err)
+	}
+	if err := os.Rename(tmpPath, path); err != nil {
+		_ = os.Remove(tmpPath)
+		return fmt.Errorf("atomic rename manifest %s: %w", path, err)
+	}
+	return nil
 }
 
 func loadWAL(path string, gcpProject string) (bridgeWAL, error) {
@@ -1235,8 +1260,16 @@ func (e *syncEngine) mutateTargetWithRetry(t bridgeTarget, absPath string, rawSi
 		switch t.Kind {
 		case kindGDriveRaw:
 			bin = "gdrive"
-			syncMode = syncModeRawUpdate
-			args = []string{"mutate", "update", t.DriveID, absPath}
+			if t.DriveID == pendingCreateDriveID {
+				if strings.TrimSpace(t.ParentFolderID) == "" {
+					return outcome, fmt.Errorf("target %s has %s without parent_folder_id", t.ID, pendingCreateDriveID)
+				}
+				syncMode = syncModeRawCreate
+				args = []string{"mutate", "upload", absPath, "--parent", t.ParentFolderID, "--json"}
+			} else {
+				syncMode = syncModeRawUpdate
+				args = []string{"mutate", "update", t.DriveID, absPath}
+			}
 			if quota.GDriveDedicated && quota.ProjectID != "" {
 				args = append(args, "--quota_project_id="+quota.ProjectID)
 				mode = quotaModeDedicated
@@ -1268,6 +1301,13 @@ func (e *syncEngine) mutateTargetWithRetry(t bridgeTarget, absPath string, rawSi
 
 		out, err := e.runner(e.repoRoot, bin, args...)
 		if err == nil {
+			if syncMode == syncModeRawCreate {
+				newID := extractAnyDriveID(out)
+				if newID == "" {
+					return outcome, fmt.Errorf("could not parse uploaded Drive ID for %s from: %s", t.ID, strings.TrimSpace(out))
+				}
+				outcome.CreatedDriveID = newID
+			}
 			outcome.QuotaMode = mode
 			outcome.SyncMode = syncMode
 			outcome.SentBytes = rawSize
@@ -1359,7 +1399,7 @@ func (e *syncEngine) runStatus(group string, skipPack bool, offline bool, quotaP
 		}
 	}
 
-	_, _ = fmt.Fprintln(e.out, "=== OmniCode Hardened 50-Target Drive Bridge Status ===")
+	_, _ = fmt.Fprintf(e.out, "=== OmniCode Hardened %d-Target Drive Bridge Status ===\n", len(e.manifest.Targets))
 	_, _ = fmt.Fprintf(e.out, "  Repo Root   : %s\n", e.repoRoot)
 	_, _ = fmt.Fprintf(e.out, "  WAL Path    : %s\n", e.walPath)
 	_, _ = fmt.Fprintf(e.out, "  GCP Project : %s\n", quotaProject)
@@ -1524,12 +1564,18 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 		if dryRun {
 			stats.Drifted++
 			modeHint := t.Kind
+			actionVerb := "update"
+			destLabel := t.DriveID
+			if t.Kind == kindGDriveRaw && t.DriveID == pendingCreateDriveID {
+				actionVerb = "create"
+				destLabel = "parent:" + t.ParentFolderID
+			}
 			if t.Kind == kindGDoc && !e.fullImportOnly && !force && ok && parsed.Sectionable &&
 				len(prev.Sections) > 0 && prev.PreambleSHA256 == parsed.PreambleSHA256 {
 				modeHint = "gdoc:delta"
 			}
-			_, _ = fmt.Fprintf(e.out, "[DRY-RUN] would update %-24s (%-10s) %s -> %s (%d B)\n",
-				t.ID, modeHint, t.LocalPath, t.DriveID, size)
+			_, _ = fmt.Fprintf(e.out, "[DRY-RUN] would %s %-24s (%-10s) %s -> %s (%d B)\n",
+				actionVerb, t.ID, modeHint, t.LocalPath, destLabel, size)
 			continue
 		}
 
@@ -1542,6 +1588,20 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 			}
 			return stats, fmt.Errorf("sync stopped at %s (published=%d unchanged=%d): %w",
 				t.ID, stats.Published, stats.Unchanged, err)
+		}
+
+		if outcome.CreatedDriveID != "" {
+			t.DriveID = outcome.CreatedDriveID
+			for mi := range e.manifest.Targets {
+				if e.manifest.Targets[mi].ID == t.ID {
+					e.manifest.Targets[mi].DriveID = outcome.CreatedDriveID
+					break
+				}
+			}
+			if err := saveManifestAtomic(e.manifestPath, e.manifest); err != nil {
+				stats.Failed++
+				return stats, fmt.Errorf("manifest atomic commit failed after creating %s: %w", t.ID, err)
+			}
 		}
 
 		var preambleSHA string
@@ -1588,6 +1648,10 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 			stats.FullImported++
 			_, _ = fmt.Fprintf(e.out, "[SYNCED] %-24s (gdoc:fast  | %s) sha=%s bytes=%d\n",
 				t.ID, outcome.QuotaMode, sum[:12], size)
+		case syncModeRawCreate:
+			stats.RawUpdated++
+			_, _ = fmt.Fprintf(e.out, "[CREATE] %-24s (%-10s | %s) drive_id=%s sha=%s bytes=%d\n",
+				t.ID, t.Kind, outcome.QuotaMode, t.DriveID, sum[:12], size)
 		default:
 			stats.RawUpdated++
 			_, _ = fmt.Fprintf(e.out, "[SYNCED] %-24s (%-10s | %s) sha=%s bytes=%d\n",
@@ -1623,12 +1687,13 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 	}
 	defer os.RemoveAll(tmpRoot)
 
-	// Prepare 4 synthetic files including KNOWLEDGE_PACK_MANIFEST.json.
+	// Prepare 5 synthetic files including KNOWLEDGE_PACK_MANIFEST.json & a PENDING_CREATE batch.
 	files := map[string]string{
 		"pack/01.md":                        "# Pack 01\nhello world\n",
 		"pack/KNOWLEDGE_PACK_MANIFEST.json": "{\"pack_count\":7}\n",
 		"lang/GRAMMAR.md":                   "# Grammar\nA <--! B\n",
 		"links/README.md":                   "# Links\nstatic urls\n",
+		"links/batch_new_p2.txt":            "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md\n",
 	}
 	for rel, body := range files {
 		full := filepath.Join(tmpRoot, filepath.FromSlash(rel))
@@ -1649,18 +1714,24 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 			{ID: "t2_manifest", Group: "knowledge_raw", Kind: kindGDriveRaw, LocalPath: "pack/KNOWLEDGE_PACK_MANIFEST.json", DriveID: "RAW_MAN"},
 			{ID: "t3_grammar", Group: "lang_ref_docs", Kind: kindGDoc, LocalPath: "lang/GRAMMAR.md", DriveID: "DOC_G", Title: "GRAMMAR"},
 			{ID: "t4_links", Group: "links_root", Kind: kindGDriveRaw, LocalPath: "links/README.md", DriveID: "RAW_L"},
+			{ID: "t5_pending", Group: "links_batches", Kind: kindGDriveRaw, LocalPath: "links/batch_new_p2.txt", DriveID: pendingCreateDriveID, ParentFolderID: "FLD_BATCHES"},
 		},
+	}
+	synthManifestPath := filepath.Join(tmpRoot, "manifest.json")
+	if err := saveManifestAtomic(synthManifestPath, synthManifest); err != nil {
+		return err
 	}
 
 	// Section 1 + 2 + 3: Mock runner testing:
 	// - gdrive dedicated quota succeeds while gdocs returns SERVICE_DISABLED -> clean per-tool fallback;
 	// - mid-flight hard failure on t2_manifest (first pass) preserves t1_doc in WAL;
-	// - resume pass simulates 403 RATE_LIMIT_EXCEEDED once on t3_grammar, retries and succeeds;
+	// - resume pass simulates 403 RATE_LIMIT_EXCEEDED once on t3_grammar, retries and succeeds,
+	//   and auto-creates t5_pending (PENDING_CREATE -> NEW_RAW_55555) persisting manifest.json;
 	// - third pass proves 0-upload idempotency including KNOWLEDGE_PACK_MANIFEST.json.
 	failT2Once := true
 	rateLimitT3Once := true
 	var calls []string
-	var gdriveSawQuota, gdocsSawNoQuota bool
+	var gdriveSawQuota, gdocsSawNoQuota, sawPendingUpload bool
 
 	mockRunner := func(_ string, name string, args ...string) (string, error) {
 		joined := name + " " + strings.Join(args, " ")
@@ -1674,6 +1745,10 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		if name == "gdrive" && len(args) >= 3 && args[0] == "mutate" {
 			if strings.Contains(joined, "--quota_project_id=gen-lang-client-0301097218") {
 				gdriveSawQuota = true
+			}
+			if args[1] == "upload" && strings.Contains(joined, "--parent FLD_BATCHES") {
+				sawPendingUpload = true
+				return `{"id":"NEW_RAW_55555"}`, nil
 			}
 			if args[2] == "RAW_MAN" && failT2Once {
 				failT2Once = false
@@ -1696,15 +1771,16 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 
 	var logBuf strings.Builder
 	eng := &syncEngine{
-		repoRoot:   tmpRoot,
-		manifest:   synthManifest,
-		walPath:    filepath.Join(tmpRoot, "target", "wal.json"),
-		runner:     mockRunner,
-		sleepFn:    func(_ time.Duration) {},
-		backoffs:   []time.Duration{time.Millisecond, time.Millisecond, time.Millisecond},
-		maxRetries: 4,
-		out:        &logBuf,
-		errOut:     &logBuf,
+		repoRoot:     tmpRoot,
+		manifestPath: synthManifestPath,
+		manifest:     synthManifest,
+		walPath:      filepath.Join(tmpRoot, "target", "wal.json"),
+		runner:       mockRunner,
+		sleepFn:      func(_ time.Duration) {},
+		backoffs:     []time.Duration{time.Millisecond, time.Millisecond, time.Millisecond},
+		maxRetries:   4,
+		out:          &logBuf,
+		errOut:       &logBuf,
 	}
 
 	// Pass 1: Expect interrupt at t2_manifest after committing t1_doc.
@@ -1717,19 +1793,24 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		return fmt.Errorf("[SEC 2] WAL after interrupt mismatch: %+v err=%v", wal1.Targets, err)
 	}
 
-	// Pass 2: Resume strictly skips t1_doc, commits t2..t4, retries 403 once on t3_grammar.
+	// Pass 2: Resume strictly skips t1_doc, commits t2..t5, retries 403 once on t3_grammar,
+	// and mints NEW_RAW_55555 into manifest.json for t5_pending.
 	st2, err := eng.runSync("all", false, true, false, false, synthManifest.GCPProjectID)
-	if err != nil || st2.Unchanged != 1 || st2.Published != 3 || st2.Retries != 1 {
+	if err != nil || st2.Unchanged != 1 || st2.Published != 4 || st2.Retries != 1 {
 		return fmt.Errorf("[SEC 3] resume mismatch: st=%+v err=%v", st2, err)
 	}
-	if !gdriveSawQuota || !gdocsSawNoQuota {
-		return fmt.Errorf("[SEC 3] per-tool quota probe failed: gdriveSawQuota=%v gdocsSawNoQuota=%v", gdriveSawQuota, gdocsSawNoQuota)
+	if !gdriveSawQuota || !gdocsSawNoQuota || !sawPendingUpload {
+		return fmt.Errorf("[SEC 3] per-tool quota/pending-create failed: gdrive=%v gdocs=%v pending=%v", gdriveSawQuota, gdocsSawNoQuota, sawPendingUpload)
+	}
+	reloadedM, err := loadManifest(synthManifestPath)
+	if err != nil || reloadedM.Targets[4].DriveID != "NEW_RAW_55555" {
+		return fmt.Errorf("[SEC 3] PENDING_CREATE DriveID not persisted to manifest: %+v err=%v", reloadedM.Targets, err)
 	}
 
-	// Pass 3: Full idempotency (0 uploads including KNOWLEDGE_PACK_MANIFEST.json).
+	// Pass 3: Full idempotency (0 uploads including KNOWLEDGE_PACK_MANIFEST.json & t5_pending).
 	beforeCalls := len(calls)
 	st3, err := eng.runSync("all", false, true, false, false, synthManifest.GCPProjectID)
-	if err != nil || st3.Published != 0 || st3.Unchanged != 4 {
+	if err != nil || st3.Published != 0 || st3.Unchanged != 5 {
 		return fmt.Errorf("[SEC 1] idempotency pass mismatch: st=%+v err=%v", st3, err)
 	}
 	// Only the 2 readonly quota probes may run on a 0-diff sync; zero mutate calls allowed.
@@ -1739,7 +1820,7 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		}
 	}
 
-	// Section 4: Real 50-target manifest structural & repo-path check.
+	// Section 4: Real manifest structural, repo-path & 1:1 .links/batches check.
 	realM, err := loadManifest(realManifestPath)
 	if err != nil {
 		return fmt.Errorf("[SEC 4] real manifest load failed: %w", err)
@@ -1749,6 +1830,7 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 	}
 	seenIDs := make(map[string]bool, len(realM.Targets))
 	seenDrivePairs := make(map[string]bool, len(realM.Targets))
+	seenLocalPaths := make(map[string]bool, len(realM.Targets))
 	hasManifestTarget := false
 	for _, t := range realM.Targets {
 		if strings.TrimSpace(t.ID) == "" || strings.TrimSpace(t.DriveID) == "" || strings.TrimSpace(t.LocalPath) == "" {
@@ -1758,11 +1840,18 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 			return fmt.Errorf("[SEC 4] duplicate target ID: %s", t.ID)
 		}
 		seenIDs[t.ID] = true
-		pairKey := t.Kind + ":" + t.DriveID
-		if seenDrivePairs[pairKey] {
-			return fmt.Errorf("[SEC 4] duplicate Drive ID in kind: %s", pairKey)
+		seenLocalPaths[filepath.ToSlash(t.LocalPath)] = true
+		if t.DriveID == pendingCreateDriveID {
+			if t.Kind != kindGDriveRaw || strings.TrimSpace(t.ParentFolderID) == "" {
+				return fmt.Errorf("[SEC 4] %s requires kind=%s and parent_folder_id on %s", pendingCreateDriveID, kindGDriveRaw, t.ID)
+			}
+		} else {
+			pairKey := t.Kind + ":" + t.DriveID
+			if seenDrivePairs[pairKey] {
+				return fmt.Errorf("[SEC 4] duplicate Drive ID in kind: %s", pairKey)
+			}
+			seenDrivePairs[pairKey] = true
 		}
-		seenDrivePairs[pairKey] = true
 		if t.Kind != kindGDoc && t.Kind != kindGDriveRaw {
 			return fmt.Errorf("[SEC 4] invalid kind %q on %s", t.Kind, t.ID)
 		}
@@ -1782,6 +1871,19 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 	}
 	if !hasManifestTarget {
 		return fmt.Errorf("[SEC 4] KNOWLEDGE_PACK_MANIFEST.json missing from targets manifest")
+	}
+	// Verify 1:1 that every .links/batches/*.txt file on disk is registered in drive_bridge_targets.json.
+	batchesDir := filepath.Join(realRepoRoot, ".links", "batches")
+	if bEntries, bErr := os.ReadDir(batchesDir); bErr == nil {
+		for _, be := range bEntries {
+			if be.IsDir() || !strings.HasSuffix(be.Name(), ".txt") {
+				continue
+			}
+			relBatch := ".links/batches/" + be.Name()
+			if !seenLocalPaths[relBatch] {
+				return fmt.Errorf("[SEC 4] .links batch on disk missing from drive_bridge_targets.json: %s", relBatch)
+			}
+		}
 	}
 
 	// Section 5: Offline pull-inbox mirror idempotency & already-staged deduplication.
@@ -2112,8 +2214,8 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		return fmt.Errorf("[SEC 8] mismatch auto-heal fallback failed: st=%+v full=%d err=%v", st8c, deltaFullImportCalls, err)
 	}
 
-	_, _ = fmt.Fprintf(out, "[SELF-TEST] PASS 8/8 (idempotent=0-uploads, wal-ratchet=1->4, retry-403+per-tool-quota=OK, manifest=%d/50 targets, pull-inbox=OK, push-outbox=OK, section-parser+lcs-diff=OK, delta-batch+auto-heal=OK)\n",
-		len(realM.Targets))
+	_, _ = fmt.Fprintf(out, "[SELF-TEST] PASS 8/8 (idempotent=0-uploads, wal-ratchet=1->5, pending-create=OK, retry-403+per-tool-quota=OK, manifest=%d/%d targets, pull-inbox=OK, push-outbox=OK, section-parser+lcs-diff=OK, delta-batch+auto-heal=OK)\n",
+		len(realM.Targets), expectedTargets)
 	return nil
 }
 
@@ -2753,13 +2855,13 @@ func detectRepoRoot(explicit string) (string, error) {
 }
 
 func main() {
-	statusFlag := flag.Bool("status", false, "Show 50-target Drive bridge WAL sync status and per-tool quota posture")
+	statusFlag := flag.Bool("status", false, "Show Drive bridge WAL sync status and per-tool quota posture")
 	dryRunFlag := flag.Bool("dry-run", false, "Show which Drive targets would be mutated without calling gdrive/gdocs mutate")
 	seedWALFlag := flag.Bool("seed-wal", false, "Seed atomic WAL with current local SHA-256 digests after verifying Drive reachability")
-	syncFlag := flag.Bool("sync", false, "Execute hardened 50-target WAL sync with per-tool quota probe & exponential backoff")
+	syncFlag := flag.Bool("sync", false, "Execute hardened Drive WAL sync with per-tool quota probe & exponential backoff")
 	pullInboxFlag := flag.Bool("pull-inbox", false, "Pull Google Drive Mobile_Inbox via agy-bridge and mirror new 0:AWAIT captures to scratchpads/active")
 	pushOutboxFlag := flag.Bool("push-outbox", false, "Push PC_TO_PHONE_OUTBOX_LIVE.md to Google Drive BigHouse_Living_Bridge/Mobile_Outbox in-place")
-	selfTestFlag := flag.Bool("self-test", false, "Run offline 8-section self-test harness and validate 50-target manifest")
+	selfTestFlag := flag.Bool("self-test", false, "Run offline 8-section self-test harness and validate bridge target manifest")
 	skipPackFlag := flag.Bool("skip-pack", false, "Skip pre-sync cpi-si pack and .links/ refresh")
 	offlineFlag := flag.Bool("offline", false, "Skip live readonly GCP quota probes")
 	forceFlag := flag.Bool("force", false, "Force mutation even when local SHA-256 matches WAL")
@@ -2808,6 +2910,7 @@ func main() {
 
 	eng := &syncEngine{
 		repoRoot:       repoRoot,
+		manifestPath:   manifestPath,
 		manifest:       m,
 		walPath:        walPath,
 		runner:         defaultCmdRunner,

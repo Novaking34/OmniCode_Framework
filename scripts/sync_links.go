@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-12-14
-// @updated       2026-12-14
+// @updated       2026-12-21
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Seam-to-Web/Mobile Visual Bridge (.links/ Atlas)
@@ -164,7 +164,8 @@ func isQuarantined(relSlash string) bool {
 		}
 		if seg == ".git" || seg == "target" || seg == "build" ||
 			seg == ".cache" || seg == "node_modules" || seg == "_incoming" ||
-			seg == "scripture.rs" || seg == "__pycache__" || seg == "knowledge.lock" {
+			seg == "_phone_review" || seg == "scripture.rs" || seg == "__pycache__" ||
+			seg == "knowledge.lock" {
 			return true
 		}
 		if seg == ".env" || (strings.HasPrefix(seg, ".env.") && seg != ".env.example") {
@@ -178,6 +179,8 @@ func isBinaryExt(relSlash string) bool {
 	ext := strings.ToLower(filepath.Ext(relSlash))
 	switch ext {
 	case ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp",
+		".m4a", ".mp3", ".wav", ".ogg", ".flac", ".aac", ".opus",
+		".mp4", ".webm", ".mkv",
 		".ttf", ".otf", ".woff", ".woff2", ".wasm", ".zip", ".gz",
 		".tar", ".bin", ".iso", ".img", ".elf", ".o", ".a", ".so", ".vsix":
 		return true
@@ -273,11 +276,13 @@ func isCleanRoomPath(p string) bool {
 	if strings.HasPrefix(p, "omnicode/") {
 		return true
 	}
-	if strings.HasPrefix(p, ".vscode/") || strings.HasPrefix(p, "scripts/") {
+	if strings.HasPrefix(p, ".vscode/") || strings.HasPrefix(p, "scripts/") ||
+		strings.HasPrefix(p, ".devcontainer/") || strings.HasPrefix(p, ".github/") {
 		return true
 	}
 	switch p {
-	case "README.md", "Makefile", "Cargo.toml", "manifest.omni", "manifest.tape",
+	case "README.md", "AGENTS.md", ".agents/environment.json",
+		"Makefile", "Cargo.toml", "manifest.omni", "manifest.tape",
 		".gitignore", ".gitmodules", ".adocweave.toml",
 		"docs/SYNTAX.md", "docs/KEYWORD.md", "docs/GRAMMAR.md":
 		return true
@@ -363,6 +368,9 @@ func appendChunks(batches *[]batchSpec, baseName, title string, urls []string) {
 func buildGoldenCoreURLs(rootMap map[string]fileEntry, fnMap, tlMap map[string]fileEntry) []string {
 	rootPicks := []string{
 		"README.md",
+		"AGENTS.md",
+		".agents/environment.json",
+		"scripts/agy_cloud_setup.sh",
 		"Makefile",
 		"omnicode/Makefile",
 		".gitmodules",
@@ -466,10 +474,14 @@ func buildBatches(
 			case strings.HasSuffix(rel, ".rs"):
 				t0Rust = append(t0Rust, e.RawURL)
 			}
-		case p == "Makefile" || p == "omnicode/Makefile" || p == "omnicode/.clangd" ||
-			p == "scripts/sync_links.go" ||
+		case p == "AGENTS.md" || p == ".agents/environment.json" ||
+			p == "Makefile" || p == "omnicode/Makefile" || p == "omnicode/.clangd" ||
+			strings.HasPrefix(p, "scripts/") ||
+			strings.HasPrefix(p, ".devcontainer/") ||
+			strings.HasPrefix(p, ".github/") ||
 			strings.HasPrefix(p, ".vscode/") ||
 			strings.HasPrefix(p, "omnicode/cmake/") ||
+			strings.HasPrefix(p, "omnicode/.[open-source-era]/") ||
 			(strings.HasPrefix(p, track7Prefix) &&
 				!strings.HasSuffix(p, ".tablet") &&
 				!strings.Contains(p, "/templates/")):
@@ -541,7 +553,7 @@ func renderReadme(
 	b.WriteString("@coordinate    13% of Cycle 0 toward 1.0.0\n")
 	b.WriteString("@interface_rev Rev 5\n")
 	b.WriteString("@created       2026-12-14\n")
-	b.WriteString("@updated       2026-12-14\n")
+	b.WriteString("@updated       2026-12-21\n")
 	b.WriteString("@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren\n")
 	b.WriteString("@repository    https://github.com/Novaking34/OmniCode_Framework\n")
 	b.WriteString("@system        OmniCode + FaithNet + Tenebris-and-Lux + Gemini Notebook Bridge\n")
@@ -566,9 +578,11 @@ func renderReadme(
 	b.WriteString("    SYNC --> LINKS[\".links/ Visual Atlas<br/>RFC-3986 Raw + Web URLs\"]\n")
 	b.WriteString("    LINKS --> GH[\"GitHub origin/master<br/>Novaking34/OmniCode_Framework\"]\n")
 	b.WriteString("    GH -->|\"Static Raw Batches (<=45/file)\"| NB[\"Gemini Notebook<br/>notebook.google.com\"]\n")
-	b.WriteString("    GH -->|\"Clickable Blob Visuals\"| MOB[\"Mobile & Web Reader<br/>GitHub + Last-Stop Gem\"]\n")
-	b.WriteString("    SEAMS -->|\"agy-bridge publish (Docs 01..08)\"| DRV[\"Google Drive<br/>BigHouse_Living_Bridge\"]\n")
+	b.WriteString("    GH -->|\"AGENTS.md + environment.json\"| REM[\"Antigravity Mobile & Remote Agents<br/>Cloud Sandbox + Codespaces\"]\n")
+	b.WriteString("    GH -->|\"Static Raw + Blob Links\"| MOB[\"Gemini Chat Last-Stop Gem<br/>Mobile & Web Reader\"]\n")
+	b.WriteString("    SEAMS -->|\"sync_drive_bridge / agy-bridge\"| DRV[\"Google Drive<br/>BigHouse_Living_Bridge\"]\n")
 	b.WriteString("    DRV -->|\"Auto-Syncing Native Docs\"| NB\n")
+	b.WriteString("    DRV -->|\"Docs 07/08 + Mobile_Outbox\"| MOB\n")
 	b.WriteString("    MOB -->|\"00_Mobile_Inbox_Live (0:AWAIT)\"| SEAMS\n")
 	b.WriteString("```\n\n")
 
@@ -582,10 +596,10 @@ func renderReadme(
 	b.WriteString("| Atlas File | Coverage | Static Links |\n")
 	b.WriteString("| :--- | :--- | :--- |\n")
 	catalogs := []struct{ file, desc string }{
-		{".links/README.md", "This hub, ecosystem Mermaid diagram & Golden Core 40 paste block"},
-		{".links/01_clean_room_track0_bedrock.md", "Track 0 7-Floor Include House, 39 active headers, 11 0:AWAIT stubs, 146 valves, 8 error shards, tests & verify"},
-		{".links/02_clean_room_track7_and_build_house.md", "Option A Makefiles, .vscode/, 7-Floor CMake House, omnicode/docs/ Library & Track 7 omnicheck/omni"},
-		{".links/03_portable_bios_and_living_language.md", "Canonical omnicode/.agents/ BIOS, 4 language pillars (SYNTAX/KEYWORD/TERMINOLOGY/GRAMMAR), 5 games, 15 skills & Go cpi-si"},
+		{".links/README.md", "This hub, ecosystem Mermaid diagram, Golden Core paste block & Gemini Chat Last-Stop links"},
+		{".links/01_clean_room_track0_bedrock.md", "Track 0 7-Floor Include House, 81 active headers, 9 Pass-2 0:AWAIT stubs, 284 valves, 17 error shards (489 codes) & 111-probe CTest"},
+		{".links/02_clean_room_track7_and_build_house.md", "AGENTS.md, .agents/environment.json, Remote/Codespaces bootstrap, Makefiles, 7-Floor CMake House, Open-Source-Era Go substrate, docs/ & Track 7"},
+		{".links/03_portable_bios_and_living_language.md", "Canonical omnicode/.agents/ BIOS, 4 language pillars (SYNTAX/KEYWORD/TERMINOLOGY/GRAMMAR), 6 games, 16 skills & Go cpi-si"},
 		{".links/04_legacy_root_tracks_and_manuals.md", "Root manifests, Stage-0/1 root Tracks 0..5 & docs/notebooklm/ PDF manuals"},
 		{".links/05_sovereign_submodules_faithnet_and_tenebris.md", "FaithNet (Go FNP/1) & Tenebris-and-Lux (Cornerstone C23/C11) static GitHub atlases"},
 		{".links/ALL_CLEANROOM_RAW_URLS.txt", "Flat newline list of all non-empty UTF-8 clean-room + root harness raw URLs"},
@@ -612,13 +626,36 @@ func renderReadme(
 	b.WriteString("\n")
 
 	if len(batches) > 0 {
-		b.WriteString("### 3.3 Instant Copy-Paste: Golden Core 40 (`batch_00_golden_core_40.txt`)\n\n")
+		b.WriteString("### 3.3 Instant Copy-Paste: Golden Core (`batch_00_golden_core_40.txt`)\n\n")
 		b.WriteString("```text\n")
 		for _, u := range batches[0].URLs {
 			b.WriteString(u + "\n")
 		}
 		b.WriteString("```\n\n")
 	}
+
+	b.WriteString("### 3.4 Gemini Chat (`Silas Oren -- Big House Last Stop` Gem) & Omni-Surface Bootstrap Links\n\n")
+	b.WriteString("Paste any of these static `raw.githubusercontent.com` anchor URLs into **Gemini Chat (`Silas Oren -- Big House Last Stop` Gem)**, **Gemini Mobile**, or **Antigravity Remote** to restore identical identity, chassis bounds, and active frontier context on any surface:\n\n")
+	b.WriteString("| Anchor | Role in Gemini Chat / Mobile Continuity | Static Links |\n")
+	b.WriteString("| :--- | :--- | :--- |\n")
+	lastStopAnchors := []struct{ path, role string }{
+		{"AGENTS.md", "Full 5-Block Agent Operating Contract, MIN/IDEAL/MAX Matrix & 5-Rung Ladder"},
+		{".agents/environment.json", "5-Block Antigravity Remote Agents Sandbox & Chassis Calibration Spec"},
+		{"scripts/agy_cloud_setup.sh", "5-Block Cloud/Workstation MIN/IDEAL/MAX Silicon Probe & Toolchain Calibrator"},
+		{".links/README.md", "Static GitHub Visual Atlas Hub & Gemini Notebook Batch Index"},
+		{".links/batches/batch_00_golden_core_40.txt", "Single-Paste Golden Core Raw URL Batch for Fresh Notebooks"},
+		{biosPrefix + "identity/profiles/silas_oren/profile.md", "Silas Oren Voice, Posture & Covenant Partnered Intelligence Profile"},
+		{biosPrefix + "scratchpads/active/stage2_track0_headers_wave.md", "Live Track 0 Wave Frontier Ledger (Waves A + B.1..B.9 -> Wave C)"},
+		{biosPrefix + "language/reference/TERMINOLOGY.md", "OmniCode Living Language & Double-Rail State Canon"},
+	}
+	for _, a := range lastStopAnchors {
+		raw := makeRawURL(repoOwner, repoName, repoBranch, a.path)
+		blob := makeBlobURL(repoOwner, repoName, repoBranch, a.path)
+		fmt.Fprintf(&b, "| `%s` | %s | [Raw](%s) · [Web](%s) |\n", a.path, a.role, raw, blob)
+	}
+	b.WriteString("\n")
+	b.WriteString("- **Paired Live Drive Bridge Surfaces:** `BigHouse_Living_Bridge/` Native Docs `01..08` (especially Doc `07` Skills/Bridge & Doc `08` Visual Repo Atlas), `00_Mobile_Inbox_Live` (`0:AWAIT` mobile-to-PC capture), and `Mobile_Outbox/00_PC_to_Phone_Live_Signal` (PC-to-phone wake sheet).\n")
+	b.WriteString("- **Sync Command (Online Workstation):** `make -C omnicode bridge-sync` (or `go run scripts/sync_drive_bridge.go --sync`) updates changed Drive Docs/Raw Packs/Batches atomically via SHA-256 WAL.\n\n")
 
 	b.WriteString("## Block 4 (Audit): Deterministic Refresh & Zero-Drift Verification\n\n")
 	b.WriteString("```bash\n")
@@ -641,18 +678,16 @@ func renderTrack0Atlas(rootFiles []fileEntry) string {
 	b.WriteString("# 01 -- Clean-Room Track 0 Silicon & Hardware Probes Visual Atlas\n\n")
 	b.WriteString("```mermaid\n")
 	b.WriteString("flowchart BT\n")
-	b.WriteString("    F0[\"Floor 0: prelude/ (9/9 active, 0xFF)\"] --> F1[\"Floor 1: chassis/ (5/5 active, 0x0F)\"]\n")
-	b.WriteString("    F1 --> F2A[\"Floor 2A: sentinels/ (4/4)\"]\n")
-	b.WriteString("    F1 --> F2B[\"Floor 2B: scan/ (5/5)\"]\n")
-	b.WriteString("    F1 --> F2C[\"Floor 2C: trit/ (4/4)\"]\n")
+	b.WriteString("    F0[\"Floor 0: prelude/ (8+1 active)\"] --> F1[\"Floor 1: chassis/ (5/5 active)\"]\n")
+	b.WriteString("    F1 --> F2A[\"Floor 2A..2C: sentinels/ (4), scan/ (6), trit/ (5)\"]\n")
+	b.WriteString("    F1 --> F2D[\"Floor 2D..2G: time/ (4), std/ (4), vault/ (7), isa/ (5), fs/ (5)\"]\n")
 	b.WriteString("    F2A --> F3[\"Floor 3: registers/ (4/4, 27 slots / 54 tokens)\"]\n")
-	b.WriteString("    F2B --> F3\n")
-	b.WriteString("    F2C --> F3\n")
-	b.WriteString("    F3 --> F4A[\"Floor 4A: capabilities/ (3 active: types, envelope, bus | 2 stubs)\"]\n")
-	b.WriteString("    F3 --> F4B[\"Floor 4B: landmarks/ (4 Pass-2 0:AWAIT stubs)\"]\n")
+	b.WriteString("    F2D --> F3\n")
+	b.WriteString("    F3 --> F4A[\"Floor 4A..4F: capabilities/ (5), integrity/ (4), embodiment/ (3), sabbath/ (3), quarantine/ (3)\"]\n")
+	b.WriteString("    F3 --> F4C[\"Floor 4C: landmarks/ (4 Pass-2 0:AWAIT stubs)\"]\n")
 	b.WriteString("    F4A --> F5[\"Floor 5: readers/ (4 active + 5 Pass-2 0:AWAIT stubs)\"]\n")
-	b.WriteString("    F4B --> F5\n")
-	b.WriteString("    F5 --> F6[\"Floor 6: bedrock.h + 57-Probe CTest Matrix\"]\n")
+	b.WriteString("    F4C --> F5\n")
+	b.WriteString("    F5 --> F6[\"Floor 6: bedrock.h (0x3F frozen) + 111-Probe CTest Matrix\"]\n")
 	b.WriteString("```\n\n")
 
 	var manifests, cfgFiles, dataAbi, dataErr, dataProf, incReg, hdrs, rustBedrock, tests, verify []fileEntry
@@ -693,11 +728,11 @@ func renderTrack0Atlas(rootFiles []fileEntry) string {
 	}{
 		{"## Track 0 Manifests & Build Entrypoints", manifests},
 		{"## Include Registries (`registry.toml` & `error_codes.toml`)", incReg},
-		{"## Config Valves (`config/bedrock_config/` -- 146 Valves / 72 Clamps)", cfgFiles},
+		{"## Config Valves (`config/bedrock_config/` -- 284 Valves / 177 Clamps)", cfgFiles},
 		{"## Rank-0 Data ABI Twins (`data/abi/`)", dataAbi},
-		{"## Rank-0 Per-Floor Error ABI Shards (`data/abi/error_codes/` -- 8 Shards / 232 Codes)", dataErr},
+		{"## Rank-0 Per-Floor Error ABI Shards (`data/abi/error_codes/` -- 17 Shards / 489 Codes)", dataErr},
 		{"## Hardware & Elasticity Profiles (`data/profiles/`)", dataProf},
-		{"## Track 0 Include House (`include/bedrock/` -- 39 Active + 11 Pass-2 `0:AWAIT` Stubs)", hdrs},
+		{"## Track 0 Include House (`include/bedrock/` -- 81 Active + 9 Pass-2 `0:AWAIT` Stubs)", hdrs},
 		{"## Rust Bedrock Mirrors (`bedrock/`)", rustBedrock},
 		{"## Unit, Functional, Integrated & System Tests (`tests/`)", tests},
 		{"## Verification Harnesses & Tripwires (`verify/`)", verify},
@@ -715,27 +750,32 @@ func renderTrack7AndBuildAtlas(rootFiles []fileEntry) string {
 	b.WriteString("```mermaid\n")
 	b.WriteString("flowchart BT\n")
 	b.WriteString("    C0[\"Floor 0: cmake/toolchain.cmake\"] --> C1[\"Floor 1: cmake/probe_factory.cmake\"]\n")
-	b.WriteString("    C0 --> C2[\"Floor 2: track_0/headers.cmake (39+11)\"]\n")
-	b.WriteString("    C1 --> C3[\"Floor 3: track_0/config_seam.cmake (146 valves)\"]\n")
+	b.WriteString("    C0 --> C2[\"Floor 2: track_0/headers.cmake (81 active + 9 stubs)\"]\n")
+	b.WriteString("    C1 --> C3[\"Floor 3: track_0/config_seam.cmake (284 valves)\"]\n")
 	b.WriteString("    C2 --> C3\n")
 	b.WriteString("    C1 --> C4[\"Floor 4: track_0/asm_probes.cmake (36 ASM consts)\"]\n")
 	b.WriteString("    C2 --> C4\n")
-	b.WriteString("    C3 --> C5[\"Floor 5: track_0/probe_matrix.cmake (57 CTest probes)\"]\n")
+	b.WriteString("    C3 --> C5[\"Floor 5: track_0/probe_matrix.cmake (111 CTest probes)\"]\n")
 	b.WriteString("    C4 --> C5\n")
 	b.WriteString("    C5 --> C6[\"Floor 6: <TRACK 0>/CMakeLists.txt + cmake.slate\"]\n")
-	b.WriteString("    C6 --> OMNI[\"Track 7 Go omni + Option A Makefiles + .vscode/tasks.json\"]\n")
+	b.WriteString("    C6 --> OMNI[\"Track 7 Go omni + Open-Source-Era + AGENTS.md + Remote Sandbox\"]\n")
 	b.WriteString("```\n\n")
 
-	var makeVS, cmakeHouse, docsLib, t7Manifest, t7Validator, t7Templates, t7Rules, t7Omni []fileEntry
+	var remoteCfg, makeVS, cmakeHouse, openSrcEra, docsLib, t7Manifest, t7Validator, t7Templates, t7Rules, t7Omni []fileEntry
 	for _, e := range rootFiles {
 		p := e.RelPath
 		switch {
+		case p == "AGENTS.md" || p == ".agents/environment.json" ||
+			strings.HasPrefix(p, ".devcontainer/") || strings.HasPrefix(p, ".github/"):
+			remoteCfg = append(remoteCfg, e)
 		case p == "Makefile" || p == "omnicode/Makefile" || p == "omnicode/.clangd" ||
 			strings.HasPrefix(p, ".vscode/") || strings.HasPrefix(p, "scripts/") ||
 			strings.HasPrefix(p, "omnicode/.cargo/"):
 			makeVS = append(makeVS, e)
 		case strings.HasPrefix(p, "omnicode/cmake/"):
 			cmakeHouse = append(cmakeHouse, e)
+		case strings.HasPrefix(p, "omnicode/.[open-source-era]/"):
+			openSrcEra = append(openSrcEra, e)
 		case strings.HasPrefix(p, "omnicode/docs/"):
 			docsLib = append(docsLib, e)
 		case strings.HasPrefix(p, track7Prefix):
@@ -755,11 +795,15 @@ func renderTrack7AndBuildAtlas(rootFiles []fileEntry) string {
 		}
 	}
 
+	b.WriteString("## Antigravity Mobile, Remote Agents, Codespaces & CI Config\n\n")
+	writeTable(&b, remoteCfg, "")
 	b.WriteString("## Option A Makefiles, `.vscode/`, `.clangd`, `.cargo/` & Root Scripts\n\n")
 	writeTable(&b, makeVS, "")
 	b.WriteString("## 7-Floor CMake House (`omnicode/cmake/`)\n\n")
 	writeTable(&b, cmakeHouse, "")
-	b.WriteString("## OmniCode 5-Volume Library & Architecture Docs (`omnicode/docs/`)\n\n")
+	b.WriteString("## Open-Source-Era Offline & Cloud Substrate (`omnicode/.[open-source-era]/`)\n\n")
+	writeTable(&b, openSrcEra, "")
+	b.WriteString("## OmniCode 5-Volume Library, Side Work & Archived Plans (`omnicode/docs/`)\n\n")
 	writeTable(&b, docsLib, "")
 	b.WriteString("## Track 7 Manifests (`<TRACK 7>/`)\n\n")
 	writeTable(&b, t7Manifest, track7Prefix)
@@ -781,8 +825,8 @@ func renderBiosAtlas(rootFiles []fileEntry) string {
 	b.WriteString("flowchart TB\n")
 	b.WriteString("    BIOS[\"omnicode/.agents/ Canonical BIOS\"] --> MIR1[\"Root Mirror: ![.agents]/\"]\n")
 	b.WriteString("    BIOS --> LANG[\"4 Language Pillars<br/>SYNTAX · KEYWORD · TERMINOLOGY · GRAMMAR\"]\n")
-	b.WriteString("    BIOS --> GAMES[\"5 Living CPI-SI Games<br/>Glass-Dome Posture Circuit\"]\n")
-	b.WriteString("    BIOS --> SKILLS[\"15 Operational Skills<br/>Workflows, DAR, Output & Bridge\"]\n")
+	b.WriteString("    BIOS --> GAMES[\"6 Living CPI-SI Games<br/>Glass-Dome Posture Circuit\"]\n")
+	b.WriteString("    BIOS --> SKILLS[\"16 Operational Skills<br/>Workflows, DAR, Output & Bridge\"]\n")
 	b.WriteString("    BIOS --> TOOLS[\"0-Dep Go cpi-si CLI<br/>audit · boot · games · pack\"]\n")
 	b.WriteString("    TOOLS -->|\"agy-bridge publish\"| DRIVE[\"BigHouse_Living_Bridge Docs 01..08\"]\n")
 	b.WriteString("```\n\n")

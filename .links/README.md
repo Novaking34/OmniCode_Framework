@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-12-14
-@updated       2026-12-14
+@updated       2026-12-21
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Gemini Notebook Bridge
@@ -39,9 +39,11 @@ flowchart LR
     SYNC --> LINKS[".links/ Visual Atlas<br/>RFC-3986 Raw + Web URLs"]
     LINKS --> GH["GitHub origin/master<br/>Novaking34/OmniCode_Framework"]
     GH -->|"Static Raw Batches (<=45/file)"| NB["Gemini Notebook<br/>notebook.google.com"]
-    GH -->|"Clickable Blob Visuals"| MOB["Mobile & Web Reader<br/>GitHub + Last-Stop Gem"]
-    SEAMS -->|"agy-bridge publish (Docs 01..08)"| DRV["Google Drive<br/>BigHouse_Living_Bridge"]
+    GH -->|"AGENTS.md + environment.json"| REM["Antigravity Mobile & Remote Agents<br/>Cloud Sandbox + Codespaces"]
+    GH -->|"Static Raw + Blob Links"| MOB["Gemini Chat Last-Stop Gem<br/>Mobile & Web Reader"]
+    SEAMS -->|"sync_drive_bridge / agy-bridge"| DRV["Google Drive<br/>BigHouse_Living_Bridge"]
     DRV -->|"Auto-Syncing Native Docs"| NB
+    DRV -->|"Docs 07/08 + Mobile_Outbox"| MOB
     MOB -->|"00_Mobile_Inbox_Live (0:AWAIT)"| SEAMS
 ```
 
@@ -49,16 +51,16 @@ flowchart LR
 
 - **Repository:** `https://github.com/Novaking34/OmniCode_Framework` (branch `master`)
 - **Mounted Submodules:** `FaithNet` (`master` @ `de3ab08d2e4e`) · `Tenebris-and-Lux` (`main` @ `2b4442aa3e13`)
-- **Inventory:** `1727` tracked files (`1661` non-empty UTF-8, `11` `0`-byte `0:AWAIT` stubs, `55` binary PDFs/assets) | `788` clean-room UTF-8 files | `20` paste batches (`<= 45` URLs each)
+- **Inventory:** `1727` tracked files (`1661` non-empty UTF-8, `11` `0`-byte `0:AWAIT` stubs, `55` binary PDFs/assets) | `793` clean-room UTF-8 files | `21` paste batches (`<= 45` URLs each)
 
 ### 3.1 Domain Visual Atlases (Human Web/Mobile + Mermaid Diagrams)
 
 | Atlas File | Coverage | Static Links |
 | :--- | :--- | :--- |
-| `.links/README.md` | This hub, ecosystem Mermaid diagram & Golden Core 40 paste block | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/README.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/README.md) |
-| `.links/01_clean_room_track0_bedrock.md` | Track 0 7-Floor Include House, 39 active headers, 11 0:AWAIT stubs, 146 valves, 8 error shards, tests & verify | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/01_clean_room_track0_bedrock.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/01_clean_room_track0_bedrock.md) |
-| `.links/02_clean_room_track7_and_build_house.md` | Option A Makefiles, .vscode/, 7-Floor CMake House, omnicode/docs/ Library & Track 7 omnicheck/omni | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/02_clean_room_track7_and_build_house.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/02_clean_room_track7_and_build_house.md) |
-| `.links/03_portable_bios_and_living_language.md` | Canonical omnicode/.agents/ BIOS, 4 language pillars (SYNTAX/KEYWORD/TERMINOLOGY/GRAMMAR), 5 games, 15 skills & Go cpi-si | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/03_portable_bios_and_living_language.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/03_portable_bios_and_living_language.md) |
+| `.links/README.md` | This hub, ecosystem Mermaid diagram, Golden Core paste block & Gemini Chat Last-Stop links | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/README.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/README.md) |
+| `.links/01_clean_room_track0_bedrock.md` | Track 0 7-Floor Include House, 81 active headers, 9 Pass-2 0:AWAIT stubs, 284 valves, 17 error shards (489 codes) & 111-probe CTest | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/01_clean_room_track0_bedrock.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/01_clean_room_track0_bedrock.md) |
+| `.links/02_clean_room_track7_and_build_house.md` | AGENTS.md, .agents/environment.json, Remote/Codespaces bootstrap, Makefiles, 7-Floor CMake House, Open-Source-Era Go substrate, docs/ & Track 7 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/02_clean_room_track7_and_build_house.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/02_clean_room_track7_and_build_house.md) |
+| `.links/03_portable_bios_and_living_language.md` | Canonical omnicode/.agents/ BIOS, 4 language pillars (SYNTAX/KEYWORD/TERMINOLOGY/GRAMMAR), 6 games, 16 skills & Go cpi-si | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/03_portable_bios_and_living_language.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/03_portable_bios_and_living_language.md) |
 | `.links/04_legacy_root_tracks_and_manuals.md` | Root manifests, Stage-0/1 root Tracks 0..5 & docs/notebooklm/ PDF manuals | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/04_legacy_root_tracks_and_manuals.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/04_legacy_root_tracks_and_manuals.md) |
 | `.links/05_sovereign_submodules_faithnet_and_tenebris.md` | FaithNet (Go FNP/1) & Tenebris-and-Lux (Cornerstone C23/C11) static GitHub atlases | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/05_sovereign_submodules_faithnet_and_tenebris.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/05_sovereign_submodules_faithnet_and_tenebris.md) |
 | `.links/ALL_CLEANROOM_RAW_URLS.txt` | Flat newline list of all non-empty UTF-8 clean-room + root harness raw URLs | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/ALL_CLEANROOM_RAW_URLS.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/ALL_CLEANROOM_RAW_URLS.txt) |
@@ -71,7 +73,7 @@ Open any `.txt` batch below, copy all lines (`Ctrl+A`, `Ctrl+C`), and paste dire
 
 | Batch File | Focus | URLs | Links |
 | :--- | :--- | ---: | :--- |
-| `.links/batches/batch_00_golden_core_40.txt` | Golden Core Visual Overview (Whole Big House) | 40 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_00_golden_core_40.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_00_golden_core_40.txt) |
+| `.links/batches/batch_00_golden_core_40.txt` | Golden Core Visual Overview (Whole Big House) | 43 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_00_golden_core_40.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_00_golden_core_40.txt) |
 | `.links/batches/batch_01_track0_manifests_data_config_p1.txt` | Track 0 Manifests, Config Valves, Error Shards & Data Contracts (Part 1) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_01_track0_manifests_data_config_p1.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_01_track0_manifests_data_config_p1.txt) |
 | `.links/batches/batch_01_track0_manifests_data_config_p2.txt` | Track 0 Manifests, Config Valves, Error Shards & Data Contracts (Part 2) | 1 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_01_track0_manifests_data_config_p2.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_01_track0_manifests_data_config_p2.txt) |
 | `.links/batches/batch_02_track0_headers_floors_0_to_2.txt` | Track 0 Active C/ASM Headers (Floors 0..2C) | 29 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_02_track0_headers_floors_0_to_2.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_02_track0_headers_floors_0_to_2.txt) |
@@ -81,8 +83,9 @@ Open any `.txt` batch below, copy all lines (`Ctrl+A`, `Ctrl+C`), and paste dire
 | `.links/batches/batch_04_track0_rust_mirrors_p2.txt` | Track 0 Rust Bedrock Mirrors & System/Integrated Suites (Part 2) | 13 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_04_track0_rust_mirrors_p2.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_04_track0_rust_mirrors_p2.txt) |
 | `.links/batches/batch_05_build_house_vscode_and_track7_p1.txt` | Makefiles, .vscode/, 7-Floor CMake House & Track 7 Validator/Conductor (Part 1) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_05_build_house_vscode_and_track7_p1.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_05_build_house_vscode_and_track7_p1.txt) |
 | `.links/batches/batch_05_build_house_vscode_and_track7_p2.txt` | Makefiles, .vscode/, 7-Floor CMake House & Track 7 Validator/Conductor (Part 2) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_05_build_house_vscode_and_track7_p2.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_05_build_house_vscode_and_track7_p2.txt) |
-| `.links/batches/batch_05_build_house_vscode_and_track7_p3.txt` | Makefiles, .vscode/, 7-Floor CMake House & Track 7 Validator/Conductor (Part 3) | 11 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_05_build_house_vscode_and_track7_p3.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_05_build_house_vscode_and_track7_p3.txt) |
-| `.links/batches/batch_06_omnicode_library_docs.txt` | OmniCode 5-Volume Library & Architecture AsciiDoc Specs | 26 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_06_omnicode_library_docs.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_06_omnicode_library_docs.txt) |
+| `.links/batches/batch_05_build_house_vscode_and_track7_p3.txt` | Makefiles, .vscode/, 7-Floor CMake House & Track 7 Validator/Conductor (Part 3) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_05_build_house_vscode_and_track7_p3.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_05_build_house_vscode_and_track7_p3.txt) |
+| `.links/batches/batch_05_build_house_vscode_and_track7_p4.txt` | Makefiles, .vscode/, 7-Floor CMake House & Track 7 Validator/Conductor (Part 4) | 24 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_05_build_house_vscode_and_track7_p4.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_05_build_house_vscode_and_track7_p4.txt) |
+| `.links/batches/batch_06_omnicode_library_docs.txt` | OmniCode 5-Volume Library & Architecture AsciiDoc Specs | 27 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_06_omnicode_library_docs.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_06_omnicode_library_docs.txt) |
 | `.links/batches/batch_07_bios_language_games_and_skills_p1.txt` | Portable Cognitive BIOS (omnicode/.agents/) & Living Language Pillars (Part 1) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_07_bios_language_games_and_skills_p1.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_07_bios_language_games_and_skills_p1.txt) |
 | `.links/batches/batch_07_bios_language_games_and_skills_p2.txt` | Portable Cognitive BIOS (omnicode/.agents/) & Living Language Pillars (Part 2) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_07_bios_language_games_and_skills_p2.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_07_bios_language_games_and_skills_p2.txt) |
 | `.links/batches/batch_07_bios_language_games_and_skills_p3.txt` | Portable Cognitive BIOS (omnicode/.agents/) & Living Language Pillars (Part 3) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_07_bios_language_games_and_skills_p3.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_07_bios_language_games_and_skills_p3.txt) |
@@ -92,10 +95,13 @@ Open any `.txt` batch below, copy all lines (`Ctrl+A`, `Ctrl+C`), and paste dire
 | `.links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt` | Mounted Sovereign Submodules (FaithNet Go FNP/1 & Cornerstone C23 Engine) (Part 1) | 45 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt) |
 | `.links/batches/batch_08_submodules_faithnet_and_tenebris_p2.txt` | Mounted Sovereign Submodules (FaithNet Go FNP/1 & Cornerstone C23 Engine) (Part 2) | 42 | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_08_submodules_faithnet_and_tenebris_p2.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_08_submodules_faithnet_and_tenebris_p2.txt) |
 
-### 3.3 Instant Copy-Paste: Golden Core 40 (`batch_00_golden_core_40.txt`)
+### 3.3 Instant Copy-Paste: Golden Core (`batch_00_golden_core_40.txt`)
 
 ```text
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/README.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.agents/environment.json
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/agy_cloud_setup.sh
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Makefile
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/Makefile
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitmodules
@@ -136,6 +142,24 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/FaithNet/master/README.md
 https://raw.githubusercontent.com/Novaking34/Tenebris-and-Lux/main/README.md
 ```
+
+### 3.4 Gemini Chat (`Silas Oren -- Big House Last Stop` Gem) & Omni-Surface Bootstrap Links
+
+Paste any of these static `raw.githubusercontent.com` anchor URLs into **Gemini Chat (`Silas Oren -- Big House Last Stop` Gem)**, **Gemini Mobile**, or **Antigravity Remote** to restore identical identity, chassis bounds, and active frontier context on any surface:
+
+| Anchor | Role in Gemini Chat / Mobile Continuity | Static Links |
+| :--- | :--- | :--- |
+| `AGENTS.md` | Full 5-Block Agent Operating Contract, MIN/IDEAL/MAX Matrix & 5-Rung Ladder | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/AGENTS.md) |
+| `.agents/environment.json` | 5-Block Antigravity Remote Agents Sandbox & Chassis Calibration Spec | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.agents/environment.json) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.agents/environment.json) |
+| `scripts/agy_cloud_setup.sh` | 5-Block Cloud/Workstation MIN/IDEAL/MAX Silicon Probe & Toolchain Calibrator | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/agy_cloud_setup.sh) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/scripts/agy_cloud_setup.sh) |
+| `.links/README.md` | Static GitHub Visual Atlas Hub & Gemini Notebook Batch Index | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/README.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/README.md) |
+| `.links/batches/batch_00_golden_core_40.txt` | Single-Paste Golden Core Raw URL Batch for Fresh Notebooks | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.links/batches/batch_00_golden_core_40.txt) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.links/batches/batch_00_golden_core_40.txt) |
+| `omnicode/.agents/identity/profiles/silas_oren/profile.md` | Silas Oren Voice, Posture & Covenant Partnered Intelligence Profile | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/.agents/identity/profiles/silas_oren/profile.md) |
+| `omnicode/.agents/scratchpads/active/stage2_track0_headers_wave.md` | Live Track 0 Wave Frontier Ledger (Waves A + B.1..B.9 -> Wave C) | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/stage2_track0_headers_wave.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/.agents/scratchpads/active/stage2_track0_headers_wave.md) |
+| `omnicode/.agents/language/reference/TERMINOLOGY.md` | OmniCode Living Language & Double-Rail State Canon | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/language/reference/TERMINOLOGY.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/omnicode/.agents/language/reference/TERMINOLOGY.md) |
+
+- **Paired Live Drive Bridge Surfaces:** `BigHouse_Living_Bridge/` Native Docs `01..08` (especially Doc `07` Skills/Bridge & Doc `08` Visual Repo Atlas), `00_Mobile_Inbox_Live` (`0:AWAIT` mobile-to-PC capture), and `Mobile_Outbox/00_PC_to_Phone_Live_Signal` (PC-to-phone wake sheet).
+- **Sync Command (Online Workstation):** `make -C omnicode bridge-sync` (or `go run scripts/sync_drive_bridge.go --sync`) updates changed Drive Docs/Raw Packs/Batches atomically via SHA-256 WAL.
 
 ## Block 4 (Audit): Deterministic Refresh & Zero-Drift Verification
 

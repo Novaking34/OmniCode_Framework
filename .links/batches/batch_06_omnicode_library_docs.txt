@@ -11,6 +11,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/formatting/OPENING_BLOCK_STANDARD.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/styles_and_shapes.omni
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/plans/track_0/2026-12-15_track0_pre_readers_audit_and_tuning_forks_read_this.txt
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc

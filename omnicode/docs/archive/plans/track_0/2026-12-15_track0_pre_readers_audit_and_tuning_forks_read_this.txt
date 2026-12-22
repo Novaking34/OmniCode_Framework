@@ -1,0 +1,171 @@
+2. Six Pre-Existing Traps Caught in Staged Files
+Stage-0 bedrock.h (0x00) Firewall Breach in registry.toml: registry.toml (lines 773–777) lists landmarks.h depends_on = ["bedrock/prelude.h", "bedrock/sentinels/sentinels.h", "bedrock/scan/scan.h"]. Because bedrock.h (lines 99–100) unconditionally probes landmarks.h under OMNI_LANDMARKS_NEED_NONE 1 on every bare include, pulling sentinels.h or scan.h inside landmarks.h Block 2 O.2 would light up 0x03 at Stage 0 and break c_bedrock_orchestrator_test.c (OMNI_MASK_STAGE0 == 0U).
+Fix: Mirror capabilities.h—landmarks.h O.2 includes only prelude.h + sentinels/codes.h, and defines OMNICODE_TRACK0_BEDROCK_LANDMARKS_H strictly when ACTIVE_MASK == 0x0F.
+asm_safe = false Clash With headers.cmake: registry.toml currently marks all landmarks/*.h asm_safe = false, whereas headers.cmake (line 187) feeds every active public header into .S assembler probes (OMNI_BEDROCK_ASM_HEADERS).
+Fix: Build all 5 headers with ASM-safe O.3.1 OMNI_U_CONST(...) pins and set asm_safe = true.
+stage2_arena_bytes = 1,488,896 Page-Modulo Trap in landmarks.toml: 1,488,896 = 2,908 * 512 (exact 512B sector multiple), not a 4,096B page multiple (1,488,896 % 4096 == 2048), while LMK_STACK_ARENA has align_bytes = 4096. If addresses.h naively checked byte_len % align_bytes == 0, our own canonical arena size would fail!
+Fix: Enforce base_phys % align_bytes == 0 on base alignment, byte_len % 512 == 0 on sector payload length, and pin stage2_arena_page_ceil_bytes = 1,490,944 (364 * 4096) alongside omni_lmk_page_round_up() for MMU page mapping.
+Missing omni_landmarks_require_all Valve & CMake Translator: Every other sub-hub has omni_<hub>_require_all = 1 bridged in config_seam.cmake for track0_gen_config_probe.c Twin-Rail 0:CATCH verification; [landmarks_policy] currently omits it.
+Missing 9th Rank-0 Error Shard (data/abi/error_codes/landmarks.{toml,tablet}): error_codes.toml currently indexes 8 shards (40 rooms, 246 codes). Floor 4B needs its dedicated 9th shard (5 per-header rooms 3.1..3.5, T0.F4B.{TYPES,ADDRESSES,RECORDER,HANDOFF,LANDMARKS}, strict T4 weight bijection).
+Pre-Hydration Schema Gaps in landmarks.{toml,tablet}: Currently pins only 8B handle and 20B flight card—missing leaf *_cfg_t sizes, Floor 5 readers/landmarks.h hydration table PODs, FNV-1a32/64 seeds, ancient boot landmarks, and CSR slot pins.
+Wave 2.4B.1 (types.h + Foundation Twins): Create 0-byte landmarks/types.h placeholder (50 -> 51 total headers); upgrade landmarks.{toml,tablet} (0x0F, POD pins, 1490944B page ceiling, ancient landmarks, FNV-1a seeds, -1/-2/-4/-5 CSR pins) and bedrock_config.{toml,tablet} (omni_landmarks_require_all = 1 + per-leaf valves/clamps); create 9th error shard data/abi/error_codes/landmarks.{toml,tablet} (Room 3.1) + update include/{error_codes,registry}.toml (fixing landmarks.h Stage-0 depends_on); author landmarks/types.h block-by-block + c_landmarks_test.c + sync 7-Floor CMake, c_dual_reader_parity.c (21 schema pairs), bedrock.rs, playtest_abi.rs, and watchman.rs.
+Wave 2.4B.2 (addresses.h, 0x01 -> 0x03): data/config/error Room 3.2 -> block-by-block addresses.h -> c_landmarks_test.c (1,488,896B arena, W^X, wraparound, GOP-vs-arena overlap, E820/UEFI map) -> lookback on types.h -> CMake/ASM/tripwires.
+Wave 2.4B.3 (flight_recorder.h, 0x03 -> 0x07): Room 3.3 -> block-by-block flight_recorder.h (32B slot, 64B ctrl, FNV-1a32, freeze_on_halt, raw-sector warm-boot recovery, FIFO drain) -> c_landmarks_test.c -> lookback -> CMake/ASM/tripwires.
+Wave 2.4B.4 (handoff.h, 0x07 -> 0x0F): Room 3.4 -> block-by-block handoff.h (64B "OMNI05LM" @+24 live capabilities/probe.h integration, 320B BootInfo capsule, FNV-1a64, scrub_on_abort, atomic 4-CSR RegBank bind coexisting with Floor 4A's 5 CSRs) -> c_landmarks_test.c -> lookback -> CMake/ASM/tripwires.
+Wave 2.4B.5 (landmarks.h Sub-Hub Closure, 0x00..0x0F, Limb 0x80): Room 3.5 -> block-by-block landmarks.h -> c_landmarks_test.c 5-stage ladder & 16-mask sweep -> config_seam.cmake 8th Twin-Rail hub + playtest_abi.rs LandmarksHub + full multi-compiler & Track 0/7 verification sweep, updating stage2_track0_headers_wave.md.
+3. Five Real Missing Bare-Metal & Cross-Floor Links to Build Into the 5 Headers
+landmarks/types.h (0x01) — Fixed 64-Bit Phys/Virt Algebra, Orthogonal Mem Attrs & Hydration Table:
+Fixed uint64_t omnicode_phys_addr_t / omnicode_virt_addr_t (so 32-bit Stage-2/Multiboot loaders and 64-bit Long Mode kernels share identical #[repr(C)] layouts and PAE > 4 GiB safety).
+Canonical virtual address check (32-bit, 48-bit bit-47 sign-extension, 57-bit LA57/Sv57), physical width bound ([32..57] bits, Inspiron default 39), and 64-bit wraparound-safe range/overlap/containment math.
+Strict W^X (perm <= 0x05; 0x06/0x07 -> immediate -2:HALT / 0xF3) separated cleanly from cacheability attributes (WB_RAM, RO_ROM, UC_MMIO, WC_FRAMEBUFFER, PERSIST_WARM), plus the 104B 6-region Floor 5 hydration table (omnicode_lmk_region_spec_table_t), 8B handle, 8 boot-protocol IDs (BIOS_MBR, BIOS_STAGE2, MULTIBOOT1/2, UEFI_64, DEVICETREE_SBI, HOSTED_USER), and ancient landmark pins (0x7C00 MBR, 0x10000 Stage 2, 0x20000 Track 3 VX02 Scripture ROM, 0xB8000 VGA, 0x3F8 COM1, 0x100000 MB1, 0x200000 Arena).
+landmarks/addresses.h (0x02 -> 0x03) — Spans, Linker Bounds, Firmware/GOP Anchors & Overlap Engine:
+24B omnicode_landmark_span_t (0 padding across 32/64-bit), 80B linker section boundary verifier (_text, _rodata, _data, _bss, _stack), 96B firmware/console anchor block (ACPI RSDP, FDT/DTB, UEFI SystemTable, SMBIOS, VX02 ROM, PIO/MMIO UART, GOP/VGA framebuffer geometry), and bounded 32-entry E820/UEFI/FDT system memory map.
+Enforces pairwise non-overlap across active landmarks + GOP framebuffer (catching framebuffer-vs-arena/stack collisions with -2:HALT) and verifies RAM-backed spans sit inside usable RAM when a memory map is supplied.
+landmarks/flight_recorder.h (0x04 -> 0x07) — 32B Sealed Slots, 64B Ring Control & Warm-Reset Recovery:
+Exact 32B slot (16 per 512B sector): 20B verbatim Flight Card + 4B monotonic seq_u32 + 1B Tryte5 sentinel_u8 + 1B module_id_u8 + 2B error_code_u16 + 4B fnv1a32.
+64B cacheline omnicode_flight_ring_ctrl_t supporting both self-contained 32-slot (1,024B + 64B) instances and external persistent RAM sector spans (8..256 slots), freeze_on_halt latching (preserving the first fatal crash slot against cascade overwrites), chronological FIFO reader for Track 1 DiagnosticLogger drain, and headerless raw-slot warm-boot recovery (omni_flight_ring_recover_warm) that reconstructs write_head, next_seq, and frozen state purely by scanning FNV-1a32-verified 32B slots across warm resets.
+landmarks/handoff.h (0x08 -> 0x0F) — 64B "OMNI05LM" Baton, 320B BootInfo Capsule & Atomic 4-CSR RegBank Bind:
+Exact 64B "OMNI05LM" cacheline block honoring probe.h's hard-pinned @+24 8B capability_mask (hi16 == 0) and @+56 FNV-1a64 seal.
+Composite 320B (5 x 64B cachelines, < 512B single sector!) omnicode_boot_handoff_capsule_t (Baton 1: BootInfo for Track 1) bundling the 64B baton + all 6 verified 24B LMK_* spans (144B) + 96B firmware/GOP/UART/VX02 anchors + 16B capsule FNV-1a64 trailer, with volatile scrub_on_abort.
+The Missing Floor 3 CSR Link: Floor 4A probe.h bound 5 negative CSRs (@-7, @-8, @-11, @-12, @-13). handoff.h atomically binds the 4 Landmark Silicon CSRs into omnicode_regbank_t (@-1 that/ground = arena_base, @-2 theirs/domain = capsule/map base, @-4 itself/truth = packed Flight Recorder syndrome, @-5 me/shield = packed W^X & baton seal fence), so 9 boot-verified CSRs enter Track 1 cleanly side by side.
+landmarks/landmarks.h (0x00..0x0F, Limb 0x80) — Split-Guard Floor 4B Sub-Orchestrator:
+5/16 coherent linear DAG (0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F), Stage-0 NEED_NONE safe, single-tip TIP_MASK frontier audit pruning, omni_landmarks_require_all bridge, and Twin-Rail 0:CATCH hub parity.
+4. Recommended Wave 2.4B Execution Plan (7-Phase Flow per Leaf)
+Wave 2.4B.1 (types.h + Foundation Twins): Create 0-byte landmarks/types.h placeholder (50 -> 51 total headers); upgrade landmarks.{toml,tablet} (0x0F, POD pins, 1490944B page ceiling, ancient landmarks, FNV-1a seeds, -1/-2/-4/-5 CSR pins) and bedrock_config.{toml,tablet} (omni_landmarks_require_all = 1 + per-leaf valves/clamps); create 9th error shard data/abi/error_codes/landmarks.{toml,tablet} (Room 3.1) + update include/{error_codes,registry}.toml (fixing landmarks.h Stage-0 depends_on); author landmarks/types.h block-by-block + c_landmarks_test.c + sync 7-Floor CMake, c_dual_reader_parity.c (21 schema pairs), bedrock.rs, playtest_abi.rs, and watchman.rs.
+Wave 2.4B.2 (addresses.h, 0x01 -> 0x03): data/config/error Room 3.2 -> block-by-block addresses.h -> c_landmarks_test.c (1,488,896B arena, W^X, wraparound, GOP-vs-arena overlap, E820/UEFI map) -> lookback on types.h -> CMake/ASM/tripwires.
+Wave 2.4B.3 (flight_recorder.h, 0x03 -> 0x07): Room 3.3 -> block-by-block flight_recorder.h (32B slot, 64B ctrl, FNV-1a32, freeze_on_halt, raw-sector warm-boot recovery, FIFO drain) -> c_landmarks_test.c -> lookback -> CMake/ASM/tripwires.
+Wave 2.4B.4 (handoff.h, 0x07 -> 0x0F): Room 3.4 -> block-by-block handoff.h (64B "OMNI05LM" @+24 live capabilities/probe.h integration, 320B BootInfo capsule, FNV-1a64, scrub_on_abort, atomic 4-CSR RegBank bind coexisting with Floor 4A's 5 CSRs) -> c_landmarks_test.c -> lookback -> CMake/ASM/tripwires.
+Wave 2.4B.5 (landmarks.h Sub-Hub Closure, 0x00..0x0F, Limb 0x80): Room 3.5 -> block-by-block landmarks.h -> c_landmarks_test.c 5-stage ladder & 16-mask sweep -> config_seam.cmake 8th Twin-Rail hub + playtest_abi.rs LandmarksHub + full multi-compiler & Track 0/7 verification sweep, updating stage2_track0_headers_wave.md.
+You Can Playtest Level Geometry Right Now—If and Only If You Respect the Dual-Playability Boundary: You noted we cannot yet playtest full bare-metal OS mechanics while defining the level. That is true for full ring-0 hardware boot—unless our level-definition layer (include/bedrock/) preserves one deliberate engine bias: the Passive Descriptor / Zero-Raw-Dereference Bias.
+Every header in Track 0 Layer 1 include/bedrock/ must execute identically in two worlds at once:
+Bare-metal ring-0 / .S assembly / UEFI / BIOS physical memory, and
+Hosted user-space ctest (GCC + Clang + Release) and make playtest in 0.4s!
+The moment a bedrock/landmarks/ header chases live physical pointers across unmapped pages (like walking RSDP -> XSDT -> MADT/SRAT at physical 0x000E0000 or walking variable-depth DTB pointer trees) or executes hardware I/O (outb 0x3F8, APIC SIPI, ARM PSCI), it crashes with SIGSEGV / #GP in hosted user space and can no longer be playtested in ctest!
+In Game-Dev Terms (Map File vs. Hardware Driver): Think of Cornerstone: a Level Map & Collision Schema (bedrock/landmarks/) defines every room, wall, spawn coordinate, item slot, and save-ring layout so you can run headless collision playtests on it 1,000 times a second without opening a GPU window. The Cartridge Streamer & Hardware Driver (Track 0's higher boot/ and hal/ layers, plus Track 1) is what actually pokes MMIO registers, walks multi-page firmware blobs in physical RAM, and wakes secondary CPU cores, feeding extracted descriptors into bedrock/landmarks/ for validation.
+Why 6 Headers (0x1F) Hits Every Load-Bearing Map Mechanic Without Crossing Into Driver Territory:
+types.h (0x01): 64-bit phys/virt + HHDM / higher-half offset translation, canonical virtual checks (32/48/57b), overflow-safe range math, W^X <= 0x05, orthogonal cacheability (WB/RO/UC/WC/PERSIST), 6 LMK_* region specs (104B Floor 5 hydration table), 8B handle, protocol/memmap/reset enums.
+addresses.h (0x02 -> 0x03): 24B LMK_* spans, linker sections (_text, _rodata, _data, _bss, _init_reclaim, _stack), HHDM window check, bounded 32-entry E820/UEFI/DTB physical RAM map, pairwise RAM/landmark non-overlap & usable-RAM containment.
+firmware.h (0x04 -> 0x07): Value-passed root header validators (ACPI RSDP, FDT 0xD00DFEED, SMBIOS, UEFI SystemTable), bounded 8-slot boot-module catalog (VX02 ROM + tablets/ramdisks), UART + GOP/VGA descriptors, early SMP summary (bsp_id, cpu_count, ap_mailbox_phys), and reset_cause—all overlap-checked against addresses.h with zero raw physical pointer dereferencing!
+flight_recorder.h (0x08 -> 0x0F): 32B sealed slots (16/sector), 64B "OMFR" ring ctrl, freeze_on_halt, reset_cause-aware recover_warm raw-sector reconstruction (pstore/CBMEM model), FIFO chronological drain.
+handoff.h (0x10 -> 0x1F): 64B "OMNI05LM" cacheline baton (@+24 capabilities/probe.h 48b mask + FNV-1a64), composite BootHandoffCapsule (Baton 1: BootInfo), scrub_on_abort, and atomic 4-CSR supervisor RegBank binder (@-1 ground, @-2 domain, @-4 truth, @-5 shield).
+landmarks.h (0x00..0x1F, Limb 0x80): Split-guard re-entrant Floor 4B sub-hub (6/32 coherent linear states, Stage-0 NEED_NONE safe, single-tip TIP_MASK 0x00..0x10 pruning).
+Once you keep that hygiene rule inside the files while dropping any artificial cap on the number of files, bare-metal OS research settles cleanly onto a finite, complete 8-header (7-leaf 0x7F + landmarks.h hub, fitting inside one uint8_t mask just like prelude.h and readers.h) Floor 4B bedrock:
+
+Bit	Header	Distinct Load-Bearing Bedrock Responsibility (Zero Overlap, Zero Driver Leakage)
+0x01	landmarks/types.h	Fixed 64-bit phys_addr_t / virt_addr_t, canonical virtual checks (32/48/57b), HHDM phys<->virt offset math, overflow-safe range math, strict W^X <= 0x05, orthogonal cacheability (WB/RO/UC/WC/PERSIST), 8B handle, 6 LMK_* region specs + 104B Floor 5 hydration table, shared protocol/enum constants.
+0x02	landmarks/addresses.h	24B LMK_* spans (1,488,896B arena + 1,490,944B page ceiling), 80B linker image section bounds (_text, _rodata, _data, _bss, _init_reclaim, _stack), higher-half relocation window, bounded 32-entry E820/UEFI/DTB Physical RAM Map, pairwise RAM/span non-overlap & usable-RAM containment.
+0x04	landmarks/firmware.h	Value-passed Platform Firmware & Early Device Anchors: ACPI RSDP ("RSD PTR " + checksum), FDT/DTB (0xD00DFEED + totalsize), SMBIOS ("_SM_"/"_SM3_"), UEFI SystemTable ("IBI SYST"), early UART + GOP/VGA Framebuffer (WC, pitch overflow), and early IRQ-controller / PCIe ECAM MMIO aperture descriptors—cross-checked against addresses.h.
+0x08	landmarks/topology.h	Passive Multi-Core SMP, NUMA Proximity & Hardware Reset-Cause Landmarks: BSP hardware ID (APIC/MPIDR/hartid), core count, parked AP spin-table/trampoline physical landmark (protecting 0x7000 / UEFI AP mailboxes from overwrite!), bounded NUMA node descriptors (dist[i][i] == 10), interrupt routing mode (APIC/X2APIC/GIC/PLIC), and reset_cause (COLD, WARM_SW, WATCHDOG, PANIC_WARM, MCE) + dram_preserved_ok.
+0x10	landmarks/modules.h	Boot Modules, VX02 Scripture ROM & Pre-Seed Vault Catalog (bare-metal bridge into Floor 5 readers/!): Bounded 8..16-slot omnicode_boot_module_t table (SCRIPTURE_VX02 "VX02" 0x32305856, TABLET_VAULT, CONFIG_BLOB, OMNI_TAPE_SEED, INITRD, CARTRIDGE_ROM), strict PERM_R (0x01) W^X enforcement, FNV-1a64 payload verification, bounded boot cmdline slice, non-overlap against writable arenas/GOP, and zero-copy span lookup for Floor 5 readers.
+0x20	landmarks/flight_recorder.h	Persistent Crash & Telemetry Ring (pstore/ramoops + Coreboot CBMEM grade): 32B sealed slots (20B Flight Card + seq_u32 + Tryte5 sentinel_u8 + module_id_u8 + error_code_u16 + fnv1a32, 16/sector), 64B "OMFR" control header, freeze_on_halt root-cause latch, topology.h reset_cause-driven recover_warm raw-sector DRAM reconstruction, and chronological FIFO drain.
+0x40	landmarks/handoff.h	64B "OMNI05LM" Baton, Complete BootInfo Capsule & Atomic 4-CSR RegBank Binder: Exact 64B "OMNI05LM" cacheline block (@+24 capabilities/probe.h 48b mask + @+56 FNV-1a64), composite BootHandoffCapsule (Baton 1: BootInfo sealing addresses + firmware + topology + modules + flight_recorder for Track 1), scrub_on_abort, and atomic supervisor Floor 3 RegBank bind (@-1 ground, @-2 domain, @-4 truth, @-5 shield).
+0x7F	landmarks/landmarks.h	Floor 4B Split-Guard Re-Entrant Sub-Orchestrator (Limb 0x80): 8/128 coherent linear DAG states (0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F -> 0x1F -> 0x3F -> 0x7F), Stage-0 NEED_NONE safe, single-tip TIP_MASK (0x00..0x40) pruning, omni_landmarks_require_all bridge.
+
+Look at the causal flow of those 7 leaves (0x01 -> 0x40):
+
+types.h defines the coordinates and W^X laws.
+addresses.h maps safe RAM and linker sections.
+firmware.h locates platform tables, consoles, GOP framebuffer, and MMIO apertures inside that address space.
+topology.h maps the cores (SMP/NUMA) and reads reset_cause (cold vs. warm DRAM preserved).
+modules.h catalogs the read-only boot payloads (VX02 ROM + .tablet vaults for Floor 5 readers/).
+flight_recorder.h uses addresses.h + topology.h's reset_cause to initialize or warm-recover the crash ring.
+handoff.h seals all six lower leaves + Floor 4A capabilities into "OMNI05LM" / BootInfo and binds @-1/-2/-4/-5 in RegBank!
+
+Every single arrow is causal, zero files are padded to hit a number, all 6 Locked Pre-Wave Catches apply cleanly across the 8 headers (50 -> 54 total Track 0 headers: 49 active once Floor 4B closes + 5 Floor 5 Pass-2 reader stubs, updating landmarks.toml and stage2_track0_headers_wave.md), and nothing is left behind to force a bedrock tear-up after readers/.
+1. Floors 0..4A (prelude/ → capabilities/) Under Domain-Completeness Eyes
+
+Instead of asking "does it pass tests today?", asking "what will force a bedrock rewrite once bootloaders, ISRs, readers/, and our filesystem hit these headers?" surfaced concrete missing primitives and four consolidation cuts:
+
+Floor 0 — prelude/ (9 headers, 0xFF, keep count — tighten & complete leaves):
+
+attrs.h: Missing OMNI_PACKED (BEGIN/END), OMNI_SECTION(name), OMNI_WEAK, OMNI_USED, OMNI_UNREACHABLE, OMNI_OFFSETOF, OMNI_CONTAINER_OF, OMNI_ARRAY_LEN, and OMNI_ABI_MS / OMNI_EFIAPI (__attribute__((ms_abi)) on x86_64 SysV GCC/Clang). Right now OMNI_ABI_CALL is an empty stub, which would silently corrupt registers the moment C calls UEFI Boot Services.
+Floor 0 vs. Floor 1 Endian Hoist (bits.h ↔ target.h): prelude/bits.h currently branches on OMNI_ENDIAN_LITTLE, which isn't defined until Floor 1 chassis/target.h. Hoisting compiler endian detection into Floor 0 removes an upward leak.
+bits.h & bytes.h:
+Add unaligned wire/sector endian load/store (omni_load/store_{le,be}{16,32,64}_unaligned).
+Add general size_t freestanding omni_memcpy_bytes / omni_memmove_bytes (copy_span_fixed currently caps at 255 B and freeze_span_once at 4096 B, while a VX02 ROM payload is 62,234 B and boot modules are multi-megabyte).
+Add checked/saturating u64/size_t overflow math (add/sub/mul_checked, div_ceil) and uint64_t physical-address alignment helpers (bits.h currently aligns size_t only, which truncates 64-bit E820/PAE addresses on 32-bit boot stages).
+order.h: Add freestanding __atomic_* acquire/release load, store, RMW, and CAS wrappers (u32/u64—needed by lock-free FlightRecorder and SPSC rings) and add RISC-V Zihintpause pause to omni_cpu_relax() to close drift with asm_codes.toml.
+
+Floor 1 — chassis/ (5 headers, 0x0F, keep count — consolidate constants):
+
+cells.h: Consolidate the universal 512 B logical survival sector → 4096 B (8-sector) page → 16K/64K ARM64 granules → 2 MiB / 1 GiB hugepage ladder here. Right now 512 B is missing from cells.h and privately re-declared in registers/types.h and capabilities/bus.h.
+target.h: Add a 16-bit x86 real-mode survival ID (matching [BITS 16] in our floppy boot bridge), canonical va_bits / pa_bits architectural defaults (32 / 39 / 48 / 57), and explicit calling-convention IDs (SYSV, MS_EFIAPI, AAPCS64, RISCV_LP64), while aligning target.h's 3-bit OMNI_ISA_CAP_* summary with capabilities/types.h.
+
+Floor 2A — sentinels/ (4 → 5 headers, or upgraded leaves):
+
+0xF7 ESCAPE_DOMAIN Frame Contract (codes.h / dispatch.h): Today 0xF7 is only a 1-byte 0:AWAIT classifier. Giving it a deterministic bounded frame contract ([0xF7, sub_tag, len_or_payload] for literal 0xF3..0xFF bytes, VX02 markers, ALGO-02 seals, and FNP/1 packets) lets any Tryte5 stream resynchronize without guessing.
+64-bit TrapSyndrome Codec (syndrome.h): Packs [sentinel_u8 | t4_flags_u8 | atomic_error_code_u16 | aux_site_u32] for CSR @-4 itself (truth)—finally bridging all 246+ error codes in data/abi/error_codes/*.toml directly into C silicon values.
+
+Floor 2B — scan/ (5 → 6 headers, adding scan/path.h):
+
+parse.h: Close the width asymmetries (omni_parse_hex_u32_slice, omni_parse_i32_slice, omni_parse_i64_slice) needed by Word27 and 32-bit landmark fields.
+vault.h & identity.h: Add zero-heap TOML [[array_of_tables]] detection, inline [a, b] array iteration, """\ multiline unquoting, and comment-prefixed (// ||, # ||, #!omni) 5-Block @key & OMNI-SEAL-V2 vault scanning.
+New Leaf scan/path.h: Zero-heap semantic path, URI, and coordinate scanner (<TRACK N> : {Role}, ![.agents], rom://, faithnet://, / segment cursor, ../NUL/non-ASCII traversal firewall, @ register/site tokens, and [C89.111[00-0-]] Cube coordinates). Both Floor 5 readers/ and our filesystem need this exact lexer.
+
+Floor 2C — trit/ (4 → 5 headers, adding trit/cube.h):
+
+codec.h & arith.h: Add the lossless 6-trit binary-byte bridge (1 raw byte 0..255 ↔ 6 balanced trits, closing parity with FaithNet's Go engine), canonical '-'/'0'/'+' ASCII glyph encode/decode (consolidating registers/types.h's private 3-char parser), full DualRail32 i64 packing, trit shifts, and DR16/Word27 multiplication.
+New Leaf trit/cube.h: Shared 243-stride Hypercube & VX02 coordinate math (ordinal ↔ high/low Tryte5 pair ↔ anchor 0..8 ↔ 3×3×3 Tribble3 (x,y,z)), eliminating repeated math across Track 0 UEFI, Track 3 Scripture indexes, and Track 7 ALGO-02.
+
+Floor 3 registers/ & Floor 4A capabilities/ + Cross-Floor Deduplication:
+
+registers/: Add canonical #[repr(C)] omnicode_trap_frame_t (registers/frame.h) backing CSR @-9 any (irq), machine-queryable caller/callee-saved masks (+1..+13), and a 512 B compile-time zero-page sector check (256B AlignedRegBank + 64B Handoff + 64B HalBus + 128B BodyCapabilities == 512B).
+capabilities/: hal_caps_mask16 in bus.h is 100% full (16/16 bits). Activate a clean ext_ready_mask64 extension plane (DMA, IOMMU, RTC_WALLCLOCK, HV_GUEST, PCIE_ECAM, VIRTIO, TPM_RNG, NVME_WEAR) and bind CSR @-10 some (dma) in probe.h.
+Cross-Floor Consolidation: Delete four private slice-equality / whitespace-trim helpers duplicated across sentinels/dispatch.h, sentinels/table.h, scan/parse.h, and registers/types.h, routing all of them through prelude/bytes.h.
+2. New Top-Level include/bedrock/ Folders Warranted Before readers/ (Plus bedrock.h Scaling)
+
+First, an important structural catch inside bedrock.h: its top-level limb mask is currently 8/8 bits full (0xFF) only because two individual Pass-1 reader files (SENTINEL_READER = 0x10, REG_READER = 0x20) leaked into the domain bitmask instead of sitting under readers/.
+
+Consolidation: Collapse all Floor 5 readers under one OMNI_BEDROCK_BIT_READERS domain bit (keeping legacy NEED_SENTINEL_READER / NEED_REG_READER macros as forwarders into readers.h) and widen OMNI_BEDROCK_MASK from uint8_t (0xFF) to uint16_t (0xFFFF, 16 domain limbs)—which pairs 1:1 with DualRail16 so an entire bedrock configuration's per-limb T4 health fits in a single 32-bit DualRail16 register!
+
+Second, auditing <TRACK 0>/data/abi/ and cross-track freestanding needs shows four strictly passive, zero-heap top-level include/bedrock/ folders that belong in the base before we write readers/:
+
+include/bedrock/integrity/ (fnv.h, crc.h, seal.h, integrity.h) — Must-Have Before landmarks/ & readers/:
+Freestanding FNV-1a32, FNV-1a64, IEEE CRC32 / CRC32C (required by UEFI System Table headers, GPT partitions, 0xFB PARITY_FAULT, and filesystem blocks), plus passive 32 B SHA-256 and 88 B OMNI-SEAL-V2 seal-token structs.
+Immediately shared by landmarks/ (64 B OMNI05LM handoff checksums & 32 B flight-recorder hashes), readers/, FaithNet 512 B frames, Cornerstone deterministic replay, and our filesystem.
+include/bedrock/time/ (ticks.h, calendar.h, pacer.h, time.h) — Float-Free Silicon & Filesystem Time:
+Pure uint64_t integer rational ticks ↔ ns conversion (mul_div_u64 with zero double/SSE—so it is 100% legal inside UEFI, kernel trap handlers, and no_std, unlike Cornerstone's double-based pacer), CSR @-6 yourself (clock) delta helpers, integer fixed-step accumulator math, and compact UTC/RTC timestamp structs for FlightRecorder and filesystem inodes.
+include/bedrock/isa/ (opcodes.h, syndrome.h, frame.h, isa.h) — Curing the Two Orphaned data/abi/ Schemas:
+Right now asm_codes.toml (29 opcodes across 5 families) and data/abi/error_codes/*.toml (246+ error codes) have no C header home in include/bedrock/. Giving bedrock/isa/ a small, passive ABI limb binds asm_codes, @-4 TrapSyndrome, and @-9 TrapFrame cleanly so readers/isa.h and readers/error_codes.h have first-class C targets.
+include/bedrock/fs/ (types.h, sector.h, ofd.h, zone.h, fs.h) — Passive Filesystem Wire & Vault Geometry:
+Clean Track 0 vs. Track 3 Boundary: Stateful VFS mount tables, open file-descriptor tables, caching B-Trees, and .scroll writers remain in Track 3 (<TRACK 3> : {Storage, VFS & Grounded Memory}), while passive, zero-heap on-disk / in-ROM record layouts (512 B superblock/sector headers, root.ofd binary descriptor PODs, .omni-order entries, T4 zone/health tags, and xattr key constants) live in bedrock/fs/ so Track 0 bootloaders (rom://, VX02), Floor 5 readers/, Track 3 vfs/, Linux FUSE mounts, and Track 7 omnicheck all share one single source of truth.
+3. The Habitable OmniCode / MillenniumOS Filesystem (Project Drive Lineage + Repo Structure + Modern OS Bridges)
+
+Diving strictly read-only into /run/media/professorseanex/Project revealed how much of this vision you already seeded—and how naturally it locks together with what we built in OmniCode:
+
+A. What Was Waiting on the Project Drive (and Already Echoing in Track 3)
+Bereshit FS FUSE Prototype (bereshit.h, zone.h, xattr.h, validate.h):
+Enforced creation zones at the filesystem boundary (void = -1 permissive scratch/intake → word = 0 active definitions/work → tov = +1 structured/sealed completion requiring root.omni directory identity).
+Turned file metadata into live queryable extended attributes (user.bereshit.{zone,health,structured,key,block.type,pragma}—described in your notes as Urim & Thummim / signet-ring engravings, where metadata isn't buried inside dead bytes, it shines at the boundary).
+Declarative Causal Directory Ordering (DESIGN-directory-ordering.md):
+Solved alphabetical distortion (where ls sorts tov, void, word instead of causal void → word → tov, or scrambles floor boot order) via a declarative .omni-order manifest.
+FilesystemProvider Ternary Action Algebra & Ontological Extensions (contract.toml, types.toml) + MillenniumOS VFS (vfs.h):
+Every filesystem mutation decomposes into T4 atomic checks ("one strait pass path, many fail paths"), rolling up into directory .health; file descriptors and seeks operate on ternary bounds (243 = 3^5 FDs, 27 = 3^3 mounts).
+Already Live in Clean-Room Track 3: Inside <TRACK 3>/bedrock/scripture/, root.omni, root.ofd (OmniCode Folder Descriptor), and .health are already sitting on disk alongside our semantic container folders (<TRACK 0> : {Silicon, Boot & Hardware Probes}), our shielded BIOS (![.agents] / .agents), and our 13 ontological extensions in track.toml (.tablet, .frame, .slate, .omni, .tape, .vessel, .treasury, .living, .scroll, .witness, .ofd, .health).
+B. Bridging Heritage + Existing OS Filesystems Into OmniFS (Operator-Friendly and CPI-SI Habitable)
+
+Most operating systems treat a filesystem as a mute warehouse of byte blobs, which forces humans to guess folder intent and forces AI agents to bolt on vector databases or scrape text blindly (creating the classic LLM "recall gap" and prompt-injection holes). By bridging Bereshit/OmniCode with four proven OS filesystem mechanisms, we get a filesystem that runs today over Linux FUSE / 9P and natively on MillenniumOS bare metal:
+
+Architectural Pillar	Existing OS Precedent Bridged	How OmniFS Synthesizes It for Operators & CPI-SI
+1. Dual-Projection Namespace (Human clarity + POSIX tool safety)	Plan 9 (9P) union/per-process views + our target/.aliases/ bridge	Operators & CPI-SI see expressive semantic containers (<TRACK 0> : {Silicon, Boot & Hardware Probes}, causal .omni-order sorting, root.ofd room titles). Legacy POSIX tools (make, cmake, cargo, ld) simultaneously see a deterministic, space/colon-free canonical alias view (/omni/by-id/track0/...)—zero escaping hacks!
+2. Self-Describing Rooms & Indexed Vault Signets	BeOS BFS (indexed kernel xattr B-Trees) + Bereshit xattr.h & root.ofd	Every folder is a room with root.omni → root.ofd, .omni-order, and .health. Every file's Block 1 144 B Vault (@id, @layer, @archetype, @wx_safe, @seams, @scripture_seal) is projected automatically as live indexed attributes (user.omni.*). A CPI-SI model navigates the codebase like a memory palace in O(1) metadata reads before spending tokens opening Block 3 bodies!
+3. Four-Zone T4 Write Airlock	Bereshit zone.h (-1/0/+1) upgraded to full T4 + Fuchsia Fxfs capability handles	NULL Quarantine (![...] / _INCOMING/): Parked or untrusted external/mobile drops; strictly W^X passive, cannot be #included upward.
+-1 void (scratchpads/): Free, low-friction exploration & disposable micro-spikes.
+0 word (Active Work): Enforces 5-Block / @id path coherence.
++1 tov (Sealed Bedrock / rom://): Promotion requires valid root.ofd, green OMNI-SEAL-V2, and W^X passivity! Coupled with CSR @-8 whose (rights) 48-bit capability mounts, subagents only ever see the exact room and zone rights granted to them.
+4. 512 B Sector + Merkle CoW O(1) Rollback	ZFS (parent-pointer Merkle checksums & CoW snapshots) + AgentFS transactional WAL	Grounded on the 512 B universal sector (8 × 512 B = 4096 B page) and bedrock/integrity/ (FNV-1a64 + CRC32C + ALGO-02). Every Decision Duel branch, wave refactor, or subagent run takes an O(1) Copy-on-Write snapshot: +1:PROCEED (yes) commits the tree; -1:ROLLBACK (no) rewinds disk state cleanly in O(1) without collateral damage!
+4. Recommended Pre-readers/ Wave Order
+
+Doing this consolidation + expansion now means we never have to rip up landmarks/ or readers/ later:
+
+Wave A — Floors 0..4A Consolidation & Missing-Primitive Upgrade:
+Hoist Floor 0 endianness; upgrade prelude/ (attrs.h packing/sections/OMNI_EFIAPI, bits.h/bytes.h unaligned endian + >4KB copy + u64 checked math/align, order.h atomics + RISC-V pause); unify 512 B sector hierarchy in chassis/cells.h + 16-bit real-mode ID in target.h; add 0xF7 escape framing in sentinels/; add scan/path.h + parse.h/vault.h upgrades; add trit/cube.h + 6-trit byte bridge; expand capabilities/bus.h ext_ready_mask64 + @-10 dma bind; deduplicate the 4 repeated slice helpers.
+Wave B — New Passive Top-Level include/bedrock/ Limbs (integrity/, time/, isa/, fs/):
+Author data/abi/ + config/include/ + 5-Block Option-A headers + 4-Tier verification for the new passive limbs so hash/CRC/seal (integrity/), float-free ticks/calendar (time/), opcode/syndrome/trap ABI (isa/), and passive OmniFS wire/OFD/zone contracts (fs/) are live bedrock citizens.
+Wave C — Floor 4B landmarks/ (8 headers, 0x7F):
+Build types.h → addresses.h → firmware.h → topology.h → modules.h → flight_recorder.h → handoff.h → landmarks.h, immediately dogfooding bedrock/integrity/ (CRC32 + FNV-1a64), bedrock/time/ (monotonic flight timestamps), and bedrock/fs/ (rom:// / VX02 module descriptors).
+Wave D — Floor 5 readers/ + Floor 6 bedrock.h (uint16_t 0xFFFF) + BIOS Registration:
+Build the full dual-format (TOML + .tablet + .ofd) readers/ suite across every data/abi/ domain, widen bedrock.h to uint16_t (0xFFFF, single consolidated OMNI_BEDROCK_BIT_READERS limb), and register Game 006: Decision Duel + the Layer-4 Prompt ISA (yes / ok / no / void) in .agents/ and the Google Bridge.
+Tuning Forks Before We Cut Metal
+Top-Level isa/ Limb vs. Folding Into sentinels/ + registers/: I recommend making include/bedrock/isa/ (opcodes.h, syndrome.h, frame.h, isa.h) its own explicit top-level limb alongside integrity/, time/, and fs/ so asm_codes.toml and error_codes (@-4 / @-9) have a clean 1:1 folder home rather than squeezing opcodes into registers/. Does that 4-folder expansion (integrity/, time/, isa/, fs/) sit right with you? (Yes this sits right with me, and its the best path forward for making a true bedrock)
+Naming the Passive Filesystem Limb (bedrock/fs/ vs. bedrock/vaultfs/): Do you prefer include/bedrock/fs/ (short, clean, pairing directly with Track 3 vfs/) or include/bedrock/vaultfs/ (or omnifs/) for the passive on-disk/OFD/zone bedrock contracts, and are you ready to roll into Wave A once those two names are locked? (Lets go with the vaultfs since that aligns more with the idea and growth we are going for, and it will prevent everything from being omni, unless its better for the folder name to be fs/ and then have a specific folder for vault/ similar to how we have a folder for trit/)

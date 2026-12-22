@@ -1,4 +1,7 @@
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.adocweave.toml
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.agents/environment.json
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.devcontainer/devcontainer.json
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.github/workflows/bridge-links-check.yml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitignore
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitmodules
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.vscode/c_cpp_properties.json
@@ -6,6 +9,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.vscode/e
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.vscode/launch.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.vscode/settings.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.vscode/tasks.json
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Cargo.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Makefile
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/README.md
@@ -765,6 +769,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/formatting/OPENING_BLOCK_STANDARD.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/language/styles_and_shapes.omni
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/plans/track_0/2026-12-15_track0_pre_readers_audit_and_tuning_forks_read_this.txt
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/docs/archive/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc

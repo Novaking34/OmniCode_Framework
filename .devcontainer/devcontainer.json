@@ -1,19 +1,24 @@
 {
-  "name": "Big House Sovereign Cloud Sandbox (CPI-SI + 4-Language Floor)",
+  "name": "Big House Sovereign Cloud Sandbox (CPI-SI + 4-Language Floor, TIER_IDEAL)",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
   "features": {
     "ghcr.io/devcontainers/features/go:1": {
-      "version": "latest"
+      "version": "1.26"
     },
     "ghcr.io/devcontainers/features/rust:1": {
-      "version": "latest"
+      "version": "stable"
     },
     "ghcr.io/devcontainers/features/github-cli:1": {
       "version": "latest"
     }
   },
-  "onCreateCommand": "bash scripts/agy_cloud_setup.sh",
-  "postStartCommand": "if [ -x omnicode/.agents/tools/cpi-si/runners/run.sh ]; then bash omnicode/.agents/tools/cpi-si/runners/run.sh boot || true; fi",
+  "onCreateCommand": "bash scripts/agy_cloud_setup.sh --calibrate",
+  "postStartCommand": "bash scripts/agy_cloud_setup.sh --status",
   "customizations": {
     "vscode": {
       "extensions": [
