@@ -55,6 +55,7 @@
 // Sub-Assembly 2.1: Standard Imports & Structural Geometry Rulers
 // -----------------------------------------------------------------------------
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use crate::rules::RuleSet;
@@ -135,6 +136,121 @@ pub const ZONE_WEIGHT_GUTTER_CUT: i64 = -15;
 
 /// Asymmetric zone score weight for framed lines overflowing `vault_cols` (`-25`).
 pub const ZONE_WEIGHT_OVERFLOW: i64 = -25;
+
+/// Requested audit granularity passed from CLI or callers (`auto`, `whole`, or `block`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ScopeMode {
+    /// Automatically uses [`AuditScope::BlockUnit`] only for single-block template schemas;
+    /// every normal production file defaults to strict [`AuditScope::WholeFile`].
+    #[default]
+    Auto,
+    /// Strictly requires all 5 blocks (`BLOCK 1:`..`BLOCK 5:`) in monotonic order.
+    Whole,
+    /// Evaluates only the present block(s) (`1..=5`) for block-by-block WIP or prefabs.
+    Block,
+}
+
+impl ScopeMode {
+    /// Parses a CLI `--scope` selector token (`auto`, `whole`, or `block`).
+    ///
+    /// # Errors
+    /// Returns a concise diagnostic string when `token` is unrecognized.
+    pub fn parse(token: &str) -> Result<Self, String> {
+        match token.trim().to_ascii_lowercase().as_str() {
+            "auto" => Ok(Self::Auto),
+            "whole" => Ok(Self::Whole),
+            "block" => Ok(Self::Block),
+            other => Err(format!(
+                "invalid --scope '{other}' (expected auto, whole, or block)"
+            )),
+        }
+    }
+
+    /// Returns the canonical ASCII CLI token (`"auto"`, `"whole"`, or `"block"`).
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Whole => "whole",
+            Self::Block => "block",
+        }
+    }
+}
+
+/// Resolved dual-granularity audit scope governing whole-file vs block-unit grading.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AuditScope {
+    /// Full 5-block sovereign artifact (`BLOCK 1:`..`BLOCK 5:` mandatory).
+    WholeFile,
+    /// Individual block template or WIP slice (`present_mask` bit `i` = Block `i+1`).
+    BlockUnit {
+        /// Bitmask of present `BLOCK 1..5` banners (`bit 0` = Block 1 .. `bit 4` = Block 5).
+        present_mask: u8,
+        /// `true` when buffer is a living template schema (`schema_tier=template_schema` or
+        /// located under `validator/templates/`).
+        is_template_schema: bool,
+    },
+}
+
+impl AuditScope {
+    /// Returns `true` when 1-based block `block_num` (`1..=5`) is active in this scope.
+    pub const fn has_block(self, block_num: usize) -> bool {
+        if block_num < 1 || block_num > 5 {
+            return false;
+        }
+        match self {
+            Self::WholeFile => true,
+            Self::BlockUnit { present_mask, .. } => (present_mask & (1u8 << (block_num - 1))) != 0,
+        }
+    }
+
+    /// Returns `true` when evaluating a single block or partial block slice.
+    pub const fn is_block_unit(self) -> bool {
+        matches!(self, Self::BlockUnit { .. })
+    }
+
+    /// Returns `true` when evaluating a living template schema blueprint.
+    pub const fn is_template_schema(self) -> bool {
+        matches!(
+            self,
+            Self::BlockUnit {
+                is_template_schema: true,
+                ..
+            }
+        )
+    }
+
+    /// Returns the active 5-bit block mask (`0x1F` for `WholeFile`).
+    pub const fn present_mask(self) -> u8 {
+        match self {
+            Self::WholeFile => 0x1F,
+            Self::BlockUnit { present_mask, .. } => present_mask,
+        }
+    }
+}
+
+/// Parsed 3-level Subsection coordinate (`---[ <B>.<S>.<U>: <Title> ]---`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SubsectionCoord {
+    /// Enclosing block letter (`M`, `O`, `B`, `A`, or `C`).
+    pub block: char,
+    /// Enclosing section number (`Y` in `X.Y.Z`).
+    pub section: usize,
+    /// Monotonic subsection index within the section (`Z` in `X.Y.Z`, `>= 1`).
+    pub subsection: usize,
+}
+
+/// Parsed 4-level Semantic Group coordinate (`- - [ Group <B>.<S>.<U>.<g>: <Title> ] - -`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct GroupCoord {
+    /// Enclosing block letter (`M`, `O`, `B`, `A`, or `C`).
+    pub block: char,
+    /// Enclosing section number (`Y` in `X.Y.Z.<g>`).
+    pub section: usize,
+    /// Enclosing subsection number (`Z` in `X.Y.Z.<g>`).
+    pub subsection: usize,
+    /// Monotonic lowercase semantic group letter (`a..=z`).
+    pub group: char,
+}
 
 /// Sequential 5-Block envelope markers required across clean-room artifacts.
 pub const REQUIRED_BLOCKS: [&str; 5] = ["BLOCK 1:", "BLOCK 2:", "BLOCK 3:", "BLOCK 4:", "BLOCK 5:"];
@@ -964,19 +1080,76 @@ fn has_sovereign_vault_hull(text: &str, max_cols: usize, vault_cols: usize) -> b
 }
 
 /// Strips unquoted trailing `# ...` comments cleanly across TOML, CMake, and Slate.
+///
+/// Tracks both double-quoted basic strings (`"..."` with `\` escapes) and
+/// single-quoted TOML literal strings (`'...'`, where backslashes stay literal)
+/// so `#` inside quoted literals never truncates active data while Option A
+/// `# | ||` right-hand rails strip cleanly.
 pub fn strip_unquoted_hash(line: &str) -> &str {
     let bytes = line.as_bytes();
-    let mut in_quote = false;
+    let mut in_double = false;
+    let mut in_single = false;
+    let mut escaped = false;
     let mut i = 0usize;
     while i < bytes.len() {
-        if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
-            in_quote = !in_quote;
-        } else if bytes[i] == b'#' && !in_quote {
+        let b = bytes[i];
+        if in_double {
+            if escaped {
+                escaped = false;
+            } else if b == b'\\' {
+                escaped = true;
+            } else if b == b'"' {
+                in_double = false;
+            }
+        } else if in_single {
+            if b == b'\'' {
+                in_single = false;
+            }
+        } else if b == b'"' {
+            in_double = true;
+        } else if b == b'\'' && bytes[i + 1..].contains(&b'\'') {
+            in_single = true;
+        } else if b == b'#' {
             return &line[..i];
         }
         i += 1;
     }
     line
+}
+
+/// Returns `true` when `val` matches a canonical `v0.2.0` living-schema tier.
+pub fn is_valid_schema_tier(val: &str) -> bool {
+    matches!(val, "minimum" | "standard" | "extended" | "template_schema")
+}
+
+/// Splits a contract `class=` token into `(root_class, optional_subclass)`.
+///
+/// Supports either a bare root class (`"toml_opening"`, `"cargo_body"`) or a
+/// single dotted subclass (`"toml_opening.data"`, `"cargo_body.config"`,
+/// `"slate_closing.cargo_manifest"`). Rejects empty segments, multiple dots, or
+/// characters outside `[a-z0-9_]`.
+///
+/// # Errors
+/// Returns a concise diagnostic when the class identifier syntax is malformed.
+pub fn split_class_and_subclass(raw: &str) -> Result<(&str, Option<&str>), String> {
+    let t = raw.trim();
+    let is_ident = |s: &str| {
+        !s.is_empty()
+            && s.bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+    };
+    if let Some((root, rest)) = t.split_once('.') {
+        if rest.contains('.') || !is_ident(root) || !is_ident(rest) {
+            return Err(format!(
+                "malformed dotted class '{raw}' (expected <root> or <root>.<subclass>)"
+            ));
+        }
+        Ok((root, Some(rest)))
+    } else if is_ident(t) {
+        Ok((t, None))
+    } else {
+        Err(format!("malformed class '{raw}' (expected lowercase [a-z0-9_])"))
+    }
 }
 
 /// Locates optional `1..`-based `[start, end]` span of a wide `140`-col Sovereign
@@ -1529,16 +1702,315 @@ pub fn find_closing_frame_span(
     )
 }
 
-/// Enforces cross-language hygiene parameterized by a loaded [`RuleSet`].
+/// Computes a 5-bit presence mask (`bit 0` = `BLOCK 1:` .. `bit 4` = `BLOCK 5:`)
+/// across all structural block banners in `text`.
+pub fn present_block_mask(text: &str) -> u8 {
+    let mut mask = 0u8;
+    for (idx, marker) in REQUIRED_BLOCKS.iter().enumerate() {
+        if text.lines().any(|line| is_block_banner_line(line, marker)) {
+            mask |= 1u8 << idx;
+        }
+    }
+    mask
+}
+
+/// Returns `true` when `path` resides inside a `validator/templates/` tree.
+fn is_templates_dir_path(path: &Path) -> bool {
+    let mut saw_validator = false;
+    for comp in path.components() {
+        let name = comp.as_os_str().to_str().unwrap_or("");
+        if name.eq_ignore_ascii_case("validator") {
+            saw_validator = true;
+        } else if name.eq_ignore_ascii_case("templates") && saw_validator {
+            return true;
+        }
+    }
+    false
+}
+
+/// Returns `true` when `path` or `text` identifies a living `v0.2.0` template schema.
+pub fn is_template_schema_buffer(path: &Path, text: &str) -> bool {
+    text.contains("schema_tier=template_schema") || is_templates_dir_path(path)
+}
+
+/// Resolves the effective [`AuditScope`] from `path`, `text`, and requested `mode`.
 ///
-/// Verifies optional 7-bit printable ASCII, monotonic 5-Block markers, custom
-/// structural divider ceilings (`rules.banner_cols`), and optional source line
-/// limits (`rules.max_line_cols`).
-pub fn audit_common_hygiene_with_rules(
+/// Under [`ScopeMode::Auto`], only living template schemas carrying `1..=4` blocks enter
+/// [`AuditScope::BlockUnit`]; every normal production file with missing blocks stays
+/// strictly in [`AuditScope::WholeFile`] so whole-file errors are never weakened.
+pub fn detect_audit_scope(path: &Path, text: &str, mode: ScopeMode) -> AuditScope {
+    let present_mask = present_block_mask(text);
+    let is_template_schema = is_template_schema_buffer(path, text);
+    match mode {
+        ScopeMode::Whole => AuditScope::WholeFile,
+        ScopeMode::Block => AuditScope::BlockUnit {
+            present_mask,
+            is_template_schema,
+        },
+        ScopeMode::Auto => {
+            if is_template_schema && present_mask != 0 && present_mask != 0x1F {
+                AuditScope::BlockUnit {
+                    present_mask,
+                    is_template_schema: true,
+                }
+            } else {
+                AuditScope::WholeFile
+            }
+        }
+    }
+}
+
+/// Strips Option A comment prefixes, outer `||` walls, inner `|`/`:` rails, and trailing
+/// `||` gutter payloads so Subsection (`---[`) and Group (`- - [`) headers parse uniformly.
+fn strip_hierarchy_header_inner(line: &str) -> Option<&str> {
+    if line.trim_end().ends_with('\\') {
+        return None;
+    }
+    let mut s = strip_vault_comment_prefix(line).trim_start();
+    if let Some(rest) = s.strip_prefix("||") {
+        s = rest.trim_start();
+    } else if let Some(rest) = s.strip_prefix('|') {
+        s = rest.trim_start();
+    }
+    if let Some(pillar) = s.find("||") {
+        s = s[..pillar].trim_end();
+    }
+    if let Some(rest) = s.strip_prefix('|') {
+        s = rest.trim_start();
+    } else if let Some(rest) = s.strip_prefix(':') {
+        s = rest.trim_start();
+    }
+    if s.starts_with("DOC:")
+        || s.starts_with("For Everyday")
+        || s.starts_with("For Intermediate")
+        || s.starts_with("For Senior")
+        || s.starts_with("For Systems")
+        || s.starts_with('@')
+    {
+        return None;
+    }
+    Some(s)
+}
+
+/// Parses an explicit 3-level Subsection divider (`---[ <B>.<S>.<U>: <Title> ]---`).
+pub fn detect_subsection_coord(line: &str) -> Option<SubsectionCoord> {
+    let inner = strip_hierarchy_header_inner(line)?;
+    let after_open = inner.strip_prefix("---[")?;
+    let close_idx = after_open.find(']')?;
+    let payload = after_open[..close_idx].trim();
+    let bytes = payload.as_bytes();
+    if bytes.len() < 5 {
+        return None;
+    }
+    let block = bytes[0] as char;
+    if !matches!(block, 'M' | 'O' | 'B' | 'A' | 'C') || bytes[1] != b'.' {
+        return None;
+    }
+    let mut i = 2usize;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        i += 1;
+    }
+    if i == 2 || i >= bytes.len() || bytes[i] != b'.' {
+        return None;
+    }
+    let section = payload[2..i].parse::<usize>().ok()?;
+    let sub_start = i + 1;
+    let mut j = sub_start;
+    while j < bytes.len() && bytes[j].is_ascii_digit() {
+        j += 1;
+    }
+    if j == sub_start {
+        return None;
+    }
+    if j < bytes.len() && !matches!(bytes[j], b':' | b' ') {
+        return None;
+    }
+    let subsection = payload[sub_start..j].parse::<usize>().ok()?;
+    if subsection == 0 {
+        return None;
+    }
+    Some(SubsectionCoord {
+        block,
+        section,
+        subsection,
+    })
+}
+
+/// Parses an explicit 4-level Semantic Group divider (`- - [ Group <B>.<S>.<U>.<g>: ... ] - -`).
+pub fn detect_group_coord(line: &str) -> Option<GroupCoord> {
+    let inner = strip_hierarchy_header_inner(line)?;
+    let after_open = inner
+        .strip_prefix("- - [")
+        .or_else(|| inner.strip_prefix("-- ["))?;
+    let close_idx = after_open.find(']')?;
+    let payload = after_open[..close_idx].trim();
+    let payload = payload
+        .strip_prefix("Group ")
+        .or_else(|| payload.strip_prefix("GROUP "))
+        .or_else(|| payload.strip_prefix("group "))?
+        .trim_start();
+    let bytes = payload.as_bytes();
+    if bytes.len() < 7 {
+        return None;
+    }
+    let block = bytes[0] as char;
+    if !matches!(block, 'M' | 'O' | 'B' | 'A' | 'C') || bytes[1] != b'.' {
+        return None;
+    }
+    let mut i = 2usize;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        i += 1;
+    }
+    if i == 2 || i >= bytes.len() || bytes[i] != b'.' {
+        return None;
+    }
+    let section = payload[2..i].parse::<usize>().ok()?;
+    let sub_start = i + 1;
+    let mut j = sub_start;
+    while j < bytes.len() && bytes[j].is_ascii_digit() {
+        j += 1;
+    }
+    if j == sub_start || j + 1 >= bytes.len() || bytes[j] != b'.' {
+        return None;
+    }
+    let subsection = payload[sub_start..j].parse::<usize>().ok()?;
+    if subsection == 0 {
+        return None;
+    }
+    let group_byte = bytes[j + 1];
+    if !group_byte.is_ascii_lowercase() {
+        return None;
+    }
+    if j + 2 < bytes.len() && !matches!(bytes[j + 2], b':' | b' ') {
+        return None;
+    }
+    Some(GroupCoord {
+        block,
+        section,
+        subsection,
+        group: group_byte as char,
+    })
+}
+
+/// Scans one block slice for 3-level `Subsection` (`X.Y.Z`) and 4-level `Group` (`X.Y.Z.<g>`)
+/// coordinates, enforcing block ownership, monotonic numbering, and parent-subsection containment.
+pub fn audit_subsection_group_hierarchy(
+    expected_block: char,
+    lines: &[&str],
+    start_line: usize,
+) -> (Vec<SubsectionCoord>, Vec<GroupCoord>, Vec<(usize, String)>) {
+    let mut subsections = Vec::new();
+    let mut groups = Vec::new();
+    let mut errors = Vec::new();
+    let mut last_sub_by_sec: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut seen_subs: BTreeSet<(usize, usize)> = BTreeSet::new();
+    let mut last_grp_by_sub: BTreeMap<(usize, usize), char> = BTreeMap::new();
+    let mut active_sub: Option<(usize, usize)> = None;
+
+    for (rel_idx, raw) in lines.iter().enumerate() {
+        let line_no = start_line + rel_idx;
+        if let Some(sub) = detect_subsection_coord(raw) {
+            if sub.block != expected_block {
+                errors.push((
+                    line_no,
+                    format!(
+                        "Subsection {}.{}.{} belongs to block '{}' but sits in block '{}'",
+                        sub.block, sub.section, sub.subsection, sub.block, expected_block
+                    ),
+                ));
+            } else {
+                if let Some(&prev) = last_sub_by_sec.get(&sub.section)
+                    && sub.subsection <= prev
+                {
+                    errors.push((
+                        line_no,
+                        format!(
+                            "Non-monotonic Subsection {}.{}.{} after {}.{}.{}",
+                            sub.block, sub.section, sub.subsection, sub.block, sub.section, prev
+                        ),
+                    ));
+                }
+                last_sub_by_sec.insert(sub.section, sub.subsection);
+                seen_subs.insert((sub.section, sub.subsection));
+                active_sub = Some((sub.section, sub.subsection));
+                subsections.push(sub);
+            }
+        } else if let Some(grp) = detect_group_coord(raw) {
+            if grp.block != expected_block {
+                errors.push((
+                    line_no,
+                    format!(
+                        "Group {}.{}.{}.{} belongs to block '{}' but sits in block '{}'",
+                        grp.block,
+                        grp.section,
+                        grp.subsection,
+                        grp.group,
+                        grp.block,
+                        expected_block
+                    ),
+                ));
+            } else {
+                let parent = (grp.section, grp.subsection);
+                if !seen_subs.contains(&parent) {
+                    errors.push((
+                        line_no,
+                        format!(
+                            "Orphan Group {}.{}.{}.{} has no enclosing Subsection {}.{}.{}",
+                            grp.block,
+                            grp.section,
+                            grp.subsection,
+                            grp.group,
+                            grp.block,
+                            grp.section,
+                            grp.subsection
+                        ),
+                    ));
+                } else if active_sub != Some(parent) {
+                    errors.push((
+                        line_no,
+                        format!(
+                            "Group {}.{}.{}.{} placed outside active Subsection {}.{}.{}",
+                            grp.block,
+                            grp.section,
+                            grp.subsection,
+                            grp.group,
+                            grp.block,
+                            grp.section,
+                            grp.subsection
+                        ),
+                    ));
+                }
+                if let Some(&prev_g) = last_grp_by_sub.get(&parent)
+                    && grp.group <= prev_g
+                {
+                    errors.push((
+                        line_no,
+                        format!(
+                            "Non-monotonic Group {}.{}.{}.{} after .{prev_g}",
+                            grp.block, grp.section, grp.subsection, grp.group
+                        ),
+                    ));
+                }
+                last_grp_by_sub.insert(parent, grp.group);
+                groups.push(grp);
+            }
+        }
+    }
+
+    (subsections, groups, errors)
+}
+
+/// Enforces cross-language hygiene parameterized by a loaded [`RuleSet`] and [`AuditScope`].
+///
+/// In [`AuditScope::WholeFile`], requires all 5 `BLOCK 1:`..`BLOCK 5:` banners in monotonic
+/// order. In [`AuditScope::BlockUnit`], validates only the present block(s) without loosening
+/// ASCII, LF, banner width, or Option A column-zone geometry rules.
+pub fn audit_common_hygiene_scoped(
     path: &Path,
     raw: &[u8],
     enforce_line_limit: bool,
     rules: &RuleSet,
+    scope: AuditScope,
     report: &mut CheckReport,
 ) -> Option<String> {
     if rules.ascii_only
@@ -1570,29 +2042,73 @@ pub fn audit_common_hygiene_with_rules(
     };
 
     if rules.require_5block {
-        let mut prev_line = 0usize;
-        for marker in &rules.required_blocks {
-            let found = text
-                .lines()
-                .enumerate()
-                .find(|(_, line)| is_block_banner_line(line, marker));
-            match found {
-                Some((idx, _)) => {
-                    let line_no = idx + 1;
-                    if line_no < prev_line {
-                        report.push_error(
+        match scope {
+            AuditScope::WholeFile => {
+                let mut prev_line = 0usize;
+                for marker in &rules.required_blocks {
+                    let found = text
+                        .lines()
+                        .enumerate()
+                        .find(|(_, line)| is_block_banner_line(line, marker));
+                    match found {
+                        Some((idx, _)) => {
+                            let line_no = idx + 1;
+                            if line_no < prev_line {
+                                report.push_error(
+                                    path,
+                                    Some(line_no),
+                                    format!("Out-of-order structural banner '{marker}'"),
+                                );
+                            }
+                            prev_line = line_no;
+                        }
+                        None => report.push_error(
                             path,
-                            Some(line_no),
-                            format!("Out-of-order structural banner '{marker}'"),
-                        );
+                            None,
+                            format!("Missing mandatory 5-Block banner '{marker}'"),
+                        ),
                     }
-                    prev_line = line_no;
                 }
-                None => report.push_error(
-                    path,
-                    None,
-                    format!("Missing mandatory 5-Block banner '{marker}'"),
-                ),
+            }
+            AuditScope::BlockUnit { present_mask, .. } => {
+                if present_mask == 0 {
+                    report.push_error(
+                        path,
+                        None,
+                        "Block-unit audit found 0 structural 'BLOCK 1..5:' banners",
+                    );
+                } else {
+                    let mut prev_line = 0usize;
+                    for (b_idx, marker) in rules.required_blocks.iter().enumerate() {
+                        if (present_mask & (1u8 << b_idx)) == 0 {
+                            continue;
+                        }
+                        let matches: Vec<usize> = text
+                            .lines()
+                            .enumerate()
+                            .filter_map(|(i, line)| {
+                                is_block_banner_line(line, marker).then_some(i + 1)
+                            })
+                            .collect();
+                        if matches.len() > 1 {
+                            report.push_error(
+                                path,
+                                Some(matches[1]),
+                                format!("Duplicate structural banner '{marker}'"),
+                            );
+                        }
+                        if let Some(&line_no) = matches.first() {
+                            if line_no < prev_line {
+                                report.push_error(
+                                    path,
+                                    Some(line_no),
+                                    format!("Out-of-order structural banner '{marker}'"),
+                                );
+                            }
+                            prev_line = line_no;
+                        }
+                    }
+                }
             }
         }
     }
@@ -1721,6 +2237,28 @@ pub fn audit_common_hygiene_with_rules(
     }
 
     Some(text.to_string())
+}
+
+/// Enforces cross-language hygiene parameterized by a loaded [`RuleSet`].
+///
+/// Verifies optional 7-bit printable ASCII, monotonic 5-Block markers, custom
+/// structural divider ceilings (`rules.banner_cols`), and optional source line
+/// limits (`rules.max_line_cols`).
+pub fn audit_common_hygiene_with_rules(
+    path: &Path,
+    raw: &[u8],
+    enforce_line_limit: bool,
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) -> Option<String> {
+    audit_common_hygiene_scoped(
+        path,
+        raw,
+        enforce_line_limit,
+        rules,
+        AuditScope::WholeFile,
+        report,
+    )
 }
 
 /// Enforces cross-language hygiene common to `.adoc`, `.toml`, `.rs`, and `.tablet`
@@ -1982,6 +2520,27 @@ mod tests {
     }
 
     #[test]
+    fn test_core_sec3_invariants_strip_unquoted_hash_and_schema_tiers() {
+        assert_eq!(
+            strip_unquoted_hash("glob = 'track_#0/*.toml' # | || [O.1] GLOB ||").trim(),
+            "glob = 'track_#0/*.toml'"
+        );
+        assert_eq!(
+            strip_unquoted_hash(r#"msg = "escaped \" # hash" # trailing"#).trim(),
+            r#"msg = "escaped \" # hash""#
+        );
+        assert_eq!(
+            strip_unquoted_hash(r#"raw = 'C:\raw\win\' # | || [O.1] RAW ||"#).trim(),
+            r#"raw = 'C:\raw\win\'"#
+        );
+        assert!(is_valid_schema_tier("minimum"));
+        assert!(is_valid_schema_tier("standard"));
+        assert!(is_valid_schema_tier("extended"));
+        assert!(is_valid_schema_tier("template_schema"));
+        assert!(!is_valid_schema_tier("rigid_legacy"));
+    }
+
+    #[test]
     fn test_core_sec3_invariants_banner_over_80_detected() {
         let banner81 = format!("// {}", "=".repeat(78));
         assert_eq!(banner_line_over_limit(&banner81), Some(81));
@@ -2093,6 +2652,18 @@ mod tests {
         assert!(audit_tagged_open_border_pairs(&bad_pairs, false, 100).len() >= 2);
         assert!(is_open_border_beam(&"=".repeat(143), 100));
         assert!(is_open_border_beam(&"=".repeat(140), 100));
+        assert_eq!(split_class_and_subclass("toml_opening"), Ok(("toml_opening", None)));
+        assert_eq!(
+            split_class_and_subclass("cargo_body.config"),
+            Ok(("cargo_body", Some("config")))
+        );
+        assert_eq!(
+            split_class_and_subclass("slate_closing.cargo_manifest"),
+            Ok(("slate_closing", Some("cargo_manifest")))
+        );
+        assert!(split_class_and_subclass("cargo_body.").is_err());
+        assert!(split_class_and_subclass(".config").is_err());
+        assert!(split_class_and_subclass("a.b.c").is_err());
     }
 
     // -------------------------------------------------------------------------
@@ -2119,6 +2690,60 @@ mod tests {
         assert!(is_core_ready());
         assert_eq!(core_status(), "READY");
         assert_eq!(CORE_MODULE_ID, "omnicode.track7.validator.omnicheck.core");
+    }
+
+    #[test]
+    fn test_core_sec3_invariants_subsection_group_and_audit_scope() {
+        let lines = [
+            "# || | ---[ B.1.1: Core Floor ]--- | || [B.1.1] CORE ||",
+            "# || | - - [ Group B.1.1.a: First Group ] - - | || [GRP] B.1.1.a ||",
+            "# || | - - [ Group B.1.1.b: Second Group ] - - | || [GRP] B.1.1.b ||",
+            "# || | ---[ B.1.2: Next Floor ]--- | || [B.1.2] NEXT ||",
+            "# || | - - [ Group B.1.2.a: Third Group ] - - | || [GRP] B.1.2.a ||",
+        ];
+        let (subs, grps, errs) = audit_subsection_group_hierarchy('B', &lines, 1);
+        assert!(errs.is_empty(), "unexpected hierarchy errors: {errs:?}");
+        assert_eq!(subs.len(), 2);
+        assert_eq!(grps.len(), 3);
+        assert_eq!(subs[0], SubsectionCoord { block: 'B', section: 1, subsection: 1 });
+        assert_eq!(
+            grps[2],
+            GroupCoord { block: 'B', section: 1, subsection: 2, group: 'a' }
+        );
+
+        let bad = [
+            "# || | - - [ Group B.1.1.a: Orphan ] - - | || [GRP] B.1.1.a ||",
+            "# || | ---[ M.1.1: Wrong Block ]--- | || [M.1.1] BAD ||",
+        ];
+        let (_, _, bad_errs) = audit_subsection_group_hierarchy('B', &bad, 1);
+        assert_eq!(bad_errs.len(), 2);
+
+        let single_tpl = "# BLOCK 2:\n# @intake_posture schema_tier=template_schema\n";
+        let s_auto =
+            detect_audit_scope(Path::new("opening_block.toml"), single_tpl, ScopeMode::Auto);
+        assert!(s_auto.is_block_unit() && s_auto.is_template_schema() && s_auto.has_block(2));
+        assert!(!s_auto.has_block(1) && !s_auto.has_block(5));
+
+        let broken_prod = "# BLOCK 1:\n# BLOCK 2:\n";
+        assert_eq!(
+            detect_audit_scope(Path::new("track.toml"), broken_prod, ScopeMode::Auto),
+            AuditScope::WholeFile
+        );
+        let forced = detect_audit_scope(Path::new("wip.toml"), broken_prod, ScopeMode::Block);
+        assert!(forced.is_block_unit() && forced.has_block(1) && forced.has_block(2));
+
+        let rules = RuleSet::builtin_rev5();
+        let mut r = CheckReport::default();
+        assert!(audit_common_hygiene_scoped(
+            Path::new("opening_block.toml"),
+            single_tpl.as_bytes(),
+            true,
+            &rules,
+            s_auto,
+            &mut r
+        )
+        .is_some());
+        assert_eq!(r.verdict(), T4Verdict::Proceed, "{:?}", r.issues);
     }
 }
 

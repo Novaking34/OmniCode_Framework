@@ -1,0 +1,65 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class B.2 Cargo Workspace Config | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Build | O.2 Net Wall | O.3 Pins | O.4 Consumers | O.5 Tri-Aud | O.6 Gate         || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class B.2 Cargo Config Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [MIN/REQ] O.0   ||
+# || | - [class]  cargo_opening.config : Pure `.cargo/config.toml` (forbids `[package]`, `[workspace]`, `[opening.*]`). | || [O.0] HOST_CLS  ||
+# || | - [split]  For crate `Cargo.toml` manifests, use `*_block_cargo.toml` (`cargo_<blk>.manifest`) instead.          | || [O.0] MNF_SPLIT ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [MIN/REQ] Shared Build Routing  : Folded `[build]` locking colon-free `target-dir` & `rustdocflags`.  | || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     Offline Net Firewall  : `[net]` (`offline = true` [MIN/REQ], `retry = 0` [OPT/EXT]).        | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] Path & Geometry Pins  : Framed `#` comments only (Unix `:` path safety & Option A 143+1).   | || [O.0] ITEM_3    ||
+# || | - [O.4]    [OPT/EXT] Consumers & Reserves  : Paired `.cargo/config.slate` & Track crates (`[http]` `[RESERVED]`).| || [O.0] ITEM_4    ||
+# || | - [O.5..6] [STD]     Tri-Aud Model & Gate  : Everyday + Intermediate + Senior/CPI-SI + `@intake_posture`.        | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: [MIN/REQ] Shared Colon-Free Build & Doc Routing ([build]) | Z=0 BUILD SURFACE ]-------------------------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Routes Cargo artifacts into colon-free `target/` and enforces strict `rustdocflags = -D warnings`.   | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps active `[build]` folded inside O.1 (`orphan_preamble == 0`) preventing Unix `:` path splits.   | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Cargo resolves relative `target-dir` from the parent of `.cargo/`; never hardcode absolute paths.    | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Shared Colon-Free Build Routing ([build]) ]--------------------------------------------------------- | || [O.1.1] BLD_SUB ||
+# || | - - [ Group O.1.1.a: Target Directory & Rustdoc Flags ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
+[build]                                                                                                               # | || [O.1] BUILD_TBL ||
+target-dir = "target"                                                                                                 # | || [O.1] TGT_DIR   ||
+rustdocflags = ["-D", "warnings"]                                                                                     # | || [O.1] RUSTDOC   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: [STD] Offline Supply-Chain Firewall & Host-Local Split ([net]) | Z=0 FIREWALL ]-------------------------+ || [STD] O.2 WALL  ||
+# || | DOC: WHAT - Locks `[net] offline = true` (`[MIN/REQ]`) and `retry = 0` (`[OPT/EXT]`) for air-gapped sovereignty. | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps repo config portable across every workstation while host `jobs`/`sccache`/`mold` stay local.   | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Put machine-specific linkers or CPU thread caps strictly in `~/.cargo/config.toml`, never here.      | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Air-Gapped Network Firewall ([net]) ]--------------------------------------------------------------- | || [O.2.1] NET_SUB ||
+# || | - - [ Group O.2.1.a: Offline Lock & Zero Retries ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
+[net]                                                                                                                 # | || [O.2] NET_TBL   ||
+offline = true                                                                                                        # | || [O.2] OFFLINE   ||
+retry = 0                                                                                                             # | || [OPT/EXT] RETRY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: [MIN/REQ] Colon-Free Path & Option A Geometry Pins | Z=0 PINS ]-----------------------------------------+ || [MIN/REQ] O.3   ||
+# || | DOC: WHAT - Locks Unix `LD_LIBRARY_PATH` `:` path safety, Edition 2024 floor, and Option A 143+1 LF geometry.    | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Cargo config rejects custom `[opening.pins]` tables; framed `#` pins document invariants cleanly.    | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `vault_cols=143 | record_bytes=144 | content_cols=121 | max_active_cols=100`; zero host paths.       | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Colon-Free Path & Frame Geometry Pins ]------------------------------------------------------------- | || [O.3.1] PINS    ||
+# || | - - [ Group O.3.1.a: Edition, MSRV & Path Safety ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+# || | - [pin] Edition 2024 | MSRV 1.93.1 | colon-free `target/` | zero `[package]`/`[dependencies]` crate bleed.       | || [O.3] PIN_RULE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: [OPT/EXT] Companion Slate & Workspace Consumer Map | Z=0 CONSUMERS ]------------------------------------+ || [OPT/EXT] O.4   ||
+# || | DOC: WHAT - Declares 1:1 `.cargo/config.slate` companion, Track crate consumers & `[RESERVED]` `[http]` slot.    | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: documents workspace reach cleanly before Block 3 registers `[alias]`.   | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Replace `[RESERVED]` only if a portable workspace-wide `[http]`/`[registries.*]` setting is needed.  | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Companion Slate & Workspace Consumer Map ]---------------------------------------------------------- | || [O.4.1] CONS    ||
+# || | - - [ Group O.4.1.a: Twin Pairing & Reserved HTTP Slot ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
+# || | - [consumers] pairs: .cargo/config.slate | serves: Track 0..7 Cargo manifests | [http]/[registries]: [RESERVED]. | || [O.4] CONS_MAP  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Routes all Rust builds into one safe `target/` folder offline so commands behave the    : || [O.5] HUMAN     ||
+# ||   :   same way on every computer without leaking personal laptop paths into the shared repo.                       : || [O.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Separates workspace `.cargo/config.toml` (`[build]`/`[net]`) from crate           : || [O.5] INTERMED  ||
+# ||   :   `Cargo.toml` (`[package]`/`[dependencies]`) and shows which speedups belong in user-local `~/.cargo`.        : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Enforces `cargo_opening.config` fail-closed table separation with        : || [O.5] ENGINE    ||
+# ||   :   zero custom `[opening.*]` root tables and 1:1 `.cargo/config.slate` (`slate_opening.cargo_config`) parity.   : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=cargo_opening.config | wx_safe=true | zero_deps=true | python=false | egress=false       : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ no_leak=true | width_ceiling=143 | record_bytes=144 | audience=tri                            : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ schema_tier=template_schema | subsections=4 | groups=4                                        : || [O.6] PROMISE++ ||
+# ||   : Equilibrium Confirmed: Cargo config O.0..O.6 routing & offline wall locked ahead of Block 3 `[alias]` lanes.   : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+

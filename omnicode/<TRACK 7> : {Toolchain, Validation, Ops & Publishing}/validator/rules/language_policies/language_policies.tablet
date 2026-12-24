@@ -1,33 +1,47 @@
 +=============================================================================================================================================+
-|| BLOCK 1: METADATA VAULT | Track 7 Per-Language Validation Policies Data Contract                   | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+|| BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 7 Polyglot Policies Stone Twin      | [Z:+1] METADATA || [Z:+1] METADATA ||
+|| Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Tri-Aud | M.9 Contract      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & STONE CONTRACT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]----------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, version `0.2.0-dev` & dates.  | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System (18 auditors, 10 matrices incl. Makefile), seams & W^X invariants.     | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC-96 cipher.          | || [M.0] ITEM_3    ||
+|| | - [M.8]      Tri-Audience Purpose  : Everyday Builder + Intermediate Developer + Senior Engineer/CPI-SI brief.     | || [M.0] ITEM_4    ||
+|| | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
 || | ROOM 1.1: POLICY SCHEMA IDENTITY & PROVENANCE                                                                      | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ]----------------------------------------------------- | || [M.1.1] ID_LIFE ||
+|| | - - [ Group M.1.1.a: Header Lineage & Identity Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
 || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
 || | @file          validator/rules/language_policies/language_policies.tablet                                          | || [M.1] FILE      ||
 || | @id            omnicode.track7.validator.rules.language_policies.tablet                                            | || [M.2] IDENTITY  ||
 || | @group         track7.validator.rules                                                                              | || [M.2] GROUP     ||
 || | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                      | || [M.2] LAYER     ||
 || | @archetype     data_contract | language_policies | wx_safe                                                         | || [M.2] KIND      ||
-|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
-|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.b   ||
+|| | @version       0.2.0-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    20% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-12-05                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-12-24                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: CROSS-LANGUAGE POLICY INVARIANTS                                                                         | || [ROOM 1.2] INVAR||
-|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                                | || [M.4] SYSTEM    ||
-|| | @role          Twin Stone Tablet Locking C/C++, Rust, .omni/.tape & Data Contract Policies                         | || [M.4] ROLE      ||
+|| | ---[ M.4.1: Architectural Role, Chassis Envelope & Polyglot Seams ]----------------------------------------------- | || [M.4.1] ROLE_SM ||
+|| | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
+|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`, 18 active auditors, 69 Option A templates)     | || [M.4] SYSTEM    ||
+|| | @role          Twin Stone Tablet Locking C/C++, Rust, Go, TOML, .omni/.tape, Doc & Makefile Policies               | || [M.4] ROLE      ||
 || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of language_policies.toml)          | || [M.4] MATURITY  ||
 || | @chassis       plain-ascii | W^X pure data | passive geometric .tablet contract                                    | || [M.5] CHASSIS   ||
-|| | @scale         O(1) language policy truth table paired 1:1 with language_policies.toml                             | || [M.5] SCALE     ||
+|| | @scale         O(1) 10-matrix language policy truth table paired 1:1 with language_policies.toml                   | || [M.5] SCALE     ||
+|| | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.b   ||
 || | @seams         pairs: language_policies.toml | out: omnicheck::rules, auditors/*                                   | || [M.6] SEAMS     ||
-|| | @invariants    1. Pure 7-bit ASCII; 143+1 LF = 144 B hull with pillar @ X=123..124 and right rail @ X=121.         | || [M.6] INVAR 1   ||
-|| | 2. Mirrors language_policies.toml 1:1 while keeping tier_1 living OmniCode grammar completely unfrozen.            | || [M.6] INVAR 2   ||
+|| | @invariants    1. Pure 7-bit ASCII; 143+1 LF = 144 B hull, 4-level Block->Section->Subsection->Group hierarchy.    | || [M.6] INVAR 1   ||
+|| |                2. Mirrors language_policies.toml 1:1 while keeping tier_1 living OmniCode grammar unfrozen.        | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
 ||   : @scripture_kjv Exodus 19:12                                                                                      : || [Z:-1] KJV (0)  ||
@@ -35,58 +49,87 @@
 ||   :   "You have set a boundary that they may not pass over; that they don't turn again to cover the earth."          : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C8.94] (Exodus 19:12) | [C64.28] (Psalms 104:9) dual-witness tablet coordinates                  : || [Z:-1] ANCHOR   ||
 ||   : @principle     Twin stone policies protect living OmniCode while enforcing bounds                                : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:911236148713f8ea8f19ee4a:1a7f7b071f8d9841ad166f219df63081e8d7759cfea0dc66         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:7066e09272adcb4ef4de5cf1:b424ba8192740b98ce178ef8101336dba101a5992eeda5cb         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
-||   :   For Everyday Builders: Sets clear safety fences per language (C/C++, Rust, .omni/.tape, config, contracts)     : || [M.8] HUMAN     ||
-||   :     without choking early creative exploration inside Tier 1 syntax sandboxes.                                   : || [M.8] HUMAN     ||
-||   :   For Systems Programmers & Architects: Encodes exact freestanding bedrock, zero-crate Rust, `.tape` 5-block     : || [M.8] ENGINE    ||
-||   :     spine, `.frame`/`.slate` trim, and rank-0 data contract parity rules 1:1 with `language_policies.toml`.      : || [M.8] ENGINE    ||
+||   :   For Everyday Builders: Sets clear safety fences per language (C/C++, Rust, Go, Makefile, .tape, contracts)     : || [M.8] HUMAN     ||
+||   :     without choking early creative exploration inside Tier 1 syntax sandboxes.                                   : || [M.8] HUMAN+    ||
+||   :   For Intermediate Developers: Unifies all 10 policy matrices (including `ROOM 3.10` zero-tab Makefile laws)     : || [M.8] INTERMED  ||
+||   :     across 18 active auditors and dual WholeFile/BlockUnit `AuditScope` grading cleanly.                         : || [M.8] INTERMED+ ||
+||   :   For Senior Engineers & CPI-SI Agents: Encodes exact freestanding bedrock, zero-crate Rust, zero-CGO Go,        : || [M.8] ENGINE    ||
+||   :     zero-tab Makefile & rank-0 data contract parity rules 1:1 with `language_policies.toml`.                     : || [M.8] ENGINE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+||   : @metadata_contract archetype=tablet_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                               : || [M.9] CONTR_2   ||
+||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Policy Scope     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Scope | O.4 Parity Pair | O.5 Model | O.6 Gate         || [Z:0] BLUEPRINT ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Scope | O.4 Parity Pair | O.5 Tri-Aud | O.6 Gate       || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ O.0: OPENING INDEX & LANGUAGE POLICY MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------------+ || [O.0] INDEX     ||
+|| | - [class]    tablet_opening.rules : Stone twin of `language_policies.toml` (`ROOM 2.1..2.2` 12-target scope).      | || [O.0] HOST_CLS  ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity & non-freeze W^X firewall paired 1:1 with language_policies.toml.            | || [O.0] ITEM_1    ||
-|| | - [O.3..O.4] ROOM 2.2 Multi-language bedrock safety scope (Tier 1 unfrozen) & twin rule pairing target.            | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                  | || [O.0] ITEM_3    ||
+|| | - [O.3..O.4] ROOM 2.2 Multi-language bedrock safety scope (12 formats, Tier 1 unfrozen) & twin rule target.        | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                   | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
 || | ROOM 2.1: POLICY SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                           | || [ROOM 2.1] HDR  ||
+|| | DOC: WHAT - Locks policy stone identity, version `0.2.0-dev`, Rev 5 passivity & `language_policies.toml` pair.     | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding ensures identity powers on before any language policy matrix loads.        | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Matched 1:1 against `language_policies.toml` `[schema]` via `omnicheck::rules` at startup.             | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Rule Schema Identity & Twin Pairing (ROOM 2.1) ]------------------------------------------------------ | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Coordinate Lock ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 || | id            : omnicode.track7.validator.rules.language_policies                                                  | || [ROOM 2.1] ID   ||
 || | name          : language_policies                                                                                  | || [ROOM 2.1] NAME ||
-|| | version       : 0.1.3-dev                                                                                          | || [ROOM 2.1] VER  ||
+|| | version       : 0.2.0-dev                                                                                          | || [ROOM 2.1] VER  ||
 || | interface_rev : Rev 5                                                                                              | || [ROOM 2.1] REV  ||
 || | passivity     : wx_safe                                                                                            | || [ROOM 2.1] PASS ||
 || | toml_pair     : language_policies.toml                                                                             | || [ROOM 2.1] PAIR ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 || +---[ O.2: ZERO-EXECUTION & NON-FREEZE FIREWALL | Z=0 FIREWALL ]-----------------------------------------------------+ || [O.2] GUARD     ||
+|| | DOC: WHAT - Locks passive W^X policy tables while keeping Tier 1 living OmniCode grammar unfrozen.                 | || [O.2] DOC_WHAT  ||
+|| | DOC: WHY  - Enforces hard bedrock/Makefile discipline without prematurely calcifying living grammar design.        | || [O.2] DOC_WHY   ||
+|| | DOC: HOW  - Evaluated via `keep_tier1_unfrozen : true` alongside Block 3 ROOM 3.1..3.10 policy gates.              | || [O.2] DOC_HOW   ||
 || | Pure passive stone cabinet (`wx_safe`); keeps `tier_1` grammar experiments agile without freezing syntax design.   | || [O.2] FIREWALL  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 || +---[ O.3: SHARED BEDROCK SAFETY SCOPE WITHOUT SYNTAX LOCK-IN | Z=0 SCOPE ]------------------------------------------+ || [O.3] SCOPE     ||
 || | ROOM 2.2: SHARED BEDROCK SAFETY WITHOUT SYNTAX LOCK-IN                                                             | || [ROOM 2.2] HDR  ||
-|| | targets             : c | cpp | rust | go | toml | omni | tape | frame | slate | adoc | md                         | || [O.3] TARGETS   ||
+|| | DOC: WHAT - Enumerates all 12 audited language/format domains (including `make`) & Tier 1 non-freeze switch.       | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero magic extension lists leak into Block 3; every audited surface originates in ROOM 2.2.            | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Aligned 1:1 with `language_policies.toml` `[scope]` & `ACTIVE_AUDITORS` (`18` auditors).               | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Audited Language & Format Coverage Scope (ROOM 2.2) ]------------------------------------------------- | || [O.3.1] SCOPE   ||
+|| | - - [ Group O.3.1.a: Twelve Audited Formats & Tier 1 Non-Freeze ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+|| | targets             : c | cpp | rust | go | toml | omni | tape | frame | slate | adoc | md | make                  | || [O.3] TARGETS   ||
 || | keep_tier1_unfrozen : true                                                                                         | || [O.3] TIER1_UNF ||
 || | Note: Per-Track `track.toml` manifests override layer directories and C standards cleanly without rebuilds.        | || [O.3] NOTE      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 || +---[ O.4: TWIN RULE PAIR TARGET | Z=0 PAIRING ]---------------------------------------------------------------------+ || [O.4] PAIRING   ||
+|| | DOC: WHAT - Binds this stone cabinet 1:1 to `language_policies.toml` & documents per-track overrides.              | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Dynamic Structure Principle keeps language safety rules auditable across both formats simultaneously.  | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Verified by `load_ruleset_from_dir()` before any Track audit executes across Tracks 0..7.              | || [O.4] DOC_HOW   ||
 || | Paired 1:1 with `language_policies.toml` before Track validation sweeps execute across Tracks 0..7.                | || [O.4] TARGET    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 ||   : For Everyday Builders: Shows every language covered before enforcing a single compiler or formatting rule.       : || [O.5] HUMAN     ||
-||   : For Systems Programmers & Architects: Balances strict Rank 0..6 safety boundaries against unfrozen Tier 1        : || [O.5] ENGINE    ||
-||   :   living syntax so innovation continues safely inside guarded rooms.                                             : || [O.5] ENGINE    ||
+||   : For Intermediate Developers: Covers all 12 audited surfaces (including GNU Makefiles) across 18 active auditors  : || [O.5] INTERMED  ||
+||   :   while preserving Tier 1 living OmniCode grammar plasticity during pre-1.0.0 work.                              : || [O.5] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Balances strict Rank 0..6 safety boundaries against unfrozen Tier 1        : || [O.5] ENGINE    ||
+||   :   living syntax so innovation continues safely inside guarded rooms.                                             : || [O.5] ENGINE+   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 ||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
-||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144              : || [O.6] POSTURE   ||
+||   : @intake_posture class=tablet_opening.rules | wx_safe=true | zero_deps=true | python=false | width_ceiling=143    : || [O.6] POSTURE   ||
+||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                           : || [O.6] POSTURE+  ||
+||   : @intake_posture+ subsections=2 | groups=2                                                                        : || [O.6] POSTURE++ ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Authoritative Language Policy Matrix            | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Org | B.1 C | B.2 Omni | B.3 Rust | B.4 Cfg | B.5 Data | B.6 Adoc | B.7 Go | B.8 TOML | B.9 MD     || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Authoritative 10-Matrix Policy Table            | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org | B.1 C | B.2 Omni | B.3 Rust | B.4 Cfg | B.5 Data | B.6 Adoc | B.7 Go | B.8 TOML | B.9..10    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART & POLICY ROOMS | Z=0 NAVIGATION MAP ]--------------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [class]  tablet_body.rules : Stone twin of `language_policies.toml` (`ROOM 3.1..3.10` polyglot matrices).        | || [B.0] HOST_CLS  ||
 || | - [B.1] [Square]   ROOM 3.1: C/C++ ISO standards, freestanding `bedrock` & forbidden allocators.                   | || [B.0] COG_1     ||
 || | - [B.2] <Triangle> ROOM 3.2: OmniCode `.omni`/`.tape` 5-block spine, flow ops & zero-shebang guard.                | || [B.0] COG_2     ||
 || | - [B.3] <Triangle> ROOM 3.3: Rust doc prefixes & `max_external_deps=0` firewall.                                   | || [B.0] COG_3     ||
@@ -96,12 +139,19 @@
 || | - [B.7] <Triangle> ROOM 3.7: Go >=1.26 min version, GoDoc prefixes, 0 external deps & CGO forbidden.               | || [B.0] COG_7     ||
 || | - [B.8] {Circle}   ROOM 3.8: TOML Option 1 `#` Block 1 Vault & Static Hemisphere X parity checks.                  | || [B.0] COG_8     ||
 || | - [B.9] <Triangle> ROOM 3.9: Markdown 100-col HTML open borders & 80-col legacy BIOS compat.                       | || [B.0] COG_9     ||
-|| | - [B.10] Z=-1 WHY & @body_contract: Non-leaking polyglot policy stone table.                                       | || [B.0] COG_10    ||
+|| | - [B.10] <Triangle> ROOM 3.10: GNU Makefile Option A zero-tab, zero-backslash, zero-Python & `.ONESHELL:` policy.  | || [B.0] COG_10    ||
+|| | - [B.11] {Circle}  Z=-1 Tri-Aud WHY & @body_contract: Non-leaking 10-matrix polyglot policy stone table.           | || [B.0] COG_11    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-|| +---[ B.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY | Z=0 COGS ]----------------------------------------+ || [B.1] C_POLICY  ||
+|| +---[ B.1: [Square] C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY | Z=0 COGS ]-------------------------------+ || [B.1] C_POLICY  ||
 || | ROOM 3.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY                                                    | || [ROOM 3.1] HDR  ||
-|| | c_standards        : c99 | c11 | c17 | c23                                                                         | || [B.1] C_STDS    ||
-|| | cpp_standards      : c++17 | c++20 | c++23                                                                         | || [B.1] CXX_STDS  ||
+|| | DOC: WHAT - Pins ISO C99..C23 / C++17..23 dialects, zero-heap layers, forbidden stdlib/allocs & doc markers.       | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Guards Track 0 freestanding silicon headers while keeping test exemptions explicit.                    | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Parsed by `parse_language_policies_tablet()` into `RuleSet` 1:1 with `[c_policy]`.                     | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Standards Matrix, Freestanding Firewall & Doc Markers (ROOM 3.1) ]------------------------------------ | || [B.1.1] MATRIX  ||
+|| | - - [ Group B.1.1.a: ISO C/C++ Dialects, Bans & Doxygen Hygiene ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+|| | c_standards            : c99 | c11 | c17 | c23                                                                     | || [B.1] C_STDS    ||
+|| | cpp_standards          : c++17 | c++20 | c++23                                                                     | || [B.1] CXX_STDS  ||
+|| | polyglot_cpp_standards : c++11 | c++14 | c++17 | c++20 | c++23                                                     | || [B.1] PCXX_STDS ||
 || | zero_heap_layers   : bedrock                                                                                       | || [B.1] ZERO_HEAP ||
 || | test_exempt_dirs   : tests                                                                                         | || [B.1] TEST_EX   ||
 || | forbidden_includes : <stdio.h> | <stdlib.h> | <string.h>                                                           | || [B.1] NO_INC    ||
@@ -110,124 +160,255 @@
 || | ast_doc_markers    : /** | /*! | /**<                                                                              | || [B.1] AST_DOC   ||
 || | forbid_framed_line_doc : true                                                                                      | || [B.1] NO_SLSH   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-|| +---[ B.2: OMNICODE .OMNI / .TAPE SPINE & W^X POLICY | Z=0 COGS ]----------------------------------------------------+ || [B.2] OMNI_POL  ||
+|| +---[ B.2: <Triangle> OMNICODE .OMNI / .TAPE SPINE & W^X POLICY | Z=0 COGS ]-----------------------------------------+ || [B.2] OMNI_POL  ||
 || | ROOM 3.2: OMNICODE .OMNI / .TAPE SPINE & W^X POLICY                                                                | || [ROOM 3.2] HDR  ||
+|| | DOC: WHAT - Locks `.omni`/`.tape` 5-block spine tokens, flow operators & shebang prohibition.                      | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps tape scripts W^X passive without Unix shell escalation.                                          | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[omni_policy]` and consumed by `auditors/omni_tape.rs`.                             | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Tape Spine Tokens, Flow Operators & W^X Guard (ROOM 3.2) ]-------------------------------------------- | || [B.2.1] OMNI_TB ||
+|| | - - [ Group B.2.1.a: Tape Spine & W^X Guards ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 || | tape_spine     : METADATA | HEAD | BODY | AUDIT | REEL                                                             | || [B.2] SPINE     ||
 || | flow_operators : --> | <-- | := | <=> | v--                                                                        | || [B.2] FLOW_OPS  ||
 || | forbid_shebang : true                                                                                              | || [B.2] NO_SHEBNG ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-|| +---[ B.3: RUST HYGIENE & DEPENDENCY FIREWALL POLICY | Z=0 COGS ]----------------------------------------------------+ || [B.3] RUST_POL  ||
+|| +---[ B.3: <Triangle> RUST HYGIENE & DEPENDENCY FIREWALL POLICY | Z=0 COGS ]-----------------------------------------+ || [B.3] RUST_POL  ||
 || | ROOM 3.3: RUST HYGIENE & DEPENDENCY FIREWALL POLICY                                                                | || [ROOM 3.3] HDR  ||
+|| | DOC: WHAT - Locks required Rust docstring prefixes & strict zero-external-crate core policy.                       | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Enforces dependency-free Track 0/7 Rust crates with clean rustdoc hygiene.                             | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[rust_policy]` and consumed by `auditors/rust_src.rs` & `toml.rs`.                  | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Docstring Prefixes & Zero-Dependency Gate (ROOM 3.3) ]------------------------------------------------ | || [B.3.1] RUST_TB ||
+|| | - - [ Group B.3.1.a: Rust Doc & Crate Firewall ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 || | doc_prefixes      : //! | /// | /*! | /**                                                                          | || [B.3] DOC_PRE   ||
 || | max_external_deps : 0                                                                                              | || [B.3] ZERO_DEP  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-|| +---[ B.4: PASSIVE CONFIG SHAPES (.FRAME / .SLATE INVARIANTS) | Z=0 COGS ]-------------------------------------------+ || [B.4] CFG_POL   ||
+|| +---[ B.4: {Circle} PASSIVE CONFIG SHAPES (.FRAME / .SLATE INVARIANTS) | Z=0 COGS ]----------------------------------+ || [B.4] CFG_POL   ||
 || | ROOM 3.4: PASSIVE CONFIG SHAPES (.FRAME / .SLATE INVARIANTS)                                                       | || [ROOM 3.4] HDR  ||
+|| | DOC: WHAT - Sets 80-col beam/trim widths & allowed binding operators (`:=`, `=>`) for `.frame`/`.slate`.           | || [B.4] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps passive structural shapes concise, deterministic & cleanly separated from bare TOML `=`.         | || [B.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[config_policy]` and enforced by `frame.rs` & `slate.rs`.                           | || [B.4] DOC_HOW   ||
+|| | ---[ B.4.1: Beam Widths & Config Binding Operators (ROOM 3.4) ]--------------------------------------------------- | || [B.4.1] CFG_TB  ||
+|| | - - [ Group B.4.1.a: Frame/Slate Geometry & Bind Ops ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.4.1.a   ||
 || | frame_beam_cols    : 80                                                                                            | || [B.4] BEAM_80   ||
 || | slate_trim_cols    : 80                                                                                            | || [B.4] TRIM_80   ||
 || | config_binding_ops : := | =>                                                                                       | || [B.4] BIND_OPS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
-|| +---[ B.5: PASSIVE DATA CONTRACT STANDARD (RANK 0 SCHEMAS) | Z=0 COGS ]----------------------------------------------+ || [B.5] DATA_POL  ||
+|| +---[ B.5: {Circle} PASSIVE DATA CONTRACT STANDARD (RANK 0 SCHEMAS) | Z=0 COGS ]-------------------------------------+ || [B.5] DATA_POL  ||
 || | ROOM 3.5: PASSIVE DATA CONTRACT STANDARD (RANK 0 SCHEMAS)                                                          | || [ROOM 3.5] HDR  ||
+|| | DOC: WHAT - Pins required `[schema]` identity keys & TOML<->Tablet structural parity switches.                     | || [B.5] DOC_WHAT  ||
+|| | DOC: WHY  - Guarantees 1:1 paired Rank-0 data contracts stay lossless across both encodings.                       | || [B.5] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[data_contract_policy]` and checked by `toml.rs`, `tablet.rs` & `track.rs`.         | || [B.5] DOC_HOW   ||
+|| | ---[ B.5.1: Schema Keys & TOML<->Tablet Parity Toggles (ROOM 3.5) ]----------------------------------------------- | || [B.5.1] DATA_TB ||
+|| | - - [ Group B.5.1.a: Rank-0 Schema & Pair Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.5.1.a   ||
 || | schema_keys                  : id | name | version | interface_rev | passivity | tablet_pair                       | || [B.5] SCH_KEYS  ||
 || | require_data_audit_closing   : true                                                                                | || [B.5] REQ_AUD   ||
 || | enforce_room_block_alignment : true                                                                                | || [B.5] ROOM_BLK  ||
 || | enforce_pair_identity_parity : true                                                                                | || [B.5] PAIR_ID   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
-|| +---[ B.6: ASCIIDOC TAGGED OPEN-BORDER & LINE CEILING POLICY | Z=0 COGS ]--------------------------------------------+ || [B.6] ADOC_POL  ||
+|| +---[ B.6: <Triangle> ASCIIDOC TAGGED OPEN-BORDER & LINE CEILING POLICY | Z=0 COGS ]---------------------------------+ || [B.6] ADOC_POL  ||
 || | ROOM 3.6: ASCIIDOC TAGGED OPEN-BORDER & LINE CEILING POLICY                                                        | || [ROOM 3.6] HDR  ||
+|| | DOC: WHAT - Locks 100-col tagged open-border beams, 100-col line cap & legacy closed-border compat.                | || [B.6] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps manuals crisp for PDF/HTML rendering while passing older closed-border docs cleanly.             | || [B.6] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[adoc_policy]` and enforced by `auditors/adoc.rs`.                                  | || [B.6] DOC_HOW   ||
+|| | ---[ B.6.1: Tagged Open-Border Beams & Line Ceiling (ROOM 3.6) ]-------------------------------------------------- | || [B.6.1] ADOC_TB ||
+|| | - - [ Group B.6.1.a: Open-Border AsciiDoc Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.6.1.a   ||
 || | adoc_max_line_cols       : 100                                                                                     | || [B.6] MAX_100   ||
 || | adoc_border_style        : open                                                                                    | || [B.6] OPEN_STY  ||
 || | adoc_ceiling_cols        : 100                                                                                     | || [B.6] CEIL_100  ||
 || | adoc_allow_closed_legacy : true                                                                                    | || [B.6] LEG_CLSD  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.6] END       ||
-|| +---[ B.7: GO 1.26 ZERO-DEP & ZERO-CGO TOOLCHAIN POLICY | Z=0 COGS ]-------------------------------------------------+ || [B.7] GO_POL    ||
+|| +---[ B.7: <Triangle> GO 1.26 ZERO-DEP & ZERO-CGO TOOLCHAIN POLICY | Z=0 COGS ]--------------------------------------+ || [B.7] GO_POL    ||
 || | ROOM 3.7: GO 1.26 ZERO-DEP & ZERO-CGO TOOLCHAIN POLICY                                                             | || [ROOM 3.7] HDR  ||
+|| | DOC: WHAT - Enforces Go >=1.26 minimum version, `//` GoDoc prefixes, 0 third-party deps & zero CGO.                | || [B.7] DOC_WHAT  ||
+|| | DOC: WHY  - Preserves pure-stdlib static portability for Track 7 `infra/omni`, `cpi-si` & FaithNet.                | || [B.7] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[go_policy]` and enforced by `auditors/go_src.rs`.                                  | || [B.7] DOC_HOW   ||
+|| | ---[ B.7.1: Go Version Floor, Docs & Zero-CGO Firewall (ROOM 3.7) ]----------------------------------------------- | || [B.7.1] GO_TB   ||
+|| | - - [ Group B.7.1.a: Pure-Stdlib Go 1.26 Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.7.1.a   ||
 || | go_min_version       : 1.26                                                                                        | || [B.7] GO_MIN    ||
 || | go_doc_prefixes      : //                                                                                          | || [B.7] GO_DOC    ||
 || | go_max_external_deps : 0                                                                                           | || [B.7] GO_DEPS   ||
 || | go_forbid_cgo        : true                                                                                        | || [B.7] GO_NOCGO  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.7] END       ||
-|| +---[ B.8: TOML OPTION 1 BLOCK 1 & X-HEMISPHERE PARITY POLICY | Z=0 COGS ]-------------------------------------------+ || [B.8] TOML_POL  ||
+|| +---[ B.8: {Circle} TOML OPTION 1 BLOCK 1 & X-HEMISPHERE PARITY POLICY | Z=0 COGS ]----------------------------------+ || [B.8] TOML_POL  ||
 || | ROOM 3.8: TOML OPTION 1 BLOCK 1 & X-HEMISPHERE PARITY POLICY                                                       | || [ROOM 3.8] HDR  ||
+|| | DOC: WHAT - Pins comment-only Block 1, X-Hemisphere `[schema]`/`[track]` parity & Cargo version prefix check.      | || [B.8] DOC_WHAT  ||
+|| | DOC: WHY  - Prevents TOML declarations from silently contradicting Block 1 metadata axioms.                        | || [B.8] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[toml_policy]` and enforced by `auditors/toml.rs`.                                  | || [B.8] DOC_HOW   ||
+|| | ---[ B.8.1: Block 1 Discipline & X-Hemisphere Parity Keys (ROOM 3.8) ]-------------------------------------------- | || [B.8.1] TOML_TB ||
+|| | - - [ Group B.8.1.a: TOML Option-1 & Parity Keys ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.8.1.a   ||
 || | toml_block1_comment_only         : true                                                                            | || [B.8] CMT_ONLY  ||
 || | toml_enforce_x_hemisphere_parity : true                                                                            | || [B.8] X_PARITY  ||
 || | toml_schema_parity_keys          : id | version | coordinate | interface_rev                                       | || [B.8] SCH_PAR   ||
 || | toml_track_parity_keys           : version | coordinate | interface_rev                                            | || [B.8] TRK_PAR   ||
 || | toml_cargo_version_prefix_match  : true                                                                            | || [B.8] CRG_VER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.8] END       ||
-|| +---[ B.9: MARKDOWN OPEN-BORDER & 80-COL LEGACY POLICY | Z=0 COGS ]--------------------------------------------------+ || [B.9] MD_POL    ||
+|| +---[ B.9: <Triangle> MARKDOWN OPEN-BORDER & 80-COL LEGACY POLICY | Z=0 COGS ]---------------------------------------+ || [B.9] MD_POL    ||
 || | ROOM 3.9: MARKDOWN OPEN-BORDER & 80-COL LEGACY POLICY                                                              | || [ROOM 3.9] HDR  ||
+|| | DOC: WHAT - Locks 100-col HTML open-border seams, 100-col ceiling & 80-col legacy BIOS/README retention.           | || [B.9] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps public READMEs & `.agents/` BIOS docs crisp while guarding `.adoc` parity.                       | || [B.9] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[md_policy]` and enforced by `auditors/md.rs`.                                      | || [B.9] DOC_HOW   ||
+|| | ---[ B.9.1: HTML Open-Border Beams & Legacy 80-Col Guard (ROOM 3.9) ]--------------------------------------------- | || [B.9.1] MD_TB   ||
+|| | - - [ Group B.9.1.a: Markdown Open-Border Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.9.1.a   ||
 || | md_max_line_cols       : 100                                                                                       | || [B.9] MAX_100   ||
 || | md_border_style        : html_comment_open                                                                         | || [B.9] HTML_OPN  ||
 || | md_ceiling_cols        : 100                                                                                       | || [B.9] CEIL_100  ||
 || | md_allow_80_col_legacy : true                                                                                      | || [B.9] LEG_80    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.9] END       ||
-||   + - [ B.10: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [B.10] WHY      ||
-||   : For Everyday Builders: Groups all language rules by kind so C, Rust, Go, TOML, .adoc & .md stay tidy.            : || [B.10] HUMAN    ||
-||   : For Systems Programmers & Architects: Locks 1:1 keys for C, Rust 2024, Go 1.26, TOML, .adoc, .md & data.         : || [B.10] ENGINE   ||
-||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.10] CONTRACT ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.10] FLOOR    ||
+|| +---[ B.10: <Triangle> GNU MAKEFILE OPTION A & ZERO-TAB POLICY | Z=0 COGS ]------------------------------------------+ || [B.10] MK_POL   ||
+|| | ROOM 3.10: GNU MAKEFILE OPTION A & ZERO-TAB POLICY                                                                 | || [ROOM 3.10] HDR ||
+|| | DOC: WHAT - Enforces zero literal TABs, zero active backslashes, zero Python, `.RECIPEPREFIX` & `.ONESHELL:`.      | || [B.10] DOC_WHAT ||
+|| | DOC: WHY  - Promotes root & clean-room Makefiles to first-class Option A `143`-col citizens under `omnicheck`.     | || [B.10] DOC_WHY  ||
+|| | DOC: HOW  - Mirrored 1:1 with `[makefile_policy]` and enforced by `auditors/makefile.rs` (`omnicheck make`).       | || [B.10] DOC_HOW  ||
+|| | ---[ B.10.1: Zero-Tab, Zero-Backslash & Shell Recipe Guards (ROOM 3.10) ]----------------------------------------- | || [B.10.1] MK_TB  ||
+|| | - - [ Group B.10.1.a: First-Class Option A Makefile Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.10.1.a  ||
+|| | makefile_forbid_tabs          : true                                                                               | || [B.10] NO_TAB   ||
+|| | makefile_forbid_backslashes   : true                                                                               | || [B.10] NO_BSL   ||
+|| | makefile_forbid_python        : true                                                                               | || [B.10] NO_PY    ||
+|| | makefile_require_recipeprefix : true                                                                               | || [B.10] RCP_RQ   ||
+|| | makefile_require_oneshell     : true                                                                               | || [B.10] OSH_RQ   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.10] END      ||
+||   + - [ B.11: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [B.11] WHY      ||
+||   : For Everyday Builders: Groups all language rules by kind so C, Rust, Go, TOML, .adoc, .md & Makefiles stay tidy. : || [B.11] HUMAN    ||
+||   : For Intermediate Developers: Covers all 10 policy matrices (ROOM 3.1..3.10, including zero-tab Makefile policy)  : || [B.11] INTERMED ||
+||   :   so every language auditor and formatter shares one verified stone reference sheet.                             : || [B.11] INTERMED+||
+||   : For Senior Engineers & CPI-SI Agents: Locks 1:1 keys for C, Rust 2024, Go 1.26, TOML, .adoc, .md & Makefile.     : || [B.11] ENGINE   ||
+||   : @body_contract class=tablet_body.rules | archetype=data_contract | no_leak=true | audience=tri                   : || [B.11] CONTRACT ||
+||   : @body_contract+ schema_tier=standard | subsections=10 | groups=10                                                : || [B.11] CONTR_2  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.11] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Policy Parity & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | 4x4 Proof & DAR Stone Twin   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX & LANGUAGE POLICY VERIFICATION BENCH | Z=0 BENCH ]-----------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | [A.1] [VERIFY]   Always Pass   : Check ROOM 4.1 counts against `language_policies.toml` `[audit.parity]` cleanly.  | || [A.0] STEP_1    ||
-|| | [A.2] [VALIDATE] [ASSERT] Live : Verify via `./target/release/omnicheck rules -v` & `seal --verify` read-only.     | || [A.0] STEP_2    ||
-|| | [A.3] [EMERGE]   [PROOF]  Gate : Confirm `@audit_contract` honesty & quad-state T4 tripwires before Block 5.       | || [A.0] STEP_3    ||
+|| +---[ A.0: QA INDEX & LANGUAGE POLICY 4x4 BENCH (A.0 -> A.1..A.6) | Z=0 BENCH ]--------------------------------------+ || [A.0] QA_INDEX  ||
+|| | - [class]   tablet_audit.rules : Stone twin of `language_policies.toml` 4x4 proof bench & DAR map.                 | || [A.0] HOST_CLS  ||
+|| | - [A.1]     [VERIFY]   Always Pass   : Check ROOM 4.1 counts against `language_policies.toml` `[audit.parity]` 1:1.| || [A.0] STEP_1    ||
+|| | - [A.2]     [VALIDATE] Never Fail    : Hostile allocator, crate, tab & shebang fail-closed rejection gates.        | || [A.0] STEP_2    ||
+|| | - [A.3]     [ASSERT]   Live Relations: `./target/release/omnicheck rules -v` & `seal --verify` non-destructive.    | || [A.0] STEP_3    ||
+|| | - [A.4]     [EMERGE]   1-Layer Up    : Track 7 Layer 0 -> 18 auditors 1 layer up, 4-Signal Quad & DAR_MAP.         | || [A.0] STEP_4    ||
+|| | - [A.5]     [PROOF]    Proof Sheet   : Validity=VALID | Soundness=SOUND | Escalations=NONE | Verdict=+1:PROCEED.   | || [A.0] STEP_5    ||
+|| | - [A.6]     [WHY]      Tri-Aud/Seal  : Tri-audience WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).          | || [A.0] STEP_6    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-|| +---[ A.1: MACHINE-READABLE POLICY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
+|| +---[ A.1: [VERIFY] SECTION 1 - ALWAYS PASS (POLICY PARITY BOUNDS) | Z=0 ALWAYS_PASS ]-------------------------------+ || [A.1] PARITY    ||
 || | ROOM 4.1: MACHINE-READABLE POLICY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||
-|| | c_std_count         : 4                                                                                            | || [A.1] C_CNT     ||
-|| | cpp_std_count       : 3                                                                                            | || [A.1] CXX_CNT   ||
-|| | tape_spine_count    : 5                                                                                            | || [A.1] TAPE_CNT  ||
-|| | flow_op_count       : 5                                                                                            | || [A.1] FLOW_CNT  ||
-|| | config_op_count     : 2                                                                                            | || [A.1] CFG_CNT   ||
-|| | schema_key_count    : 6                                                                                            | || [A.1] SCH_CNT   ||
-|| | require_tablet_pair : true                                                                                         | || [A.1] PAIR_REQ  ||
+|| | DOC: WHAT - Locks exact C/C++/Omni/Config/Schema counts & all 10 language/format policy matrices.                  | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any Section 1 count drift halts immediately on broken or missing polyglot rules.                       | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Compared 1:1 against `language_policies.toml` `[audit.parity]` & `RuleSet::builtin_rev5()`.            | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Machine-Readable Policy Matrix Counts (ROOM 4.1) ]---------------------------------------------------- | || [A.1.1] PARITY  ||
+|| | - - [ Group A.1.1.a: Polyglot Policy Parity Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+|| | c_std_count                  : 4                                                                                   | || [A.1] C_CNT     ||
+|| | cpp_std_count                : 3                                                                                   | || [A.1] CXX_CNT   ||
+|| | tape_spine_count             : 5                                                                                   | || [A.1] TAPE_CNT  ||
+|| | flow_op_count                : 5                                                                                   | || [A.1] FLOW_CNT  ||
+|| | config_op_count              : 2                                                                                   | || [A.1] CFG_CNT   ||
+|| | schema_key_count             : 6                                                                                   | || [A.1] SCH_CNT   ||
+|| | expected_policy_matrix_count : 10                                                                                  | || [A.1] MTX_CNT   ||
+|| | require_tablet_pair          : true                                                                                | || [A.1] PAIR_REQ  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
-|| +---[ A.2: VERIFICATION BENCH & QUAD-STATE T4 TRIPWIRES | Z=0 TRIPWIRES ]--------------------------------------------+ || [A.2] TRIPWIRES ||
-|| | Verify Command : ./target/release/omnicheck rules -v  (checks TOML <-> tablet <-> compiled RuleSet parity)         | || [A.2] CMD       ||
-|| | +1:PROCEED     : All C/C++, Omni/Tape, Rust, config & data-contract counts match `language_policies.toml` 1:1.     | || [A.2] TRIP_POS1 ||
-|| | 0:AWAIT        : Valid legacy configs graded cleanly while Tier 1 OmniCode syntax stays unfrozen.                  | || [A.2] TRIP_0    ||
-|| | -1:ROLLBACK    : Heap allocator in bedrock C, external Rust crate leak, or rule-pair count mismatch.               | || [A.2] TRIP_NEG1 ||
-|| | NULL:HALT      : Missing companion `language_policies.toml` or W^X shebang breach halting rule loader.             | || [A.2] TRIP_NULL ||
+|| +---[ A.2: [VALIDATE] SECTION 2 - NEVER FAIL (ADVERSARIAL FAULT INJECTION) | Z=0 NEVER_FAIL ]------------------------+ || [A.2] VALIDATE  ||
+|| | DOC: WHAT - Declares fail-closed `-1:ROLLBACK` / `NULL:HALT` triggers on heap leaks, crates, tabs & W^X breaches.  | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves language auditors reject forbidden libc, external crates, literal tabs & missing twins cleanly. | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Exercised non-destructively in `omnicheck` unit/functional suites with zero disk mutation.             | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Adversarial Fault Matrix ]---------------------------------------------------------------------------- | || [A.2.1] FAULTS  ||
+|| | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | reject_bedrock_alloc  : returns -1:ROLLBACK when malloc/calloc leaks into freestanding C                           | || [A.2] C_ALLOC   ||
+|| | reject_external_dep   : returns -1:ROLLBACK on external Rust crate, Go CGO, or literal Makefile tab                | || [A.2] EXT_DEP   ||
+|| | reject_missing_tablet : triggers NULL:HALT on missing language_policies.toml or #! W^X breach                      | || [A.2] NO_TOML   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
-||   : For Everyday Builders: Verifies that policy counts match before checking source code across tracks.              : || [A.3] HUMAN     ||
-||   : For Verifiers & Systems Architects: Non-destructive count lock across C, Rust, `.tape` & data contracts.         : || [A.3] ENGINE    ||
-||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+|| +---[ A.3: [ASSERT] SECTION 3 - LIVE ASSERTIONS (DYNAMIC RELATIONS) | Z=0 ASSERTIONS ]-------------------------------+ || [A.3] ASSERT    ||
+|| | DOC: WHAT - Captures live triangle parity across `language_policies.tablet`, `.toml` & `RuleSet::builtin_rev5()`.  | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero stale snapshots: `< +1:CLEAR` flags Data Load, Axiom Config, or Theorem Logic drift immediately.  | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive `omnicheck rules -v` & `seal --verify` prove exact agreement across all 10 matrices.   | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Relational Catches ]----------------------------------------------------------------------------- | || [A.3.1] LIVE    ||
+|| | - - [ Group A.3.1.a: Live Triangle Parity Commands ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | verify_cmd           : ./target/release/omnicheck rules -v                                                         | || [A.3] VFY_CMD   ||
+|| | seal_cmd             : ./target/release/omnicheck seal --verify                                                    | || [A.3] SEALCMD   ||
+|| | relational_invariant : language_policies.tablet == language_policies.toml == RuleSet::builtin_rev5                 | || [A.3] REL_INV   ||
+|| | below_clear_action   : flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)                            | || [A.3] FLAG      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+|| +---[ A.4: [EMERGE] SECTION 4 - 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR MAP | Z=0 EMERGENCE ]----------------------+ || [A.4] EMERGE    ||
+|| | DOC: WHAT - Places language policies on Track 7 Layer 0, mapping 4-Signal Quad semantics & O(1) DAR coordinates.   | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only emergence stops cross-language policy loops while DAR pointers pinpoint faults fast.      | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Combines rung boundary, quad states (`CLEAR/CATCH/THROW/TRIPWIRE`) & `DAR_MAP` repair targets.         | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Composition, Quad Signals & DAR Map ]---------------------------------------------------- | || [A.4.1] EMRG_HD ||
+|| | - - [ Group A.4.1.a: Rung, Quad Semantics & O(1) Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | rung_and_dag         : Track 7 Layer 0 -> all 18 language auditors 1 layer up (forward-only; Halting Gate NULL)    | || [A.4] RUNG      ||
+|| | +1:CLEAR  | 0:CATCH  : All 10 policy matrices 1:1 vs Tier 1 living Omni grammar held at VALID/UNSOUND (0:AWAIT)    | || [A.4] SIG_POS   ||
+|| | -1:THROW  | NULL:TRP : Allocator, crate, tab or count skew (`[A.1..A.4]` DAR) vs missing twin/W^X (`NULL:HALT`)    | || [A.4] SIG_NEG   ||
+|| | DAR_MAP              : A.1=[audit.parity]@R20 | A.2=auditors/*@R10 | A.3=toml_twin@R15 | A.4=rules.rs@R5           | || [A.4] DAR_MAP   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+|| +---[ A.5: [PROOF] PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 PROOF_SHEET ]------------------------------------------+ || [A.5] PROOF     ||
+|| | DOC: WHAT - Summarizes A.1..A.4 verdicts, Valid vs Sound classification & Block 4 -> Block 5 readiness.            | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps quarantined/Tier-1 `0:AWAIT` grammars separate from Sound `+1:PROCEED` language gates.           | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 `C.3` Proof Card (`proof_bound=true`) before closing seal executes.               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Summary ]------------------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass     : +1:CLEAR  |  sec2_never_fail : +1:CLEAR  |  sec3_assertions : +1:CLEAR  |  sec4 : +1:CLEAR  | || [A.5] SECS      ||
+|| | validity / soundness : VALID / SOUND  |  escalations : NONE  |  t4_verdict : +1:PROCEED                            | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [A.6] WHY       ||
+||   : For Everyday Builders: Verifies that policy counts match before checking source code across tracks.              : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Locks all 10 policy matrices (including `[makefile_policy]`) 1:1 across twins.      : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive count lock across C, Rust, Go, Makefile, `.tape` & data.   : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.rules | archetype=data_contract | verify=true | validate=true                 : || [A.6] CONTRACT  ||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [A.6] CONTRACT+ ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                      : || [A.6] CONTRACT++||
+||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=5 | groups=5                                  : || [A.6] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
+|| | - [class] tablet_closing.rules : C.1 PLAY | C.2 PROJECT Exits+Rails | C.3 RECORD | C.4 COMMIT | C.5 WITNESS+3rdKey | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
-|| +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & POLICY PARITY SEAL | Z=0 PORT ]----------------------------------+ || [C.1] PORT_BOX  ||
-|| | ROOM 5.1: TRACK 7 CONSUMER & POLICY PARITY SEAL                                                                    | || [ROOM 5.1] HDR  ||
-|| | consumer : track_7:validator/omnicheck                                                                             | || [C.1] CONSUMER  ||
-|| | t4_state : +1:PROCEED                                                                                              | || [C.1] T4_STATE  ||
-|| | status   : TRACK7_LANGUAGE_POLICIES_SEALED                                                                         | || [C.1] STATUS    ||
-|| | - proceed  : +1:PROCEED   ( C/C++, Rust, `.omni`/`.tape` & config policies aligned 1:1 with TOML pair )            | || [C.1] POS_1     ||
-|| | - await    : 0:AWAIT      ( Tier 1 OmniCode syntax kept unfrozen while core bedrock bounds remain enforced )       | || [C.1] POS_2     ||
-|| | - rollback : -1:ROLLBACK  ( Policy mismatch, zero-heap breach, external dependency, or malformed schema )          | || [C.1] POS_3     ||
-|| | - halt     : NULL:HALT    ( Unpaired tablet or corrupt seal halting validator startup )                            | || [C.1] POS_4     ||
-|| | - batons   : omnicheck::rules | c_src | rust_src | omni_tape | frame | slate | language_policies.toml              | || [C.1] CONSUMERS ||
+|| +---[ C.1: [PLAY] TRACK 7 CONSUMER & LIFECYCLE DELEGATION | Z=0 PLAY ]-----------------------------------------------+ || [C.1] PLAY      ||
+|| | DOC: WHAT - Declares `rule_contract` role, `stateless_exempt` lifecycle & downstream polyglot auditor consumers.   | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden init: `omnicheck::rules` loads & distributes all 10 policy matrices deterministically.     | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers confirm Block 4 `A.5` Proof Sheet before consuming `language_policies.tablet`.               | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Rule Baton Consumers & Orchestrator Delegation ]------------------------------------------------------ | || [C.1.1] HANDOFF ||
+|| | - - [ Group C.1.1.a: Handoff Role & Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+|| | role            : rule_contract | lifecycle : stateless_exempt | orchestrator : track_7:omnicheck::rules           | || [C.1] LIFECYCLE ||
+|| | baton_consumers : [omnicheck_rules, polyglot_auditors, language_policies_toml]                                     | || [C.1] CONSUMERS ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-||   : For Everyday Builders: Confirms every language's safety boundaries are sealed and identical in both files.       : || [C.2] HUMAN     ||
-||   : For Systems Programmers & Consumers: Releases verified polyglot policy lock to omnicheck auditors at T4=+1.      : || [C.2] ENGINE    ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
-||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
-||   : @scripture_third_key Deuteronomy 1:7 (open:WEB) [C20.40[-0000]]                                                  : || [C.4] 3RD_KEY   ||
-||   :   "turn, and take your journey, and go to the hill country of the Amorites, and to all [the places] near there,  : || [C.4] 3RD_TXT   ||
-||   :    in the Arabah, in the hill country, and in the lowland, and in the South, and by the seashore, the land of the: || [C.4] 3RD_TXT+  ||
-||   :    Canaanites, and Lebanon, as far as the great river, the river Euphrates."                                     : || [C.4] 3RD_TXT+  ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 PROJECT ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.            | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Safe stopping comes first: Single HALT recovers via 0:AWAIT while Double HALT locks autonomously.      | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` back to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Double-Rail Walk ]------------------------------------------------- | || [C.2.1] POS_HDR ||
+|| | - - [ Group C.2.1.a: Quad-State Exits & Reverse-Walk Rails ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+|| | - proceed  : +1:PROCEED   ( All 10 language & Makefile policies aligned 1:1 with language_policies.toml )          | || [C.2] POS_1     ||
+|| | - await    : 0:AWAIT      ( Tier 1 OmniCode syntax kept unfrozen while core bedrock bounds remain enforced )       | || [C.2] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Policy mismatch, zero-heap breach, literal tab, external dep, or malformed schema )    | || [C.2] POS_3     ||
+|| | - halt     : NULL:HALT    ( Single HALT awaits repair; Double HALT <-- + --> locks validator autonomously )        | || [C.2] POS_4     ||
+|| | - rails    : Double-Rail Audit<->Closing (reverse walk Closing <-- Audit on !=+1; stopping at Block 2/1 ruler)     | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 RECORD ]---------------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.1: TRACK 7 CONSUMER & POLICY PARITY SEAL                                                                    | || [ROOM 5.1] HDR  ||
+|| | DOC: WHAT - Binds Body + Audit `A.5` Proof Sheet into one authoritative Closing Proof Card (`ROOM 5.1`).           | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over non-`+1:PROCEED` proofs.          | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 `v0.2.0-dev` coordinate ahead of `[COMMIT]`.                   | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Closing Proof Card Record (ROOM 5.1) ]---------------------------------------------------------------- | || [C.3.1] CARD_HD ||
+|| | - - [ Group C.3.1.a: Authoritative State Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                      | || [C.3] PROOF_REF ||
+|| | consumer        : track_7:validator/omnicheck | status : TRACK7_LANGUAGE_POLICIES_SEALED                           | || [C.3] CONSUMER  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT CHECK & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles back to Block 1.   : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.rules | archetype=data_contract | role=rule_contract | baton_consumers=3  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                    : || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=3 | groups=3                 : || [C.4] CONTR_3   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+||   : For Everyday Builders: Confirms every language's safety boundaries are sealed and identical in both files.       : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Releases 10 verified policy matrices (C through Makefile) to all 18 auditors.       : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified polyglot policy lock to omnicheck auditors at T4=+1.     : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : Tablet & TOML policy twins agree 1:1; passing baton to omnicheck auditors.    : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly while Tier 1 living OmniCode grammar stays unfrozen.             : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags allocator leak, literal tab, crate drift, or twin skew.    : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Missing TOML twin or corrupt HMAC seal locks rule loading for Operator check. : || [C.5] WIT_NULL  ||
+||   : @scripture_third_key Deuteronomy 1:7 (open:WEB) [C20.40[-0000]]                                                  : || [C.5] 3RD_KEY   ||
+||   :   "turn, and take your journey, and go to the hill country of the Amorites, and to all [the places] near there,  : || [C.5] 3RD_TXT   ||
+||   :    in the Arabah, in the hill country, and in the lowland, and in the South, and by the seashore, the land of the: || [C.5] 3RD_TXT+  ||
+||   :    Canaanites, and Lebanon, as far as the great river, the river Euphrates."                                     : || [C.5] 3RD_TXT+  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 +=============================================================================================================================================+

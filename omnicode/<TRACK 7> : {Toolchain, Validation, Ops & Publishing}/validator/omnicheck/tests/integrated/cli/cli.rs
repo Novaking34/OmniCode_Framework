@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.integrated.cli
 // @layer         Track 7: Verification Floor - Tier 3 CLI Integration
 // @archetype     verification | integrated_domain_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 CLI Integration (`cli` -> `rules` -> `auditors`)
@@ -155,6 +155,65 @@ fn test_int_cli_sec3_invariants_json_escapes_messages() {
     let txt = String::from_utf8(out).unwrap();
     assert!(txt.contains("\\\"dir"));
     assert!(txt.contains("\"verdict\":\"-1:ROLLBACK\""));
+}
+
+#[test]
+fn test_int_cli_sec3_directory_bundle_reports_auditable_and_skipped() {
+    let dir = TempDirGuard::new("cli_dir_bundle");
+    let _rs = dir.write(
+        "ok.rs",
+        b"// BLOCK 1:\n// BLOCK 2:\n//! Clean.\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+    );
+    let _mk = dir.write("Makefile", b"all:\n\techo skip\n");
+    let _doc = dir.write("README.adoc", b"= Ignored By Rust And Fmt\n");
+    let _txt = dir.write("notes.txt", b"plain text\n");
+    let dir_s = dir.path().display().to_string();
+
+    let mut out = Vec::new();
+    let mut err = Vec::new();
+    let code = run_standalone_cli(&args(&["rust".into(), dir_s.clone()]), &mut out, &mut err);
+    let txt = String::from_utf8(out).unwrap();
+    assert_eq!(code, ExitCode::from(0), "out={txt}");
+    assert!(txt.contains("can audit 1 file(s): ok.rs"), "out={txt}");
+    assert!(txt.contains("cannot audit 3 file(s):"), "out={txt}");
+    assert!(txt.contains("Makefile"), "out={txt}");
+    assert!(txt.contains("README.adoc"), "out={txt}");
+    assert!(txt.contains("notes.txt"), "out={txt}");
+    assert!(txt.contains("checked=1 errors=0"), "out={txt}");
+
+    let mut out_fmt = Vec::new();
+    let mut err_fmt = Vec::new();
+    let code_fmt = run_standalone_cli(
+        &args(&["fmt".into(), "--check".into(), dir_s]),
+        &mut out_fmt,
+        &mut err_fmt,
+    );
+    let txt_fmt = String::from_utf8(out_fmt).unwrap();
+    assert_eq!(code_fmt, ExitCode::from(0), "fmt out={txt_fmt}");
+    assert!(
+        txt_fmt.contains("can audit 2 file(s): Makefile, ok.rs"),
+        "fmt={txt_fmt}"
+    );
+    assert!(txt_fmt.contains("cannot audit 2 file(s):"), "fmt={txt_fmt}");
+    assert!(txt_fmt.contains("README.adoc"), "fmt={txt_fmt}");
+    assert!(txt_fmt.contains("notes.txt"), "fmt={txt_fmt}");
+    assert!(txt_fmt.contains("checked=2 errors=0"), "fmt={txt_fmt}");
+
+    let empty = TempDirGuard::new("cli_dir_bundle_empty");
+    let _only = empty.write("notes.txt", b"no rust here\n");
+    let mut out_empty = Vec::new();
+    let mut err_empty = Vec::new();
+    let code_empty = run_standalone_cli(
+        &args(&["rust".into(), empty.path().display().to_string()]),
+        &mut out_empty,
+        &mut err_empty,
+    );
+    let txt_empty = String::from_utf8(out_empty).unwrap();
+    assert_eq!(code_empty, ExitCode::from(1), "empty={txt_empty}");
+    assert!(
+        txt_empty.contains("Directory bundle contains 0 files auditable by 'rust'"),
+        "empty={txt_empty}"
+    );
 }
 
 #[test]

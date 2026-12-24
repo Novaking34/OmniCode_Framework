@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.closing
 // @layer         Track 7: Automated Toolchain - Tier-2 Isolated Unit Suite
 // @archetype     verification | unit_mirror_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Closing Auditor (`omnicheck::auditors::closing`)
@@ -289,6 +289,43 @@ fn test_unit_closing_sec5_class_profiles_double_rail_proof_commit_and_witness() 
     assert!(p_bad.contradictions.iter().any(|c| c.contains("commit_mode")));
     assert!(p_bad.contradictions.iter().any(|c| c.contains("double_rail")));
     assert!(p_bad.contradictions.iter().any(|c| c.contains("witness_states")));
+
+    let cfg_ok = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "# AUDIT --> CLOSING | T4 Switch\n",
+        "# WHY: For Everyday Builders: a. For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @closing_contract class=cargo_closing.config | archetype=data_contract\n",
+        "# @closing_contract+ audience=tri | schema_tier=standard | t4_positions=4\n",
+        "# @closing_contract+ third_key=true | no_leak=true\n",
+        "[term]\ncolor = \"auto\"\nunicode = false\n",
+        "# +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT\n",
+        "# @scripture_third_key Genesis 17:15 (open:WEB) [C1.169]\n",
+    );
+    let mut r_cfg = CheckReport::default();
+    let a_cfg = audit_closing_with_rules(
+        Path::new(".cargo/config.toml"),
+        cfg_ok,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_cfg,
+    );
+    assert!(a_cfg.profile.has_cargo_term_table);
+    assert!(a_cfg.profile.has_tri_audience);
+    assert!(a_cfg.profile.contradictions.is_empty(), "{:?}", a_cfg.profile.contradictions);
+    assert_eq!(r_cfg.error_count(), 0);
+
+    let cfg_wrong_sub =
+        cfg_ok.replace("class=cargo_closing.config", "class=cargo_closing.manifest");
+    let mut r_bad = CheckReport::default();
+    let a_bad = audit_closing_with_rules(
+        Path::new(".cargo/config.toml"),
+        &cfg_wrong_sub,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_bad,
+    );
+    assert_eq!(a_bad.tier, ClosingTier::Misaligned);
 }
 
 // =============================================================================

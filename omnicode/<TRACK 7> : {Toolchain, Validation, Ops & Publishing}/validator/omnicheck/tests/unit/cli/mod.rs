@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.cli
 // @layer         Track 7: Verification Floor - Tier 2 CLI Unit Isolation
 // @archetype     verification | unit_test_module
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Dual-Mode POSIX CLI (`omnicheck::cli`)

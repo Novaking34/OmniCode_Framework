@@ -1,0 +1,67 @@
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | <STONE> Relief, Stele Grids & Clamps        | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief Map | [B.1] Primary Stele | [B.2] Clamp Surfaces | [B.3] Golden Vectors | [B.4] Contract    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: [MIN/REQ] INTERNAL ORG CHART, <RELIEF> SILICON SCHEMATIC & SHAPE MAP (B.1..B.3 -> B.4) | Z=0 CHAMBER ]----+ || [MIN/REQ] B.0   ||
+|| | ROOM 3.0: VISUAL <RELIEF> MONOLITH PARTITION & COMPOSITE STONE PIPELINE                                            | || [B.0] MAP       ||
+|| |  <RELIEF> 144-BYTE SOVEREIGN STONE RECORD STRIDE (`143 VISIBLE COLS + 1 LF = 144 B` | `X=72` MIRROR AXIS):         | || [VIS] STRIDE    ||
+|| |  +---+---------------------------------------------------------------------------------+---+-------------------+   | || [VIS] BAR_TOP   ||
+|| |  | || | ROOM X.Y CARVED COURT (`L(10) = 121` CONTENT COLS | `Z=0` CHAMBERS / `Z=-1` ::) | || | 17B GUTTER TAG |||  | || [VIS] BAR_MID   ||
+|| |  +---+---------------------------------------------------------------------------------+---+-------------------+   | || [VIS] BAR_BOT   ||
+|| |  STONE PIPELINE: [O.1 ROOM 2.1 Schema] => [O.3 <CLAMP> Pins] => [B.1 <STELE> Grid] => [B.2 <CLAMP> Surfaces]       | || [VIS] PIPELINE  ||
+|| |  - [class]  tablet_body.<abi|error_codes|profile|config|rules> : Passive carved stone tables & visual reliefs.     | || [B.0] HOST_CLS  ||
+|| |  - [B.1]    [MIN/REQ] [Square]   ROOM 3.1 <STELE>  : 6-col engraved record grid paired with right-gutter tags.     | || [B.0] ITEM_1    ||
+|| |  - [B.2]    [STD]     <Triangle> ROOM 3.2 <CLAMP>  : Bounded surface/valve rail matrix clamped to min fallback.    | || [B.0] ITEM_2    ||
+|| |  - [B.3]    [OPT/EXT] {Circle}   ROOM 3.3 Vectors  : Published golden witnesses & outward consumer port strip.     | || [B.0] ITEM_3    ||
+|| |  - [B.4]    [MIN/REQ] {Circle}   Tri-Aud & Contract: Everyday + Intermediate + Senior/CPI-SI WHY & @body_contract. | || [B.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: [MIN/REQ] [Square] <STELE> PRIMARY ENGRAVED RECORD GRID (3 TIERS) | Z=0 CHAMBER ]-------------------------+ || [MIN/REQ] B.1   ||
+|| | ROOM 3.1: PRIMARY CARVED RECORD STELE (6-COL PIPE MATRIX + RIGHT-GUTTER INDEX WITNESSES)                           | || [B.1] HEADER    ||
+|| | DOC: WHAT - Carves fixed-width structured rows into a 6-column pipe matrix anchored by right-hand gutter tags.     | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Lets humans scan aligned columns visually while zero-heap C/Rust parsers split pipes in O(1) per row.  | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - `auditors/body.rs` counts >=6-col data rows (`records=3`) and `[TIER N]` gutters (`tiers=3`) live.     | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Carved 6-Column Primary Stele Matrix (ROOM 3.1) ]----------------------------------------------------- | || [B.1.1] STELE   ||
+|| | - - [ Group B.1.1.a: Tier Rungs (min, ideal, max) ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+|| | IDX | HEX  | SYMBOL      | CLAMP_RAIL | ALIGN_B | ARCHITECTURAL SUMMARY                                            | || [HDR]           ||
+|| +-----+------+-------------+------------+---------+------------------------------------------------------------------+ || [DIV]           ||
+|| |   0 | 0x01 | TIER_MIN    | [16, 256]  |      32 | Survival floor rung with 288 B slab & zero-heap guarantee        | || [TIER 1] MIN    ||
+|| |   1 | 0x02 | TIER_IDEAL  | [16, 256]  |      64 | Balanced workstation rung with 576 B slab & 64 B cacheline       | || [TIER 2] IDEAL  ||
+|| |   2 | 0x03 | TIER_MAX    | [16, 256]  |     128 | Elastic ceiling rung with 1152 B slab & full multi-core lane     | || [TIER 3] MAX    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: [STD] <Triangle> <CLAMP> BOUNDED SURFACE / POLICY RAIL MATRIX (2 SURFACES) | Z=0 CHAMBER ]----------------+ || [STD] B.2 CLMP  ||
+|| | ROOM 3.2: BOUNDED SURFACE & CLAMP RAIL MATRIX                                                                      | || [B.2] HEADER    ||
+|| | DOC: WHAT - Pairs each operational surface or policy knob with its fallback detent and read-only probe clamp.      | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps tunable rails and fallback guarantees right beside the surface name so nothing drifts silent.    | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - 4-column `<CLAMP>` table tagged with `[SURF N]` gutters (`surfaces=2`) without inflating B.1 records.  | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Bounded Surface & Fallback Clamp Matrix (ROOM 3.2) ]-------------------------------------------------- | || [B.2.1] CLAMP   ||
+|| | - - [ Group B.2.1.a: Clock & Storage Safety Guarantees ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+|| | SURFACE       | FALLBACK | PROBE_MODE | BOUNDED GUARANTEE                                                          | || [HDR]           ||
+|| +---------------+----------+------------+----------------------------------------------------------------------------+ || [DIV]           ||
+|| | clock_entropy | min      | read_only  | Monotonic tick source never walks backward; deterministic fallback seed    | || [SURF 1] CLOCK  ||
+|| | storage       | min      | read_only  | 512 B floppy-invariant sectors or compiled .rodata ROM defaults            | || [SURF 2] STORE  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: [OPT/EXT] {Circle} GOLDEN INTEROPERABILITY VECTORS & OUTWARD SEAMS | Z=0 CHAMBER ]------------------------+ || [OPT/EXT] B.3   ||
+|| | ROOM 3.3: CANONICAL GOLDEN WITNESSES & READ-ONLY CONSUMER SEAMS                                                    | || [B.3] HEADER    ||
+|| | DOC: WHAT - Records deterministic ground-truth witness vectors and read-only outward Track consumer ports.         | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Gives C, Rust, and Assembly probes shared stone vectors to verify identical parsing across targets.    | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Compact 3-column witness table + key-colon outward seam line inside passive Rank 0 stone.              | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Golden Witness Vectors & Consumer Port Strip (ROOM 3.3) ]--------------------------------------------- | || [B.3.1] VECTORS ||
+|| | - - [ Group B.3.1.a: Deterministic Stride & Twin Parity Vectors ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+|| | DOMAIN       | INPUT / SPEC                            | EXPECTED DETERMINISTIC WITNESS                            | || [HDR]           ||
+|| +--------------+-----------------------------------------+-----------------------------------------------------------+ || [DIV]           ||
+|| | Vault Stride | 143 visible ASCII + 1 LF per line       | 144 B exact; col-123 || unbroken; 0 blank lines (+1)      | || [VEC_STRIDE]    ||
+|| | Twin Parity  | ROOM 2.1 vs sibling template.toml       | omni_data_identities_equal == true; 0 drift (+1)          | || [VEC_PARITY]    ||
+|| | consumers : [track_0:bedrock, track_7:omnicheck] | read_only : true | direction : downward | acyclic_dag : true    | || [B.3] SEAMS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.4: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] B.4   ||
+||   : For Everyday Builders: Opens with a picture of the memory/record shape, followed by clean ruled columns so you   : || [B.4] HUMAN     ||
+||   :   can read hardware limits and safety clamps like a carved reference chart instead of dense code.                : || [B.4] HUMAN+    ||
+||   : For Intermediate Developers: Separates <RELIEF> diagrams (ROOM 3.0), <STELE> pipe matrices (ROOM 3.1), <CLAMP>   : || [B.4] INTERMED  ||
+||   :   rail tables (ROOM 3.2) & golden vectors (ROOM 3.3) so zero-heap parsers extract exact spans in one pass.       : || [B.4] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Implements `tablet_body.abi` `[PROTO] SYNTYNE` over `records=3`, `tiers=3`,: || [B.4] ENGINE    ||
+||   :   `surfaces=2`, welded `DOC:` triads, unbroken col-123 pillar & zero Block 2/4/5 section leakage.                : || [B.4] ENGINE+   ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | records=3 | tiers=3 | surfaces=2 | no_leak=true : || [B.4] CONTRACT  ||
+||   : @body_contract+ audience=tri | schema_tier=template_schema | subsections=3 | groups=3                            : || [B.4] CONTRACT+ ||
+||   : Carved relief, stele matrices & golden vectors sealed inside 143+1 cols; yielding cleanly to Block 4 QA bench.   : || [B.4] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+

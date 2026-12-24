@@ -1,0 +1,72 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | [ slate ] Switchboard Intake     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Cube/Pkg | O.2 Airlock | O.3 Bounds | O.4 Valve Dial | O.5 Tri-Aud | O.6 Gate    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Slate Subclass Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------------+ || [MIN/REQ] O.0   ||
+# || | - [class]  slate_opening.<cargo_manifest|cargo_config|cmake> (passive [ [section] ] switchboard; 0 bare `=`).    | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [MIN/REQ] <CUBE> Package Bay    : `[ [package] ]` & `[ [workspace] ]` `<RECTANGLE>` `::` cells.       | || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     <AIRLOCK> Zero Deps   : Strictly empty `[ [dependencies] ]` supply-chain firewall.          | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] <RECTANGLE> Bounds    : MSRV, zero-heap, explicit discovery & Option A `143+1` walls.       | || [O.0] ITEM_3    ||
+# || | - [O.4]    [OPT/EXT] <VALVE> Mode Switches : `[ [features] ]` `{ mode_dial } =: [ std ] |! [ bare_metal ]`.      | || [O.0] ITEM_4    ||
+# || | - [O.5..6] [STD]     Tri-Aud & Intake Gate : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.  | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: [MIN/REQ] <CUBE> Package Identity & Workspace Bay ([ [package] ], [ [workspace] ]) | Z=0 SURFACE ]------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Locks crate name, version, edition, MSRV, companion doc & isolated workspace bay in `<RECTANGLE>`.   | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding puts identity inside `O.1` while keeping 1:1 parity with `Cargo.toml`.   | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Uses `<CUBE>` `[ [section] ]` headers + `:=`/`=>` strips audited cleanly by `auditors/slate.rs`.     | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Package Metadata & Workspace Bay ([ [package] ], [ [workspace] ]) ]--------------------------------- | || [O.1.1] PKG_BAY ||
+# || | - - [ Group O.1.1.a: Crate Identity, MSRV & Exclusions ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+[ [package] ]                                                                                                         # | || [O.1] PACKAGE   ||
+  [ name := "omnicode-sample" :: version := "0.2.0" :: edition := "2024" ]                                            # | || [O.1] PKG_ROW1  ||
+  [ rust-version := "1.93.1" :: readme := "TRACK.adoc" :: license := "MIT OR Apache-2.0" ]                            # | || [O.1] PKG_ROW2  ||
+  [ autobins := false :: autotests := false ]                                                                         # | || [O.1] PKG_ROW3  ||
+  exclude => [ "images/esp/**", "images/roms/**" ]                                                                    # | || [O.1] EXCLUDE   ||
+# || | - - [ Group O.1.1.b: Isolated Workspace Anchor ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+[ [workspace] ]                                                                                                       # | || [O.1] WORKSPACE ||
+  [ isolated := true :: companion_file := "Cargo.toml" ]                                                              # | || [O.1] ISOLATE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: [STD] <AIRLOCK> Zero-Dependency Supply-Chain Firewall ([ [dependencies] ]) | Z=0 FIREWALL ]-------------+ || [STD] O.2 WALL  ||
+# || | DOC: WHAT - Keeps `[ [dependencies] ]` strictly empty so zero external crates can enter clean-room builds.       | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Air-gapped sovereignty and compiler-verified trust begin at intake t=0 with zero third-party trees.  | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `auditors/slate.rs` & `opening.rs` trip immediately if any binding appears inside `[ [dependencies]]`| || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Empty Dependencies Firewall ([ [dependencies] ]) ]-------------------------------------------------- | || [O.2.1] DEPS_0  ||
+# || | - - [ Group O.2.1.a: Zero External Crates Airlock ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+[ [dependencies] ]                                                                                                    # | || [O.2] ZERO_DEPS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: [MIN/REQ] <RECTANGLE> Discovery, MSRV & Option A Geometry Bounds | Z=0 BOUNDS ]-------------------------+ || [MIN/REQ] O.3   ||
+# || | DOC: WHAT - Declares MSRV floor (`1.93.1` -> `1.100.0`), zero-heap core, explicit discovery & `143+1` walls.     | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Pinning build boundaries before Block 3 ensures target rosters obey explicit opt-in rules only.      | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Comment-framed bounds aligned with `structural_rulers.toml` (`vault=143 | lucas=121 | code=100`).    | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Discovery, MSRV & Z-Relief Geometry Pins ]---------------------------------------------------------- | || [O.3.1] BOUNDS  ||
+# || | - - [ Group O.3.1.a: Compiler Floor & Relief Map ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+# || | - MSRV 1.93.1 -> verified 1.100.0 | zero heap in core | explicit [[test]]/[[bin]] discovery only.                | || [O.3] ENVELOPE  ||
+# || | - Z-Relief Map: Z=+1 hull headers | Z=0 [ slate ] switchboard | Z=-1 Tri-Audience commentary.                    | || [O.3] Z_RELIEF  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: [OPT/EXT] <VALVE> Discrete Feature Switches ([ [features] ]) | Z=0 SWITCHES ]---------------------------+ || [OPT/EXT] O.4   ||
+# || | DOC: WHAT - Wires discrete `std` vs `bare_metal` build detents via a `<VALVE>` dial over `[ [features] ]`.       | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Shows mutually exclusive hosted vs freestanding modes visually instead of hiding them in flat lines. | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `{ mode_dial } =: [ std ] |! [ bare_metal ]` pairs cleanly with canonical `. feature => [...]` rows. | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Discrete Feature Mode Valve ([ [features] ]) ]------------------------------------------------------ | || [O.4.1] VALVE   ||
+# || | - - [ Group O.4.1.a: Hosted std vs Bare-Metal Detents ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+[ [features] ]                                                                                                        # | || [O.4] FEATURES  ||
+  { mode_dial } =: [ std ] |! [ bare_metal ]                                                                          # | || [O.4] MODE_DIAL ||
+  . default    => [ "std" ]                                                                                           # | || [O.4] DEFAULT   ||
+  . std        => []                                                                                                  # | || [O.4] STD_MODE  ||
+  . bare_metal => []                                                                                                  # | || [O.4] NO_STD    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Slate == Switchboard) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Reads like a clearly labeled circuit breaker panel -- crate identity in the first bay,  : || [O.5] HUMAN     ||
+# ||   :   an empty zero-dependency airlock below it, and a simple `std` vs `bare_metal` switch dial at the bottom.     : || [O.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Pairs `<CUBE>` `[ [section] ]` bays with `<RECTANGLE>` `::` rows and `<VALVE>`    : || [O.5] INTERMED  ||
+# ||   :   `=: / |!` dials while enforcing zero bare TOML `=` assignments via `auditors/slate.rs`.                      : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Confines package intake, empty `[ [dependencies] ]`, MSRV pins & feature : || [O.5] ENGINE    ||
+# ||   :   switches inside Static Hemisphere X (`O.0..O.4`) under `slate_opening.<cargo_manifest|cargo_config|cmake>`.  : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=slate_opening.cargo_manifest | wx_safe=true | zero_deps=true | zero_heap=true            : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                            : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=4 | groups=5                         : || [O.6] PROMISE++ ||
+# ||   : Equilibrium Confirmed: Package bay, empty dep airlock & feature valve locked cleanly before Block 3 entry.     : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+

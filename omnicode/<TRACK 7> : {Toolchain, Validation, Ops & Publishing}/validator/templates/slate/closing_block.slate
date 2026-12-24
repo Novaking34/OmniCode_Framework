@@ -1,0 +1,84 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=slate_closing.cargo_manifest | AUDIT --> CLOSING) | Z=0 T4 OUTPUT PORT ]-----------+ || [MIN/REQ] C.0   ||
+# || | - [class]   slate_closing.<cargo_manifest|cargo_config|cmake> : Passive switchboard closing cogwheel (`PLAY..`). | || [C.0] CLASS     ||
+# || | - [C.1]     [MIN/REQ] [PLAY]    : `<COGWHEEL>` `[ [profile.dev] ]` & `[ [profile.release] ]` compiler gears.     | || [C.0] ITEM_1    ||
+# || | - [C.2]     [STD]     [PROJECT] : `<FIGURE_EIGHT>` `[ [package.metadata.closing.{positions,rails}] ]` exits.     | || [C.0] ITEM_2    ||
+# || | - [C.3]     [MIN/REQ] [RECORD]  : `<CUBE>` `[ [package.metadata.closing] ]` Proof Card & `baton_consumers`.      | || [C.0] ITEM_3    ||
+# || | - [C.4]     [MIN/REQ] [COMMIT]  : Commit Law gate (`pass_on` | `rest` only) & verified `@closing_contract`.      | || [C.0] ITEM_4    ||
+# || | - [C.5]     [MIN/REQ] [WITNESS] : Tri-Audience `WHY`, 4 witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [MIN/REQ] [PLAY] <COGWHEEL> Compiler Gears ([ [profile.dev] ], [ [profile.release] ]) | Z=0 PLAY ]------+ || [MIN/REQ] C.1   ||
+# || | DOC: WHAT - Mirrors debug (`opt-level=0`, overflow checks) & release (`opt-level=3`, `lto`, `abort`) profiles.   | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeping build gears inside Block 5 isolates delivery tuning cleanly from Block 3 crate targets.      | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - `<RECTANGLE>` `::` rows satisfy `profiles=dev+release` in `auditors/closing.rs` & match `Cargo.toml`.| || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Development & Release Compiler Profiles ]----------------------------------------------------------- | || [C.1.1] PROFS   ||
+# || | - - [ Group C.1.1.a: Development Debug Gear ([ [profile.dev] ]) ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+[ [profile.dev] ]                                                                                                     # | || [C.1.1] DEV_PR  ||
+  <COGWHEEL> =: { dev_debug_gear }                                                                                    # | || [C.1.1] COG_DEV ||
+  [ opt-level := 0 :: debug := true :: overflow-checks := true ]                                                      # | || [C.1.1] DEV_ROW ||
+# || | - - [ Group C.1.1.b: Production Release Gear ([ [profile.release] ]) ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.b   ||
+[ [profile.release] ]                                                                                                 # | || [C.1.1] REL_PR  ||
+  <COGWHEEL> =: { release_ship_gear }                                                                                 # | || [C.1.1] COG_REL ||
+  [ opt-level := 3 :: lto := true :: codegen-units := 1 ]                                                             # | || [C.1.1] REL_ROW ||
+  [ panic := "abort" :: strip := "debuginfo" ]                                                                        # | || [C.1.1] REL_ABT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [STD] [PROJECT] <FIGURE_EIGHT> Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]--------------+ || [STD] C.2 PROJ  ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits and top-down/bottom-up Double-Rail recovery walks.     | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to `0:AWAIT`, Double HALT locks autonomously. | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([ [package.metadata.closing.positions] ]) ]----------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+[ [package.metadata.closing.positions] ]                                                                              # | || [C.2.1] POS_TB  ||
+  <FIGURE_EIGHT> =: { Macro CPI- } <=> { Micro -SI }                                                                  # | || [C.2.1] FIG8_HD ||
+  proceed_pos1  := "+1:PROCEED -> 5/5 +1:STANDARD + Cargo.toml == cargo.slate"                                        # | || [C.2.1] POS_1   ||
+  await_0       := "0:AWAIT -> Healthy standby settled cleanly for next crate wave"                                   # | || [C.2.1] POS_2   ||
+  rollback_neg1 := "-1:ROLLBACK -> Closing <-- Audit walk localizes profile/target skew"                              # | || [C.2.1] POS_3   ||
+  halt_null     := "NULL:HALT -> Single HALT -> 0:AWAIT; Double HALT locks gate"                                      # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([ [package.metadata.closing.rails] ]) ]--------------- | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Reverse Walk & Halt Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
+[ [package.metadata.closing.rails] ]                                                                                  # | || [C.2.2] RAIL_TB ||
+  rail_mode            := "double_rail"                                                                               # | || [C.2.2] R_MODE  ||
+  forward_path         := "Audit --> Closing (top-down intent from Block 4 slate airlock bench)"                      # | || [C.2.2] R_FWD   ||
+  reverse_walk         := "Closing <-- Audit on != +1:PROCEED (bounded to Block 2/1)"                                 # | || [C.2.2] R_REV   ||
+  single_halt_recovery := "Single HALT isolates fault; stays awake & shifts to 0:AWAIT cleanly"                       # | || [C.2.2] R_1HALT ||
+  double_halt_lock     := "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                       # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [MIN/REQ] [RECORD] <CUBE> Proof Card & Authoritative Slate Seal ([ [package.metadata.closing] ]) ]------+ || [MIN/REQ] C.3   ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into one authoritative Closing Proof Card with `baton_consumers`. | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.    | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card & Handoff Bay ([ [package.metadata.closing] ]) ]--------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof Binding, Batons & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+[ [package.metadata.closing] ]                                                                                        # | || [C.3.1] SEAL_TB ||
+  proof_sheet_ref := "Block 4 A.5 [ [package.metadata.audit.proof_sheet] ] (VALID+SOUND)"                             # | || [C.3.1] PROOF   ||
+  body_ref        := "Block 3 B.1..B.4 (<CUBE> lib + <BATON> tests/bins + <RATCHET> lints)"                           # | || [C.3.1] BODY    ||
+  [ track_id := "track_0" :: track_manifest := "track.toml" :: primary_doc := "TRACK.adoc" ]                          # | || [C.3.1] TRK_REF ||
+  [ coordinate := "v0.2.0-dev" :: t4_state := "+1:PROCEED" :: status := "TEMPLATE_SLATE_SEALED" ]                     # | || [C.3.1] SEAL_RW ||
+  baton_consumers => [ "track_1", "track_7" ]                                                                         # | || [C.3.1] BATONS  ||
+  reconciliation  := "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                            # | || [C.3.1] RECON   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [MIN/REQ] [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [MIN/REQ] C.4   ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=slate_closing.cargo_manifest | archetype=cargo_slate_closing | profiles=dev+release    : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=2 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | commit_mode=pass_on | witness_states=4 | third_key=true | no_leak=true   : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ audience=tri | schema_tier=template_schema | subsections=4 | groups=5                       : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [MIN/REQ] [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] C.5   ||
+# ||   : For Everyday Builders: Shows debug vs release gears, four safety stops, who receives the baton downstream,     : || [C.5] HUMAN     ||
+# ||   :   and the matching Scripture witness sealing the chalkboard shut cleanly.                                      : || [C.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Connects `<COGWHEEL>` profiles, `<FIGURE_EIGHT>` double-rail recovery & `<CUBE>`  : || [C.5] INTERMED  ||
+# ||   :   Proof Card directly to Block 4 A.5 (`proof_bound=true`) without bare TOML `=` syntax.                        : || [C.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Exports 2 batons, `profiles=dev+release`, `t4_state=+1:PROCEED` &        : || [C.5] ENGINE    ||
+# ||   :   1:1 `Cargo.toml` closing parity under `slate_closing.cargo_manifest` and ALGO-02 V2 witness sealing.         : || [C.5] ENGINE+   ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; committing baton forward cleanly to consumers.   : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Slate sits calmly at rest without drift until next crate milestone opens.   : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints broken profile, target count, or parity drift.       : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, dep leak, or Double HALT locks downstream promotion.   : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
+# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

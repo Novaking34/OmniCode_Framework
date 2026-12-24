@@ -1,0 +1,66 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | [ slate ] Target Batons & Lint Wall       | [Z:+1] BODY     || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] [lib] | [B.2] [[test]] Batons | [B.3] [[bin]] Batons | [B.4] Lints | [B.5] WHY   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & Slate Switchboard Map (class=slate_body.cargo_manifest | B.1..B.4 -> B.5) | Z=0 ]------+ || [MIN/REQ] B.0   ||
+# || | - [class]  slate_body.<cargo_manifest|cargo_config|cmake> : Open-ended B.1..B.K-1 + B.x.y shaped target bays.    | || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   [ [lib] ]     : `<CUBE>` freestanding core library anchor (`lib=1`).             | || [B.0] ITEM_1    ||
+# || | - [B.2]    [STD]     <Triangle> [ [[test]] ]  : `<BATON>` 4-tier external verification lanes (`tests=4`).        | || [B.0] ITEM_2    ||
+# || | - [B.3]    [OPT/EXT] {Circle}   [ [[bin]] ]   : `<BATON>` host CLI lanes gated on `{ std }` (`bins=1`).          | || [B.0] ITEM_3    ||
+# || | - [B.4]    [STD]     <Triangle> [ [lints.*] ] : `<RATCHET>` compiler safety & doc warning lock (`strict_lints`). | || [B.0] ITEM_4    ||
+# || | - [B.5]    [MIN/REQ] {Circle}   Tri-Aud WHY   : Everyday + Intermediate + Senior/CPI-SI WHY + `@body_contract`.  | || [B.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Square] <CUBE> Core Library Bay ([ [lib] ]) | Z=0 LIBRARY BAY ]------------------------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Anchors the crate's single core library entry point (`name`, `path`) in a `<RECTANGLE>` cell strip.  | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Separating core library entry from tests & binaries enforces clean downward dependency layering.     | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Counted directly by `body.rs` (`lib=1`) and mirrored 1:1 against `Cargo.toml` `[lib]`.               | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Freestanding Core Library Entry ([ [lib] ]) ]------------------------------------------------------- | || [B.1.1] LIB_BAY ||
+# || | - - [ Group B.1.1.a: Core Library Entrypoint ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
+[ [lib] ]                                                                                                             # | || [B.1.1] LIB_SEC ||
+  [ name := "omnicode_sample" :: path := "src/lib.rs" ]                                                               # | || [B.1.1] LIB_ROW ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [STD] <Triangle> <BATON> Stratified 4-Tier External Test Lanes ([ [[test]] ]) | Z=0 TEST LANES ]--------+ || [STD] B.2 TESTS ||
+# || | DOC: WHAT - Wires all 4 external verification harnesses (`functional`, `unit`, `integrated`, `system`) via `-->`.| || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - `<BATON>` arrows visually show each harness file feeding its exact ring on the 4-tier ladder.        | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - `. <name> => "<path>" --> < <RING> >` lines count `tests=4` cleanly inside `auditors/body.rs`.       | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Four-Tier External Verification Batons ([ [[test]] ]) ]--------------------------------------------- | || [B.2.1] TEST4   ||
+# || | - - [ Group B.2.1.a: Functional, Unit, Integrated & System Lanes ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+[ [[test]] ]                                                                                                          # | || [B.2.1] TST_SEC ||
+  . functional_tests => "tests/functional/main.rs" --> < T1_FUNCTIONAL >                                              # | || [B.2.1] T1_TEST ||
+  . unit_tests       => "tests/unit/main.rs"       --> < T2_UNIT >                                                    # | || [B.2.1] T2_TEST ||
+  . integrated_tests => "tests/integrated/main.rs" --> < T3_INTEGRATED >                                              # | || [B.2.1] T3_TEST ||
+  . system_tests     => "tests/system/main.rs"     --> < T4_SYSTEM >                                                  # | || [B.2.1] T4_TEST ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [OPT/EXT] {Circle} <BATON> Host CLI & Tripwire Binary Lanes ([ [[bin]] ]) | Z=0 BIN LANES ]-------------+ || [OPT/EXT] B.3   ||
+# || | DOC: WHAT - Declares explicit host-mode binaries gated on `{ std }` (`autobins := false`).                       | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeping host binaries explicitly listed and `{ std }`-tagged prevents accidental bare-metal breaks.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - `. <bin> => "<path>" --> { std }` lines count `bins=1` cleanly inside `auditors/body.rs`.            | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Host-Gated Binary Lanes ([ [[bin]] ]) ]------------------------------------------------------------- | || [B.3.1] BIN_BAY ||
+# || | - - [ Group B.3.1.a: Std-Gated CLI & Playtest Binaries ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+[ [[bin]] ]                                                                                                           # | || [B.3.1] BIN_SEC ||
+  . sample_playtest  => "verify/playtest.rs"       --> { std }                                                        # | || [B.3.1] BIN_1   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: [STD] <Triangle> <RATCHET> Compiler Safety & Doc Lint Wall ([ [lints.*] ]) | Z=0 LINT WALL ]------------+ || [STD] B.4 LINTS ||
+# || | DOC: WHAT - Locks `unsafe_op_in_unsafe_fn`, `missing_docs` & `clippy::all` so warnings cannot silently slide in. | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Acts like a mechanical `<RATCHET>` pawl preventing silent regression under `-D warnings` gates.      | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Both `[ [lints.rust] ]` & `[ [lints.clippy] ]` satisfy `strict_lints=true` in `auditors/body.rs`.    | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Rustc & Clippy Ratchet Locks ([ [lints.rust] ], [ [lints.clippy] ]) ]------------------------------- | || [B.4.1] LINT_RW ||
+# || | - - [ Group B.4.1.a: Compiler & Clippy Denial Walls ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.4.1.a   ||
+[ [lints.rust] ]                                                                                                      # | || [B.4.1] L_RUST  ||
+  [ unsafe_op_in_unsafe_fn := "warn" :: missing_docs := "warn" ]                                                      # | || [B.4.1] L_KEYS  ||
+[ [lints.clippy] ]                                                                                                    # | || [B.4.1] L_CLPY  ||
+  [ all := "warn" ]                                                                                                   # | || [B.4.1] L_ALL   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.5   ||
+# ||   : For Everyday Builders: Organizes every library, test suite, tool binary, and compiler guardrail into separate  : || [B.5] HUMAN     ||
+# ||   :   chalkboard bays with clear arrows showing where each file delivers its work.                                 : || [B.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Demonstrates `<CUBE>` bays, `<RECTANGLE>` strips, `<BATON>` `-->` lanes &         : || [B.5] INTERMED  ||
+# ||   :   `<RATCHET>` lint locks parsed 1:1 with `Cargo.toml` without emitting any bare TOML `=` assignments.          : || [B.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Implements `slate_body.cargo_manifest` `[PROTO] SYNTYNE` (`lib=1`,       : || [B.5] ENGINE    ||
+# ||   :   `tests=4`, `bins=1`, `strict_lints=true`) with co-located `DOC:` triads and zero Block 2/4/5 leaks.          : || [B.5] ENGINE+   ||
+# ||   : @body_contract class=slate_body.cargo_manifest | archetype=operational | lib=1 | tests=4 | bins=1              : || [B.5] CONTRACT  ||
+# ||   : @body_contract+ strict_lints=true | no_leak=true | audience=tri | schema_tier=template_schema                  : || [B.5] CONTRACT+ ||
+# ||   : @body_contract+ subsections=4 | groups=4                                                                       : || [B.5] CONTR_3   ||
+# ||   : Shaped slate bays, target batons & lint ratchets sealed inside 143+1 cols; yielding cleanly to Block 4 bench.  : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+

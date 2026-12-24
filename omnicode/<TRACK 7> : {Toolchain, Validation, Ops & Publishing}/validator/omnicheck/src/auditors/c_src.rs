@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.auditors.c_src
 // @layer         Track 7: Automated Toolchain - C/C++ Source Hygiene Auditor
 // @archetype     operational | c_cpp_source_auditor
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-12-10
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
@@ -55,7 +55,9 @@
 
 use std::path::Path;
 
-use crate::core::{CheckReport, T4Verdict, audit_common_hygiene_with_rules};
+use crate::core::{
+    AuditScope, CheckReport, ScopeMode, T4Verdict, audit_common_hygiene_scoped, detect_audit_scope,
+};
 use crate::rules::RuleSet;
 
 // =============================================================================
@@ -183,10 +185,16 @@ fn has_call_token(code: &str, sym: &str) -> bool {
 /// include guards on `.h`, verifies `__cplusplus` and doc advisories from `rules`,
 /// and enforces `rules.forbidden_includes` + `rules.forbidden_allocs` inside
 /// `rules.zero_heap_layers` outside `rules.test_exempt_dirs`.
-pub fn audit_c_content_with_rules(
+/// Audits C/C++ `.h`, `.hpp`, `.c`, and `.cpp` files with explicit [`ScopeMode`].
+///
+/// Under [`ScopeMode::Auto`], living `v0.2.0` single-block template schemas run in
+/// [`AuditScope::BlockUnit`] while normal source/header files enforce full 5-block
+/// whole-file discipline.
+pub fn audit_c_content_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
     report.items_checked += 1;
@@ -202,9 +210,12 @@ pub fn audit_c_content_with_rules(
         );
         return;
     }
-    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    let scope = detect_audit_scope(path, raw_str, scope_mode);
+    let Some(text) = audit_common_hygiene_scoped(path, raw, true, rules, scope, report) else {
         return;
     };
+    let scope = detect_audit_scope(path, &text, scope_mode);
 
     let is_bedrock = is_bedrock_path_with(path, &rules.zero_heap_layers, &rules.test_exempt_dirs);
     let has_docs = rules
@@ -261,14 +272,14 @@ pub fn audit_c_content_with_rules(
         }
     }
 
-    if is_any_header && !((saw_ifndef && saw_define) || saw_pragma_once) {
+    if is_any_header && scope.has_block(2) && !((saw_ifndef && saw_define) || saw_pragma_once) {
         report.push_error(
             path,
             None,
             "Header missing include guard (#ifndef/#define or #pragma once)",
         );
     }
-    if is_c_header && !saw_cpp_guard {
+    if is_c_header && (scope.has_block(2) || scope.has_block(5)) && !saw_cpp_guard {
         report.push_warn(
             path,
             None,
@@ -292,51 +303,158 @@ pub fn audit_c_content_with_rules(
 
     audit_c_option_a_docstrings(path, &text, rules, report);
 
-    crate::auditors::metadata::audit_metadata_with_rules(
-        path,
-        &text,
-        crate::auditors::metadata::MetadataFileKind::C,
-        rules,
-        report,
-    );
-    crate::auditors::opening::audit_opening_with_rules(
-        path,
-        &text,
-        crate::auditors::metadata::MetadataFileKind::C,
-        rules,
-        report,
-    );
-    crate::auditors::body::audit_body_with_rules(
-        path,
-        &text,
-        crate::auditors::metadata::MetadataFileKind::C,
-        rules,
-        report,
-    );
-    crate::auditors::audit::audit_audit_with_rules(
-        path,
-        &text,
-        crate::auditors::metadata::MetadataFileKind::C,
-        rules,
-        report,
-    );
-    crate::auditors::closing::audit_closing_with_rules(
-        path,
-        &text,
-        crate::auditors::metadata::MetadataFileKind::C,
-        rules,
-        report,
-    );
+    if scope.has_block(1) {
+        crate::auditors::metadata::audit_metadata_scoped(
+            path,
+            &text,
+            crate::auditors::metadata::MetadataFileKind::C,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(2) {
+        crate::auditors::opening::audit_opening_scoped(
+            path,
+            &text,
+            crate::auditors::metadata::MetadataFileKind::C,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(3) {
+        crate::auditors::body::audit_body_scoped(
+            path,
+            &text,
+            crate::auditors::metadata::MetadataFileKind::C,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(4) {
+        crate::auditors::audit::audit_audit_scoped(
+            path,
+            &text,
+            crate::auditors::metadata::MetadataFileKind::C,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(5) {
+        crate::auditors::closing::audit_closing_scoped(
+            path,
+            &text,
+            crate::auditors::metadata::MetadataFileKind::C,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if matches!(scope, AuditScope::WholeFile) {
+        audit_c_cross_block_subclass_coherence(path, &text, report);
+    }
 
+    let scope_tag = match scope {
+        AuditScope::WholeFile => "whole",
+        AuditScope::BlockUnit { .. } => "block",
+    };
     report.push_trace(
         "c-src",
         path,
         format!(
-            "{} lines; 5-Block, <={} cols, kind=.{ext}, bedrock={is_bedrock}",
+            "{} lines; 5-Block, <={} cols, kind=.{ext}, scope={scope_tag}, \
+             mask=0x{:02X}, bedrock={is_bedrock}",
             text.lines().count(),
-            rules.max_line_cols
+            rules.max_line_cols,
+            scope.present_mask()
         ),
     );
+}
+
+/// Audits C/C++ `.h` and `.c` files using a data-driven [`RuleSet`] and [`ScopeMode::Auto`].
+///
+/// ### For Everyday Builders & Non-Programmers
+/// Verifies `.h` headers carry double-include safety guards, `.c`/`.h` files keep
+/// readable 5-Block structure within column bounds, and zero-heap C layers
+/// avoid dynamic heap allocation.
+///
+/// ### For Systems Programmers & Future API Consumers
+/// Delegates to [`audit_c_content_scoped`] with [`ScopeMode::Auto`], keeping
+/// whole-file enforcement strict on production sources while scoring standalone
+/// `v0.2.0` C/C++ template blocks cleanly in `BlockUnit` mode.
+pub fn audit_c_content_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_c_content_scoped(path, raw, rules, ScopeMode::Auto, report);
+}
+
+/// Verifies that dotted C/C++ subclasses agree across Blocks 1..5 in whole-file audits.
+fn audit_c_cross_block_subclass_coherence(path: &Path, text: &str, report: &mut CheckReport) {
+    let mut observed: Vec<(u8, String)> = Vec::new();
+    for line in text.lines() {
+        let blk = if line.contains("@metadata_contract") {
+            1
+        } else if line.contains("@intake_posture") {
+            2
+        } else if line.contains("@body_contract") {
+            3
+        } else if line.contains("@audit_contract") {
+            4
+        } else if line.contains("@closing_contract") {
+            5
+        } else {
+            continue;
+        };
+        let payload = line.split(": ||").next().unwrap_or(line);
+        for tok in payload.split(|c: char| c.is_whitespace() || c == '|' || c == ':') {
+            let Some((k, v)) = tok.split_once('=') else {
+                continue;
+            };
+            if k != "class" && !(blk == 1 && k == "archetype") {
+                continue;
+            }
+            let Some((root, sub)) = v.split_once('.') else {
+                continue;
+            };
+            if matches!(
+                root,
+                "c_metadata"
+                    | "cpp_metadata"
+                    | "c_opening"
+                    | "cpp_opening"
+                    | "c_body"
+                    | "cpp_body"
+                    | "c_audit"
+                    | "cpp_audit"
+                    | "c_closing"
+                    | "cpp_closing"
+            ) && !sub.is_empty()
+            {
+                observed.push((blk, sub.to_string()));
+            }
+        }
+    }
+    if let Some((first_blk, first_sub)) = observed.first() {
+        for (blk, sub) in observed.iter().skip(1) {
+            if sub != first_sub {
+                report.push_error(
+                    path,
+                    None,
+                    format!(
+                        "Cross-block C/C++ subclass mismatch: Block {first_blk} declares \
+                         '.{first_sub}' while Block {blk} declares '.{sub}'"
+                    ),
+                );
+                break;
+            }
+        }
+    }
 }
 
 /// Strips trailing Option A framed C/C++ rail markers (`// | ||`, `// =| ||`, `// ==| ||`).
@@ -778,7 +896,7 @@ mod tests {
         );
         assert_eq!(placeholder_seal.len(), synth_seal.len());
 
-        let families: [(&str, [&str; 5]); 4] = [
+        let families: [(&str, [&str; 5]); 5] = [
             (
                 "bedrock/omni_template.h",
                 [
@@ -787,6 +905,16 @@ mod tests {
                     include_str!("../../../templates/c/body_block.h"),
                     include_str!("../../../templates/c/audit_block.h"),
                     include_str!("../../../templates/c/closing_block.h"),
+                ],
+            ),
+            (
+                "bedrock/omni_sub_orch.h",
+                [
+                    include_str!("../../../templates/c/metadata_block.h"),
+                    include_str!("../../../templates/c/opening_block_sub_orchestrator.h"),
+                    include_str!("../../../templates/c/body_block_sub_orchestrator.h"),
+                    include_str!("../../../templates/c/audit_block_sub_orchestrator.h"),
+                    include_str!("../../../templates/c/closing_block_sub_orchestrator.h"),
                 ],
             ),
             (
@@ -860,9 +988,215 @@ mod tests {
             );
             assert_eq!(rep.opening_standard, 1, "{fname} Block 2 standard");
             assert_eq!(rep.body_standard, 1, "{fname} Block 3 standard");
-            assert_eq!(rep.audit_minimal, 1, "{fname} Block 4 bare-minimum template minimal");
-            assert_eq!(rep.closing_minimal, 1, "{fname} Block 5 bare-minimum template minimal");
+            assert_eq!(rep.audit_standard, 1, "{fname} Block 4 v0.2.0 living template standard");
+            assert_eq!(rep.closing_standard, 1, "{fname} Block 5 v0.2.0 living template standard");
         }
+    }
+
+    #[test]
+    fn test_c_src_sec3_block_unit_all_24_templates_and_v013_outdated() {
+        let rules = RuleSet::builtin_rev5();
+        let tmpls: [(&str, &str); 24] = [
+            (
+                "validator/templates/c/metadata_block.h",
+                include_str!("../../../templates/c/metadata_block.h"),
+            ),
+            (
+                "validator/templates/c/opening_block.h",
+                include_str!("../../../templates/c/opening_block.h"),
+            ),
+            (
+                "validator/templates/c/body_block.h",
+                include_str!("../../../templates/c/body_block.h"),
+            ),
+            (
+                "validator/templates/c/audit_block.h",
+                include_str!("../../../templates/c/audit_block.h"),
+            ),
+            (
+                "validator/templates/c/closing_block.h",
+                include_str!("../../../templates/c/closing_block.h"),
+            ),
+            (
+                "validator/templates/c/opening_block_sub_orchestrator.h",
+                include_str!("../../../templates/c/opening_block_sub_orchestrator.h"),
+            ),
+            (
+                "validator/templates/c/body_block_sub_orchestrator.h",
+                include_str!("../../../templates/c/body_block_sub_orchestrator.h"),
+            ),
+            (
+                "validator/templates/c/audit_block_sub_orchestrator.h",
+                include_str!("../../../templates/c/audit_block_sub_orchestrator.h"),
+            ),
+            (
+                "validator/templates/c/closing_block_sub_orchestrator.h",
+                include_str!("../../../templates/c/closing_block_sub_orchestrator.h"),
+            ),
+            (
+                "validator/templates/c/metadata_block.c",
+                include_str!("../../../templates/c/metadata_block.c"),
+            ),
+            (
+                "validator/templates/c/opening_block.c",
+                include_str!("../../../templates/c/opening_block.c"),
+            ),
+            (
+                "validator/templates/c/body_block.c",
+                include_str!("../../../templates/c/body_block.c"),
+            ),
+            (
+                "validator/templates/c/audit_block.c",
+                include_str!("../../../templates/c/audit_block.c"),
+            ),
+            (
+                "validator/templates/c/closing_block.c",
+                include_str!("../../../templates/c/closing_block.c"),
+            ),
+            (
+                "validator/templates/c/metadata_block.hpp",
+                include_str!("../../../templates/c/metadata_block.hpp"),
+            ),
+            (
+                "validator/templates/c/opening_block.hpp",
+                include_str!("../../../templates/c/opening_block.hpp"),
+            ),
+            (
+                "validator/templates/c/body_block.hpp",
+                include_str!("../../../templates/c/body_block.hpp"),
+            ),
+            (
+                "validator/templates/c/audit_block.hpp",
+                include_str!("../../../templates/c/audit_block.hpp"),
+            ),
+            (
+                "validator/templates/c/closing_block.hpp",
+                include_str!("../../../templates/c/closing_block.hpp"),
+            ),
+            (
+                "validator/templates/c/metadata_block.cpp",
+                include_str!("../../../templates/c/metadata_block.cpp"),
+            ),
+            (
+                "validator/templates/c/opening_block.cpp",
+                include_str!("../../../templates/c/opening_block.cpp"),
+            ),
+            (
+                "validator/templates/c/body_block.cpp",
+                include_str!("../../../templates/c/body_block.cpp"),
+            ),
+            (
+                "validator/templates/c/audit_block.cpp",
+                include_str!("../../../templates/c/audit_block.cpp"),
+            ),
+            (
+                "validator/templates/c/closing_block.cpp",
+                include_str!("../../../templates/c/closing_block.cpp"),
+            ),
+        ];
+        for (rel, src) in tmpls {
+            let mut rep = CheckReport::default();
+            audit_c_content_scoped(
+                Path::new(rel),
+                src.as_bytes(),
+                &rules,
+                ScopeMode::Auto,
+                &mut rep,
+            );
+            assert_eq!(rep.error_count(), 0, "{rel} BlockUnit errors: {:?}", rep.issues);
+            assert_eq!(rep.warning_count(), 0, "{rel} BlockUnit warnings: {:?}", rep.issues);
+            let total_std = rep.metadata_standard
+                + rep.opening_standard
+                + rep.body_standard
+                + rep.audit_standard
+                + rep.closing_standard;
+            assert_eq!(total_std, 1, "{rel} must grade +1:STANDARD in BlockUnit mode");
+        }
+
+        // Legacy v0.1.3 C header degrades cleanly to -1:OUTDATED with 0 errors (+1:PROCEED).
+        let legacy_h = [
+            "/* BLOCK 1:",
+            "@project OmniCode",
+            "@file include/bedrock/legacy.h",
+            "@id omnicode.track0.legacy",
+            "@role Legacy v0.1.3 Header",
+            "@created 2026-11-21",
+            "@updated 2026-11-21",
+            "BLOCK 2: */",
+            "#ifndef OMNI_LEGACY_H",
+            "#define OMNI_LEGACY_H",
+            "#ifdef __cplusplus",
+            "extern \"C\" {",
+            "#endif",
+            "/* @intake_posture class=c_header | zero_heap=true",
+            "BLOCK 3:",
+            "@body_contract class=c_header | archetype=operational",
+            "BLOCK 4:",
+            "@audit_contract class=c_header | archetype=c_header_abi",
+            "BLOCK 5:",
+            "@closing_contract class=c_header | archetype=operational | role=atomic_trit_leaf_2 */",
+            "#ifdef __cplusplus",
+            "}",
+            "#endif",
+            "#endif",
+        ]
+        .join("\n");
+        let mut r_leg = CheckReport::default();
+        audit_c_content_scoped(
+            Path::new("include/bedrock/legacy.h"),
+            legacy_h.as_bytes(),
+            &rules,
+            ScopeMode::Auto,
+            &mut r_leg,
+        );
+        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
+        assert_eq!(r_leg.error_count(), 0, "{:?}", r_leg.issues);
+        assert!(
+            r_leg.opening_outdated >= 1 || r_leg.metadata_outdated >= 1,
+            "v0.1.3 C header must classify -1:OUTDATED"
+        );
+
+        // Cross-block dotted subclass mismatch & unbounded v0.2.0 M.2/Block-5 tags must fail.
+        let bad_cat = [
+            "/* BLOCK 1:",
+            "@project OmniCode",
+            "@file include/bedrock/prelude/base.h",
+            "@id omnicode.track0.prelude.base",
+            "@role Common Base",
+            "@archetype bedrock_base | atomic_trit_leaf_2",
+            "@metadata_contract archetype=c_metadata.base | no_leak=true | schema_tier=standard",
+            "BLOCK 2: */",
+            "#ifndef OMNI_BASE_BAD_H",
+            "#define OMNI_BASE_BAD_H",
+            "#ifdef __cplusplus",
+            "extern \"C\" {",
+            "#endif",
+            "/* @intake_posture class=c_opening.base | zero_heap=true",
+            "BLOCK 3:",
+            "@body_contract class=c_body.header | archetype=common_foundation",
+            "BLOCK 4:",
+            "@audit_contract class=c_audit.base | archetype=c_base_abi",
+            "BLOCK 5:",
+            "@closing_contract class=c_closing.base | archetype=c_closing_port | \
+             role=atomic_trit_leaf_2 */",
+            "#ifdef __cplusplus",
+            "}",
+            "#endif",
+            "#endif",
+        ]
+        .join("\n");
+        let mut r_bad = CheckReport::default();
+        audit_c_content_scoped(
+            Path::new("include/bedrock/prelude/base.h"),
+            bad_cat.as_bytes(),
+            &rules,
+            ScopeMode::Auto,
+            &mut r_bad,
+        );
+        assert_eq!(r_bad.verdict(), T4Verdict::Rollback);
+        assert!(r_bad.issues.iter().any(|i| i.message.contains("unbounded C/C++ token")));
+        assert!(r_bad.issues.iter().any(|i| i.message.contains("unknown v0.2.0 C/C++ role")));
+        assert!(r_bad.issues.iter().any(|i| i.message.contains("Cross-block C/C++ subclass")));
     }
 
     // -------------------------------------------------------------------------

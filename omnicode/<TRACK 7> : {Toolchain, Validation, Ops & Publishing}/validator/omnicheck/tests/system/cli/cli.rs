@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.system.cli
 // @layer         Track 7: Verification Floor - Tier 4 System CLI Suite
 // @archetype     verification | system_domain_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Live Process Contracts (`omnicheck`, `omnitool`)
@@ -99,11 +99,11 @@ fn test_sys_cli_sec2_never_fail_unknown_flags_return_exit_two() {
 fn test_sys_cli_sec3_invariants_quiet_and_version_output() {
     let (c1, o1, _) = common::run_bin("omnicheck", &["-V"]);
     assert_eq!(c1, 0);
-    assert!(o1.starts_with("omnicheck v0.1.3"));
+    assert!(o1.starts_with("omnicheck v0.2.0"), "got: {o1}");
 
     let (c2, o2, _) = common::run_bin("omnitool", &["-V"]);
     assert_eq!(c2, 0);
-    assert!(o2.starts_with("omnitool v0.1.3"));
+    assert!(o2.starts_with("omnitool v0.2.0"), "got: {o2}");
 }
 
 #[test]

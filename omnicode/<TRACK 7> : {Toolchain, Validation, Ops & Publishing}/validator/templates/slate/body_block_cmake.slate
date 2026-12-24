@@ -1,0 +1,59 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | [ slate ] CMake Floors & Baton Wiring      | [Z:+1] BODY    || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] Shared Floors | [B.2] Track Floors | [B.3] Ninja Cogs | [B.4] Tri-Aud & Contract || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & OmniCoded CMake Switchboard (class=slate_body.cmake | B.1..B.3 -> B.4) | Z=0 MAP ]-----+ || [MIN/REQ] B.0   ||
+# || | - [class]  slate_body.cmake : Passive shaped CMake build graph (`<PYRAMID>` floors + `<BATON>` includes).        | || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   Shared CMake House : `<PYRAMID>` Floors 0..2 (`toolchain`, `factory`, `reader`). | || [B.0] ITEM_1    ||
+# || | - [B.2]    [STD]     <Triangle> Track Floor Batons : `<BATON>` single-source registry, config & ASM floor relay. | || [B.0] ITEM_2    ||
+# || | - [B.3]    [OPT/EXT] {Circle}   Interface & Ninja  : `<COGWHEEL>` `INTERFACE` target & programmatic CTest lanes. | || [B.0] ITEM_3    ||
+# || | - [B.4]    [MIN/REQ] {Circle}   Tri-Aud WHY & Seal : Everyday + Intermediate + Senior/CPI-SI WHY + contract.     | || [B.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Square] <PYRAMID> Shared CMake House Floors (Floors 0..2) | Z=0 SHARED_HOUSE ]---------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Wires shared workspace Floors 0..2 (`toolchain`, `probe_factory`, `registry_reader`) monotonically.  | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeping shared cogs below Track floors lets Tracks 0..7 reuse one T4 reducer & registry parser.      | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - `<PYRAMID>` rank rows (`0 < 1 < 2`) mirror `CMakeLists.txt` `include(...)` order & `registry.toml`.  | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Shared Workspace Floor Ladder ([ [cmake.shared_floors] ]) ]----------------------------------------- | || [B.1.1] SH_FLRS ||
+# || | - - [ Group B.1.1.a: Monotonic Shared Floors 0..2 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+[ [cmake.shared_floors] ]                                                                                             # | || [B.1.1] SH_SEC  ||
+  <PYRAMID> =: [ floor_0 < floor_1 < floor_2 ]                                                                        # | || [B.1.1] PYR_SH  ||
+  . floor_0 => "cmake/toolchain.cmake"       --> < BATON:OMNI_CMAKE_TOOLCHAIN_READY >                                 # | || [B.1.1] FL_0    ||
+  . floor_1 => "cmake/probe_factory.cmake"   --> < BATON:OMNI_CMAKE_PROBE_FACTORY_READY >                             # | || [B.1.1] FL_1    ||
+  . floor_2 => "cmake/registry_reader.cmake" --> < BATON:OMNI_CMAKE_REGISTRY_READER_READY >                           # | || [B.1.1] FL_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [STD] <Triangle> <BATON> Track-Specific Floor Relay ([ [cmake.track_floors] ]) | Z=0 TRACK_HOUSE ]------+ || [STD] B.2 TRACK ||
+# || | DOC: WHAT - Wires Track header registry, generated config seam & ASM probes via earned `(Ladder, Rung)` batons.  | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Single-source `include/registry.toml` derivation deletes hardcoded header lists across build twins.  | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - `<BATON>` arrows trace each Track floor's single-source input into its earned `*_READY` baton.       | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Track Floor Include Relay ([ [cmake.track_floors] ]) ]---------------------------------------------- | || [B.2.1] TR_FLRS ||
+# || | - - [ Group B.2.1.a: Single-Source Track Floors 3..5 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+[ [cmake.track_floors] ]                                                                                              # | || [B.2.1] TR_SEC  ||
+  <BATON> =: [ include/registry.toml --> headers.cmake --> config_seam.cmake --> asm_probes.cmake ]                   # | || [B.2.1] BTN_TR  ||
+  . floor_3 => "cmake/track_N/headers.cmake"     --> < SINGLE_SOURCE:include/registry.toml >                          # | || [B.2.1] FL_3    ||
+  . floor_4 => "cmake/track_N/config_seam.cmake" --> < GENERATED:bedrock_config.gen.h >                               # | || [B.2.1] FL_4    ||
+  . floor_5 => "cmake/track_N/asm_probes.cmake"  --> < ABI_CONSTS:asm_bridge >                                        # | || [B.2.1] FL_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [OPT/EXT] {Circle} <COGWHEEL> Interface Target & Body 3rd-Rail Gate ([ [cmake.targets] ]) | Z=0 COGS ]--+ || [OPT/EXT] B.3   ||
+# || | DOC: WHAT - Declares header-only `INTERFACE` target linkage, strict warning flags & Body 3rd-Rail `BODY_T4`.     | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Separates build targets from Block 4 probe matrices so `no_leak=true` holds across both twins.       | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `CMakeLists.txt` `OMNI_*_BODY_T4` lower-floor baton reduction without emitting `add_test`.   | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Interface Target & Earned Baton Reduction ([ [cmake.targets] ]) ]----------------------------------- | || [B.3.1] TGT_BAY ||
+# || | - - [ Group B.3.1.a: Header-Only Interface & Body 3rd-Rail ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+[ [cmake.targets] ]                                                                                                   # | || [B.3.1] TGT_SEC ||
+  <COGWHEEL> =: { header_only_interface_and_body_t4 }                                                                 # | || [B.3.1] COG_HDR ||
+  [ interface_target := "omnicode_sample_headers" :: header_only := true :: strict_link := true ]                     # | || [B.3.1] IF_ROW  ||
+  [ body_t4 := "OMNI_SAMPLE_BODY_T4" :: check_lower_batons := true :: ctest_block := "Block 4" ]                      # | || [B.3.1] BDY_ROW ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.4   ||
+# ||   : For Everyday Builders: Maps every CMake include file as a step on a pyramid with clear baton arrows showing    : || [B.4] HUMAN     ||
+# ||   :   which floor feeds the next without burying you in long lists of filenames or build macros.                   : || [B.4] HUMAN+    ||
+# ||   : For Intermediate Developers: Encodes shared Floors 0..2, Track Floors 3..5 & `INTERFACE` targets using         : || [B.4] INTERMED  ||
+# ||   :   `<PYRAMID>`, `<BATON>` and `<COGWHEEL>` strips while delegating Floor 6 probe matrices strictly to Block 4.  : || [B.4] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Implements `slate_body.cmake` `[PROTO] SYNTYNE` (`subsystems=3`,         : || [B.4] ENGINE    ||
+# ||   :   `strict_link=true`, `no_leak=true`) mirroring `CMakeLists.txt` Block 3 with zero bare `=` or test leaks.     : || [B.4] ENGINE+   ||
+# ||   : @body_contract class=slate_body.cmake | archetype=facade_umbrella | subsystems=3 | strict_link=true            : || [B.4] CONTRACT  ||
+# ||   : @body_contract+ zero_deps=true | no_leak=true | audience=tri | schema_tier=template_schema                     : || [B.4] CONTRACT+ ||
+# ||   : @body_contract+ subsections=3 | groups=3                                                                       : || [B.4] CONTR_3   ||
+# ||   : OmniCoded CMake floor pyramid & baton relay sealed inside 143+1 cols; yielding cleanly to Block 4 QA matrix.   : || [B.4] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+

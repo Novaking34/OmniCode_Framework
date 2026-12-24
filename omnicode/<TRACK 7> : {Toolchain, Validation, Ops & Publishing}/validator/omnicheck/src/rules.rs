@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.rules
 // @layer         Track 7: Automated Toolchain - Rule Contracts & TrackPolicy
 // @archetype     operational | data_driven_rule_engine
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Data-Driven Structural Validator (`omnicheck`)
@@ -146,6 +146,8 @@ pub struct RuleSet {
     pub c_standards: Vec<String>,
     /// Default ISO C++ language standards swept for `.h` polyglot headers.
     pub cpp_standards: Vec<String>,
+    /// Full polyglot ISO C++ dialect range declared by freestanding C `.h` headers.
+    pub polyglot_cpp_standards: Vec<String>,
     /// Directory components enforcing strict freestanding zero-heap C rules.
     pub zero_heap_layers: Vec<String>,
     /// Directory components exempt from hosted libc header bans in tests.
@@ -202,6 +204,26 @@ pub struct RuleSet {
     pub toml_track_parity_keys: Vec<String>,
     /// Whether `Cargo.toml` verifies `[package].version` prefix parity against Block 1 `@version`.
     pub toml_cargo_version_prefix_match: bool,
+    /// When `true`, GNU Makefiles forbid literal TAB (`0x09`) bytes (Option A uses spaces).
+    pub makefile_forbid_tabs: bool,
+    /// When `true`, GNU Makefiles forbid active `\` line continuations inside Option A frames.
+    pub makefile_forbid_backslashes: bool,
+    /// When `true`, GNU Makefiles forbid active Python invocations (`python3`/`python `).
+    pub makefile_forbid_python: bool,
+    /// When `true`, GNU Makefiles must set `.RECIPEPREFIX := >` in Block 2.
+    pub makefile_require_recipeprefix: bool,
+    /// When `true`, GNU Makefiles must declare `.ONESHELL:` in Block 2.
+    pub makefile_require_oneshell: bool,
+    /// Canonical Makefile Opening Block host classes (`makefile_opening` + legacy aliases).
+    pub open_makefile_classes: Vec<String>,
+    /// Canonical Makefile Body Block host classes (`makefile_body` + legacy aliases).
+    pub body_makefile_classes: Vec<String>,
+    /// Canonical Makefile Audit Block host classes (`makefile_audit` + legacy aliases).
+    pub audit_makefile_classes: Vec<String>,
+    /// Canonical Makefile Closing Block host classes (`makefile_closing` + legacy aliases).
+    pub closing_makefile_classes: Vec<String>,
+    /// Canonical Makefile dotted subclasses (`hub`, `forwarder`).
+    pub makefile_subclasses: Vec<String>,
     /// Maximum line width permitted inside modern `.adoc` documents (`100`).
     pub adoc_max_line_cols: usize,
     /// Preferred border style for modern `.adoc` documentation frames (`"open"`).
@@ -270,6 +292,10 @@ pub struct RuleSet {
     pub meta_m6_kjv_tags: Vec<String>,
     /// Mandatory M.7 Scripture witness, principle & seal tags.
     pub meta_m7_seal_tags: Vec<String>,
+    /// Canonical Block 1 C/C++ finite metadata & seat archetype tokens (`26`).
+    pub meta_c_archetypes: Vec<String>,
+    /// Canonical Block 1 C/C++ M.2 `@archetype` safety and tier qualifiers (`6`).
+    pub meta_c_qualifiers: Vec<String>,
     /// Canonical opening conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub open_tier_failed: String,
     /// Canonical opening conformance token emitted for `OUTDATED` (`-1:OUTDATED`) legacy files.
@@ -308,10 +334,22 @@ pub struct RuleSet {
     pub open_posture_keys: Vec<String>,
     /// Canonical TOML Opening Block host classes (`toml_opening`, `cargo_opening`).
     pub open_toml_classes: Vec<String>,
+    /// Canonical general-TOML Opening subclasses
+    /// (`data`, `config`, `rule`, `track`, `registry`, `ledger`).
+    pub open_toml_subclasses: Vec<String>,
+    /// Canonical Cargo-strict Opening subclasses (`manifest`, `config`).
+    pub open_cargo_subclasses: Vec<String>,
+    /// Canonical Slate Opening Block host classes (`slate_opening`).
+    pub open_slate_classes: Vec<String>,
+    /// Canonical Slate Opening subclasses (`cargo_manifest`, `cargo_config`, `cmake`).
+    pub open_slate_subclasses: Vec<String>,
     /// Canonical CMake Opening Block host classes (`cmake_orchestrator`, `cmake_module`).
     pub open_cmake_classes: Vec<String>,
-    /// Canonical C/C++ Opening Block host classes (`c_header`..`c_probe`).
+    /// Canonical C/C++ Opening Block host classes (`c_opening`, `c_header`..`cpp_probe`).
     pub open_c_classes: Vec<String>,
+    /// Canonical C/C++ dotted subclasses (`base`, `header`, `sub_orchestrator`,
+    /// `orchestrator`, `reader`, `abi`, `unit`, `entry`, `probe`).
+    pub c_subclasses: Vec<String>,
     /// Canonical body conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub body_tier_failed: String,
     /// Canonical body conformance token emitted for legacy/outdated (`-1:OUTDATED`) files.
@@ -351,6 +389,15 @@ pub struct RuleSet {
     pub body_flow_markers: Vec<String>,
     /// Canonical TOML Body Block host classes (`toml_body`, `cargo_body`).
     pub body_toml_classes: Vec<String>,
+    /// Canonical general-TOML Body subclasses
+    /// (`data`, `config`, `rule`, `track`, `registry`, `ledger`).
+    pub body_toml_subclasses: Vec<String>,
+    /// Canonical Cargo-strict Body subclasses (`manifest`, `config`).
+    pub body_cargo_subclasses: Vec<String>,
+    /// Canonical Slate Body Block host classes (`slate_body`).
+    pub body_slate_classes: Vec<String>,
+    /// Canonical Slate Body subclasses (`cargo_manifest`, `cargo_config`, `cmake`).
+    pub body_slate_subclasses: Vec<String>,
     /// Canonical CMake Body Block host classes (`cmake_orchestrator`, `cmake_module`).
     pub body_cmake_classes: Vec<String>,
     /// Canonical C/C++ Body Block host classes (`c_header`..`cpp_probe`).
@@ -398,10 +445,21 @@ pub struct RuleSet {
     pub audit_flow_markers: Vec<String>,
     /// Canonical TOML Block 4 host classes (`toml_audit`, `cargo_audit`).
     pub audit_toml_classes: Vec<String>,
+    /// Canonical general-TOML Audit subclasses
+    /// (`data`, `config`, `rule`, `track`, `registry`, `ledger`).
+    pub audit_toml_subclasses: Vec<String>,
+    /// Canonical Cargo-strict Audit subclasses (`manifest`, `config`).
+    pub audit_cargo_subclasses: Vec<String>,
+    /// Canonical Slate Block 4 host classes (`slate_audit`).
+    pub audit_slate_classes: Vec<String>,
+    /// Canonical Slate Audit subclasses (`cargo_manifest`, `cargo_config`, `cmake`).
+    pub audit_slate_subclasses: Vec<String>,
     /// Canonical CMake Block 4 host classes (`cmake_orchestrator`, `cmake_module`).
     pub audit_cmake_classes: Vec<String>,
     /// Canonical C/C++ Block 4 host classes (`c_*` and `cpp_*`).
     pub audit_c_classes: Vec<String>,
+    /// Canonical Block 4 C/C++ finite `@audit_contract archetype=` categories (`15`).
+    pub audit_c_archetypes: Vec<String>,
     /// Canonical Rust Block 4 host classes (`rust_lib`, `rust_mod`, `rust_bin`).
     pub audit_rust_classes: Vec<String>,
     /// Canonical Go Block 4 host classes (`go_pkg`, `go_main`).
@@ -451,10 +509,25 @@ pub struct RuleSet {
     pub closing_contract_keys: Vec<String>,
     /// Canonical TOML Closing Block host classes (`toml_closing`, `cargo_closing`).
     pub closing_toml_classes: Vec<String>,
+    /// Canonical general-TOML Closing subclasses
+    /// (`data`, `config`, `rule`, `track`, `registry`, `ledger`).
+    pub closing_toml_subclasses: Vec<String>,
+    /// Canonical Cargo-strict Closing subclasses (`manifest`, `config`).
+    pub closing_cargo_subclasses: Vec<String>,
+    /// Canonical Slate Closing Block host classes (`slate_closing`).
+    pub closing_slate_classes: Vec<String>,
+    /// Canonical Slate Closing subclasses (`cargo_manifest`, `cargo_config`, `cmake`).
+    pub closing_slate_subclasses: Vec<String>,
     /// Canonical CMake Closing Block host classes (`cmake_orchestrator`, `cmake_module`).
     pub closing_cmake_classes: Vec<String>,
     /// Canonical C/C++ Closing Block host classes (`c_header`..`cpp_probe`).
     pub closing_c_classes: Vec<String>,
+    /// Canonical Block 5 C/C++ finite `@closing_contract archetype=` categories (`8`).
+    pub closing_c_archetypes: Vec<String>,
+    /// Canonical Block 5 C/C++ finite `@closing_contract role=` categories (`12`).
+    pub closing_c_roles: Vec<String>,
+    /// Canonical Block 5 C/C++ finite `@closing_contract lifecycle=` categories (`6`).
+    pub closing_c_lifecycles: Vec<String>,
     /// Canonical Rust Closing Block host classes (`rust_lib`, `rust_mod`, `rust_bin`).
     pub closing_rust_classes: Vec<String>,
     /// Canonical Go Closing Block host classes (`go_pkg`, `go_cmd`).
@@ -488,6 +561,7 @@ impl RuleSet {
             verdict_halt: "NULL:HALT".to_string(),
             c_standards: svec(&["c99", "c11", "c17", "c23"]),
             cpp_standards: svec(&["c++17", "c++20", "c++23"]),
+            polyglot_cpp_standards: svec(&["c++11", "c++14", "c++17", "c++20", "c++23"]),
             zero_heap_layers: svec(&["bedrock"]),
             test_exempt_dirs: svec(&["tests"]),
             forbidden_includes: svec(&["<stdio.h>", "<stdlib.h>", "<string.h>"]),
@@ -529,6 +603,32 @@ impl RuleSet {
             toml_schema_parity_keys: svec(&["id", "version", "coordinate", "interface_rev"]),
             toml_track_parity_keys: svec(&["version", "coordinate", "interface_rev"]),
             toml_cargo_version_prefix_match: true,
+            makefile_forbid_tabs: true,
+            makefile_forbid_backslashes: true,
+            makefile_forbid_python: true,
+            makefile_require_recipeprefix: true,
+            makefile_require_oneshell: true,
+            open_makefile_classes: svec(&[
+                "makefile_opening",
+                "gnu_makefile",
+                "gnu_makefile_forwarder",
+            ]),
+            body_makefile_classes: svec(&[
+                "makefile_body",
+                "gnu_makefile",
+                "gnu_makefile_forwarder",
+            ]),
+            audit_makefile_classes: svec(&[
+                "makefile_audit",
+                "gnu_makefile",
+                "gnu_makefile_forwarder",
+            ]),
+            closing_makefile_classes: svec(&[
+                "makefile_closing",
+                "gnu_makefile",
+                "gnu_makefile_forwarder",
+            ]),
+            makefile_subclasses: svec(&["hub", "forwarder"]),
             adoc_max_line_cols: 100,
             adoc_border_style: "open".to_string(),
             adoc_ceiling_cols: 100,
@@ -578,6 +678,42 @@ impl RuleSet {
                 "principle",
                 "scripture_seal",
             ]),
+            meta_c_archetypes: svec(&[
+                "c_metadata",
+                "cpp_metadata",
+                "bedrock_base",
+                "bedrock_header",
+                "bedrock_sub_orchestrator",
+                "bedrock_orchestrator",
+                "bedrock_reader",
+                "bedrock_abi",
+                "c_base",
+                "c_header",
+                "c_sub_orchestrator",
+                "c_orchestrator",
+                "c_reader",
+                "c_abi",
+                "c_unit",
+                "c_entry",
+                "c_probe",
+                "cpp_base",
+                "cpp_header",
+                "cpp_sub_orchestrator",
+                "cpp_orchestrator",
+                "cpp_reader",
+                "cpp_abi",
+                "cpp_unit",
+                "cpp_entry",
+                "cpp_probe",
+            ]),
+            meta_c_qualifiers: svec(&[
+                "wx_safe",
+                "freestanding",
+                "hosted_probe",
+                "tier_0_bedrock",
+                "tier_1_working",
+                "tier_2_quarantine",
+            ]),
             open_tier_failed: "NULL:ERROR".to_string(),
             open_tier_outdated: "-1:OUTDATED".to_string(),
             open_tier_minimal: "0:MINIMAL".to_string(),
@@ -612,18 +748,43 @@ impl RuleSet {
                 "zero_unsafe",
                 "cgo",
                 "no_leak",
+                "audience",
+                "schema_tier",
+                "subsections",
+                "groups",
+                "zero_tab",
+                "zero_backslash",
+                "recipeprefix",
+                "oneshell",
             ]),
             open_toml_classes: svec(&["toml_opening", "cargo_opening"]),
-            open_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            open_toml_subclasses: svec(&["data", "config", "rule", "track", "registry", "ledger"]),
+            open_cargo_subclasses: svec(&["manifest", "config"]),
+            open_slate_classes: svec(&["slate_opening"]),
+            open_slate_subclasses: svec(&["cargo_manifest", "cargo_config", "cmake"]),
+            open_cmake_classes: svec(&["cmake_opening", "cmake_orchestrator", "cmake_module"]),
             open_c_classes: svec(&[
+                "c_opening",
                 "c_header",
                 "c_sub_orchestrator",
                 "c_unit",
                 "c_probe",
+                "cpp_opening",
                 "cpp_header",
                 "cpp_sub_orchestrator",
                 "cpp_unit",
                 "cpp_probe",
+            ]),
+            c_subclasses: svec(&[
+                "base",
+                "header",
+                "sub_orchestrator",
+                "orchestrator",
+                "reader",
+                "abi",
+                "unit",
+                "entry",
+                "probe",
             ]),
             body_tier_failed: "NULL:ERROR".to_string(),
             body_tier_outdated: "-1:OUTDATED".to_string(),
@@ -644,20 +805,32 @@ impl RuleSet {
             body_archetypes: svec(&[
                 "operational",
                 "pure_types",
+                "protocol_prelude",
+                "common_foundation",
                 "facade_umbrella",
+                "split_orchestrator",
+                "capstone_orchestrator",
+                "schema_reader",
+                "abi_contract",
+                "verification_probe",
                 "quarantined_fallback",
                 "documentation",
                 "data_contract",
-                "protocol_prelude",
             ]),
             body_flow_markers: svec(&["PROTO", "BODY", "AUDIT"]),
             body_toml_classes: svec(&["toml_body", "cargo_body"]),
-            body_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            body_toml_subclasses: svec(&["data", "config", "rule", "track", "registry", "ledger"]),
+            body_cargo_subclasses: svec(&["manifest", "config"]),
+            body_slate_classes: svec(&["slate_body"]),
+            body_slate_subclasses: svec(&["cargo_manifest", "cargo_config", "cmake"]),
+            body_cmake_classes: svec(&["cmake_body", "cmake_orchestrator", "cmake_module"]),
             body_c_classes: svec(&[
+                "c_body",
                 "c_header",
                 "c_sub_orchestrator",
                 "c_unit",
                 "c_probe",
+                "cpp_body",
                 "cpp_header",
                 "cpp_sub_orchestrator",
                 "cpp_unit",
@@ -688,6 +861,14 @@ impl RuleSet {
                 "zero_unsafe",
                 "cgo",
                 "zero_deps",
+                "portable_aliases",
+                "audience",
+                "schema_tier",
+                "subsections",
+                "groups",
+                "zero_tab",
+                "zero_backslash",
+                "phony_parity",
             ]),
             audit_tier_failed: "NULL:ERROR".to_string(),
             audit_tier_outdated: "-1:OUTDATED".to_string(),
@@ -715,16 +896,39 @@ impl RuleSet {
             ]),
             audit_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
             audit_toml_classes: svec(&["toml_audit", "cargo_audit"]),
-            audit_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            audit_toml_subclasses: svec(&["data", "config", "rule", "track", "registry", "ledger"]),
+            audit_cargo_subclasses: svec(&["manifest", "config"]),
+            audit_slate_classes: svec(&["slate_audit"]),
+            audit_slate_subclasses: svec(&["cargo_manifest", "cargo_config", "cmake"]),
+            audit_cmake_classes: svec(&["cmake_audit", "cmake_orchestrator", "cmake_module"]),
             audit_c_classes: svec(&[
+                "c_audit",
                 "c_header",
                 "c_sub_orchestrator",
                 "c_unit",
                 "c_probe",
+                "cpp_audit",
                 "cpp_header",
                 "cpp_sub_orchestrator",
                 "cpp_unit",
                 "cpp_probe",
+            ]),
+            audit_c_archetypes: svec(&[
+                "c_base_abi",
+                "c_header_abi",
+                "c_sub_orchestrator_qa",
+                "c_orchestrator_qa",
+                "c_reader_qa",
+                "c_unit_qa",
+                "c_test_driver",
+                "cpp_base_abi",
+                "cpp_header_abi",
+                "cpp_sub_orchestrator_qa",
+                "cpp_orchestrator_qa",
+                "cpp_reader_qa",
+                "cpp_unit_qa",
+                "cpp_test_driver",
+                "facade_umbrella",
             ]),
             audit_rust_classes: svec(&["rust_lib", "rust_mod", "rust_bin"]),
             audit_go_classes: svec(&["go_pkg", "go_main"]),
@@ -734,14 +938,27 @@ impl RuleSet {
                 "sentinels",
                 "scan",
                 "trit",
+                "integrity",
+                "time",
+                "std",
                 "registers",
-                "readers",
+                "vault",
+                "isa",
+                "fs",
                 "capabilities",
                 "landmarks",
+                "embodiment",
+                "sabbath",
+                "quarantine",
+                "readers",
                 "bedrock",
+                "config",
+                "data",
+                "hal",
+                "boot",
                 "verify",
                 "tests",
-                "data",
+                "cartridge",
                 "rules",
                 "toolchain",
                 "ledger",
@@ -782,6 +999,13 @@ impl RuleSet {
                 "subsystems",
                 "t4_conditions",
                 "signal_quad",
+                "audience",
+                "schema_tier",
+                "subsections",
+                "groups",
+                "zero_tab",
+                "zero_backslash",
+                "live_target",
             ]),
             closing_tier_failed: "NULL:ERROR".to_string(),
             closing_tier_outdated: "-1:OUTDATED".to_string(),
@@ -824,18 +1048,64 @@ impl RuleSet {
                 "module_id",
                 "flight_card",
                 "no_leak",
+                "audience",
+                "schema_tier",
+                "subsections",
+                "groups",
+                "zero_tab",
+                "zero_backslash",
             ]),
             closing_toml_classes: svec(&["toml_closing", "cargo_closing"]),
-            closing_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            closing_toml_subclasses: svec(&[
+                "data", "config", "rule", "track", "registry", "ledger",
+            ]),
+            closing_cargo_subclasses: svec(&["manifest", "config"]),
+            closing_slate_classes: svec(&["slate_closing"]),
+            closing_slate_subclasses: svec(&["cargo_manifest", "cargo_config", "cmake"]),
+            closing_cmake_classes: svec(&["cmake_closing", "cmake_orchestrator", "cmake_module"]),
             closing_c_classes: svec(&[
+                "c_closing",
                 "c_header",
                 "c_sub_orchestrator",
                 "c_unit",
                 "c_probe",
+                "cpp_closing",
                 "cpp_header",
                 "cpp_sub_orchestrator",
                 "cpp_unit",
                 "cpp_probe",
+            ]),
+            closing_c_archetypes: svec(&[
+                "c_closing_port",
+                "cpp_closing_port",
+                "split_orchestrator",
+                "capstone_orchestrator",
+                "facade_umbrella",
+                "operational",
+                "c_test_driver",
+                "cpp_test_driver",
+            ]),
+            closing_c_roles: svec(&[
+                "common_base",
+                "header_abi",
+                "cpp_header_abi",
+                "sub_orchestrator",
+                "floor_orchestrator",
+                "bedrock_capstone",
+                "schema_reader",
+                "abi_boundary",
+                "translation_unit",
+                "cpp_translation_unit",
+                "entry_point",
+                "test_driver",
+            ]),
+            closing_c_lifecycles: svec(&[
+                "inline_exec",
+                "constexpr_exec",
+                "macro_epilogue",
+                "tu_exec",
+                "entry_exec",
+                "probe_exec",
             ]),
             closing_rust_classes: svec(&["rust_lib", "rust_mod", "rust_bin"]),
             closing_go_classes: svec(&["go_pkg", "go_cmd"]),
@@ -913,6 +1183,32 @@ pub struct TrackPolicy {
     pub require_5block: bool,
     /// Whether 7-bit printable ASCII is enforced.
     pub ascii_only: bool,
+    /// Optional declared fallback chassis tier (`"TIER_MIN"`, etc.).
+    pub fallback_tier: String,
+    /// Optional required Track root/contract surfaces verified on disk.
+    pub required_surfaces: Vec<String>,
+    /// Optional declared Include House floor count (`0` = unchecked).
+    pub expected_floors: usize,
+    /// Optional declared Include House `.h`/`.hpp` header quota (`0` = unchecked).
+    pub expected_headers: usize,
+    /// Optional declared Pass-1 limb bitmask (`0` = unchecked).
+    pub limb_mask_pass1: usize,
+    /// Optional declared full Wave-D limb bitmask (`0` = unchecked).
+    pub limb_mask_all: usize,
+    /// Optional declared Floor 5 readers bitmask (`0` = unchecked).
+    pub readers_mask_all: usize,
+    /// Optional declared paired `data/` `.toml`/`.tablet` schema count (`0` = unchecked).
+    pub expected_schema_pairs: usize,
+    /// Optional declared Rank-0 config valve quota (`0` = unchecked).
+    pub expected_config_valves: usize,
+    /// Optional declared Rank-0 error code quota (`0` = unchecked).
+    pub expected_error_codes: usize,
+    /// Optional declared ASM ABI constant quota (`0` = unchecked).
+    pub expected_asm_consts: usize,
+    /// Optional declared CTest polyglot probe quota (`0` = unchecked).
+    pub expected_ctest_probes: usize,
+    /// Optional declared CMake House `.cmake` module count (`0` = unchecked).
+    pub expected_cmake_modules: usize,
 }
 
 impl TrackPolicy {
@@ -934,6 +1230,19 @@ impl TrackPolicy {
             max_external_deps: base.max_external_deps,
             require_5block: base.require_5block,
             ascii_only: base.ascii_only,
+            fallback_tier: String::new(),
+            required_surfaces: Vec::new(),
+            expected_floors: 0,
+            expected_headers: 0,
+            limb_mask_pass1: 0,
+            limb_mask_all: 0,
+            readers_mask_all: 0,
+            expected_schema_pairs: 0,
+            expected_config_valves: 0,
+            expected_error_codes: 0,
+            expected_asm_consts: 0,
+            expected_ctest_probes: 0,
+            expected_cmake_modules: 0,
         }
     }
 
@@ -985,18 +1294,21 @@ struct TomlEntry {
     val: TomlVal,
 }
 
-/// Strips unquoted `# ...` TOML comments without truncating `"#!"` inside strings.
+/// Strips unquoted `# ...` TOML comments without truncating `"#!"` or `'#!'` inside strings.
 fn strip_toml_comment(line: &str) -> &str {
     let bytes = line.as_bytes();
-    let mut in_quote = false;
+    let mut in_dquote = false;
+    let mut in_squote = false;
     let mut i = 0usize;
     while i < bytes.len() {
-        if bytes[i] == b'"' {
+        if bytes[i] == b'"' && !in_squote {
             let escaped = i > 0 && bytes[i - 1] == b'\\';
             if !escaped {
-                in_quote = !in_quote;
+                in_dquote = !in_dquote;
             }
-        } else if bytes[i] == b'#' && !in_quote {
+        } else if bytes[i] == b'\'' && !in_dquote {
+            in_squote = !in_squote;
+        } else if bytes[i] == b'#' && !in_dquote && !in_squote {
             return &line[..i];
         }
         i += 1;
@@ -1004,17 +1316,19 @@ fn strip_toml_comment(line: &str) -> &str {
     line
 }
 
-/// Unquotes a single TOML string literal when enclosed in matching quotes.
+/// Unquotes a single TOML string literal (`"..."` or `'...'`) when enclosed in matching quotes.
 fn unquote_scalar(raw: &str) -> String {
     let t = raw.trim();
-    if t.len() >= 2 && t.starts_with('"') && t.ends_with('"') {
+    if t.len() >= 2
+        && ((t.starts_with('"') && t.ends_with('"')) || (t.starts_with('\'') && t.ends_with('\'')))
+    {
         t[1..t.len() - 1].to_string()
     } else {
         t.to_string()
     }
 }
 
-/// Parses a quote-aware TOML array literal (`["a", "b"]`) into trimmed strings.
+/// Parses a quote-aware TOML array literal (`["a", 'b']`) into trimmed strings.
 fn parse_toml_string_array(raw: &str) -> Result<Vec<String>, String> {
     let t = raw.trim();
     let Some(inner) = t.strip_prefix('[').and_then(|s| s.strip_suffix(']')) else {
@@ -1030,11 +1344,12 @@ fn parse_toml_string_array(raw: &str) -> Result<Vec<String>, String> {
         if i >= bytes.len() {
             break;
         }
-        if bytes[i] == b'"' {
+        if bytes[i] == b'"' || bytes[i] == b'\'' {
+            let q = bytes[i];
             i += 1;
             let start = i;
             while i < bytes.len() {
-                if bytes[i] == b'"' && bytes[i - 1] != b'\\' {
+                if bytes[i] == q && (q == b'\'' || bytes[i - 1] != b'\\') {
                     break;
                 }
                 i += 1;
@@ -1058,7 +1373,48 @@ fn parse_toml_string_array(raw: &str) -> Result<Vec<String>, String> {
     Ok(out)
 }
 
-/// Parses TOML entries while preserving section names and multiline arrays.
+/// Splits top-level comma-separated pairs inside a TOML inline table `{ a = 1, b = "x" }`.
+fn split_top_level_inline_pairs(inner: &str) -> Vec<&str> {
+    let bytes = inner.as_bytes();
+    let mut out = Vec::new();
+    let mut in_dquote = false;
+    let mut in_squote = false;
+    let mut bracket_depth = 0usize;
+    let mut brace_depth = 0usize;
+    let mut start = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' && !in_squote && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dquote = !in_dquote;
+        } else if b == b'\'' && !in_dquote {
+            in_squote = !in_squote;
+        } else if !in_dquote && !in_squote {
+            match b {
+                b'[' => bracket_depth += 1,
+                b']' => bracket_depth = bracket_depth.saturating_sub(1),
+                b'{' => brace_depth += 1,
+                b'}' => brace_depth = brace_depth.saturating_sub(1),
+                b',' if bracket_depth == 0 && brace_depth == 0 => {
+                    let seg = inner[start..i].trim();
+                    if !seg.is_empty() {
+                        out.push(seg);
+                    }
+                    start = i + 1;
+                }
+                _ => {}
+            }
+        }
+        i += 1;
+    }
+    let tail = inner[start..].trim();
+    if !tail.is_empty() {
+        out.push(tail);
+    }
+    out
+}
+
+/// Parses TOML entries while preserving section names, inline tables, and multiline arrays.
 fn parse_toml_entries(raw: &[u8]) -> Result<Vec<TomlEntry>, String> {
     let text = std::str::from_utf8(raw).map_err(|e| format!("Invalid UTF-8 TOML: {e}"))?;
     let mut entries = Vec::new();
@@ -1126,6 +1482,26 @@ fn parse_toml_entries(raw: &[u8]) -> Result<Vec<TomlEntry>, String> {
                 } else {
                     pending_arr = Some((section.clone(), table_seq, key, rhs.to_string()));
                 }
+            } else if let Some(inner) = rhs.strip_prefix('{').and_then(|s| s.strip_suffix('}')) {
+                for pair in split_top_level_inline_pairs(inner) {
+                    if let Some((subk, subv)) = pair.split_once('=') {
+                        let subkey = format!("{key}.{}", subk.trim());
+                        let subrhs = subv.trim();
+                        let val = if subrhs.starts_with('[')
+                            && has_closing_bracket_outside_quotes(subrhs)
+                        {
+                            TomlVal::List(parse_toml_string_array(subrhs)?)
+                        } else {
+                            TomlVal::Scalar(unquote_scalar(subrhs))
+                        };
+                        entries.push(TomlEntry {
+                            section: section.clone(),
+                            table_seq,
+                            key: subkey,
+                            val,
+                        });
+                    }
+                }
             } else {
                 entries.push(TomlEntry {
                     section: section.clone(),
@@ -1145,15 +1521,18 @@ fn parse_toml_entries(raw: &[u8]) -> Result<Vec<TomlEntry>, String> {
 /// Checks whether a quote-aware TOML array buffer contains its closing `]`.
 fn has_closing_bracket_outside_quotes(s: &str) -> bool {
     let bytes = s.as_bytes();
-    let mut in_quote = false;
+    let mut in_dquote = false;
+    let mut in_squote = false;
     let mut i = 0usize;
     while i < bytes.len() {
-        if bytes[i] == b'"' {
+        if bytes[i] == b'"' && !in_squote {
             let escaped = i > 0 && bytes[i - 1] == b'\\';
             if !escaped {
-                in_quote = !in_quote;
+                in_dquote = !in_dquote;
             }
-        } else if bytes[i] == b']' && !in_quote {
+        } else if bytes[i] == b'\'' && !in_dquote {
+            in_squote = !in_squote;
+        } else if bytes[i] == b']' && !in_dquote && !in_squote {
             return true;
         }
         i += 1;
@@ -1161,10 +1540,24 @@ fn has_closing_bracket_outside_quotes(s: &str) -> bool {
     false
 }
 
-/// Parses an ASCII unsigned integer field with contextual field diagnostics.
+/// Parses an ASCII unsigned integer field supporting TOML 1.0 `_`, `0x`, `0b`, and `0o`.
 fn parse_usize_field(val: &str, key: &str) -> Result<usize, String> {
-    val.trim()
-        .parse::<usize>()
+    let raw = val.trim();
+    let (radix, body) =
+        if let Some(rest) = raw.strip_prefix("0x").or_else(|| raw.strip_prefix("0X")) {
+            (16, rest)
+        } else if let Some(rest) = raw.strip_prefix("0b").or_else(|| raw.strip_prefix("0B")) {
+            (2, rest)
+        } else if let Some(rest) = raw.strip_prefix("0o").or_else(|| raw.strip_prefix("0O")) {
+            (8, rest)
+        } else {
+            (10, raw)
+        };
+    if body.is_empty() || body.starts_with('_') || body.ends_with('_') || body.contains("__") {
+        return Err(format!("Invalid integer for '{key}': '{val}'"));
+    }
+    let clean: String = body.chars().filter(|&c| c != '_').collect();
+    usize::from_str_radix(&clean, radix)
         .map_err(|_| format!("Invalid integer for '{key}': '{val}'"))
 }
 
@@ -1279,6 +1672,9 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
         match (sec, key) {
             ("c_policy", "c_standards") => out.c_standards = expect_list(&entry.val, key)?,
             ("c_policy", "cpp_standards") => out.cpp_standards = expect_list(&entry.val, key)?,
+            ("c_policy", "polyglot_cpp_standards") => {
+                out.polyglot_cpp_standards = expect_list(&entry.val, key)?;
+            }
             ("c_policy", "zero_heap_layers") => {
                 out.zero_heap_layers = expect_list(&entry.val, key)?;
             }
@@ -1392,6 +1788,26 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
                 out.toml_cargo_version_prefix_match =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("makefile_policy", "makefile_forbid_tabs") => {
+                out.makefile_forbid_tabs =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("makefile_policy", "makefile_forbid_backslashes") => {
+                out.makefile_forbid_backslashes =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("makefile_policy", "makefile_forbid_python") => {
+                out.makefile_forbid_python =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("makefile_policy", "makefile_require_recipeprefix") => {
+                out.makefile_require_recipeprefix =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("makefile_policy", "makefile_require_oneshell") => {
+                out.makefile_require_oneshell =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             _ => {}
         }
     }
@@ -1496,6 +1912,12 @@ pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("metadata_full_standard", "m7_seal_tags") => {
                 out.meta_m7_seal_tags = expect_list(&entry.val, key)?;
             }
+            ("metadata_full_standard", "meta_c_archetypes") => {
+                out.meta_c_archetypes = expect_list(&entry.val, key)?;
+            }
+            ("metadata_full_standard", "meta_c_qualifiers") => {
+                out.meta_c_qualifiers = expect_list(&entry.val, key)?;
+            }
             _ => {}
         }
     }
@@ -1575,11 +1997,34 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             ("opening_full_standard", "open_toml_classes") => {
                 out.open_toml_classes = expect_list(&entry.val, key)?;
             }
+            ("opening_full_standard", "open_toml_subclasses") => {
+                out.open_toml_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_cargo_subclasses") => {
+                out.open_cargo_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_slate_classes") => {
+                out.open_slate_classes = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_slate_subclasses") => {
+                out.open_slate_subclasses = expect_list(&entry.val, key)?;
+            }
             ("opening_full_standard", "open_cmake_classes") => {
                 out.open_cmake_classes = expect_list(&entry.val, key)?;
             }
             ("opening_full_standard", "open_c_classes") => {
                 out.open_c_classes = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_c_subclasses")
+            | ("opening_full_standard", "c_subclasses") => {
+                out.c_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_makefile_classes") => {
+                out.open_makefile_classes = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_makefile_subclasses")
+            | ("opening_full_standard", "makefile_subclasses") => {
+                out.makefile_subclasses = expect_list(&entry.val, key)?;
             }
             _ => {}
         }
@@ -1685,6 +2130,7 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
         match k.as_str() {
             "c_standards" => out.c_standards = split_pipe_list(&v),
             "cpp_standards" => out.cpp_standards = split_pipe_list(&v),
+            "polyglot_cpp_standards" => out.polyglot_cpp_standards = split_pipe_list(&v),
             "zero_heap_layers" => out.zero_heap_layers = split_pipe_list(&v),
             "test_exempt_dirs" => out.test_exempt_dirs = split_pipe_list(&v),
             "forbidden_includes" => out.forbidden_includes = split_pipe_list(&v),
@@ -1739,6 +2185,21 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "toml_cargo_version_prefix_match" => {
                 out.toml_cargo_version_prefix_match = parse_bool_field(&v, &k)?;
             }
+            "makefile_forbid_tabs" => {
+                out.makefile_forbid_tabs = parse_bool_field(&v, &k)?;
+            }
+            "makefile_forbid_backslashes" => {
+                out.makefile_forbid_backslashes = parse_bool_field(&v, &k)?;
+            }
+            "makefile_forbid_python" => {
+                out.makefile_forbid_python = parse_bool_field(&v, &k)?;
+            }
+            "makefile_require_recipeprefix" => {
+                out.makefile_require_recipeprefix = parse_bool_field(&v, &k)?;
+            }
+            "makefile_require_oneshell" => {
+                out.makefile_require_oneshell = parse_bool_field(&v, &k)?;
+            }
             _ => {}
         }
     }
@@ -1780,6 +2241,11 @@ pub fn parse_metadata_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "m5_seam_tags" | "m5_chassis_tags" => out.meta_m5_seam_tags = split_pipe_list(&v),
             "m6_kjv_tags" | "m6_seam_tags" => out.meta_m6_kjv_tags = split_pipe_list(&v),
             "m7_seal_tags" => out.meta_m7_seal_tags = split_pipe_list(&v),
+            "meta_c_archetypes" => out.meta_c_archetypes = split_pipe_list(&v),
+            "meta_c_archetypes_ext" | "meta_c_archetypes_cpp" => {
+                out.meta_c_archetypes.extend(split_pipe_list(&v));
+            }
+            "meta_c_qualifiers" => out.meta_c_qualifiers = split_pipe_list(&v),
             _ => {}
         }
     }
@@ -1828,14 +2294,25 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             "open_standard_chambers" => out.open_standard_chambers = split_pipe_list(&v),
             "open_vestibule_markers" => out.open_vestibule_markers = split_pipe_list(&v),
             "open_posture_keys" => out.open_posture_keys = split_pipe_list(&v),
-            "open_posture_more" | "open_posture_ext" => {
+            "open_posture_more" | "open_posture_ext" | "open_posture_tail" => {
                 out.open_posture_keys.extend(split_pipe_list(&v));
             }
             "open_toml_classes" => out.open_toml_classes = split_pipe_list(&v),
+            "open_toml_subclasses" => out.open_toml_subclasses = split_pipe_list(&v),
+            "open_cargo_subclasses" => out.open_cargo_subclasses = split_pipe_list(&v),
+            "open_slate_classes" => out.open_slate_classes = split_pipe_list(&v),
+            "open_slate_subclasses" => out.open_slate_subclasses = split_pipe_list(&v),
             "open_cmake_classes" => out.open_cmake_classes = split_pipe_list(&v),
             "open_c_classes" => out.open_c_classes = split_pipe_list(&v),
             "open_c_classes_ext" | "open_cpp_classes" => {
                 out.open_c_classes.extend(split_pipe_list(&v));
+            }
+            "open_c_subclasses" | "c_subclasses" => {
+                out.c_subclasses = split_pipe_list(&v);
+            }
+            "open_makefile_classes" => out.open_makefile_classes = split_pipe_list(&v),
+            "open_makefile_subclasses" | "makefile_subclasses" => {
+                out.makefile_subclasses = split_pipe_list(&v);
             }
             _ => {}
         }
@@ -1917,17 +2394,40 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
             ("body_full_standard", "body_toml_classes") => {
                 out.body_toml_classes = expect_list(&entry.val, key)?;
             }
+            ("body_full_standard", "body_toml_subclasses") => {
+                out.body_toml_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_cargo_subclasses") => {
+                out.body_cargo_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_slate_classes") => {
+                out.body_slate_classes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_slate_subclasses") => {
+                out.body_slate_subclasses = expect_list(&entry.val, key)?;
+            }
             ("body_full_standard", "body_cmake_classes") => {
                 out.body_cmake_classes = expect_list(&entry.val, key)?;
             }
             ("body_full_standard", "body_c_classes") => {
                 out.body_c_classes = expect_list(&entry.val, key)?;
             }
+            ("body_full_standard", "body_c_subclasses")
+            | ("body_full_standard", "c_subclasses") => {
+                out.c_subclasses = expect_list(&entry.val, key)?;
+            }
             ("body_full_standard", "body_rust_classes") => {
                 out.body_rust_classes = expect_list(&entry.val, key)?;
             }
             ("body_full_standard", "body_go_classes") => {
                 out.body_go_classes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_makefile_classes") => {
+                out.body_makefile_classes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_makefile_subclasses")
+            | ("body_full_standard", "makefile_subclasses") => {
+                out.makefile_subclasses = expect_list(&entry.val, key)?;
             }
             ("body_full_standard", "body_contract_keys") => {
                 out.body_contract_keys = expect_list(&entry.val, key)?;
@@ -1971,19 +2471,33 @@ pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), S
                 out.body_forbid_block_leakage = parse_bool_field(&v, &k)?;
             }
             "body_archetypes" => out.body_archetypes = split_pipe_list(&v),
-            "body_archetypes_ext" => out.body_archetypes.extend(split_pipe_list(&v)),
+            "body_archetypes_ext" | "body_archetypes_tail" => {
+                out.body_archetypes.extend(split_pipe_list(&v));
+            }
             "body_flow_markers" => out.body_flow_markers = split_pipe_list(&v),
             "body_toml_classes" => out.body_toml_classes = split_pipe_list(&v),
+            "body_toml_subclasses" => out.body_toml_subclasses = split_pipe_list(&v),
+            "body_cargo_subclasses" => out.body_cargo_subclasses = split_pipe_list(&v),
+            "body_slate_classes" => out.body_slate_classes = split_pipe_list(&v),
+            "body_slate_subclasses" => out.body_slate_subclasses = split_pipe_list(&v),
             "body_cmake_classes" => out.body_cmake_classes = split_pipe_list(&v),
             "body_c_classes" => out.body_c_classes = split_pipe_list(&v),
             "body_c_classes_ext" | "body_cpp_classes" => {
                 out.body_c_classes.extend(split_pipe_list(&v));
             }
+            "body_c_subclasses" | "c_subclasses" => {
+                out.c_subclasses = split_pipe_list(&v);
+            }
             "body_rust_classes" => out.body_rust_classes = split_pipe_list(&v),
             "body_go_classes" => out.body_go_classes = split_pipe_list(&v),
+            "body_makefile_classes" => out.body_makefile_classes = split_pipe_list(&v),
+            "body_makefile_subclasses" | "makefile_subclasses" => {
+                out.makefile_subclasses = split_pipe_list(&v);
+            }
             "body_contract_keys" => out.body_contract_keys = split_pipe_list(&v),
-            "body_contract_more" => out.body_contract_keys.extend(split_pipe_list(&v)),
-            "body_contract_ext" => out.body_contract_keys.extend(split_pipe_list(&v)),
+            "body_contract_more" | "body_contract_ext" | "body_contract_tail" => {
+                out.body_contract_keys.extend(split_pipe_list(&v));
+            }
             _ => {}
         }
     }
@@ -2061,17 +2575,43 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
             ("audit_full_standard", "audit_toml_classes") => {
                 out.audit_toml_classes = expect_list(&entry.val, key)?;
             }
+            ("audit_full_standard", "audit_toml_subclasses") => {
+                out.audit_toml_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_cargo_subclasses") => {
+                out.audit_cargo_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_slate_classes") => {
+                out.audit_slate_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_slate_subclasses") => {
+                out.audit_slate_subclasses = expect_list(&entry.val, key)?;
+            }
             ("audit_full_standard", "audit_cmake_classes") => {
                 out.audit_cmake_classes = expect_list(&entry.val, key)?;
             }
             ("audit_full_standard", "audit_c_classes") => {
                 out.audit_c_classes = expect_list(&entry.val, key)?;
             }
+            ("audit_full_standard", "audit_c_subclasses")
+            | ("audit_full_standard", "c_subclasses") => {
+                out.c_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_c_archetypes") => {
+                out.audit_c_archetypes = expect_list(&entry.val, key)?;
+            }
             ("audit_full_standard", "audit_rust_classes") => {
                 out.audit_rust_classes = expect_list(&entry.val, key)?;
             }
             ("audit_full_standard", "audit_go_classes") => {
                 out.audit_go_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_makefile_classes") => {
+                out.audit_makefile_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_makefile_subclasses")
+            | ("audit_full_standard", "makefile_subclasses") => {
+                out.makefile_subclasses = expect_list(&entry.val, key)?;
             }
             ("audit_full_standard", "audit_domain_tags") => {
                 out.audit_domain_tags = expect_list(&entry.val, key)?;
@@ -2125,13 +2665,28 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             "audit_room_classes" => out.audit_room_classes = split_pipe_list(&v),
             "audit_flow_markers" => out.audit_flow_markers = split_pipe_list(&v),
             "audit_toml_classes" => out.audit_toml_classes = split_pipe_list(&v),
+            "audit_toml_subclasses" => out.audit_toml_subclasses = split_pipe_list(&v),
+            "audit_cargo_subclasses" => out.audit_cargo_subclasses = split_pipe_list(&v),
+            "audit_slate_classes" => out.audit_slate_classes = split_pipe_list(&v),
+            "audit_slate_subclasses" => out.audit_slate_subclasses = split_pipe_list(&v),
             "audit_cmake_classes" => out.audit_cmake_classes = split_pipe_list(&v),
             "audit_c_classes" => out.audit_c_classes = split_pipe_list(&v),
             "audit_cpp_classes" => out.audit_c_classes.extend(split_pipe_list(&v)),
+            "audit_c_subclasses" | "c_subclasses" => {
+                out.c_subclasses = split_pipe_list(&v);
+            }
+            "audit_c_archetypes" => out.audit_c_archetypes = split_pipe_list(&v),
+            "audit_c_archetypes_ext" | "audit_cpp_archetypes" => {
+                out.audit_c_archetypes.extend(split_pipe_list(&v));
+            }
             "audit_rust_classes" => out.audit_rust_classes = split_pipe_list(&v),
             "audit_go_classes" => out.audit_go_classes = split_pipe_list(&v),
+            "audit_makefile_classes" => out.audit_makefile_classes = split_pipe_list(&v),
+            "audit_makefile_subclasses" | "makefile_subclasses" => {
+                out.makefile_subclasses = split_pipe_list(&v);
+            }
             "audit_domain_tags" => out.audit_domain_tags = split_pipe_list(&v),
-            "audit_domain_more" | "audit_domain_tail" => {
+            "audit_domain_more" | "audit_domain_ext" | "audit_domain_tail" => {
                 out.audit_domain_tags.extend(split_pipe_list(&v));
             }
             "audit_proof_sections" => out.audit_proof_sections = split_pipe_list(&v),
@@ -2225,17 +2780,49 @@ pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             ("closing_full_standard", "closing_toml_classes") => {
                 out.closing_toml_classes = expect_list(&entry.val, key)?;
             }
+            ("closing_full_standard", "closing_toml_subclasses") => {
+                out.closing_toml_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_cargo_subclasses") => {
+                out.closing_cargo_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_slate_classes") => {
+                out.closing_slate_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_slate_subclasses") => {
+                out.closing_slate_subclasses = expect_list(&entry.val, key)?;
+            }
             ("closing_full_standard", "closing_cmake_classes") => {
                 out.closing_cmake_classes = expect_list(&entry.val, key)?;
             }
             ("closing_full_standard", "closing_c_classes") => {
                 out.closing_c_classes = expect_list(&entry.val, key)?;
             }
+            ("closing_full_standard", "closing_c_subclasses")
+            | ("closing_full_standard", "c_subclasses") => {
+                out.c_subclasses = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_c_archetypes") => {
+                out.closing_c_archetypes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_c_roles") => {
+                out.closing_c_roles = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_c_lifecycles") => {
+                out.closing_c_lifecycles = expect_list(&entry.val, key)?;
+            }
             ("closing_full_standard", "closing_rust_classes") => {
                 out.closing_rust_classes = expect_list(&entry.val, key)?;
             }
             ("closing_full_standard", "closing_go_classes") => {
                 out.closing_go_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_makefile_classes") => {
+                out.closing_makefile_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_makefile_subclasses")
+            | ("closing_full_standard", "makefile_subclasses") => {
+                out.makefile_subclasses = expect_list(&entry.val, key)?;
             }
             (tbl, _) => {
                 return Err(format!(
@@ -2292,11 +2879,34 @@ pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             | "closing_contract_code"
             | "closing_contract_tail" => out.closing_contract_keys.extend(split_pipe_list(&v)),
             "closing_toml_classes" => out.closing_toml_classes = split_pipe_list(&v),
+            "closing_toml_subclasses" => out.closing_toml_subclasses = split_pipe_list(&v),
+            "closing_cargo_subclasses" => out.closing_cargo_subclasses = split_pipe_list(&v),
+            "closing_slate_classes" => out.closing_slate_classes = split_pipe_list(&v),
+            "closing_slate_subclasses" => out.closing_slate_subclasses = split_pipe_list(&v),
             "closing_cmake_classes" => out.closing_cmake_classes = split_pipe_list(&v),
             "closing_c_classes" => out.closing_c_classes = split_pipe_list(&v),
             "closing_cpp_classes" => out.closing_c_classes.extend(split_pipe_list(&v)),
+            "closing_c_subclasses" | "c_subclasses" => {
+                out.c_subclasses = split_pipe_list(&v);
+            }
+            "closing_c_archetypes" => out.closing_c_archetypes = split_pipe_list(&v),
+            "closing_c_archetypes_ext" => {
+                out.closing_c_archetypes.extend(split_pipe_list(&v));
+            }
+            "closing_c_roles" => out.closing_c_roles = split_pipe_list(&v),
+            "closing_c_roles_ext" => {
+                out.closing_c_roles.extend(split_pipe_list(&v));
+            }
+            "closing_c_lifecycles" => out.closing_c_lifecycles = split_pipe_list(&v),
+            "closing_c_lifecycles_ext" => {
+                out.closing_c_lifecycles.extend(split_pipe_list(&v));
+            }
             "closing_rust_classes" => out.closing_rust_classes = split_pipe_list(&v),
             "closing_go_classes" => out.closing_go_classes = split_pipe_list(&v),
+            "closing_makefile_classes" => out.closing_makefile_classes = split_pipe_list(&v),
+            "closing_makefile_subclasses" | "makefile_subclasses" => {
+                out.makefile_subclasses = split_pipe_list(&v);
+            }
             _ => {}
         }
     }
@@ -2620,6 +3230,9 @@ fn apply_track_policy_kv(
         ("track", "python_allowed") => {
             pol.python_allowed = parse_bool_field(expect_scalar(val, key)?, key)?;
         }
+        ("track", "fallback_tier") => {
+            pol.fallback_tier = expect_scalar(val, key)?.to_string();
+        }
         ("toolchains", "c_standards") => {
             pol.c_standards = expect_list(val, key)?;
         }
@@ -2632,6 +3245,42 @@ fn apply_track_policy_kv(
         }
         ("filesystem", "data_dirs") => {
             pol.data_dirs = expect_list(val, key)?;
+        }
+        ("filesystem", "required_surfaces") | ("contracts", "required_surfaces") => {
+            pol.required_surfaces = expect_list(val, key)?;
+        }
+        ("include_house", "expected_floors") => {
+            pol.expected_floors = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("include_house", "expected_headers") => {
+            pol.expected_headers = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("include_house", "limb_mask_pass1") | ("include_house", "limb_masks.pass1") => {
+            pol.limb_mask_pass1 = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("include_house", "limb_mask_all") | ("include_house", "limb_masks.all") => {
+            pol.limb_mask_all = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("include_house", "readers_mask_all") | ("include_house", "limb_masks.readers") => {
+            pol.readers_mask_all = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("contracts", "expected_schema_pairs") => {
+            pol.expected_schema_pairs = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("contracts", "expected_config_valves") => {
+            pol.expected_config_valves = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("contracts", "expected_error_codes") => {
+            pol.expected_error_codes = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("contracts", "expected_asm_consts") => {
+            pol.expected_asm_consts = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("contracts", "expected_ctest_probes") => {
+            pol.expected_ctest_probes = parse_usize_field(expect_scalar(val, key)?, key)?;
+        }
+        ("cmake_house", "expected_modules") => {
+            pol.expected_cmake_modules = parse_usize_field(expect_scalar(val, key)?, key)?;
         }
         ("audit.invariants", "structural_banner_cols") => {
             pol.banner_cols = parse_usize_field(expect_scalar(val, key)?, key)?;
@@ -2659,16 +3308,118 @@ fn has_top_level_op(s: &str, op: &str) -> bool {
     s[..prefix_end].contains(op)
 }
 
+/// Strips leading uppercase `<SHAPE>` tags and balanced outer containers
+/// (`[...]`, `<...>`, `{...}`).
+fn unwrap_frame_container(raw: &str) -> &str {
+    let mut s = raw.trim();
+    loop {
+        if let Some(gt) = s.strip_prefix('<').and_then(|rest| rest.find('>')) {
+            let tag = &s[1..=gt];
+            let after = s[gt + 2..].trim_start();
+            let is_shape_tag = !tag.is_empty()
+                && tag
+                    .bytes()
+                    .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_');
+            if is_shape_tag && !after.is_empty() {
+                s = after;
+                continue;
+            }
+        }
+        let next = if let Some(inner) = s.strip_prefix('[').and_then(|t| t.strip_suffix(']')) {
+            let trimmed = inner.trim();
+            if trimmed.contains(":=") || trimmed.contains("=>") {
+                trimmed
+            } else {
+                break;
+            }
+        } else if let Some(inner) = s.strip_prefix('<').and_then(|t| t.strip_suffix('>')) {
+            inner.trim()
+        } else if let Some(inner) = s.strip_prefix('{').and_then(|t| t.strip_suffix('}')) {
+            inner.trim()
+        } else {
+            break;
+        };
+        s = next;
+    }
+    s
+}
+
+/// Splits a `.frame` statement outside quotes, inner arrays, and inline braces on `::` and `&!`.
+fn split_frame_clauses(stmt: &str) -> Vec<String> {
+    let unwrapped = unwrap_frame_container(stmt);
+    let bytes = unwrapped.as_bytes();
+    let mut out = Vec::new();
+    let mut in_dquote = false;
+    let mut in_squote = false;
+    let mut depth = 0usize;
+    let mut brace_depth = 0usize;
+    let mut start = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' && !in_squote && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dquote = !in_dquote;
+            i += 1;
+            continue;
+        }
+        if b == b'\'' && !in_dquote {
+            in_squote = !in_squote;
+            i += 1;
+            continue;
+        }
+        if !in_dquote && !in_squote {
+            if b == b'[' {
+                depth += 1;
+            } else if b == b']' && depth > 0 {
+                depth -= 1;
+            } else if b == b'{' {
+                brace_depth += 1;
+            } else if b == b'}' && brace_depth > 0 {
+                brace_depth -= 1;
+            } else if depth == 0 && brace_depth == 0 && i + 1 < bytes.len() {
+                let pair = &bytes[i..i + 2];
+                if pair == b"::" || pair == b"&!" {
+                    let seg = unwrap_frame_container(&unwrapped[start..i]);
+                    if !seg.is_empty() {
+                        out.push(seg.to_string());
+                    }
+                    i += 2;
+                    start = i;
+                    continue;
+                }
+            }
+        }
+        i += 1;
+    }
+    let tail = unwrap_frame_container(&unwrapped[start..]);
+    if !tail.is_empty() {
+        out.push(tail.to_string());
+    }
+    out
+}
+
+/// Returns `true` when `body` begins a new `.frame` binding or composite shape row.
+fn starts_new_frame_stmt(body: &str) -> bool {
+    let unwrapped = unwrap_frame_container(body);
+    let stripped = unwrapped.trim_start_matches(['[', '<', '{', ' ']);
+    has_top_level_op(stripped, ":=")
+        || has_top_level_op(stripped, "=>")
+        || has_top_level_op(stripped, "=:")
+}
+
 /// Finds index of matching `]` outside quoted strings inside a `[...]` slice.
 fn find_closing_bracket(s: &str) -> Option<usize> {
     let bytes = s.as_bytes();
-    let mut in_quote = false;
+    let mut in_dquote = false;
+    let mut in_squote = false;
     let mut depth = 0usize;
     let mut i = 0usize;
     while i < bytes.len() {
-        if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
-            in_quote = !in_quote;
-        } else if !in_quote {
+        if bytes[i] == b'"' && !in_squote && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dquote = !in_dquote;
+        } else if bytes[i] == b'\'' && !in_dquote {
+            in_squote = !in_squote;
+        } else if !in_dquote && !in_squote {
             if bytes[i] == b'[' {
                 depth += 1;
             } else if bytes[i] == b']' && depth > 0 {
@@ -2698,19 +3449,25 @@ fn parse_frame_value(raw_rhs: &str) -> Result<TomlVal, String> {
         }
         return Err("Unterminated string literal inside track.frame".to_string());
     }
+    if let Some(rest) = t.strip_prefix('\'') {
+        if let Some(end) = rest.find('\'') {
+            return Ok(TomlVal::Scalar(rest[..end].to_string()));
+        }
+        return Err("Unterminated literal string inside track.frame".to_string());
+    }
     if t.starts_with('[') {
         let end = find_closing_bracket(t)
             .ok_or_else(|| "Unterminated array literal inside track.frame".to_string())?;
         return Ok(TomlVal::List(parse_toml_string_array(&t[..=end])?));
     }
     let scalar = t
-        .split(|c: char| c.is_whitespace() || c == '(' || c == '<' || c == '|')
+        .split(|c: char| c.is_whitespace() || c == '(' || c == '<' || c == '|' || c == '}')
         .next()
         .unwrap_or("");
     Ok(TomlVal::Scalar(scalar.to_string()))
 }
 
-/// Parses one `[rank] name <-- [ deps... ] ( path: "..." )` row from `track.frame`.
+/// Parses one `[rank] name <--[!] [ deps... ] ( path: "..." )` row from `track.frame`.
 fn parse_frame_layer_row(row: &str) -> Result<TrackLayer, String> {
     let rank_end = row
         .find(']')
@@ -2720,15 +3477,18 @@ fn parse_frame_layer_row(row: &str) -> Result<TrackLayer, String> {
     let (name_raw, rhs) = rest
         .split_once("<--")
         .ok_or_else(|| format!("Missing '<--' flow arrow in layer row: '{row}'"))?;
-    let rhs_t = rhs.trim();
+    let rhs_t = rhs.strip_prefix('!').unwrap_or(rhs).trim();
     let arr_end = find_closing_bracket(rhs_t)
         .ok_or_else(|| format!("Malformed layer dependency list in track.frame: '{row}'"))?;
     let allowed_dependencies = parse_toml_string_array(&rhs_t[..=arr_end])?;
     let after = &rhs_t[arr_end + 1..];
-    let p_idx = after
-        .find("path:")
-        .ok_or_else(|| format!("Missing '( path: \"...\" )' in layer row: '{row}'"))?;
-    let path_rhs = after[p_idx + "path:".len()..].trim();
+    let path_rhs = if let Some(p_idx) = after.find("path:") {
+        after[p_idx + "path:".len()..].trim()
+    } else if let Some(p_idx) = after.find("path :=") {
+        after[p_idx + "path :=".len()..].trim()
+    } else {
+        return Err(format!("Missing '( path: \"...\" )' in layer row: '{row}'"));
+    };
     let path = match parse_frame_value(path_rhs)? {
         TomlVal::Scalar(s) => s,
         TomlVal::List(_) => return Err(format!("Expected scalar path in layer row: '{row}'")),
@@ -2741,7 +3501,7 @@ fn parse_frame_layer_row(row: &str) -> Result<TrackLayer, String> {
     })
 }
 
-/// Flushes a folded `.frame` logical statement into `pol`.
+/// Flushes a folded `.frame` logical statement into `pol`, supporting shaped `::`/`&!` cells.
 fn flush_frame_statement(pol: &mut TrackPolicy, sec: &str, stmt: &str) -> Result<(), String> {
     let s = stmt.trim();
     if s.is_empty() {
@@ -2751,13 +3511,36 @@ fn flush_frame_statement(pol: &mut TrackPolicy, sec: &str, stmt: &str) -> Result
         pol.layers.push(parse_frame_layer_row(s)?);
         return Ok(());
     }
-    if let Some((lhs, rhs)) = s.split_once(":=")
-        && has_top_level_op(s, ":=")
-    {
-        let key = lhs.trim();
-        if !key.starts_with('@') {
-            let val = parse_frame_value(rhs)?;
-            apply_track_policy_kv(pol, sec, key, &val)?;
+    if !s.contains(":=") && s.contains("=:") {
+        return Ok(());
+    }
+    for clause in split_frame_clauses(s) {
+        let c = unwrap_frame_container(&clause);
+        if let Some((lhs, rhs)) = c.split_once(":=")
+            && has_top_level_op(c, ":=")
+        {
+            let key = lhs.trim();
+            if !key.starts_with('@') {
+                let trimmed_rhs = rhs.trim();
+                if let Some(after_open) = trimmed_rhs.strip_prefix('{')
+                    && let Some(close_idx) = after_open.rfind('}')
+                {
+                    let inner = &after_open[..close_idx];
+                    for pair in split_top_level_inline_pairs(inner) {
+                        let sub = pair.trim();
+                        if let Some((subk, subv)) =
+                            sub.split_once(":=").or_else(|| sub.split_once('='))
+                        {
+                            let dotted = format!("{key}.{}", subk.trim());
+                            let val = parse_frame_value(subv)?;
+                            apply_track_policy_kv(pol, sec, &dotted, &val)?;
+                        }
+                    }
+                } else {
+                    let val = parse_frame_value(trimmed_rhs)?;
+                    apply_track_policy_kv(pol, sec, key, &val)?;
+                }
+            }
         }
     }
     Ok(())
@@ -2810,8 +3593,9 @@ pub fn parse_track_policy_frame(raw: &[u8], defaults: &RuleSet) -> Result<TrackP
         }
         let starts_new = if section == "layers" {
             body.starts_with('[')
+                || has_top_level_op(body.trim_start_matches(['<', '{', ' ']), "=:")
         } else {
-            has_top_level_op(body, ":=") || has_top_level_op(body, "=>")
+            starts_new_frame_stmt(body)
         };
         if starts_new {
             flush_frame_statement(&mut pol, &section, &pending)?;
@@ -2853,17 +3637,53 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || base.all_standard_metadata_tags().len() != 24
         || base.required_blocks.len() != 5
         || base.cpp_standards.len() != 3
+        || base.polyglot_cpp_standards.len() != 5
         || base.c_ast_doc_markers.len() != 3
         || !base.c_forbid_framed_line_doc
         || !base.open_require_room_doc
         || !base.open_allow_subrooms
-        || base.open_posture_keys.len() != 16
-        || base.open_cmake_classes.len() != 2
-        || base.open_c_classes.len() != 8
-        || base.body_cmake_classes.len() != 2
-        || base.body_c_classes.len() != 8
+        || base.open_posture_keys.len() != 24
+        || base.open_toml_subclasses.len() != 6
+        || base.open_cargo_subclasses.len() != 2
+        || base.open_slate_classes.len() != 1
+        || base.open_slate_subclasses.len() != 3
+        || base.open_cmake_classes.len() != 3
+        || base.meta_c_archetypes.len() != 26
+        || base.meta_c_qualifiers.len() != 6
+        || base.open_c_classes.len() != 10
+        || base.c_subclasses.len() != 9
+        || base.body_archetypes.len() != 13
+        || base.audit_c_archetypes.len() != 15
+        || base.audit_domain_tags.len() != 32
+        || base.closing_c_archetypes.len() != 8
+        || base.closing_c_roles.len() != 12
+        || base.closing_c_lifecycles.len() != 6
+        || base.open_makefile_classes.len() != 3
+        || base.makefile_subclasses.len() != 2
+        || base.body_toml_subclasses.len() != 6
+        || base.body_cargo_subclasses.len() != 2
+        || base.body_slate_classes.len() != 1
+        || base.body_slate_subclasses.len() != 3
+        || base.body_cmake_classes.len() != 3
+        || base.body_c_classes.len() != 10
         || base.body_rust_classes.len() != 3
         || base.body_go_classes.len() != 2
+        || base.body_makefile_classes.len() != 3
+        || base.body_contract_keys.len() != 30
+        || base.audit_toml_subclasses.len() != 6
+        || base.audit_cargo_subclasses.len() != 2
+        || base.audit_slate_classes.len() != 1
+        || base.audit_slate_subclasses.len() != 3
+        || base.audit_c_classes.len() != 10
+        || base.audit_makefile_classes.len() != 3
+        || base.audit_contract_keys.len() != 32
+        || base.closing_toml_subclasses.len() != 6
+        || base.closing_cargo_subclasses.len() != 2
+        || base.closing_slate_classes.len() != 1
+        || base.closing_slate_subclasses.len() != 3
+        || base.closing_c_classes.len() != 10
+        || base.closing_makefile_classes.len() != 3
+        || base.closing_contract_keys.len() != 30
     {
         return Err("rules self-audit failed: builtin_rev5 ruler bounds drifted");
     }
@@ -3253,6 +4073,77 @@ mod tests {
             parse_track_policy_toml(&t7_toml, &base),
             parse_track_policy_frame(&t7_frame, &base)
         );
+    }
+
+    #[test]
+    fn test_rules_sec3_shaped_frame_parity_with_toml() {
+        let base = RuleSet::builtin_rev5();
+        let toml_raw = concat!(
+            "[track]\nid = \"track_0\"\nnumber = 0\npython_allowed = false\n",
+            "cargo_manifest = \"Cargo.toml\"\n",
+            "[toolchains]\nc_standards = [\"c99\", \"c23\"]\nheader_dirs = [\"include\"]\n",
+            "[elasticity]\nclock_hz_min = 1\nclock_hz_ideal = 60\nclock_hz_max = 240\n",
+            "[filesystem]\ndata_dirs = [\"data\", \"config\"]\n",
+            "[[layers]]\nname = \"data\"\nrank = 0\nallowed_dependencies = []\npath = \"data\"\n",
+            "[[layers]]\nname = \"include\"\nrank = 1\n",
+            "allowed_dependencies = [\"data\"]\npath = \"include\"\n",
+            "[audit.invariants]\nmax_line_cols = 100\n"
+        );
+        let frame_raw = concat!(
+            "+==[ track ]==+\n",
+            "|   <HOUSE> [ id := \"track_0\" :: number := 0 ]\n",
+            "|   cargo_manifest := \"Cargo.toml\"\n",
+            "|   &! < python_allowed := false >\n",
+            "+==[ toolchains ]==+\n",
+            "|   [ c_standards := [ \"c99\", \"c23\" ] :: header_dirs := [ \"include\" ] ]\n",
+            "+==[ elasticity ]==+\n",
+            "|   { clock_hz_band } =: [ 1 ] |! [ 60 ] |! [ 240 ]\n",
+            "+==[ filesystem ]==+\n",
+            "|   data_dirs := [ \"data\", \"config\" ]\n",
+            "+==[ layers ]==+\n",
+            "|   [0] data <--! [] ( path: \"data\" )\n",
+            "|   [1] include <--! [ \"data\" ] :: path := \"include\"\n",
+            "+==[ audit.invariants ]==+\n",
+            "|   max_line_cols := 100\n"
+        );
+        assert_eq!(
+            parse_track_policy_toml(toml_raw.as_bytes(), &base),
+            parse_track_policy_frame(frame_raw.as_bytes(), &base)
+        );
+
+        let toml_v02 = concat!(
+            "[track]\nid = 'track_0'\nfallback_tier = 'TIER_MIN'\npython_allowed = false\n",
+            "[include_house]\nexpected_floors = 7\nexpected_headers = 103\n",
+            "limb_masks = { pass1 = 0x003F, all = 0xFFFF, readers = 0x0001_FFFF }\n",
+            "[contracts]\nrequired_surfaces = ['track.toml', 'track.frame']\n",
+            "expected_schema_pairs = 40\nexpected_config_valves = 307\n",
+            "expected_error_codes = 599\nexpected_asm_consts = 142\nexpected_ctest_probes = 117\n",
+            "[cmake_house]\nexpected_modules = 7\n"
+        );
+        let frame_v02 = concat!(
+            "+==[ track ]==+\n",
+            "|   <CUBE> [ id := 'track_0' :: fallback_tier := 'TIER_MIN' ]\n",
+            "|   python_allowed := false\n",
+            "+==[ include_house ]==+\n",
+            "|   <RECTANGLE> [ expected_floors := 7 :: expected_headers := 103 ]\n",
+            "|   <VALVE> limb_masks := { pass1 := 0x003F, ",
+            "all := 0xFFFF, readers := 0x0001_FFFF }\n",
+            "+==[ contracts ]==+\n",
+            "|   required_surfaces := [ 'track.toml', 'track.frame' ]\n",
+            "|   [ expected_schema_pairs := 40 :: expected_config_valves := 307 ]\n",
+            "|   [ expected_error_codes := 599 :: expected_asm_consts := 142 ]\n",
+            "|   expected_ctest_probes := 117\n",
+            "+==[ cmake_house ]==+\n",
+            "|   expected_modules := 7\n"
+        );
+        let p_toml = parse_track_policy_toml(toml_v02.as_bytes(), &base).unwrap();
+        let p_frame = parse_track_policy_frame(frame_v02.as_bytes(), &base).unwrap();
+        assert_eq!(p_toml, p_frame);
+        assert_eq!(p_toml.limb_mask_pass1, 0x003F);
+        assert_eq!(p_toml.limb_mask_all, 0xFFFF);
+        assert_eq!(p_toml.readers_mask_all, 0x0001_FFFF);
+        assert_eq!(p_toml.expected_headers, 103);
+        assert_eq!(p_toml.expected_cmake_modules, 7);
     }
 
     // -------------------------------------------------------------------------

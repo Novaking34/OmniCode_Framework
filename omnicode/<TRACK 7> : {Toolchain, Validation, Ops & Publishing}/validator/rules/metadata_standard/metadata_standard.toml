@@ -12,39 +12,41 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 # ||                                                                                                                      || [M.1] OPEN      ||
 # || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ]--------------------------------------------------- | || [M.1.1] ID_LIFE ||
+# || | - - [ Group M.1.1.a: Header Lineage & Identity Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          validator/rules/metadata_standard/metadata_standard.toml                                          | || [M.1] FILE      ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.track7.validator.rules.metadata_standard                                                 | || [M.2] ID        ||
 # || | @group         track7.validator.rules                                                                            | || [M.2] GROUP     ||
 # || | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                    | || [M.2] LAYER     ||
 # || | @archetype     data_contract | metadata_standard | wx_safe                                                       | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_rule_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.b   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-22                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-24                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.4] OPEN      ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
-# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
-# || | @role          Define Quad-State Metadata Ladder & M.0..M.9 Vault Requirements                                   | || [M.4] ROLE      ||
+# || | ---[ M.4.1: Architectural Role, Chassis Envelope & Metadata Seams ]--------------------------------------------- | || [M.4.1] ROLE_SM ||
+# || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
+# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`, 18 active auditors, 69 Option A templates)   | || [M.4] SYSTEM    ||
+# || | @role          Define Quad-State Metadata Ladder, M.0..M.9 Vault & AuditScope Requirements                       | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD | 1:1 Twin of metadata_standard.tablet)            | || [M.4] MATURITY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       plain-ascii | W^X pure data | zero-deps TOML contract                                             | || [M.5] PROFILE   ||
-# || | @scale         O(1) Block 1 rule contract governing M.0..M.9 tags, Z-relief & ALGO-02 seals                      | || [M.5] SCALE     ||
+# || | @scale         O(1) Block 1 rule contract governing M.0..M.9 tags, Z-relief, 4-level hierarchy & ALGO-02 seals   | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        toml_data_contract                                                                                | || [EXT] FORMAT    ||
 # || | @schema_kind   schema_tablet_pair                                                                                | || [EXT] SCHEMA    ||
 # || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
 # || | @tags          domain:rules block:1 metadata_standard wx_safe:true                                               | || [EXT] CUSTOM    ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.b   ||
 # || | @seams         pairs: metadata_standard.tablet | out: omnicheck::rules, metadata | audited_by: track_7           | || [M.6] WIRING    ||
-# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; max_line_cols=100; banner=80).     | || [M.6] INVAR 1   ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; 4-level Block->Section->Sub->Group).    | || [M.6] INVAR 1   ||
 # || |                2. Grades +1:STANDARD, 0:MINIMAL (skeleton), -1:OUTDATED (legacy), and NULL:ERROR (broken).       | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
@@ -54,19 +56,22 @@
 # ||   :   "Every word of God is flawless. He is a shield to those who take refuge in him."                             : || [Z:-1] LIGHT    ||
 # ||   :   Coordinates: [C0.106] (Genesis 5:1) | [C71.3] (Proverbs 30:5) dual-witness vault coordinates                 : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Lineage plates verify pure metadata provenance on every file entry                              : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:c1fd58fc9306631d77ee30f1:75247778753a9a22c796b323a0e045359536638be25e0643       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:d7d0ca6f654ec7bd9e102bb6:416649af6f86a7717aec486bbaa65c3fd2e1391acb9292b0       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Sets fair grading for file headers so older valid files stay usable while new ones    : || [M.8] HUMAN     ||
 # ||   :     carry full provenance, timestamps, and tamper-evident scripture seals.                                     : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Specifies Block 1's 4-tier verdict ladder, M.0..M.9 modules,           : || [M.8] ENGINE    ||
+# ||   :   For Intermediate Developers: Supports dual WholeFile vs BlockUnit AuditScope (template prefabs) alongside    : || [M.8] INTERMED  ||
+# ||   :     explicit Subsection->Group counts and Makefile/TOML/Tablet metadata archetypes across 18 active auditors.  : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Specifies Block 1's 4-tier verdict ladder, M.0..M.9 modules,           : || [M.8] ENGINE    ||
 # ||   :     24 canonical tags, Z=+1/0/-1 depth markers, and ALGO-02 dual-witness seal rules for `metadata.rs`.         : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
 # ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                             : || [M.9] CONTR_2   ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -87,11 +92,13 @@
 # || | DOC: WHAT - Declares `metadata_standard` identity, Rev 5 lock, `wx_safe` & 1:1 `metadata_standard.tablet`.       | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before any Metadata rule runs.  | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and loaded by `omnicheck::rules` at startup.   | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Rule Schema Identity & Twin Pairing ([schema]) ]---------------------------------------------------- | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Identity & Coordinate Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 [schema]                                                                                                              # | || [O.1] SCHEMA_TB ||
 id = "omnicode.track7.validator.rules.metadata_standard"                                                              # | || [O.1] ID        ||
 name = "metadata_standard"                                                                                            # | || [O.1] NAME      ||
-version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
 passivity = "wx_safe"                                                                                                 # | || [O.1] WX_SAFE   ||
 tablet_pair = "metadata_standard.tablet"                                                                              # | || [O.1] PAIR      ||
@@ -106,6 +113,8 @@ tablet_pair = "metadata_standard.tablet"                                        
 # || | DOC: WHAT - Defines tier strings (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`) & `OMNI-SEAL-V2`.     | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero magic verdict strings or cipher prefixes leak past Block 2 into Block 3 or `metadata.rs`.       | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - `[conformance_tiers]` pairs 1:1 with `metadata_standard.tablet` and compiled `RuleSet::builtin`.     | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Quad-State Conformance Tiers ([conformance_tiers]) ]------------------------------------------------ | || [O.3.1] TIERS   ||
+# || | - - [ Group O.3.1.a: Tier Verdict Strings & Cipher Prefix ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 [conformance_tiers]                                                                                                   # | || [O.3] TIERS_TB  ||
 tier_standard = "+1:STANDARD"                                                                                         # | || [O.3] STANDARD  ||
 tier_minimal = "0:MINIMAL"                                                                                            # | || [O.3] MINIMAL   ||
@@ -117,20 +126,25 @@ seal_prefix = "OMNI-SEAL-V2"                                                    
 # || | DOC: WHAT - Sets minimum Block 1 admission predicates (`block1_5`, `identity`, `allow_minimal_skeleton`, max=6). | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: threshold bounds evolve here without breaking `auditors/metadata.rs`.   | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - `[metadata_pass_minimum]` feeds `MetadataAuditor` ahead of Block 3 24-tag Option A M.1..M.8 laws.    | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Minimum Admission Predicate Switches ([metadata_pass_minimum]) ]------------------------------------ | || [O.4.1] PASSMIN ||
+# || | - - [ Group O.4.1.a: Baseline Skeleton & Identity Gates ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [metadata_pass_minimum]                                                                                               # | || [O.4] MIN_TB    ||
 require_block1_5 = true                                                                                               # | || [O.4] BLK1_5    ||
 pass_min_identity = true                                                                                              # | || [O.4] IDENT     ||
 allow_minimal_skeleton = true                                                                                         # | || [O.4] MIN_SKEL  ||
 minimal_max_tags = 6                                                                                                  # | || [O.4] MIN_TAGS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] MODEL     ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] MODEL     ||
 # ||   : For Everyday Builders: Distinguishes missing/corrupt headers from older formatting waiting to be upgraded.     : || [O.5] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Locks exact tier tokens and pass-minimum predicates for `metadata.rs`    : || [O.5] ENGINE    ||
+# ||   : For Intermediate Developers: Routes honest older headers to `-1:OUTDATED` (`errors=0`) while grading standalone: || [O.5] INTERMED  ||
+# ||   :   template prefabs cleanly under `AuditScope::BlockUnit` without requiring missing Block 2..5 trailers.        : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Locks exact tier tokens and pass-minimum predicates for `metadata.rs`    : || [O.5] ENGINE    ||
 # ||   :   ahead of M.1..M.8 & V2 seals while co-located `DOC:` lines keep `Data <-> Code <-> Docs` projections 1:1.    : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] GATE      ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | width_ceiling=143          : || [O.6] POSTURE   ||
-# ||   : @intake_posture+ record_bytes=144 | no_leak=true                                                               : || [O.6] POSTURE+  ||
+# ||   : @intake_posture class=toml_opening.rule | wx_safe=true | zero_deps=true | python=false | width_ceiling=143     : || [O.6] POSTURE   ||
+# ||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                         : || [O.6] POSTURE+  ||
+# ||   : @intake_posture+ subsections=3 | groups=3                                                                      : || [O.6] POSTURE++ ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -147,6 +161,7 @@ minimal_max_tags = 6                                                            
 # || | DOC: WHY  - Splits enforcement toggles from tag arrays so auditors update one schema table cleanly.              | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Loaded into `RuleSet` and verified against `metadata_standard.tablet` Room 4.1 exact bounds.         | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Vault Geometry & Witness Discipline Flags ([metadata_full_standard]) ]------------------------------ | || [B.1.1] FLAGS   ||
+# || | - - [ Group B.1.1.a: Vault & Witness Enforcement Switches ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 [metadata_full_standard]                                                                                              # | || [B.1.1] FULL_TB ||
 require_vault_140 = true                                                                                              # | || [B.1.1] VLT_REQ ||
 require_dual_witness = true                                                                                           # | || [B.1.1] WIT_REQ ||
@@ -156,6 +171,7 @@ require_flow_arrow = true                                                       
 require_metadata_contract = true                                                                                      # | || [B.1.1] META_CT ||
 reject_bare_date = true                                                                                               # | || [B.1.1] NO_DATE ||
 # || | ---[ B.1.2: Module Sequence, Z-Relief Markers & M.1..M.7 Tag Registries ]--------------------------------------- | || [B.1.2] TAGS    ||
+# || | - - [ Group B.1.2.a: Modules, Z-Planes & 24 Canonical Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 standard_modules = ["M.1", "M.2", "M.3", "M.4", "M.5", "M.6", "M.7", "M.8"]                                           # | || [B.1.2] MODULES ||
 z_markers = ["Z=+1", "Z=0", "Z=-1"]                                                                                   # | || [B.1.2] Z_MK    ||
 m1_header_tags = ["project", "file"]                                                                                  # | || [B.1.2] M1_TAGS ||
@@ -169,11 +185,25 @@ m6_seam_tags = ["seams", "invariants"]                                          
 m7_seal_tags = [                                                                                                      # | || [B.1.2] M7_STRT ||
   "scripture_kjv", "scripture_web", "principle", "scripture_seal",                                                    # | || [B.1.2] M7_TAGS ||
 ]                                                                                                                     # | || [B.1.2] M7_END  ||
+meta_c_archetypes = [                                                                                                 # | || [B.1.2] MC_STRT ||
+  "c_metadata", "cpp_metadata", "bedrock_base", "bedrock_header", "bedrock_sub_orchestrator",                         # | || [B.1.2] MC_A1   ||
+  "bedrock_orchestrator", "bedrock_reader", "bedrock_abi", "c_base", "c_header",                                      # | || [B.1.2] MC_A2   ||
+  "c_sub_orchestrator", "c_orchestrator", "c_reader", "c_abi", "c_unit", "c_entry", "c_probe",                        # | || [B.1.2] MC_A3   ||
+  "cpp_base", "cpp_header", "cpp_sub_orchestrator", "cpp_orchestrator", "cpp_reader", "cpp_abi",                      # | || [B.1.2] MC_A4   ||
+  "cpp_unit", "cpp_entry", "cpp_probe",                                                                               # | || [B.1.2] MC_A5   ||
+]                                                                                                                     # | || [B.1.2] MC_END  ||
+meta_c_qualifiers = [                                                                                                 # | || [B.1.2] MQ_STRT ||
+  "wx_safe", "freestanding", "hosted_probe",                                                                          # | || [B.1.2] MQ_V1   ||
+  "tier_0_bedrock", "tier_1_working", "tier_2_quarantine",                                                            # | || [B.1.2] MQ_V2   ||
+]                                                                                                                     # | || [B.1.2] MQ_END  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
+# ||   + - [ B.2: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Names all 8 header boxes and 24 fields clearly so every document carries full context.  : || [B.2] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Enforces Option A 143+1 / legacy 140 vault, M.1..M.8 & ALGO-02 V2 seals. : || [B.2] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | no_leak=true                                        : || [B.2] CONTRACT  ||
+# ||   : For Intermediate Developers: Separates vault switches (`B.1.1`) from tag arrays (`B.1.2`) and validates        : || [B.2] INTERMED  ||
+# ||   :   explicit Block 1 `subsections=` / `groups=` hierarchy contracts cleanly in `auditors/metadata.rs`.           : || [B.2] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Enforces Option A 143+1 / legacy 140 vault, M.1..M.8 & ALGO-02 V2 seals. : || [B.2] ENGINE    ||
+# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.2] CONTRACT  ||
+# ||   : @body_contract+ schema_tier=standard | subsections=2 | groups=2                                                : || [B.2] CONTR_2   ||
 # ||   : Metadata rule schema sealed cleanly inside 143 cols with DOC & subsections; yielding to Block 4 QA bench.      : || [B.2] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -196,6 +226,7 @@ m7_seal_tags = [                                                                
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken or truncated Block 1 rules.         | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.parity]` enforces 1:1 count parity against `metadata_standard.tablet`.                       | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Parity Bounds ([audit.parity]) ]--------------------------------------------------- | || [A.1.1] PARITY  ||
+# || | - - [ Group A.1.1.a: Metadata Module & Tag Count Parity ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 [audit.parity]                                                                                                        # | || [A.1.1] PAR_TB  ||
 expected_tier_count = 4                                                                                               # | || [A.1.1] TIERS   ||
 expected_module_count = 8                                                                                             # | || [A.1.1] MODS    ||
@@ -208,6 +239,7 @@ require_tablet_pair = true                                                      
 # || | DOC: WHY  - Proves `metadata.rs` rejects symmetric witness pairs, invalid dates & forged ALGO-02 HMACs cleanly.  | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without modifying files on disk.               | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
 reject_symmetric_witness = "returns -1:ROLLBACK on identical KJV and WEB reference"                                   # | || [A.2.1] SYM_WIT ||
 reject_corrupt_hmac = "triggers NULL:HALT on failed OMNI-SEAL-V2 authentication"                                      # | || [A.2.1] BAD_MAC ||
@@ -218,6 +250,7 @@ reject_missing_tablet = "triggers NULL:HALT on missing metadata_standard.tablet 
 # || | DOC: WHY  - Prevents Block 1 schema drift; falling below `+1:CLEAR` flags Data Load, Axiom, or Theorem faults.   | || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Runs `./target/release/omnicheck rules -v` & `seal --verify` non-destructively.                      | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Live Triangle Parity Commands ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 verify_cmd = "./target/release/omnicheck rules -v"                                                                    # | || [A.3.1] VFY_CMD ||
 seal_cmd = "./target/release/omnicheck seal --verify */validator/rules/metadata_standard/*.toml"                      # | || [A.3.1] SEALCMD ||
@@ -229,17 +262,20 @@ below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:
 # || | DOC: WHY  - Stops malformed headers from poisoning Block 2..5; forward DAG & Halting Gate prevent infinite loops.| || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every header/seal fault cleanly.     | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 7 Layer 0 (metadata schema -> auditors::metadata & scripture 1 layer up)"                         # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if M.0..M.9, Z-relief, or witness counts diverge"                                       # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Quad-State Signal Semantics ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> all 4 tiers, 8 modules, 3 Z-markers & 24 tags match 1:1"                                    # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> clean skeleton 0:MINIMAL or held transition parked at VALID/UNSOUND"                            # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> witness asymmetry, date error, or tag skew via [audit.dar]"                                 # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing metadata_standard.tablet or forged ledger -> Operator"                      # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
 check_verify = "sec=A.1 | target=[audit.parity] | res=R20 | restore=sync M1..M8 | halt=NULL"                          # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=auditors/metadata.rs | res=R10 | restore=guard MACs"                               # | || [A.4.3] DAR_VAL ||
@@ -250,6 +286,8 @@ check_emergence = "sec=A.4 | target=scripture.rs | res=R5 | restore=sync V2 seal
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Valid-but-Unsound `0:AWAIT` headers separate from Sound `+1:PROCEED` seals.                    | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([audit.proof_sheet]) ]------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
 sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
@@ -260,12 +298,15 @@ soundness = "SOUND"                                                             
 escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Ensures all header modules and counts match cleanly before checking project files.      : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive count gate locking 1:1 TOML <-> tablet <-> Rust parity.    : || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
-# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   : For Intermediate Developers: Binds 4 tiers, 8 modules, 3 Z-planes & 24 tags with DAR coordinates so header     : || [A.6] INTERMED  ||
+# ||   :   regressions pinpoint cleanly across both WholeFile targets and standalone BlockUnit template prefabs.        : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive count gate locking 1:1 TOML <-> tablet <-> Rust parity.  : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.rule | archetype=data_contract | verify=true | validate=true                  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -286,6 +327,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || | DOC: WHY  - Zero hidden rule init: `omnicheck::rules` orchestrator loads & binds Block 1 header schema safely.   | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before consuming `metadata_standard` via `[handoff]`.      | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Rule Baton Consumers & Orchestrator Delegation ([closing.handoff]) ]-------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Handoff Role & Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "rule_contract"                                                                                                # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
@@ -297,12 +339,14 @@ baton_consumers = ["omnicheck_rules", "auditors_metadata", "scripture_rs", "meta
 # || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> M.1..M.8, 3 Z-markers & ALGO-02 rules locked 1:1 with tablet"                           # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Skeletons pass 0:MINIMAL; legacy valid headers pass -1:OUTDATED cleanly"                        # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches skew, bad MAC, or drift"                       # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks validator"                              # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Walk & HALT Recovery ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 proof bench)"                                         # | || [C.2.2] R_FWD   ||
@@ -315,24 +359,26 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks rule release for Ope
 # || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proofs.          | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 coordinate before `[COMMIT]` evaluates.                      | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Authoritative State Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.2 ([metadata_full_standard] | 24 tags)"                                                    # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK7_METADATA_STANDARD_SEALED"                                                                            # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=rule_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract class=toml_closing.rule | archetype=data_contract | role=rule_contract | baton_consumers=4   : || [C.4] CONTRACT  ||
 # ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4               : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms metadata grading rules are clear, fair, and verified across both rule files.   : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Releases authoritative Block 1 schema to omnicheck::metadata at T4=+1.    : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Releases Block 1 schema & ALGO-02 witness rules across WholeFile & BlockUnit runs.: || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Releases authoritative Block 1 schema to omnicheck::metadata at T4=+1.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Metadata rules synced 1:1 with tablet & RuleSet; passing baton forward.     : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Skeletons and transitional headers rest cleanly in equilibrium.             : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags tag skew, asymmetric witness, or bad HMAC pre-halt.      : || [C.5] WIT_N1    ||

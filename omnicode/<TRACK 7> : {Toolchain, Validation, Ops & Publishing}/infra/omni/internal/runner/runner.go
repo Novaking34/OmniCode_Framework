@@ -19,11 +19,11 @@
 // || | @archetype     operational | zero_dep_go_package                                                                | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <conductor> [ go_runner_core ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-19                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-22                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -828,44 +828,153 @@ func (c *Context) testTrack(tid string) error {                                 
         }                                                                                                            // | || [B.3] END_MT0   ||
         return nil                                                                                                   // | || [B.3] OK_T0T    ||
     case "t7":                                                                                                       // | || [B.3] TST_T7    ||
-        var ldg *BatonLedger                                                                                         // | || [B.3] T7_LDG    ||
-        var t7Dig string                                                                                             // | || [B.3] T7_DIG    ||
-        if !c.Opts.DryRun {                                                                                          // | || [B.3] CHK_T7B   ||
-            ldg = LoadBatonLedger(c.Root)                                                                            // | || [B.3] LD_T7L    ||
-            if d, dErr := TrackInputDigest(c.Root, "t7", td, "semantic", ""); dErr == nil {                          // | || [B.3] DIG_T7    ||
-                t7Dig = d                                                                                            // | || [B.3] SET_T7D   ||
-                if hit, reu, lim := ldg.CheckAndTouch("t7:test", t7Dig, c.Opts.Force); hit {                         // | || [B.3] HIT_T7B   ||
-                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_T7B   ||
-                    _, _ = fmt.Fprintf(c.Out,                                                                        // | || [B.3] PRT_T7B   ||
-                        "OMNI [test t7] [BATON +1:PROCEED] (reuses=%d/%d)\n", reu, lim)                              // | || [B.3] PRT_T7B2  ||
-                    return nil                                                                                       // | || [B.3] RET_T7B   ||
-                }                                                                                                    // | || [B.3] END_HT7B  ||
-            }                                                                                                        // | || [B.3] END_DT7   ||
-        }                                                                                                            // | || [B.3] END_CT7B  ||
-        t7Start := time.Now()                                                                                        // | || [B.3] T7_STRT   ||
-        manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                      // | || [B.3] T7_MAN    ||
-        err := c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest)                               // | || [B.3] T7_CRG    ||
-        if err != nil {                                                                                              // | || [B.3] CHK_T7C   ||
-            return err                                                                                               // | || [B.3] ERR_T7T   ||
-        }                                                                                                            // | || [B.3] END_T7T   ||
-        goDir := filepath.Join(td.AbsPath, ts.GoModule)                                                              // | || [B.3] GO_DIR    ||
-        if err := c.runCmd(goDir, nil, "go", "vet", "./..."); err != nil {                                           // | || [B.3] GO_VET    ||
-            return err                                                                                               // | || [B.3] ERR_GV    ||
-        }                                                                                                            // | || [B.3] END_GV    ||
-        if err := c.runCmd(                                                                                          // | || [B.3] GO_TST    ||
-            goDir, nil, "go", "test", "-count=1", "-race", "./tests/...",                                            // | || [B.3] GO_TST2   ||
-        ); err != nil {                                                                                              // | || [B.3] GO_TST3   ||
-            return err                                                                                               // | || [B.3] ERR_GT    ||
-        }                                                                                                            // | || [B.3] END_GT    ||
-        if ldg != nil && t7Dig != "" {                                                                               // | || [B.3] MNT_T7    ||
-            ldg.Mint("t7:test", t7Dig, "semantic", time.Since(t7Start).Milliseconds())                               // | || [B.3] DO_MT7    ||
-            _ = ldg.Save()                                                                                           // | || [B.3] SV_MT7    ||
-        }                                                                                                            // | || [B.3] END_MT7   ||
-        return nil                                                                                                   // | || [B.3] OK_T7T    ||
+        return c.testTrack7(ts, td)                                                                                  // | || [B.3] CALL_T7   ||
     default:                                                                                                         // | || [B.3] TST_DEF   ||
         return fmt.Errorf("unsupported test track %q", tid)                                                          // | || [B.3] ERR_TST   ||
     }                                                                                                                // | || [B.3] END_SWT   ||
 }                                                                                                                    // | || [B.3] TST_END   ||
+                                                                                                                     // | || [B.3] SP_T7T    ||
+func (c *Context) runTrack7TestRung(                                                                                 // | || [B.3] FN_RT7R   ||
+    ts presets.TrackSpec, td workspace.TrackDir, label string,                                                       // | || [B.3] RT7R_ARG  ||
+) error {                                                                                                            // | || [B.3] RT7R_RET  ||
+    manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.3] T7R_MAN   ||
+    goDir := filepath.Join(td.AbsPath, ts.GoModule)                                                                  // | || [B.3] T7R_GO    ||
+    switch label {                                                                                                   // | || [B.3] SW_T7R    ||
+    case "rust_lib":                                                                                                 // | || [B.3] R_LIB     ||
+        return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest, "--lib")                      // | || [B.3] RUN_LIB   ||
+    case "rust_bins":                                                                                                // | || [B.3] R_BIN     ||
+        return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest, "--bins")                     // | || [B.3] RUN_BIN   ||
+    case "rust_unit":                                                                                                // | || [B.3] R_UNT     ||
+        return c.runCmd(td.AbsPath, nil,                                                                             // | || [B.3] RUN_UNT   ||
+            "cargo", "test", "--manifest-path", manifest, "--test", "unit_tests")                                    // | || [B.3] RUN_UNT2  ||
+    case "rust_functional":                                                                                          // | || [B.3] R_FNC     ||
+        return c.runCmd(td.AbsPath, nil,                                                                             // | || [B.3] RUN_FNC   ||
+            "cargo", "test", "--manifest-path", manifest, "--test", "functional_tests")                              // | || [B.3] RUN_FNC2  ||
+    case "rust_integrated":                                                                                          // | || [B.3] R_INT     ||
+        return c.runCmd(td.AbsPath, nil,                                                                             // | || [B.3] RUN_INT   ||
+            "cargo", "test", "--manifest-path", manifest, "--test", "integrated_tests")                              // | || [B.3] RUN_INT2  ||
+    case "rust_doc":                                                                                                 // | || [B.3] R_DOC     ||
+        return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest, "--doc")                      // | || [B.3] RUN_DOC   ||
+    case "rust_sys_fast":                                                                                            // | || [B.3] R_SYSF    ||
+        return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest,                               // | || [B.3] RUN_SF1   ||
+            "--test", "system_tests", "--", "--skip", "auditors::")                                                  // | || [B.3] RUN_SF2   ||
+    case "rust_sys_auditors":                                                                                        // | || [B.3] R_SYSA    ||
+        return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest,                               // | || [B.3] RUN_SA1   ||
+            "--test", "system_tests", "auditors::")                                                                  // | || [B.3] RUN_SA2   ||
+    case "go_vet":                                                                                                   // | || [B.3] R_GV      ||
+        return c.runCmd(goDir, nil, "go", "vet", "./...")                                                            // | || [B.3] RUN_GV    ||
+    case "go_race":                                                                                                  // | || [B.3] R_GR      ||
+        return c.runCmd(goDir, nil, "go", "test", "-count=1", "-race", "./tests/...")                                // | || [B.3] RUN_GR    ||
+    default:                                                                                                         // | || [B.3] R_DEF     ||
+        return fmt.Errorf("unsupported Track 7 test rung %q", label)                                                 // | || [B.3] ERR_DEF   ||
+    }                                                                                                                // | || [B.3] END_SW7   ||
+}                                                                                                                    // | || [B.3] END_RT7R  ||
+                                                                                                                     // | || [B.3] SP_T7B    ||
+func (c *Context) testTrack7(ts presets.TrackSpec, td workspace.TrackDir) error {                                    // | || [B.3] FN_TT7    ||
+    var ldg *BatonLedger                                                                                             // | || [B.3] T7_LDG    ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.3] CHK_DRY   ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.3] LD_LDG    ||
+    }                                                                                                                // | || [B.3] END_DRY   ||
+    rungs := Track7TestRungs()                                                                                       // | || [B.3] GET_RNG   ||
+    matched, cached, executed := 0, 0, 0                                                                             // | || [B.3] CNT_INI   ||
+    for _, r := range rungs {                                                                                        // | || [B.3] LP_RNG    ||
+        if c.Opts.Label != "" && !strings.Contains(r.Label, c.Opts.Label) {                                          // | || [B.3] FLT_LBL   ||
+            continue                                                                                                 // | || [B.3] SKP_LBL   ||
+        }                                                                                                            // | || [B.3] END_LBL   ||
+        matched++                                                                                                    // | || [B.3] INC_MTC   ||
+        var dig string                                                                                               // | || [B.3] RNG_DIG   ||
+        if !c.Opts.DryRun && ldg != nil {                                                                            // | || [B.3] CHK_BTN   ||
+            if d, dErr := Track7TestRungDigest(c.Root, c.Tracks, r.Label); dErr == nil {                             // | || [B.3] DO_DIG    ||
+                dig = d                                                                                              // | || [B.3] SET_DIG   ||
+                if hit, reu, lim := ldg.CheckAndTouch(r.Key, dig, c.Opts.Force); hit {                               // | || [B.3] CHK_HIT   ||
+                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_HIT   ||
+                    _, _ = fmt.Fprintf(c.Out,                                                                        // | || [B.3] PRT_HIT   ||
+                        "OMNI [test t7:%s] [BATON +1:PROCEED] (reuses=%d/%d)\n", r.Label, reu, lim)                  // | || [B.3] PRT_HT2   ||
+                    cached++                                                                                         // | || [B.3] INC_CAC   ||
+                    continue                                                                                         // | || [B.3] CNT_HIT   ||
+                }                                                                                                    // | || [B.3] END_HIT   ||
+            }                                                                                                        // | || [B.3] END_DIG   ||
+        }                                                                                                            // | || [B.3] END_BTN   ||
+        rStart := time.Now()                                                                                         // | || [B.3] RNG_T0    ||
+        if err := c.runTrack7TestRung(ts, td, r.Label); err != nil {                                                 // | || [B.3] DO_RNG    ||
+            return err                                                                                               // | || [B.3] ERR_RNG   ||
+        }                                                                                                            // | || [B.3] END_RNG   ||
+        executed++                                                                                                   // | || [B.3] INC_EXE   ||
+        if ldg != nil && dig != "" {                                                                                 // | || [B.3] CHK_MNT   ||
+            ldg.Mint(r.Key, dig, r.Rail, time.Since(rStart).Milliseconds())                                          // | || [B.3] DO_MNT    ||
+            _ = ldg.Save()                                                                                           // | || [B.3] SAV_MNT   ||
+        }                                                                                                            // | || [B.3] END_MNT   ||
+    }                                                                                                                // | || [B.3] END_LP    ||
+    if c.Opts.Label != "" && matched == 0 {                                                                          // | || [B.3] CHK_0M    ||
+        return fmt.Errorf("no Track 7 test rung matched label %q", c.Opts.Label)                                     // | || [B.3] ERR_0M    ||
+    }                                                                                                                // | || [B.3] END_0M    ||
+    _, _ = fmt.Fprintf(c.Out,                                                                                        // | || [B.3] PRT_SUM   ||
+        "OMNI [test t7] ladders=2 rungs=%d cached=%d executed=%d VERDICT: +1:PROCEED\n",                             // | || [B.3] PRT_SM2   ||
+        matched, cached, executed)                                                                                   // | || [B.3] PRT_SM3   ||
+    return nil                                                                                                       // | || [B.3] OK_TT7    ||
+}                                                                                                                    // | || [B.3] END_TT7   ||
+                                                                                                                     // | || [B.3] SP_L7B    ||
+func (c *Context) lintTrack7(ts presets.TrackSpec, td workspace.TrackDir) error {                                    // | || [B.3] FN_LT7    ||
+    var ldg *BatonLedger                                                                                             // | || [B.3] LT7_LDG   ||
+    if !c.Opts.DryRun {                                                                                              // | || [B.3] CHK_LDR   ||
+        ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.3] LD_LLDG   ||
+    }                                                                                                                // | || [B.3] END_LDR   ||
+    manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.3] L7_MAN    ||
+    goDir := filepath.Join(td.AbsPath, ts.GoModule)                                                                  // | || [B.3] L7_GO     ||
+    type lintSpec struct {                                                                                           // | || [B.3] L7_SPEC   ||
+        label, key, rail string                                                                                      // | || [B.3] L7_FLD    ||
+        run              func() error                                                                                // | || [B.3] L7_RUN    ||
+    }                                                                                                                // | || [B.3] L7_SEND   ||
+    rungs := []lintSpec{                                                                                             // | || [B.3] L7_RNGS   ||
+        {                                                                                                            // | || [B.3] L7_R1B    ||
+            label: "rust_clippy", key: "t7:lint:rust_clippy", rail: "semantic",                                      // | || [B.3] L7_R1M    ||
+            run: func() error {                                                                                      // | || [B.3] L7_R1F    ||
+                return c.runCmd(td.AbsPath, nil, "cargo", "clippy", "--manifest-path",                               // | || [B.3] L7_R1C    ||
+                    manifest, "--all-targets", "--", "-D", "warnings")                                               // | || [B.3] L7_R1C2   ||
+            },                                                                                                       // | || [B.3] L7_R1E    ||
+        },                                                                                                           // | || [B.3] L7_R1X    ||
+        {                                                                                                            // | || [B.3] L7_R2B    ||
+            label: "go_vet", key: "t7:test:go_vet", rail: "semantic",                                                // | || [B.3] L7_R2M    ||
+            run: func() error { return c.runCmd(goDir, nil, "go", "vet", "./...") },                                 // | || [B.3] L7_R2F    ||
+        },                                                                                                           // | || [B.3] L7_R2X    ||
+        {                                                                                                            // | || [B.3] L7_R3B    ||
+            label: "self_audit", key: "t7:lint:self_audit", rail: "mixed",                                           // | || [B.3] L7_R3M    ||
+            run: func() error { return c.runCmd(c.Root, nil, c.omnicheckPath(), "self-audit") },                     // | || [B.3] L7_R3F    ||
+        },                                                                                                           // | || [B.3] L7_R3X    ||
+    }                                                                                                                // | || [B.3] L7_REND   ||
+    cached, executed := 0, 0                                                                                         // | || [B.3] L7_CNT    ||
+    for _, r := range rungs {                                                                                        // | || [B.3] LP_L7     ||
+        var dig string                                                                                               // | || [B.3] L7_DIG    ||
+        if !c.Opts.DryRun && ldg != nil {                                                                            // | || [B.3] CHK_L7B   ||
+            toolBin := ""                                                                                            // | || [B.3] TB_L7     ||
+            if r.label == "self_audit" {                                                                             // | || [B.3] IF_SA     ||
+                toolBin = c.omnicheckPath()                                                                          // | || [B.3] SET_TB    ||
+            }                                                                                                        // | || [B.3] END_SA    ||
+            if d, dErr := Track7LintRungDigest(c.Root, td, r.label, toolBin); dErr == nil {                          // | || [B.3] DIG_L7    ||
+                dig = d                                                                                              // | || [B.3] SET_LD7   ||
+                if hit, reu, lim := ldg.CheckAndTouch(r.key, dig, c.Opts.Force); hit {                               // | || [B.3] HIT_L7    ||
+                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_L7    ||
+                    _, _ = fmt.Fprintf(c.Out,                                                                        // | || [B.3] PRT_L7    ||
+                        "OMNI [lint t7:%s] [BATON +1:PROCEED] (reuses=%d/%d)\n", r.label, reu, lim)                  // | || [B.3] PRT_L72   ||
+                    cached++                                                                                         // | || [B.3] INC_LC7   ||
+                    continue                                                                                         // | || [B.3] CNT_L7    ||
+                }                                                                                                    // | || [B.3] END_HL7   ||
+            }                                                                                                        // | || [B.3] END_DL7   ||
+        }                                                                                                            // | || [B.3] END_CL7   ||
+        rStart := time.Now()                                                                                         // | || [B.3] L7_T0     ||
+        if err := r.run(); err != nil {                                                                              // | || [B.3] DO_L7     ||
+            return err                                                                                               // | || [B.3] ERR_L7    ||
+        }                                                                                                            // | || [B.3] END_DL    ||
+        executed++                                                                                                   // | || [B.3] INC_LE7   ||
+        if ldg != nil && dig != "" {                                                                                 // | || [B.3] MNT_L7    ||
+            ldg.Mint(r.key, dig, r.rail, time.Since(rStart).Milliseconds())                                          // | || [B.3] DO_ML7    ||
+            _ = ldg.Save()                                                                                           // | || [B.3] SV_ML7    ||
+        }                                                                                                            // | || [B.3] END_ML7   ||
+    }                                                                                                                // | || [B.3] END_LPL   ||
+    _, _ = fmt.Fprintf(c.Out,                                                                                        // | || [B.3] PRT_LS    ||
+        "OMNI [lint t7] rungs=3 cached=%d executed=%d VERDICT: +1:PROCEED\n", cached, executed)                      // | || [B.3] PRT_LS2   ||
+    return nil                                                                                                       // | || [B.3] OK_LT7    ||
+}                                                                                                                    // | || [B.3] END_LT7   ||
                                                                                                                      // | || [B.3] SP_B3E    ||
 func (c *Context) lintTrack(tid string) error {                                                                      // | || [B.3] FN_LNT    ||
     ts, ok := presets.ResolveTrack(c.Manifest, tid)                                                                  // | || [B.3] RES_TS    ||
@@ -873,6 +982,9 @@ func (c *Context) lintTrack(tid string) error {                                 
     if !ok || !hasDir {                                                                                              // | || [B.3] CHK_TD    ||
         return fmt.Errorf("track %q unavailable", tid)                                                               // | || [B.3] ERR_TD    ||
     }                                                                                                                // | || [B.3] END_TD    ||
+    if tid == "t7" {                                                                                                 // | || [B.3] IF_LT7    ||
+        return c.lintTrack7(ts, td)                                                                                  // | || [B.3] CALL_LT7  ||
+    }                                                                                                                // | || [B.3] END_LT7C  ||
     var ldg *BatonLedger                                                                                             // | || [B.3] LNT_LDG   ||
     var lntDig string                                                                                                // | || [B.3] LNT_DIG   ||
     lntKey := tid + ":lint"                                                                                          // | || [B.3] LNT_KEY   ||

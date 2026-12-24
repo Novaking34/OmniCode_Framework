@@ -19,11 +19,11 @@
 // || | @archetype     operational | unit_test_suite                                                                    | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <unit_bench> [ go_test_baton ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-20                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -52,7 +52,7 @@
 // ||   :   "Let your eyes look straight ahead. Fix your gaze directly before you." [C67.238[+++00]]                    : || [WEB +1] TXT    ||
 // ||   :   Coordinates: [C8.127[00+-0]] (Exodus 20:20) | [C67.238[+++00]] (Proverbs 4:25) dual-witness anchor          : || [M.7] ANCHOR    ||
 // ||   : @principle     Directed proof tests verify acyclic closures straight ahead without stale baton drift.         : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:8c1be37275ee26196e794ed0:1325c08de3d52d12bd5a423007638a43a25757138a4728c5      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:c1b46244ff391f9ac1f6944d:a0a8eda2baaf1e28dbc62ee2a32fef00828a18d9d96e4acb      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -308,6 +308,112 @@ func TestBatonSec3InvariantsTwoRailDigestsAndFreshness(t *testing.T) {          
         t.Fatal("force=true did not bypass baton cache")                                                             // | || [A.3.1] FAT_FRC ||
     }                                                                                                                // | || [A.3.1] END_FRC ||
 }                                                                                                                    // | || [A.3.1] END_T3  ||
+// TestBatonSec3Track7RungConeIsolation proves single-cone Track 7 rung baton isolation.                             // | || [A.3.1] DOC_T7I ||
+func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                                                            // | || [A.3.1] FN_T7I  ||
+    rungs := runner.Track7TestRungs()                                                                                // | || [A.3.1] GET_T7R ||
+    if len(rungs) != 10 || rungs[0].Label != "rust_lib" ||                                                           // | || [A.3.1] CHK_T7L ||
+        rungs[7].Label != "rust_sys_auditors" ||                                                                     // | || [A.3.1] CHK_T72 ||
+        rungs[8].Ladder != "go" || rungs[9].Ladder != "go" {                                                         // | || [A.3.1] CHK_T73 ||
+        t.Fatalf("unexpected Track 7 test rung order: %+v", rungs)                                                   // | || [A.3.1] FAT_T7L ||
+    }                                                                                                                // | || [A.3.1] END_T7L ||
+    ws := t.TempDir()                                                                                                // | || [A.3.1] T7_TMP  ||
+    t7 := filepath.Join(ws, "t7")                                                                                    // | || [A.3.1] T7_DIR  ||
+    wr := func(rel, body string) {                                                                                   // | || [A.3.1] T7_WR   ||
+        p := filepath.Join(ws, filepath.FromSlash(rel))                                                              // | || [A.3.1] T7_WP   ||
+        if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {                                                  // | || [A.3.1] T7_MK   ||
+            t.Fatal(err)                                                                                             // | || [A.3.1] T7_FMK  ||
+        }                                                                                                            // | || [A.3.1] T7_EMK  ||
+        if err := os.WriteFile(p, []byte(body), 0o644); err != nil {                                                 // | || [A.3.1] T7_WF   ||
+            t.Fatal(err)                                                                                             // | || [A.3.1] T7_FWF  ||
+        }                                                                                                            // | || [A.3.1] T7_EWF  ||
+    }                                                                                                                // | || [A.3.1] END_WR  ||
+    wr(".cargo/config.toml", "[build]\ntarget-dir = \"target\"\n")                                                   // | || [A.3.1] F_CFG   ||
+    wr("README.adoc", "= OmniCode\n")                                                                                // | || [A.3.1] F_RDM   ||
+    wr("Makefile", "# hub v1\n")                                                                                     // | || [A.3.1] F_MK    ||
+    wr("t7/validator/omnicheck/Cargo.toml", "[package]\nname = \"omnicheck\"\n")                                     // | || [A.3.1] F_CRG   ||
+    wr("t7/validator/rules/r.toml", "k = 1\n")                                                                       // | || [A.3.1] F_RUL   ||
+    wr("t7/validator/templates/t.toml", "v = 1\n")                                                                   // | || [A.3.1] F_TPL   ||
+    wr("t7/validator/omnicheck/src/lib.rs", "/// doc1\n// note1\npub fn a() -> i32 { 1 }\n")                         // | || [A.3.1] F_LIB   ||
+    wr("t7/validator/omnicheck/src/main.rs", "fn main() {}\n")                                                       // | || [A.3.1] F_MAIN  ||
+    wr("t7/validator/omnicheck/tests/common/mod.rs", "pub fn h() {}\n")                                              // | || [A.3.1] F_CMN   ||
+    wr("t7/validator/omnicheck/tests/unit/u.rs", "fn u() { assert_eq!(1, 1); }\n")                                   // | || [A.3.1] F_UNT   ||
+    wr("t7/validator/omnicheck/tests/functional/f.rs", "fn f() {}\n")                                                // | || [A.3.1] F_FNC   ||
+    wr("t7/validator/omnicheck/tests/integrated/i.rs", "fn i() {}\n")                                                // | || [A.3.1] F_INT   ||
+    wr("t7/validator/omnicheck/tests/system/main.rs", "mod cli; mod rules; mod auditors;\n")                         // | || [A.3.1] F_SMN   ||
+    wr("t7/validator/omnicheck/tests/system/cli/cli.rs", "fn c() {}\n")                                              // | || [A.3.1] F_SCL   ||
+    wr("t7/validator/omnicheck/tests/system/rules/rules.rs", "fn r() {}\n")                                          // | || [A.3.1] F_SRL   ||
+    wr("t7/validator/omnicheck/tests/system/auditors/auditors.rs", "fn a() {}\n")                                    // | || [A.3.1] F_SAU   ||
+    wr("t7/infra/omni/go.mod", "module test/omni\n")                                                                 // | || [A.3.1] F_GMD   ||
+    wr("t7/infra/omni/internal/runner/foo.go", "package runner\nfunc Foo() int { return 1 }\n")                      // | || [A.3.1] F_GOF   ||
+    tracks := map[string]workspace.TrackDir{"t7": {ID: "t7", AbsPath: t7}}                                           // | || [A.3.1] T7_MAP  ||
+    snap := func() map[string]string {                                                                               // | || [A.3.1] T7_SNP  ||
+        m := make(map[string]string, len(rungs))                                                                     // | || [A.3.1] T7_SM   ||
+        for _, r := range rungs {                                                                                    // | || [A.3.1] T7_SL   ||
+            d, err := runner.Track7TestRungDigest(ws, tracks, r.Label)                                               // | || [A.3.1] T7_SD   ||
+            if err != nil {                                                                                          // | || [A.3.1] T7_SE   ||
+                t.Fatalf("digest %s failed: %v", r.Label, err)                                                       // | || [A.3.1] T7_SF   ||
+            }                                                                                                        // | || [A.3.1] T7_SX   ||
+            m[r.Label] = d                                                                                           // | || [A.3.1] T7_SP   ||
+        }                                                                                                            // | || [A.3.1] T7_SLE  ||
+        return m                                                                                                     // | || [A.3.1] T7_SR   ||
+    }                                                                                                                // | || [A.3.1] END_SNP ||
+    base := snap()                                                                                                   // | || [A.3.1] D_BASE  ||
+    lgv, err := runner.Track7LintRungDigest(ws, tracks["t7"], "go_vet", "")                                          // | || [A.3.1] D_LGV   ||
+    if err != nil || lgv != base["go_vet"] {                                                                         // | || [A.3.1] CHK_LGV ||
+        t.Fatalf("lint go_vet must share test go_vet digest: err=%v", err)                                           // | || [A.3.1] FAT_LGV ||
+    }                                                                                                                // | || [A.3.1] END_LGV ||
+    wr("t7/validator/omnicheck/tests/unit/u.rs", "fn u() { assert_eq!(2, 2); }\n")                                   // | || [A.3.1] MUT_U   ||
+    afterU := snap()                                                                                                 // | || [A.3.1] D_AFTU  ||
+    if afterU["rust_unit"] == base["rust_unit"] {                                                                    // | || [A.3.1] CHK_U1  ||
+        t.Fatal("unit test edit did not invalidate rust_unit baton")                                                 // | || [A.3.1] FAT_U1  ||
+    }                                                                                                                // | || [A.3.1] END_U1  ||
+    for _, keep := range []string{"rust_lib", "rust_bins", "rust_functional",                                        // | || [A.3.1] LP_KU1  ||
+        "rust_integrated", "rust_doc", "rust_sys_fast", "go_vet", "go_race"} {                                       // | || [A.3.1] LP_KU2  ||
+        if afterU[keep] != base[keep] {                                                                              // | || [A.3.1] CHK_KU  ||
+            t.Fatalf("unit test edit falsely invalidated %s baton", keep)                                            // | || [A.3.1] FAT_KU  ||
+        }                                                                                                            // | || [A.3.1] END_KU  ||
+    }                                                                                                                // | || [A.3.1] END_LKU ||
+    wr("t7/infra/omni/internal/runner/foo.go", "package runner\nfunc Foo() int { return 2 }\n")                      // | || [A.3.1] MUT_GO  ||
+    afterGo := snap()                                                                                                // | || [A.3.1] D_AFTG  ||
+    if afterGo["go_vet"] == afterU["go_vet"] || afterGo["go_race"] == afterU["go_race"] {                            // | || [A.3.1] CHK_G1  ||
+        t.Fatal("go source edit did not invalidate go_vet/go_race batons")                                           // | || [A.3.1] FAT_G1  ||
+    }                                                                                                                // | || [A.3.1] END_G1  ||
+    for _, keep := range []string{"rust_lib", "rust_bins", "rust_unit",                                              // | || [A.3.1] LP_KG1  ||
+        "rust_functional", "rust_integrated", "rust_doc", "rust_sys_fast"} {                                         // | || [A.3.1] LP_KG2  ||
+        if afterGo[keep] != afterU[keep] {                                                                           // | || [A.3.1] CHK_KG  ||
+            t.Fatalf("go edit falsely invalidated %s baton", keep)                                                   // | || [A.3.1] FAT_KG  ||
+        }                                                                                                            // | || [A.3.1] END_KG  ||
+    }                                                                                                                // | || [A.3.1] END_LKG ||
+    wr("t7/validator/omnicheck/src/lib.rs", "/// doc1\n// note2\npub fn a() -> i32 { 1 }\n")                         // | || [A.3.1] MUT_CM  ||
+    afterCmt := snap()                                                                                               // | || [A.3.1] D_AFTC  ||
+    if afterCmt["rust_lib"] != afterGo["rust_lib"] {                                                                 // | || [A.3.1] CHK_CM  ||
+        t.Fatal("non-doc // comment edit falsely invalidated rust_lib semantic baton")                               // | || [A.3.1] FAT_CM  ||
+    }                                                                                                                // | || [A.3.1] END_CM  ||
+    wr("t7/validator/omnicheck/src/lib.rs", "/// doc2\n// note2\npub fn a() -> i32 { 1 }\n")                         // | || [A.3.1] MUT_DC  ||
+    afterDoc := snap()                                                                                               // | || [A.3.1] D_AFTD  ||
+    if afterDoc["rust_lib"] != afterCmt["rust_lib"] ||                                                               // | || [A.3.1] CHK_DC  ||
+        afterDoc["rust_doc"] == afterCmt["rust_doc"] {                                                               // | || [A.3.1] CHK_DC2 ||
+        t.Fatal("/// doc-comment edit must invalidate rust_doc while keeping rust_lib intact")                       // | || [A.3.1] FAT_DC  ||
+    }                                                                                                                // | || [A.3.1] END_DC  ||
+    wr("t7/validator/rules/r.toml", "k = 2\n")                                                                       // | || [A.3.1] MUT_RUL ||
+    afterRule := snap()                                                                                              // | || [A.3.1] D_AFTR  ||
+    if afterRule["rust_lib"] == afterDoc["rust_lib"] ||                                                              // | || [A.3.1] CHK_RUL ||
+        afterRule["go_vet"] != afterDoc["go_vet"] {                                                                  // | || [A.3.1] CHK_RL2 ||
+        t.Fatal("validator/rules edit must invalidate rust_lib without touching go_vet")                             // | || [A.3.1] FAT_RUL ||
+    }                                                                                                                // | || [A.3.1] END_RUL ||
+    wr("t7/validator/templates/t.toml", "v = 2\n")                                                                   // | || [A.3.1] MUT_TPL ||
+    afterTpl := snap()                                                                                               // | || [A.3.1] D_AFTT  ||
+    if afterTpl["rust_lib"] == afterRule["rust_lib"] ||                                                              // | || [A.3.1] CHK_TPL ||
+        afterTpl["go_race"] != afterRule["go_race"] {                                                                // | || [A.3.1] CHK_TP2 ||
+        t.Fatal("validator/templates edit must invalidate rust_lib without touching go_race")                        // | || [A.3.1] FAT_TPL ||
+    }                                                                                                                // | || [A.3.1] END_TPL ||
+    wr("Makefile", "# hub v2\n")                                                                                     // | || [A.3.1] MUT_MK  ||
+    afterMk := snap()                                                                                                // | || [A.3.1] D_AFTM  ||
+    if afterMk["rust_sys_auditors"] == afterTpl["rust_sys_auditors"] ||                                              // | || [A.3.1] CHK_MK1 ||
+        afterMk["rust_lib"] != afterTpl["rust_lib"] || afterMk["go_vet"] != afterTpl["go_vet"] {                     // | || [A.3.1] CHK_MK2 ||
+        t.Fatal("Makefile edit must invalidate rust_sys_auditors and keep rust_lib/go_vet warm")                     // | || [A.3.1] FAT_MK  ||
+    }                                                                                                                // | || [A.3.1] END_MK  ||
+}                                                                                                                    // | || [A.3.1] END_T7I ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Concurrent `-race` Ledger Stress, Triad & DAR_MAP | Z=0 EMERGENCE ]---------------+ || [A.4] EMERGENCE ||
 // || | DOC: WHAT - Hammers `BatonLedger` concurrently under `-race`, checks `BatonTriadGate` & `--force` arg parsing.  | || [A.4] DOC_WHAT  ||

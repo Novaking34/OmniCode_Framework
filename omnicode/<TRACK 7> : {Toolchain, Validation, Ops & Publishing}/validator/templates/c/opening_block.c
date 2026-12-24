@@ -1,19 +1,21 @@
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <C UNIT AXIOMS, CONFIG & FALLBACK> | [Z:+1] OPEN   || [Z:+1] OPENING  ||
-// || Level 2 Chambers: [O.0] Index | O.1 Self-Hdr | O.2 Firewall | O.3 TU Axioms | O.4 Fallback | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | C99..C23 TU Axioms & Fallbacks    | [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Self-Hdr | O.2 Firewall | O.3 TU Axioms | O.4 Fallback | O.5 Tri-Aud | O.6 Gate || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & C99..C23 Translation Unit Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 ]------+ || [REQ] O.0 INDEX ||
-// || | - [class]  c_<unit/probe>              : Pure ISO C99..C23 translation unit or standalone probe intake manifold.| || [O.0] HOST_CLS  ||
-// || | - [O.1]    [REQ] File Doc & Self-Hdr   : Hoverable @file doc + paired self-header #include (no #ifndef guard).  | || [O.0] ITEM_1    ||
-// || | - [O.2]    Zero-Libc TU Firewall       : Freestanding stddef/stdint/stdbool without file-wide extern "C"/ASM.   | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] TU Private Axioms     : Self-header ABI rev lock (O.3.1) + TU-internal host/enum pins (O.3.2). | || [O.0] ITEM_3    ||
-// || | - [O.4]    Config, Fallback & .rodata  : __has_include seam (O.4.1), fallback clamp (O.4.2) & state (O.4.3).    | || [O.0] ITEM_4    ||
-// || | - [O.5..6] Dual Model & Intake Gate    : TU axiom/fallback model + verified class=c_unit @intake_posture gate.  | || [O.0] ITEM_5    ||
+// || | - [class]  c_opening.unit : Pure ISO C99..C23 translation unit or standalone probe (`c_opening.probe`) intake.  | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] File Doc & Self-Hdr  : Hoverable @file doc + paired self-header #include (no #ifndef).     | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Zero-Libc Firewall   : Freestanding stddef/stdint/stdbool without file-wide extern "C".    | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] TU Private Axioms    : Self-header ABI rev lock (O.3.1) + TU host/enum pins (O.3.2).       | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Config & .rodata     : __has_include seam (O.4.1), clamps (O.4.2) & .rodata state (O.4.3). | || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Aud Model & Gate : TU axiom/fallback model + verified class=c_opening.unit gate.       | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Self-Header Anchor | Z=0 THRESHOLD ]----------------------------------------+ || [REQ] O.1 GUARD ||
 // || | DOC: WHAT - Binds a real @file docstring and includes the paired self-header first with zero #ifndef once-guard.| || [O.1] DOC_WHAT  ||
 // || | DOC: WHY  - Compiling the paired header first catches missing header includes at line 1 before TU code runs.    | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Real .c units include "<module>.h" first; this standalone template anchors Floor 0 bedrock/prelude. | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Hoverable File Brief & Paired Self-Header Anchor ([MIN/REQ]) ]------------------------------------- | || [O.1.1] SELF    ||
+// || | - - [ Group O.1.1.a: File Docstring & Self-Header Inclusion ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 /** @file @brief Track N ISO C99..C23 translation unit axiom, config, and fallback intake. */                        // | || [O.1] FILE_DOC  ||
 #if defined(__has_include)                                                                                           // | || [O.1] HAS_SELF  ||
 #if __has_include("omni_template_self.h")                                                                            // | || [O.1] PROBE_SLF ||
@@ -26,6 +28,8 @@
 // || | DOC: WHAT - Admits minimal freestanding C headers (<stddef.h>, <stdint.h>, pre-C23 <stdbool.h>) without libc.   | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Pure .c units compile strictly under C99..C23, so file-wide extern "C" and __ASSEMBLER__ are noise. | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Guards <stdbool.h> away from C23+ native bool while keeping hosted <stdio.h>/<stdlib.h> forbidden.  | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Freestanding Standard Types & C23 Bool Guard ([MIN/REQ]) ]----------------------------------------- | || [O.2.1] FIREWL  ||
+// || | - - [ Group O.2.1.a: Zero-Libc Fixed-Width Types ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 #include <stddef.h>                                                                                                  // | || [!] ZERO_LIBC   ||
 #include <stdint.h>                                                                                                  // | || [O.2] STDINT    ||
 #if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || (__STDC_VERSION__ < 202311L))                            // | || [O.2] C23_BOOL  ||
@@ -35,13 +39,14 @@
 // || +---[ O.3: Translation-Unit Private Axioms & Self-Header ABI Lock | Z=0 AXIOMS ]----------------------------------+ || [REQ] O.3 AXIOMS||
 // || | DOC: WHAT - Verifies self-header Rev 5 ABI parity at t=0 and locks TU-private immutable batch/retry corridors.  | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Keeping private unit constants inside Block 2 prevents magic literals in Block 3 and header bloat.  | || [O.3] DOC_WHY   ||
-// || | DOC: HOW  - O.3.1 enforces self-header ABI parity + corridor walls; O.3.2 exposes hoverable TU enum constants.  | || [O.3] DOC_HOW   ||
-// || | ---[ O.3.1: Self-Header ABI Seam Lock & Immutable TU Corridor Walls ]------------------------------------------ | || [O.3.1] AXIOMS  ||
+// || | DOC: HOW  - O.3.1 enforces non-zero prelude mask + corridor walls; O.3.2 exposes hoverable TU enum constants.   | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: Self-Header ABI Seam Lock & Immutable TU Corridor Walls ([MIN/REQ]) ]------------------------------ | || [O.3.1] AXIOMS  ||
+// || | - - [ Group O.3.1.a: Floor 0 Revision/Mask Guards & TU Ceiling Pins ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 #if (OMNI_PRELUDE_INTERFACE_REV != OMNI_U_CONST(5))                                                                  // | || [O.3.1] CHK_REV ||
 #error "Self-header Floor 0 prelude interface revision mismatch (expected Rev 5)"                                    // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_REV ||
-#if (OMNI_PRELUDE_MASK_ALL != OMNI_U_CONST(0x3F))                                                                    // | || [O.3.1] CHK_MSK ||
-#error "Self-header Floor 0 prelude 6-leaf mask lock incomplete"                                                     // | || [O.3.1] ERR_MSK ||
+#if (OMNI_PRELUDE_MASK_ALL == OMNI_U_CONST(0))                                                                       // | || [O.3.1] CHK_MSK ||
+#error "Self-header Floor 0 prelude mask must be non-zero"                                                           // | || [O.3.1] ERR_MSK ||
 #endif                                                                                                               // | || [O.3.1] END_MSK ||
 /** @brief Immutable translation-unit revision pin matched against paired header (Rev 5). */                         // | || [O.3.1] DOC_REV ||
 #define OMNI_TMPL_UNIT_REV_PIN OMNI_U_CONST(5)                                                                     // ==| || [PIN] REV=5     ||
@@ -51,7 +56,8 @@
 #define OMNI_TMPL_UNIT_BATCH_ABS_MAX OMNI_U_CONST(64)                                                                // | || [PIN] B_MAX=64  ||
 /** @brief Unoverrideable upper wall bounding TU retry-budget fallback overrides (16). */                            // | || [O.3.1] DOC_RMX ||
 #define OMNI_TMPL_UNIT_RETRY_ABS_MAX OMNI_U_CONST(16)                                                                // | || [PIN] R_MAX=16  ||
-// || | ---[ O.3.2: Static Host Probes & Hoverable TU-Private Axiom Enum Mirrors ]------------------------------------- | || [O.3.2] HOST    ||
+// || | ---[ O.3.2: Static Host Probes & Hoverable TU-Private Axiom Enum Mirrors ([STD]) ]----------------------------- | || [O.3.2] HOST    ||
+// || | - - [ Group O.3.2.a: Host Width Probes & TU Axiom Enum Mirror ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.2.a   ||
 /** @brief Static host binary word width witnessed from Floor 0 prelude inside this TU. */                           // | || [O.3.2] DOC_HBT ||
 #define OMNI_TMPL_UNIT_HOST_BITS OMNI_HOST_WORD_BITS                                                                 // | || [HOST] BITS     ||
 /** @brief Static host dual-rail trit lane count witnessed from Floor 0 prelude inside this TU. */                   // | || [O.3.2] DOC_HTR ||
@@ -68,7 +74,8 @@ enum omnicode_template_unit_axioms {                                            
 // || | DOC: WHAT - Probes generated TU config first, falls back to clamped rungs, and binds .rodata default state.     | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Hardcoded TU limits act only as survival fallbacks bounded by immutable walls when data is absent.  | || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - O.4.1 probes __has_include/-D; O.4.2 clamps #ifndef rungs; O.4.3 defines TU state + .rodata default.| || [O.4] DOC_HOW   ||
-// || | ---[ O.4.1: External TU Config Intake Seam (__has_include & Build Override Latch) ]---------------------------- | || [O.4.1] CFGSEAM ||
+// || | ---[ O.4.1: External TU Config Intake Seam (__has_include & Build Override Latch) ([STD]) ]-------------------- | || [O.4.1] CFGSEAM ||
+// || | - - [ Group O.4.1.a: Generated Header Probe & TU Injection Latch ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_template_unit.gen.h")                                                                        // | || [O.4.1] PROBE_H ||
 #include "omni_template_unit.gen.h"                                                                                  // | || [O.4.1] LOAD_H  ||
@@ -90,7 +97,8 @@ enum omnicode_template_unit_axioms {                                            
 /** @brief Compile-time TU provenance: 0 when pure Block 2 survival fallback rungs apply. */                         // | || [O.4.1] DOC_IN0 ||
 #define OMNI_TMPL_UNIT_CFG_INJECTED 0                                                                                // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
-// || | ---[ O.4.2: Quarantined TU Fallback Rungs & Compile-Time Axiom Corridor Clamp ]-------------------------------- | || [O.4.2] RUNGS   ||
+// || | ---[ O.4.2: Quarantined TU Fallback Rungs & Compile-Time Axiom Corridor Clamp ([MIN/REQ]) ]-------------------- | || [O.4.2] RUNGS   ||
+// || | - - [ Group O.4.2.a: Batch/Retry Fallback Defaults & Preprocessor Clamps ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
 #ifndef OMNI_TMPL_UNIT_MIN_BATCH                                                                                     // | || [O.4.2] IF_MIN  ||
 /** @brief Quarantined TU survival minimum batch fallback (default 1; bounded by ABS_MIN). */                        // | || [O.4.2] DOC_MIN ||
 #define OMNI_TMPL_UNIT_MIN_BATCH OMNI_U_CONST(1)                                                                     // | || [PIN] MIN_B=1   ||
@@ -122,7 +130,8 @@ enum omnicode_template_unit_axioms {                                            
 #if (OMNI_TMPL_UNIT_RETRY_CAP > OMNI_TMPL_UNIT_RETRY_ABS_MAX)                                                        // | || [O.4.2] CLM_RTY ||
 #error "TU fallback RETRY_CAP breached absolute retry ceiling"                                                       // | || [O.4.2] ERR_RTY ||
 #endif                                                                                                               // | || [O.4.2] END_RTY ||
-// || | ---[ O.4.3: TU-Private Opaque State Record & W^X .rodata Survival Fallback Table ]----------------------------- | || [O.4.3] ONTOLOGY||
+// || | ---[ O.4.3: TU-Private Opaque State Record & W^X .rodata Survival Fallback Table ([STD]) ]--------------------- | || [O.4.3] ONTOLOGY||
+// || | - - [ Group O.4.3.a: 16B TU State POD & W^X .rodata Fallback Descriptor ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.3.a   ||
 /** @brief TU-private 16B stack/rodata state descriptor kept hidden from public .h ABI consumers. */                 // | || [O.4.3] DOC_CTX ||
 typedef struct omnicode_template_unit_state {                                                                        // | || [O.4.3] CTX_STR ||
   uint32_t rev_tag;      /**< Interface rev lock matched against OMNI_TMPL_UNIT_REV_PIN (0..3). */                   // | || [POD] REV_TAG   ||
@@ -136,15 +145,18 @@ OMNI_MAYBE_UNUSED static const omnicode_template_unit_state_t k_omni_tmpl_unit_f
   OMNI_TMPL_UNIT_RETRY_CAP, OMNI_TMPL_UNIT_CFG_INJECTED                                                              // | || [O.4.3] ROD_V2  ||
 };                                                                                                                 // ==| || [O.4.3] ROD_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-// ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
+// ||   + - [ O.5: Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Loads its paired header first, locks safe backup numbers in read-only memory, and      : || [O.5] HUMAN     ||
 // ||   :   keeps private helper settings inside this C file so external configs can guide execution without surprises. : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for pure C99..C23 translation units with  : || [O.5] ENGINE    ||
+// ||   : For Intermediate Developers: Guards non-zero OMNI_PRELUDE_MASK_ALL (surviving 0xFF and 14-leaf 0x3FFF masks)  : || [O.5] INTERMED  ||
+// ||   :   and organizes O.1..O.4 under 4-level Subsection->Group chambers with dotted `c_opening.unit` classification.: || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Completes Static Hemisphere X for pure C99..C23 translation units with  : || [O.5] ENGINE    ||
 // ||   :   self-header ABI verification, zero-heap .rodata fallback tables, and closed clangd /** */ hovers.           : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
-// ||   : @intake_posture class=c_unit | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true             : || [O.6] POSTURE   ||
+// ||   : @intake_posture class=c_opening.unit | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true     : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ extern_c=false | asm_safe=false | width_ceiling=143 | record_bytes=144 | no_leak=true        : || [O.6] POSTURE+  ||
-// ||   : Static Hemisphere X settled (class=c_<unit/probe>); yielding across OPENING --> BODY to Block 3 TU functions. : || [O.6] READY     ||
+// ||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=7 | groups=7                        : || [O.6] POSTURE++ ||
+// ||   : Static Hemisphere X settled (class=c_opening.unit); yielding across OPENING --> BODY to Block 3 TU functions. : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+

@@ -2,11 +2,11 @@
 // Track 7 Master Specification -- Volume 7 Spine (Toolchain, Validation, Ops & Publishing)
 = Track 7: Toolchain, Validation, Ops, and Publishing
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-30
+v0.2.0-dev, 2026-12-24
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
 //   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
-//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Contract
 // ------------------------------------------------------------------------------- end::meta-index[]
 // ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
 :doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
@@ -16,20 +16,20 @@ v0.1.3-dev, 2026-11-30
 :doc-group: track7.root.spec
 :doc-layer: Track 7 Master Specification & Cross-Cutting Validator Spine
 :doc-archetype: documentation | track-specification | cross-cutting-spine
-:doc-version: 0.1.3-dev
-:doc-coordinate: 13% of Cycle 0 toward 1.0.0
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
 :doc-interface-rev: Rev 5
-:doc-status: data_driven_validator_active
+:doc-status: living_schemas_and_batons_active
 :doc-created: 2026-11-21
-:doc-updated: 2026-11-30
+:doc-updated: 2026-12-24
 :doc-repository: https://github.com/Novaking34/OmniCode_Framework
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
 :doc-book: track-7-toolchain-and-validation
 :doc-chapter: root
-:doc-role: Canonical Specification of Track 7 Policies, 17 Auditors, Templates & Go CLI
-:doc-audience: Builders (clear tool overview) + Systems Engineers & CPI-SI (exact validator spec)
-:doc-maturity: 17 Auditors, 7 Rule Twins, 35 Templates, 284 Rust Tests & 4 Go Tests Active
+:doc-role: Canonical Specification of Track 7 Policies, 18 Auditors, Templates & Go CLI
+:doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
+:doc-maturity: 18 Auditors, 7 Rule Twins, 86 Templates (74 v0.2.0 Schemas), 313 Rust + 13 Go Tests
 :doc-seams: in: track.toml, track.frame, validator/rules/* | out: Track 0..6 + publishing
 :doc-invariants: 100-col open ADOC/MD; 143+1 LF Option A code rules; 0 crates; 0 Python; tier1 open
 // --------------------------------------------------------------------------- end::meta-placement[]
@@ -41,12 +41,13 @@ v0.1.3-dev, 2026-11-30
 :scripture-web-text: I left you in Crete for this reason, that you would set in order the \
   things that were lacking... [C123.8]
 :scripture-principle: Clear track blueprints teach the work to be done before tools run
-:seal-head: OMNI-SEAL-V2:O:9b5e0d00b58aef558a53c0f0
-:seal-body: 1670be8809954bc40edc97a9f6b4e5d83438bc38dbc3b9f2
+:seal-head: OMNI-SEAL-V2:O:2b455eebc1afa616c8cec0d1
+:seal-body: 58f13c0edb8ca44908e42e99884b4a6db09c2c0289e774d2
 :scripture-seal: {seal-head}:{seal-body}
 // --------------------------------------------------------------------------- end::meta-grounding[]
-// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Explains Track 7 inspectors, rule pairs, and template checks without guesswork.
+:purpose-intermediate: Maps 18 auditors, 86 templates (74 living schemas), ScopeMode & Go batons.
 :purpose-expert: Pins zero-dep Rust omnicheck, Go 1.26 omni CLI, 6-layer DAG & 143/100 width laws.
 // ----------------------------------------------------------------------------- end::meta-purpose[]
 // ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
@@ -148,8 +149,8 @@ auditors. If rules drift from Rust or derived `.md` drifts from `.adoc`, inspect
 // ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
 // ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
 // Maps Track 7 Body rooms (plain prose paired with architectural tables and tool metrics):
-//   T.1 Six-Layer Acyclic DAG | T.2 Seven Rule Twins & 35 Templates
-//   T.3 Rust Validator (17 Auditors) & Go CLI | T.4 Bidirectional Verification Loop
+//   T.1 Six-Layer Acyclic DAG | T.2 Seven Rule Twins & 86 Templates (74 v0.2.0 Living Schemas)
+//   T.3 Rust Validator (18 Auditors, WholeFile|BlockUnit) & Go CLI (baton.go) | T.4 Validation Loop
 // ---------------------------------------------------------------------------- end::theorem-index[]
 // ---[ T.1: LAYER TOPOLOGY ]-------------------------------------------------- tag::track7-layers[]
 [#track7-layers]
@@ -175,14 +176,15 @@ marked honestly below:
 
 | `1`
 | `validator` (`validator/omnicheck/src/`)
-| *Active* (`17` auditors)
-| Core zero-dep Rust validator crate (`standards`, `validator_rules`). Also houses `templates/`
-(`35` files) and `ledger/scripture_hash_ledger.toml`.
+| *Active* (`18` auditors)
+| Core zero-dep Rust validator crate (`standards`, `validator_rules`) with `ScopeMode::WholeFile` /
+`BlockUnit` and 4-level `Subsection -> Group` auditing. Also houses `templates/` (`86` files across
+`11` families, `74` upgraded v0.2.0 living schemas) and `ledger/scripture_hash_ledger.toml`.
 
 | `2`
 | `validator_tests` (`validator/omnicheck/tests/`)
-| *Active* (`284` Rust tests)
-| Stratified test suites over `standards`, `validator_rules`, `validator`.
+| *Active* (`313` Rust tests)
+| Stratified 4-tier test suites over `standards`, `validator_rules`, `validator`.
 
 | `2`
 | `publishing` (`publishing/`)
@@ -192,36 +194,44 @@ marked honestly below:
 | `3`
 | `infra` (`infra/`)
 | `infra/omni` *Active*; rest staged
-| Go `1.26.8` workspace launcher (`infra/omni/`); `dist/`, `dns/`, `docker/`, `scripts/`, `systemd/`
-staged (`validator/git_hooks/`, `syntax/` also staged).
+| Go `1.26.8` workspace conductor (`infra/omni/` + `baton.go` Earned Verification Batons, `13` Go
+tests); `dist/`, `dns/`, `docker/`, `scripts/`, `systemd/` staged (`validator/git_hooks/`, `syntax/`
+also staged).
 |===
 // ---------------------------------------------------------------------------- end::track7-layers[]
 // ---[ T.2: RULE FLEET & TEMPLATES ]--------------------------------- tag::track7-rules-templates[]
 [#track7-rules-templates]
-=== Rule Fleet and Template Wireframes
+=== Rule Fleet and Living Schema Wireframes
 
-All policy boundaries load from `7` paired `.toml` + `.tablet` rule contracts under
-`validator/rules/`:
+All policy boundaries load from `7` paired `.toml` + `.tablet` rule contracts (`14` files) under
+`validator/rules/`, all upgraded to `v0.2.0-dev` with 4-level `Subsection -> Group` hierarchy and
+native `[makefile_policy]` governance:
 
 * `structural_rulers/` -- Option A geometry (`143+1 LF = 144 B`), Block boundaries, banners.
 * `language_policies/` -- Cross-language sections `[c_policy]`, `[omni_policy]`, `[rust_policy]`,
-  `[data_contract_policy]`, `[adoc_policy]`, `[go_policy]`, `[toml_policy]`, and `[md_policy]`.
-* `metadata_standard/` through `closing_standard/` -- Block `1..5` invariants and contract schemas.
+  `[data_contract_policy]`, `[adoc_policy]`, `[go_policy]`, `[toml_policy]`, `[md_policy]`, and
+  `[makefile_policy]`.
+* `metadata_standard/` through `closing_standard/` -- Block `1..5` invariants, `ScopeMode`,
+  `-1:OUTDATED` backward-compatibility posture, and 4-level `Subsection -> Group` schemas.
 
-Authoring starts from `35` tested disk templates under `validator/templates/` across `adoc/`
-(`document_wireframe.adoc`), `md/` (`document_wireframe.md`), `c/`, `cmake/`, `go/`, `rust/`, and
-`toml/`. Docs follow the `100`-col tagged open-border wireframes rather than boxed code rails.
+Authoring starts from `86` tested disk templates under `validator/templates/` across `11` families
+(`adoc/`, `c/`, `cmake/`, `frame/`, `go/`, `makefile/`, `md/`, `rust/`, `slate/`, `tablet/`, and
+`toml/`), including `74` upgraded `v0.2.0` living-schema templates across `toml`, `cmake`, `frame`,
+`slate`, `tablet`, `makefile`, and `c` (`24` files incl. `4` split-guard sub-orchestrators) marked
+with `[MIN/REQ]`, `[STD]`, and `[OPT/EXT]` tiers.
 // ------------------------------------------------------------------- end::track7-rules-templates[]
 // ---[ T.3: RUST & GO TOOLING ]--------------------------------------------- tag::track7-binaries[]
 [#track7-binaries]
 === Rust Inspector and Go Orchestrator Binaries
 
-* *`omnicheck` and `omnitool` (`validator/omnicheck/`):* Std-only Rust `2024` crate exporting `17`
+* *`omnicheck` and `omnitool` (`validator/omnicheck/`):* Std-only Rust `2024` crate exporting `18`
   specialized auditors -- `adoc`, `audit`, `body`, `c_src`, `closing`, `cmake`, `frame`, `go_src`,
-  `md`, `metadata`, `omni_tape`, `opening`, `rust_src`, `slate`, `tablet`, `toml`, and `track` --
-  plus `omnicheck doc`, `omnicheck md`, `omnicheck fmt`, `omnicheck seal`, and `omnicheck rules`.
-* *`omni` (`infra/omni/`):* Std-only Go `1.26.8` CLI orchestrator (`presets.toml`) driving workspace
-  build and test gates directly without sprawling shell wrappers (`4` Go unit test suites pass).
+  `makefile`, `md`, `metadata`, `omni_tape`, `opening`, `rust_src`, `slate`, `tablet`, `toml`, and
+  `track` -- supporting directory-bundle discovery, `ScopeMode::WholeFile | BlockUnit`, `ALGO-02`
+  V2 3-regime combinator sealing, and native Makefile formatting/sealing (`omnicheck makefile`).
+* *`omni` (`infra/omni/`):* Std-only Go `1.26.8` CLI conductor (`presets.toml`, `baton.go`) driving
+  workspace build, CTest, and verification gates with content-hashed Earned Verification Batons
+  (`O(1)` skip when verified inputs are unchanged; `13` Go `-race` tests pass).
 // -------------------------------------------------------------------------- end::track7-binaries[]
 // ---[ T.4: VALIDATION LOOP ]-------------------------------------------------- tag::track7-pulse[]
 [#track7-pulse]
@@ -232,14 +242,15 @@ Every verification pass returns one deterministic `T4` signal (`+1:PROCEED`, `0:
 
 1. `omnicheck rules -v` checks exact parity across all `7` `.toml` + `.tablet` rule pairs and
    compiled `RuleSet::builtin_rev5()`.
-2. `omnicheck doc -v` and `omnicheck md -v` audit open-border docs, delimiters, local links, and
-   optionally invoke `asciidoctor --failure-level=WARN`.
-3. `omnicheck seal --verify` proves `ALGO-02` dual-witness HMAC-96 and ledger integrity against
+2. `omnicheck doc -v`, `omnicheck md -v`, and `omnicheck makefile -v` audit open-border docs and
+   V2-sealed Makefiles natively (`make makefile-audit`).
+3. `omnicheck seal --verify` proves `ALGO-02` triadic witness HMAC-96 and ledger integrity against
    **Track 3** `bedrock/scripture/` (replacing legacy Track 4 references).
 4. `omnicheck track -v` sweeps Track `0..7` read-only without mutating files on disk.
 
 // Plain prose explanations paired directly with architect-checked layer and tool boundaries.
-// :body-contract: archetype=documentation.theorem|layers=6|rule_pairs=7|templates=35|no_leak=true
+// Written for everyday builders learning Track 7 and for systems architects auditing contracts.
+// :body-contract: archetype=documentation.theorem|layers=6|rule_pairs=7|templates=86|no_leak=true
 // ----------------------------------------------------------------------------- end::track7-pulse[]
 // ========================================================================== end::block-3-theorem[]
 
@@ -265,18 +276,18 @@ M7="$T7/validator/omnicheck/Cargo.toml"
 cargo clippy --manifest-path "$M7" --all-targets -- -D warnings
 cargo test --manifest-path "$M7"
 RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "$M7" --no-deps --document-private-items
-(cd "$T7/infra/omni" && go test ./...)
+(cd "$T7/infra/omni" && go test -race ./...)
 
-./target/debug/omnicheck status -v
-./target/debug/omnicheck rules -v
-./target/debug/omnicheck doc -v "$T0/TRACK.adoc" "$T7/TRACK.adoc" \
+./target/release/omnicheck status -v
+./target/release/omnicheck rules -v
+./target/release/omnicheck doc -v "$T0/TRACK.adoc" "$T7/TRACK.adoc" \
   "$T7/validator/templates/adoc/document_wireframe.adoc"
-./target/debug/omnicheck md -v "$T7/validator/templates/md/document_wireframe.md"
-./target/debug/omnicheck seal --verify "$T0/TRACK.adoc" "$T7/TRACK.adoc" \
+./target/release/omnicheck md -v "$T7/validator/templates/md/document_wireframe.md"
+./target/release/omnicheck seal --verify "$T0/TRACK.adoc" "$T7/TRACK.adoc" \
   "$T7/validator/ledger/scripture_hash_ledger.toml"
-./target/debug/omnitool --all
-./target/debug/omnicheck track -v "$T0"
-./target/debug/omnicheck track -v "$T7"
+./target/release/omnitool --all
+./target/release/omnicheck track -v "$T0"
+./target/release/omnicheck track -v "$T7"
 ----
 
 [WARNING]
@@ -296,13 +307,13 @@ and never modify Block 1 `@scripture_*` / Block 5 third-key fields manually -- u
 
 | *Proceed*
 | `+1:PROCEED`
-| `RuleSet` parity exact, `284` Rust tests + `4` Go tests green, zero clippy/doc warnings, and
+| `RuleSet` parity exact, `313` Rust tests + `13` Go tests green, zero clippy/doc warnings, and
 doc/seal checks pass.
 
 | *Awaiting*
 | `0:AWAIT`
-| Staged empty directories (`standards/`, `publishing/`, `validator/git_hooks/`) or `0:OUTDATED`
-downstream uplifts held open cleanly.
+| Staged empty directories (`standards/`, `publishing/`, `validator/git_hooks/`) or `-1:OUTDATED`
+prior-generation files held open cleanly.
 
 | *Rollback*
 | `-1:ROLLBACK`
@@ -314,7 +325,7 @@ downstream uplifts held open cleanly.
 |===
 // ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
 // ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
-// WHY: Plain proof steps let both layman readers and systems verifiers re-run every gate.
+// WHY: Plain proof steps let both Everyday readers and Systems verifiers re-run every gate.
 // :audit-contract: archetype=proofs|non_destructive=true|t4_tripwires=true|no_leak=true
 // -------------------------------------------------------------------------- end::proofs-contract[]
 // =========================================================================== end::block-4-proofs[]
@@ -332,8 +343,9 @@ Track 7 settles at **`+1:PROCEED`** across its active validation spine (`validat
 keeping staged downstream shelves (`standards/`, `publishing/`, `validator/git_hooks/`, and
 unpopulated `infra/` bays) explicitly marked at **`0:AWAIT`**:
 
-* **`+1:PROCEED` (Active Validator Spine):** `17` Rust auditors (`284` tests), `7` `.toml`/`.tablet`
-  rule twins, `35` templates, and `Go 1.26.8` `omni` CLI (`4` tests) are green on disk.
+* **`+1:PROCEED` (Active Validator Spine):** `18` Rust auditors (`313` tests), `7` `.toml`/`.tablet`
+  rule twins (`14` files), `86` templates (`74` v0.2.0 living schemas), and `Go 1.26.8` `omni` CLI
+  (`13` tests, `baton.go`) are green on disk.
 * **`0:AWAIT` (Staged Surfaces):** Downstream Track uplifts and `publishing/` guide/PDF pipelines
   remain staged without premature activation.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Any rule mismatch, dep leak, operational Python, CR byte, or
@@ -363,10 +375,10 @@ xref:../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7
 
 *License:* Dual-licensed under *MIT OR Apache-2.0*.
 
-[quote, "1 John 4:10 (WEB) -- Derived Block 5 Third Key [C126.7[---+0]]"]
+[quote, "Leviticus 13:49 (WEB) -- Derived Block 5 Third Key [C12.185[+-+0+]]"]
 ____
-In this is love, not that we loved God, but that he loved us, and sent his Son as the atoning
-sacrifice for our sins.
+if the plague is greenish or reddish in the garment, or in the skin, or in the warp, or in the
+woof, or in anything made of skin; it is the plague of leprosy, and shall be shown to the priest.
 ____
 // --------------------------------------------------------------- end::statement-switch-consumers[]
 // ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
@@ -374,8 +386,9 @@ ____
 // preserves the ledger-registered Block 5 third key, and locks the closing contract.
 // WHY: Plain closing status connects downstream consumers and systems architects to one switch.
 // :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
-// :scripture-third-key: 1 John 4:10 (open:WEB) [C126.7[---+0]]
-// :scripture-third-key-text: "In this is love, not that we loved God, but that he loved us,
-//   and sent his Son as the atoning sacrifice for our sins."
+// :scripture-third-key: Leviticus 13:49 (open:WEB) [C12.185[+-+0+]]
+// :scripture-third-key-text: "if the plague is greenish or reddish in the garment, or in the skin,
+//   or in the warp, or in the woof, or in anything made of skin; it is the plague of leprosy, and
+//   shall be shown to the priest."
 // ----------------------------------------------------------------- end::statement-seal-third-key[]
 // ======================================================================== end::block-5-statement[]

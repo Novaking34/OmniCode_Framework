@@ -68,8 +68,9 @@ use crate::auditors::opening::{
     strip_c_comments_on_line, strip_rust_comments_on_line,
 };
 use crate::core::{
-    BodyTier, CheckReport, find_body_card_spans, find_open_border_adoc_span, is_block_banner_line,
-    is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
+    AuditScope, BodyTier, CheckReport, GroupCoord, SubsectionCoord,
+    audit_subsection_group_hierarchy, find_body_card_spans, find_open_border_adoc_span,
+    is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
     strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
@@ -105,6 +106,10 @@ pub struct BodyContractProfile {
     pub room_shapes: BTreeMap<usize, Option<String>>,
     /// Ordered two-level subsection indices `(section, subsection)` seen below `B.0`.
     pub subsections_found: Vec<(usize, usize)>,
+    /// Extracted 3-level `Subsection` coordinates (`---[ B.y.z: ... ]---`) inside Block 3.
+    pub hierarchy_subsections_found: Vec<SubsectionCoord>,
+    /// Extracted 4-level `Group` coordinates (`- - [ Group B.y.z.<g>: ... ] - -`) inside Block 3.
+    pub groups_found: Vec<GroupCoord>,
     /// `Z=0` working rooms missing complete `DOC: WHAT / WHY / HOW` co-located triads.
     pub working_rooms_missing_doc: Vec<usize>,
     /// `Z=0` working rooms containing zero `B.x.y` internal subsections.
@@ -127,6 +132,8 @@ pub struct BodyContractProfile {
     pub has_legacy_active_code: bool,
     /// True when dual-audience Block 3 rationale (`Everyday` + `Systems`/`Architect`) appears.
     pub has_dual_audience: bool,
+    /// True when tri-audience Block 3 rationale (`Everyday` + `Intermediate` + `Senior`) appears.
+    pub has_tri_audience: bool,
     /// True when Block 3 carries non-empty structural or operational content.
     pub has_content: bool,
     /// Observed downward architectural layers (`name`, `rank`, `allowed_dependencies`).
@@ -157,6 +164,8 @@ pub struct BodyContractProfile {
     pub observed_c_raw_null: bool,
     /// Count of `static inline` C/C++ definitions found directly in Block 3.
     pub observed_c_inline_fns: usize,
+    /// True when Block 3 C/C++ active code performs `#include` or `_MASK`/`_NEED_` routing.
+    pub observed_c_include_or_mask: bool,
     /// Count of `pub fn` / `pub const fn` Rust definitions found directly in Block 3.
     pub observed_rust_pub_fns: usize,
     /// True when active Block 3 Rust code imports `std::` / `alloc::`.
@@ -208,7 +217,7 @@ pub fn extract_body_profile_with_rules(
     kind: MetadataFileKind,
     rules: &RuleSet,
 ) -> BodyContractProfile {
-    extract_body_profile_inner(None, text, kind, rules)
+    extract_body_profile_inner(None, text, kind, rules, AuditScope::WholeFile)
 }
 
 fn extract_body_profile_inner(
@@ -216,6 +225,7 @@ fn extract_body_profile_inner(
     text: &str,
     kind: MetadataFileKind,
     rules: &RuleSet,
+    scope: AuditScope,
 ) -> BodyContractProfile {
     let mut prof = BodyContractProfile::default();
     let lines: Vec<&str> = text.lines().collect();
@@ -279,6 +289,11 @@ fn extract_body_profile_inner(
         .then(|| path.map(crate::auditors::opening::is_cmake_module_path))
         .flatten();
     let block3_lines = &lines[scan_start..block4_idx];
+    let (h_subs, h_grps, h_errs) =
+        audit_subsection_group_hierarchy('B', block3_lines, scan_start + 1);
+    prof.hierarchy_subsections_found = h_subs;
+    prof.groups_found = h_grps;
+    prof.frame_geometry_errors.extend(h_errs);
     scan_block3_cogs_and_wiring(
         block3_lines,
         scan_start + 1,
@@ -294,6 +309,7 @@ fn extract_body_profile_inner(
         kind,
         cargo_strict,
         cmake_module,
+        scope,
         rules,
         &mut prof,
     );
@@ -582,16 +598,18 @@ fn detect_doc_triad_marker(clean: &str) -> Option<u8> {
 }
 
 fn detect_subsection_decl(raw_line: &str, clean: &str) -> Option<(usize, usize)> {
-    if raw_line.contains("DOC:")
-        || raw_line.contains("For Everyday")
-        || raw_line.contains("For Systems")
-        || raw_line.contains("@body_contract")
+    let body = clean.trim_start_matches('|').trim_start();
+    if body.starts_with("DOC:")
+        || body.starts_with("For Everyday")
+        || body.starts_with("For Intermediate")
+        || body.starts_with("For Senior")
+        || body.starts_with("For Systems")
+        || body.starts_with('@')
         || clean.contains("BLOCK 3:")
         || clean.contains("Level 2 ")
     {
         return None;
     }
-    let body = clean.trim_start_matches('|').trim_start();
     let rt = raw_line.trim_start();
     let is_explicit = body.starts_with("---[")
         || body.starts_with("--- ")
@@ -690,6 +708,7 @@ fn scan_block3_cogs_and_wiring(
     prof: &mut BodyContractProfile,
 ) {
     let mut has_everyday = false;
+    let mut has_intermediate = false;
     let mut has_systems = false;
     let mut has_proto = false;
     let mut has_exec = false;
@@ -903,8 +922,13 @@ fn scan_block3_cogs_and_wiring(
         {
             has_everyday = true;
         }
+        if raw_low.contains("for intermediate") || raw_low.contains("intermediate:") {
+            has_intermediate = true;
+        }
         if raw_low.contains("for systems")
             || raw_low.contains("systems :")
+            || raw_low.contains("for senior")
+            || raw_low.contains("cpi-si")
             || raw_low.contains("engine architects")
             || raw_low.contains("systems architects")
             || raw_low.contains("expert")
@@ -975,6 +999,7 @@ fn scan_block3_cogs_and_wiring(
         prof.observed_strict_lints = true;
     }
     prof.has_dual_audience = has_everyday && has_systems;
+    prof.has_tri_audience = has_everyday && has_intermediate && has_systems;
     prof.has_proto_flow = has_proto && has_flow_arrow;
     prof.has_legacy_exec_flow = !has_proto && has_exec && has_flow_arrow;
     prof.has_flow_gate = prof.has_proto_flow || prof.has_legacy_exec_flow;
@@ -1032,18 +1057,24 @@ fn inspect_block3_active_line(
         return;
     }
     if kind == MetadataFileKind::Cmake {
-        prof.has_legacy_active_code = true;
+        if !prof.has_140_frame {
+            prof.has_legacy_active_code = true;
+        }
         inspect_cmake_block3_line(active, line_no, prof);
         return;
     }
     if kind == MetadataFileKind::Slate {
-        prof.has_legacy_active_code = true;
+        if !prof.has_140_frame {
+            prof.has_legacy_active_code = true;
+        }
         inspect_slate_block3_line(active, line_no, st, prof);
         return;
     }
     if kind == MetadataFileKind::Toml {
-        prof.has_legacy_active_code = true;
-        inspect_toml_block3_line(active, line_no, cargo_strict, st, prof);
+        if !prof.has_140_frame {
+            prof.has_legacy_active_code = true;
+        }
+        inspect_toml_block3_line(active, line_no, path, cargo_strict, st, prof);
     }
 }
 
@@ -1273,6 +1304,12 @@ fn inspect_c_block3_line(
                 || e.eq_ignore_ascii_case("cc")
                 || e.eq_ignore_ascii_case("cxx")
         });
+    if active.trim_start().starts_with("#include")
+        || active.contains("_MASK")
+        || active.contains("_NEED_")
+    {
+        prof.observed_c_include_or_mask = true;
+    }
     if active.contains("static inline")
         || (is_cpp_ext
             && (has_standalone_c_ident(active, "constexpr")
@@ -1423,36 +1460,32 @@ fn inspect_go_block3_line(
     }
 }
 
-fn is_cargo_body_table(sec: &str) -> bool {
+fn is_cargo_manifest_body_table(sec: &str) -> bool {
     matches!(
         sec,
-        "lib"
-            | "bin"
-            | "test"
-            | "bench"
-            | "example"
-            | "lints"
-            | "alias"
-            | "build"
-            | "net"
-            | "env"
-            | "term"
-            | "cargo-new"
-            | "doc"
-            | "future-incompat-report"
-            | "http"
-            | "badges"
+        "lib" | "bin" | "test" | "bench" | "example" | "lints" | "badges"
     ) || sec.starts_with("lints.")
+        || sec.starts_with("patch.")
+        || sec.starts_with("replace.")
+}
+
+fn is_cargo_config_body_table(sec: &str) -> bool {
+    matches!(sec, "alias" | "env" | "doc" | "future-incompat-report")
         || sec.starts_with("target.")
         || sec.starts_with("registries.")
         || sec.starts_with("source.")
-        || sec.starts_with("patch.")
-        || sec.starts_with("replace.")
+}
+
+fn is_cargo_body_table(sec: &str) -> bool {
+    is_cargo_manifest_body_table(sec)
+        || is_cargo_config_body_table(sec)
+        || matches!(sec, "build" | "net" | "term" | "cargo-new" | "http")
 }
 
 fn check_section_leakage(
     sec: &str,
     line_no: usize,
+    path: Option<&Path>,
     is_toml: bool,
     cargo_strict: bool,
     prof: &mut BodyContractProfile,
@@ -1484,14 +1517,34 @@ fn check_section_leakage(
             line_no,
             format!("Section `[{sec}]` belongs in Block 2/4/5, not Block 3"),
         ));
-    } else if cargo_strict && !is_cargo_body_table(sec) {
-        prof.cargo_body_forbidden_tables.push((
-            line_no,
-            format!(
-                "Cargo-strict Block 3 forbids custom table `[{sec}]`; only Cargo \
-                 manifest/config tables are valid under class=cargo_body"
-            ),
-        ));
+    } else if cargo_strict {
+        let is_manifest = path.is_some_and(crate::auditors::opening::is_cargo_manifest_toml_path);
+        let is_config = path.is_some_and(crate::auditors::opening::is_cargo_config_toml_path);
+        if is_manifest && !is_cargo_manifest_body_table(sec) {
+            prof.cargo_body_forbidden_tables.push((
+                line_no,
+                format!(
+                    "Cargo crate manifest Block 3 forbids table `[{sec}]`; only Cargo \
+                     manifest target/lint tables are valid under class=cargo_body.manifest"
+                ),
+            ));
+        } else if is_config && !is_cargo_config_body_table(sec) {
+            prof.cargo_body_forbidden_tables.push((
+                line_no,
+                format!(
+                    "Cargo workspace config Block 3 forbids table `[{sec}]`; only Cargo \
+                     config [alias]/[env]/[target.*] tables are valid under class=cargo_body.config"
+                ),
+            ));
+        } else if !is_manifest && !is_config && !is_cargo_body_table(sec) {
+            prof.cargo_body_forbidden_tables.push((
+                line_no,
+                format!(
+                    "Cargo-strict Block 3 forbids custom table `[{sec}]`; only Cargo \
+                     manifest/config tables are valid under class=cargo_body"
+                ),
+            ));
+        }
     }
 }
 
@@ -1526,9 +1579,14 @@ fn inspect_slate_block3_line(
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
 ) {
-    if active.starts_with('[') && active.ends_with(']') {
+    if active.starts_with('[')
+        && active.ends_with(']')
+        && !active.contains(":=")
+        && !active.contains("=>")
+        && !active.contains("=:")
+    {
         let sec = active.trim_matches(|c| c == '[' || c == ']' || c == ' ');
-        check_section_leakage(sec, line_no, false, false, prof);
+        check_section_leakage(sec, line_no, None, false, false, prof);
         st.sec = sec.to_string();
         if sec == "lib" {
             prof.observed_lib += 1;
@@ -1543,6 +1601,10 @@ fn inspect_slate_block3_line(
         prof.observed_tests += 1;
     } else if st.sec == "bin" && active.starts_with(". ") {
         prof.observed_bins += 1;
+    } else if st.sec == "alias"
+        && (active.starts_with(". ") || active.contains(":=") || active.contains("=>"))
+    {
+        prof.observed_aliases += 1;
     } else if st.sec == "cmake.cogs"
         && let Some((lhs, _)) = active.split_once("=>")
     {
@@ -1562,6 +1624,7 @@ fn inspect_slate_block3_line(
 fn inspect_toml_block3_line(
     active: &str,
     line_no: usize,
+    path: Option<&Path>,
     cargo_strict: bool,
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
@@ -1573,7 +1636,7 @@ fn inspect_toml_block3_line(
             .trim_start_matches('[')
             .trim_end_matches(']')
             .trim();
-        check_section_leakage(sec, line_no, true, cargo_strict, prof);
+        check_section_leakage(sec, line_no, path, true, cargo_strict, prof);
         st.sec = sec.to_string();
         st.in_surfaces_array = false;
         if active.starts_with("[[test]]") {
@@ -1654,7 +1717,7 @@ fn inspect_frame_block3_line(
         }
         if let Some(end) = rest.find(']') {
             let sec = rest[..end].trim();
-            check_section_leakage(sec, line_no, false, false, prof);
+            check_section_leakage(sec, line_no, None, false, false, prof);
             st.sec = sec.to_string();
         }
         st.in_crate_array = false;
@@ -1698,12 +1761,21 @@ fn inspect_frame_block3_line(
             if body.contains(']') {
                 st.in_surfaces_array = false;
             }
-        } else if let Some((lhs, rhs)) = body.split_once(":=")
-            && lhs.trim() == "required"
-        {
-            prof.observed_surfaces += count_quoted_items(rhs);
-            if rhs.trim().starts_with('[') && !rhs.contains(']') {
-                st.in_surfaces_array = true;
+        } else {
+            let unwrapped = body
+                .strip_prefix('[')
+                .and_then(|s| s.strip_suffix(']'))
+                .map_or(body, str::trim);
+            for seg in unwrapped.split("::") {
+                let s = seg.trim();
+                if let Some((lhs, rhs)) = s.split_once(":=")
+                    && lhs.trim() == "required"
+                {
+                    prof.observed_surfaces += count_quoted_items(rhs);
+                    if rhs.trim().starts_with('[') && !rhs.contains(']') {
+                        st.in_surfaces_array = true;
+                    }
+                }
             }
         }
     } else if st.sec == "crate_targets" {
@@ -1759,12 +1831,14 @@ fn parse_frame_layer_stmt(stmt: &str, prof: &mut BodyContractProfile) {
 // Sub-Assembly 3.3: Live @body_contract Honesty Cross-Check & Classifier
 // -----------------------------------------------------------------------------
 
+#[allow(clippy::too_many_arguments)]
 fn verify_body_contract_consistency(
     pre_block3_lines: &[&str],
     path: Option<&Path>,
     kind: MetadataFileKind,
     cargo_strict: bool,
     cmake_module: Option<bool>,
+    scope: AuditScope,
     rules: &RuleSet,
     prof: &mut BodyContractProfile,
 ) {
@@ -1776,64 +1850,233 @@ fn verify_body_contract_consistency(
     }
     if let Some(cls) = decl.get("class") {
         if kind == MetadataFileKind::Cmake {
-            if !rules.body_cmake_classes.is_empty()
-                && !rules.body_cmake_classes.iter().any(|c| c == cls)
-            {
-                prof.contradictions.push(format!(
-                    "@body_contract declares unknown CMake class '{cls}' (allowed: {:?})",
-                    rules.body_cmake_classes
-                ));
-            } else if cmake_module == Some(true) && cls != "cmake_module" {
-                prof.contradictions.push(format!(
-                    "@body_contract declares class={cls} on CMake module (*.cmake); expected \
-                     class=cmake_module"
-                ));
-            } else if cmake_module == Some(false) && cls != "cmake_orchestrator" {
-                prof.contradictions.push(format!(
-                    "@body_contract declares class={cls} on CMakeLists.txt; expected \
-                     class=cmake_orchestrator"
-                ));
+            const CMAKE_SUBS: &[&str] = &["orchestrator", "module"];
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if !rules.body_cmake_classes.is_empty()
+                        && !rules.body_cmake_classes.iter().any(|c| c == root)
+                    {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown CMake class '{cls}' (allowed: {:?})",
+                            rules.body_cmake_classes
+                        ));
+                    } else if root == "cmake_body" {
+                        if let Some(s) = sub {
+                            if !CMAKE_SUBS.contains(&s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown CMake subclass '{s}' \
+                                     (allowed: {CMAKE_SUBS:?})"
+                                ));
+                            } else if cmake_module == Some(true) && s != "module" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares class={cls} on CMake module \
+                                     (*.cmake); expected class=cmake_body.module or legacy \
+                                     class=cmake_module"
+                                ));
+                            } else if cmake_module == Some(false) && s != "orchestrator" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares class={cls} on CMakeLists.txt; \
+                                     expected class=cmake_body.orchestrator or legacy \
+                                     class=cmake_orchestrator"
+                                ));
+                            }
+                        }
+                    } else if sub.is_some() {
+                        prof.contradictions.push(format!(
+                            "@body_contract legacy class={cls} cannot take subclass \
+                             (use class=cmake_body.<orchestrator|module>)"
+                        ));
+                    } else if cmake_module == Some(true) && root != "cmake_module" {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares class={cls} on CMake module (*.cmake); \
+                             expected class=cmake_body.module or legacy class=cmake_module"
+                        ));
+                    } else if cmake_module == Some(false) && root != "cmake_orchestrator" {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares class={cls} on CMakeLists.txt; expected \
+                             class=cmake_body.orchestrator or legacy class=cmake_orchestrator"
+                        ));
+                    }
+                }
+            }
+        } else if kind == MetadataFileKind::Makefile {
+            let is_fwd_file = path
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .is_some_and(|n| n.to_ascii_lowercase().contains("forwarder"));
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if !rules.body_makefile_classes.iter().any(|c| c == root) {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown Makefile class '{cls}' \
+                             (expected makefile_body.<hub|forwarder>)"
+                        ));
+                    } else if root == "makefile_body" {
+                        if let Some(s) = sub {
+                            if !rules.makefile_subclasses.iter().any(|c| c == s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown Makefile subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.makefile_subclasses
+                                ));
+                            } else if is_fwd_file && s != "forwarder" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with forwarder template \
+                                     (expected class=makefile_body.forwarder)"
+                                ));
+                            }
+                        }
+                    } else if sub.is_some() {
+                        prof.contradictions.push(format!(
+                            "@body_contract legacy class={cls} cannot take subclass \
+                             (use makefile_body.<hub|forwarder>)"
+                        ));
+                    }
+                }
             }
         } else if kind == MetadataFileKind::C {
             let ext = path
                 .and_then(|p| p.extension())
                 .and_then(|s| s.to_str())
                 .unwrap_or("");
-            if !rules.body_c_classes.is_empty() && !rules.body_c_classes.iter().any(|c| c == cls) {
-                prof.contradictions.push(format!(
-                    "@body_contract declares unknown C/C++ class '{cls}' (allowed: {:?})",
-                    rules.body_c_classes
-                ));
-            } else if ext.eq_ignore_ascii_case("h")
-                && !matches!(cls.as_str(), "c_header" | "c_sub_orchestrator")
-            {
-                prof.contradictions.push(format!(
-                    "@body_contract class={cls} conflicts with C header (.h) \
-                     (expected class=c_header or class=c_sub_orchestrator)"
-                ));
-            } else if (ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh"))
-                && !matches!(cls.as_str(), "cpp_header" | "cpp_sub_orchestrator")
-            {
-                prof.contradictions.push(format!(
-                    "@body_contract class={cls} conflicts with C++ header (.hpp) \
-                     (expected class=cpp_header or class=cpp_sub_orchestrator)"
-                ));
-            } else if ext.eq_ignore_ascii_case("c")
-                && !matches!(cls.as_str(), "c_unit" | "c_probe")
-            {
-                prof.contradictions.push(format!(
-                    "@body_contract class={cls} conflicts with C unit (.c) \
-                     (expected class=c_unit or class=c_probe)"
-                ));
-            } else if (ext.eq_ignore_ascii_case("cpp")
+            let fname_low = path
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            let is_sub_orch_tmpl = fname_low.contains("_sub_orchestrator.");
+            let is_c_header = ext.eq_ignore_ascii_case("h");
+            let is_cpp_header = ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh");
+            let is_c_unit = ext.eq_ignore_ascii_case("c");
+            let is_cpp_unit = ext.eq_ignore_ascii_case("cpp")
                 || ext.eq_ignore_ascii_case("cc")
-                || ext.eq_ignore_ascii_case("cxx"))
-                && !matches!(cls.as_str(), "cpp_unit" | "cpp_probe")
-            {
-                prof.contradictions.push(format!(
-                    "@body_contract class={cls} conflicts with C++ unit (.cpp) \
-                     (expected class=cpp_unit or class=cpp_probe)"
-                ));
+                || ext.eq_ignore_ascii_case("cxx");
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if !rules.body_c_classes.is_empty()
+                        && !rules.body_c_classes.iter().any(|c| c == root)
+                    {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown C/C++ class '{cls}' (allowed: {:?})",
+                            rules.body_c_classes
+                        ));
+                    } else if root == "c_body" {
+                        if is_cpp_header || is_cpp_unit {
+                            prof.contradictions.push(format!(
+                                "@body_contract class={cls} conflicts with C++ file (.{ext}) \
+                                 (expected class=cpp_body.<subclass>)"
+                            ));
+                        } else if let Some(s) = sub {
+                            if !rules.c_subclasses.iter().any(|c| c == s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown C subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.c_subclasses
+                                ));
+                            } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with sub-orchestrator \
+                                     template (expected class=c_body.sub_orchestrator)"
+                                ));
+                            } else if is_c_header
+                                && !matches!(
+                                    s,
+                                    "base"
+                                        | "header"
+                                        | "sub_orchestrator"
+                                        | "orchestrator"
+                                        | "reader"
+                                        | "abi"
+                                )
+                            {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with C header (.h) \
+                                     (expected base|header|sub_orchestrator|orchestrator|\
+                                     reader|abi)"
+                                ));
+                            } else if is_c_unit && !matches!(s, "unit" | "entry" | "probe") {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with C unit (.c) \
+                                     (expected class=c_body.unit, c_body.entry, or c_body.probe)"
+                                ));
+                            }
+                        }
+                    } else if root == "cpp_body" {
+                        if is_c_header || is_c_unit {
+                            prof.contradictions.push(format!(
+                                "@body_contract class={cls} conflicts with C file (.{ext}) \
+                                 (expected class=c_body.<subclass>)"
+                            ));
+                        } else if let Some(s) = sub {
+                            if !rules.c_subclasses.iter().any(|c| c == s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown C++ subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.c_subclasses
+                                ));
+                            } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with sub-orchestrator \
+                                     template (expected class=cpp_body.sub_orchestrator)"
+                                ));
+                            } else if is_cpp_header
+                                && !matches!(
+                                    s,
+                                    "base"
+                                        | "header"
+                                        | "sub_orchestrator"
+                                        | "orchestrator"
+                                        | "reader"
+                                        | "abi"
+                                )
+                            {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with C++ header (.hpp) \
+                                     (expected base|header|sub_orchestrator|orchestrator|\
+                                     reader|abi)"
+                                ));
+                            } else if is_cpp_unit && !matches!(s, "unit" | "entry" | "probe") {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with C++ unit (.cpp) \
+                                     (expected class=cpp_body.unit, cpp_body.entry, or \
+                                     cpp_body.probe)"
+                                ));
+                            }
+                        }
+                    } else if sub.is_some() {
+                        prof.contradictions.push(format!(
+                            "@body_contract legacy class={cls} cannot take subclass \
+                             (use c_body.<subclass> or cpp_body.<subclass>)"
+                        ));
+                    } else if is_c_header && !matches!(root, "c_header" | "c_sub_orchestrator") {
+                        prof.contradictions.push(format!(
+                            "@body_contract class={cls} conflicts with C header (.h) \
+                             (expected class=c_body.<header|sub_orchestrator|orchestrator> or \
+                             legacy c_header/c_sub_orchestrator)"
+                        ));
+                    } else if is_cpp_header
+                        && !matches!(root, "cpp_header" | "cpp_sub_orchestrator")
+                    {
+                        prof.contradictions.push(format!(
+                            "@body_contract class={cls} conflicts with C++ header (.hpp) \
+                             (expected class=cpp_body.<header|sub_orchestrator|orchestrator> or \
+                             legacy cpp_header/cpp_sub_orchestrator)"
+                        ));
+                    } else if is_c_unit && !matches!(root, "c_unit" | "c_probe") {
+                        prof.contradictions.push(format!(
+                            "@body_contract class={cls} conflicts with C unit (.c) \
+                             (expected class=c_body.<unit|probe> or legacy c_unit/c_probe)"
+                        ));
+                    } else if is_cpp_unit && !matches!(root, "cpp_unit" | "cpp_probe") {
+                        prof.contradictions.push(format!(
+                            "@body_contract class={cls} conflicts with C++ unit (.cpp) \
+                             (expected class=cpp_body.<unit|probe> or legacy cpp_unit/cpp_probe)"
+                        ));
+                    }
+                }
             }
         } else if kind == MetadataFileKind::Rust {
             if !rules.body_rust_classes.is_empty()
@@ -1852,23 +2095,209 @@ fn verify_body_contract_consistency(
                     rules.body_go_classes
                 ));
             }
-        } else if !rules.body_toml_classes.iter().any(|c| c == cls) {
-            prof.contradictions.push(format!(
-                "@body_contract declares unknown class '{cls}' (allowed: {:?})",
-                rules.body_toml_classes
-            ));
-        } else if kind == MetadataFileKind::Toml {
-            if cargo_strict && cls != "cargo_body" {
-                prof.contradictions.push(format!(
-                    "@body_contract declares class={cls} on Cargo-strict manifest; expected \
-                     class=cargo_body"
-                ));
-            } else if !cargo_strict && cls == "cargo_body" {
-                prof.contradictions.push(
-                    "@body_contract declares class=cargo_body on non-Cargo TOML; expected \
-                     class=toml_body"
-                        .into(),
-                );
+        } else if kind == MetadataFileKind::Slate {
+            let fname = path
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .unwrap_or("");
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if rules.body_slate_classes.iter().any(|c| c == root) {
+                        if let Some(s) = sub {
+                            if !rules.body_slate_subclasses.iter().any(|c| c == s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown Slate subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.body_slate_subclasses
+                                ));
+                            } else if fname.eq_ignore_ascii_case("cargo.slate")
+                                && s != "cargo_manifest"
+                            {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with cargo.slate \
+                                     (expected class=slate_body.cargo_manifest)"
+                                ));
+                            } else if fname.eq_ignore_ascii_case("config.slate")
+                                && s != "cargo_config"
+                            {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with config.slate \
+                                     (expected class=slate_body.cargo_config)"
+                                ));
+                            } else if fname.eq_ignore_ascii_case("cmake.slate") && s != "cmake" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with cmake.slate \
+                                     (expected class=slate_body.cmake)"
+                                ));
+                            }
+                        }
+                    } else if rules.body_toml_classes.iter().any(|c| c == root) {
+                        let allowed_subs = if root == "cargo_body" {
+                            &rules.body_cargo_subclasses
+                        } else {
+                            &rules.body_toml_subclasses
+                        };
+                        if let Some(s) = sub
+                            && !allowed_subs.iter().any(|c| c == s)
+                        {
+                            prof.contradictions.push(format!(
+                                "@body_contract declares unknown subclass '{s}' for '{root}' \
+                                 (allowed: {allowed_subs:?})"
+                            ));
+                        }
+                    } else {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown Slate class '{cls}' \
+                             (allowed: {:?} or {:?})",
+                            rules.body_slate_classes, rules.body_toml_classes
+                        ));
+                    }
+                }
+            }
+        } else if kind == MetadataFileKind::Frame {
+            const FRAME_SUBS: &[&str] = &["track", "module", "house"];
+            let fname = path
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .unwrap_or("");
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if root == "frame_body" {
+                        if let Some(s) = sub {
+                            if !FRAME_SUBS.contains(&s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown Frame subclass '{s}' \
+                                     (allowed: {FRAME_SUBS:?})"
+                                ));
+                            } else if fname.eq_ignore_ascii_case("track.frame") && s != "track" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with track.frame \
+                                     (expected class=frame_body.track)"
+                                ));
+                            }
+                        }
+                    } else {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown Frame class '{cls}' \
+                             (expected frame_body.<track|module|house>)"
+                        ));
+                    }
+                }
+            }
+        } else if kind == MetadataFileKind::Tablet {
+            const TABLET_SUBS: &[&str] = &[
+                "abi",
+                "data",
+                "error_codes",
+                "profile",
+                "config",
+                "rules",
+                "rule",
+            ];
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if root == "tablet_body" {
+                        if let Some(s) = sub
+                            && !TABLET_SUBS.contains(&s)
+                        {
+                            prof.contradictions.push(format!(
+                                "@body_contract declares unknown Tablet subclass '{s}' \
+                                 (allowed: {TABLET_SUBS:?})"
+                            ));
+                        }
+                    } else if root == "toml_body" {
+                        if let Some(s) = sub
+                            && !rules.body_toml_subclasses.iter().any(|c| c == s)
+                        {
+                            prof.contradictions.push(format!(
+                                "@body_contract declares unknown legacy Tablet subclass '{s}' \
+                                 (allowed: {:?})",
+                                rules.body_toml_subclasses
+                            ));
+                        }
+                    } else {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown Tablet class '{cls}' \
+                             (expected tablet_body.<subclass>)"
+                        ));
+                    }
+                }
+            }
+        } else {
+            let cargo_manifest =
+                path.is_some_and(crate::auditors::opening::is_cargo_manifest_toml_path);
+            let cargo_config =
+                path.is_some_and(crate::auditors::opening::is_cargo_config_toml_path);
+            let fname = path
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .unwrap_or("");
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => prof.contradictions.push(format!("@body_contract {msg}")),
+                Ok((root, sub)) => {
+                    if !rules.body_toml_classes.iter().any(|c| c == root) {
+                        prof.contradictions.push(format!(
+                            "@body_contract declares unknown class '{cls}' (allowed: {:?})",
+                            rules.body_toml_classes
+                        ));
+                    } else if root == "toml_body" {
+                        if kind == MetadataFileKind::Toml && cargo_strict {
+                            prof.contradictions.push(format!(
+                                "@body_contract declares class={cls} on Cargo-strict TOML; \
+                                 expected class=cargo_body.{}",
+                                if cargo_config { "config" } else { "manifest" }
+                            ));
+                        } else if let Some(s) = sub {
+                            if !rules.body_toml_subclasses.iter().any(|c| c == s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown TOML subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.body_toml_subclasses
+                                ));
+                            } else if fname.eq_ignore_ascii_case("track.toml") && s != "track" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with track.toml \
+                                     (expected class=toml_body.track)"
+                                ));
+                            } else if fname.eq_ignore_ascii_case("scripture_hash_ledger.toml")
+                                && s != "ledger"
+                            {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with hash ledger \
+                                     (expected class=toml_body.ledger)"
+                                ));
+                            }
+                        }
+                    } else if root == "cargo_body" {
+                        if kind == MetadataFileKind::Toml && path.is_some() && !cargo_strict {
+                            prof.contradictions.push(format!(
+                                "@body_contract declares class={cls} on non-Cargo TOML; \
+                                 expected class=toml_body"
+                            ));
+                        } else if let Some(s) = sub {
+                            if !rules.body_cargo_subclasses.iter().any(|c| c == s) {
+                                prof.contradictions.push(format!(
+                                    "@body_contract declares unknown Cargo subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.body_cargo_subclasses
+                                ));
+                            } else if cargo_manifest && s != "manifest" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with Cargo.toml \
+                                     (expected class=cargo_body.manifest)"
+                                ));
+                            } else if cargo_config && s != "config" {
+                                prof.contradictions.push(format!(
+                                    "@body_contract class={cls} conflicts with .cargo/config.toml \
+                                     (expected class=cargo_body.config)"
+                                ));
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -1951,6 +2380,18 @@ fn verify_body_contract_consistency(
             &mut prof.contradictions,
         );
         check_exact_count_claim(decl, "tiers", prof.observed_tiers, &mut prof.contradictions);
+        let obs_subs = if !prof.hierarchy_subsections_found.is_empty() {
+            prof.hierarchy_subsections_found.len()
+        } else {
+            prof.subsections_found.len()
+        };
+        check_exact_count_claim(decl, "subsections", obs_subs, &mut prof.contradictions);
+        check_exact_count_claim(
+            decl,
+            "groups",
+            prof.groups_found.len(),
+            &mut prof.contradictions,
+        );
         let strict_working =
             kind == MetadataFileKind::Toml || !prof.subsections_found.is_empty();
         let working_cnt = if prof.working_rooms.is_empty() {
@@ -1982,7 +2423,7 @@ fn verify_body_contract_consistency(
         );
     }
 
-    if decl.get("strict_link").map(String::as_str) == Some("true") {
+    if decl.get("strict_link").map(String::as_str) == Some("true") && scope.has_block(2) {
         let pre_has_strict = pre_block3_lines.iter().any(|l| {
             l.contains("OMNI_BEDROCK_STRICT_FLAGS")
                 || l.contains("OMNI_BASE_STRICT_FLAGS")
@@ -2022,6 +2463,19 @@ fn verify_body_contract_consistency(
         let tag = arch.unwrap_or("no_inline=true");
         prof.contradictions.push(format!(
             "@body_contract declares {tag} while Block 3 defines inline C functions"
+        ));
+    }
+
+    if kind == MetadataFileKind::C
+        && matches!(
+            arch_root,
+            Some("split_orchestrator") | Some("capstone_orchestrator")
+        )
+        && !prof.observed_c_include_or_mask
+    {
+        let tag = arch.unwrap_or("split_orchestrator");
+        prof.contradictions.push(format!(
+            "@body_contract declares {tag} without #include or mask orchestration in Block 3"
         ));
     }
 
@@ -2072,6 +2526,29 @@ fn verify_body_contract_consistency(
                 "@body_contract claims zero_deps=true while external Go import appeared".into(),
             );
         }
+    }
+
+    if let Some(aud) = decl.get("audience") {
+        if aud == "tri" && !prof.has_tri_audience {
+            prof.contradictions.push(
+                "@body_contract claims audience=tri without Everyday + Intermediate + \
+                 Senior/Systems WHY prose in Block 3"
+                    .into(),
+            );
+        } else if !matches!(aud.as_str(), "dual" | "tri") {
+            prof.contradictions.push(format!(
+                "@body_contract declares unknown audience='{aud}' (expected dual|tri)"
+            ));
+        }
+    }
+
+    if let Some(tier) = decl.get("schema_tier")
+        && !crate::core::is_valid_schema_tier(tier)
+    {
+        prof.contradictions.push(format!(
+            "@body_contract declares unknown schema_tier='{tier}' \
+             (minimum|standard|extended|template_schema)"
+        ));
     }
 }
 
@@ -2128,7 +2605,9 @@ fn parse_kv_pipe_tokens(raw: &str, out: &mut BTreeMap<String, String>) {
 
 fn unquote_scalar(s: &str) -> String {
     let t = s.trim().trim_end_matches(',');
-    if t.len() >= 2 && t.starts_with('"') && t.ends_with('"') {
+    if t.len() >= 2
+        && ((t.starts_with('"') && t.ends_with('"')) || (t.starts_with('\'') && t.ends_with('\'')))
+    {
         t[1..t.len() - 1].to_string()
     } else {
         t.to_string()
@@ -2139,10 +2618,14 @@ fn extract_quoted_items(raw: &str, out: &mut Vec<String>) {
     let bytes = raw.as_bytes();
     let mut i = 0usize;
     while i < bytes.len() {
-        if bytes[i] == b'"' {
+        if bytes[i] == b'"' || bytes[i] == b'\'' {
+            let quote = bytes[i];
             i += 1;
             let start = i;
-            while i < bytes.len() && bytes[i] != b'"' {
+            while i < bytes.len() {
+                if bytes[i] == quote && (quote == b'\'' || bytes[i - 1] != b'\\') {
+                    break;
+                }
                 i += 1;
             }
             if i < bytes.len() {
@@ -2173,7 +2656,19 @@ pub fn audit_body_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) -> BodyAssessment {
-    let profile = extract_body_profile_inner(Some(path), text, kind, rules);
+    audit_body_scoped(path, text, kind, rules, AuditScope::WholeFile, report)
+}
+
+/// Audits Block 3 Metabolism with explicit whole-file vs block-unit [`AuditScope`].
+pub fn audit_body_scoped(
+    path: &Path,
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+    scope: AuditScope,
+    report: &mut CheckReport,
+) -> BodyAssessment {
+    let profile = extract_body_profile_inner(Some(path), text, kind, rules, scope);
     let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
     let mut gaps: Vec<String> = Vec::new();
 
@@ -2288,6 +2783,7 @@ pub fn audit_body_with_rules(
                 kind,
                 MetadataFileKind::Toml
                     | MetadataFileKind::Cmake
+                    | MetadataFileKind::Makefile
                     | MetadataFileKind::C
                     | MetadataFileKind::Rust
                     | MetadataFileKind::Go
@@ -2337,6 +2833,74 @@ pub fn audit_body_with_rules(
                      into Block 2)",
                     profile.observed_c_magic_literals
                 ));
+            }
+            if matches!(
+                kind,
+                MetadataFileKind::Toml
+                    | MetadataFileKind::Slate
+                    | MetadataFileKind::Frame
+                    | MetadataFileKind::Tablet
+                    | MetadataFileKind::Cmake
+                    | MetadataFileKind::Makefile
+                    | MetadataFileKind::C
+            ) {
+                if let Some(cls) = profile.declared_contract.get("class").map(String::as_str) {
+                    if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_body.") {
+                        gaps.push(format!(
+                            "legacy:v0.2-tablet-class (upgrade class={cls} to \
+                             tablet_body.<subclass>)"
+                        ));
+                    } else if kind == MetadataFileKind::Makefile
+                        && !cls.starts_with("makefile_body.")
+                    {
+                        gaps.push(format!(
+                            "legacy:v0.2-makefile-class (upgrade class={cls} to \
+                             makefile_body.<hub|forwarder>)"
+                        ));
+                    } else if !cls.contains('.') {
+                        gaps.push(format!(
+                            "legacy:v0.2-subclass (upgrade bare class={cls} to dotted \
+                             <root>.<subclass>)"
+                        ));
+                    }
+                } else if matches!(
+                    kind,
+                    MetadataFileKind::Slate | MetadataFileKind::Frame | MetadataFileKind::Tablet
+                ) {
+                    gaps.push(
+                        "legacy:v0.2-subclass (declare dotted class=<root>.<subclass> in \
+                         @body_contract)"
+                            .into(),
+                    );
+                }
+                let schema_tier = profile
+                    .declared_contract
+                    .get("schema_tier")
+                    .map(|v| v.to_ascii_lowercase());
+                match schema_tier.as_deref() {
+                    None => gaps.push(
+                        "legacy:v0.2-schema-tier (declare schema_tier=minimum|standard|extended \
+                         in @body_contract)"
+                            .into(),
+                    ),
+                    Some("minimum") => gaps.push(
+                        "minimal:schema-tier-minimum (explicit v0.2.0 minimum schema tier)".into(),
+                    ),
+                    Some(_) => {}
+                }
+                let audience = profile
+                    .declared_contract
+                    .get("audience")
+                    .map(|v| v.to_ascii_lowercase());
+                if schema_tier.as_deref() != Some("minimum")
+                    && (audience.as_deref() != Some("tri") || !profile.has_tri_audience)
+                {
+                    gaps.push(
+                        "legacy:v0.2-tri-audience (upgrade Block 3 WHY & @body_contract to \
+                         audience=tri)"
+                            .into(),
+                    );
+                }
             }
         }
     } else if rules.body_require_contract && profile.declared_contract.is_empty() {
@@ -2523,8 +3087,9 @@ mod tests {
         }
         out.extend([
             box_floor("[B.1] END"),
-            aside_roof("WHY: Dual-Audience Rationale | Z=-1 SANCTUARY", "[Z:-1] WHY"),
+            aside_roof("WHY: Tri-Audience Rationale | Z=-1 SANCTUARY", "[Z:-1] WHY"),
             row("  : For Everyday Builders: Keeps C rules clear.", "[Z:-1] HUMAN"),
+            row("  : For Intermediate Developers: Maps B.1.1 contract.", "[Z:-1] MID"),
             row(
                 "  : For Systems Programmers & Architects: Zero-heap freestanding C.",
                 "[Z:-1] ENGINE",
@@ -2533,10 +3098,14 @@ mod tests {
             aside_roof("Contract & Block 4 Handoff | Z=-1 SANCTUARY", "[Z:-1] CONTRACT"),
             row(
                 &format!(
-                    "  : @body_contract class=c_header|archetype={archetype}|subsystems=1|\
+                    "  : @body_contract class=c_body.header|archetype={archetype}|subsystems=1|\
                      no_leak=true|zero_heap=true"
                 ),
                 "[Z:-1] PROMISE",
+            ),
+            row(
+                "  : @body_contract+ audience=tri|schema_tier=standard",
+                "[Z:-1] PROMISE+",
             ),
             row("  : BODY --> AUDIT staged cleanly without Block 2/4/5 leaks.", "[Z:-1] READY"),
             aside_floor("[Z:-1] FLOOR"),
@@ -2636,8 +3205,12 @@ mod tests {
             code("[surfaces]", "[B.2.1] SURFS"),
             code("required = [\"clock_entropy\", \"display\"]", "[B.2.1] REQ"),
             box_floor("[B.2] END"),
-            aside_roof("WHY: Dual-Audience Rationale | Z=-1 SANCTUARY", "[Z:-1] WHY"),
+            aside_roof("WHY: Tri-Audience Rationale | Z=-1 SANCTUARY", "[Z:-1] WHY"),
             row("  : For Everyday Builders: Lower ranks stay simple foundations.", "[Z:-1] HUMAN"),
+            row(
+                "  : For Intermediate Developers: Maps [[layers]] DAG ranks cleanly.",
+                "[Z:-1] MID",
+            ),
             row(
                 "  : For Systems Programmers & Architects: Acyclic downward layer DAG.",
                 "[Z:-1] ENGINE",
@@ -2645,11 +3218,15 @@ mod tests {
             aside_floor("[Z:-1] FLOOR"),
             aside_roof("Contract & Block 4 Handoff | Z=-1 SANCTUARY", "[Z:-1] CONTRACT"),
             row(
+                "  : @body_contract class=toml_body.data|audience=tri|schema_tier=standard",
+                "[Z:-1] PROMISE",
+            ),
+            row(
                 concat!(
-                    "  : @body_contract class=toml_body|archetype=operational|layers=2",
+                    "  : @body_contract+ archetype=operational|layers=2",
                     "|surfaces=2|acyclic_dag=true|no_leak=true",
                 ),
-                "[Z:-1] PROMISE",
+                "[Z:-1] PROMISE+",
             ),
             row("  : BODY --> AUDIT staged cleanly without Block 2/4/5 leaks.", "[Z:-1] READY"),
             aside_floor("[Z:-1] FLOOR"),
@@ -2782,6 +3359,53 @@ mod tests {
         assert_eq!(a_ext.tier, BodyTier::Standard, "gaps: {:?}", a_ext.gaps);
         assert_eq!(a_ext.profile.rooms_found, vec![1, 2, 10]);
         assert!(a_ext.profile.subsections_found.contains(&(10, 1)));
+
+        // v0.1.3 bare class + dual-only + no schema_tier -> -1:OUTDATED, 0 errors, PROCEED.
+        let v013_body = sample_standard_body_toml()
+            .replace(
+                "  : For Intermediate Developers: Maps [[layers]] DAG ranks cleanly.",
+                "  : Context note inside Block 3 WHY box.                           ",
+            )
+            .replace(
+                "  : @body_contract class=toml_body.data|audience=tri|schema_tier=standard",
+                "  : @body_contract class=toml_body                                       ",
+            );
+        let mut r_leg = CheckReport::default();
+        let a_leg = audit_body_with_rules(
+            Path::new("v013_body.toml"),
+            &v013_body,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_leg,
+        );
+        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
+        assert_eq!(r_leg.error_count(), 0);
+        assert_eq!(a_leg.tier, BodyTier::AlignedOutdated, "gaps: {:?}", a_leg.gaps);
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-subclass")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-schema-tier")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-tri-audience")));
+
+        // v0.2.0 explicit schema_tier=minimum with dotted subclass -> 0:MINIMAL, 0 errors.
+        let v020_min = sample_standard_body_toml()
+            .replace(
+                "  : For Intermediate Developers: Maps [[layers]] DAG ranks cleanly.",
+                "  : Compact v0.2.0 minimum Block 3 note.                           ",
+            )
+            .replace(
+                "  : @body_contract class=toml_body.data|audience=tri|schema_tier=standard",
+                "  : @body_contract class=toml_body.data|schema_tier=minimum              ",
+            );
+        let mut r_min = CheckReport::default();
+        let a_min = audit_body_with_rules(
+            Path::new("v020_min_body.toml"),
+            &v020_min,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_min,
+        );
+        assert_eq!(r_min.verdict(), T4Verdict::Proceed, "{:?}", r_min.issues);
+        assert_eq!(r_min.error_count(), 0);
+        assert_eq!(a_min.tier, BodyTier::Minimal, "gaps: {:?}", a_min.gaps);
     }
 
     // -------------------------------------------------------------------------
@@ -3114,12 +3738,13 @@ mod tests {
         );
         assert_eq!(
             a_cg.profile.declared_contract.get("class").map(String::as_str),
-            Some("cargo_body")
+            Some("cargo_body.manifest")
         );
         assert!(a_cg.profile.subsections_found.contains(&(1, 1)));
         assert!(a_cg.profile.subsections_found.contains(&(4, 2)));
 
-        let cargo_wrong_class = full_cargo.replace("class=cargo_body", "class=toml_body ");
+        let cargo_wrong_class =
+            full_cargo.replace("class=cargo_body.manifest", "class=toml_body.data     ");
         let mut r_cwc = CheckReport::default();
         let a_cwc = audit_body_with_rules(
             Path::new("Cargo.toml"),
@@ -3131,7 +3756,7 @@ mod tests {
         assert_eq!(a_cwc.tier, BodyTier::Misaligned);
 
         let toml_wrong_class = sample_standard_body_toml()
-            .replacen("class=toml_body", "class=cargo_body", 1);
+            .replacen("class=toml_body.data", "class=cargo_body    ", 1);
         let mut r_twc = CheckReport::default();
         let a_twc = audit_body_with_rules(
             Path::new("registry.toml"),
@@ -3287,27 +3912,12 @@ mod tests {
     #[test]
     fn test_cargo_body_enforces_portable_aliases_count() {
         let rules = RuleSet::builtin_rev5();
-        let cargo_template = include_str!("../../../templates/toml/body_block_cargo.toml");
-        let code_row = |code: &str, tag: &str| format!("{code:<118}# | || {tag:<16}||");
-        let alias_block = [
-            code_row("[alias]", "[B.1.1] ALIAS"),
-            code_row("lint = \"clippy --all-targets -- -D warnings\"", "[B.1.1] LINT_AL"),
-            code_row("docs = \"doc --no-deps --document-private-items\"", "[B.1.1] DOCS_AL"),
-        ]
-        .join("\n");
-        let base_cfg = format!(
-            "# BLOCK 1: METADATA\n# BLOCK 2: OPENING\n\n{cargo_template}\n\
+        let cfg_template = include_str!("../../../templates/toml/body_block_cargo_config.toml");
+        let with_aliases = format!(
+            "# BLOCK 1: METADATA\n# BLOCK 2: OPENING\n\n{cfg_template}\n\
              # BLOCK 4: AUDIT\n# BLOCK 5: CLOSING\n"
         );
-        let target_anchor = code_row("path = \"src/lib.rs\"", "[B.1.1] PATH");
-        let with_aliases = base_cfg
-            .replacen(&target_anchor, &format!("{target_anchor}\n{alias_block}"), 1)
-            .replacen(
-                &format!(": @body_contract+ {:<95}:", "no_leak=true"),
-                &format!(": @body_contract+ {:<95}:", "no_leak=true | portable_aliases=2"),
-                1,
-            );
-        assert!(with_aliases.contains("portable_aliases=2"));
+        assert!(with_aliases.contains("portable_aliases=3"));
 
         let mut r_ok = CheckReport::default();
         let a_ok = audit_body_with_rules(
@@ -3324,10 +3934,10 @@ mod tests {
             a_ok.gaps,
             r_ok.issues
         );
-        assert_eq!(a_ok.profile.observed_aliases, 2);
+        assert_eq!(a_ok.profile.observed_aliases, 3);
         assert!(a_ok.profile.contradictions.is_empty(), "{:?}", a_ok.profile.contradictions);
 
-        let bad_count = with_aliases.replacen("portable_aliases=2", "portable_aliases=5", 1);
+        let bad_count = with_aliases.replace("portable_aliases=3", "portable_aliases=5");
         let mut r_bad = CheckReport::default();
         let a_bad = audit_body_with_rules(
             Path::new(".cargo/config.toml"),
@@ -3373,7 +3983,10 @@ mod tests {
         );
         assert_eq!(a_bad.tier, BodyTier::Misaligned);
         assert!(
-            r_bad.issues.iter().any(|i| i.message.contains("expected class=cmake_module")),
+            r_bad
+                .issues
+                .iter()
+                .any(|i| i.message.contains("expected class=cmake_body.module")),
             "{:?}",
             r_bad.issues
         );
@@ -3465,6 +4078,10 @@ mod tests {
         let rules = RuleSet::builtin_rev5();
         for (fname, src) in [
             ("body_block.h", include_str!("../../../templates/c/body_block.h")),
+            (
+                "body_block_sub_orchestrator.h",
+                include_str!("../../../templates/c/body_block_sub_orchestrator.h"),
+            ),
             ("body_block.c", include_str!("../../../templates/c/body_block.c")),
             ("body_block.hpp", include_str!("../../../templates/c/body_block.hpp")),
             ("body_block.cpp", include_str!("../../../templates/c/body_block.cpp")),
@@ -3506,7 +4123,7 @@ mod tests {
         );
         assert_eq!(a_cls.tier, BodyTier::Misaligned);
         assert!(
-            r_cls.issues.iter().any(|i| i.message.contains("c_unit")),
+            r_cls.issues.iter().any(|i| i.message.contains("c_body.unit")),
             "{:?}",
             r_cls.issues
         );
@@ -3525,7 +4142,7 @@ mod tests {
         );
         assert_eq!(a_cpp_cls.tier, BodyTier::Misaligned);
         assert!(
-            r_cpp_cls.issues.iter().any(|i| i.message.contains("cpp_unit")),
+            r_cpp_cls.issues.iter().any(|i| i.message.contains("cpp_body.unit")),
             "{:?}",
             r_cpp_cls.issues
         );

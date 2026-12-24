@@ -1,0 +1,70 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | [ slate ] CMake Switchboard      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Project | O.2 Airlock | O.3 House Root | O.4 Ninja Valve | O.5 Model | O.6 Gate  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & CMake Slate Subclass Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [MIN/REQ] O.0   ||
+# || | - [class]  slate_opening.cmake : Passive OmniCoded CMake twin (`CMakeLists.txt` <-> `cmake.slate`; 0 bare `=`).  | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [MIN/REQ] <CUBE> Project Bay    : `[ [project] ]` minimum CMake floor, languages & single CTest.      | || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     <AIRLOCK> Firewall    : Zero FetchContent, zero Python & strict `-Werror` / `/WX` wall.     | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] <HOUSE> Module Root   : Shared `cmake/` House realpath (`registry.toml`/`registry.frame`).  | || [O.0] ITEM_3    ||
+# || | - [O.4]    [OPT/EXT] <VALVE> Staging Dial  : Out-of-source Ninja preset & `write_if_changed` idempotence valve.  | || [O.0] ITEM_4    ||
+# || | - [O.5..6] [STD]     Tri-Aud & Intake Gate : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.  | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: [MIN/REQ] <CUBE> CMake Project & CTest Floor ([ [project] ]) | Z=0 SURFACE ]----------------------------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Locks minimum CMake floor, project identity, C/C++/ASM languages & single `CTest` intake.            | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding mirrors `CMakeLists.txt` `O.1` 1:1 while remaining W^X passive.          | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - `<CUBE>` `[ [project] ]` bay paired with `<RECTANGLE>` `::` cells (`slate.rs` audited).              | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: CMake Minimum Floor, Project & Languages ([ [project] ]) ]------------------------------------------ | || [O.1.1] PROJ    ||
+# || | - - [ Group O.1.1.a: Project Metadata & Language Roster ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
+[ [project] ]                                                                                                         # | || [O.1] PROJ_BAY  ||
+  [ cmake_minimum := "3.20" :: name := "omnicode_sample" :: version := "0.2.0" ]                                      # | || [O.1] PROJ_ROW1 ||
+  [ companion_file := "CMakeLists.txt" :: ctest_enabled := true :: export_compdb := true ]                            # | || [O.1] PROJ_ROW2 ||
+  languages => [ "C", "CXX", "ASM" ]                                                                                  # | || [O.1] PROJ_LANG ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: [STD] <AIRLOCK> Offline, Zero-Python & Strict-Warning Firewall ([ [firewall] ]) | Z=0 FIREWALL ]--------+ || [STD] O.2 WALL  ||
+# || | DOC: WHAT - Locks offline zero-fetch build discipline, bans Python helpers & enforces `-Werror` / `/WX` upfront. | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Clean-room build switches fail closed at t = 0 rather than downloading opaque code in Block 3.       | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `<AIRLOCK>` `[ [firewall] ]` pins strict compiler flags matching Floor 0 `cmake/toolchain.cmake`.    | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Offline, Zero-Python & Strict-Warning Airlock ([ [firewall] ]) ]------------------------------------ | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: No-Fetch, No-Python & -Werror Wall ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+[ [firewall] ]                                                                                                        # | || [O.2] WALL_BAY  ||
+  <AIRLOCK> =: > [ offline_zero_python_werror ] <                                                                     # | || [O.2] AIR_HDR   ||
+  [ allow_fetch := false :: python_allowed := false :: strict_warnings := true ]                                      # | || [O.2] WALL_ROW1 ||
+  strict_flags => [ "-Wall", "-Wextra", "-Wpedantic", "-Werror" ]                                                     # | || [O.2] WALL_FLGS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: [MIN/REQ] <HOUSE> Shared CMake House Module Path ([ [cmake_house] ]) | Z=0 MODULE_PATH ]----------------+ || [MIN/REQ] O.3   ||
+# || | DOC: WHAT - Anchors shared `../cmake` House root & `registry.toml` <-> `registry.frame` monotonic DAG registry.  | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Colon-safe `file(REAL_PATH)` aliases keep Ninja out-of-source paths immune to GNU Make `:` breaks.   | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `CMakeLists.txt` `O.3` `CMAKE_MODULE_PATH` prepending cleanly in passive `.slate` notation.  | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Shared CMake House Root & Registry Twin ([ [cmake_house] ]) ]--------------------------------------- | || [O.3.1] HOUSE   ||
+# || | - - [ Group O.3.1.a: Module Path & Symlink Realpath Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+[ [cmake_house] ]                                                                                                     # | || [O.3] HOUSE_BAY ||
+  <HOUSE> =: [ "../cmake/registry.toml" <-> "../cmake/registry.frame" ]                                               # | || [O.3] HOUSE_HDR ||
+  [ module_path := "../cmake" :: symlink_realpath := true :: dag_monotonic := true ]                                  # | || [O.3] HOUSE_ROW ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: [OPT/EXT] <VALVE> Out-of-Source Ninja & Write-If-Changed Valve ([ [staging] ]) | Z=0 STAGING ]----------+ || [OPT/EXT] O.4   ||
+# || | DOC: WHAT - Pins out-of-source Ninja staging directory & idempotent `write_if_changed` probe staging valve.      | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents redundant recompiles so consecutive configures yield `ninja: no work to do.` in O(1).       | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `<VALVE>` dial routes compiler presets (`gcc`, `clang`, `release`) into isolated `../target/` trees. | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Out-of-Source Ninja Staging Valve ([ [staging] ]) ]------------------------------------------------- | || [O.4.1] STAGE   ||
+# || | - - [ Group O.4.1.a: Compiler Presets & Write-If-Changed ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
+[ [staging] ]                                                                                                         # | || [O.4] STAGE_BAY ||
+  { generator_valve } =: [ Ninja_GCC ] |! [ Ninja_Clang ] |! [ Ninja_Release ]                                        # | || [O.4] GEN_VALVE ||
+  [ build_dir := "../target/cmake_sample" :: write_if_changed := true :: source_tree_clean := true ]                  # | || [O.4] STAGE_ROW ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (OmniCoded CMake Switchboard) | Z=-1 SANCTUARY ] - - - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Displays a Track's CMake setup as a readable chalkboard -- project badge, offline lock, : || [O.5] HUMAN     ||
+# ||   :   shared module house, and out-of-source build dial -- without needing to decode raw CMake macro syntax.       : || [O.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Pairs `<CUBE>`, `<AIRLOCK>`, `<HOUSE>` and `<VALVE>` containers with `:=`/`=>`    : || [O.5] INTERMED  ||
+# ||   :   operators so `cmake.slate` mirrors `CMakeLists.txt` cleanly without inventing an extra file extension.       : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Confines CMake intake axioms, offline `-Werror` lock & `CMAKE_MODULE_    : || [O.5] ENGINE    ||
+# ||   :   PATH` House realpath inside Static Hemisphere X under `slate_opening.cmake` (`1:1` twin of `CMakeLists.txt`).: || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=slate_opening.cmake | wx_safe=true | zero_deps=true | strict_warnings=true               : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                            : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=4 | groups=4                         : || [O.6] PROMISE++ ||
+# ||   : Equilibrium Confirmed: Project bay, offline airlock, House root & Ninja valve locked ahead of Block 3 floors.  : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+

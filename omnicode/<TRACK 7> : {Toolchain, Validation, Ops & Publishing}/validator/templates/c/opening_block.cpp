@@ -1,19 +1,21 @@
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <C++17..23 UNIT AXIOMS/FALLBACK>   | [Z:+1] OPEN   || [Z:+1] OPENING  ||
-// || Level 2 Chambers: [O.0] Index | O.1 Self-Hdr | O.2 Firewall | O.3 TU Constexpr | O.4 Fallback | O.5 Model | O.6 Gate|| [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | C++17..23 TU Axioms & Fallback    | [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Self-Hdr | O.2 Firewall | O.3 TU Constexpr | O.4 Fallback | O.5 Tri | O.6 Gate  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & C++17..C++23 Translation Unit Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 ]--+ || [REQ] O.0 INDEX ||
-// || | - [class]  cpp_<unit/probe>             : Native C++17..C++23 TU/probe intake (-fno-exceptions -fno-rtti).      | || [O.0] HOST_CLS  ||
-// || | - [O.1]    [REQ] File Doc & Self-Hdr    : Hoverable @file doc + paired self-header #include (no #ifndef guard). | || [O.0] ITEM_1    ||
-// || | - [O.2]    Freestanding C++ Firewall    : C++17+ check, <cstddef>/<cstdint>/<type_traits> & module namespace.   | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] TU Private Constexpr   : Anonymous-namespace ABI lock (O.3.1) + host width/trit probes (O.3.2).| || [O.0] ITEM_3    ||
-// || | - [O.4]    Config, Fallback & .rodata   : __has_include seam (O.4.1), clamps (O.4.2) & TU-private state (O.4.3).| || [O.0] ITEM_4    ||
-// || | - [O.5..6] Dual Model & Intake Gate     : C++ TU axiom/fallback model + verified class=cpp_unit posture gate.   | || [O.0] ITEM_5    ||
+// || | - [class]  cpp_opening.unit : Native C++17..C++23 TU/probe intake (-fno-exceptions -fno-rtti).                  | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] File Doc & Self-Hdr  : Hoverable @file doc + paired self-header #include (no once-guard).  | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Freestanding Firewall: C++17+ check, <cstddef>/<cstdint>/<type_traits> & module namespace. | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] TU Private Constexpr : Anonymous-namespace ABI lock (O.3.1) + host width/trit probes (3.2).| || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Config, Fallback, POD: __has_include seam (O.4.1), clamps (4.2) & TU-private state (O.4.3).| || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Aud Model & Gate : Tri-audience TU model + verified class=cpp_opening.unit posture.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Self-Header Anchor | Z=0 THRESHOLD ]----------------------------------------+ || [REQ] O.1 GUARD ||
 // || | DOC: WHAT - Binds a real @file docstring and includes the paired self-header first with zero #ifndef once-guard.| || [O.1] DOC_WHAT  ||
 // || | DOC: WHY  - Compiling the paired .hpp first guarantees header self-containment before TU symbols enter scope.   | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Real .cpp units include "<module>.hpp" first; this standalone template anchors Floor 0 prelude.h.   | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Hoverable File Brief & Self-Header First Intake ([MIN/REQ]) ]-------------------------------------- | || [O.1.1] SELFHDR ||
+// || | - - [ Group O.1.1.a: File Docstring & Paired Header Include ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 /** @file @brief Track N ISO C++17..C++23 translation unit axiom, config, and fallback intake. */                    // | || [O.1] FILE_DOC  ||
 #if defined(__has_include)                                                                                           // | || [O.1] HAS_SELF  ||
 #if __has_include("omni_template_self.hpp")                                                                          // | || [O.1] PROBE_SLF ||
@@ -26,6 +28,8 @@
 // || | DOC: WHAT - Enforces ISO C++17+, admits freestanding C++ headers, and opens the module implementation namespace.| || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps C++ units strictly freestanding under -fno-exceptions -fno-rtti with zero hosted STL bloat.   | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Pulls <cstddef>, <cstdint>, <type_traits> and opens namespace omnicode::template_mod (closed EOF).  | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Freestanding C++17+ Headers & Module Namespace ([MIN/REQ]) ]--------------------------------------- | || [O.2.1] FIREWL  ||
+// || | - - [ Group O.2.1.a: Standard Guard, Zero-STL Includes & Namespace Open ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 #if !defined(__cplusplus) || (__cplusplus < 201703L)                                                                 // | || [O.2] CXX_CHK   ||
 #error "opening_block.cpp requires ISO C++17, C++20, or C++23"                                                       // | || [O.2] CXX_ERR   ||
 #endif                                                                                                               // | || [O.2] CXX_END   ||
@@ -39,12 +43,13 @@ namespace omnicode::template_mod {                                              
 // || | DOC: WHAT - Locks self-header ABI revision parity and quarantines TU-internal constexpr walls in anon namespace.| || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Anonymous namespace gives strict internal linkage in C++17..23 so TU pins never collide at link.    | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - O.3.1 enforces header rev lock + constexpr corridor walls; O.3.2 exposes host word/trit constants.  | || [O.3] DOC_HOW   ||
-// || | ---[ O.3.1: Self-Header ABI Lock & TU-Private Constexpr Corridor Walls ]--------------------------------------- | || [O.3.1] AXIOMS  ||
+// || | ---[ O.3.1: Self-Header ABI Lock & TU-Private Constexpr Corridor Walls ([MIN/REQ]) ]--------------------------- | || [O.3.1] AXIOMS  ||
+// || | - - [ Group O.3.1.a: Prelude Revision/Mask Check & Anonymous Constexpr Pins ] - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 #if (OMNI_PRELUDE_INTERFACE_REV != 5U)                                                                               // | || [O.3.1] CHK_REV ||
 #error "Self-header Floor 0 prelude interface revision mismatch (expected Rev 5)"                                    // | || [O.3.1] ERR_REV ||
 #endif                                                                                                               // | || [O.3.1] END_REV ||
-#if (OMNI_PRELUDE_MASK_ALL != 0x3FU)                                                                                 // | || [O.3.1] CHK_MSK ||
-#error "Self-header Floor 0 prelude 6-leaf mask lock incomplete"                                                     // | || [O.3.1] ERR_MSK ||
+#if (OMNI_PRELUDE_MASK_ALL == OMNI_U_CONST(0))                                                                       // | || [O.3.1] CHK_MSK ||
+#error "Self-header Floor 0 prelude leaf mask lock must be non-zero"                                                 // | || [O.3.1] ERR_MSK ||
 #endif                                                                                                               // | || [O.3.1] END_MSK ||
 /** @brief Preprocessor mirror of unoverrideable TU lower batch floor wall (1). */                                   // | || [O.3.1] DOC_BMN ||
 #define OMNI_CPP_UNIT_BATCH_ABS_MIN 1U                                                                               // | || [PIN] B_MIN=1   ||
@@ -61,7 +66,8 @@ constexpr std::uint32_t kUnitRevPin = 5U;                                       
 [[maybe_unused]] constexpr std::uint32_t kUnitBatchAbsMax = OMNI_CPP_UNIT_BATCH_ABS_MAX;                             // | || [PIN] ABS_MAX   ||
 /** @brief Unoverrideable upper wall bounding TU retry-budget fallback overrides (16). */                            // | || [O.3.1] DOC_ARM ||
 [[maybe_unused]] constexpr std::uint32_t kUnitRetryAbsMax = OMNI_CPP_UNIT_RETRY_ABS_MAX;                             // | || [PIN] RTY_MAX   ||
-// || | ---[ O.3.2: TU-Private Static Host Binary Word Width & Trit Lane Probes ]-------------------------------------- | || [O.3.2] HOST    ||
+// || | ---[ O.3.2: TU-Private Static Host Binary Word Width & Trit Lane Probes ([STD]) ]------------------------------ | || [O.3.2] HOST    ||
+// || | - - [ Group O.3.2.a: Prelude Host Word & Trit Mirrors ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.2.a   ||
 /** @brief Static host binary word width resolved cleanly from Floor 0 prelude inside this TU. */                    // | || [O.3.2] DOC_HBT ||
 [[maybe_unused]] constexpr std::uint32_t kUnitHostWordBits = OMNI_HOST_WORD_BITS;                                    // | || [HOST] BITS     ||
 /** @brief Static host dual-rail trit lane count (host word bits / 2). */                                            // | || [O.3.2] DOC_HTR ||
@@ -72,7 +78,8 @@ constexpr std::uint32_t kUnitRevPin = 5U;                                       
 // || | DOC: WHAT - Probes generated TU config first, clamps #ifndef fallbacks, and binds TU-private constexpr state.   | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Hardcoded TU values serve only as survival fallbacks clamped by immutable walls when data is absent.| || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - O.4.1 probes __has_include/-D; O.4.2 clamps #ifndef rungs; O.4.3 defines anon-namespace POD state.  | || [O.4] DOC_HOW   ||
-// || | ---[ O.4.1: External TU Config Intake Seam (__has_include & Build Override Latch) ]---------------------------- | || [O.4.1] CFGSEAM ||
+// || | ---[ O.4.1: External TU Config Intake Seam (__has_include & Build Override Latch) ([STD]) ]-------------------- | || [O.4.1] CFGSEAM ||
+// || | - - [ Group O.4.1.a: Generated Header Probe & Build Injection Latch ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_template_unit.gen.hpp")                                                                      // | || [O.4.1] PROBE_H ||
 #include "omni_template_unit.gen.hpp"                                                                                // | || [O.4.1] LOAD_H  ||
@@ -94,7 +101,8 @@ constexpr std::uint32_t kUnitRevPin = 5U;                                       
 /** @brief Compile-time TU provenance: 0 when pure Block 2 survival fallback rungs apply. */                         // | || [O.4.1] DOC_IN0 ||
 #define OMNI_CPP_UNIT_CFG_INJECTED 0                                                                                 // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
-// || | ---[ O.4.2: Quarantined TU Fallback Rungs & Compile-Time Axiom Corridor Clamp ]-------------------------------- | || [O.4.2] RUNGS   ||
+// || | ---[ O.4.2: Quarantined TU Fallback Rungs & Compile-Time Axiom Corridor Clamp ([MIN/REQ]) ]-------------------- | || [O.4.2] RUNGS   ||
+// || | - - [ Group O.4.2.a: Elastic TU Batch/Retry Fallbacks & Corridor Clamps ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 #ifndef OMNI_CPP_UNIT_MIN_BATCH                                                                                      // | || [O.4.2] IF_MIN  ||
 /** @brief Quarantined TU survival minimum batch fallback (default 1; bounded by ABS_MIN). */                        // | || [O.4.2] DOC_MIN ||
 #define OMNI_CPP_UNIT_MIN_BATCH 1U                                                                                   // | || [PIN] MIN_B=1   ||
@@ -126,7 +134,8 @@ constexpr std::uint32_t kUnitRevPin = 5U;                                       
 #if (OMNI_CPP_UNIT_RETRY_CAP > OMNI_CPP_UNIT_RETRY_ABS_MAX)                                                          // | || [O.4.2] CLM_RTY ||
 #error "TU fallback RETRY_CAP breached absolute retry ceiling"                                                       // | || [O.4.2] ERR_RTY ||
 #endif                                                                                                               // | || [O.4.2] END_RTY ||
-// || | ---[ O.4.3: TU-Private Anonymous-Namespace Opaque State & W^X .rodata Survival Fallback ]---------------------- | || [O.4.3] ONTOLOGY||
+// || | ---[ O.4.3: TU-Private Anonymous-Namespace Opaque State & W^X .rodata Fallback ([STD]) ]----------------------- | || [O.4.3] ONTOLOGY||
+// || | - - [ Group O.4.3.a: 16B Standard-Layout UnitState & Read-Only Survival Fallback ] - - - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
 namespace {                                                                                                          // | || [O.4.3] ANON_OP ||
 /** @brief TU-private 16B standard-layout state descriptor kept hidden from public .hpp ABI. */                      // | || [O.4.3] DOC_CTX ||
 struct alignas(4) UnitState {                                                                                        // | || [O.4.3] CTX_STR ||
@@ -141,15 +150,18 @@ struct alignas(4) UnitState {                                                   
 };                                                                                                                 // ==| || [O.4.3] ROD_END ||
 } /* anonymous namespace */                                                                                          // | || [O.4.3] ANON_CL ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-// ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
+// ||   + - [ O.5: Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Loads its paired header first, isolates private helper settings in an anonymous scope, : || [O.5] HUMAN     ||
 // ||   :   and pins safe backup numbers in read-only memory so startup works even without external config files.       : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for C++17..C++23 translation units under  : || [O.5] ENGINE    ||
+// ||   : For Intermediate Developers: Uses a non-zero OMNI_PRELUDE_MASK_ALL check (growing cleanly past 0x3F/0xFF/     : || [O.5] INTERMED  ||
+// ||   :   0x3FFF), 4-level Subsection->Group rooms, and 16B standard-layout UnitState inside anonymous namespace.     : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Completes Static Hemisphere X for C++17..C++23 translation units under  : || [O.5] ENGINE    ||
 // ||   :   -fno-exceptions -fno-rtti with internal-linkage constexpr walls, .rodata fallbacks & closed /** */ hovers.  : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
-// ||   : @intake_posture class=cpp_unit | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true           : || [O.6] POSTURE   ||
+// ||   : @intake_posture class=cpp_opening.unit | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true   : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ extern_c=false | asm_safe=false | width_ceiling=143 | record_bytes=144 | no_leak=true        : || [O.6] POSTURE+  ||
-// ||   : Static Hemisphere X settled (class=cpp_<unit/probe>); yielding across OPENING --> BODY to Block 3 TU code.    : || [O.6] READY     ||
+// ||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=7 | groups=7                        : || [O.6] POSTURE++ ||
+// ||   : Static Hemisphere X settled (class=cpp_opening.unit); yielding cleanly across OPENING --> BODY to Block 3 TU. : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+

@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.auditors.frame
 // @layer         Track 7: Automated Toolchain - Native .frame Context Auditor
 // @archetype     operational | native_frame_validator
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
@@ -54,9 +54,10 @@
 
 use std::path::Path;
 
-use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
+use crate::auditors::metadata::{MetadataFileKind, audit_metadata_scoped};
 use crate::core::{
-    CheckReport, LEGACY_VAULT_COLS, T4Verdict, audit_common_hygiene_with_rules,
+    CheckReport, LEGACY_VAULT_COLS, ScopeMode, T4Verdict, audit_common_hygiene_scoped,
+    detect_audit_scope,
 };
 use crate::rules::RuleSet;
 
@@ -73,6 +74,22 @@ pub fn expected_frame_beam_cols(cols: usize) -> String {
     format!("+{}+", "=".repeat(inner))
 }
 
+/// Constructs an Option A split-pillar `.frame` outer beam (`+===...===+===+`).
+pub fn expected_frame_pillar_beam_cols(cols: usize) -> String {
+    let pillar_idx = crate::core::vault_pillar_idx_for_width(cols);
+    if pillar_idx < 4 || cols <= pillar_idx + 2 {
+        return expected_frame_beam_cols(cols);
+    }
+    let left_eq = pillar_idx - 1;
+    let right_eq = cols - pillar_idx - 2;
+    format!("+{}+{}+", "=".repeat(left_eq), "=".repeat(right_eq))
+}
+
+/// Returns `true` when `line` matches either unbroken or split-pillar outer beam at `cols`.
+fn is_valid_frame_outer_beam(line: &str, cols: usize) -> bool {
+    line == expected_frame_beam_cols(cols) || line == expected_frame_pillar_beam_cols(cols)
+}
+
 /// Constructs the canonical 80-column `.frame` outer beam divider string.
 pub fn expected_frame_beam() -> String {
     expected_frame_beam_cols(FRAME_BEAM_COLS)
@@ -87,20 +104,27 @@ pub fn expected_frame_beam() -> String {
 // Sub-Assembly 3.1: Core `.frame` Geometry & W^X Passivity Auditor
 // -----------------------------------------------------------------------------
 
-/// Audits a `.frame` buffer using parameters loaded into `rules`.
-pub fn audit_frame_content_with_rules(
+/// Audits a `.frame` buffer using parameters loaded into `rules` and explicit [`ScopeMode`].
+pub fn audit_frame_content_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
     report.items_checked += 1;
     let vault_cap = expected_frame_beam_cols(rules.vault_cols);
+    let vault_pillar_cap = expected_frame_pillar_beam_cols(rules.vault_cols);
     let legacy_cap = expected_frame_beam_cols(LEGACY_VAULT_COLS);
+    let legacy_pillar_cap = expected_frame_pillar_beam_cols(LEGACY_VAULT_COLS);
     let base_beam = rules.frame_beam_cols.max(8);
-    let detected_beam_cols = if raw.starts_with(vault_cap.as_bytes()) {
+    let detected_beam_cols = if raw.starts_with(vault_cap.as_bytes())
+        || raw.starts_with(vault_pillar_cap.as_bytes())
+    {
         rules.vault_cols
-    } else if raw.starts_with(legacy_cap.as_bytes()) {
+    } else if raw.starts_with(legacy_cap.as_bytes())
+        || raw.starts_with(legacy_pillar_cap.as_bytes())
+    {
         LEGACY_VAULT_COLS
     } else {
         base_beam
@@ -109,10 +133,14 @@ pub fn audit_frame_content_with_rules(
     if detected_beam_cols >= LEGACY_VAULT_COLS {
         frame_rules.max_line_cols = detected_beam_cols;
     }
-    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, &frame_rules, report)
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    let scope = detect_audit_scope(path, raw_str, scope_mode);
+    let Some(text) =
+        audit_common_hygiene_scoped(path, raw, true, &frame_rules, scope, report)
     else {
         return;
     };
+    let scope = detect_audit_scope(path, &text, scope_mode);
 
     let lines: Vec<&str> = text.lines().collect();
     if lines.len() < 7 {
@@ -132,22 +160,21 @@ pub fn audit_frame_content_with_rules(
         );
     }
 
-    let beam_cols = if lines[0] == vault_cap {
+    let beam_cols = if is_valid_frame_outer_beam(lines[0], rules.vault_cols) {
         rules.vault_cols
-    } else if lines[0] == legacy_cap {
+    } else if is_valid_frame_outer_beam(lines[0], LEGACY_VAULT_COLS) {
         LEGACY_VAULT_COLS
     } else {
         base_beam
     };
-    let cap_beam = expected_frame_beam_cols(beam_cols);
-    if lines[0] != cap_beam {
+    if !is_valid_frame_outer_beam(lines[0], beam_cols) {
         report.push_error(
             path,
             Some(1),
             format!("Frame missing {beam_cols}-col top timber beam (+===...===+)"),
         );
     }
-    if lines[lines.len() - 1] != cap_beam {
+    if !is_valid_frame_outer_beam(lines[lines.len() - 1], beam_cols) {
         report.push_error(
             path,
             Some(lines.len()),
@@ -208,9 +235,10 @@ pub fn audit_frame_content_with_rules(
 
         if in_track_sec
             && let Some(body) = line.strip_prefix('|')
-            && body.trim_start().starts_with("python_allowed")
+            && let Some(pos) = body.find("python_allowed")
         {
-            if body.contains(":= false") || body.contains(":=false") {
+            let tail = &body[pos..];
+            if tail.contains(":= false") || tail.contains(":=false") {
                 saw_python_false = true;
             } else {
                 report.push_error(
@@ -222,7 +250,13 @@ pub fn audit_frame_content_with_rules(
         }
     }
 
-    if sections == 0 {
+    if sections == 0
+        && (!scope.is_block_unit()
+            || scope.has_block(2)
+            || scope.has_block(3)
+            || scope.has_block(4)
+            || scope.has_block(5))
+    {
         report.push_error(
             path,
             None,
@@ -230,17 +264,19 @@ pub fn audit_frame_content_with_rules(
         );
     }
 
-    let meta_end = text.find("BLOCK 2:").unwrap_or(text.len());
-    let meta_slice = &text[..meta_end];
-    if !rules.wx_markers.iter().any(|m| meta_slice.contains(m.as_str())) {
-        report.push_error(
-            path,
-            None,
-            "Frame Block 1 missing W^X passivity marker (`wx_safe` or `pure_data`)",
-        );
+    if scope.has_block(1) {
+        let meta_end = text.find("BLOCK 2:").unwrap_or(text.len());
+        let meta_slice = &text[..meta_end];
+        if !rules.wx_markers.iter().any(|m| meta_slice.contains(m.as_str())) {
+            report.push_error(
+                path,
+                None,
+                "Frame Block 1 missing W^X passivity marker (`wx_safe` or `pure_data`)",
+            );
+        }
     }
 
-    if path.file_name().and_then(|s| s.to_str()) == Some("track.frame") {
+    if !scope.is_block_unit() && path.file_name().and_then(|s| s.to_str()) == Some("track.frame") {
         if !has_audit_sec {
             report.push_error(
                 path,
@@ -264,41 +300,69 @@ pub fn audit_frame_content_with_rules(
         }
     }
 
-    audit_metadata_with_rules(path, &text, MetadataFileKind::Frame, rules, report);
-    crate::auditors::opening::audit_opening_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Frame,
-        rules,
-        report,
-    );
-    crate::auditors::body::audit_body_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Frame,
-        rules,
-        report,
-    );
-    crate::auditors::audit::audit_audit_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Frame,
-        rules,
-        report,
-    );
-    crate::auditors::closing::audit_closing_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Frame,
-        rules,
-        report,
-    );
+    if scope.has_block(1) {
+        audit_metadata_scoped(path, &text, MetadataFileKind::Frame, rules, scope, report);
+    }
+    if scope.has_block(2) {
+        crate::auditors::opening::audit_opening_scoped(
+            path,
+            &text,
+            MetadataFileKind::Frame,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(3) {
+        crate::auditors::body::audit_body_scoped(
+            path,
+            &text,
+            MetadataFileKind::Frame,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(4) {
+        crate::auditors::audit::audit_audit_scoped(
+            path,
+            &text,
+            MetadataFileKind::Frame,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(5) {
+        crate::auditors::closing::audit_closing_scoped(
+            path,
+            &text,
+            MetadataFileKind::Frame,
+            rules,
+            scope,
+            report,
+        );
+    }
 
     report.push_trace(
         "frame",
         path,
-        format!("{} lines (beam={beam_cols}, {sections} sections)", lines.len()),
+        format!(
+            "{} lines (beam={beam_cols}, {sections} sections, mask=0x{:02X})",
+            lines.len(),
+            scope.present_mask()
+        ),
     );
+}
+
+/// Audits a `.frame` buffer using parameters loaded into `rules`.
+pub fn audit_frame_content_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_frame_content_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 /// Audits a `.frame` file using compiled Rev 5 default rules.
@@ -311,16 +375,21 @@ pub fn audit_frame_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
 // Sub-Assembly 3.2: Companion `.toml` 1:1 Pairing Verifier
 // -----------------------------------------------------------------------------
 
-/// Runs [`audit_frame_content_with_rules`] and checks companion `.toml` reference
-/// whenever a matching `<stem>.toml` file sits beside the `.frame` on disk.
-pub fn audit_frame_with_pair_with_rules(
+/// Runs [`audit_frame_content_scoped`] and checks companion `.toml` reference
+/// whenever a matching `<stem>.toml` file sits beside a whole `.frame` on disk.
+pub fn audit_frame_with_pair_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
-    audit_frame_content_with_rules(path, raw, rules, report);
+    audit_frame_content_scoped(path, raw, rules, scope_mode, report);
 
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    if detect_audit_scope(path, raw_str, scope_mode).is_block_unit() {
+        return;
+    }
     let sibling_toml = path.with_extension("toml");
     if sibling_toml.exists()
         && let Some(stem) = path.file_stem().and_then(|s| s.to_str())
@@ -335,6 +404,17 @@ pub fn audit_frame_with_pair_with_rules(
             );
         }
     }
+}
+
+/// Runs [`audit_frame_content_with_rules`] and checks companion `.toml` reference
+/// whenever a matching `<stem>.toml` file sits beside the `.frame` on disk.
+pub fn audit_frame_with_pair_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_frame_with_pair_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 /// Runs companion `.toml` pair verification for `.frame` files using Rev 5 defaults.
@@ -474,6 +554,76 @@ mod tests {
         let mut r2 = CheckReport::default();
         audit_frame_content(Path::new("nopost.frame"), no_post.as_bytes(), &mut r2);
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
+    }
+
+    #[test]
+    fn test_frame_sec3_option_a_templates_and_legacy_outdated() {
+        let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let tpl_dir = manifest_dir.join("../templates/frame");
+        let mut shaped = String::new();
+        for name in [
+            "metadata_block.frame",
+            "opening_block.frame",
+            "body_block.frame",
+            "audit_block.frame",
+            "closing_block.frame",
+        ] {
+            if !shaped.is_empty() && !shaped.ends_with('\n') {
+                shaped.push('\n');
+            }
+            let part = std::fs::read_to_string(tpl_dir.join(name)).expect("read frame tpl");
+            shaped.push_str(&part);
+        }
+        let old_seal = concat!(
+            "OMNI-SEAL-V2:<O|C>:<24-HEX-HMAC96>:<48-HEX-CAPSULE>",
+            "                                       ",
+        );
+        let new_seal = concat!(
+            "OMNI-SEAL-V2:O:0123456789abcdef01234567:",
+            "0123456789abcdef0123456789abcdef0123456789abcdef  ",
+        );
+        let filled = shaped
+            .replacen("\"<YYYY-MM-DD>\"", "\"2026-12-22\"  ", 1)
+            .replacen("\"<Book Chapter:Verse>\"", "\"Ezekiel 40:3\"        ", 1)
+            .replacen("\"<Book Chapter:Verse>\"", "\"Ephesians 2:21\"      ", 1)
+            .replacen(old_seal, new_seal, 1);
+        let mut r_tpl = CheckReport::default();
+        audit_frame_content(Path::new("track.frame"), filled.as_bytes(), &mut r_tpl);
+        let non_crypto_errs: Vec<_> = r_tpl
+            .issues
+            .iter()
+            .filter(|i| {
+                i.severity == crate::core::Severity::Error && !i.message.contains("HMAC-96")
+            })
+            .collect();
+        assert!(non_crypto_errs.is_empty(), "issues: {non_crypto_errs:?}");
+        assert_eq!(r_tpl.opening_standard, 1);
+        assert_eq!(r_tpl.body_standard, 1);
+        assert_eq!(r_tpl.audit_standard, 1);
+        assert_eq!(r_tpl.closing_standard, 1);
+
+        let t7_frame_path = manifest_dir.join("../../track.frame");
+        let t7_raw = std::fs::read(&t7_frame_path).expect("read Track 7 track.frame");
+        let mut r_t7 = CheckReport::default();
+        audit_frame_content(&t7_frame_path, &t7_raw, &mut r_t7);
+        assert_eq!(r_t7.error_count(), 0, "issues: {:?}", r_t7.issues);
+        assert_eq!(r_t7.metadata_standard, 1);
+        assert_eq!(r_t7.opening_standard, 1);
+        assert_eq!(r_t7.body_standard, 1);
+        assert_eq!(r_t7.audit_standard, 1);
+        assert_eq!(r_t7.closing_standard, 1);
+
+        let legacy_frame = sample_valid_frame().replacen(
+            "| BLOCK 1: METADATA | Synthetic Track Frame [wx_safe]\n",
+            "| BLOCK 1: METADATA | Synthetic Track Frame [wx_safe]\n\
+             | @project OmniCode\n\
+             | @date 2026-11-21\n",
+            1,
+        );
+        let mut r_leg = CheckReport::default();
+        audit_frame_content(Path::new("track.frame"), legacy_frame.as_bytes(), &mut r_leg);
+        assert_eq!(r_leg.error_count(), 0, "issues: {:?}", r_leg.issues);
+        assert_eq!(r_leg.metadata_outdated, 1);
     }
 
     // -------------------------------------------------------------------------

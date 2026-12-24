@@ -1,0 +1,102 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | [ slate ] Airlock & 4x4 DAR | [Z:+1] AUDIT|| [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Diamond+DAR | [A.5] Proof | [A.6] WHY || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Slate Airlock Bench (class=slate_audit.cargo_manifest | A.0 -> A.1..A.6) | Z=0 ATRIUM ]------+ || [MIN/REQ] A.0   ||
+# || | - [class]   slate_audit.<cargo_manifest|cargo_config|cmake> : Passive `<AIRLOCK>` & `<DIAMOND>` 4x4 QA tables.   | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass   : Empty `[ [dev-dependencies] ]` & `[ [package.metadata.audit] ]`.| || [A.0] STEP_1    ||
+# || | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail    : `<AIRLOCK>` `[ [package.metadata.audit.never_fail] ]` exits.    | || [A.0] STEP_2    ||
+# || | - [A.3]     [STD]     [ASSERT]   Live Relations: `<BATON>` `[ [package.metadata.audit.assertions] ]` 1:1 checks. | || [A.0] STEP_3    ||
+# || | - [A.4]     [STD]     [EMERGE]   1-Layer Up    : `<DIAMOND>` `[ [package.metadata.audit.{emerge,sig,dar}] ]`.    | || [A.0] STEP_4    ||
+# || | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet   : `<AIRLOCK>` `[ [package.metadata.audit.proof_sheet] ]` pinch.   | || [A.0] STEP_5    ||
+# || | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal  : Everyday + Intermediate + Senior/CPI-SI WHY + `@audit_contract`.| || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (<AIRLOCK> Zero-Dep & Bounds) | Z=0 ALWAYS_PASS ]------------+ || [MIN/REQ] A.1   ||
+# || | DOC: WHAT - Locks strictly empty `[ [dev-dependencies] ]` & mirrors `Cargo.toml` structural QA bounds 1:1.       | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on foreign dev crates or broken 143-col walls.| || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Audited by `slate.rs` (`dev_deps_empty=true`, `bounds_checked=true`) without mutating disk files.    | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Zero-Dep Test Airlock & Structural Bounds ]--------------------------------------------------------- | || [A.1.1] BOUNDS  ||
+# || | - - [ Group A.1.1.a: Empty Dev-Deps & Package Audit Rulers ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+[ [dev-dependencies] ]                                                                                                # | || [A.1.1] DEV_ZERO||
+[ [package.metadata.audit] ]                                                                                          # | || [A.1.1] AUD_TBL ||
+  [ require_5block := true :: ascii_only := true :: structural_banner_cols := 80 ]                                    # | || [A.1.1] RULERS  ||
+  [ max_line_cols := 100 :: max_external_deps := 0 :: rust_msrv := "1.93.1" ]                                         # | || [A.1.1] CRATE_QA||
+  [ rustdoc_deny_warnings := true :: non_destructive := true ]                                                        # | || [A.1.1] DOC_SAFE||
+  test_tiers          => [ "functional", "unit", "integrated", "system" ]                                             # | || [A.1.1] TIERS   ||
+  test_micro_sections => [ "always_pass", "never_fail", "invariants", "emergence" ]                                   # | || [A.1.1] MICRO   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (<AIRLOCK> Fault Injection) | Z=0 NEVER_FAIL ]--------------+ || [MIN/REQ] A.2   ||
+# || | DOC: WHAT - Declares expected `-1:ROLLBACK` and `NULL:HALT` stops on bare TOML syntax, deps, or `#!` scripts.    | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `slate.rs` fails closed when bare `[section]` headers, bare `=`, or external crates leak in.  | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Passive `[ [package.metadata.audit.never_fail] ]` documents negative exits non-destructively.        | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Airlock Fault Matrix ]------------------------------------------------------------------ | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+[ [package.metadata.audit.never_fail] ]                                                                               # | || [A.2.1] NF_TB   ||
+  <AIRLOCK> =: > [ fault_injection_pinch ] <                                                                          # | || [A.2.1] AIR_HDR ||
+  reject_bare_toml  := "returns -1:ROLLBACK if bare [package] or bare key = val leaks into .slate"                    # | || [A.2.1] BARE_TM ||
+  reject_deps_or_wx := "triggers NULL:HALT on any dep entry, #! shebang, or corrupt ALGO-02 V2 seal"                  # | || [A.2.1] DEP_HLT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [STD] [ASSERT] Section 3 - Live Assertions (<BATON> Live Companion Parity) | Z=0 ASSERTIONS ]-----------+ || [STD] A.3 LIVE  ||
+# || | DOC: WHAT - Asserts live 1:1 parity across `.slate`, its host sibling (`Cargo.toml`), `fmt`, and `seal`.         | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps passive chalkboard rosters tied to live build truth; any catch < `+1:CLEAR` flags drift early. | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `omnicheck slate -v`, `fmt --check` & `seal --verify` non-destructively.                        | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([ [package.metadata.audit.assertions] ]) ]--------------------------------- | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Live Commands & Sibling Parity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+[ [package.metadata.audit.assertions] ]                                                                               # | || [A.3.1] AS_TB   ||
+  verify_cmd           => "./target/release/omnicheck slate -v cargo.slate"                                           # | || [A.3.1] VFY_CMD ||
+  fmt_check_cmd        => "./target/release/omnicheck fmt --check cargo.slate"                                        # | || [A.3.1] FMT_CMD ||
+  seal_cmd             => "./target/release/omnicheck seal --verify cargo.slate"                                      # | || [A.3.1] SL_CMD  ||
+  relational_invariant := "cargo.slate (lib/tests/bins/lints/profiles) == Cargo.toml 1:1"                             # | || [A.3.1] REL_INV ||
+  below_clear_action   := "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                          # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [STD] [EMERGE] Section 4 - 1-Layer-Up Emergence (<DIAMOND> 4-Signal Quad & DAR) | Z=0 EMERGENCE ]-------+ || [STD] A.4 EMRG  ||
+# || | DOC: WHAT - Places this `.slate` on the ladder, maps 4-Signal `<DIAMOND>` poles & binds O(1) DAR pointers.       | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Forward-only ladder checks and Halting Gates prevent blind loops while DAR guides fast local repair. | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Combines `.emergence`, `.signals` (4 poles) & `.dar` sub-tables cleanly under `package.metadata`.    | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Halting Gate ]----------------------------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+[ [package.metadata.audit.emergence] ]                                                                                # | || [A.4.1] EM_TB   ||
+  rung_layer    := "Crate Root .slate -> omnicheck slate/fmt/seal & Track 7 gate 1 layer up"                          # | || [A.4.1] RUNG    ||
+  dag_direction := "forward_only_one_layer_up_no_backward_rung_recursion"                                             # | || [A.4.1] DAG     ||
+  halting_gate  := "NULL:TRIPWIRE on foreign dep, bare TOML leak, or broken V2 seal"                                  # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Pole <DIAMOND> T4 Signal Quad ]---------------------------------------------------------------- | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Four-Pole Quad Outcomes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+[ [package.metadata.audit.signals] ]                                                                                  # | || [A.4.2] SIG_TB  ||
+  <DIAMOND> =: < +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE >                                                      # | || [A.4.2] DIA_HDR ||
+  clear_pos1    := "+1:CLEAR -> cargo.slate == Cargo.toml 1:1, 0 deps, 4x4 proofs green & V2 sealed"                  # | || [A.4.2] SIG_P1  ||
+  catch_0       := "0:CATCH -> clean companion slate parked as VALID/UNSOUND (0:AWAIT)"                               # | || [A.4.2] SIG_0   ||
+  throw_neg1    := "-1:THROW -> target count drift, bare syntax, or width skew routed via DAR"                        # | || [A.4.2] SIG_N1  ||
+  tripwire_null := "NULL:TRIPWIRE -> dep breach, #! shebang, or corrupt V2 seal -> Operator"                          # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ]------------------------------------------------------------------ | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Slate Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
+[ [package.metadata.audit.dar] ]                                                                                      # | || [A.4.3] DAR_TB  ||
+  check_verify     := "sec=A.1 | target=[ [dev-dependencies] ] | res=R20 | restore=0 deps"                            # | || [A.4.3] DAR_VFY ||
+  check_validate   := "sec=A.2 | target=auditors/slate.rs | res=R10 | restore=brackets"                               # | || [A.4.3] DAR_VAL ||
+  check_assertions := "sec=A.3 | target=Cargo.toml | res=R15 | restore=align 1:1 twin"                                # | || [A.4.3] DAR_ASR ||
+  check_emergence  := "sec=A.4 | target=cargo.slate | res=R5 | restore=remint V2 | halt=NULL"                         # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (<AIRLOCK> Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]----------------------+ || [MIN/REQ] A.5   ||
+# || | DOC: WHAT - Summarizes A.1..A.4 verdicts into one machine-checked Proof Sheet gating entry into Block 5 Closing. | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Distinguishes Valid-but-Unsound `0:AWAIT` slates from Sound `+1:PROCEED` crate handoffs cleanly.     | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - `[ [package.metadata.audit.proof_sheet] ]` pairs 1:1 with Block 5 `[ [package.metadata.closing] ]`.  | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Pinch ([ [package.metadata.audit.proof_sheet] ]) ]------------------------ | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+[ [package.metadata.audit.proof_sheet] ]                                                                              # | || [A.5] PS_TB     ||
+  [ sec1_always_pass := "+1:CLEAR" :: sec2_never_fail := "+1:CLEAR" ]                                                 # | || [A.5] SEC1_2    ||
+  [ sec3_assertions := "+1:CLEAR" :: sec4_emergence := "+1:CLEAR" ]                                                   # | || [A.5] SEC3_4    ||
+  [ validity := "VALID" :: soundness := "SOUND" ]                                                                     # | || [A.5] VALID_S   ||
+  [ escalations := "NONE" :: t4_verdict := "+1:PROCEED" ]                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - -+ || [MIN/REQ] A.6   ||
+# ||   : For Everyday Builders: Runs the chalkboard switchboard through a zero-dependency airlock and four-part QA      : || [A.6] HUMAN     ||
+# ||   :   pinch before letting Block 5 lock build profiles and hand off batons downstream.                             : || [A.6] HUMAN+    ||
+# ||   : For Intermediate Developers: Pairs `<AIRLOCK>` fault pinches & `<DIAMOND>` 4-pole signals with DAR coordinates : || [A.6] INTERMED  ||
+# ||   :   so every Cargo/CMake twin drift points directly to its repair target in O(1).                                : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `slate_audit.cargo_manifest` verifying empty dev-deps,   : || [A.6] ENGINE    ||
+# ||   :   4x4 proofs, DAR map, Proof Sheet & 1:1 sibling parity ahead of Block 5 closing output.                       : || [A.6] ENGINE+   ||
+# ||   : @audit_contract class=slate_audit.cargo_manifest | archetype=cargo_slate_roster | verify=true | validate=true  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ dev_deps_empty=true | t4_tripwires=true | four_sections=true | live_assertions=true           : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ proof_sheet=true | dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=template_schema | subsections=7 | groups=7                         : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+

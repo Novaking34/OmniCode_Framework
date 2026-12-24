@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnitool.bin
 // @layer         Track 7: Automated Toolchain - Unified Chain Binary (`omnitool`)
 // @archetype     operational | thin_cli_binary
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Automated Toolchain (`omnitool`)
@@ -134,6 +134,7 @@ mod tests {
     #[test]
     fn test_omnitool_bin_sec3_invariants_identity() {
         assert_eq!(TOOLCHAIN_BINARY_NAME, "omnitool");
+        assert_eq!(BINARY_VERSION, "0.2.0");
         assert_eq!(OMNITOOL_BIN_ID, "omnicode.track7.validator.omnitool.bin");
     }
 

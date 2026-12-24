@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.toml
 // @layer         Track 7: Verification Floor - Tier 2 TOML Auditor Unit
 // @archetype     verification | unit_test_module
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 TOML Auditor (`auditors::toml`)
@@ -123,6 +123,33 @@ fn test_unit_toml_sec3_invariants_multiline_string_does_not_leak_deps() {
     audit_toml_content_with_rules(Path::new("x.toml"), bad_schema.as_bytes(), &rules, &mut sr);
     assert_eq!(sr.verdict(), T4Verdict::Rollback);
     assert!(sr.error_count() >= 3);
+
+    let rich_toml = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n[opening.pins]\n",
+        "lit = 'raw # literal [dependencies]'\n",
+        "multi = '''\n[dependencies]\nfoo = '1'\n'''\n",
+        "nested = [[1, 2], [3, 4]]\n",
+        "inline = { when = \"auto\", width = 80 }\n",
+        "hex = 0x00FF\nbin = 0b1010_0101\nslab = 1_048_576\n",
+        "# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n# BLOCK 5:\n[closing.seal]\n",
+    );
+    let mut rr = CheckReport::default();
+    audit_toml_content_with_rules(Path::new("rich.toml"), rich_toml.as_bytes(), &rules, &mut rr);
+    assert_eq!(rr.verdict(), T4Verdict::Proceed, "{:?}", rr.issues);
+
+    let bad_inline = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n[term]\n",
+        "progress = { when = \"auto\", width = 80\n",
+        "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut br = CheckReport::default();
+    audit_toml_content_with_rules(
+        Path::new(".cargo/config.toml"),
+        bad_inline.as_bytes(),
+        &rules,
+        &mut br,
+    );
+    assert_eq!(br.verdict(), T4Verdict::Rollback);
 }
 
 #[test]

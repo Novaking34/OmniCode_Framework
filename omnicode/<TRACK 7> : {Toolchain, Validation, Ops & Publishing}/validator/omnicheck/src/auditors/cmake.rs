@@ -58,12 +58,14 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
-use crate::auditors::audit::audit_audit_with_rules;
-use crate::auditors::body::audit_body_with_rules;
-use crate::auditors::closing::audit_closing_with_rules;
-use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
-use crate::auditors::opening::{audit_opening_with_rules, is_cmake_module_path};
-use crate::core::{CheckReport, audit_common_hygiene_with_rules, strip_unquoted_hash};
+use crate::auditors::audit::audit_audit_scoped;
+use crate::auditors::body::audit_body_scoped;
+use crate::auditors::closing::audit_closing_scoped;
+use crate::auditors::metadata::{MetadataFileKind, audit_metadata_scoped};
+use crate::auditors::opening::{audit_opening_scoped, is_cmake_module_path};
+use crate::core::{
+    CheckReport, ScopeMode, audit_common_hygiene_scoped, detect_audit_scope, strip_unquoted_hash,
+};
 use crate::rules::RuleSet;
 
 // =============================================================================
@@ -468,11 +470,152 @@ pub fn audit_cmake_registry_parity(
             );
         }
     }
+
+    let reg_frame = shared_cmake_dir.join("registry.frame");
+    if reg_frame.is_file()
+        && let Ok(ftext) = fs::read_to_string(&reg_frame)
+    {
+        let mut frame_ok = true;
+        for f in &floors {
+            if !f.name.is_empty() && !ftext.contains(&f.name) {
+                frame_ok = false;
+                report.push_error(
+                    &reg_frame,
+                    None,
+                    format!(
+                        "CMake registry.frame missing floor '{}' declared in registry.toml",
+                        f.name
+                    ),
+                );
+            }
+        }
+        for m in &modules {
+            if !m.path.is_empty() && !ftext.contains(&m.path) {
+                frame_ok = false;
+                report.push_error(
+                    &reg_frame,
+                    None,
+                    format!(
+                        "CMake registry.frame missing module '{}' declared in registry.toml",
+                        m.path
+                    ),
+                );
+            }
+        }
+        if frame_ok {
+            report.push_trace(
+                "cmake-frame-pair",
+                &reg_frame,
+                format!(
+                    "registry.frame == registry.toml ({} floors, {} modules)",
+                    floors.len(),
+                    modules.len()
+                ),
+            );
+        }
+    }
 }
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.4: Primary CMake Build & Module Audit Dispatch
 // -----------------------------------------------------------------------------
+
+/// Audits `CMakeLists.txt` and `*.cmake` modules with explicit [`ScopeMode`].
+pub fn audit_cmake_content_scoped(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    scope_mode: ScopeMode,
+    report: &mut CheckReport,
+) {
+    report.items_checked += 1;
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    let scope = detect_audit_scope(path, raw_str, scope_mode);
+    let Some(text) = audit_common_hygiene_scoped(path, raw, true, rules, scope, report) else {
+        return;
+    };
+    let scope = detect_audit_scope(path, &text, scope_mode);
+
+    if rules.forbid_shebang && text.starts_with("#!") {
+        report.push_error(
+            path,
+            Some(1),
+            "CMakeLists.txt must remain W^X passive (`#!` shebang forbidden)",
+        );
+    }
+    if scope.has_block(2) {
+        if is_cmake_module_path(path) {
+            let mut has_include_guard = false;
+            let mut active_project_line = None;
+            for (idx, line) in text.lines().enumerate() {
+                let active = strip_unquoted_hash(line).trim();
+                if active.is_empty() {
+                    continue;
+                }
+                let low = active.to_ascii_lowercase();
+                if low.starts_with("include_guard(") {
+                    has_include_guard = true;
+                }
+                if low.starts_with("project(") && active_project_line.is_none() {
+                    active_project_line = Some(idx + 1);
+                }
+            }
+            if !has_include_guard {
+                report.push_error(
+                    path,
+                    None,
+                    "CMake module (*.cmake) missing `include_guard(GLOBAL)`",
+                );
+            }
+            if let Some(ln) = active_project_line {
+                report.push_error(
+                    path,
+                    Some(ln),
+                    "CMake module (*.cmake) must not declare `project(...)`; \
+                     keep it in root CMakeLists.txt",
+                );
+            }
+        } else if !text.contains("cmake_minimum_required") || !text.contains("project(") {
+            report.push_error(
+                path,
+                None,
+                "CMakeLists.txt missing `cmake_minimum_required(...)` or `project(...)`",
+            );
+        }
+    }
+
+    audit_cmake_parentheses(path, &text, report);
+    if scope.has_block(5) {
+        audit_cmake_t4_decisions(path, &text, report);
+    }
+
+    if scope.has_block(1) {
+        audit_metadata_scoped(path, &text, MetadataFileKind::Cmake, rules, scope, report);
+    }
+    if scope.has_block(2) {
+        audit_opening_scoped(path, &text, MetadataFileKind::Cmake, rules, scope, report);
+    }
+    if scope.has_block(3) {
+        audit_body_scoped(path, &text, MetadataFileKind::Cmake, rules, scope, report);
+    }
+    if scope.has_block(4) {
+        audit_audit_scoped(path, &text, MetadataFileKind::Cmake, rules, scope, report);
+    }
+    if scope.has_block(5) {
+        audit_closing_scoped(path, &text, MetadataFileKind::Cmake, rules, scope, report);
+    }
+
+    report.push_trace(
+        "cmake",
+        path,
+        format!(
+            "{} lines; 5-Block + Sovereign meta, open, body, audit, closing & CMake T4/parens \
+             (mask=0x{:02X})",
+            text.lines().count(),
+            scope.present_mask()
+        ),
+    );
+}
 
 /// Audits `CMakeLists.txt` and `*.cmake` modules for 5-Block hygiene, Class A/B
 /// `project()` vs `include_guard(GLOBAL)` discipline, balanced parentheses,
@@ -483,74 +626,7 @@ pub fn audit_cmake_content_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) {
-    report.items_checked += 1;
-    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
-        return;
-    };
-
-    if rules.forbid_shebang && text.starts_with("#!") {
-        report.push_error(
-            path,
-            Some(1),
-            "CMakeLists.txt must remain W^X passive (`#!` shebang forbidden)",
-        );
-    }
-    if is_cmake_module_path(path) {
-        let mut has_include_guard = false;
-        let mut active_project_line = None;
-        for (idx, line) in text.lines().enumerate() {
-            let active = strip_unquoted_hash(line).trim();
-            if active.is_empty() {
-                continue;
-            }
-            let low = active.to_ascii_lowercase();
-            if low.starts_with("include_guard(") {
-                has_include_guard = true;
-            }
-            if low.starts_with("project(") && active_project_line.is_none() {
-                active_project_line = Some(idx + 1);
-            }
-        }
-        if !has_include_guard {
-            report.push_error(
-                path,
-                None,
-                "CMake module (*.cmake) missing `include_guard(GLOBAL)`",
-            );
-        }
-        if let Some(ln) = active_project_line {
-            report.push_error(
-                path,
-                Some(ln),
-                "CMake module (*.cmake) must not declare `project(...)`; \
-                 keep it in root CMakeLists.txt",
-            );
-        }
-    } else if !text.contains("cmake_minimum_required") || !text.contains("project(") {
-        report.push_error(
-            path,
-            None,
-            "CMakeLists.txt missing `cmake_minimum_required(...)` or `project(...)`",
-        );
-    }
-
-    audit_cmake_parentheses(path, &text, report);
-    audit_cmake_t4_decisions(path, &text, report);
-
-    audit_metadata_with_rules(path, &text, MetadataFileKind::Cmake, rules, report);
-    audit_opening_with_rules(path, &text, MetadataFileKind::Cmake, rules, report);
-    audit_body_with_rules(path, &text, MetadataFileKind::Cmake, rules, report);
-    audit_audit_with_rules(path, &text, MetadataFileKind::Cmake, rules, report);
-    audit_closing_with_rules(path, &text, MetadataFileKind::Cmake, rules, report);
-
-    report.push_trace(
-        "cmake",
-        path,
-        format!(
-            "{} lines; 5-Block + Sovereign meta, open, body, audit, closing & CMake T4/parens",
-            text.lines().count()
-        ),
-    );
+    audit_cmake_content_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 // =============================================================================

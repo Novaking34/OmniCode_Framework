@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.body
 // @layer         Track 7: Automated Toolchain - Tier-2 Isolated Unit Suite
 // @archetype     verification | unit_mirror_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Body Auditor (`omnicheck::auditors::body`)
@@ -152,6 +152,43 @@ fn test_unit_body_sec2_never_fail_rejects_cycles_leaks_and_false_lints() {
     );
     assert_eq!(a3.tier, BodyTier::Misaligned);
     assert!(r3.error_count() >= 1);
+
+    let alias_in_manifest = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n",
+        "# @body_contract class=cargo_body.manifest | archetype=operational | no_leak=true\n",
+        "[alias]\nlint = \"clippy\"\n",
+        "# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r4 = CheckReport::default();
+    let a4 = audit_body_with_rules(
+        Path::new("Cargo.toml"),
+        alias_in_manifest,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r4,
+    );
+    assert_eq!(a4.tier, BodyTier::Misaligned);
+
+    let slate_aliases = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n",
+        "# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @body_contract class=slate_body.cargo_config | archetype=data_contract\n",
+        "# @body_contract+ portable_aliases=2 | audience=tri | schema_tier=standard\n",
+        "[ [alias] ]\n  . lint => \"clippy\"\n  . docs => \"doc\"\n",
+        "# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r5 = CheckReport::default();
+    let a5 = audit_body_with_rules(
+        Path::new(".cargo/config.slate"),
+        slate_aliases,
+        MetadataFileKind::Slate,
+        &rules,
+        &mut r5,
+    );
+    assert_eq!(a5.profile.observed_aliases, 2);
+    assert!(a5.profile.contradictions.is_empty(), "{:?}", a5.profile.contradictions);
+    assert_eq!(r5.error_count(), 0);
 }
 
 // -----------------------------------------------------------------------------

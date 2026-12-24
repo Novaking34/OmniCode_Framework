@@ -1,0 +1,85 @@
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <FRAME> Shaped Track Intake        | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 House/Track | O.2 Firewall | O.3 Silicon+Valve | O.4 Exts | O.5 Tri-Aud | O.6 Gate || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: Opening Index & Frame Subclass Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------------+ || [MIN/REQ] O.0   ||
+|| | - [class]  frame_opening.<track|module|house> (raw comment-free Option A timber hull; 1:1 with track.toml).        | || [O.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Semantic Group (- - [ Group O.x.y.a ]). | || [O.0] HIERARCHY ||
+|| | - [O.1]    [MIN/REQ] <HOUSE> Roof & Identity : `+==[ track ]==+` `<RECTANGLE>` `::` cells & `&!` Python exclusion. | || [O.0] ITEM_1    ||
+|| | - [O.2]    [STD]     <AIRLOCK> W^X Firewall  : Zero third-party deps, zero `#!` scripts, zero default egress.      | || [O.0] ITEM_2    ||
+|| | - [O.3]    [MIN/REQ] <VALVE> Bounds & Tiers  : `+==[ architecture ]==+` + `+==[ elasticity ]==+` discrete detents. | || [O.0] ITEM_3    ||
+|| | - [O.4]    [OPT/EXT] <RECTANGLE> Extensions  : `+==[ filesystem ]==+` passive `.tablet`/`.frame`/`.slate` family.  | || [O.0] ITEM_4    ||
+|| | - [O.5..6] [STD]     Tri-Aud & Intake Gate   : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.  | || [O.0] ITEM_5    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: [MIN/REQ] <HOUSE> Track Roof, Identity & Toolchains | Z=0 TIMBER SURFACE ]--------------------------------+ || [MIN/REQ] O.1   ||
+|| | DOC: WHAT - Roofs Track identity, coordinate, docs, languages & toolchains in shaped `<RECTANGLE>` `::` cells.     | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding ensures identity & `&!` exclusions power on before Block 3 layers load.    | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - `parse_track_policy_frame` splits `::` / `&!` clauses 1:1 with `track.toml` `[track]`/`[toolchains]`.  | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Track Identity Roof & Toolchain Matrix (+==[ track ]==+, +==[ toolchains ]==+) ]---------------------- | || [O.1.1] ROOF    ||
+|| | - - [ Group O.1.1.a: Track Identity & Language Exclusions ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
++==[ track ]==============================================================================================================+===================+
+|   <HOUSE> =: [ track_roof ]                                                                                           | || [O.1] SHAPE_HS  ||
+|   [ id := "track_0" :: number := 0 :: name := "Sample Track Frame" ]                                                  | || [O.1] ID_CELL   ||
+|   [ version := "0.2.0-dev" :: coordinate := "20% of Cycle 0 toward 1.0.0" ]                                           | || [O.1] VER_CELL  ||
+|   [ interface_rev := "Rev 5" :: status := "template_schema_active" ]                                                  | || [O.1] REV_CELL  ||
+|   [ primary_doc := "TRACK.adoc" :: cargo_manifest := "Cargo.toml" ]                                                   | || [O.1] DOC_CELL  ||
+|   [ languages := [ "rust", "c", "nasm", "omnicode" ] ] &! < python_allowed := false >                                 | || [O.1] NO_PYTHON ||
+|| | - - [ Group O.1.1.b: Compilers, Standards & Assembler Pins ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
++==[ toolchains ]=========================================================================================================+===================+
+|   [ rust_edition := "2024" :: rust_msrv := "1.93.1" :: rust_verified := "1.100.0" ]                                   | || [O.1] RUST_TC   ||
+|   [ c_standards := [ "c99", "c11", "c17", "c23" ] ]                                                                   | || [O.1] C_STDS    ||
+|   [ cpp_compat_standards := [ "c++20", "c++23" ] :: header_dirs := [ "include" ] ]                                    | || [O.1] CXX_HDR   ||
+|   [ assembler := "nasm" :: doc_compiler := "asciidoctor" ]                                                            | || [O.1] ASM_DOC   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: [STD] <AIRLOCK> W^X Passivity & Zero-Dependency Firewall | Z=0 FIREWALL ]---------------------------------+ || [STD] O.2 WALL  ||
+|| | DOC: WHAT - Locks clean-room Rust core/std, freestanding C99..C23 headers & zero external crates at intake t=0.    | || [O.2] DOC_WHAT  ||
+|| | DOC: WHY  - Supply-chain and execution hazards must stop at the airlock rather than hiding deep in Block 3.        | || [O.2] DOC_WHY   ||
+|| | DOC: HOW  - Enforced via `&! < python_allowed := false >`, `auditors/frame.rs`, and `@intake_posture` pins.        | || [O.2] DOC_HOW   ||
+|| | ---[ O.2.1: Zero-Dependency & Passive W^X Airlock ]--------------------------------------------------------------- | || [O.2.1] AIRLOCK ||
+|| | - - [ Group O.2.1.a: Builtin vs External Dependency Walls ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+|| | - <AIRLOCK> Tier 1 Builtins: Rust core/std | Freestanding C99..23 headers ( zero external deps; <PASSIVE> wall ).  | || [O.2] TIER_1    ||
+|| | - <AIRLOCK> Tier 2 External: NONE ( zero-crate wall; python_allowed=false; zero `#!` shebangs ).                   | || [O.2] TIER_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: [MIN/REQ] <VALVE> Physical Bounds & Vertical Elasticity Detents | Z=0 BOUNDS ]----------------------------+ || [MIN/REQ] O.3   ||
+|| | DOC: WHAT - Locks Option A vault geometry (`143+1=144 B`) and `min |! ideal |! max` discrete capacity detents.     | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Placing silicon bounds and discrete valves in Block 2 keeps Block 3 topology free of magic constants.  | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - `<RECTANGLE>` `::` cells hold hard rulers; `<VALVE>` `{ tier_dial } =: [ ... ]` shows active detents.  | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Silicon Architecture & Elastic Tier Detents ]--------------------------------------------------------- | || [O.3.1] BOUNDS  ||
+|| | - - [ Group O.3.1.a: Vault Geometry & Silicon Targets ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
++==[ architecture ]=======================================================================================================+===================+
+|   [ vault_cols := 143 :: vault_record_bytes := 144 :: content_cols := 121 ]                                           | || [O.3] VAULT_PIN ||
+|   [ cacheline_bytes := 64 :: sector_size_bytes := 512 :: page_size_bytes := 4096 ]                                    | || [O.3] SILICON   ||
+|   [ targets := [ "x86_64", "aarch64", "riscv64" ] ]                                                                   | || [O.3] TARGETS   ||
+|| | - - [ Group O.3.1.b: Elasticity Valve & Safe Probe Floors ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
++==[ elasticity ]=========================================================================================================+===================+
+|   { tier_dial } =: [ "min" ] |! [ "ideal" ] |! [ "max" ]                                                              | || [O.3] VALVE_DL  ||
+|   [ tiers := [ "min", "ideal", "max" ] :: ram_headless_floor_mib := 64 ]                                              | || [O.3] TIERS_PIN ||
+|   [ ram_desktop_floor_mib := 3072 :: zero_brick_read_only_probes := true ]                                            | || [O.3] SAFE_PRB  ||
+|   [ allow_global_egress_default := false ]                                                                            | || [O.3] NO_EGRESS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: [OPT/EXT] <RECTANGLE> Canonical Extension Family | Z=0 W^X MAP ]------------------------------------------+ || [OPT/EXT] O.4   ||
+|| | DOC: WHAT - Declares passive data (`.tablet`, `.frame`, `.slate`), transpile (`.toml`) & active code extensions.   | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Separates inert stone/timber/slate extensions cleanly from active `.omni`/`.tape` code at intake.      | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Paired 1:1 with `track.toml` `[filesystem]` via `parse_track_policy_frame` (`data_dirs`).              | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Passive vs Active Filesystem Extensions (+==[ filesystem ]==+) ]-------------------------------------- | || [O.4.1] EXTS    ||
+|| | - - [ Group O.4.1.a: Passive Data, Transpile & Code Extensions ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
++==[ filesystem ]=========================================================================================================+===================+
+|   [ data_dirs := [ "data", "config" ] :: data_ext := ".tablet" :: frame_ext := ".frame" ]                             | || [O.4] EXT_ROW1  ||
+|   [ slate_ext := ".slate" :: transpile_text_target := ".toml" :: binary_rom_ext := ".trit" ]                          | || [O.4] EXT_ROW2  ||
+|   [ code_ext := [ ".omni", ".tape" ] ]                                                                                | || [O.4] EXT_ROW3  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Shape == Law == Code) | Z=-1 RECESSED SANCTUARY ] - - - - + || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Turns Track setup into a clear architectural house frame -- roof identity at the top,     : || [O.5] HUMAN     ||
+||   :   safety airlock below it, and three discrete size detents (`min`/`ideal`/`max`) before any rooms are drawn.     : || [O.5] HUMAN+    ||
+||   : For Intermediate Developers: Shows how `<HOUSE>`, `<RECTANGLE>` `::` strips, `&!` exclusions & `<VALVE>` dials   : || [O.5] INTERMED  ||
+||   :   stay 100% plain-ASCII while collapsing verbose vertical lists into scannable spatial rows.                     : || [O.5] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Confines TrackPolicy intake inside Static Hemisphere X (`O.0..O.4`) with   : || [O.5] ENGINE    ||
+||   :   dotted `frame_opening.<subcls>` and 1:1 `parse_track_policy_frame` parity against `track.toml`.                : || [O.5] ENGINE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=frame_opening.track | wx_safe=true | zero_deps=true | zero_heap=true | python=false        : || [O.6] PROMISE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] PROMISE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=4 | groups=6                           : || [O.6] PROMISE++ ||
+||   : Equilibrium Confirmed: O.0..O.6 timber roof, W^X airlock & silicon valves locked cleanly before Block 3 entry.   : || [O.6] READY     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+

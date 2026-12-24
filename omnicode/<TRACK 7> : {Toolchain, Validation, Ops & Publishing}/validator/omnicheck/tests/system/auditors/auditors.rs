@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.system.auditors
 // @layer         Track 7: Verification Floor - Tier 4 Live Track E2E Suite
 // @archetype     verification | system_domain_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Live Workspace Auditor Sweep
@@ -105,6 +105,28 @@ fn test_sys_auditors_sec3_invariants_self_track_passes_fast() {
     assert!(o7.contains("VERDICT: +1:PROCEED"));
     assert!(o7.contains("[audit-summary]"));
     assert!(o7.contains("[closing-summary]"));
+
+    let tmpl_dir = common::track7_dir()
+        .join("validator/templates/toml")
+        .display()
+        .to_string();
+    let (cf, of, _) = common::run_bin("omnicheck", &["fmt", "-v", "--check", &tmpl_dir]);
+    assert_eq!(cf, 0, "TOML templates fmt check failed:\n{of}");
+    assert!(
+        of.contains("can audit 13 file(s)"),
+        "expected directory bundle report:\n{of}"
+    );
+    assert!(of.contains("checked=13"), "expected 13 TOML templates:\n{of}");
+
+    let (cc, oc, _) = common::run_bin("omnicheck", &["toml", "-v", ".cargo"]);
+    assert_eq!(cc, 0, ".cargo toml bundle check failed:\n{oc}");
+    assert!(oc.contains("can audit 1 file(s): config.toml"), "{oc}");
+    let (cs, os, _) = common::run_bin("omnicheck", &["slate", "-v", ".cargo"]);
+    assert_eq!(cs, 0, ".cargo slate bundle check failed:\n{os}");
+    assert!(os.contains("can audit 1 file(s): config.slate"), "{os}");
+    let (cd, od, _) = common::run_bin("omnicheck", &["--no-tools", "doc", "-v", ".cargo"]);
+    assert_eq!(cd, 0, ".cargo doc bundle check failed:\n{od}");
+    assert!(od.contains("can audit 1 file(s): README.adoc"), "{od}");
 }
 
 #[test]

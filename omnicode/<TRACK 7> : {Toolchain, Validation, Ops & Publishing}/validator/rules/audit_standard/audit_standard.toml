@@ -12,37 +12,39 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 # ||                                                                                                                      || [M.1] OPEN      ||
 # || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ]--------------------------------------------------- | || [M.1.1] ID_LIFE ||
+# || | - - [ Group M.1.1.a: Header Lineage & Identity Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          validator/rules/audit_standard/audit_standard.toml                                                | || [M.1] FILE      ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.track7.validator.rules.audit_standard                                                    | || [M.2] ID        ||
 # || | @group         track7.validator.rules                                                                            | || [M.2] GROUP     ||
 # || | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                    | || [M.2] LAYER     ||
 # || | @archetype     data_contract | audit_standard | wx_safe                                                          | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_rule_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.b   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-22                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-24                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.4] OPEN      ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
-# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
-# || | @role          Define Quad-State Audit, 4x4 Proofs, DAR Map, Proof Sheet, 7 Classes & 25 Contract Keys           | || [M.4] ROLE      ||
+# || | ---[ M.4.1: Architectural Role, Chassis Envelope & Audit Seams ]------------------------------------------------ | || [M.4.1] ROLE_SM ||
+# || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
+# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`, 18 active auditors, 69 Option A templates)   | || [M.4] SYSTEM    ||
+# || | @role          Define Quad-State Audit, 4x4 Proofs, DAR Map, Proof Sheet, Makefile Classes & 32 Contract Keys    | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD | 1:1 Twin of audit_standard.tablet)               | || [M.4] MATURITY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       plain-ascii | W^X pure data | zero-deps TOML contract                                             | || [M.5] PROFILE   ||
-# || | @scale         O(1) Block 4 4x4 Proof Bench, DAR map & Proof Sheet governing A.0..A.6 & non-destructive wall     | || [M.5] SCALE     ||
+# || | @scale         O(1) Block 4 4x4 Proof Bench, DAR map & Proof Sheet governing A.0..A.6 & 32 contract keys         | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        toml_data_contract                                                                                | || [EXT] FORMAT    ||
 # || | @schema_kind   schema_tablet_pair                                                                                | || [EXT] SCHEMA    ||
 # || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
 # || | @tags          domain:rules block:4 audit_standard wx_safe:true                                                  | || [EXT] CUSTOM    ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.b   ||
 # || | @seams         pairs: audit_standard.tablet | out: omnicheck::rules, audit | audited_by: track_7                 | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; max_line_cols=100; banner=80).     | || [M.6] INVAR 1   ||
 # || |                2. Enforces non-destructive V&V (no rm -rf/REMOVE), checks Block 4 leak firewall & contract truth.| || [M.6] INVAR 2   ||
@@ -54,18 +56,21 @@
 # ||   :   "For all who do such things, [even] all who do unrighteously, are an abomination to Yahweh your God."        : || [Z:-1] LIGHT    ||
 # ||   :   Coordinates: [C92.116] (Amos 7:8) | [C22.217] (Deuteronomy 25:16) dual-witness audit coordinates             : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Unbending plumb lines verify non-destructive audit gates fairly                                 : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:fec84be97d8137a3e4ac7f26:3253bda9a7d3f14f98eb24e911c631dc5498199d18ebf506       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:de69752db3d3169253eecd3d:6e21d9729c70353cfdbdc064d889e484c9d59dcb94b4d3a8       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Guarantees self-checks inspect safely without wiping files or faking pass marks.      : || [M.8] HUMAN     ||
-# ||   :   For Systems Programmers & Architects: Specifies Block 4's 4-tier T4 ladder, 4x4 proofs, 7 room classes,      : || [M.8] ENGINE    ||
-# ||   :     2 TOML classes, 4 signals, `AUDIT | CLOSING | T4`, & 25 `@audit_contract` keys for `auditors/audit.rs`.    : || [M.8] ENGINE+   ||
+# ||   :   For Intermediate Developers: Registers Makefile audit classes (`makefile_audit.{hub,forwarder}`), 4-level    : || [M.8] INTERMED  ||
+# ||   :     Subsection->Group hierarchy checks & BlockUnit template audit scoring cleanly across 18 active auditors.   : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Specifies Block 4's 4-tier T4 ladder, 4x4 proofs, 7 room classes,      : || [M.8] ENGINE    ||
+# ||   :     2 TOML classes, 4 signals, `AUDIT | CLOSING | T4`, & 32 `@audit_contract` keys for `auditors/audit.rs`.    : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
 # ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                             : || [M.9] CONTR_2   ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -86,11 +91,13 @@
 # || | DOC: WHAT - Declares `audit_standard` identity, Rev 5 lock, `wx_safe` passivity & 1:1 `audit_standard.tablet`.   | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before any QA tier table runs.  | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and loaded by `omnicheck::rules` at startup.   | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Rule Schema Identity & Twin Pairing ([schema]) ]---------------------------------------------------- | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Identity & Coordinate Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 [schema]                                                                                                              # | || [O.1] SCHEMA_TB ||
 id = "omnicode.track7.validator.rules.audit_standard"                                                                 # | || [O.1] ID        ||
 name = "audit_standard"                                                                                               # | || [O.1] NAME      ||
-version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
 passivity = "wx_safe"                                                                                                 # | || [O.1] WX_SAFE   ||
 tablet_pair = "audit_standard.tablet"                                                                                 # | || [O.1] PAIR      ||
@@ -105,6 +112,8 @@ tablet_pair = "audit_standard.tablet"                                           
 # || | DOC: WHAT - Defines exact tier verdict tokens (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).         | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero magic status strings leak past Block 2: `omnicheck` maps every Block 4 audit via O.3 tokens.    | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - `[audit_tiers]` pairs 1:1 with `audit_standard.tablet` and compiled `RuleSet::builtin_rev5()`.       | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Quad-State Audit Conformance Tiers ([audit_tiers]) ]------------------------------------------------ | || [O.3.1] TIERS   ||
+# || | - - [ Group O.3.1.a: Balanced-Ternary Tier Verdict Tokens ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 [audit_tiers]                                                                                                         # | || [O.3] TIERS_TB  ||
 audit_tier_standard = "+1:STANDARD"                                                                                   # | || [O.3] STANDARD  ||
 audit_tier_minimal = "0:MINIMAL"                                                                                      # | || [O.3] MINIMAL   ||
@@ -115,6 +124,8 @@ audit_tier_failed = "NULL:ERROR"                                                
 # || | DOC: WHAT - Declares predicate toggles gating `0:MINIMAL` vs `-1:OUTDATED` vs `NULL:ERROR` Block 4 admission.    | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: threshold toggles evolve here without breaking `auditors/audit.rs`.     | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit_pass_minimum]` switches feed `AuditAuditor` checks directly before Block 3 full keys load.   | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Minimum Audit Threshold Gates ([audit_pass_minimum]) ]---------------------------------------------- | || [O.4.1] PASSMIN ||
+# || | - - [ Group O.4.1.a: Baseline QA-Map & Frame Switches ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [audit_pass_minimum]                                                                                                  # | || [O.4] MIN_TB    ||
 audit_require_block4 = true                                                                                           # | || [O.4] BLK4      ||
 audit_require_frame_140 = true                                                                                        # | || [O.4] FRM_REQ   ||
@@ -122,30 +133,34 @@ audit_require_qa_map = true                                                     
 audit_require_non_empty = true                                                                                        # | || [O.4] NON_EMPTY ||
 audit_allow_minimal_skeleton = true                                                                                   # | || [O.4] MIN_ALLOW ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] MODEL     ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] MODEL     ||
 # ||   : For Everyday Builders: Requires a QA index (`A.0`) and safe audit checks before passing Block 4 cleanly.       : || [O.5] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Preserves `audit_require_frame_140` key compatibility while checking     : || [O.5] ENGINE    ||
+# ||   : For Intermediate Developers: Supports 32 `@audit_contract` keys (including `subsections`, `groups` & Makefile  : || [O.5] INTERMED  ||
+# ||   :   `live_target`) while separating honest `-1:OUTDATED` legacy frames from `NULL:ERROR` audit defects.          : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Preserves `audit_require_frame_140` key compatibility while checking     : || [O.5] ENGINE    ||
 # ||   :   Option A 143+1 hulls against minimal/outdated legacy & co-located `DOC:` Data/Code/Docs projection parity.   : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] GATE      ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | width_ceiling=143          : || [O.6] POSTURE   ||
-# ||   : @intake_posture+ record_bytes=144 | no_leak=true                                                               : || [O.6] POSTURE+  ||
+# ||   : @intake_posture class=toml_opening.rule | wx_safe=true | zero_deps=true | python=false | width_ceiling=143     : || [O.6] POSTURE   ||
+# ||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                         : || [O.6] POSTURE+  ||
+# ||   : @intake_posture+ subsections=3 | groups=3                                                                      : || [O.6] POSTURE++ ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 4x4 Audit Bench, Signals & 25 Contract Keys                 || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Org Chart | [B.1] Full Audit Standard (Flags, Classes, Signals & 25 Keys) | [B.2] WHY           || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 4x4 Audit Bench, Signals & 27 Contract Keys                 || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org Chart | [B.1] Full Audit Standard (Flags, Classes, Signals & 27 Keys) | [B.2] WHY           || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.2 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] ORG_CHART ||
-# || | - [B.1] [Square]   Full Standard (`[audit_full_standard]`): QA flags, 7 classes, 2 TOMLs, 4 signals & 25 keys.   | || [B.0] ROOM_1    ||
+# || | - [B.1] [Square]   Full Standard (`[audit_full_standard]`): QA flags, 7 classes, 2 TOMLs, 4 signals & 27 keys.   | || [B.0] ROOM_1    ||
 # || | - [B.2] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `no_leak=true`).           | || [B.0] ROOM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# || +---[ B.1: [Square] Full A.0..A.6 QA Bench Gates, Classes, Signals & 25 Contract Keys | Z=0 COGS ]-----------------+ || [B.1] FULL_STD  ||
-# || | DOC: WHAT - Pins Block 4 flags, 7 room classes, 2 TOML classes, 4 proof sections, 4 signals & 25 contract keys.  | || [B.1] DOC_WHAT  ||
+# || +---[ B.1: [Square] Full A.0..A.6 QA Bench Gates, Classes, Signals & 27 Contract Keys | Z=0 COGS ]-----------------+ || [B.1] FULL_STD  ||
+# || | DOC: WHAT - Pins Block 4 flags, 7 room classes, 2 TOML classes, 4 proof sections, 4 signals & 27 contract keys.  | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps 4x4 proof sections, Clear/Catch/Throw/Tripwire signals, DAR map & Proof Sheets deterministic.  | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Parsed by `rules.rs` for `omnicheck audit` and mirrored 1:1 in `audit_standard.tablet` Room 3.2.     | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Audit Bench Discipline & Firewall Flags ([audit_full_standard]) ]----------------------------------- | || [B.1.1] FLAGS   ||
+# || | - - [ Group B.1.1.a: Core Block 4 Discipline Switches ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 [audit_full_standard]                                                                                                 # | || [B.1.1] FULL_TB ||
 audit_require_flow_gate = true                                                                                        # | || [B.1.1] FLOW_RQ ||
 audit_require_dual_audience = true                                                                                    # | || [B.1.1] DUAL_RQ ||
@@ -153,25 +168,42 @@ audit_require_contract = true                                                   
 audit_require_contract_honesty = true                                                                                 # | || [B.1.1] HON_RQ  ||
 audit_forbid_block_leakage = true                                                                                     # | || [B.1.1] NO_LEAK ||
 audit_require_non_destructive = true                                                                                  # | || [B.1.1] SAFE_RQ ||
-# || | ---[ B.1.2: Room Classes, Flow Markers, TOML Classes, Proof Sections & Signals ]-------------------------------- | || [B.1.2] TAXON   ||
+# || | ---[ B.1.2: Room Classes, Flow Markers, Host Classes, Proof Sections & Signals ]-------------------------------- | || [B.1.2] TAXON   ||
+# || | - - [ Group B.1.2.a: Classes, Domain Tags, 4x4 Proofs & Quad Signals ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 audit_room_classes = ["VERIFY", "VALIDATE", "ASSERT", "TRIAD", "EMERGE", "PROOF", "WHY"]                              # | || [B.1.2] CLASSES ||
 audit_flow_markers = ["AUDIT", "CLOSING", "T4"]                                                                       # | || [B.1.2] A_FLOW  ||
 audit_toml_classes = ["toml_audit", "cargo_audit"]                                                                    # | || [B.1.2] TOML_CL ||
-audit_cmake_classes = ["cmake_orchestrator", "cmake_module"]                                                          # | || [B.1.2] CMK_CL  ||
+audit_toml_subclasses = ["data", "config", "rule", "track", "registry", "ledger"]                                     # | || [B.1.2] T_SUBS  ||
+audit_cargo_subclasses = ["manifest", "config"]                                                                       # | || [B.1.2] C_SUBS  ||
+audit_slate_classes = ["slate_audit"]                                                                                 # | || [B.1.2] S_CLS   ||
+audit_slate_subclasses = ["cargo_manifest", "cargo_config", "cmake"]                                                  # | || [B.1.2] S_SUBS  ||
+audit_cmake_classes = ["cmake_audit", "cmake_orchestrator", "cmake_module"]                                           # | || [B.1.2] CMK_CL  ||
 audit_c_classes = [                                                                                                   # | || [B.1.2] C_OPEN  ||
-  "c_header", "c_sub_orchestrator", "c_unit", "c_probe",                                                              # | || [B.1.2] C_CL_1  ||
-  "cpp_header", "cpp_sub_orchestrator", "cpp_unit", "cpp_probe",                                                      # | || [B.1.2] C_CL_2  ||
+  "c_audit", "c_header", "c_sub_orchestrator", "c_unit", "c_probe",                                                   # | || [B.1.2] C_CL_1  ||
+  "cpp_audit", "cpp_header", "cpp_sub_orchestrator", "cpp_unit", "cpp_probe",                                         # | || [B.1.2] C_CL_2  ||
 ]                                                                                                                     # | || [B.1.2] C_END   ||
+c_subclasses = [                                                                                                      # | || [B.1.2] C_SUBS  ||
+  "base", "header", "sub_orchestrator", "orchestrator", "reader", "abi", "unit", "entry", "probe",                    # | || [B.1.2] C_SUBCL ||
+]                                                                                                                     # | || [B.1.2] C_SUBE  ||
+audit_c_archetypes = [                                                                                                # | || [B.1.2] AC_STRT ||
+  "c_base_abi", "c_header_abi", "c_sub_orchestrator_qa", "c_orchestrator_qa", "c_reader_qa",                          # | || [B.1.2] AC_A1   ||
+  "c_unit_qa", "c_test_driver", "cpp_base_abi", "cpp_header_abi", "cpp_sub_orchestrator_qa",                          # | || [B.1.2] AC_A2   ||
+  "cpp_orchestrator_qa", "cpp_reader_qa", "cpp_unit_qa", "cpp_test_driver", "facade_umbrella",                        # | || [B.1.2] AC_A3   ||
+]                                                                                                                     # | || [B.1.2] AC_END  ||
 audit_rust_classes = ["rust_lib", "rust_mod", "rust_bin"]                                                             # | || [B.1.2] RS_CL   ||
 audit_go_classes = ["go_pkg", "go_main"]                                                                              # | || [B.1.2] GO_CL   ||
+audit_makefile_classes = ["makefile_audit", "gnu_makefile", "gnu_makefile_forwarder"]                                 # | || [B.1.2] MK_CL   ||
+makefile_subclasses = ["hub", "forwarder"]                                                                            # | || [B.1.2] MK_SUBS ||
 audit_domain_tags = [                                                                                                 # | || [B.1.2] DOM_OPN ||
-  "prelude", "chassis", "sentinels", "scan", "trit", "registers", "readers",                                          # | || [B.1.2] DOM_T0A ||
-  "capabilities", "landmarks", "bedrock", "verify", "tests", "data",                                                  # | || [B.1.2] DOM_T0B ||
+  "prelude", "chassis", "sentinels", "scan", "trit", "integrity", "time", "std", "registers",                         # | || [B.1.2] DOM_T0A ||
+  "vault", "isa", "fs", "capabilities", "landmarks", "embodiment", "sabbath", "quarantine",                           # | || [B.1.2] DOM_T0B ||
+  "readers", "bedrock", "config", "data", "hal", "boot", "verify", "tests", "cartridge",                              # | || [B.1.2] DOM_T0C ||
   "rules", "toolchain", "ledger", "docs", "build", "workspace",                                                       # | || [B.1.2] DOM_HSE ||
 ]                                                                                                                     # | || [B.1.2] DOM_END ||
 audit_proof_sections = ["always_pass", "never_fail", "assertions", "emergence"]                                       # | || [B.1.2] SECT_4  ||
 audit_signal_states = ["CLEAR:+1", "CATCH:0", "THROW:-1", "TRIPWIRE:NULL"]                                            # | || [B.1.2] SIGNALS ||
-# || | ---[ B.1.3: Canonical 25 Verified @audit_contract Keys ]-------------------------------------------------------- | || [B.1.3] KEYS    ||
+# || | ---[ B.1.3: Canonical 32 Verified @audit_contract Keys ]-------------------------------------------------------- | || [B.1.3] KEYS    ||
+# || | - - [ Group B.1.3.a: Verified Audit Contract Vocabulary ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.3.a   ||
 audit_contract_keys = [                                                                                               # | || [B.1.3] K_START ||
   "class",                                                                                                            # | || [B.1.3] K_CLASS ||
   "archetype",                                                                                                        # | || [B.1.3] K_ARCH  ||
@@ -198,12 +230,22 @@ audit_contract_keys = [                                                         
   "subsystems",                                                                                                       # | || [B.1.3] K_SUBS  ||
   "t4_conditions",                                                                                                    # | || [B.1.3] K_T4CND ||
   "signal_quad",                                                                                                      # | || [B.1.3] K_QUAD  ||
+  "audience",                                                                                                         # | || [B.1.3] K_AUD   ||
+  "schema_tier",                                                                                                      # | || [B.1.3] K_TIER  ||
+  "subsections",                                                                                                      # | || [B.1.3] K_SUBS2 ||
+  "groups",                                                                                                           # | || [B.1.3] K_GRPS  ||
+  "zero_tab",                                                                                                         # | || [B.1.3] K_ZTAB  ||
+  "zero_backslash",                                                                                                   # | || [B.1.3] K_ZBSL  ||
+  "live_target",                                                                                                      # | || [B.1.3] K_LIVE  ||
 ]                                                                                                                     # | || [B.1.3] K_END   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
+# ||   + - [ B.2: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Keeps audit proofs honest about bounds, assertions, DAR repairs & non-destructive gates.: || [B.2] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Locks 7 room classes, 2 TOMLs, 4x4 signals & 25 `@audit_contract` keys.  : || [B.2] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | no_leak=true                                        : || [B.2] CONTRACT  ||
+# ||   : For Intermediate Developers: Lists dotted audit classes (including `makefile_audit.{hub,forwarder}`) & all 32  : || [B.2] INTERMED  ||
+# ||   :   `@audit_contract` keys so Block 4 QA benches verify 1:1 across WholeFile and BlockUnit template audits.      : || [B.2] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Locks 7 room classes, 2 TOMLs, 4x4 signals & 32 `@audit_contract` keys.  : || [B.2] ENGINE    ||
+# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.2] CONTRACT  ||
+# ||   : @body_contract+ schema_tier=standard | subsections=3 | groups=3                                                : || [B.2] CONTR_2   ||
 # ||   : Audit standard schema sealed with DOC & subsections inside 143+1 cols; yielding cleanly to Block 4 4x4 bench.  : || [B.2] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -226,6 +268,7 @@ audit_contract_keys = [                                                         
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` indicates an immediate schema defect halting rule compilation.  | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.parity]` binds exact Block 3 taxonomy counts tested deterministically at omnicheck startup.  | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Parity Bounds ([audit.parity]) ]--------------------------------------------------- | || [A.1.1] PARITY  ||
+# || | - - [ Group A.1.1.a: Audit Class, Signal & Contract Key Parity ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 [audit.parity]                                                                                                        # | || [A.1.1] PAR_TB  ||
 expected_audit_tier_count = 4                                                                                         # | || [A.1.1] TIERS   ||
 expected_audit_room_class_count = 7                                                                                   # | || [A.1.1] CLASSES ||
@@ -233,8 +276,8 @@ expected_audit_flow_marker_count = 3                                            
 expected_audit_toml_class_count = 2                                                                                   # | || [A.1.1] TOMLCLS ||
 expected_audit_proof_section_count = 4                                                                                # | || [A.1.1] SECT_4  ||
 expected_audit_signal_state_count = 4                                                                                 # | || [A.1.1] SIG_4   ||
-expected_audit_domain_tag_count = 19                                                                                  # | || [A.1.1] DOMS    ||
-expected_audit_contract_key_count = 25                                                                                # | || [A.1.1] KEYS    ||
+expected_audit_domain_tag_count = 32                                                                                  # | || [A.1.1] DOMS    ||
+expected_audit_contract_key_count = 32                                                                                # | || [A.1.1] KEYS    ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
@@ -242,6 +285,7 @@ require_tablet_pair = true                                                      
 # || | DOC: WHY  - Proves validator resilience against unknown rule keys, missing tablet pairs, or destructive leaks.   | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.never_fail]` declares expected deterministic negative exits without mutating repo data.      | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Cases ([audit.never_fail]) ]------------------------------------------------------ | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
 reject_unknown_rule_key = "returns -1:ROLLBACK in parse_audit_standard_toml"                                          # | || [A.2.1] UNK_KEY ||
 reject_missing_tablet_pair = "triggers NULL:HALT in load_ruleset_from_dir"                                            # | || [A.2.1] NO_TAB  ||
@@ -252,6 +296,7 @@ reject_destructive_or_leak = "triggers NULL:HALT in verify_audit_contract_consis
 # || | DOC: WHY  - Hardcoded snapshots rot silently; falling below `+1:CLEAR` flags Data Load, Axiom, or Theorem drift. | || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Executes `omnicheck rules -v` & `seal --verify` non-destructively against live parity invariants.    | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Checks ([audit.assertions]) ]------------------------------------------------------- | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Live Triangle Parity Commands ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 verify_cmd = "./target/release/omnicheck rules -v"                                                                    # | || [A.3.1] VFY_CMD ||
 seal_cmd = "./target/release/omnicheck seal --verify */validator/rules/audit_standard/*.toml"                         # | || [A.3.1] SEALCMD ||
@@ -264,17 +309,20 @@ below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift"      
 # || | DOC: WHY  - Isolated rule parsing misses cross-track bleed; forward spirals & Halting Gates prevent blind loops. | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - Binds rung rank, 1-layer-up interactions, signal semantics & exact DAR repair pointers.              | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 7 Layer 0 (rules schema -> auditors::audit & omnicheck CLI 1 layer up)"                           # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
-halting_gate = "NULL:TRIPWIRE if 25-key vocabulary or TOML/tablet parity stalls or diverges"                          # | || [A.4.1] HALT_GT ||
+halting_gate = "NULL:TRIPWIRE if 32-key vocabulary or TOML/tablet parity stalls or diverges"                          # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Quad-State Signal Semantics ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> all 7 classes, 2 TOMLs, 4 sections, 4 signals & 25 keys aligned 1:1"                        # | || [A.4.2] SIG_P1  ||
+clear_pos1 = "+1:CLEAR -> all 7 classes, 2 TOMLs, 4 sections, 4 signals & 32 keys aligned 1:1"                        # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> 0:MINIMAL or held premise parked cleanly as VALID/UNSOUND (0:AWAIT)"                            # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> localized key skew, leak, or tablet count drift routed via [audit.dar]"                     # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing pair, W^X tamper, or loop halt escalated to Operator"                       # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
 check_verify = "sec=A.1 | target=[audit.parity] | res=R20 | restore=sync B.1..A.1 | halt=pair"                        # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=rules.rs:parse_audit_toml | res=R10 | restore=guard keys"                          # | || [A.4.3] DAR_VAL ||
@@ -285,6 +333,8 @@ check_emergence = "sec=A.4 | target=auditors/audit.rs | res=R5 | restore=contrac
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound classification, escalations & Block 4 -> Block 5 verdict.| || [A.5] DOC_WHAT  ||
 # || | DOC: WHY  - Valid minimal holds (`0:AWAIT`) must never impersonate Sound proof (`+1:PROCEED`).                   | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals final readiness before Block 5 statement execution.     | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([audit.proof_sheet]) ]------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
 sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
@@ -295,12 +345,14 @@ soundness = "SOUND"                                                             
 escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Turns rule verification into a transparent 4-part inspection bench and repair map.      : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive parity gate locking 7 classes, 4x4 signals & 25 keys.      : || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
-# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   : For Intermediate Developers: Verifies 32 `@audit_contract` keys & Makefile audit classes across rule twins.    : || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive parity gate locking 7 classes, 4x4 signals & 32 keys.    : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.rule | archetype=data_contract | verify=true | validate=true                  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -321,6 +373,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || | DOC: WHY  - Zero hidden rule init: `omnicheck::rules` orchestrator loads & arbitrates rule parity at startup.    | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before consuming `audit_standard` rules from `[handoff]`.  | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Rule Baton Consumers & Orchestrator Delegation ([closing.handoff]) ]-------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Handoff Role & Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "rule_contract"                                                                                                # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
@@ -332,12 +385,14 @@ baton_consumers = ["omnicheck_rules", "auditors_audit", "audit_standard_tablet"]
 # || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
-proceed_pos1 = "+1:PROCEED -> A.0..A.6 4x4 bench & 25 audit contract keys match tablet pair 1:1"                      # | || [C.2.1] POS_1   ||
+proceed_pos1 = "+1:PROCEED -> A.0..A.6 4x4 bench & 27 audit contract keys match tablet pair 1:1"                      # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Minimal Block 4 skeleton holds 0:MINIMAL; legacy Rev 5 holds -1:OUTDATED"                       # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches leak, key skew, or drift"                      # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks auditor"                                # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Walk & HALT Recovery ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 proof bench)"                                         # | || [C.2.2] R_FWD   ||
@@ -350,24 +405,26 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks rule release for Ope
 # || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proofs.          | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 coordinate before `[COMMIT]` evaluates.                      | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Authoritative State Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.2 ([audit_full_standard] | 25 contract keys)"                                              # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+body_ref = "Block 3 B.1..B.2 ([audit_full_standard] | 32 contract keys)"                                              # | || [C.3.1] BODY    ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK7_AUDIT_STANDARD_SEALED"                                                                               # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=rule_contract | baton_consumers=3        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract class=toml_closing.rule | archetype=data_contract | role=rule_contract | baton_consumers=3   : || [C.4] CONTRACT  ||
 # ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4               : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms Block 4 self-check rules stay non-destructive, honest, and easy to verify.     : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Releases authoritative Block 4 schema to omnicheck::audit at T4=+1.       : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Releases 32-key Block 4 vocabulary & Makefile audit classes across rule twins.    : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Releases authoritative Block 4 schema to omnicheck::audit at T4=+1.      : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Audit rules synced 1:1 with tablet & RuleSet; passing baton forward.        : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Rests ready at standby whenever skeletons or schema upgrades pause.         : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags mismatched counts, leaks, or twin drift cleanly.         : || [C.5] WIT_N1    ||

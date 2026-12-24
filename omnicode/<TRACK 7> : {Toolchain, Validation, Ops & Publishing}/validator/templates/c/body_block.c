@@ -2,18 +2,19 @@
 // || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure C99..C23 TU Protocols Over Static X  | [Z:+1] BODY    || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Org Map | [B.1] TU Guard | [B.2] Batch Clamp | [B.3] Exported Contract | [B.4] WHY & Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ B.0: Internal Order & Translation-Unit Cog Map (class=c_unit | B.0 -> B.1..B.3 -> B.4) | Z=0 NAVIGATION ]---+ || [B.0] ORG CHART ||
-// || | - [class]  c_unit : Pure ISO C99..C23 TU owning static internal helpers & exported paired-.h definitions.       | || [B.0] HOST_CLS  ||
-// || | - [B.1] [Square]   TU State Guard     : Static internal rev & batch-corridor validator over .rodata state.      | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Batch Fallback     : Static C99 restrict 3-param batch normalizer using TU .rodata default.  | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Exported Contract  : External-linkage omni_template_step_batch fulfilling paired .h seam.    | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   Dual WHY & Contract: Y=Body TU boundary free of Block 4 tests and Block 5 main() entry.      | || [B.0] ITEM_4    ||
+// || +---[ B.0: Internal Order & Translation-Unit Cog Map (class=c_body.unit | B.0 -> B.1..B.3 -> B.4) | Z=0 NAV ]-----+ || [B.0] ORG CHART ||
+// || | - [class]  c_body.unit : Pure ISO C99..C23 TU owning static internal helpers & exported paired-.h definitions.  | || [B.0] HOST_CLS  ||
+// || | - [B.1] [Square]   [MIN/REQ] TU State Guard    : Static internal rev & batch-corridor validator over .rodata.   | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> [STD]     Batch Fallback    : Static C99 restrict 3-param batch normalizer over .rodata.     | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   [STD]     Exported Contract : External-linkage omni_template_step_batch fulfilling .h seam.  | || [B.0] ITEM_3    ||
+// || | - [B.4] {Circle}   [STD]     Tri-Aud WHY/Gate  : Y=Body TU boundary free of Block 4 tests and Block 5 main().   | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] TU-Private State & Corridor Guard | Z=0 INVARIANT GUARD ]-------------------------------------+ || [B.1] TU_GUARD  ||
 // || | DOC: WHAT - Verifies TU-private .rodata state rev pin and batch bounds before internal helpers consume it.      | || [B.1] DOC_WHAT  ||
 // || | DOC: WHY  - Internal static helpers never leak symbols into the linker while catching corrupted state early.    | || [B.1] DOC_WHY   ||
-// || | DOC: HOW  - B.1.1 defines static inline/internal predicate over Opening Block TU pins with zero magic literals. | || [B.1] DOC_HOW   ||
-// || | ---[ B.1.1: Static Internal TU State Integrity Predicate ]----------------------------------------------------- | || [B.1.1] GUARD   ||
+// || | DOC: HOW  - B.1.1 defines static predicate over Opening Block TU pins with zero magic literals.                 | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Static Internal TU State Integrity Predicate ([MIN/REQ]) ]----------------------------------------- | || [B.1.1] GUARD   ||
+// || | - - [ Group B.1.1.a: Read-Only TU State Validator ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /** @brief Validate TU state rev and batch bounds. @param[in] st TU state ptr. @return True ok. */                   // | || [B.1.1] DOC_ST  ||
 static bool                                                                                                          // | || [B.1.1] RET_ST  ||
 omni_tmpl_unit_state_valid(const omnicode_template_unit_state_t *st) {                                               // | || [B.1.1] FN_ST   ||
@@ -29,7 +30,8 @@ omni_tmpl_unit_state_valid(const omnicode_template_unit_state_t *st) {          
 // || | DOC: WHAT - Resolves requested item count against TU .rodata fallback and MIN..MAX corridor into caller sink.   | || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Uses native ISO C99 restrict pointers inside pure .c code so non-aliasing contracts are explicit.   | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - B.2.1 returns PROCEED for explicit valid count, AWAIT when 0 falls back, ROLLBACK on ceiling breach.| || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Static Three-Parameter C99 Restrict Batch Clamper ]------------------------------------------------ | || [B.2.1] CLAMP   ||
+// || | ---[ B.2.1: Static Three-Parameter C99 Restrict Batch Clamper ([STD]) ]---------------------------------------- | || [B.2.1] CLAMP   ||
+// || | - - [ Group B.2.1.a: Non-Aliasing Stack Batch Normalizer ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 /**
  * @brief Resolve a caller work-item batch against TU-private .rodata fallback and bounds.
  * @param[in] requested_items Caller work-item count (0 selects unit_st->batch_cap fallback).
@@ -62,7 +64,8 @@ omni_tmpl_unit_clamp_batch(                                                     
 // || | DOC: WHAT - Implements the external-linkage omni_template_step_batch symbol declared in paired body_block.h.    | || [B.3] DOC_WHAT  ||
 // || | DOC: WHY  - Exports only the header-declared ABI while composing paired .h validation with private TU state.    | || [B.3] DOC_WHY   ||
 // || | DOC: HOW  - B.3.1 validates caller cfg via .h guard, then delegates batch clamping to static B.2.1 cleanly.     | || [B.3] DOC_HOW   ||
-// || | ---[ B.3.1: External-Linkage Paired Batch Step Implementation ]------------------------------------------------ | || [B.3.1] STEP    ||
+// || | ---[ B.3.1: External-Linkage Paired Batch Step Implementation ([STD]) ]---------------------------------------- | || [B.3.1] STEP    ||
+// || | - - [ Group B.3.1.a: Exported Paired-Header Contract Function ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 /**
  * @brief Clamp a batch request against paired header config and TU .rodata survival fallback.
  * @param[in] cfg Caller-validated configuration record pointer (must not be OMNI_NULL).
@@ -82,12 +85,14 @@ omni_template_step_batch(                                                       
   return omni_tmpl_unit_clamp_batch(requested_items, &k_omni_tmpl_unit_fallback, out_clamped);                     // ==| || [B.3.1] COMPOSE ||
 }                                                                                                                    // | || [B.3.1] FN_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.4 WHY  ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] B.4 WHY  ||
 // ||   : For Everyday Builders: Keeps private helper routines locked inside this C file and publishes only the clean   : || [B.4] HUMAN     ||
 // ||   :   contract function promised by its paired header, leaving tests for Block 4 and startup for Block 5.         : || [B.4] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Pure ISO C99..C23 TU Y-Space using static internal linkage, native      : || [B.4] ENGINE    ||
+// ||   : For Intermediate Developers: Organizes static TU guards, C99 restrict batch clampers & exported ABI symbols   : || [B.4] INTERMED  ||
+// ||   :   into 4-level Subsection->Group rooms under dotted `c_body.unit` classification cleanly.                     : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Pure ISO C99..C23 TU Y-Space using static internal linkage, native      : || [B.4] ENGINE    ||
 // ||   :   restrict sinks, .rodata fallback consumption, zero magic literals, and 1:1 ABI lock with paired .h.         : || [B.4] ENGINE+   ||
-// ||   : @body_contract class=c_unit | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true          : || [B.4] CONTRACT  ||
-// ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
+// ||   : @body_contract class=c_body.unit | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true     : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=template_schema | subsections=3 | groups=3          : || [B.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+

@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.opening
 // @layer         Track 7: Automated Toolchain - Tier-2 Isolated Unit Suite
 // @archetype     verification | unit_mirror_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Opening Auditor (`omnicheck::auditors::opening`)
@@ -125,6 +125,69 @@ fn test_unit_opening_sec2_never_fail_rejects_posture_contradictions() {
     );
     assert_eq!(a2.tier, OpeningTier::Misaligned);
     assert!(r2.error_count() >= 1);
+
+    let wrong_sub = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n",
+        "# @intake_posture class=cargo_opening.manifest | wx_safe=true\n",
+        "[build]\ntarget-dir = \"target\"\n",
+        "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r3 = CheckReport::default();
+    let a3 = audit_opening_with_rules(
+        Path::new(".cargo/config.toml"),
+        wrong_sub,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r3,
+    );
+    assert_eq!(a3.tier, OpeningTier::Misaligned);
+
+    let pkg_in_cfg = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n",
+        "# @intake_posture class=cargo_opening.config | wx_safe=true\n",
+        "[package]\nname = \"illegal\"\n",
+        "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r4 = CheckReport::default();
+    let a4 = audit_opening_with_rules(
+        Path::new(".cargo/config.toml"),
+        pkg_in_cfg,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r4,
+    );
+    assert_eq!(a4.tier, OpeningTier::Misaligned);
+
+    let fake_tri = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n",
+        "# For Everyday Builders: a.\n# For Systems Architects: b.\n",
+        "# @intake_posture class=toml_opening.data | audience=tri | schema_tier=standard\n",
+        "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r5 = CheckReport::default();
+    let a5 = audit_opening_with_rules(
+        Path::new("tri.toml"),
+        fake_tri,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r5,
+    );
+    assert_eq!(a5.tier, OpeningTier::Misaligned);
+
+    let slate_bad = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n",
+        "# @intake_posture class=slate_opening.cargo_manifest | wx_safe=true\n",
+        "[ [build] ]\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r6 = CheckReport::default();
+    let a6 = audit_opening_with_rules(
+        Path::new(".cargo/config.slate"),
+        slate_bad,
+        MetadataFileKind::Slate,
+        &rules,
+        &mut r6,
+    );
+    assert_eq!(a6.tier, OpeningTier::Misaligned);
 }
 
 // -----------------------------------------------------------------------------

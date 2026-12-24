@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.lib
 // @layer         Track 7: Automated Toolchain - Modular Library Root
 // @archetype     operational | zero_dep_validator_library
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Clean-Room Track 7 Validator (`omnicheck`)
@@ -115,7 +115,7 @@ use crate::rules::{load_ruleset_from_dir, rules_self_audit};
 // -----------------------------------------------------------------------------
 
 /// Exhaustive list of clean-room Rust source and manifest files inside `omnicheck`.
-pub const OMNICHECK_SELF_FILES: [&str; 25] = [
+pub const OMNICHECK_SELF_FILES: [&str; 26] = [
     "Cargo.toml",
     "src/lib.rs",
     "src/main.rs",
@@ -139,6 +139,7 @@ pub const OMNICHECK_SELF_FILES: [&str; 25] = [
     "src/auditors/rust_src.rs",
     "src/auditors/c_src.rs",
     "src/auditors/go_src.rs",
+    "src/auditors/makefile.rs",
     "src/auditors/omni_tape.rs",
     "src/auditors/track.rs",
 ];
@@ -317,9 +318,9 @@ mod tests {
     #[test]
     fn test_lib_sec1_always_pass_library_invariants_and_manifest() {
         assert!(audit_library_invariants().is_ok());
-        assert_eq!(CRATE_VERSION, "0.1.3");
+        assert_eq!(CRATE_VERSION, "0.2.0");
         assert!(CRATE_STANDARD.contains("Rev 5"));
-        assert_eq!(OMNICHECK_SELF_FILES.len(), 25);
+        assert_eq!(OMNICHECK_SELF_FILES.len(), 26);
         assert_eq!(LIB_MODULE_ID, "omnicode.track7.validator.omnicheck.lib");
     }
 

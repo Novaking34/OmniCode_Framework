@@ -63,7 +63,8 @@ use crate::auditors::metadata::{
     inspect_open_border_adoc_span, strip_metadata_line_decor,
 };
 use crate::core::{
-    CheckReport, OpeningTier, find_open_border_adoc_span, find_opening_vestibule_span,
+    AuditScope, CheckReport, GroupCoord, OpeningTier, SubsectionCoord,
+    audit_subsection_group_hierarchy, find_open_border_adoc_span, find_opening_vestibule_span,
     is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
     strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
@@ -76,17 +77,25 @@ pub const OPENING_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.audito
 // Sub-Assembly 2.2: Deterministic Intake Behavioral Profile & Assessment
 // -----------------------------------------------------------------------------
 
-/// Returns `true` when `path` uses Cargo-strict manifest syntax (`Cargo.toml`,
-/// `opening_block_cargo.toml`, `body_block_cargo.toml`, `audit_block_cargo.toml`,
-/// or `.cargo/config.toml`) where custom `[opening.*]` or non-Cargo Block 3/4 root
-/// tables are forbidden.
-pub fn is_cargo_strict_toml_path(path: &Path) -> bool {
+/// Returns `true` when `path` targets a Cargo crate manifest (`Cargo.toml` or
+/// `*_block_cargo.toml`) governed by `cargo_<blk>.manifest`.
+pub fn is_cargo_manifest_toml_path(path: &Path) -> bool {
     let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-    if name.eq_ignore_ascii_case("Cargo.toml")
+    name.eq_ignore_ascii_case("Cargo.toml")
         || name.eq_ignore_ascii_case("opening_block_cargo.toml")
         || name.eq_ignore_ascii_case("body_block_cargo.toml")
         || name.eq_ignore_ascii_case("audit_block_cargo.toml")
         || name.eq_ignore_ascii_case("closing_block_cargo.toml")
+}
+
+/// Returns `true` when `path` targets a Cargo workspace configuration
+/// (`.cargo/config.toml` or `*_block_cargo_config.toml`) governed by `cargo_<blk>.config`.
+pub fn is_cargo_config_toml_path(path: &Path) -> bool {
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    if name.eq_ignore_ascii_case("opening_block_cargo_config.toml")
+        || name.eq_ignore_ascii_case("body_block_cargo_config.toml")
+        || name.eq_ignore_ascii_case("audit_block_cargo_config.toml")
+        || name.eq_ignore_ascii_case("closing_block_cargo_config.toml")
     {
         return true;
     }
@@ -96,6 +105,13 @@ pub fn is_cargo_strict_toml_path(path: &Path) -> bool {
             .and_then(|p| p.file_name())
             .and_then(|s| s.to_str())
             == Some(".cargo")
+}
+
+/// Returns `true` when `path` uses Cargo-strict manifest or config syntax
+/// (`Cargo.toml`, `.cargo/config.toml`, or their `*_block_cargo*.toml` templates)
+/// where custom `[opening.*]` or non-Cargo Block 3/4 root tables are forbidden.
+pub fn is_cargo_strict_toml_path(path: &Path) -> bool {
+    is_cargo_manifest_toml_path(path) || is_cargo_config_toml_path(path)
 }
 
 /// Returns `true` when `path` targets a reusable CMake module (`*.cmake`)
@@ -115,6 +131,36 @@ pub fn is_cmake_module_path(path: &Path) -> bool {
     path.extension()
         .and_then(|s| s.to_str())
         .is_some_and(|e| e.eq_ignore_ascii_case("cmake"))
+}
+
+/// Returns `true` when `path` or `text` represents a Class B root Makefile forwarder
+/// (`*_forwarder.mk` or declaring `makefile_*.forwarder` / `gnu_makefile_forwarder`).
+pub fn is_makefile_forwarder_path(path: &Path, text: &str) -> bool {
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    name.to_ascii_lowercase().contains("forwarder")
+        || text.contains("makefile_opening.forwarder")
+        || text.contains("makefile_body.forwarder")
+        || text.contains("makefile_audit.forwarder")
+        || text.contains("makefile_closing.forwarder")
+        || text.contains("gnu_makefile_forwarder")
+}
+
+/// Returns `true` when `path` or `text` represents a Class B C/C++ split-guard
+/// sub-orchestrator (`*_sub_orchestrator.{h,hpp}` or declaring `*.sub_orchestrator`).
+pub fn is_c_sub_orchestrator_path(path: &Path, text: &str) -> bool {
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    let low = name.to_ascii_lowercase();
+    low.contains("_sub_orchestrator.")
+        || text.contains("c_opening.sub_orchestrator")
+        || text.contains("c_body.sub_orchestrator")
+        || text.contains("c_audit.sub_orchestrator")
+        || text.contains("c_closing.sub_orchestrator")
+        || text.contains("cpp_opening.sub_orchestrator")
+        || text.contains("cpp_body.sub_orchestrator")
+        || text.contains("cpp_audit.sub_orchestrator")
+        || text.contains("cpp_closing.sub_orchestrator")
+        || text.contains("class=c_sub_orchestrator")
+        || text.contains("class=cpp_sub_orchestrator")
 }
 
 /// Deterministic behavioral intake vector extracted from Block 2 wiring and
@@ -139,6 +185,10 @@ pub struct IntakeBehavioralProfile {
     pub observed_policy_zero_deps: Option<bool>,
     /// First custom `[opening]` or `[opening.*]` table encountered in TOML.
     pub observed_cargo_forbidden_opening_table: Option<String>,
+    /// First Cargo crate-manifest Opening table (`package`/`workspace`/`dependencies`/`features`).
+    pub observed_cargo_manifest_open_table: Option<String>,
+    /// First Cargo workspace-config Opening table (`build`/`net`/`http`/`registries.*`).
+    pub observed_cargo_config_open_table: Option<String>,
     /// True when CMake/Clang strict warning walls (`-Werror` / `/WX`) appear.
     pub observed_strict_warnings: bool,
     /// Count of active non-comment preamble lines stranded before `BLOCK 2:`.
@@ -161,6 +211,8 @@ pub struct IntakeBehavioralProfile {
     pub has_flow_gate: bool,
     /// True when dual-audience Block 2 rationale (`Everyday` + `Systems`/`Architect`) appears.
     pub has_dual_audience: bool,
+    /// True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears.
+    pub has_tri_audience: bool,
     /// True when Block 2 contains room-welded `DOC:` rows inside `Z=0` chambers.
     pub has_room_connected_doc: bool,
     /// True when Block 2 contains a legacy detached floating `Z=-1` `[ DOC: ... ]` sub-box.
@@ -197,6 +249,16 @@ pub struct IntakeBehavioralProfile {
     pub has_skeleton_marker: bool,
     /// True when Block 2 uses modern `100`-col tagged open-border ceilings/floors.
     pub is_open_border_doc: bool,
+    /// Extracted 3-level `Subsection` coordinates (`O.y.z`) inside Block 2.
+    pub subsections_found: Vec<SubsectionCoord>,
+    /// Extracted 4-level `Group` coordinates (`O.y.z.<g>`) inside Block 2.
+    pub groups_found: Vec<GroupCoord>,
+    /// True when active Block 2 Makefile lines declare `.RECIPEPREFIX`.
+    pub observed_makefile_recipeprefix: bool,
+    /// True when active Block 2 Makefile lines declare `.ONESHELL:`.
+    pub observed_makefile_oneshell: bool,
+    /// True when any Block 2 Makefile line contains a literal TAB (`\t`).
+    pub observed_makefile_has_tab: bool,
 }
 
 /// Complete quad-state Block 2 assessment outcome for a single audited file.
@@ -298,6 +360,24 @@ pub fn extract_opening_profile_with_rules(
         preamble_end
     };
     let block2_lines = &lines[scan_start..block3_idx];
+    let (subs, grps, h_errs) = audit_subsection_group_hierarchy('O', block2_lines, scan_start + 1);
+    prof.subsections_found = subs;
+    prof.groups_found = grps;
+    prof.vestibule_geometry_errors.extend(h_errs);
+    if kind == MetadataFileKind::Makefile {
+        for raw in block2_lines {
+            if raw.contains('\t') {
+                prof.observed_makefile_has_tab = true;
+            }
+            let active = strip_unquoted_hash(raw).trim();
+            if active.contains(".RECIPEPREFIX") {
+                prof.observed_makefile_recipeprefix = true;
+            }
+            if active.starts_with(".ONESHELL") || active.contains(".ONESHELL:") {
+                prof.observed_makefile_oneshell = true;
+            }
+        }
+    }
     scan_block2_chambers_and_wiring(block2_lines, scan_start + 1, kind, rules, &mut prof);
     verify_posture_consistency(&mut prof);
 
@@ -609,6 +689,7 @@ fn scan_block2_chambers_and_wiring(
     prof: &mut IntakeBehavioralProfile,
 ) {
     let mut has_everyday = false;
+    let mut has_intermediate = false;
     let mut has_systems = false;
     let mut has_vspace = false;
     let mut has_flow_arrow = false;
@@ -757,7 +838,12 @@ fn scan_block2_chambers_and_wiring(
         {
             has_everyday = true;
         }
+        if raw_low.contains("for intermediate") || clean.contains("Intermediate:") {
+            has_intermediate = true;
+        }
         if raw_low.contains("for systems")
+            || raw_low.contains("for senior")
+            || raw_low.contains("cpi-si")
             || raw_low.contains("engine architects")
             || raw_low.contains("systems architects")
             || raw_low.contains("expert")
@@ -829,6 +915,7 @@ fn scan_block2_chambers_and_wiring(
     }
 
     prof.has_dual_audience = has_everyday && has_systems;
+    prof.has_tri_audience = has_everyday && has_intermediate && has_systems;
     prof.has_flow_gate = has_vspace && has_flow_arrow;
 }
 
@@ -897,16 +984,27 @@ fn inspect_active_wiring_line(
             trim
         };
         let body = court.strip_prefix('|').unwrap_or(court).trim();
-        if let Some((lhs, rhs)) = body.split_once(":=") {
-            match lhs.trim() {
-                "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),
-                "allow_global_egress" | "allow_global_egress_default" => {
-                    prof.observed_egress_allowed = parse_bool_prefix(rhs);
+        let unwrapped = body
+            .strip_prefix('[')
+            .and_then(|s| s.strip_suffix(']'))
+            .map_or(body, str::trim);
+        for seg in unwrapped.split("::") {
+            for part in seg.split("&!") {
+                let clause = part
+                    .trim()
+                    .trim_matches(|c| matches!(c, '[' | ']' | '<' | '>' | '{' | '}' | ' '));
+                if let Some((lhs, rhs)) = clause.split_once(":=") {
+                    match lhs.trim() {
+                        "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),
+                        "allow_global_egress" | "allow_global_egress_default" => {
+                            prof.observed_egress_allowed = parse_bool_prefix(rhs);
+                        }
+                        "zero_brick_read_only_probes" => {
+                            prof.observed_read_only_probes = parse_bool_prefix(rhs);
+                        }
+                        _ => {}
+                    }
                 }
-                "zero_brick_read_only_probes" => {
-                    prof.observed_read_only_probes = parse_bool_prefix(rhs);
-                }
-                _ => {}
             }
         }
         let _ = active_frame_sec;
@@ -918,7 +1016,12 @@ fn inspect_active_wiring_line(
         return;
     }
     if kind == MetadataFileKind::Slate {
-        if active.starts_with('[') && active.ends_with(']') {
+        if active.starts_with('[')
+            && active.ends_with(']')
+            && !active.contains(":=")
+            && !active.contains("=>")
+            && !active.contains("=:")
+        {
             let sec = active.trim_matches(|c| c == '[' || c == ']' || c == ' ');
             *in_deps_section = sec == "dependencies" || sec == "dev-dependencies";
             *active_toml_sec = sec.to_string();
@@ -950,6 +1053,22 @@ fn inspect_active_wiring_line(
                 && prof.observed_cargo_forbidden_opening_table.is_none()
             {
                 prof.observed_cargo_forbidden_opening_table = Some(sec.to_string());
+            }
+            if (matches!(
+                sec,
+                "package" | "workspace" | "dependencies" | "features" | "badges"
+            ) || sec.starts_with("package.")
+                || sec.starts_with("workspace."))
+                && prof.observed_cargo_manifest_open_table.is_none()
+            {
+                prof.observed_cargo_manifest_open_table = Some(sec.to_string());
+            }
+            if (matches!(sec, "build" | "net" | "http" | "cargo-new")
+                || sec.starts_with("registries.")
+                || sec.starts_with("source."))
+                && prof.observed_cargo_config_open_table.is_none()
+            {
+                prof.observed_cargo_config_open_table = Some(sec.to_string());
             }
             return;
         }
@@ -1433,6 +1552,73 @@ fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
             "@intake_posture claims cgo=false while import \"C\" (CGO) was detected".into(),
         );
     }
+    if let Some(aud) = decl.get("audience").map(String::as_str) {
+        if aud == "tri" && !prof.has_tri_audience {
+            prof.contradictions.push(
+                "@intake_posture claims audience=tri without Everyday + Intermediate + \
+                 Senior/Systems prose in Block 2"
+                    .into(),
+            );
+        } else if !matches!(aud, "dual" | "tri") {
+            prof.contradictions.push(format!(
+                "@intake_posture declares unknown audience='{aud}' (expected dual|tri)"
+            ));
+        }
+    }
+    if let Some(tier) = decl.get("schema_tier").map(String::as_str)
+        && !crate::core::is_valid_schema_tier(tier)
+    {
+        prof.contradictions.push(format!(
+            "@intake_posture declares unknown schema_tier='{tier}' \
+             (minimum|standard|extended|template_schema)"
+        ));
+    }
+    if let Some(raw_sub) = decl.get("subsections") {
+        match raw_sub.parse::<usize>() {
+            Ok(expected) if expected != prof.subsections_found.len() => {
+                prof.contradictions.push(format!(
+                    "@intake_posture claims subsections={expected} while Block 2 declares {}",
+                    prof.subsections_found.len()
+                ));
+            }
+            Err(_) => prof.contradictions.push(format!(
+                "@intake_posture subsections='{raw_sub}' must be a non-negative integer"
+            )),
+            _ => {}
+        }
+    }
+    if let Some(raw_grp) = decl.get("groups") {
+        match raw_grp.parse::<usize>() {
+            Ok(expected) if expected != prof.groups_found.len() => {
+                prof.contradictions.push(format!(
+                    "@intake_posture claims groups={expected} while Block 2 declares {}",
+                    prof.groups_found.len()
+                ));
+            }
+            Err(_) => prof.contradictions.push(format!(
+                "@intake_posture groups='{raw_grp}' must be a non-negative integer"
+            )),
+            _ => {}
+        }
+    }
+    if decl.get("zero_tab").map(String::as_str) == Some("true") && prof.observed_makefile_has_tab {
+        prof.contradictions.push(
+            "@intake_posture claims zero_tab=true while literal TAB byte appeared in Block 2"
+                .into(),
+        );
+    }
+    if decl.get("recipeprefix").map(String::as_str) == Some("true")
+        && !prof.observed_makefile_recipeprefix
+    {
+        prof.contradictions.push(
+            "@intake_posture claims recipeprefix=true without `.RECIPEPREFIX` in Block 2".into(),
+        );
+    }
+    if decl.get("oneshell").map(String::as_str) == Some("true") && !prof.observed_makefile_oneshell
+    {
+        prof.contradictions
+            .push("@intake_posture claims oneshell=true without `.ONESHELL:` in Block 2".into());
+    }
     for core in ["O.0", "O.1", "O.3"] {
         if prof.omitted_chambers.iter().any(|c| c == core) {
             prof.contradictions.push(format!(
@@ -1455,6 +1641,18 @@ pub fn audit_opening_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) -> OpeningAssessment {
+    audit_opening_scoped(path, text, kind, rules, AuditScope::WholeFile, report)
+}
+
+/// Audits Block 2 Opening Intake with explicit whole-file vs block-unit [`AuditScope`].
+pub fn audit_opening_scoped(
+    path: &Path,
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+    _scope: AuditScope,
+    report: &mut CheckReport,
+) -> OpeningAssessment {
     let profile = extract_opening_profile_with_rules(text, kind, rules);
     let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
     let mut gaps: Vec<String> = Vec::new();
@@ -1473,7 +1671,10 @@ pub fn audit_opening_with_rules(
         }
     }
     if kind == MetadataFileKind::Toml {
-        let cargo_strict = is_cargo_strict_toml_path(path);
+        let cargo_manifest = is_cargo_manifest_toml_path(path);
+        let cargo_config = is_cargo_config_toml_path(path);
+        let cargo_strict = cargo_manifest || cargo_config;
+        let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
         if cargo_strict
             && let Some(ref tbl) = profile.observed_cargo_forbidden_opening_table
         {
@@ -1484,103 +1685,588 @@ pub fn audit_opening_with_rules(
                 ),
             ));
         }
+        if cargo_manifest
+            && let Some(ref tbl) = profile.observed_cargo_config_open_table
+        {
+            hard_errors.push((
+                None,
+                format!(
+                    "Cargo crate manifest Block 2 forbids workspace-config table [{tbl}] \
+                     (belongs in .cargo/config.toml)"
+                ),
+            ));
+        }
+        if cargo_config
+            && let Some(ref tbl) = profile.observed_cargo_manifest_open_table
+        {
+            hard_errors.push((
+                None,
+                format!(
+                    "Cargo workspace config Block 2 forbids crate-manifest table [{tbl}] \
+                     (belongs in Cargo.toml)"
+                ),
+            ));
+        }
         if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
-            if !rules.open_toml_classes.is_empty()
-                && !rules.open_toml_classes.iter().any(|c| c == cls)
-            {
-                hard_errors.push((
-                    None,
-                    format!("Unknown @intake_posture TOML Opening class '{cls}'"),
-                ));
-            } else if cargo_strict && cls == "toml_opening" {
-                hard_errors.push((
-                    None,
-                    "@intake_posture class=toml_opening conflicts with Cargo-strict manifest \
-                     (expected class=cargo_opening)"
-                        .into(),
-                ));
-            } else if !cargo_strict && cls == "cargo_opening" {
-                hard_errors.push((
-                    None,
-                    "@intake_posture class=cargo_opening used on non-Cargo TOML \
-                     (expected class=toml_opening)"
-                        .into(),
-                ));
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+                Ok((root, sub)) => {
+                    if !rules.open_toml_classes.is_empty()
+                        && !rules.open_toml_classes.iter().any(|c| c == root)
+                    {
+                        hard_errors.push((
+                            None,
+                            format!("Unknown @intake_posture TOML Opening class '{cls}'"),
+                        ));
+                    } else if root == "toml_opening" {
+                        if cargo_strict {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with Cargo-strict TOML \
+                                     (expected class=cargo_opening.{})",
+                                    if cargo_config { "config" } else { "manifest" }
+                                ),
+                            ));
+                        } else if let Some(s) = sub {
+                            if !rules.open_toml_subclasses.iter().any(|c| c == s) {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "Unknown @intake_posture TOML Opening subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.open_toml_subclasses
+                                    ),
+                                ));
+                            } else if fname.eq_ignore_ascii_case("track.toml") && s != "track" {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} conflicts with track.toml \
+                                         (expected class=toml_opening.track)"
+                                    ),
+                                ));
+                            } else if fname.eq_ignore_ascii_case("scripture_hash_ledger.toml")
+                                && s != "ledger"
+                            {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} conflicts with hash ledger \
+                                         (expected class=toml_opening.ledger)"
+                                    ),
+                                ));
+                            }
+                        }
+                    } else if root == "cargo_opening" {
+                        if !cargo_strict {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} used on non-Cargo TOML \
+                                     (expected class=toml_opening)"
+                                ),
+                            ));
+                        } else if let Some(s) = sub {
+                            if !rules.open_cargo_subclasses.iter().any(|c| c == s) {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "Unknown @intake_posture Cargo Opening subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.open_cargo_subclasses
+                                    ),
+                                ));
+                            } else if cargo_manifest && s != "manifest" {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} conflicts with Cargo.toml \
+                                         (expected class=cargo_opening.manifest)"
+                                    ),
+                                ));
+                            } else if cargo_config && s != "config" {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} conflicts with \
+                                         .cargo/config.toml (expected class=cargo_opening.config)"
+                                    ),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else if kind == MetadataFileKind::Slate
+        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
+    {
+        let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+        match crate::core::split_class_and_subclass(cls) {
+            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+            Ok((root, sub)) => {
+                if rules.open_slate_classes.iter().any(|c| c == root) {
+                    if let Some(s) = sub {
+                        if !rules.open_slate_subclasses.iter().any(|c| c == s) {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "Unknown @intake_posture Slate Opening subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.open_slate_subclasses
+                                ),
+                            ));
+                        } else if fname.eq_ignore_ascii_case("cargo.slate")
+                            && s != "cargo_manifest"
+                        {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with cargo.slate \
+                                     (expected class=slate_opening.cargo_manifest)"
+                                ),
+                            ));
+                        } else if fname.eq_ignore_ascii_case("config.slate") && s != "cargo_config"
+                        {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with config.slate \
+                                     (expected class=slate_opening.cargo_config)"
+                                ),
+                            ));
+                        } else if fname.eq_ignore_ascii_case("cmake.slate") && s != "cmake" {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with cmake.slate \
+                                     (expected class=slate_opening.cmake)"
+                                ),
+                            ));
+                        }
+                    }
+                } else if rules.open_toml_classes.iter().any(|c| c == root) {
+                    let allowed_subs = if root == "cargo_opening" {
+                        &rules.open_cargo_subclasses
+                    } else {
+                        &rules.open_toml_subclasses
+                    };
+                    if let Some(s) = sub
+                        && !allowed_subs.iter().any(|c| c == s)
+                    {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "Unknown @intake_posture subclass '{s}' for '{root}' \
+                                 (allowed: {allowed_subs:?})"
+                            ),
+                        ));
+                    }
+                } else {
+                    hard_errors.push((
+                        None,
+                        format!("Unknown @intake_posture Slate Opening class '{cls}'"),
+                    ));
+                }
+            }
+        }
+    } else if kind == MetadataFileKind::Frame
+        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
+    {
+        const FRAME_SUBS: &[&str] = &["track", "module", "house"];
+        let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+        match crate::core::split_class_and_subclass(cls) {
+            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+            Ok((root, sub)) => {
+                if root == "frame_opening" {
+                    if let Some(s) = sub {
+                        if !FRAME_SUBS.contains(&s) {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "Unknown @intake_posture Frame Opening subclass '{s}' \
+                                     (allowed: {FRAME_SUBS:?})"
+                                ),
+                            ));
+                        } else if fname.eq_ignore_ascii_case("track.frame") && s != "track" {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with track.frame \
+                                     (expected class=frame_opening.track)"
+                                ),
+                            ));
+                        }
+                    }
+                } else {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "Unknown @intake_posture Frame Opening class '{cls}' \
+                             (expected frame_opening.<track|module|house>)"
+                        ),
+                    ));
+                }
+            }
+        }
+    } else if kind == MetadataFileKind::Tablet
+        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
+    {
+        const TABLET_SUBS: &[&str] = &[
+            "abi",
+            "data",
+            "error_codes",
+            "profile",
+            "config",
+            "rules",
+            "rule",
+        ];
+        match crate::core::split_class_and_subclass(cls) {
+            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+            Ok((root, sub)) => {
+                if root == "tablet_opening" {
+                    if let Some(s) = sub
+                        && !TABLET_SUBS.contains(&s)
+                    {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "Unknown @intake_posture Tablet Opening subclass '{s}' \
+                                 (allowed: {TABLET_SUBS:?})"
+                            ),
+                        ));
+                    }
+                } else if root == "toml_opening" {
+                    if let Some(s) = sub
+                        && !rules.open_toml_subclasses.iter().any(|c| c == s)
+                    {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "Unknown @intake_posture legacy Tablet subclass '{s}' \
+                                 (allowed: {:?})",
+                                rules.open_toml_subclasses
+                            ),
+                        ));
+                    }
+                } else {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "Unknown @intake_posture Tablet Opening class '{cls}' \
+                             (expected tablet_opening.<subclass>)"
+                        ),
+                    ));
+                }
             }
         }
     } else if kind == MetadataFileKind::Cmake {
         let cmake_module = is_cmake_module_path(path);
         if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
-            if !rules.open_cmake_classes.is_empty()
-                && !rules.open_cmake_classes.iter().any(|c| c == cls)
-            {
-                hard_errors.push((
-                    None,
-                    format!("Unknown @intake_posture CMake Opening class '{cls}'"),
-                ));
-            } else if cmake_module && cls == "cmake_orchestrator" {
-                hard_errors.push((
-                    None,
-                    "@intake_posture class=cmake_orchestrator used on CMake module (*.cmake) \
-                     (expected class=cmake_module)"
-                        .into(),
-                ));
-            } else if !cmake_module && cls == "cmake_module" {
-                hard_errors.push((
-                    None,
-                    "@intake_posture class=cmake_module used on CMakeLists.txt orchestrator \
-                     (expected class=cmake_orchestrator)"
-                        .into(),
-                ));
+            const CMAKE_SUBS: &[&str] = &["orchestrator", "module"];
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+                Ok((root, sub)) => {
+                    if !rules.open_cmake_classes.is_empty()
+                        && !rules.open_cmake_classes.iter().any(|c| c == root)
+                    {
+                        hard_errors.push((
+                            None,
+                            format!("Unknown @intake_posture CMake Opening class '{cls}'"),
+                        ));
+                    } else if root == "cmake_opening" {
+                        if let Some(s) = sub {
+                            if !CMAKE_SUBS.contains(&s) {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "Unknown @intake_posture CMake Opening subclass '{s}' \
+                                         (allowed: {CMAKE_SUBS:?})"
+                                    ),
+                                ));
+                            } else if cmake_module && s != "module" {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} used on CMake module \
+                                         (*.cmake) (expected class=cmake_opening.module or \
+                                         legacy class=cmake_module)"
+                                    ),
+                                ));
+                            } else if !cmake_module && s != "orchestrator" {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} used on CMakeLists.txt \
+                                         orchestrator (expected class=cmake_opening.orchestrator \
+                                         or legacy class=cmake_orchestrator)"
+                                    ),
+                                ));
+                            }
+                        }
+                    } else if sub.is_some() {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "@intake_posture legacy class={cls} cannot take subclass \
+                                 (use class=cmake_opening.<orchestrator|module>)"
+                            ),
+                        ));
+                    } else if cmake_module && root == "cmake_orchestrator" {
+                        hard_errors.push((
+                            None,
+                            "@intake_posture class=cmake_orchestrator used on CMake module \
+                             (*.cmake) (expected class=cmake_opening.module or legacy \
+                             class=cmake_module)"
+                                .into(),
+                        ));
+                    } else if !cmake_module && root == "cmake_module" {
+                        hard_errors.push((
+                            None,
+                            "@intake_posture class=cmake_module used on CMakeLists.txt \
+                             orchestrator (expected class=cmake_opening.orchestrator or \
+                             legacy class=cmake_orchestrator)"
+                                .into(),
+                        ));
+                    }
+                }
+            }
+        }
+    } else if kind == MetadataFileKind::Makefile {
+        if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
+            let is_fwd_file = path
+                .file_name()
+                .and_then(|s| s.to_str())
+                .is_some_and(|n| n.to_ascii_lowercase().contains("forwarder"));
+            match crate::core::split_class_and_subclass(cls) {
+                Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+                Ok((root, sub)) => {
+                    if !rules.open_makefile_classes.iter().any(|c| c == root) {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "Unknown @intake_posture Makefile Opening class '{cls}' \
+                                 (expected makefile_opening.<hub|forwarder>)"
+                            ),
+                        ));
+                    } else if root == "makefile_opening" {
+                        if let Some(s) = sub {
+                            if !rules.makefile_subclasses.iter().any(|c| c == s) {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "Unknown @intake_posture Makefile subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.makefile_subclasses
+                                    ),
+                                ));
+                            } else if is_fwd_file && s != "forwarder" {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@intake_posture class={cls} conflicts with forwarder \
+                                         template (expected class=makefile_opening.forwarder)"
+                                    ),
+                                ));
+                            }
+                        }
+                    } else if sub.is_some() {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "@intake_posture legacy class={cls} cannot take subclass \
+                                 (use makefile_opening.<hub|forwarder>)"
+                            ),
+                        ));
+                    }
+                }
             }
         }
     } else if kind == MetadataFileKind::C
         && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
     {
         let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
+        let fname_low = path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        let is_sub_orch_tmpl = fname_low.contains("_sub_orchestrator.");
         let is_c_header = ext.eq_ignore_ascii_case("h");
         let is_cpp_header = ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh");
         let is_c_unit = ext.eq_ignore_ascii_case("c");
         let is_cpp_unit = ext.eq_ignore_ascii_case("cpp")
             || ext.eq_ignore_ascii_case("cc")
             || ext.eq_ignore_ascii_case("cxx");
-        if !rules.open_c_classes.is_empty() && !rules.open_c_classes.iter().any(|c| c == cls) {
-            hard_errors.push((
-                None,
-                format!("Unknown @intake_posture C/C++ Opening class '{cls}'"),
-            ));
-        } else if is_c_header && !matches!(cls, "c_header" | "c_sub_orchestrator") {
-            hard_errors.push((
-                None,
-                format!(
-                    "@intake_posture class={cls} conflicts with C header (.h) \
-                     (expected class=c_header or class=c_sub_orchestrator)"
-                ),
-            ));
-        } else if is_cpp_header && !matches!(cls, "cpp_header" | "cpp_sub_orchestrator") {
-            hard_errors.push((
-                None,
-                format!(
-                    "@intake_posture class={cls} conflicts with C++ header (.hpp) \
-                     (expected class=cpp_header or class=cpp_sub_orchestrator)"
-                ),
-            ));
-        } else if is_c_unit && !matches!(cls, "c_unit" | "c_probe") {
-            hard_errors.push((
-                None,
-                format!(
-                    "@intake_posture class={cls} conflicts with C unit (.c) \
-                     (expected class=c_unit or class=c_probe)"
-                ),
-            ));
-        } else if is_cpp_unit && !matches!(cls, "cpp_unit" | "cpp_probe") {
-            hard_errors.push((
-                None,
-                format!(
-                    "@intake_posture class={cls} conflicts with C++ unit (.cpp) \
-                     (expected class=cpp_unit or class=cpp_probe)"
-                ),
-            ));
+        match crate::core::split_class_and_subclass(cls) {
+            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
+            Ok((root, sub)) => {
+                if !rules.open_c_classes.is_empty()
+                    && !rules.open_c_classes.iter().any(|c| c == root)
+                {
+                    hard_errors.push((
+                        None,
+                        format!("Unknown @intake_posture C/C++ Opening class '{cls}'"),
+                    ));
+                } else if root == "c_opening" {
+                    if is_cpp_header || is_cpp_unit {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "@intake_posture class={cls} conflicts with C++ file (.{ext}) \
+                                 (expected class=cpp_opening.<subclass>)"
+                            ),
+                        ));
+                    } else if let Some(s) = sub {
+                        if !rules.c_subclasses.iter().any(|c| c == s) {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "Unknown @intake_posture C Opening subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.c_subclasses
+                                ),
+                            ));
+                        } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with sub-orchestrator \
+                                     template (expected class=c_opening.sub_orchestrator)"
+                                ),
+                            ));
+                        } else if is_c_header
+                            && !matches!(
+                                s,
+                                "base"
+                                    | "header"
+                                    | "sub_orchestrator"
+                                    | "orchestrator"
+                                    | "reader"
+                                    | "abi"
+                            )
+                        {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with C header (.h) \
+                                     (expected base|header|sub_orchestrator|orchestrator|\
+                                     reader|abi)"
+                                ),
+                            ));
+                        } else if is_c_unit && !matches!(s, "unit" | "entry" | "probe") {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with C unit (.c) \
+                                     (expected class=c_opening.unit, c_opening.entry, or \
+                                     c_opening.probe)"
+                                ),
+                            ));
+                        }
+                    }
+                } else if root == "cpp_opening" {
+                    if is_c_header || is_c_unit {
+                        hard_errors.push((
+                            None,
+                            format!(
+                                "@intake_posture class={cls} conflicts with C file (.{ext}) \
+                                 (expected class=c_opening.<subclass>)"
+                            ),
+                        ));
+                    } else if let Some(s) = sub {
+                        if !rules.c_subclasses.iter().any(|c| c == s) {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "Unknown @intake_posture C++ Opening subclass '{s}' \
+                                     (allowed: {:?})",
+                                    rules.c_subclasses
+                                ),
+                            ));
+                        } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with sub-orchestrator \
+                                     template (expected class=cpp_opening.sub_orchestrator)"
+                                ),
+                            ));
+                        } else if is_cpp_header
+                            && !matches!(
+                                s,
+                                "base"
+                                    | "header"
+                                    | "sub_orchestrator"
+                                    | "orchestrator"
+                                    | "reader"
+                                    | "abi"
+                            )
+                        {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with C++ header (.hpp) \
+                                     (expected base|header|sub_orchestrator|orchestrator|\
+                                     reader|abi)"
+                                ),
+                            ));
+                        } else if is_cpp_unit && !matches!(s, "unit" | "entry" | "probe") {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@intake_posture class={cls} conflicts with C++ unit (.cpp) \
+                                     (expected class=cpp_opening.unit, cpp_opening.entry, or \
+                                     cpp_opening.probe)"
+                                ),
+                            ));
+                        }
+                    }
+                } else if sub.is_some() {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "@intake_posture legacy class={cls} cannot take subclass \
+                             (use c_opening.<subclass> or cpp_opening.<subclass>)"
+                        ),
+                    ));
+                } else if is_c_header && !matches!(root, "c_header" | "c_sub_orchestrator") {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "@intake_posture class={cls} conflicts with C header (.h) \
+                             (expected class=c_opening.<header|sub_orchestrator|orchestrator> \
+                             or legacy c_header/c_sub_orchestrator)"
+                        ),
+                    ));
+                } else if is_cpp_header && !matches!(root, "cpp_header" | "cpp_sub_orchestrator") {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "@intake_posture class={cls} conflicts with C++ header (.hpp) \
+                             (expected class=cpp_opening.<header|sub_orchestrator|orchestrator> \
+                             or legacy cpp_header/cpp_sub_orchestrator)"
+                        ),
+                    ));
+                } else if is_c_unit && !matches!(root, "c_unit" | "c_probe") {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "@intake_posture class={cls} conflicts with C unit (.c) \
+                             (expected class=c_opening.<unit|probe> or legacy c_unit/c_probe)"
+                        ),
+                    ));
+                } else if is_cpp_unit && !matches!(root, "cpp_unit" | "cpp_probe") {
+                    hard_errors.push((
+                        None,
+                        format!(
+                            "@intake_posture class={cls} conflicts with C++ unit (.cpp) \
+                             (expected class=cpp_opening.<unit|probe> or legacy cpp_unit/cpp_probe)"
+                        ),
+                    ));
+                }
+            }
         }
     }
 
@@ -1637,6 +2323,7 @@ pub fn audit_opening_with_rules(
                 kind,
                 MetadataFileKind::Toml
                     | MetadataFileKind::Cmake
+                    | MetadataFileKind::Makefile
                     | MetadataFileKind::C
                     | MetadataFileKind::Rust
                     | MetadataFileKind::Go
@@ -1669,6 +2356,75 @@ pub fn audit_opening_with_rules(
                 rules.vault_cols,
                 rules.vault_cols + 1
             ));
+        }
+        if matches!(
+            kind,
+            MetadataFileKind::Toml
+                | MetadataFileKind::Slate
+                | MetadataFileKind::Frame
+                | MetadataFileKind::Tablet
+                | MetadataFileKind::Cmake
+                | MetadataFileKind::Makefile
+                | MetadataFileKind::C
+        ) && profile.has_140_vestibule
+            && hard_errors.is_empty()
+        {
+            match profile.declared_posture.get("class").map(String::as_str) {
+                Some(cls)
+                    if kind == MetadataFileKind::Tablet
+                        && !cls.starts_with("tablet_opening.") =>
+                {
+                    gaps.push(format!(
+                        "legacy:v0.2-tablet-class (upgrade class={cls} to \
+                         tablet_opening.<subclass>)"
+                    ));
+                }
+                Some(cls)
+                    if kind == MetadataFileKind::Makefile
+                        && !cls.starts_with("makefile_opening.") =>
+                {
+                    gaps.push(format!(
+                        "legacy:v0.2-makefile-class (upgrade class={cls} to \
+                         makefile_opening.<hub|forwarder>)"
+                    ));
+                }
+                Some(cls) if !cls.contains('.') => gaps.push(format!(
+                    "legacy:v0.2-subclass (upgrade bare class={cls} to dotted <root>.<subclass>)"
+                )),
+                None => gaps.push(
+                    "legacy:v0.2-subclass (declare dotted class=<root>.<subclass> in \
+                     @intake_posture)"
+                        .into(),
+                ),
+                Some(_) => {}
+            }
+            let schema_tier = profile
+                .declared_posture
+                .get("schema_tier")
+                .map(|v| v.to_ascii_lowercase());
+            match schema_tier.as_deref() {
+                None => gaps.push(
+                    "legacy:v0.2-schema-tier (declare schema_tier=minimum|standard|extended \
+                     in @intake_posture)"
+                        .into(),
+                ),
+                Some("minimum") => gaps.push(
+                    "minimal:schema-tier-minimum (explicit v0.2.0 minimum schema tier)".into(),
+                ),
+                Some(_) => {}
+            }
+            let audience = profile
+                .declared_posture
+                .get("audience")
+                .map(|v| v.to_ascii_lowercase());
+            if schema_tier.as_deref() != Some("minimum")
+                && (audience.as_deref() != Some("tri") || !profile.has_tri_audience)
+            {
+                gaps.push(
+                    "legacy:v0.2-tri-audience (upgrade O.5 & @intake_posture to audience=tri)"
+                        .into(),
+                );
+            }
         }
     } else if rules.open_require_intake_posture && profile.declared_posture.is_empty() {
         gaps.push("intake-posture (@intake_posture t=0 declaration)".into());
@@ -1878,8 +2634,12 @@ mod tests {
             box_roof("O.4: Switches", "[O.4] Z=0 BOX"),
             code("[features]", "[O.4] FEATURES"),
             box_floor("[O.4] END"),
-            aside_roof("O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY", "[O.5] Z=-1 BOX"),
+            aside_roof("O.5: Tri-Audience Mental Model | Z=-1 SANCTUARY", "[O.5] Z=-1 BOX"),
             row("  : For Everyday Builders: Plain checklist before running probes.", "[O.5] HUMAN"),
+            row(
+                "  : For Intermediate Developers: Maps [track] & [features] keys.",
+                "[O.5] MID",
+            ),
             row(
                 "  : For Systems Programmers & Architects: Fixed bounds + zero external deps.",
                 "[O.5] ENGINE",
@@ -1890,8 +2650,13 @@ mod tests {
                 "[O.6] Z=-1 BOX",
             ),
             row(
-                "  : @intake_posture wx_safe=true | zero_deps=true | python=false",
+                "  : @intake_posture class=toml_opening.data | wx_safe=true | zero_deps=true | \
+                 python=false",
                 "[O.6] PROMISE",
+            ),
+            row(
+                "  : @intake_posture+ audience=tri | schema_tier=standard",
+                "[O.6] PROMISE+",
             ),
             row("  : OPENING --> BODY verified cleanly at t = 0.", "[O.6] READY"),
             aside_floor("[O.6] FLOOR"),
@@ -1963,34 +2728,26 @@ mod tests {
 
         let expanded = sample_standard_opening_toml()
             .replace(
-                "O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY",
-                "O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY",
+                "O.5: Tri-Audience Mental Model | Z=-1 SANCTUARY",
+                "O.7: Tri-Audience Mental Model | Z=-1 SANCTUARY",
             )
             .replace(
                 "O.6: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
                 "O.8: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
             )
             .replace("[O.5]", "[O.7]")
-            .replace("[O.6]", "[O.8]")
-            .replace(
-                "@intake_posture wx_safe=true | zero_deps=true | python=false",
-                "@intake_posture wx_safe=true | zero_deps=true | python=false | omit=O.5,O.6",
-            );
+            .replace("[O.6]", "[O.8]");
         let row_line = format!(
             "# || {:<117}|| {:<16}||",
-            "  : @intake_posture wx_safe=true | zero_deps=true | python=false | omit=O.5,O.6",
-            "[O.8] PROMISE"
+            "  : @intake_posture+ audience=tri | schema_tier=standard | omit=O.5,O.6",
+            "[O.8] PROMISE+"
         );
         let orig_line = format!(
             "# || {:<117}|| {:<16}||",
-            "  : @intake_posture wx_safe=true | zero_deps=true | python=false",
-            "[O.8] PROMISE"
+            "  : @intake_posture+ audience=tri | schema_tier=standard",
+            "[O.8] PROMISE+"
         );
-        let post_line = expanded
-            .lines()
-            .find(|l| l.contains("@intake_posture"))
-            .unwrap_or(&orig_line);
-        let expanded_ok = expanded.replacen(post_line, &row_line, 1);
+        let expanded_ok = expanded.replacen(&orig_line, &row_line, 1);
         let mut r_exp = CheckReport::default();
         let a_exp = audit_opening_with_rules(
             Path::new("expanded_o8.toml"),
@@ -2009,6 +2766,54 @@ mod tests {
         assert_eq!(a_exp.profile.chamber_numbers, vec![1, 2, 3, 4, 7, 8]);
         assert!(a_exp.profile.omitted_chambers.contains(&"O.5".to_string()));
         assert!(a_exp.profile.omitted_chambers.contains(&"O.6".to_string()));
+
+        // v0.1.3 bare class + dual-only + no schema_tier -> -1:OUTDATED, 0 errors, PROCEED.
+        let v013 = sample_standard_opening_toml()
+            .replace(
+                "  : For Intermediate Developers: Maps [track] & [features] keys.",
+                "  : Context note inside O.5 chamber.                            ",
+            )
+            .replace("class=toml_opening.data", "class=toml_opening     ")
+            .replace(
+                "  : @intake_posture+ audience=tri | schema_tier=standard",
+                "  : Dual-audience legacy posture check.                 ",
+            );
+        let mut r_leg = CheckReport::default();
+        let a_leg = audit_opening_with_rules(
+            Path::new("v013_open.toml"),
+            &v013,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_leg,
+        );
+        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
+        assert_eq!(r_leg.error_count(), 0);
+        assert_eq!(a_leg.tier, OpeningTier::AlignedOutdated, "gaps: {:?}", a_leg.gaps);
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-subclass")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-schema-tier")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-tri-audience")));
+
+        // v0.2.0 explicit schema_tier=minimum with dotted subclass -> 0:MINIMAL, 0 errors.
+        let v020_min = sample_standard_opening_toml()
+            .replace(
+                "  : For Intermediate Developers: Maps [track] & [features] keys.",
+                "  : Compact v0.2.0 minimum O.5 note.                            ",
+            )
+            .replace(
+                "  : @intake_posture+ audience=tri | schema_tier=standard",
+                "  : @intake_posture+ schema_tier=minimum                ",
+            );
+        let mut r_min = CheckReport::default();
+        let a_min = audit_opening_with_rules(
+            Path::new("v020_min_open.toml"),
+            &v020_min,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_min,
+        );
+        assert_eq!(r_min.verdict(), T4Verdict::Proceed, "{:?}", r_min.issues);
+        assert_eq!(r_min.error_count(), 0);
+        assert_eq!(a_min.tier, OpeningTier::Minimal, "gaps: {:?}", a_min.gaps);
     }
 
     // -------------------------------------------------------------------------
@@ -2157,16 +2962,17 @@ mod tests {
         assert_eq!(a9.tier, OpeningTier::Misaligned);
         assert!(a9.profile.contradictions.len() >= 2);
 
-        let core_omit = sample_standard_opening_toml().replacen(
-            "@intake_posture wx_safe=true | zero_deps=true | python=false",
-            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.3",
-            1,
+        let old_p = format!(
+            "# || {:<117}|| {:<16}||",
+            "  : @intake_posture+ audience=tri | schema_tier=standard",
+            "[O.6] PROMISE+"
         );
-        let core_omit_ok = core_omit.replacen(
-            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.3   ",
-            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.3",
-            1,
+        let new_p = format!(
+            "# || {:<117}|| {:<16}||",
+            "  : @intake_posture+ audience=tri | schema_tier=standard | omit=O.3",
+            "[O.6] PROMISE+"
         );
+        let core_omit_ok = sample_standard_opening_toml().replacen(&old_p, &new_p, 1);
         let mut r10 = CheckReport::default();
         let a10 = audit_opening_with_rules(
             Path::new("omit_core.toml"),
@@ -2179,7 +2985,7 @@ mod tests {
         assert!(a10.profile.contradictions.iter().any(|c| c.contains("O.3")));
 
         let o8_o7_bad = sample_standard_opening_toml()
-            .replace("O.5: Dual-Audience", "O.8: Dual-Audience")
+            .replace("O.5: Tri-Audience", "O.8: Tri-Audience")
             .replace("O.6: Pre-Body", "O.7: Pre-Body");
         let mut r11 = CheckReport::default();
         let a11 = audit_opening_with_rules(
@@ -2208,11 +3014,12 @@ mod tests {
         assert_eq!(a_leg_143.tier, OpeningTier::AlignedOutdated);
         assert_eq!(r_leg_143.error_count(), 0);
 
-        let omit_o0 = sample_standard_opening_toml().replacen(
-            "@intake_posture wx_safe=true | zero_deps=true | python=false",
-            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.0",
-            1,
+        let new_omit0 = format!(
+            "# || {:<117}|| {:<16}||",
+            "  : @intake_posture+ audience=tri | schema_tier=standard | omit=O.0",
+            "[O.6] PROMISE+"
         );
+        let omit_o0 = sample_standard_opening_toml().replacen(&old_p, &new_omit0, 1);
         let mut r_omit0 = CheckReport::default();
         let a_omit0 = audit_opening_with_rules(
             Path::new("omit_o0.toml"),
@@ -2318,7 +3125,9 @@ mod tests {
         );
         assert_eq!(a1.tier, OpeningTier::Misaligned);
         assert!(
-            r1.issues.iter().any(|i| i.message.contains("expected class=cmake_module")),
+            r1.issues
+                .iter()
+                .any(|i| i.message.contains("expected class=cmake_opening.module")),
             "{:?}",
             r1.issues
         );
@@ -2338,10 +3147,41 @@ mod tests {
         );
         assert_eq!(a2.tier, OpeningTier::Misaligned);
         assert!(
-            r2.issues.iter().any(|i| i.message.contains("expected class=cmake_orchestrator")),
+            r2.issues
+                .iter()
+                .any(|i| i.message.contains("expected class=cmake_opening.orchestrator")),
             "{:?}",
             r2.issues
         );
+
+        let v02_mod = include_str!("../../../templates/cmake/opening_block_module.cmake");
+        let mut r3 = CheckReport::default();
+        let a3 = audit_opening_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            &format!("# BLOCK 1:\n{v02_mod}\n# BLOCK 3:\n"),
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r3,
+        );
+        assert_eq!(r3.error_count(), 0, "{:?}", r3.issues);
+        assert_eq!(a3.tier, OpeningTier::Standard, "{:?}", a3.gaps);
+
+        let legacy_mod = v02_mod
+            .replace("class=cmake_opening.module", "class=cmake_module        ")
+            .replace(
+                "audience=tri | schema_tier=template_schema",
+                "no_leak=true                              ",
+            );
+        let mut r4 = CheckReport::default();
+        let a4 = audit_opening_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            &format!("# BLOCK 1:\n{legacy_mod}\n# BLOCK 3:\n"),
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r4,
+        );
+        assert_eq!(r4.error_count(), 0, "{:?}", r4.issues);
+        assert_eq!(a4.tier, OpeningTier::AlignedOutdated, "{:?}", a4.gaps);
     }
 
     #[test]
@@ -2349,6 +3189,10 @@ mod tests {
         let rules = RuleSet::builtin_rev5();
         for (fname, src) in [
             ("opening_block.h", include_str!("../../../templates/c/opening_block.h")),
+            (
+                "opening_block_sub_orchestrator.h",
+                include_str!("../../../templates/c/opening_block_sub_orchestrator.h"),
+            ),
             ("opening_block.c", include_str!("../../../templates/c/opening_block.c")),
             ("opening_block.hpp", include_str!("../../../templates/c/opening_block.hpp")),
             ("opening_block.cpp", include_str!("../../../templates/c/opening_block.cpp")),

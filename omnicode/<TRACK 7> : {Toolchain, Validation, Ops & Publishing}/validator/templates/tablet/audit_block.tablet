@@ -1,0 +1,84 @@
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | <STONE> 4x4 Calipers & DAR | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & STONE CALIPER BENCH (class=tablet_audit.abi | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----+ || [MIN/REQ] A.0   ||
+|| | - [class]   tablet_audit.<abi|error_codes|profile|config|rules> : Passive stone 4x4 calipers, DAR & Proof Sheet.   | || [A.0] HOST_CLS  ||
+|| | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass   : ROOM 4.1 standalone 143+1 collider, count & clamp invariants.     | || [A.0] STEP_1    ||
+|| | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail    : ROOM 4.2 adversarial wall-fracture, W^X & twin-drift fault exits. | || [A.0] STEP_2    ||
+|| | - [A.3]     [STD]     [ASSERT]   Live Relations: ROOM 4.3 read-only omnicheck/playtest commands & 1:1 parity law.  | || [A.0] STEP_3    ||
+|| | - [A.4]     [STD]     [EMERGE]   1-Layer Up    : ROOM 4.4 forward DAG rung, 4-Signal Quad & <STELE> DAR_MAP rows.  | || [A.0] STEP_4    ||
+|| | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet   : ROOM 4.5 Valid/Sound Proof Sheet gating entry into Block 5.       | || [A.0] STEP_5    ||
+|| | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal  : Everyday + Intermediate + Senior/CPI-SI WHY & @audit_contract.    | || [A.0] STEP_6    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+|| +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (Standalone Stone Calipers) | Z=0 ALWAYS_PASS ]----------------+ || [MIN/REQ] A.1   ||
+|| | ROOM 4.1: STANDALONE STRUCTURAL & COUNT CALIPERS (S.1)                                                             | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks exact 143+1 LF geometry, zero blank lines, col-123 pillar & Block 3 record/tier/surface counts.  | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any Section 1 caliper below 0:CATCH stops immediately on obvious wall fracture or table count drift.   | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Static key=value calipers audited non-destructively by omnicheck tablet & Track 0 dual readers.        | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Standalone Geometry & Quota Calipers (ROOM 4.1) ]----------------------------------------------------- | || [A.1.1] BOUNDS  ||
+|| | - - [ Group A.1.1.a: Fixed-Stride Wall & Table Count Calipers ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : vault_cols=143 | rec_bytes=144 | pillar_col=123 | blank_lines=0 | require_5block=true    | || [A.1] RULERS    ||
+|| | [S.1] Quotas      (S.1) : expected_records=3 | expected_tiers=3 | expected_surfaces=2 | ascii_only=true            | || [A.1] QUOTAS    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+|| +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]--------------+ || [MIN/REQ] A.2   ||
+|| | ROOM 4.2: ADVERSARIAL FAULT-INJECTION GUARDRAILS (S.2)                                                             | || [A.2] HEADER    ||
+|| | DOC: WHAT - Declares intentional -1:ROLLBACK and NULL:HALT exits against hostile stone mutations or W^X leaks.     | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves the stone monolith fails closed when walls fracture, rooms invert, or #! scripts sneak inside.  | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Passive guard rows exercised in-memory by omnicheck::auditors::tablet & Floor 5 C/Rust unit tests.     | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Adversarial Wall Fracture & W^X Guardrails (ROOM 4.2) ]----------------------------------------------- | || [A.2.1] FAULTS  ||
+|| | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : reject_wall_or_pillar_fracture -> -1:ROLLBACK on non-143 width, blank line, or bad ||    | || [A.2] WALL_SK   ||
+|| | [S.2] W^X & Seal  (S.2) : reject_wx_or_seal_tamper -> NULL:HALT on CRLF, #! shebang, Python, or corrupt V2 seal    | || [A.2] WX_HALT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+|| +---[ A.3: [STD] [ASSERT] Section 3 - Live Assertions (Twin Parity & Command Matrix) | Z=0 ASSERTIONS ]--------------+ || [STD] A.3 LIVE  ||
+|| | ROOM 4.3: LIVE RELATIONAL INVARIANTS & READ-ONLY VERIFICATION COMMANDS (S.3)                                       | || [A.3] HEADER    ||
+|| | DOC: WHAT - Binds live read-only omnicheck commands and dynamic Block 1..3 <-> sibling .toml parity assertions.    | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Hardcoded snapshots rot; live catches below +1:CLEAR flag Data/Axiom/Twin drift immediately.           | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs omnicheck tablet -v, fmt --check, seal --verify & track0_playtest with zero disk mutation.        | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Twin Parity & Read-Only Commands (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] LIVE    ||
+|| | - - [ Group A.3.1.a: Omnicheck Commands & Sibling Parity ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | [S.3] Verify Cmd  (S.3) : omnicheck tablet -v <target.tablet> | fmt --check | seal --verify | track0_playtest      | || [A.3] COMMANDS  ||
+|| | [S.3] Invariant   (S.3) : ROOM 2.1 == sibling .toml [schema] (1:1 byte-exact) & below_clear -> flag Twin Drift     | || [A.3] REL_INV   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+|| +---[ A.4: [STD] [EMERGE] Section 4 - 1-Layer-Up Emergence, 4-Signal Quad & DAR Map | Z=0 EMERGENCE ]----------------+ || [STD] A.4 EMRG  ||
+|| | ROOM 4.4: FORWARD LADDER RUNG, 4-SIGNAL QUAD & DAR_MAP FAULT-LOCALIZATION STELE (S.4)                              | || [A.4] HEADER    ||
+|| | DOC: WHAT - Places this stone on Rank 0, defines 1-layer-up reader emergence, binds 4 T4 poles & DAR coordinates.  | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG checks stop circularity while O(1) DAR_MAP pointers route faults to the exact room.   | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Combines emergence rule, 4-Signal Quad & carved 4-row DAR_MAP table without looking backward.          | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : rung=Rank 0 Stone -> Floor 5 dual readers & omnicheck 1 layer up (forward_only_dag)      | || [A.4] RUNG      ||
+|| | [S.4] Signal Quad (S.4) : +1:CLEAR -> 4x4 ok | 0:CATCH -> standby | -1:THROW -> DAR_MAP | NULL:TRIPWIRE -> Lock    | || [A.4] QUAD      ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: O(1) Room & Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+|| | DAR_MAP CHECK    | SEC | TARGET_ROOM    | RES | RESTORE ACTION & HALT GATE                                         | || [HDR] DAR_MAP   ||
+|| +------------------+-----+----------------+-----+--------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | check_verify     | A.1 | ROOM 4.1 / B.1 | R20 | Restore 143+1 wall/pillar bounds & record counts | halt=NULL       | || [DAR] VERIFY    ||
+|| | check_validate   | A.2 | ROOM 4.2 / O.2 | R10 | Strip CR/#! & restore W^X passive monolith lock  | halt=NULL       | || [DAR] VALIDATE  ||
+|| | check_assertions | A.3 | ROOM 2.1 / .tm | R15 | Re-sync ROOM 2.1 <-> sibling .toml [schema] 1:1  | halt=NULL       | || [DAR] ASSERT    ||
+|| | check_emergence  | A.4 | ROOM 3.3 / Rdr | R5  | Break cycle & reconcile Floor 5 reader POD keys  | halt=NULL       | || [DAR] EMERGE    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+|| +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]--------------------------------+ || [MIN/REQ] A.5   ||
+|| | ROOM 4.5: PROOF SHEET PINCH GATE (VALIDITY & SOUNDNESS SUMMARY)                                                    | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SEC1..4   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - -+ || [MIN/REQ] A.6   ||
+||   : For Everyday Builders: Runs this stone tablet through four clear checks (counts, safety traps, live twin match,  : || [A.6] HUMAN     ||
+||   :   and upward handoff) before signing the Proof Sheet that lets Block 5 ship it downstream.                       : || [A.6] HUMAN+    ||
+||   : For Intermediate Developers: Pairs [MIN/REQ] calipers & Proof Sheet with [STD] live commands & a 4-row DAR_MAP   : || [A.6] INTERMED  ||
+||   :   stele so any red verification points straight to the broken room, column, or twin key in O(1).                 : || [A.6] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` proving 143+1 wall integrity, sibling   : || [A.6] ENGINE    ||
+||   :   `.toml` parity, 4x4 proofs, DAR localization & Proof Sheet binding before Block 5 handoff.                     : || [A.6] ENGINE+   ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [A.6] CONTRACT  ||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [A.6] CONTRACT+ ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                      : || [A.6] CONTRACT++||
+||   : @audit_contract+ audience=tri | schema_tier=template_schema | subsections=6 | groups=6                           : || [A.6] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
++=========================================================================================================================+===================+

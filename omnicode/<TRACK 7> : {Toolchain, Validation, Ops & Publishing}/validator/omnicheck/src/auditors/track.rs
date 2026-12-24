@@ -548,6 +548,20 @@ fn sweep_track_layers_with(
     }
     dedup_sorted(&mut headers);
     dedup_sorted(&mut cpp_headers);
+    if policy.expected_headers != 0 {
+        let live_total = headers.len() + cpp_headers.len();
+        if live_total != policy.expected_headers {
+            report.push_error(
+                track_dir,
+                None,
+                format!(
+                    "TrackPolicy expected_headers={} disagrees with live disk .h/.hpp count \
+                     ({live_total})",
+                    policy.expected_headers
+                ),
+            );
+        }
+    }
     if headers.is_empty() && cpp_headers.is_empty() {
         report.notes.push(
             "No .h/.hpp headers found under declared header_dirs (C/C++ polyglot sweep ready)"
@@ -650,6 +664,15 @@ pub fn audit_track_dir_with_options(
     };
 
     let eff_rules = policy.effective_ruleset(base_rules);
+    for surf in &policy.required_surfaces {
+        if !track_dir.join(surf).exists() {
+            report.push_error(
+                track_dir,
+                None,
+                format!("TrackPolicy required surface '{surf}' missing on disk"),
+            );
+        }
+    }
     let track_frame = track_dir.join("track.frame");
     if track_frame.is_file() {
         match fs::read(&track_frame) {
@@ -742,13 +765,41 @@ pub fn audit_track_dir_with_options(
                     ),
                 }
             }
-            audit_cmake_modules_in_dir(&shared_cmake, &eff_rules, &mut root_docs, report);
+            let reg_frame = shared_cmake.join("registry.frame");
+            if reg_frame.is_file() {
+                match fs::read(&reg_frame) {
+                    Ok(bytes) => {
+                        audit_frame_with_pair_with_rules(&reg_frame, &bytes, &eff_rules, report);
+                        root_docs.push((reg_frame, bytes));
+                    }
+                    Err(e) => report.push_error(
+                        &reg_frame,
+                        None,
+                        format!("Failed to read shared cmake/registry.frame: {e}"),
+                    ),
+                }
+            }
+            let mut cmake_mod_count =
+                audit_cmake_modules_in_dir(&shared_cmake, &eff_rules, &mut root_docs, report);
             if !policy.track_id.is_empty() {
-                audit_cmake_modules_in_dir(
+                cmake_mod_count += audit_cmake_modules_in_dir(
                     &shared_cmake.join(&policy.track_id),
                     &eff_rules,
                     &mut root_docs,
                     report,
+                );
+            }
+            if policy.expected_cmake_modules != 0
+                && cmake_mod_count != policy.expected_cmake_modules
+            {
+                report.push_error(
+                    &shared_cmake,
+                    None,
+                    format!(
+                        "TrackPolicy expected_cmake_modules={} disagrees with live disk \
+                         .cmake count ({cmake_mod_count})",
+                        policy.expected_cmake_modules
+                    ),
                 );
             }
             crate::auditors::cmake::audit_cmake_registry_parity(
@@ -792,6 +843,7 @@ pub fn audit_track_dir_with_options(
         ),
     }
 
+    let mut total_data_pairs = 0usize;
     for rel_data in &policy.data_dirs {
         let data_dir = track_dir.join(rel_data);
         if !data_dir.is_dir() {
@@ -863,6 +915,11 @@ pub fn audit_track_dir_with_options(
             );
         }
 
+        total_data_pairs += toml_cache
+            .keys()
+            .filter(|k| tablet_cache.contains_key(*k))
+            .count();
+
         if eff_rules.enforce_pair_identity_parity {
             for (stem, toml_bytes) in &toml_cache {
                 if let Some(tab_bytes) = tablet_cache.get(stem) {
@@ -870,6 +927,17 @@ pub fn audit_track_dir_with_options(
                 }
             }
         }
+    }
+    if policy.expected_schema_pairs != 0 && total_data_pairs != policy.expected_schema_pairs {
+        report.push_error(
+            track_dir,
+            None,
+            format!(
+                "TrackPolicy expected_schema_pairs={} disagrees with live disk data/ pairs \
+                 ({total_data_pairs})",
+                policy.expected_schema_pairs
+            ),
+        );
     }
 
     sweep_track_layers_with(
@@ -937,9 +1005,9 @@ fn audit_cmake_modules_in_dir(
     rules: &RuleSet,
     docs: &mut Vec<(PathBuf, Vec<u8>)>,
     report: &mut CheckReport,
-) {
+) -> usize {
     let Ok(entries) = fs::read_dir(dir) else {
-        return;
+        return 0;
     };
     let mut paths: Vec<PathBuf> = entries
         .filter_map(Result::ok)
@@ -952,6 +1020,7 @@ fn audit_cmake_modules_in_dir(
         })
         .collect();
     paths.sort();
+    let count = paths.len();
     for p in paths {
         match fs::read(&p) {
             Ok(bytes) => {
@@ -963,6 +1032,7 @@ fn audit_cmake_modules_in_dir(
             Err(e) => report.push_error(&p, None, format!("Failed to read CMake module: {e}")),
         }
     }
+    count
 }
 
 /// Verifies every Track root file claiming `(KJV, WEB)` Scripture witnesses uses a unique pair.
@@ -971,7 +1041,7 @@ fn verify_unique_track_scripture_pairs(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) {
-    let mut seen: BTreeMap<(String, String), PathBuf> = BTreeMap::new();
+    let mut seen: BTreeMap<(String, String, String, String), PathBuf> = BTreeMap::new();
     for (path, raw) in docs {
         let Ok(text) = std::str::from_utf8(raw) else {
             continue;
@@ -985,15 +1055,39 @@ fn verify_unique_track_scripture_pairs(
             meta.tags.get("scripture_kjv"),
             meta.tags.get("scripture_web"),
         ) {
-            let key = (kjv.clone(), web.clone());
+            let seal_val = meta
+                .tags
+                .get("scripture_seal")
+                .map_or("", String::as_str)
+                .trim();
+            let (mode_tag, third_key) = if seal_val.starts_with("OMNI-SEAL-V2:")
+                && meta.has_block5_third_key
+            {
+                let m = seal_val.split(':').nth(1).unwrap_or("O").to_string();
+                let t = crate::scripture::extract_declared_third_ref(&meta.block5_third_key_line)
+                    .unwrap_or_else(|| meta.block5_third_key_line.trim().to_string())
+                    .to_ascii_lowercase();
+                (m, t)
+            } else {
+                ("V1".to_string(), String::new())
+            };
+            let key = (
+                kjv.trim().to_ascii_lowercase(),
+                web.trim().to_ascii_lowercase(),
+                mode_tag,
+                third_key,
+            );
             if let Some(prev) = seen.get(&key) {
                 report.push_error(
                     path,
                     None,
                     format!(
-                        "Duplicate Scripture witness pair (KJV={}, WEB={}) already used by {}",
-                        key.0,
-                        key.1,
+                        "Duplicate triadic Scripture seal (KJV={}, WEB={}, mode={}, third={}) \
+                         already used by {}",
+                        kjv,
+                        web,
+                        key.2,
+                        key.3,
                         prev.display()
                     ),
                 );

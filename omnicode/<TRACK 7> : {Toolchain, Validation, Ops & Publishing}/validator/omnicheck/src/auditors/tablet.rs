@@ -57,9 +57,10 @@
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, DataPairIdentity, LEGACY_VAULT_COLS, SOVEREIGN_VAULT_COLS, T4Verdict,
-    TABLET_VAULT_COLS, find_carriage_return, find_non_ascii, is_block_banner_line,
-    is_supported_vault_width, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
+    AuditScope, CheckReport, DataPairIdentity, LEGACY_VAULT_COLS, SOVEREIGN_VAULT_COLS, ScopeMode,
+    T4Verdict, TABLET_VAULT_COLS, detect_audit_scope, find_carriage_return, find_non_ascii,
+    is_block_banner_line, is_supported_vault_width, vault_pillar_idx_for_width,
+    vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -268,10 +269,12 @@ pub fn extract_tablet_data_identity(raw: &[u8]) -> Option<DataPairIdentity> {
 /// Enforces eight deterministic checks in O(N) byte-pass speed using configurable
 /// vault geometry, monotonic line-aware `BLOCK 1..5` headers, room alignment,
 /// inner room box closure, and W^X passivity.
-pub fn audit_tablet_content_with_rules(
+/// Audits a `.tablet` passive geometric data file with explicit [`ScopeMode`].
+pub fn audit_tablet_content_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
     report.items_checked += 1;
@@ -303,6 +306,7 @@ pub fn audit_tablet_content_with_rules(
             return;
         }
     };
+    let scope = detect_audit_scope(path, text, scope_mode);
 
     let lines: Vec<&str> = text.lines().collect();
     if lines.len() < 5 {
@@ -349,14 +353,14 @@ pub fn audit_tablet_content_with_rules(
     };
 
     let roof = expected_vault_roof_cols(vault_cols);
-    if lines[0] != roof {
+    if scope.has_block(1) && lines[0] != roof {
         report.push_error(
             path,
             Some(1),
             format!("Tablet missing canonical {vault_cols}-col T-Joint top roof (+===...===+)"),
         );
     }
-    if lines[lines.len() - 1] != roof {
+    if scope.has_block(5) && lines[lines.len() - 1] != roof {
         report.push_error(
             path,
             Some(lines.len()),
@@ -536,42 +540,86 @@ pub fn audit_tablet_content_with_rules(
         }
     }
 
-    let mut prev_line = 0usize;
-    for marker in &rules.required_blocks {
-        let banner_lines: Vec<usize> = lines
-            .iter()
-            .enumerate()
-            .filter_map(|(i, l)| is_block_banner_line(l, marker).then_some(i + 1))
-            .collect();
-        if banner_lines.is_empty() {
-            report.push_error(
-                path,
-                None,
-                format!("Missing mandatory 5-Block banner '{marker}'"),
-            );
-        } else if banner_lines.len() > 1 {
-            report.push_error(
-                path,
-                None,
-                format!(
-                    "Duplicate 5-Block banner '{marker}' ({} occurrences)",
-                    banner_lines.len()
-                ),
-            );
-        } else {
-            let line_no = banner_lines[0];
-            if line_no < prev_line {
+    match scope {
+        AuditScope::WholeFile => {
+            let mut prev_line = 0usize;
+            for marker in &rules.required_blocks {
+                let banner_lines: Vec<usize> = lines
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, l)| is_block_banner_line(l, marker).then_some(i + 1))
+                    .collect();
+                if banner_lines.is_empty() {
+                    report.push_error(
+                        path,
+                        None,
+                        format!("Missing mandatory 5-Block banner '{marker}'"),
+                    );
+                } else if banner_lines.len() > 1 {
+                    report.push_error(
+                        path,
+                        None,
+                        format!(
+                            "Duplicate 5-Block banner '{marker}' ({} occurrences)",
+                            banner_lines.len()
+                        ),
+                    );
+                } else {
+                    let line_no = banner_lines[0];
+                    if line_no < prev_line {
+                        report.push_error(
+                            path,
+                            Some(line_no),
+                            format!("Out-of-order structural banner '{marker}'"),
+                        );
+                    }
+                    prev_line = line_no;
+                }
+            }
+        }
+        AuditScope::BlockUnit { present_mask, .. } => {
+            if present_mask == 0 {
                 report.push_error(
                     path,
-                    Some(line_no),
-                    format!("Out-of-order structural banner '{marker}'"),
+                    None,
+                    "Block-unit tablet audit found 0 structural 'BLOCK 1..5:' banners",
                 );
+            } else {
+                let mut prev_line = 0usize;
+                for (b_idx, marker) in rules.required_blocks.iter().enumerate() {
+                    if (present_mask & (1u8 << b_idx)) == 0 {
+                        continue;
+                    }
+                    let banner_lines: Vec<usize> = lines
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, l)| is_block_banner_line(l, marker).then_some(i + 1))
+                        .collect();
+                    if banner_lines.len() > 1 {
+                        report.push_error(
+                            path,
+                            None,
+                            format!(
+                                "Duplicate 5-Block banner '{marker}' ({} occurrences)",
+                                banner_lines.len()
+                            ),
+                        );
+                    } else if let Some(&line_no) = banner_lines.first() {
+                        if line_no < prev_line {
+                            report.push_error(
+                                path,
+                                Some(line_no),
+                                format!("Out-of-order structural banner '{marker}'"),
+                            );
+                        }
+                        prev_line = line_no;
+                    }
+                }
             }
-            prev_line = line_no;
         }
     }
 
-    if !text.contains("ROOM ") {
+    if !text.contains("ROOM ") && (!scope.is_block_unit() || scope.has_block(3)) {
         report.push_error(
             path,
             None,
@@ -579,61 +627,89 @@ pub fn audit_tablet_content_with_rules(
         );
     }
 
-    let meta_end = text.find("BLOCK 2:").unwrap_or(text.len());
-    let meta_slice = &text[..meta_end];
-    if !rules.wx_markers.iter().any(|m| meta_slice.contains(m.as_str())) {
-        report.push_error(
-            path,
-            None,
-            "Block 1 missing W^X passivity marker (`wx_safe` or `pure_data`)",
-        );
+    if scope.has_block(1) {
+        let meta_end = text.find("BLOCK 2:").unwrap_or(text.len());
+        let meta_slice = &text[..meta_end];
+        if !rules.wx_markers.iter().any(|m| meta_slice.contains(m.as_str())) {
+            report.push_error(
+                path,
+                None,
+                "Block 1 missing W^X passivity marker (`wx_safe` or `pure_data`)",
+            );
+        }
     }
 
-    crate::auditors::metadata::audit_metadata_with_rules(
-        path,
-        text,
-        crate::auditors::metadata::MetadataFileKind::Tablet,
-        rules,
-        report,
-    );
-    crate::auditors::opening::audit_opening_with_rules(
-        path,
-        text,
-        crate::auditors::metadata::MetadataFileKind::Tablet,
-        rules,
-        report,
-    );
-    crate::auditors::body::audit_body_with_rules(
-        path,
-        text,
-        crate::auditors::metadata::MetadataFileKind::Tablet,
-        rules,
-        report,
-    );
-    crate::auditors::audit::audit_audit_with_rules(
-        path,
-        text,
-        crate::auditors::metadata::MetadataFileKind::Tablet,
-        rules,
-        report,
-    );
-    crate::auditors::closing::audit_closing_with_rules(
-        path,
-        text,
-        crate::auditors::metadata::MetadataFileKind::Tablet,
-        rules,
-        report,
-    );
+    if scope.has_block(1) {
+        crate::auditors::metadata::audit_metadata_scoped(
+            path,
+            text,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(2) {
+        crate::auditors::opening::audit_opening_scoped(
+            path,
+            text,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(3) {
+        crate::auditors::body::audit_body_scoped(
+            path,
+            text,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(4) {
+        crate::auditors::audit::audit_audit_scoped(
+            path,
+            text,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(5) {
+        crate::auditors::closing::audit_closing_scoped(
+            path,
+            text,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            rules,
+            scope,
+            report,
+        );
+    }
 
     report.push_trace(
         "tablet",
         path,
         format!(
-            "{} lines ({vault_cols} cols, pillar@{pillar_col}, {} rooms)",
+            "{} lines ({vault_cols} cols, pillar@{pillar_col}, {} rooms, mask=0x{:02X})",
             lines.len(),
-            text.matches("ROOM ").count()
+            text.matches("ROOM ").count(),
+            scope.present_mask()
         ),
     );
+}
+
+/// Audits a `.tablet` passive geometric data file using the given [`RuleSet`].
+pub fn audit_tablet_content_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_tablet_content_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 /// Audits a `.tablet` file using compiled Rev 5 default rules.
@@ -646,16 +722,21 @@ pub fn audit_tablet_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
 // Sub-Assembly 3.2: Companion `.toml` 1:1 Pairing Verifier
 // -----------------------------------------------------------------------------
 
-/// Runs [`audit_tablet_content_with_rules`] and verifies companion `<stem>.toml`
-/// pairing whenever a sibling `.toml` file sits beside the `.tablet` on disk.
-pub fn audit_tablet_with_pair_with_rules(
+/// Runs [`audit_tablet_content_scoped`] and verifies companion `<stem>.toml`
+/// pairing whenever a sibling `.toml` file sits beside a whole `.tablet` on disk.
+pub fn audit_tablet_with_pair_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
-    audit_tablet_content_with_rules(path, raw, rules, report);
+    audit_tablet_content_scoped(path, raw, rules, scope_mode, report);
 
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    if detect_audit_scope(path, raw_str, scope_mode).is_block_unit() {
+        return;
+    }
     let sibling_toml = path.with_extension("toml");
     if sibling_toml.exists()
         && let Some(stem) = path.file_stem().and_then(|s| s.to_str())
@@ -672,6 +753,17 @@ pub fn audit_tablet_with_pair_with_rules(
             );
         }
     }
+}
+
+/// Runs [`audit_tablet_content_with_rules`] and verifies companion `<stem>.toml`
+/// pairing whenever a sibling `.toml` file sits beside the `.tablet` on disk.
+pub fn audit_tablet_with_pair_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_tablet_with_pair_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 /// Runs companion `.toml` pair verification using compiled Rev 5 defaults.
@@ -1079,6 +1171,191 @@ mod tests {
         assert_eq!(ident.id, "omnicode.track0.data.abi.demo");
         assert_eq!(ident.pair_ref, "demo.toml");
         assert_eq!(ident.t4_state, "+1:STANDARD");
+    }
+
+    #[test]
+    fn test_tablet_sec1_always_pass_v020_template_5of5_standard() {
+        let blocks = [
+            include_str!("../../../templates/tablet/metadata_block.tablet"),
+            include_str!("../../../templates/tablet/opening_block.tablet"),
+            include_str!("../../../templates/tablet/body_block.tablet"),
+            include_str!("../../../templates/tablet/audit_block.tablet"),
+            include_str!("../../../templates/tablet/closing_block.tablet"),
+        ];
+        let mut raw_doc = String::new();
+        let mut prev_last: Option<&str> = None;
+        for b in blocks {
+            let mut lines = b.trim_end_matches('\n').lines();
+            if let Some(first) = lines.next() {
+                if prev_last != Some(first) {
+                    raw_doc.push_str(first);
+                    raw_doc.push('\n');
+                }
+                let mut last = first;
+                for ln in lines {
+                    raw_doc.push_str(ln);
+                    raw_doc.push('\n');
+                    last = ln;
+                }
+                prev_last = Some(last);
+            }
+        }
+        let (kjv_w, web_w) = if let Some(root) = crate::scripture::discover_scripture_root() {
+            (
+                crate::scripture::load_witness_from_store(&root, "KJV", "Proverbs 22:28")
+                    .unwrap(),
+                crate::scripture::load_witness_from_store(&root, "WEB", "Proverbs 24:3")
+                    .unwrap(),
+            )
+        } else {
+            return;
+        };
+        let file_id = "omnicode.track0.data.abi.template.tablet";
+        let group_tag = "track0.data.abi";
+        let principle = "Stone vaults keep hardware truth immovable and passive.";
+        let root = crate::scripture::discover_scripture_root().unwrap();
+        let third_w = crate::scripture::derive_third_key_witness(
+            &root,
+            &kjv_w,
+            &web_w,
+            file_id,
+            group_tag,
+            principle,
+            crate::scripture::SealMode::Open,
+        )
+        .unwrap();
+        let third_text = crate::scripture::load_third_key_text(&root, &third_w).unwrap();
+        let pad_sanc = |body: &str, gut: &str| {
+            format!("||   : {:<112} : || {:<15} ||", body, gut)
+        };
+        let pad_box = |body: &str, gut: &str| {
+            format!("|| | {:<114} | || {:<15} ||", body, gut)
+        };
+        let placeholder = concat!(
+            "OMNI-SEAL-V2:O:000000000000000000000000:",
+            "000000000000000000000000000000000000000000000000"
+        );
+        let mut doc = String::new();
+        for ln in raw_doc.lines() {
+            let replaced = if ln.contains("@id ") && ln.contains("omnicode.track<N>") {
+                pad_box(&format!("@id             {file_id}"), "[M.2] ID")
+            } else if ln.contains("@group ") && ln.contains("track<N>.") {
+                pad_box(&format!("@group          {group_tag}"), "[M.2] GROUP")
+            } else if ln.contains("@created ") && ln.contains("<YYYY-MM-DD>") {
+                pad_box("@created        2026-12-23", "[M.3] CREATED")
+            } else if ln.contains("@scripture_kjv ") {
+                pad_sanc("@scripture_kjv Proverbs 22:28", "[Z:-1] KJV (0)")
+            } else if ln.contains("\"<Exact Track 3 KJV") {
+                pad_sanc(
+                    &format!("  \"{}\" [{}]", kjv_w.text, kjv_w.coord.label),
+                    "[Z:-1] ANCHOR",
+                )
+            } else if ln.contains("@scripture_web ") {
+                pad_sanc("@scripture_web Proverbs 24:3", "[Z:-1] WEB (+1)")
+            } else if ln.contains("\"<Exact Track 3 WEB") {
+                pad_sanc(
+                    &format!("  \"{}\" [{}]", web_w.text, web_w.coord.label),
+                    "[Z:-1] LIGHT",
+                )
+            } else if ln.contains("@principle ") {
+                pad_sanc(&format!("@principle     \"{principle}\""), "[M.7] BRIDGE")
+            } else if ln.contains("@scripture_seal ") {
+                pad_sanc(&format!("@scripture_seal {placeholder}"), "[Z:-1] CIPHER")
+            } else if ln.contains("@scripture_third_key ") {
+                pad_sanc(
+                    &format!(
+                        "@scripture_third_key {} (open:WEB) [{}]",
+                        third_w.reference, third_w.coord.label
+                    ),
+                    "[C.5] 3RD_KEY",
+                )
+            } else if ln.contains("\"<Exact Track 3 .txt") {
+                let q = format!("  \"{third_text}\"");
+                let q_fit = if q.len() > 110 {
+                    format!("{}...\"", &q[..106])
+                } else {
+                    q
+                };
+                pad_sanc(&q_fit, "[C.5] 3RD_TXT")
+            } else {
+                ln.to_string()
+            };
+            doc.push_str(&replaced);
+            doc.push('\n');
+        }
+        let shape = crate::scripture::compute_file_shape_digest("tablet", Some(&doc));
+        let tok = crate::scripture::seal_metadata_payload_v2(
+            &kjv_w,
+            &web_w,
+            &third_w,
+            &third_text,
+            file_id,
+            group_tag,
+            principle,
+            &shape,
+        )
+        .unwrap();
+        let sealed = doc.replacen(placeholder, &tok.token, 1);
+
+        let rules = RuleSet::builtin_rev5();
+        let mut r = CheckReport::default();
+        audit_tablet_content_with_rules(
+            Path::new("template.tablet"),
+            sealed.as_bytes(),
+            &rules,
+            &mut r,
+        );
+        assert_eq!(r.verdict(), T4Verdict::Proceed, "issues: {:?}", r.issues);
+
+        let mut rm = CheckReport::default();
+        let am = crate::auditors::metadata::audit_metadata_with_rules(
+            Path::new("template.tablet"),
+            &sealed,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            &rules,
+            &mut rm,
+        );
+        assert_eq!(am.tier, crate::core::MetadataTier::Standard, "meta gaps: {:?}", am.gaps);
+
+        let mut ro = CheckReport::default();
+        let ao = crate::auditors::opening::audit_opening_with_rules(
+            Path::new("template.tablet"),
+            &sealed,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            &rules,
+            &mut ro,
+        );
+        assert_eq!(ao.tier, crate::core::OpeningTier::Standard, "open gaps: {:?}", ao.gaps);
+
+        let mut rb = CheckReport::default();
+        let ab = crate::auditors::body::audit_body_with_rules(
+            Path::new("template.tablet"),
+            &sealed,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            &rules,
+            &mut rb,
+        );
+        assert_eq!(ab.tier, crate::core::BodyTier::Standard, "body gaps: {:?}", ab.gaps);
+
+        let mut ra = CheckReport::default();
+        let aa = crate::auditors::audit::audit_audit_with_rules(
+            Path::new("template.tablet"),
+            &sealed,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            &rules,
+            &mut ra,
+        );
+        assert_eq!(aa.tier, crate::core::AuditTier::Standard, "audit gaps: {:?}", aa.gaps);
+
+        let mut rc = CheckReport::default();
+        let ac = crate::auditors::closing::audit_closing_with_rules(
+            Path::new("template.tablet"),
+            &sealed,
+            crate::auditors::metadata::MetadataFileKind::Tablet,
+            &rules,
+            &mut rc,
+        );
+        assert_eq!(ac.tier, crate::core::ClosingTier::Standard, "close gaps: {:?}", ac.gaps);
     }
 
     // -------------------------------------------------------------------------

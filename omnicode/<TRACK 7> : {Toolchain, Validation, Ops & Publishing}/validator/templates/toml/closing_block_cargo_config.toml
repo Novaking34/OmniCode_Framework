@@ -1,0 +1,62 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=cargo_closing.config | Terminal Output & Rails) | Z=0 T4 OUTPUT PORT ]-------------+ || [MIN/REQ] C.0   ||
+# || | - [class]   cargo_closing.config : Pure `.cargo/config.toml` closing (`[term]` active; C.2..C.3 `[RESERVED]`).   | || [C.0] CLASS     ||
+# || | - [C.1]     [MIN/REQ] [PLAY]    : Native `[term]` (`color`, `unicode` [STD], `progress = {...}` [OPT/EXT]).      | || [C.0] ITEM_1    ||
+# || | - [C.2]     [STD]     [PROJECT] : Comment-only `[RESERVED]` 4 safe-stop exits & Double-Rail diagnostics.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [MIN/REQ] [RECORD]  : Comment-only `[RESERVED]` Proof Card binding `B.1..B.2` + `A.5` Proof Sheet.   | || [C.0] ITEM_3    ||
+# || | - [C.4]     [MIN/REQ] [COMMIT]  : Commit Law gate (`pass_on` | `rest` only) & `cargo_closing.config` contract.   | || [C.0] ITEM_4    ||
+# || | - [C.5]     [MIN/REQ] [WITNESS] : Tri-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.       | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [MIN/REQ] [PLAY] Terminal Presentation Output ([term]) | Z=0 PLAY ]-------------------------------------+ || [MIN/REQ] C.1   ||
+# || | DOC: WHAT - Configures adaptive colors (`color`), 7-bit ASCII glyphs (`unicode`) & inline `progress` bar width.  | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - `.cargo/config.toml` forbids custom tables; keeping active TOML to `[term]` enforces 7-bit logs.     | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - `color` is `[MIN/REQ]`, `unicode = false` is `[STD]`, and `progress = { ... }` is `[OPT/EXT]`.       | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Terminal Color, ASCII & Progress Presentation ([term]) ]-------------------------------------------- | || [C.1.1] TERM_HD ||
+# || | - - [ Group C.1.1.a: 7-Bit ASCII & Progress Bar Output ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+[term]                                                                                                                # | || [C.1] TERM_TBL  ||
+color = "auto"                                                                                                        # | || [C.1] COLOR     ||
+unicode = false                                                                                                       # | || [STD] UNICODE   ||
+progress = { when = "auto", width = 80 }                                                                              # | || [OPT/EXT] PROG  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [STD] [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([RESERVED] per Cargo Config) | Z=0 ]-------+ || [STD] C.2 PROJ  ||
+# || | DOC: WHAT - Comment-framed 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics (`Closing <-- Audit`). | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Zero non-Cargo tables allowed; reverse walk localizes target-dir or alias drift safely before halt.  | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - `[RESERVED]` positions & Double-Rail rules documented inside 143-col comments matching Block 4 `A.5`.| || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions (Comment-Framed) ]------------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+# || | - [proceed]  +1:PROCEED -> colon-free target, offline firewall & all portable aliases resolve cleanly            | || [C.2.1] POS_1   ||
+# || | - [await]    0:AWAIT    -> shared Cargo build routing armed awaiting crate-local build invocation                | || [C.2.1] POS_2   ||
+# || | - [rollback] -1:ROLLBACK -> reverse walk Closing <-- Audit localizes target-dir colon drift or host leak         | || [C.2.1] POS_3   ||
+# || | - [halt]     NULL:HALT  -> Single HALT awaits fix; Double HALT <-- + --> locks config inspection for Operator    | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Double-Rail Reverse Walk Policy (Comment-Framed) ]-------------------------------------------------- | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Reverse Walk & Halt Recovery ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
+# || | - [rails]    double_rail | reverse_walk=Closing <-- Audit (stopping at B2/B1 ruler) | single_halt -> 0:AWAIT     | || [C.2.2] RAILS   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [MIN/REQ] [RECORD] Proof Card Summary ([RESERVED] per Cargo Config Schema) | Z=0 RECORD ]---------------+ || [MIN/REQ] C.3   ||
+# || | ---[ C.3.1: Closing Proof Card Summary (Comment-Framed) ]------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof Reference & Reconciliation ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+# || | proof_sheet_ref : Block 4 A.5 [PROOF] (+1:PROCEED) | body_ref : B.1([alias])+O.1[build]+O.2[net]+C.1[term]       | || [C.3.1] PROOF   ||
+# || | coordinate : v0.2.0-dev | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                   | || [C.3.1] RECON   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [MIN/REQ] [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [MIN/REQ] C.4   ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; omits profiles/t4_state per Cargo config.     : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=cargo_closing.config | archetype=data_contract | role=cargo_config | t4_positions=4    : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ double_rail=true | proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on      : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true | audience=tri                             : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ schema_tier=template_schema | subsections=4 | groups=4                                      : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [MIN/REQ] [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] C.5   ||
+# ||   : For Everyday Builders: Confirms portable aliases, offline builds, clean ASCII logs & colon-free build folder.  : || [C.5] HUMAN     ||
+# ||   : For Intermediate Developers: Uses native `[term]` inline table (`progress`) and keeps C.2..C.3 comment-only.   : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Closes `cargo_closing.config` cleanly (`[term]` active, zero warnings).  : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Colon-free target, offline firewall, aliases & ASCII `[term]` active.       : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Shared Cargo routing rests armed until crate build or check invokes it.     : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags colon drift, host path leak, or alias skew pre-halt.     : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Unknown custom table, CRLF, or broken ALGO-02 seal locks Cargo config.      : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
+# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

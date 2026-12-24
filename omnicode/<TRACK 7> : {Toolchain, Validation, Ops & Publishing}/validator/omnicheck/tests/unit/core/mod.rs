@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.core
 // @layer         Track 7: Verification Floor - Tier 2 Core Unit Isolation
 // @archetype     verification | unit_test_module
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Core Hygiene Kernel (`omnicheck::core`)
@@ -49,7 +49,7 @@ use std::path::Path;
 use omnicheck::core::{
     CORE_MODULE_ID, REQUIRED_BLOCKS, audit_common_hygiene_with_rules, banner_line_over_limit,
     core_self_audit, find_non_ascii, is_block_banner_line, is_core_ready, is_scaffold_heading,
-    url_decode_ascii,
+    is_valid_schema_tier, split_class_and_subclass, strip_unquoted_hash, url_decode_ascii,
 };
 use omnicheck::{CheckReport, RuleSet, T4Verdict};
 
@@ -110,6 +110,30 @@ fn test_unit_core_sec3_invariants_exact_limits_and_decode_guards() {
     assert_eq!(banner_line_over_limit(&"=".repeat(81)), Some(81));
     assert_eq!(url_decode_ascii("safe_%80_%ZZ"), "safe_%80_%ZZ");
     assert_eq!(url_decode_ascii("%7BToolchain%7D"), "{Toolchain}");
+
+    assert_eq!(
+        strip_unquoted_hash("id = 'a#b' # comment"),
+        "id = 'a#b' "
+    );
+    assert_eq!(
+        strip_unquoted_hash("msg = \"x\\\"#y\" # trailing"),
+        "msg = \"x\\\"#y\" "
+    );
+    assert!(is_valid_schema_tier("minimum"));
+    assert!(is_valid_schema_tier("standard"));
+    assert!(is_valid_schema_tier("extended"));
+    assert!(is_valid_schema_tier("template_schema"));
+    assert!(!is_valid_schema_tier("legacy_v0"));
+    assert_eq!(
+        split_class_and_subclass("cargo_opening.config"),
+        Ok(("cargo_opening", Some("config")))
+    );
+    assert_eq!(
+        split_class_and_subclass("toml_body"),
+        Ok(("toml_body", None))
+    );
+    assert!(split_class_and_subclass("cargo_body.").is_err());
+    assert!(split_class_and_subclass("a.b.c").is_err());
 
     let mut r = CheckReport::default();
     r.push_warn(Path::new("w.rs"), None, "note");

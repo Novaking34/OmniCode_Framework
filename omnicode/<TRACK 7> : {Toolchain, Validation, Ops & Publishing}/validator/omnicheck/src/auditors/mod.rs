@@ -61,6 +61,7 @@ pub mod closing;
 pub mod cmake;
 pub mod frame;
 pub mod go_src;
+pub mod makefile;
 pub mod md;
 pub mod metadata;
 pub mod omni_tape;
@@ -81,7 +82,7 @@ pub mod track;
 // -----------------------------------------------------------------------------
 
 /// Ordered list of active format auditor submodule identifiers.
-pub const ACTIVE_AUDITORS: [&str; 17] = [
+pub const ACTIVE_AUDITORS: [&str; 18] = [
     adoc::ADOC_AUDITOR_ID,
     toml::TOML_AUDITOR_ID,
     tablet::TABLET_AUDITOR_ID,
@@ -99,6 +100,7 @@ pub const ACTIVE_AUDITORS: [&str; 17] = [
     closing::CLOSING_AUDITOR_ID,
     cmake::CMAKE_AUDITOR_ID,
     md::MD_AUDITOR_ID,
+    makefile::MAKEFILE_AUDITOR_ID,
 ];
 
 // =============================================================================
@@ -117,8 +119,8 @@ pub const ACTIVE_AUDITORS: [&str; 17] = [
 /// Returns the first encountered invariant violation across [`ACTIVE_AUDITORS`]
 /// or any child format auditor's `Sub-Assembly 4.1` probe.
 pub fn auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 17 {
-        return Err("auditors suite self-audit failed: expected 17 active auditors");
+    if ACTIVE_AUDITORS.len() != 18 {
+        return Err("auditors suite self-audit failed: expected 18 active auditors");
     }
     for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
         if id_a.is_empty() {
@@ -148,6 +150,7 @@ pub fn auditors_self_audit() -> Result<(), &'static str> {
     closing::closing_self_audit()?;
     cmake::cmake_self_audit()?;
     md::md_self_audit()?;
+    makefile::makefile_self_audit()?;
 
     Ok(())
 }
@@ -176,6 +179,7 @@ mod tests {
         assert_eq!(ACTIVE_AUDITORS[8], omni_tape::OMNI_TAPE_AUDITOR_ID);
         assert_eq!(ACTIVE_AUDITORS[9], track::TRACK_AUDITOR_ID);
         assert_eq!(ACTIVE_AUDITORS[16], md::MD_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[17], makefile::MAKEFILE_AUDITOR_ID);
     }
 
     // -------------------------------------------------------------------------
@@ -201,6 +205,7 @@ mod tests {
         assert!(closing::is_closing_auditor_ready());
         assert!(cmake::is_cmake_auditor_ready());
         assert!(md::is_md_auditor_ready());
+        assert!(makefile::is_makefile_auditor_ready());
     }
 
     // -------------------------------------------------------------------------
@@ -209,7 +214,7 @@ mod tests {
 
     #[test]
     fn test_auditors_sec3_invariants_unique_ids_and_count() {
-        assert_eq!(ACTIVE_AUDITORS.len(), 17);
+        assert_eq!(ACTIVE_AUDITORS.len(), 18);
         for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
             assert!(!id_a.is_empty());
             for id_b in ACTIVE_AUDITORS.iter().skip(i + 1) {

@@ -53,21 +53,21 @@
 // =============================================================================
 
 use std::collections::BTreeMap;
-use std::fs;
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, ColumnZone, MetadataTier,
-    find_open_border_adoc_span, inspect_framed_code_line, is_block_banner_line,
-    is_open_border_beam, is_supported_vault_width, strip_vault_comment_prefix,
-    vault_pillar_idx_for_width, vault_room_right_idx_for_width,
+    AuditScope, CheckReport, ColumnZone, GroupCoord, MetadataTier, SubsectionCoord,
+    audit_subsection_group_hierarchy, find_open_border_adoc_span, inspect_framed_code_line,
+    is_block_banner_line, is_open_border_beam, is_supported_vault_width,
+    strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 use crate::scripture::{
-    ScriptureLedger, SealVersion, compute_file_shape_digest, detect_seal_version,
-    discover_default_ledger_path, discover_scripture_root, is_valid_seal_v1_syntax,
-    is_valid_seal_v2_syntax, load_witness_from_store, load_witness_v1_compat,
-    unseal_metadata_payload_v1, unseal_metadata_payload_v2, validate_distinct_witness_refs,
+    SealMode, SealVersion, compute_file_shape_digest, detect_seal_version,
+    discover_scripture_root, group_for_file_id_from_default_ledger, is_valid_seal_v1_syntax,
+    is_valid_seal_v2_syntax, legacy_combinator_gaps_from_default_ledger,
+    load_witness_from_store, load_witness_v1_compat, unseal_metadata_payload_v1,
+    unseal_metadata_payload_v2_with_declared_third, validate_distinct_witness_refs,
 };
 
 /// Canonical module identifier registered inside `ACTIVE_AUDITORS`.
@@ -90,6 +90,8 @@ pub enum MetadataFileKind {
     Slate,
     /// CMake build orchestration manifest (`CMakeLists.txt`).
     Cmake,
+    /// GNU Make command-base orchestrator or forwarder (`Makefile`, `*.mk`).
+    Makefile,
     /// Rust source or test module (`.rs`).
     Rust,
     /// Go source or test module (`.go`).
@@ -106,6 +108,13 @@ impl MetadataFileKind {
         let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
         if name == "CMakeLists.txt" || name.ends_with(".cmake") {
             return Self::Cmake;
+        }
+        if name == "Makefile"
+            || name == "GNUmakefile"
+            || name.starts_with("Makefile.")
+            || name.ends_with(".mk")
+        {
+            return Self::Makefile;
         }
         if name == "go.mod" {
             return Self::Go;
@@ -141,6 +150,7 @@ impl MetadataFileKind {
             Self::Frame => "frame",
             Self::Slate => "slate",
             Self::Cmake => "cmake",
+            Self::Makefile => "makefile",
             Self::Rust => "rust",
             Self::Go => "go",
             Self::C => "c",
@@ -166,6 +176,8 @@ pub struct ExtractedMetadata {
     pub z_markers_found: Vec<String>,
     /// True if dual-audience `PURPOSE & ARCHITECTURAL ROLE` is present in Block 1.
     pub has_purpose_dual_audience: bool,
+    /// True if tri-audience (`Everyday` + `Intermediate` + `Systems/Senior/CPI-SI`) appears.
+    pub has_tri_audience: bool,
     /// True if Block 1 opens a Sovereign (`140` or `143`-col) `+===...===+` hull.
     pub has_140_vault_hull: bool,
     /// Detected width of the Block 1 Sovereign hull (`140`, `143`, or `0` if unframed).
@@ -201,6 +213,10 @@ pub struct ExtractedMetadata {
     pub has_metadata_contract_no_leak: bool,
     /// Optional exploratory Block 1 chambers (`M.10`..`M.99`, `M.X`) beyond `M.0`..`M.9`.
     pub exploratory_modules: Vec<String>,
+    /// Extracted 3-level `Subsection` coordinates (`M.y.z`) inside Block 1.
+    pub subsections_found: Vec<SubsectionCoord>,
+    /// Extracted 4-level `Group` coordinates (`M.y.z.<g>`) inside Block 1.
+    pub groups_found: Vec<GroupCoord>,
     /// True when Block 1 uses modern `100`-col tagged open-border ceilings/floors.
     pub is_open_border_doc: bool,
 }
@@ -252,9 +268,14 @@ pub fn extract_metadata_with_rules(
     if kind.supports_vault_140() {
         inspect_block1_vault_geometry(block1_lines, kind, rules, &mut meta);
     }
+    let (subs, grps, h_errs) = audit_subsection_group_hierarchy('M', block1_lines, 1);
+    meta.subsections_found = subs;
+    meta.groups_found = grps;
+    meta.vault_geometry_errors.extend(h_errs);
 
     let mut has_purpose = false;
     let mut has_everyday = false;
+    let mut has_intermediate = false;
     let mut has_systems = false;
     let mut active_multiline_tag: Option<String> = None;
     let mut adoc_raw_attrs: BTreeMap<String, String> = BTreeMap::new();
@@ -300,13 +321,19 @@ pub fn extract_metadata_with_rules(
 
         if inner.contains("PURPOSE & ARCHITECTURAL ROLE")
             || inner.contains("DUAL-AUDIENCE PURPOSE")
+            || inner.contains("TRI-AUDIENCE")
         {
             has_purpose = true;
         }
-        if inner.contains("For Everyday Builders") || inner.contains("Everyday:") {
+        if inner.contains("For Everyday") || inner.contains("Everyday:") {
             has_everyday = true;
         }
+        if inner.contains("For Intermediate") || inner.contains("Intermediate:") {
+            has_intermediate = true;
+        }
         if inner.contains("For Systems")
+            || inner.contains("For Senior")
+            || inner.contains("CPI-SI")
             || inner.contains("Architect")
             || inner.contains("Systems:")
             || inner.contains("Systems :")
@@ -355,6 +382,7 @@ pub fn extract_metadata_with_rules(
                         &mut meta,
                         &mut has_purpose,
                         &mut has_everyday,
+                        &mut has_intermediate,
                         &mut has_systems,
                     );
                     active_multiline_tag = None;
@@ -370,6 +398,10 @@ pub fn extract_metadata_with_rules(
                 if meta.tags.contains_key("purpose_layman") {
                     has_purpose = true;
                     has_everyday = true;
+                }
+                if meta.tags.contains_key("purpose_intermediate") {
+                    has_purpose = true;
+                    has_intermediate = true;
                 }
                 if meta.tags.contains_key("purpose_expert") {
                     has_purpose = true;
@@ -416,6 +448,7 @@ pub fn extract_metadata_with_rules(
         .cloned()
         .collect();
     meta.has_purpose_dual_audience = has_purpose && has_everyday && has_systems;
+    meta.has_tri_audience = has_purpose && has_everyday && has_intermediate && has_systems;
 
     for raw_line in &lines[block5_idx..] {
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
@@ -593,7 +626,10 @@ fn is_multiline_break_line(inner: &str) -> bool {
         || inner.starts_with("Coordinates:")
         || inner.starts_with("PURPOSE")
         || inner.starts_with("For Everyday")
+        || inner.starts_with("For Intermediate")
+        || inner.starts_with("For Senior")
         || inner.starts_with("For Systems")
+        || inner.starts_with("For Verifiers")
         || inner.starts_with("ROOM ")
         || inner.starts_with("BLOCK ")
         || inner.starts_with("FILE:")
@@ -673,12 +709,16 @@ fn record_doc_attr_tag(
     meta: &mut ExtractedMetadata,
     has_purpose: &mut bool,
     has_everyday: &mut bool,
+    has_intermediate: &mut bool,
     has_systems: &mut bool,
 ) {
     let key = normalize_doc_meta_key(attr_name, MetadataFileKind::Adoc);
     if key == "purpose_layman" && !val.is_empty() {
         *has_purpose = true;
         *has_everyday = true;
+    } else if key == "purpose_intermediate" && !val.is_empty() {
+        *has_purpose = true;
+        *has_intermediate = true;
     } else if key == "purpose_expert" && !val.is_empty() {
         *has_purpose = true;
         *has_systems = true;
@@ -697,6 +737,20 @@ fn parse_at_tag_line(
     kind: MetadataFileKind,
     meta: &mut ExtractedMetadata,
 ) -> Option<String> {
+    if let Some(cont) = after_at.strip_prefix("metadata_contract+") {
+        let rest = cont.trim();
+        if !rest.is_empty() {
+            let entry = meta
+                .tags
+                .entry("metadata_contract".to_string())
+                .or_default();
+            if !entry.is_empty() {
+                entry.push_str(" | ");
+            }
+            entry.push_str(rest);
+        }
+        return None;
+    }
     let mut split_at = after_at.len();
     for (idx, b) in after_at.bytes().enumerate() {
         if !(b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {
@@ -1289,15 +1343,28 @@ pub fn audit_metadata_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) -> MetadataAssessment {
+    audit_metadata_scoped(path, text, kind, rules, AuditScope::WholeFile, report)
+}
+
+/// Audits Block 1 metadata with explicit whole-file vs block-unit [`AuditScope`].
+pub fn audit_metadata_scoped(
+    path: &Path,
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+    scope: AuditScope,
+    report: &mut CheckReport,
+) -> MetadataAssessment {
     let meta = extract_metadata_with_rules(text, kind, rules);
     let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
     let mut gaps: Vec<String> = Vec::new();
+    let is_tpl = scope.is_template_schema();
 
     if rules.require_5block && rules.meta_require_block1_5 {
         if !meta.has_block1_banner {
             hard_errors.push((None, "Missing BLOCK 1: METADATA envelope banner".into()));
         }
-        if !meta.has_block5_banner {
+        if scope.has_block(5) && !meta.has_block5_banner {
             hard_errors.push((None, "Missing BLOCK 5: CLOSING envelope banner".into()));
         }
     }
@@ -1309,21 +1376,28 @@ pub fn audit_metadata_with_rules(
         ));
     }
 
-    if let Some(created) = meta.tags.get("created")
-        && !is_valid_iso_date_prefix(created)
-    {
-        hard_errors.push((
-            None,
-            format!("Invalid @created ISO date '{created}' (YYYY-MM-DD required)"),
-        ));
+    if let Some(created) = meta.tags.get("created") {
+        let trimmed = created.trim();
+        let tpl_placeholder = is_tpl
+            && (trimmed.starts_with("YYYY-MM-DD") || trimmed.starts_with("<YYYY-MM-DD"));
+        if !tpl_placeholder && !is_valid_iso_date_prefix(created) {
+            hard_errors.push((
+                None,
+                format!("Invalid @created ISO date '{created}' (YYYY-MM-DD required)"),
+            ));
+        }
     }
     if let Some(updated) = meta.tags.get("updated") {
-        if !is_valid_iso_date_prefix(updated) {
+        let trimmed = updated.trim();
+        let tpl_placeholder = is_tpl
+            && (trimmed.starts_with("YYYY-MM-DD") || trimmed.starts_with("<YYYY-MM-DD"));
+        if !tpl_placeholder && !is_valid_iso_date_prefix(updated) {
             hard_errors.push((
                 None,
                 format!("Invalid @updated ISO date '{updated}' (YYYY-MM-DD required)"),
             ));
-        } else if let Some(created) = meta.tags.get("created")
+        } else if !tpl_placeholder
+            && let Some(created) = meta.tags.get("created")
             && is_valid_iso_date_prefix(created)
             && updated[..10] < created[..10]
         {
@@ -1367,9 +1441,15 @@ pub fn audit_metadata_with_rules(
     } else {
         rules.adoc_ceiling_cols
     };
+    let template_placeholder_seal = is_tpl
+        && seal_tag.is_some_and(|s| {
+            s.starts_with("OMNI-SEAL-V2:") && (s.contains('<') || s.contains("HEX"))
+        });
     let pending_md_seal = kind == MetadataFileKind::Md
         && seal_tag.is_some_and(|s| s.starts_with("PENDING_"));
-    if pending_md_seal {
+    if template_placeholder_seal {
+        seal_verified_crypto = false;
+    } else if pending_md_seal {
         gaps.push("seal:pending-mint (run seal --mint once md ledger row activates)".into());
     } else if let Some(seal_val) = seal_tag {
         match detect_seal_version(seal_val) {
@@ -1378,7 +1458,7 @@ pub fn audit_metadata_with_rules(
                     None,
                     format!(
                         "Malformed @scripture_seal '{seal_val}' \
-                         (expected {}:<O|C>:<24hex>:<48hex>)",
+                         (expected {}:<O|C|X>:<24hex>:<48hex>)",
                         rules.meta_seal_prefix
                     ),
                 ));
@@ -1388,7 +1468,7 @@ pub fn audit_metadata_with_rules(
                     None,
                     format!(
                         "Malformed @scripture_seal '{seal_val}' \
-                         (expected {}:<O|C>:<24hex>:<48hex>)",
+                         (expected {}:<O|C|X>:<24hex>:<48hex>)",
                         rules.meta_seal_prefix
                     ),
                 ));
@@ -1488,7 +1568,10 @@ pub fn audit_metadata_with_rules(
                                 load_witness_from_store(&sc_root, "WEB", web_ref),
                             ) {
                                 (Ok(kjv_w), Ok(web_w)) => {
-                                    match unseal_metadata_payload_v2(
+                                    let declared_third = meta
+                                        .has_block5_third_key
+                                        .then_some(meta.block5_third_key_line.as_str());
+                                    match unseal_metadata_payload_v2_with_declared_third(
                                         seal_val,
                                         &sc_root,
                                         &kjv_w,
@@ -1497,6 +1580,7 @@ pub fn audit_metadata_with_rules(
                                         &group_tag,
                                         principle,
                                         &shape_digest,
+                                        declared_third,
                                     ) {
                                         Ok((_plain, derived_third, _third_text)) => {
                                             seal_verified_crypto = true;
@@ -1527,11 +1611,16 @@ pub fn audit_metadata_with_rules(
                                                     .block5_third_key_line
                                                     .to_ascii_lowercase();
                                                 let mode_ok = match derived_third.mode {
-                                                    crate::scripture::SealMode::Open => {
+                                                    SealMode::Open => {
                                                         !low.contains("(close:")
+                                                            && !low.contains("(cross:")
                                                     }
-                                                    crate::scripture::SealMode::Close => {
+                                                    SealMode::Close => {
                                                         !low.contains("(open:")
+                                                            && !low.contains("(cross:")
+                                                    }
+                                                    SealMode::CrossLock => {
+                                                        low.contains("(cross:")
                                                     }
                                                 };
                                                 if !mode_ok {
@@ -1547,6 +1636,15 @@ pub fn audit_metadata_with_rules(
                                                     ));
                                                 }
                                             }
+                                            let combo_gaps =
+                                                legacy_combinator_gaps_from_default_ledger(
+                                                    file_id,
+                                                    kjv_ref,
+                                                    web_ref,
+                                                    Some(derived_third.mode),
+                                                    Some(&derived_third.reference),
+                                                );
+                                            legacy_gaps.extend(combo_gaps);
                                         }
                                         Err(e) => hard_errors.push((None, e)),
                                     }
@@ -1641,7 +1739,152 @@ pub fn audit_metadata_with_rules(
                 None,
                 "@metadata_contract missing mandatory no_leak=true lock".into(),
             )),
-            Some(_) => {}
+            Some(pairs) => {
+                let mut schema_tier_val: Option<String> = None;
+                let mut contract_arch: Option<String> = None;
+                for (k, v) in pairs {
+                    let kl = k.to_ascii_lowercase();
+                    let vl = v.to_ascii_lowercase();
+                    if kl == "archetype" {
+                        contract_arch = Some(vl);
+                    } else if kl == "audience" {
+                        if vl == "tri" && !meta.has_tri_audience {
+                            hard_errors.push((
+                                None,
+                                "@metadata_contract claims audience=tri without \
+                                 Everyday + Intermediate + Senior/Systems prose in M.8"
+                                    .into(),
+                            ));
+                        } else if !matches!(vl.as_str(), "dual" | "tri") {
+                            hard_errors.push((
+                                None,
+                                format!("@metadata_contract unknown audience='{v}' (dual|tri)"),
+                            ));
+                        }
+                    } else if kl == "schema_tier" {
+                        if !crate::core::is_valid_schema_tier(&vl) {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@metadata_contract unknown schema_tier='{v}' \
+                                     (minimum|standard|extended|template_schema)"
+                                ),
+                            ));
+                        } else {
+                            schema_tier_val = Some(vl);
+                        }
+                    } else if kl == "subsections" {
+                        match vl.parse::<usize>() {
+                            Ok(expected) if expected != meta.subsections_found.len() => {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@metadata_contract claims subsections={expected} while \
+                                         Block 1 declares {}",
+                                        meta.subsections_found.len()
+                                    ),
+                                ));
+                            }
+                            Err(_) => hard_errors.push((
+                                None,
+                                format!(
+                                    "@metadata_contract subsections='{v}' must be an integer"
+                                ),
+                            )),
+                            _ => {}
+                        }
+                    } else if kl == "groups" {
+                        match vl.parse::<usize>() {
+                            Ok(expected) if expected != meta.groups_found.len() => {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "@metadata_contract claims groups={expected} while \
+                                         Block 1 declares {}",
+                                        meta.groups_found.len()
+                                    ),
+                                ));
+                            }
+                            Err(_) => hard_errors.push((
+                                None,
+                                format!("@metadata_contract groups='{v}' must be an integer"),
+                            )),
+                            _ => {}
+                        }
+                    }
+                }
+                if kind == MetadataFileKind::C
+                    && let Some(ref tier_v) = schema_tier_val
+                {
+                    let ext_low = path
+                        .extension()
+                        .and_then(|e| e.to_str())
+                        .unwrap_or("")
+                        .to_ascii_lowercase();
+                    if let Some(ref arch_v) = contract_arch {
+                        let valid_meta_arch =
+                            if rules.meta_c_archetypes.iter().any(|a| a == arch_v) {
+                                true
+                            } else if let Ok((root, Some(sub))) =
+                                crate::core::split_class_and_subclass(arch_v)
+                            {
+                                let root_ok = match ext_low.as_str() {
+                                    "h" | "c" => root == "c_metadata",
+                                    "hpp" | "hh" | "hxx" | "cpp" | "cc" | "cxx" => {
+                                        root == "cpp_metadata"
+                                    }
+                                    _ => root == "c_metadata" || root == "cpp_metadata",
+                                };
+                                root_ok && rules.c_subclasses.iter().any(|c| c == sub)
+                            } else {
+                                false
+                            };
+                        if !valid_meta_arch {
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "@metadata_contract declares unknown C/C++ archetype \
+                                     '{arch_v}' (expected c_metadata[.<subclass>], \
+                                     cpp_metadata[.<subclass>], or meta_c_archetypes)"
+                                ),
+                            ));
+                        }
+                    }
+                    if let Some(m2_raw) = meta.tags.get("archetype") {
+                        let is_tmpl = tier_v == "template_schema";
+                        for seg in m2_raw.split(['|', '<', '>']) {
+                            let tok = seg.trim();
+                            if tok.is_empty() {
+                                continue;
+                            }
+                            if !is_tmpl && tok.contains(' ') {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "Block 1 M.2 @archetype token '{tok}' is not a bounded \
+                                         v0.2.0 C/C++ category identifier"
+                                    ),
+                                ));
+                                continue;
+                            }
+                            let root = tok.split('.').next().unwrap_or(tok);
+                            let allowed = rules.meta_c_archetypes.iter().any(|a| a == tok)
+                                || rules.body_archetypes.iter().any(|a| a == root)
+                                || rules.meta_c_qualifiers.iter().any(|q| q == tok);
+                            if !allowed {
+                                hard_errors.push((
+                                    None,
+                                    format!(
+                                        "Block 1 M.2 @archetype declares unbounded C/C++ token \
+                                         '{tok}' (use bounded meta_c_archetypes, \
+                                         body_archetypes, or meta_c_qualifiers)"
+                                    ),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -1672,7 +1915,7 @@ pub fn audit_metadata_with_rules(
         if !meta.has_purpose_dual_audience {
             gaps.push("purpose-dual-audience (Everyday + Systems/Architects)".into());
         }
-        if !meta.has_block5_third_key {
+        if scope.has_block(5) && !meta.has_block5_third_key {
             if meta.has_block5_web_echo {
                 legacy_gaps.push(
                     "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)"
@@ -1685,7 +1928,11 @@ pub fn audit_metadata_with_rules(
         let requires_m0_m9_vault = matches!(
             kind,
             MetadataFileKind::Toml
+                | MetadataFileKind::Slate
+                | MetadataFileKind::Frame
+                | MetadataFileKind::Tablet
                 | MetadataFileKind::Cmake
+                | MetadataFileKind::Makefile
                 | MetadataFileKind::C
                 | MetadataFileKind::Rust
                 | MetadataFileKind::Go
@@ -1728,6 +1975,52 @@ pub fn audit_metadata_with_rules(
                 gaps.join(", ")
             ),
         ));
+    }
+
+    if matches!(
+        kind,
+        MetadataFileKind::Toml
+            | MetadataFileKind::Slate
+            | MetadataFileKind::Frame
+            | MetadataFileKind::Tablet
+            | MetadataFileKind::Cmake
+            | MetadataFileKind::Makefile
+            | MetadataFileKind::C
+    ) && meta.has_140_vault_hull
+        && hard_errors.is_empty()
+    {
+        let pairs = meta
+            .metadata_contract_line
+            .as_deref()
+            .and_then(parse_contract_kv_tokens)
+            .unwrap_or_default();
+        let schema_tier = pairs
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("schema_tier"))
+            .map(|(_, v)| v.to_ascii_lowercase());
+        let audience = pairs
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("audience"))
+            .map(|(_, v)| v.to_ascii_lowercase());
+        match schema_tier.as_deref() {
+            None => legacy_gaps.push(
+                "legacy:v0.2-schema-tier (declare schema_tier=minimum|standard|extended \
+                 in @metadata_contract)"
+                    .into(),
+            ),
+            Some("minimum") => {
+                gaps.push("minimal:schema-tier-minimum (explicit v0.2.0 minimum tier)".into());
+            }
+            Some(_) => {}
+        }
+        if schema_tier.as_deref() != Some("minimum")
+            && (audience.as_deref() != Some("tri") || !meta.has_tri_audience)
+        {
+            legacy_gaps.push(
+                "legacy:v0.2-tri-audience (upgrade M.8 & @metadata_contract to audience=tri)"
+                    .into(),
+            );
+        }
     }
 
     gaps.extend(legacy_gaps);
@@ -1780,6 +2073,7 @@ fn finalize_assessment(
         && extracted.detected_vault_cols != 0
         && extracted.detected_vault_cols != rules.vault_cols;
     let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));
+    let only_minimal_gaps = !gaps.is_empty() && gaps.iter().all(|g| g.starts_with("minimal:"));
     let is_legacy_rev5 = !extracted.has_skeleton_marker
         && (extracted.bare_date_line.is_some()
             || extracted.has_purpose_dual_audience
@@ -1792,6 +2086,12 @@ fn finalize_assessment(
         MetadataTier::Misaligned
     } else if gaps.is_empty() {
         MetadataTier::Standard
+    } else if only_minimal_gaps
+        && rules.meta_allow_minimal_skeleton
+        && !is_transitional_140
+        && extracted.bare_date_line.is_none()
+    {
+        MetadataTier::Minimal
     } else if !rules.meta_allow_minimal_skeleton
         || is_transitional_140
         || is_legacy_rev5
@@ -1842,10 +2142,7 @@ fn resolve_group_tag(meta: &ExtractedMetadata, file_id: &str) -> Option<String> 
     if let Some(ref g) = meta.group {
         return Some(g.clone());
     }
-    let path = discover_default_ledger_path()?;
-    let bytes = fs::read(path).ok()?;
-    let ledger = ScriptureLedger::from_toml_bytes(&bytes).ok()?;
-    ledger.group_for_file_id(file_id).map(ToString::to_string)
+    group_for_file_id_from_default_ledger(file_id)
 }
 
 // -----------------------------------------------------------------------------
@@ -2022,6 +2319,7 @@ mod tests {
             row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
             row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
             row(": For Everyday Builders: Clear 140-col Vault.", "[M.8] HUMAN"),
+            row(": For Intermediate Developers: Mapped Z-relief.", "[M.8] MID"),
             row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
             row("+ - [ M.9: METADATA CONTRACT & HANDOFF GATE (Z=-1) ] - +", "[M.9] Z=-1"),
             row(
@@ -2030,6 +2328,10 @@ mod tests {
                     "modules=10 | tags=24 | seal=V2 | no_leak=true"
                 ),
                 "[M.9] CONTRACT",
+            ),
+            row(
+                ": @metadata_contract+ audience=tri | schema_tier=standard",
+                "[M.9] CONTRACT+",
             ),
             top,
         ];
@@ -2126,6 +2428,75 @@ mod tests {
             &mut r_empty,
         );
         assert_eq!(a_empty.tier, MetadataTier::Misaligned);
+
+        // v0.1.3 framed TOML (no schema_tier/audience=tri) -> -1:OUTDATED, 0 errors, PROCEED.
+        let (kjv, web) = sample_witnesses();
+        let principle = "Truthful geometry holds";
+        let (third, third_text) =
+            sample_third_for(&kjv, &web, "omnicode.test.standard", "test.group", principle);
+        let seal_line = src
+            .lines()
+            .find(|l| l.contains("@scripture_seal OMNI-SEAL-V2:"))
+            .unwrap()
+            .to_string();
+        let reseal = |draft: String| -> String {
+            let shape = compute_file_shape_digest("toml", Some(&draft));
+            let tok = seal_metadata_payload_v2(
+                &kjv,
+                &web,
+                &third,
+                &third_text,
+                "omnicode.test.standard",
+                "test.group",
+                principle,
+                &shape,
+            )
+            .unwrap();
+            let new_seal = row(&format!(": @scripture_seal {}", tok.token), "[M.7] CIPHER");
+            draft.replacen(&seal_line, &new_seal, 1)
+        };
+        let old_c_plus =
+            row(": @metadata_contract+ audience=tri | schema_tier=standard", "[M.9] CONTRACT+");
+        let v013_legacy = reseal(
+            src.replace(
+                &row(": For Intermediate Developers: Mapped Z-relief.", "[M.8] MID"),
+                &row(": Context note inside M.8 vault.", "[M.8] NOTE"),
+            )
+            .replace(&old_c_plus, &row(": Handing Static Hemisphere X to Block 2.", "[M.9] GATE")),
+        );
+        let mut r_leg = CheckReport::default();
+        let a_leg = audit_metadata_with_rules(
+            Path::new("v013_legacy.toml"),
+            &v013_legacy,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_leg,
+        );
+        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
+        assert_eq!(r_leg.error_count(), 0);
+        assert_eq!(a_leg.tier, MetadataTier::AlignedOutdated, "gaps: {:?}", a_leg.gaps);
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-schema-tier")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-tri-audience")));
+
+        // v0.2.0 explicit schema_tier=minimum (dual audience ok) -> 0:MINIMAL, 0 errors.
+        let v020_min = reseal(
+            src.replace(
+                &row(": For Intermediate Developers: Mapped Z-relief.", "[M.8] MID"),
+                &row(": Compact v0.2.0 minimum M.8 note.", "[M.8] NOTE"),
+            )
+            .replace(&old_c_plus, &row(": @metadata_contract+ schema_tier=minimum", "[M.9] TIER")),
+        );
+        let mut r_min = CheckReport::default();
+        let a_min = audit_metadata_with_rules(
+            Path::new("v020_min.toml"),
+            &v020_min,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_min,
+        );
+        assert_eq!(r_min.verdict(), T4Verdict::Proceed, "{:?}", r_min.issues);
+        assert_eq!(r_min.error_count(), 0);
+        assert_eq!(a_min.tier, MetadataTier::Minimal, "gaps: {:?}", a_min.gaps);
     }
 
     // -------------------------------------------------------------------------
@@ -2633,6 +3004,11 @@ mod tests {
                 include_str!("../../../templates/toml/metadata_block.toml"),
                 MetadataFileKind::Toml,
                 "toml/metadata_block.toml",
+            ),
+            (
+                include_str!("../../../templates/tablet/metadata_block.tablet"),
+                MetadataFileKind::Tablet,
+                "tablet/metadata_block.tablet",
             ),
             (
                 include_str!("../../../templates/cmake/metadata_block.cmake"),

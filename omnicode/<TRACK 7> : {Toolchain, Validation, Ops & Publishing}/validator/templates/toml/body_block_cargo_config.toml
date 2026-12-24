@@ -1,0 +1,43 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Class B.2 Cargo Config Aliases & Env      | [Z:+1] BODY     || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] [alias] Portable Lanes | [B.2] [OPT/EXT] [env]/[target.*] | [B.3] Tri-Aud/Seal   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & Cargo Config Alias Map (class=cargo_body.config | B.0->B.1..B.3) | Z=0 NAVIGATION ]----+ || [MIN/REQ] B.0   ||
+# || | - [class]  cargo_body.config : Pure `.cargo/config.toml` Body (forbids `[lib]`/`[[bin]]`/`[[test]]`/`[lints]`).  | || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   [alias]      : Portable command lanes (`B.1.1` quality/docs, `B.1.2` test tier). | || [B.0] ITEM_1    ||
+# || | - [B.2]    [OPT/EXT] <Triangle> [env]/[tgt]  : `[RESERVED]` portable env / target-triple drawer (no host paths). | || [B.0] ITEM_2    ||
+# || | - [B.3]    [MIN/REQ] {Circle}   Tri-Aud WHY  : Everyday + Intermediate + Senior/CPI-SI WHY + `@body_contract`.   | || [B.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Square] Portable Clean-Room Cargo Aliases ([alias]) | Z=0 ALIAS COG ]------------------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Exposes short portable Cargo command aliases grouped by lane (`B.1.1` lint/docs, `B.1.2` test tier). | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates ad-hoc shell wrappers while keeping every builder on identical strict warning/test flags. | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Every active key under `[alias]` is counted by `auditors/body.rs` against `portable_aliases=N`.      | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Cross-Track Quality & Documentation Lanes ([alias]) ]----------------------------------------------- | || [B.1.1] XTRACK  ||
+# || | - - [ Group B.1.1.a: Clippy Lint & Rustdoc Lanes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
+[alias]                                                                                                               # | || [B.1.1] AL_SEC  ||
+lint = "clippy --all-targets -- -D warnings"                                                                          # | || [B.1.1] LINT_AL ||
+docs = "doc --no-deps --document-private-items"                                                                       # | || [B.1.1] DOCS_AL ||
+# || | ---[ B.1.2: Targeted Verification Harness Lane ([alias]) ]------------------------------------------------------ | || [B.1.2] TIER_LN ||
+# || | - - [ Group B.1.2.a: Unit Harness Dispatch ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
+test-unit = "test --test unit_tests"                                                                                  # | || [B.1.2] T_UNIT  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [OPT/EXT] <Triangle> Portable Environment & Target Overrides ([RESERVED]) | Z=0 EXT DRAWER ]------------+ || [OPT/EXT] B.2   ||
+# || | DOC: WHAT - Optional `[env]` or `[target.<triple>]` drawer for portable cross-compile settings (`[RESERVED]`).   | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps host-bound paths (`sccache`, `mold`, `/home/...`) out of git while showing where `[env]` goes. | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Example syntax (uncomment only when portable): `[env]` `KEY = { value = "val", relative = true }`.   | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Reserved Optional Workspace Extension Drawer ([RESERVED]) ]----------------------------------------- | || [B.2.1] EXT_HDR ||
+# || | - - [ Group B.2.1.a: Portable Env & Target Triple Slot ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# || | [RESERVED] Zero portable `[env]` or `[target.<triple>]` overrides active in baseline template.                   | || [B.2.1] RESV    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# ||   + - [ B.3: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.3   ||
+# ||   : For Everyday Builders: Short memorable commands (`cargo lint`, `cargo docs`, `cargo test-unit`) run exact      : || [B.3] HUMAN     ||
+# ||   :   strict checks identically on every machine without memorizing long flag strings.                             : || [B.3] HUMAN+    ||
+# ||   : For Intermediate Developers: Groups aliases by lane inside `[alias]` and reserves `B.2` for portable `[env]`   : || [B.3] INTERMED  ||
+# ||   :   or `[target.*]` tables without ever mixing crate targets (`[lib]`/`[[bin]]`) into `.cargo/config.toml`.      : || [B.3] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Enforces `cargo_body.config` (`portable_aliases=3`, `no_leak=true`)      : || [B.3] ENGINE    ||
+# ||   :   inside Option A `143+1` rails paired 1:1 with `.cargo/config.slate` (`slate_body.cargo_config`).             : || [B.3] ENGINE+   ||
+# ||   : @body_contract class=cargo_body.config | archetype=data_contract | portable_aliases=3 | no_leak=true           : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=template_schema | subsections=3 | groups=3                          : || [B.3] CONTRACT+ ||
+# ||   : Workspace Cargo aliases & extension drawer sealed cleanly inside 143+1 cols; yielding baton to Block 4.        : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
+# +=======================================================================================================================+===================+

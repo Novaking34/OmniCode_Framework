@@ -1,0 +1,59 @@
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | <FRAME> Pyramid DAG, Valves & Batons      | [Z:+1] BODY       || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org Map | [B.1] Pyramid Layers | [B.2] Valve Surfaces | [B.3] Baton Seams | [B.4] Tri-Aud/Seal     || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: Internal Order & Composite Shape Map (class=frame_body.track | B.1..B.3 -> B.4 | BODY --> AUDIT) | Z=0 ]--+ || [MIN/REQ] B.0   ||
+|| | - [class]  frame_body.<track|module|house> : Open-ended B.1..B.K-1 + B.x.1..B.x.M shaped structural topology.      | || [B.0] HOST_CLS  ||
+|| | - [B.1]    [MIN/REQ] [Square]   layers   : `<PYRAMID>` stepped `<--!` acyclic downward dependency staircase.       | || [B.0] ITEM_1    ||
+|| | - [B.2]    [STD]     <Triangle> surfaces : `<VALVE>` elastic hardware surfaces pinned to mandatory `min` detent.   | || [B.0] ITEM_2    ||
+|| | - [B.3]    [OPT/EXT] {Circle}   seams    : `<BATON>` directional inbound/outbound wiring across neighboring Tracks.| || [B.0] ITEM_3    ||
+|| | - [B.4]    [MIN/REQ] {Circle}   Tri-Aud  : Everyday + Intermediate + Senior/CPI-SI WHY + `@body_contract`.         | || [B.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+|| +---[ B.1: [MIN/REQ] [Square] <PYRAMID> Downward Organic Layer Hierarchy (Rank 0..2 Acyclic DAG) | Z=0 LAYER DAG ]---+ || [MIN/REQ] B.1   ||
+|| | DOC: WHAT - Draws rank-ordered directories as an indented `<PYRAMID>` staircase gated by `<--!` prerequisites.     | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Visual indentation mirrors load-bearing gravity: wide immutable Rank 0 base supports upper ranks.      | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - `parse_track_policy_frame` & `body.rs` verify rank monotonicity (`dep_rank <= rank`, `acyclic_dag`).   | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Ground Floor Base (Rank 0 Immutable Data) ]----------------------------------------------------------- | || [B.1.1] BASE_R0 ||
+|| | - - [ Group B.1.1.a: Immutable Rank 0 Foundation ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
++==[ layers ]=============================================================================================================+===================+
+|   <PYRAMID> =: [ downward_dag_ranks ]                                                                                 | || [B.1.1] PYR_HDR ||
+|   [0] data    <--! []                                             ( path: "data" )                                    | || [B.1.1] RANK_0  ||
+|| | ---[ B.1.2: Upper Floors (Ranks 1..2 Derived Modules & Tests) ]--------------------------------------------------- | || [B.1.2] UPPER_R ||
+|| | - - [ Group B.1.2.a: Derived Upper Ranks (1..2) ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
+|     [1] include <--! [ "data" ]                                   ( path: "include" )                                 | || [B.1.2] RANK_1  ||
+|       [2] tests <--! [ "data", "include" ]                        ( path: "tests" )                                   | || [B.1.2] RANK_2  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+|| +---[ B.2: [STD] <Triangle> <VALVE> Elastic Hardware Surfaces & Safe Min Detent | Z=0 ELASTICITY ]-------------------+ || [STD] B.2 SURF  ||
+|| | DOC: WHAT - Declares required hardware capability surfaces paired with a mandatory `min` fallback detent.          | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps required hardware contracts visible as a discrete valve so rescue-tier chassis never brick.      | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Pure `.frame` `:=` bindings audited 1:1 against `@body_contract` (`surfaces=2`).                       | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Required Hardware Surfaces & Fallback Detent ]-------------------------------------------------------- | || [B.2.1] SURF_RW ||
+|| | - - [ Group B.2.1.a: Surface Valve & Min Detent ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
++==[ surfaces ]===========================================================================================================+===================+
+|   <VALVE> =: { hardware_surfaces }                                                                                    | || [B.2.1] VLV_HDR ||
+|   [ required := [ "clock_entropy", "storage" ] :: fallback_tier := "min" ]                                            | || [B.2.1] SURFS   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+|| +---[ B.3: [OPT/EXT] {Circle} <BATON> Cross-Track Directional Seam Wiring | Z=0 SEAM WIRING ]------------------------+ || [OPT/EXT] B.3   ||
+|| | DOC: WHAT - Routes inbound upstream feeds, outbound downstream batons & Track 7 audit observer seams.              | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Exposes cross-track coupling visually as directed batons so circular track loops cannot sneak in.      | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Uses `=>` directional lists verified 1:1 with `track.toml` `[seams]`.                                  | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Inbound Feeds, Outbound Batons & Auditor Port ]------------------------------------------------------- | || [B.3.1] SEAM_RW ||
+|| | - - [ Group B.3.1.a: Directional Cross-Track Flows ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
++==[ seams ]==============================================================================================================+===================+
+|   <BATON> =: [ cross_track_flow ]                                                                                     | || [B.3.1] BTN_HDR ||
+|   inbound    => [ "../.agents/host/host_pc_hardware_profile.md" ]                                                     | || [B.3.1] INBOUND ||
+|   outbound   => [ "track_1:bedrock_abi", "track_7:validator_target" ]                                                 | || [B.3.1] OUTBND  ||
+|   audited_by => [ "track_7:validator/omnicheck" ]                                                                     | || [B.3.1] AUDITOR ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+||   + - [ B.4: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] B.4   ||
+||   : For Everyday Builders: Draws the Track like a stepped pyramid -- immutable data at the bottom, active headers    : || [B.4] HUMAN     ||
+||   :   in the middle, and tests on top, with clear arrows showing what feeds in and what hands off outward.           : || [B.4] HUMAN+    ||
+||   : For Intermediate Developers: Uses `<--!` (reverse prerequisite: right side clears before left) so the staircase  : || [B.4] INTERMED  ||
+||   :   encodes real OmniCode causal grammar instead of a flat list while parsing identically to `track.toml`.         : || [B.4] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Implements `frame_body.track` `[PROTO] SYNTYNE` over `layers=3`,           : || [B.4] ENGINE    ||
+||   :   `surfaces=2`, `acyclic_dag=true`, co-located `DOC:` triads & zero Block 2/4/5 section leakage.                 : || [B.4] ENGINE+   ||
+||   : @body_contract class=frame_body.track | archetype=operational | layers=3 | surfaces=2 | acyclic_dag=true         : || [B.4] CONTRACT  ||
+||   : @body_contract+ no_leak=true | audience=tri | schema_tier=template_schema | subsections=4 | groups=4             : || [B.4] CONTRACT+ ||
+||   : Shaped pyramid DAG, surface valve & baton seams sealed inside 143+1 cols; yielding cleanly to Block 4 QA bench.  : || [B.4] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+

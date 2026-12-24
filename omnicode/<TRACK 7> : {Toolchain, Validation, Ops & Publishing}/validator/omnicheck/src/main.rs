@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.bin
 // @layer         Track 7: Automated Toolchain - Standalone CLI Binary (`REEL`)
 // @archetype     operational | thin_cli_binary
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-21
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Clean-Room Track 7 Validator CLI (`omnicheck`)
@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn test_cli_sec3_invariants_identity_and_version() {
         assert_eq!(BINARY_NAME, "omnicheck");
-        assert_eq!(BINARY_VERSION, "0.1.3");
+        assert_eq!(BINARY_VERSION, "0.2.0");
         assert_eq!(OMNICHECK_BIN_ID, "omnicode.track7.validator.omnicheck.bin");
     }
 

@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.audit
 // @layer         Track 7: Automated Toolchain - Tier-2 Isolated Unit Suite
 // @archetype     verification | unit_mirror_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Audit Auditor (`omnicheck::auditors::audit`)
@@ -153,6 +153,37 @@ fn test_unit_audit_sec2_never_fail_rejects_cmake_lie_and_destructive_ops() {
     );
     assert_eq!(a3.tier, AuditTier::Misaligned);
     assert!(a3.profile.has_block_leakage);
+
+    let active_in_cfg = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+        "# @audit_contract class=cargo_audit.config | archetype=data_contract\n",
+        "[audit.invariants]\nmax_line_cols = 100\n",
+        "# BLOCK 5:\n",
+    );
+    let mut r4 = CheckReport::default();
+    let a4 = audit_audit_with_rules(
+        Path::new(".cargo/config.toml"),
+        active_in_cfg,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r4,
+    );
+    assert_eq!(a4.tier, AuditTier::Misaligned);
+
+    let slate_bad = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+        "# @audit_contract class=slate_audit.cmake | archetype=data_contract\n",
+        "# BLOCK 5:\n",
+    );
+    let mut r5 = CheckReport::default();
+    let a5 = audit_audit_with_rules(
+        Path::new(".cargo/config.slate"),
+        slate_bad,
+        MetadataFileKind::Slate,
+        &rules,
+        &mut r5,
+    );
+    assert_eq!(a5.tier, AuditTier::Misaligned);
 }
 
 // -----------------------------------------------------------------------------

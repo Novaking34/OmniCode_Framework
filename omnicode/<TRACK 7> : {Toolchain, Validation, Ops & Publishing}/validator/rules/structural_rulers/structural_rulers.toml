@@ -12,40 +12,42 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 # ||                                                                                                                      || [M.1] OPEN      ||
 # || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ]--------------------------------------------------- | || [M.1.1] ID_LIFE ||
+# || | - - [ Group M.1.1.a: Header Lineage & Identity Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          validator/rules/structural_rulers/structural_rulers.toml                                          | || [M.1] FILE      ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.track7.validator.rules.structural_rulers                                                 | || [M.2] ID        ||
 # || | @group         track7.validator.rules                                                                            | || [M.2] GROUP     ||
 # || | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                    | || [M.2] LAYER     ||
 # || | @archetype     data_contract | structural_rulers | wx_safe                                                       | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_rule_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.b   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-24                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.4] OPEN      ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
-# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
-# || | @role          Authoritative Rulers, Vault Bounds, Envelopes & T4 Verdicts                                       | || [M.4] ROLE      ||
+# || | ---[ M.4.1: Architectural Role, Chassis Envelope & Structural Seams ]------------------------------------------- | || [M.4.1] ROLE_SM ||
+# || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
+# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`, 18 active auditors, 69 Option A templates)   | || [M.4] SYSTEM    ||
+# || | @role          Authoritative Rulers, Vault Bounds, AuditScope (WholeFile|BlockUnit), Envelopes & T4 Verdicts     | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD | 1:1 Twin of structural_rulers.tablet)            | || [M.4] MATURITY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       plain-ascii | W^X pure data | zero-deps TOML contract                                             | || [M.5] PROFILE   ||
 # || | @scale         O(1) ruler truth table paired 1:1 with structural_rulers.tablet and RuleSet::builtin_rev5()       | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        toml_data_contract                                                                                | || [EXT] FORMAT    ||
 # || | @schema_kind   schema_tablet_pair                                                                                | || [EXT] SCHEMA    ||
 # || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
-# || | @tags          domain:rules geometry:option_a wx_safe:true                                                       | || [EXT] CUSTOM    ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @tags          domain:rules geometry:option_a wx_safe:true audit_scope:dual_granularity                          | || [EXT] CUSTOM    ||
+# || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.b   ||
 # || | @seams         pairs: structural_rulers.tablet | out: omnicheck::rules | audited_by: track_7                     | || [M.6] WIRING    ||
-# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; max_line_cols=100; banner=80).     | || [M.6] INVAR 1   ||
-# || |                2. Pure 7-bit printable ASCII; exact 1:1 parity with structural_rulers.tablet and compiled laws.  | || [M.6] INVAR 2   ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; 4-level Block->Section->Sub->Group).    | || [M.6] INVAR 1   ||
+# || |                2. Pure 7-bit ASCII; 1:1 parity with structural_rulers.tablet & AuditScope (WholeFile|BlockUnit). | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
@@ -54,19 +56,22 @@
 # ||   :   "The measuring line shall go out further straight onward to the hill Gareb, and shall turn about to Goah."   : || [Z:-1] LIGHT    ||
 # ||   :   Coordinates: [C94.58] (Zechariah 2:1) | [C81.47] (Jeremiah 31:39) dual-witness ruler coordinates             : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Measuring lines fix the 143+1 LF hull, center spine, and court width                            : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:c01419283627491932130e58:f34f549508ff569c8971b5796b316cea8227a330da0417de       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6442bd4acb47019b365fc012:70eb53bf1a6a710e32c75625e11e36353e9b85e17cc99cbb       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Keeps every column limit, border rule, and safety label in one open, readable sheet   : || [M.8] HUMAN     ||
 # ||   :     so tools agree without guessing numbers hidden inside binary code.                                         : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Establishes canonical RuleSet rulers (143/123/20/72/121 Option A)      : || [M.8] ENGINE    ||
+# ||   :   For Intermediate Developers: Couples 4-level Block->Section->Subsection->Group hierarchy with AuditScope     : || [M.8] INTERMED  ||
+# ||   :     (WholeFile production checks vs BlockUnit template prefabs) across all 18 auditors & 69 Option A templates.: || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Establishes canonical RuleSet rulers (143/123/20/72/121 Option A)      : || [M.8] ENGINE    ||
 # ||   :     with exact 1:1 parity against structural_rulers.tablet and compiled RuleSet::builtin_rev5().               : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
 # ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                             : || [M.9] CONTR_2   ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -87,11 +92,13 @@
 # || | DOC: WHAT - Declares `structural_rulers` identity, Rev 5 lock, `wx_safe` & 1:1 `structural_rulers.tablet`.       | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before any ruler scalar loads.  | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and loaded first by `omnicheck::rules`.        | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Rule Schema Identity & Twin Pairing ([schema]) ]---------------------------------------------------- | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Identity & Coordinate Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 [schema]                                                                                                              # | || [O.1] SCHEMA_TB ||
 id = "omnicode.track7.validator.rules.structural_rulers"                                                              # | || [O.1] ID        ||
 name = "structural_rulers"                                                                                            # | || [O.1] NAME      ||
-version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
 passivity = "wx_safe"                                                                                                 # | || [O.1] WX_SAFE   ||
 tablet_pair = "structural_rulers.tablet"                                                                              # | || [O.1] PAIR      ||
@@ -106,6 +113,8 @@ tablet_pair = "structural_rulers.tablet"                                        
 # || | DOC: WHAT - Fixes canonical `143/123/20/72/121` Option A, `100` tablet/code & `80`-col banner rulers at t = 0.   | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero magic column widths anywhere in OmniCode: every formatter and auditor reads `[rulers]`.         | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - `[rulers]` matches `structural_rulers.tablet` & `RuleSet::builtin_rev5()` 1:1 cleanly.               | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Canonical Column & Option A Vault Geometry Rulers ([rulers]) ]-------------------------------------- | || [O.3.1] RULERS  ||
+# || | - - [ Group O.3.1.a: Line, Tablet & Option A 143+1 Geometry Constants ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 [rulers]                                                                                                              # | || [O.3] RULERS_TB ||
 banner_cols = 80                                                                                                      # | || [O.3] BANNER_80 ||
 max_line_cols = 100                                                                                                   # | || [O.3] CODE_100  ||
@@ -127,14 +136,17 @@ ascii_only = true                                                               
 # || | DOC: HOW  - `omnicheck::rules` verifies `.toml == .tablet == builtin_rev5()` ahead of every auditor run.         | || [O.4] DOC_HOW   ||
 # || | Paired 1:1 with `structural_rulers.tablet`; checked before any Track validation runs in `omnicheck::rules`.      | || [O.4] TARGET    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] MODEL     ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] MODEL     ||
 # ||   : For Everyday Builders: Sets shared page widths and ruler marks before the validator scans a single file.       : || [O.5] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Option A (`143+1 LF = 144 B`) aligns cache/bus geometry with `L(10)=121` : || [O.5] ENGINE    ||
+# ||   : For Intermediate Developers: Separates WholeFile vs BlockUnit AuditScope and binds Option A 143-col widths to  : || [O.5] INTERMED  ||
+# ||   :   18 active auditors & 69 embedded templates (`86` total template files) cleanly from disk parity rules.       : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Option A (`143+1 LF = 144 B`) aligns cache/bus geometry with `L(10)=121` : || [O.5] ENGINE    ||
 # ||   :   court & `X=72` symmetry while co-located `DOC:` lines keep `Data <-> Code <-> Docs` equivalent.              : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] GATE      ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | width_ceiling=143          : || [O.6] POSTURE   ||
-# ||   : @intake_posture+ record_bytes=144 | no_leak=true                                                               : || [O.6] POSTURE+  ||
+# ||   : @intake_posture class=toml_opening.rule | wx_safe=true | zero_deps=true | python=false | width_ceiling=143     : || [O.6] POSTURE   ||
+# ||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                         : || [O.6] POSTURE+  ||
+# ||   : @intake_posture+ subsections=2 | groups=2                                                                      : || [O.6] POSTURE++ ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -152,6 +164,7 @@ ascii_only = true                                                               
 # || | DOC: WHY  - Keeps structural spine tokens in one data table so every language auditor shares identical anchors.  | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Read by `rules.rs` into `RuleSet` and verified 1:1 with `structural_rulers.tablet` Room 4.1.         | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Mandatory 5-Block Bookend Headers ([envelopes]) ]--------------------------------------------------- | || [B.1.1] SPINE   ||
+# || | - - [ Group B.1.1.a: Ordered BLOCK 1..5 Spine ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 [envelopes]                                                                                                           # | || [B.1.1] ENV_TB  ||
 required_blocks = [                                                                                                   # | || [B.1.1] BLK_ST  ||
   "BLOCK 1:",                                                                                                         # | || [B.1.1] BLK_1   ||
@@ -161,6 +174,7 @@ required_blocks = [                                                             
   "BLOCK 5:",                                                                                                         # | || [B.1.1] BLK_5   ||
 ]                                                                                                                     # | || [B.1.1] BLK_END ||
 # || | ---[ B.1.2: W^X Passivity & Scaffold Guard Tokens ]------------------------------------------------------------- | || [B.1.2] WX_GRD  ||
+# || | - - [ Group B.1.2.a: Passivity & Scaffold Tokens ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 wx_markers = ["wx_safe", "pure_data"]                                                                                 # | || [B.1.2] WX_MK   ||
 scaffold_heads = ["PLAY", "PROJECT", "RECORD", "COMMIT"]                                                              # | || [B.1.2] SCFFLD  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -169,16 +183,20 @@ scaffold_heads = ["PLAY", "PROJECT", "RECORD", "COMMIT"]                        
 # || | DOC: WHY  - Makes outcome semantics uniform across Track 0..7 auditors and CI exit handling cleanly.             | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Cross-checked by `rules.rs` and `structural_rulers.tablet` for zero-drift 4-state coverage.          | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Balanced Ternary + NULL Voltage Verdict Tokens ([verdicts]) ]--------------------------------------- | || [B.2.1] TOKENS  ||
+# || | - - [ Group B.2.1.a: Four-Position T4 Voltage Map ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 [verdicts]                                                                                                            # | || [B.2.1] VRD_TB  ||
 proceed = "+1:PROCEED"                                                                                                # | || [B.2.1] VRD_P1  ||
 await = "0:AWAIT"                                                                                                     # | || [B.2.1] VRD_0   ||
 rollback = "-1:ROLLBACK"                                                                                              # | || [B.2.1] VRD_N1  ||
 halt = "NULL:HALT"                                                                                                    # | || [B.2.1] VRD_NL  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
+# ||   + - [ B.3: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.3] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Names the 5 required bookends and 4 outcome signals so every tool speaks clearly.       : || [B.3] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Locks `[envelopes]` & `[verdicts]` tokens for deterministic audit parse. : || [B.3] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | no_leak=true                                        : || [B.3] CONTRACT  ||
+# ||   : For Intermediate Developers: Groups `[envelopes]` and `[verdicts]` under 4-level Subsection->Group headers so  : || [B.3] INTERMED  ||
+# ||   :   every WholeFile & BlockUnit auditor shares one deterministic T4 voltage table.                               : || [B.3] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Locks `[envelopes]` & `[verdicts]` tokens for deterministic audit parse. : || [B.3] ENGINE    ||
+# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ schema_tier=standard | subsections=3 | groups=3                                                : || [B.3] CONTR_2   ||
 # ||   : Structural ruler tables sealed cleanly with DOC & subsections; yielding cleanly to Block 4 QA bench.           : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -201,6 +219,7 @@ halt = "NULL:HALT"                                                              
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on fractured global geometry rulers.          | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.parity]` enforces 1:1 triangle count parity against `structural_rulers.tablet`.              | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Parity Bounds ([audit.parity]) ]--------------------------------------------------- | || [A.1.1] PARITY  ||
+# || | - - [ Group A.1.1.a: Structural Ruler & Envelope Parity Counts ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 [audit.parity]                                                                                                        # | || [A.1.1] PAR_TB  ||
 expected_block_count = 5                                                                                              # | || [A.1.1] BLK_CNT ||
 expected_wx_marker_count = 2                                                                                          # | || [A.1.1] WX_CNT  ||
@@ -213,6 +232,7 @@ require_tablet_pair = true                                                      
 # || | DOC: WHY  - Proves `rules.rs` & `core.rs` reject mismatched pillar columns, missing envelopes & corrupt capsules.| || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without altering files on disk.                | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
 reject_ruler_drift = "returns -1:ROLLBACK when banner/vault/pillar columns drift across twins"                        # | || [A.2.1] DRIFT   ||
 reject_missing_block = "returns -1:ROLLBACK when any of the 5 envelopes disappears"                                   # | || [A.2.1] NO_BLK  ||
@@ -223,6 +243,7 @@ reject_missing_tablet = "triggers NULL:HALT on missing structural_rulers.tablet 
 # || | DOC: WHY  - Zero stale snapshots: `< +1:CLEAR` flags Data Load, Axiom Config, or Theorem Logic drift immediately.| || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Runs `./target/release/omnicheck rules -v` & `seal --verify` non-destructively.                      | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Live Triangle Parity Commands ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 verify_cmd = "./target/release/omnicheck rules -v"                                                                    # | || [A.3.1] VFY_CMD ||
 seal_cmd = "./target/release/omnicheck seal --verify */validator/rules/structural_rulers/*.toml"                      # | || [A.3.1] SEALCMD ||
@@ -234,17 +255,20 @@ below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:
 # || | DOC: WHY  - Global ruler drift breaks every child format; forward DAG + Halting Gate stop cascading geometry bugs| || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` point straight to mismatched ruler keys.      | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 7 Layer 0 (structural rulers -> core.rs, fmt.rs & CLI 1 layer up)"                                # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if 13 rulers, 5 envelopes, or 4 verdicts diverge"                                       # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Quad-State Signal Semantics ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> all 13 ruler keys, 5 envelopes & 4 verdicts match 1:1"                                      # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> legacy 140/100 rulers queued cleanly as VALID/UNSOUND (0:AWAIT)"                                # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> triangle parity count skew or ruler drift via [audit.dar]"                                  # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing structural_rulers.tablet or W^X -> Operator"                                # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
 check_verify = "sec=A.1 | target=[audit.parity] | res=R20 | restore=sync rulers | halt=NULL"                          # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=omnicheck/core.rs | res=R10 | restore=guard widths"                                # | || [A.4.3] DAR_VAL ||
@@ -255,6 +279,8 @@ check_emergence = "sec=A.4 | target=omnicheck/fmt.rs | res=R5 | restore=sync | h
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Valid `0:AWAIT` legacy geometry transitions separate from Sound `+1:PROCEED` rulers.           | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 runs.                          | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([audit.proof_sheet]) ]------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
 sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
@@ -265,12 +291,15 @@ soundness = "SOUND"                                                             
 escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Cross-checks numbers automatically so mistakes in counts or rulers are caught early.    : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive count gate enforcing 1:1 TOML <-> tablet triangle parity.  : || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
-# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   : For Intermediate Developers: Pairs [audit.parity], 4-Signal Quad & DAR pointers so any column drift maps in    : || [A.6] INTERMED  ||
+# ||   :   O(1) back to its owning Block 2/3 ruler across all 18 active auditors.                                       : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive count gate locking 1:1 TOML <-> tablet triangle parity.  : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.rule | archetype=data_contract | verify=true | validate=true                  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -291,6 +320,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || | DOC: WHY  - Zero hidden rule init: `omnicheck::rules` orchestrator loads & distributes Option A column rulers.   | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before consuming `structural_rulers` via `[handoff]`.      | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Rule Baton Consumers & Orchestrator Delegation ([closing.handoff]) ]-------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Handoff Role & Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "rule_contract"                                                                                                # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
@@ -302,12 +332,14 @@ baton_consumers = ["omnicheck_rules", "track_0_to_7", "structural_rulers_tablet"
 # || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> Option A 143/123/20/72/121 rulers sealed 1:1 with tablet pair"                          # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Legacy 140/100 rulers queued safely during staged Option A uplift"                              # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches ruler skew or drift"                           # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks auditor"                                # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Walk & HALT Recovery ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 proof bench)"                                         # | || [C.2.2] R_FWD   ||
@@ -320,24 +352,26 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks rule release for Ope
 # || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proofs.          | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 coordinate before `[COMMIT]` evaluates.                      | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Authoritative State Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.2 ([envelopes] 5 blks + [verdicts] 4 T4)"                                                  # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK7_STRUCTURAL_RULERS_SEALED"                                                                            # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=rule_contract | baton_consumers=3        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract class=toml_closing.rule | archetype=data_contract | role=rule_contract | baton_consumers=3   : || [C.4] CONTRACT  ||
 # ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4               : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms all shared layout numbers are locked and safe for every tool to read.          : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Releases authoritative structural rulers to omnicheck::rules at T4=+1.    : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Releases verified Option A rulers & T4 states across WholeFile & BlockUnit scopes.: || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Releases authoritative structural rulers to omnicheck::rules at T4=+1.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Structural rulers synced 1:1 with tablet & RuleSet; passing baton forward.  : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Legacy 140/100 rulers rest calmly during staged Option A uplift.            : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags column skew or triangle parity drift before halt.        : || [C.5] WIT_N1    ||

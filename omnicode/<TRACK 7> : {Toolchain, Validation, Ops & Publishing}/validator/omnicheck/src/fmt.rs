@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.fmt
 // @layer         Track 7: Automated Toolchain - Template-Driven Frame Formatter
 // @archetype     operational | template_driven_near_aligned_formatter
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-26
-// @updated       2026-11-26
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck` / `omnitool`)
@@ -102,6 +102,15 @@ const EMBEDDED_C_BLOCKS: [&str; 5] = [
     include_str!("../../templates/c/closing_block.h"),
 ];
 
+/// Embedded compile-time C/C++ split-guard sub-orchestrator 5-Block Option A templates.
+const EMBEDDED_C_SUB_ORCH_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/c/metadata_block.h"),
+    include_str!("../../templates/c/opening_block_sub_orchestrator.h"),
+    include_str!("../../templates/c/body_block_sub_orchestrator.h"),
+    include_str!("../../templates/c/audit_block_sub_orchestrator.h"),
+    include_str!("../../templates/c/closing_block_sub_orchestrator.h"),
+];
+
 /// Embedded compile-time TOML 5-Block Option A templates (offline fallback).
 const EMBEDDED_TOML_BLOCKS: [&str; 5] = [
     include_str!("../../templates/toml/metadata_block.toml"),
@@ -111,13 +120,22 @@ const EMBEDDED_TOML_BLOCKS: [&str; 5] = [
     include_str!("../../templates/toml/closing_block.toml"),
 ];
 
-/// Embedded compile-time Cargo-strict TOML 5-Block templates (offline fallback).
+/// Embedded compile-time Cargo crate manifest (`Cargo.toml`) 5-Block templates.
 const EMBEDDED_TOML_CARGO_BLOCKS: [&str; 5] = [
     include_str!("../../templates/toml/metadata_block.toml"),
     include_str!("../../templates/toml/opening_block_cargo.toml"),
     include_str!("../../templates/toml/body_block_cargo.toml"),
     include_str!("../../templates/toml/audit_block_cargo.toml"),
     include_str!("../../templates/toml/closing_block_cargo.toml"),
+];
+
+/// Embedded compile-time Cargo workspace config (`.cargo/config.toml`) 5-Block templates.
+const EMBEDDED_TOML_CARGO_CONFIG_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/toml/metadata_block.toml"),
+    include_str!("../../templates/toml/opening_block_cargo_config.toml"),
+    include_str!("../../templates/toml/body_block_cargo_config.toml"),
+    include_str!("../../templates/toml/audit_block_cargo_config.toml"),
+    include_str!("../../templates/toml/closing_block_cargo_config.toml"),
 ];
 
 /// Embedded compile-time CMake 5-Block Option A templates (offline fallback).
@@ -147,6 +165,60 @@ const EMBEDDED_GO_BLOCKS: [&str; 5] = [
     include_str!("../../templates/go/closing_block.go"),
 ];
 
+/// Embedded compile-time `.frame` 5-Block Option A templates (offline fallback).
+const EMBEDDED_FRAME_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/frame/metadata_block.frame"),
+    include_str!("../../templates/frame/opening_block.frame"),
+    include_str!("../../templates/frame/body_block.frame"),
+    include_str!("../../templates/frame/audit_block.frame"),
+    include_str!("../../templates/frame/closing_block.frame"),
+];
+
+/// Embedded compile-time `.slate` 5-Block Option A templates (offline fallback).
+const EMBEDDED_SLATE_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/slate/metadata_block.slate"),
+    include_str!("../../templates/slate/opening_block.slate"),
+    include_str!("../../templates/slate/body_block.slate"),
+    include_str!("../../templates/slate/audit_block.slate"),
+    include_str!("../../templates/slate/closing_block.slate"),
+];
+
+/// Embedded compile-time CMake `.slate` (`cmake.slate`) 5-Block Option A templates.
+const EMBEDDED_SLATE_CMAKE_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/slate/metadata_block.slate"),
+    include_str!("../../templates/slate/opening_block_cmake.slate"),
+    include_str!("../../templates/slate/body_block_cmake.slate"),
+    include_str!("../../templates/slate/audit_block_cmake.slate"),
+    include_str!("../../templates/slate/closing_block_cmake.slate"),
+];
+
+/// Embedded compile-time `.tablet` 5-Block Option A monolithic stone templates.
+const EMBEDDED_TABLET_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/tablet/metadata_block.tablet"),
+    include_str!("../../templates/tablet/opening_block.tablet"),
+    include_str!("../../templates/tablet/body_block.tablet"),
+    include_str!("../../templates/tablet/audit_block.tablet"),
+    include_str!("../../templates/tablet/closing_block.tablet"),
+];
+
+/// Embedded compile-time GNU Makefile Class A Hub 5-Block Option A templates.
+const EMBEDDED_MAKEFILE_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/makefile/metadata_block.mk"),
+    include_str!("../../templates/makefile/opening_block.mk"),
+    include_str!("../../templates/makefile/body_block.mk"),
+    include_str!("../../templates/makefile/audit_block.mk"),
+    include_str!("../../templates/makefile/closing_block.mk"),
+];
+
+/// Embedded compile-time GNU Makefile Class B Forwarder 5-Block Option A templates.
+const EMBEDDED_MAKEFILE_FORWARDER_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/makefile/metadata_block.mk"),
+    include_str!("../../templates/makefile/opening_block_forwarder.mk"),
+    include_str!("../../templates/makefile/body_block_forwarder.mk"),
+    include_str!("../../templates/makefile/audit_block_forwarder.mk"),
+    include_str!("../../templates/makefile/closing_block_forwarder.mk"),
+];
+
 /// Canonical relative Rust template filenames expected under `validator/templates/`.
 const RUST_TEMPLATE_FILES: [&str; 5] = [
     "rust/metadata_block.rs",
@@ -165,6 +237,15 @@ const C_TEMPLATE_FILES: [&str; 5] = [
     "c/closing_block.h",
 ];
 
+/// Canonical relative C sub-orchestrator template filenames under `validator/templates/`.
+const C_SUB_ORCH_TEMPLATE_FILES: [&str; 5] = [
+    "c/metadata_block.h",
+    "c/opening_block_sub_orchestrator.h",
+    "c/body_block_sub_orchestrator.h",
+    "c/audit_block_sub_orchestrator.h",
+    "c/closing_block_sub_orchestrator.h",
+];
+
 /// Canonical relative TOML template filenames expected under `validator/templates/`.
 const TOML_TEMPLATE_FILES: [&str; 5] = [
     "toml/metadata_block.toml",
@@ -174,13 +255,22 @@ const TOML_TEMPLATE_FILES: [&str; 5] = [
     "toml/closing_block.toml",
 ];
 
-/// Canonical relative Cargo-strict TOML template filenames under `validator/templates/`.
+/// Canonical relative Cargo crate manifest TOML template filenames under `validator/templates/`.
 const TOML_CARGO_TEMPLATE_FILES: [&str; 5] = [
     "toml/metadata_block.toml",
     "toml/opening_block_cargo.toml",
     "toml/body_block_cargo.toml",
     "toml/audit_block_cargo.toml",
     "toml/closing_block_cargo.toml",
+];
+
+/// Canonical relative Cargo workspace config TOML template filenames under `validator/templates/`.
+const TOML_CARGO_CONFIG_TEMPLATE_FILES: [&str; 5] = [
+    "toml/metadata_block.toml",
+    "toml/opening_block_cargo_config.toml",
+    "toml/body_block_cargo_config.toml",
+    "toml/audit_block_cargo_config.toml",
+    "toml/closing_block_cargo_config.toml",
 ];
 
 /// Canonical relative CMake template filenames under `validator/templates/`.
@@ -208,6 +298,60 @@ const GO_TEMPLATE_FILES: [&str; 5] = [
     "go/body_block.go",
     "go/audit_block.go",
     "go/closing_block.go",
+];
+
+/// Canonical relative `.frame` template filenames expected under `validator/templates/`.
+const FRAME_TEMPLATE_FILES: [&str; 5] = [
+    "frame/metadata_block.frame",
+    "frame/opening_block.frame",
+    "frame/body_block.frame",
+    "frame/audit_block.frame",
+    "frame/closing_block.frame",
+];
+
+/// Canonical relative `.slate` template filenames expected under `validator/templates/`.
+const SLATE_TEMPLATE_FILES: [&str; 5] = [
+    "slate/metadata_block.slate",
+    "slate/opening_block.slate",
+    "slate/body_block.slate",
+    "slate/audit_block.slate",
+    "slate/closing_block.slate",
+];
+
+/// Canonical relative CMake `.slate` template filenames under `validator/templates/`.
+const SLATE_CMAKE_TEMPLATE_FILES: [&str; 5] = [
+    "slate/metadata_block.slate",
+    "slate/opening_block_cmake.slate",
+    "slate/body_block_cmake.slate",
+    "slate/audit_block_cmake.slate",
+    "slate/closing_block_cmake.slate",
+];
+
+/// Canonical relative `.tablet` template filenames expected under `validator/templates/`.
+const TABLET_TEMPLATE_FILES: [&str; 5] = [
+    "tablet/metadata_block.tablet",
+    "tablet/opening_block.tablet",
+    "tablet/body_block.tablet",
+    "tablet/audit_block.tablet",
+    "tablet/closing_block.tablet",
+];
+
+/// Canonical relative GNU Makefile Class A Hub template filenames under `validator/templates/`.
+const MAKEFILE_TEMPLATE_FILES: [&str; 5] = [
+    "makefile/metadata_block.mk",
+    "makefile/opening_block.mk",
+    "makefile/body_block.mk",
+    "makefile/audit_block.mk",
+    "makefile/closing_block.mk",
+];
+
+/// Relative GNU Makefile Class B Forwarder template paths under `validator/templates/`.
+const MAKEFILE_FORWARDER_TEMPLATE_FILES: [&str; 5] = [
+    "makefile/metadata_block.mk",
+    "makefile/opening_block_forwarder.mk",
+    "makefile/body_block_forwarder.mk",
+    "makefile/audit_block_forwarder.mk",
+    "makefile/closing_block_forwarder.mk",
 ];
 
 // -----------------------------------------------------------------------------
@@ -255,16 +399,32 @@ pub enum TemplateFamily {
     Rust,
     /// C/C++/ASM Option A (`//` frame, `__ASSEMBLER__` / `extern "C"` & `C.1`).
     C,
+    /// C/C++ split-guard sub-orchestrator Option A (`*_sub_orchestrator.{h,hpp}`).
+    CSubOrchestrator,
     /// General TOML/Slate/Frame Option A (`#` or beam hull, passive data, no `C.1 [EXEC]`).
     Toml,
-    /// Cargo-strict TOML (`Cargo.toml`, `.cargo/config.toml`; no custom `[opening.*]` tables).
+    /// Cargo crate manifest TOML (`Cargo.toml`; forbids custom `[opening.*]` & `[build]`/`[net]`).
     TomlCargo,
-    /// CMake orchestrator Option A (`CMakeLists.txt`, `cmake.slate` & orchestrator templates).
+    /// Cargo workspace config TOML (`.cargo/config.toml`; `[build]`/`[net]`/`[alias]`/`[term]`).
+    TomlCargoConfig,
+    /// CMake orchestrator Option A (`CMakeLists.txt` & orchestrator templates).
     Cmake,
     /// CMake reusable module Option A (`*.cmake` modules with `include_guard(GLOBAL)`).
     CmakeModule,
     /// Go Option A (`//` frame, stdlib-only, zero CGO, `Preflight*` & `C.1 [EXEC]`).
     Go,
+    /// OmniCode `.frame` architectural skeleton Option A (raw timber hull, `track.frame`).
+    Frame,
+    /// OmniCode `.slate` mounted switchboard Option A (`#` hull, `cargo/config.slate`).
+    Slate,
+    /// OmniCode CMake `.slate` build switchboard Option A (`#` hull, `cmake.slate`).
+    SlateCmake,
+    /// OmniCode `.tablet` monolithic engraved stone vault Option A (`||` walls, zero blanks).
+    Tablet,
+    /// GNU Makefile Class A Hub Option A (`#` hull, `.RECIPEPREFIX := >`, `.ONESHELL:`).
+    Makefile,
+    /// GNU Makefile Class B Forwarder Option A (`#` hull, single `$(MAKE) -C` delegation).
+    MakefileForwarder,
 }
 
 impl TemplateFamily {
@@ -273,24 +433,46 @@ impl TemplateFamily {
         match self {
             Self::Rust => "rust",
             Self::C => "c",
+            Self::CSubOrchestrator => "c_sub_orchestrator",
             Self::Toml => "toml",
             Self::TomlCargo => "toml_cargo",
+            Self::TomlCargoConfig => "toml_cargo_config",
             Self::Cmake => "cmake",
             Self::CmakeModule => "cmake_module",
             Self::Go => "go",
+            Self::Frame => "frame",
+            Self::Slate => "slate",
+            Self::SlateCmake => "slate_cmake",
+            Self::Tablet => "tablet",
+            Self::Makefile => "makefile",
+            Self::MakefileForwarder => "makefile_forwarder",
         }
     }
 
     /// Selects canonical template family from target file extension or basename.
     pub fn for_path(path: &Path) -> Self {
         let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-        if name.eq_ignore_ascii_case("CMakeLists.txt") || name.eq_ignore_ascii_case("cmake.slate") {
+        if name.eq_ignore_ascii_case("CMakeLists.txt") {
             return Self::Cmake;
+        }
+        if name == "Makefile"
+            || name == "GNUmakefile"
+            || name.starts_with("Makefile.")
+            || name.ends_with(".mk")
+        {
+            return if name.to_ascii_lowercase().contains("forwarder") {
+                Self::MakefileForwarder
+            } else {
+                Self::Makefile
+            };
         }
         if name.eq_ignore_ascii_case("go.mod") {
             return Self::Go;
         }
-        if crate::auditors::opening::is_cargo_strict_toml_path(path) {
+        if crate::auditors::opening::is_cargo_config_toml_path(path) {
+            return Self::TomlCargoConfig;
+        }
+        if crate::auditors::opening::is_cargo_manifest_toml_path(path) {
             return Self::TomlCargo;
         }
         let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
@@ -298,25 +480,41 @@ impl TemplateFamily {
             Self::Rust
         } else if ext.eq_ignore_ascii_case("go") {
             Self::Go
+        } else if ext.eq_ignore_ascii_case("frame") {
+            Self::Frame
+        } else if ext.eq_ignore_ascii_case("slate") {
+            if name.eq_ignore_ascii_case("cmake.slate") || name.ends_with("_cmake.slate") {
+                Self::SlateCmake
+            } else {
+                Self::Slate
+            }
         } else if ext.eq_ignore_ascii_case("h")
             || ext.eq_ignore_ascii_case("hpp")
+            || ext.eq_ignore_ascii_case("hh")
             || ext.eq_ignore_ascii_case("c")
             || ext.eq_ignore_ascii_case("cc")
             || ext.eq_ignore_ascii_case("cpp")
             || ext.eq_ignore_ascii_case("s")
             || ext.eq_ignore_ascii_case("asm")
         {
-            Self::C
+            if (ext.eq_ignore_ascii_case("h")
+                || ext.eq_ignore_ascii_case("hpp")
+                || ext.eq_ignore_ascii_case("hh"))
+                && name.to_ascii_lowercase().contains("_sub_orchestrator.")
+            {
+                Self::CSubOrchestrator
+            } else {
+                Self::C
+            }
         } else if ext.eq_ignore_ascii_case("cmake") {
             if crate::auditors::opening::is_cmake_module_path(path) {
                 Self::CmakeModule
             } else {
                 Self::Cmake
             }
+        } else if ext.eq_ignore_ascii_case("tablet") {
+            Self::Tablet
         } else if ext.eq_ignore_ascii_case("toml")
-            || ext.eq_ignore_ascii_case("slate")
-            || ext.eq_ignore_ascii_case("frame")
-            || ext.eq_ignore_ascii_case("tablet")
             || ext.eq_ignore_ascii_case("omni")
             || ext.eq_ignore_ascii_case("tape")
         {
@@ -421,16 +619,32 @@ pub struct FmtTemplateSet {
     pub rust: FmtTemplateProfile,
     /// Target profile derived from `templates/c/{metadata..closing}_block.h`.
     pub c: FmtTemplateProfile,
+    /// Target profile derived from `templates/c/*_block_sub_orchestrator.h` + shared Block 1.
+    pub c_sub_orchestrator: FmtTemplateProfile,
     /// Target profile derived from `templates/toml/{metadata..closing}_block.toml`.
     pub toml: FmtTemplateProfile,
-    /// Target profile derived from `templates/toml/opening_block_cargo.toml` + TOML blocks.
+    /// Target profile derived from `templates/toml/*_block_cargo.toml` + shared Block 1.
     pub toml_cargo: FmtTemplateProfile,
+    /// Target profile derived from `templates/toml/*_block_cargo_config.toml` + shared Block 1.
+    pub toml_cargo_config: FmtTemplateProfile,
     /// Target profile derived from `templates/cmake/{metadata..closing}_block.cmake`.
     pub cmake: FmtTemplateProfile,
     /// Target profile derived from `templates/cmake/*_block_module.cmake` + shared Block 1.
     pub cmake_module: FmtTemplateProfile,
     /// Target profile derived from `templates/go/{metadata..closing}_block.go`.
     pub go: FmtTemplateProfile,
+    /// Target profile derived from `templates/frame/{metadata..closing}_block.frame`.
+    pub frame: FmtTemplateProfile,
+    /// Target profile derived from `templates/slate/{metadata..closing}_block.slate`.
+    pub slate: FmtTemplateProfile,
+    /// Target profile derived from `templates/slate/*_block_cmake.slate` + shared Block 1.
+    pub slate_cmake: FmtTemplateProfile,
+    /// Target profile derived from `templates/tablet/{metadata..closing}_block.tablet`.
+    pub tablet: FmtTemplateProfile,
+    /// Target profile derived from `templates/makefile/{metadata..closing}_block.mk`.
+    pub makefile: FmtTemplateProfile,
+    /// Target profile derived from `templates/makefile/*_block_forwarder.mk` + shared Block 1.
+    pub makefile_forwarder: FmtTemplateProfile,
 }
 
 /// Quantitative comparison showing how on- or off-template a scanned file sits.
@@ -582,16 +796,24 @@ pub struct FmtFileResult {
 // Sub-Assembly 3.1: Live Template Discovery, Validation & Target Extraction
 // -----------------------------------------------------------------------------
 
-/// Returns true if all 34 canonical Rust, C, TOML, CMake & Go template files exist under `dir`.
+/// Returns true if all 69 unique canonical Option A template files (15 profiles) exist under `dir`.
 fn has_all_template_files(dir: &Path) -> bool {
     RUST_TEMPLATE_FILES
         .iter()
         .chain(C_TEMPLATE_FILES.iter())
+        .chain(C_SUB_ORCH_TEMPLATE_FILES.iter())
         .chain(TOML_TEMPLATE_FILES.iter())
         .chain(TOML_CARGO_TEMPLATE_FILES.iter())
+        .chain(TOML_CARGO_CONFIG_TEMPLATE_FILES.iter())
         .chain(CMAKE_TEMPLATE_FILES.iter())
         .chain(CMAKE_MODULE_TEMPLATE_FILES.iter())
         .chain(GO_TEMPLATE_FILES.iter())
+        .chain(FRAME_TEMPLATE_FILES.iter())
+        .chain(SLATE_TEMPLATE_FILES.iter())
+        .chain(SLATE_CMAKE_TEMPLATE_FILES.iter())
+        .chain(TABLET_TEMPLATE_FILES.iter())
+        .chain(MAKEFILE_TEMPLATE_FILES.iter())
+        .chain(MAKEFILE_FORWARDER_TEMPLATE_FILES.iter())
         .all(|rel| dir.join(rel).is_file())
 }
 
@@ -755,7 +977,18 @@ impl FmtTemplateProfile {
         let cap = blocks[0]
             .lines()
             .map(|l| l.strip_suffix('\r').unwrap_or(l))
-            .find(|l| is_hull_cap_candidate(l))
+            .find(|l| {
+                is_hull_cap_candidate(l) && {
+                    let (_, rest) = split_comment_prefix(l);
+                    rest.len() > 2 && rest[1..rest.len() - 1].contains('+')
+                }
+            })
+            .or_else(|| {
+                blocks[0]
+                    .lines()
+                    .map(|l| l.strip_suffix('\r').unwrap_or(l))
+                    .find(|l| is_hull_cap_candidate(l))
+            })
             .ok_or_else(|| format!("template ({}) block 1 missing hull cap", family.as_str()))?;
         let (prefix, rest) = split_comment_prefix(cap);
         let target_cols = cap.len();
@@ -785,8 +1018,13 @@ impl FmtTemplateProfile {
                 ));
             }
             block_markers.push(tag);
-            let allow_doc_win =
-                matches!(family, TemplateFamily::C | TemplateFamily::Rust | TemplateFamily::Go);
+            let allow_doc_win = matches!(
+                family,
+                TemplateFamily::C
+                    | TemplateFamily::CSubOrchestrator
+                    | TemplateFamily::Rust
+                    | TemplateFamily::Go
+            );
             let mut in_multiline_doc = false;
             for (lno, raw) in block_txt.lines().enumerate() {
                 let line = raw.strip_suffix('\r').unwrap_or(raw);
@@ -1010,15 +1248,32 @@ impl FmtTemplateSet {
         Ok(Self {
             rust: load(TemplateFamily::Rust, EMBEDDED_RUST_BLOCKS)?,
             c: load(TemplateFamily::C, EMBEDDED_C_BLOCKS)?,
+            c_sub_orchestrator: load(
+                TemplateFamily::CSubOrchestrator,
+                EMBEDDED_C_SUB_ORCH_BLOCKS,
+            )?,
             toml: load(TemplateFamily::Toml, EMBEDDED_TOML_BLOCKS)?,
             toml_cargo: load(TemplateFamily::TomlCargo, EMBEDDED_TOML_CARGO_BLOCKS)?,
+            toml_cargo_config: load(
+                TemplateFamily::TomlCargoConfig,
+                EMBEDDED_TOML_CARGO_CONFIG_BLOCKS,
+            )?,
             cmake: load(TemplateFamily::Cmake, EMBEDDED_CMAKE_BLOCKS)?,
             cmake_module: load(TemplateFamily::CmakeModule, EMBEDDED_CMAKE_MODULE_BLOCKS)?,
             go: load(TemplateFamily::Go, EMBEDDED_GO_BLOCKS)?,
+            frame: load(TemplateFamily::Frame, EMBEDDED_FRAME_BLOCKS)?,
+            slate: load(TemplateFamily::Slate, EMBEDDED_SLATE_BLOCKS)?,
+            slate_cmake: load(TemplateFamily::SlateCmake, EMBEDDED_SLATE_CMAKE_BLOCKS)?,
+            tablet: load(TemplateFamily::Tablet, EMBEDDED_TABLET_BLOCKS)?,
+            makefile: load(TemplateFamily::Makefile, EMBEDDED_MAKEFILE_BLOCKS)?,
+            makefile_forwarder: load(
+                TemplateFamily::MakefileForwarder,
+                EMBEDDED_MAKEFILE_FORWARDER_BLOCKS,
+            )?,
         })
     }
 
-    /// Loads live Rust, C, TOML, CMake & Go templates from explicit directory `dir`.
+    /// Loads live Rust, C, TOML, CMake, Go, Frame, Slate, Tablet & Makefile templates from `dir`.
     ///
     /// # Errors
     /// Returns a diagnostic if any expected template file is unreadable or malformed.
@@ -1026,11 +1281,21 @@ impl FmtTemplateSet {
         Ok(Self {
             rust: load_disk_profile(dir, TemplateFamily::Rust, RUST_TEMPLATE_FILES)?,
             c: load_disk_profile(dir, TemplateFamily::C, C_TEMPLATE_FILES)?,
+            c_sub_orchestrator: load_disk_profile(
+                dir,
+                TemplateFamily::CSubOrchestrator,
+                C_SUB_ORCH_TEMPLATE_FILES,
+            )?,
             toml: load_disk_profile(dir, TemplateFamily::Toml, TOML_TEMPLATE_FILES)?,
             toml_cargo: load_disk_profile(
                 dir,
                 TemplateFamily::TomlCargo,
                 TOML_CARGO_TEMPLATE_FILES,
+            )?,
+            toml_cargo_config: load_disk_profile(
+                dir,
+                TemplateFamily::TomlCargoConfig,
+                TOML_CARGO_CONFIG_TEMPLATE_FILES,
             )?,
             cmake: load_disk_profile(dir, TemplateFamily::Cmake, CMAKE_TEMPLATE_FILES)?,
             cmake_module: load_disk_profile(
@@ -1039,6 +1304,20 @@ impl FmtTemplateSet {
                 CMAKE_MODULE_TEMPLATE_FILES,
             )?,
             go: load_disk_profile(dir, TemplateFamily::Go, GO_TEMPLATE_FILES)?,
+            frame: load_disk_profile(dir, TemplateFamily::Frame, FRAME_TEMPLATE_FILES)?,
+            slate: load_disk_profile(dir, TemplateFamily::Slate, SLATE_TEMPLATE_FILES)?,
+            slate_cmake: load_disk_profile(
+                dir,
+                TemplateFamily::SlateCmake,
+                SLATE_CMAKE_TEMPLATE_FILES,
+            )?,
+            tablet: load_disk_profile(dir, TemplateFamily::Tablet, TABLET_TEMPLATE_FILES)?,
+            makefile: load_disk_profile(dir, TemplateFamily::Makefile, MAKEFILE_TEMPLATE_FILES)?,
+            makefile_forwarder: load_disk_profile(
+                dir,
+                TemplateFamily::MakefileForwarder,
+                MAKEFILE_FORWARDER_TEMPLATE_FILES,
+            )?,
         })
     }
 
@@ -1060,11 +1339,36 @@ impl FmtTemplateSet {
         match TemplateFamily::for_path(path) {
             TemplateFamily::Rust => &self.rust,
             TemplateFamily::C => &self.c,
+            TemplateFamily::CSubOrchestrator => &self.c_sub_orchestrator,
             TemplateFamily::Toml => &self.toml,
             TemplateFamily::TomlCargo => &self.toml_cargo,
+            TemplateFamily::TomlCargoConfig => &self.toml_cargo_config,
             TemplateFamily::Cmake => &self.cmake,
             TemplateFamily::CmakeModule => &self.cmake_module,
             TemplateFamily::Go => &self.go,
+            TemplateFamily::Frame => &self.frame,
+            TemplateFamily::Slate => &self.slate,
+            TemplateFamily::SlateCmake => &self.slate_cmake,
+            TemplateFamily::Tablet => &self.tablet,
+            TemplateFamily::Makefile => &self.makefile,
+            TemplateFamily::MakefileForwarder => &self.makefile_forwarder,
+        }
+    }
+
+    /// Returns the matching [`FmtTemplateProfile`] using both `path` and `text` cues
+    /// (distinguishing Class B Makefile forwarders and Class B C/C++ sub-orchestrators).
+    pub fn profile_for_path_and_text(&self, path: &Path, text: &str) -> &FmtTemplateProfile {
+        let base = self.profile_for_path(path);
+        if base.family == TemplateFamily::Makefile
+            && crate::auditors::opening::is_makefile_forwarder_path(path, text)
+        {
+            &self.makefile_forwarder
+        } else if base.family == TemplateFamily::C
+            && crate::auditors::opening::is_c_sub_orchestrator_path(path, text)
+        {
+            &self.c_sub_orchestrator
+        } else {
+            base
         }
     }
 }
@@ -1368,25 +1672,77 @@ fn repair_recessed_border_mid(mid: &str, target_mid: usize) -> Option<String> {
     (out.len() == target_mid).then_some(out)
 }
 
-/// Adjusts an interior ` | - - ... - |` dashed sub-divider row cleanly.
-fn repair_dashed_divider_mid(mid: &str, target_mid: usize) -> Option<String> {
+/// Adjusts an interior ` | ---[ X.Y.Z: Title ]---...--- |` 3-level subsection row cleanly.
+fn repair_subsection_divider_mid(mid: &str, target_mid: usize) -> Option<String> {
     let work = mid.strip_suffix(' ').unwrap_or(mid).trim_end();
     let inner = work.strip_prefix(" |")?.strip_suffix('|')?;
-    if !inner.contains('-') || !inner.bytes().all(|b| b == b'-' || b == b' ') {
+    let trimmed = inner.trim_start();
+    if !trimmed.starts_with("---[") {
+        return None;
+    }
+    let close_rel = inner.find(']')?;
+    let tail = &inner[close_rel + 1..];
+    if !tail.contains('-') || !tail.bytes().all(|b| b == b'-' || b == b' ') {
         return None;
     }
     let target_rail = target_mid - 1;
+    let prefix = format!(" |{}", &inner[..=close_rel]);
+    if prefix.len() + 2 >= target_rail {
+        return None;
+    }
+    let fill_count = target_rail - 2 - prefix.len();
     let mut out = String::with_capacity(target_mid);
+    out.push_str(&prefix);
+    for _ in 0..fill_count {
+        out.push('-');
+    }
     out.push_str(" | ");
-    while out.len() + 2 < target_rail {
-        out.push_str("- ");
-    }
-    while out.len() + 1 < target_rail {
-        out.push(' ');
-    }
-    out.push('|');
-    out.push(' ');
     (out.len() == target_mid).then_some(out)
+}
+
+/// Adjusts an interior ` | - - ... - |` unlabeled OR labeled ` | - - [ Group ... ] - - ... |`
+/// dashed sub-divider row cleanly in Tier 1.
+fn repair_dashed_divider_mid(mid: &str, target_mid: usize) -> Option<String> {
+    let work = mid.strip_suffix(' ').unwrap_or(mid).trim_end();
+    let inner = work.strip_prefix(" |")?.strip_suffix('|')?;
+    let target_rail = target_mid - 1;
+    if inner.contains('-') && inner.bytes().all(|b| b == b'-' || b == b' ') {
+        let mut out = String::with_capacity(target_mid);
+        out.push_str(" | ");
+        while out.len() + 2 < target_rail {
+            out.push_str("- ");
+        }
+        while out.len() + 1 < target_rail {
+            out.push(' ');
+        }
+        out.push('|');
+        out.push(' ');
+        return (out.len() == target_mid).then_some(out);
+    }
+    let trimmed = inner.trim_start();
+    if trimmed.starts_with("- - [")
+        && let Some(close_rel) = inner.find(']')
+    {
+        let tail = &inner[close_rel + 1..];
+        if tail.bytes().all(|b| b == b'-' || b == b' ') {
+            let prefix = format!(" |{}", &inner[..=close_rel]);
+            if prefix.len() + 3 >= target_rail {
+                return None;
+            }
+            let mut out = String::with_capacity(target_mid);
+            out.push_str(&prefix);
+            while out.len() + 4 < target_rail {
+                out.push_str(" -");
+            }
+            while out.len() + 1 < target_rail {
+                out.push(' ');
+            }
+            out.push('|');
+            out.push(' ');
+            return (out.len() == target_mid).then_some(out);
+        }
+    }
+    None
 }
 
 /// Adjusts a bordered box content row (` | ... |` or `   : ... :`) cleanly.
@@ -1498,6 +1854,8 @@ fn try_repair_hull_interior(
     } else if let Some(s) = repair_solid_border_mid(mid_inner, target_mid) {
         s
     } else if let Some(s) = repair_recessed_border_mid(mid_inner, target_mid) {
+        s
+    } else if let Some(s) = repair_subsection_divider_mid(mid_inner, target_mid) {
         s
     } else if let Some(s) = repair_dashed_divider_mid(mid_inner, target_mid) {
         s
@@ -1697,26 +2055,58 @@ fn assess_template_alignment(
     zone_metrics: ColumnZoneMetrics,
 ) -> TemplateAlignment {
     let (aligned_lines, framed_lines) = line_counts;
+    let mut present_mask = 0u8;
     let mut blocks_matched = 0usize;
     let mut missing_landmarks = Vec::new();
     if skipped_legacy {
         missing_landmarks.push(format!("Option A {}-col hull", profile.target_cols));
     }
-    for b in &profile.block_markers {
+    for (idx, b) in profile.block_markers.iter().enumerate() {
         if raw_lines.iter().any(|l| has_block_marker_line(l, b)) {
             blocks_matched += 1;
-        } else {
-            missing_landmarks.push(b.trim_end_matches(':').to_string());
+            if idx < 5 {
+                present_mask |= 1u8 << idx;
+            }
         }
     }
+    let is_block_fragment = !skipped_legacy && present_mask != 0 && present_mask != 0x1F;
+    let has_blk = |b_num: usize| -> bool {
+        !is_block_fragment
+            || ((1..=5).contains(&b_num) && (present_mask & (1u8 << (b_num - 1))) != 0)
+    };
+    let blocks_expected = if is_block_fragment {
+        blocks_matched
+    } else {
+        for (idx, b) in profile.block_markers.iter().enumerate() {
+            if idx < 5 && (present_mask & (1u8 << idx)) == 0 {
+                missing_landmarks.push(b.trim_end_matches(':').to_string());
+            }
+        }
+        profile.block_markers.len()
+    };
 
+    let expected_chambers: Vec<&String> = profile
+        .bedrock_chambers
+        .iter()
+        .filter(|ch| {
+            let b_num = match ch.as_bytes().first().copied() {
+                Some(b'M') => 1,
+                Some(b'O') => 2,
+                Some(b'B') => 3,
+                Some(b'A') => 4,
+                Some(b'C') => 5,
+                _ => 0,
+            };
+            b_num == 0 || has_blk(b_num)
+        })
+        .collect();
     let mut bedrock_chambers_matched = 0usize;
     let mut missing_chambers_list = Vec::new();
-    for ch in &profile.bedrock_chambers {
+    for ch in &expected_chambers {
         if raw_lines.iter().any(|l| has_bounded_chamber_token(l, ch)) {
             bedrock_chambers_matched += 1;
         } else {
-            missing_chambers_list.push(ch.clone());
+            missing_chambers_list.push((*ch).clone());
         }
     }
     if !missing_chambers_list.is_empty() {
@@ -1730,17 +2120,24 @@ fn assess_template_alignment(
     let rules = RuleSet::builtin_rev5();
     let std_tags: BTreeSet<&str> = rules.all_standard_metadata_tags().into_iter().collect();
     let mut found_block1_tags: BTreeSet<String> = BTreeSet::new();
-    for l in raw_lines {
-        if has_block_marker_line(l, "BLOCK 2:") {
-            break;
-        }
-        if let Some(key) = extract_block1_at_tag_key(l, profile.target_cols) {
-            found_block1_tags.insert(key);
+    if has_blk(1) {
+        for l in raw_lines {
+            if has_block_marker_line(l, "BLOCK 2:") {
+                break;
+            }
+            if let Some(key) = extract_block1_at_tag_key(l, profile.target_cols) {
+                found_block1_tags.insert(key);
+            }
         }
     }
+    let expected_tags: &[String] = if has_blk(1) {
+        &profile.bedrock_tags
+    } else {
+        &[]
+    };
     let mut bedrock_tags_matched = 0usize;
     let mut missing_tags = Vec::new();
-    for tag in &profile.bedrock_tags {
+    for tag in expected_tags {
         if found_block1_tags.contains(tag.as_str()) {
             bedrock_tags_matched += 1;
         } else {
@@ -1763,21 +2160,44 @@ fn assess_template_alignment(
         .filter(|tok| !is_bedrock_chamber(tok))
         .count();
 
+    let expected_flows: Vec<&String> = profile
+        .bedrock_flow_markers
+        .iter()
+        .filter(|f| match f.as_str() {
+            "METADATA --> OPENING" => has_blk(1),
+            "OPENING --> BODY" => has_blk(2),
+            "BODY --> AUDIT" => has_blk(3),
+            "AUDIT --> CLOSING" => has_blk(4) || has_blk(5),
+            _ => true,
+        })
+        .collect();
     let mut flow_matched = 0usize;
-    for f in &profile.bedrock_flow_markers {
+    for f in &expected_flows {
         if raw_lines.iter().any(|l| l.contains(f.as_str())) {
             flow_matched += 1;
         } else {
-            missing_landmarks.push(f.clone());
+            missing_landmarks.push((*f).clone());
         }
     }
 
+    let expected_contracts: Vec<&String> = profile
+        .contract_markers
+        .iter()
+        .filter(|c| match c.as_str() {
+            "@metadata_contract" | "@scripture_seal" => has_blk(1),
+            "@intake_posture" => has_blk(2),
+            "@body_contract" => has_blk(3),
+            "@audit_contract" => has_blk(4),
+            "@closing_contract" | "@scripture_third_key" | "@scripture_web_echo" => has_blk(5),
+            _ => true,
+        })
+        .collect();
     let mut contracts_matched = 0usize;
-    for c in &profile.contract_markers {
+    for c in &expected_contracts {
         if raw_lines.iter().any(|l| has_contract_marker_line(l, c)) {
             contracts_matched += 1;
         } else {
-            missing_landmarks.push(c.clone());
+            missing_landmarks.push((*c).clone());
         }
     }
 
@@ -1787,10 +2207,11 @@ fn assess_template_alignment(
         .filter(|z| raw_lines.iter().any(|l| has_z_relief_line(l, z)))
         .count();
 
+    let expects_exec_here = profile.expects_exec_port && has_blk(5);
     let has_exec_port = raw_lines
         .iter()
         .any(|l| l.contains("C.1") && l.contains("[EXEC]"));
-    if profile.expects_exec_port && !has_exec_port {
+    if expects_exec_here && !has_exec_port {
         missing_landmarks.push("C.1 [EXEC]".to_string());
     }
 
@@ -1806,14 +2227,14 @@ fn assess_template_alignment(
         + flow_matched
         + contracts_matched
         + z_relief_matched
-        + usize::from(profile.expects_exec_port && has_exec_port);
-    let expected_landmarks = profile.block_markers.len()
-        + profile.bedrock_chambers.len()
-        + profile.bedrock_tags.len()
-        + profile.bedrock_flow_markers.len()
-        + profile.contract_markers.len()
+        + usize::from(expects_exec_here && has_exec_port);
+    let expected_landmarks = blocks_expected
+        + expected_chambers.len()
+        + expected_tags.len()
+        + expected_flows.len()
+        + expected_contracts.len()
         + profile.z_relief_markers.len()
-        + usize::from(profile.expects_exec_port);
+        + usize::from(expects_exec_here);
 
     let structure_pct = (matched_landmarks * 100)
         .checked_div(expected_landmarks)
@@ -1859,17 +2280,17 @@ fn assess_template_alignment(
         target_cols: profile.target_cols,
         target_pillar_idx: profile.pillar_idx,
         blocks_matched,
-        blocks_expected: profile.block_markers.len(),
+        blocks_expected,
         chambers_matched: bedrock_chambers_matched,
-        chambers_expected: profile.bedrock_chambers.len(),
+        chambers_expected: expected_chambers.len(),
         bedrock_chambers_matched,
-        bedrock_chambers_expected: profile.bedrock_chambers.len(),
+        bedrock_chambers_expected: expected_chambers.len(),
         bedrock_tags_matched,
-        bedrock_tags_expected: profile.bedrock_tags.len(),
+        bedrock_tags_expected: expected_tags.len(),
         ext_tags_count,
         ext_chambers_count,
         contracts_matched,
-        contracts_expected: profile.contract_markers.len(),
+        contracts_expected: expected_contracts.len(),
         z_relief_matched,
         z_relief_expected: profile.z_relief_markers.len(),
         has_exec_port,
@@ -1945,7 +2366,10 @@ pub fn format_option_a_content_with_options(
     let mut in_tier3_multiline_principle = false;
     let allow_doc_win = matches!(
         profile.family,
-        TemplateFamily::C | TemplateFamily::Rust | TemplateFamily::Go
+        TemplateFamily::C
+            | TemplateFamily::CSubOrchestrator
+            | TemplateFamily::Rust
+            | TemplateFamily::Go
     );
     let mut in_multiline_doc = false;
 
@@ -1984,6 +2408,21 @@ pub fn format_option_a_content_with_options(
                 line: line_no,
                 tier: FmtTier::Tier3Locked,
                 message: "non-ASCII byte(s) refuse auto-formatting".to_string(),
+            });
+            out_lines.push(line.to_string());
+            continue;
+        }
+
+        if matches!(
+            profile.family,
+            TemplateFamily::Makefile | TemplateFamily::MakefileForwarder
+        ) && line.contains('\t')
+        {
+            res.diagnostics.push(FmtDiagnostic {
+                line: line_no,
+                tier: FmtTier::Tier2ReportOnly,
+                message: "literal TAB (0x09) forbidden in Option A Makefile; use .RECIPEPREFIX := >"
+                    .to_string(),
             });
             out_lines.push(line.to_string());
             continue;
@@ -2304,7 +2743,7 @@ pub fn format_option_a_file_with_templates(
         }
     };
 
-    let profile = templates.profile_for_path(path);
+    let profile = templates.profile_for_path_and_text(path, &text);
     let res = format_option_a_content_for_path(path, &text, tolerance, profile);
     report.push_trace("fmt", path, res.alignment.summary_line());
     if res.skipped_legacy {
@@ -2463,8 +2902,37 @@ fn concat_template_blocks(blocks: [&str; 5]) -> String {
     out
 }
 
-/// Runs self-audit proving Rust, C, TOML & CMake templates validate cleanly,
-/// score `OnTemplate`, restore perturbed rows, enforce Tier 3, and skip legacy.
+/// Joins 5 template blocks honoring `.tablet` monolithic stone continuity
+/// (zero blank lines + deduplicating the shared inter-block T-joint cap).
+fn concat_template_blocks_for_family(family: TemplateFamily, blocks: [&str; 5]) -> String {
+    if family != TemplateFamily::Tablet {
+        return concat_template_blocks(blocks);
+    }
+    let mut out = String::new();
+    let mut prev_last: Option<&str> = None;
+    for b in blocks {
+        let trimmed = b.trim_end_matches('\n');
+        let mut lines = trimmed.lines();
+        if let Some(first) = lines.next() {
+            if prev_last != Some(first) {
+                out.push_str(first);
+                out.push('\n');
+            }
+            let mut last = first;
+            for ln in lines {
+                out.push_str(ln);
+                out.push('\n');
+                last = ln;
+            }
+            prev_last = Some(last);
+        }
+    }
+    out
+}
+
+/// Runs self-audit proving Rust, C, TOML, CMake, Go, Frame, Slate & Tablet
+/// templates validate cleanly, score `OnTemplate`, restore perturbed rows,
+/// enforce Tier 3, and skip legacy.
 ///
 /// # Errors
 /// Returns a static diagnostic string if any template invariant or tier check fails.
@@ -2474,19 +2942,35 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
     for (prof, expect_exec) in [
         (&embedded.rust, true),
         (&embedded.c, true),
+        (&embedded.c_sub_orchestrator, true),
         (&embedded.toml, false),
         (&embedded.toml_cargo, false),
+        (&embedded.toml_cargo_config, false),
         (&embedded.cmake, true),
         (&embedded.cmake_module, true),
         (&embedded.go, true),
+        (&embedded.frame, false),
+        (&embedded.slate, false),
+        (&embedded.slate_cmake, false),
+        (&embedded.tablet, false),
+        (&embedded.makefile, true),
+        (&embedded.makefile_forwarder, true),
     ] {
         let is_upgraded_7 = matches!(
             prof.family,
             TemplateFamily::C
+                | TemplateFamily::CSubOrchestrator
                 | TemplateFamily::Toml
                 | TemplateFamily::TomlCargo
+                | TemplateFamily::TomlCargoConfig
                 | TemplateFamily::Cmake
                 | TemplateFamily::CmakeModule
+                | TemplateFamily::Frame
+                | TemplateFamily::Slate
+                | TemplateFamily::SlateCmake
+                | TemplateFamily::Tablet
+                | TemplateFamily::Makefile
+                | TemplateFamily::MakefileForwarder
         );
         let expect_contracts = if is_upgraded_7 { 7 } else { 6 };
         let tags_24_ok = !is_upgraded_7 || prof.bedrock_tags.len() == 24;
@@ -2514,11 +2998,25 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
             .map_err(|_| "fmt self-audit failed: disk template load failed")?;
         if !disk.rust.same_target_shape(&embedded.rust)
             || !disk.c.same_target_shape(&embedded.c)
+            || !disk
+                .c_sub_orchestrator
+                .same_target_shape(&embedded.c_sub_orchestrator)
             || !disk.toml.same_target_shape(&embedded.toml)
             || !disk.toml_cargo.same_target_shape(&embedded.toml_cargo)
+            || !disk
+                .toml_cargo_config
+                .same_target_shape(&embedded.toml_cargo_config)
             || !disk.cmake.same_target_shape(&embedded.cmake)
             || !disk.cmake_module.same_target_shape(&embedded.cmake_module)
             || !disk.go.same_target_shape(&embedded.go)
+            || !disk.frame.same_target_shape(&embedded.frame)
+            || !disk.slate.same_target_shape(&embedded.slate)
+            || !disk.slate_cmake.same_target_shape(&embedded.slate_cmake)
+            || !disk.tablet.same_target_shape(&embedded.tablet)
+            || !disk.makefile.same_target_shape(&embedded.makefile)
+            || !disk
+                .makefile_forwarder
+                .same_target_shape(&embedded.makefile_forwarder)
         {
             return Err("fmt self-audit failed: disk templates diverged from embedded templates");
         }
@@ -2527,13 +3025,21 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
     for (prof, blocks) in [
         (&embedded.rust, EMBEDDED_RUST_BLOCKS),
         (&embedded.c, EMBEDDED_C_BLOCKS),
+        (&embedded.c_sub_orchestrator, EMBEDDED_C_SUB_ORCH_BLOCKS),
         (&embedded.toml, EMBEDDED_TOML_BLOCKS),
         (&embedded.toml_cargo, EMBEDDED_TOML_CARGO_BLOCKS),
+        (&embedded.toml_cargo_config, EMBEDDED_TOML_CARGO_CONFIG_BLOCKS),
         (&embedded.cmake, EMBEDDED_CMAKE_BLOCKS),
         (&embedded.cmake_module, EMBEDDED_CMAKE_MODULE_BLOCKS),
         (&embedded.go, EMBEDDED_GO_BLOCKS),
+        (&embedded.frame, EMBEDDED_FRAME_BLOCKS),
+        (&embedded.slate, EMBEDDED_SLATE_BLOCKS),
+        (&embedded.slate_cmake, EMBEDDED_SLATE_CMAKE_BLOCKS),
+        (&embedded.tablet, EMBEDDED_TABLET_BLOCKS),
+        (&embedded.makefile, EMBEDDED_MAKEFILE_BLOCKS),
+        (&embedded.makefile_forwarder, EMBEDDED_MAKEFILE_FORWARDER_BLOCKS),
     ] {
-        let gold = concat_template_blocks(blocks);
+        let gold = concat_template_blocks_for_family(prof.family, blocks);
         let res = format_option_a_content_with_profile(&gold, DEFAULT_FMT_TOLERANCE, prof);
         if res.changed
             || !res.diagnostics.is_empty()
@@ -2657,7 +3163,7 @@ mod tests {
     /// Perturbs exact line patterns drawn directly from Rust, C, TOML, and
     /// CMake templates so tests verify all 4 real template blueprints cleanly.
     fn perturb_line_once(line: &str) -> String {
-        for pat in [" // ==| ||", " // | ||", " # ==| ||", " # | ||"] {
+        for pat in [" // ==| ||", " // | ||", " # ==| ||", " # | ||", " | ||"] {
             if let Some(pos) = line.rfind(pat) {
                 return format!("{}{}", &line[..pos], &line[pos + 1..]);
             }
@@ -2692,35 +3198,55 @@ mod tests {
             (EMBEDDED_C_BLOCKS, &set.c),
             (EMBEDDED_TOML_BLOCKS, &set.toml),
             (EMBEDDED_TOML_CARGO_BLOCKS, &set.toml_cargo),
+            (EMBEDDED_TOML_CARGO_CONFIG_BLOCKS, &set.toml_cargo_config),
             (EMBEDDED_CMAKE_BLOCKS, &set.cmake),
             (EMBEDDED_CMAKE_MODULE_BLOCKS, &set.cmake_module),
             (EMBEDDED_GO_BLOCKS, &set.go),
+            (EMBEDDED_FRAME_BLOCKS, &set.frame),
+            (EMBEDDED_SLATE_BLOCKS, &set.slate),
+            (EMBEDDED_SLATE_CMAKE_BLOCKS, &set.slate_cmake),
+            (EMBEDDED_TABLET_BLOCKS, &set.tablet),
+            (EMBEDDED_MAKEFILE_BLOCKS, &set.makefile),
+            (EMBEDDED_MAKEFILE_FORWARDER_BLOCKS, &set.makefile_forwarder),
         ] {
             for block in blocks {
                 let r = format_option_a_content_with_profile(block, DEFAULT_FMT_TOLERANCE, prof);
                 assert!(!r.changed && r.diagnostics.is_empty() && !r.skipped_legacy);
                 assert_eq!(r.alignment.posture, TemplatePosture::OnTemplateFragment);
                 assert_eq!(r.alignment.geometry_pct, 100);
+                assert_eq!(
+                    r.alignment.alignment_pct, 100,
+                    "single-block prefab ({}) missed landmarks: {:?}",
+                    prof.family.as_str(),
+                    r.alignment.missing_landmarks
+                );
             }
 
-            let gold = concat_template_blocks(blocks);
+            let gold = concat_template_blocks_for_family(prof.family, blocks);
             let mut mutated = Vec::new();
             let mut expected_edits = 0usize;
             for line in gold.lines() {
                 let is_target = line.starts_with("// +=")
                     || line.starts_with("# +=")
+                    || line.starts_with("+===")
                     || line.starts_with("// || BLOCK ")
                     || line.starts_with("# || BLOCK ")
+                    || line.starts_with("|| BLOCK ")
                     || line.starts_with("// || +---[ M.1")
                     || line.starts_with("# || +---[ M.1")
+                    || line.starts_with("|| +---[ M.1")
                     || line.starts_with("// || | - -")
                     || line.starts_with("# || | - -")
+                    || line.starts_with("|| | - -")
                     || line.starts_with("// || | @file")
                     || line.starts_with("# || | @file")
+                    || line.starts_with("|| | @file")
                     || line.starts_with("// ||   + - -")
                     || line.starts_with("# ||   + - -")
+                    || line.starts_with("||   + - -")
                     || line.starts_with("// ||   :   For Everyday")
                     || line.starts_with("# ||   :   For Everyday")
+                    || line.starts_with("||   :   For Everyday")
                     || line.contains("[POD] END_CF")
                     || line.contains("[B.1] FN_VAL")
                     || line.contains("[C.2] SEAL_ID")
@@ -2851,7 +3377,10 @@ mod tests {
     #[test]
     fn test_fmt_sec2_smart_wide_gap_rail_box_and_tablet_auto_align() {
         let set = FmtTemplateSet::load_embedded().unwrap();
-        assert_eq!(TemplateFamily::for_path(Path::new("x.tablet")), TemplateFamily::Toml);
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("x.tablet")),
+            TemplateFamily::Tablet
+        );
         assert_eq!(TemplateFamily::for_path(Path::new("x.omni")), TemplateFamily::Toml);
         assert_eq!(TemplateFamily::for_path(Path::new("x.tape")), TemplateFamily::Toml);
 
@@ -2870,7 +3399,7 @@ mod tests {
         let tab_box = "|| | id : short | || [O.1] ID ||";
         let tab_buf = format!("{tab_cap}\n{tab_box}\n{tab_cap}\n");
         let tab_rep =
-            format_option_a_content_with_profile(&tab_buf, DEFAULT_FMT_TOLERANCE, &set.toml);
+            format_option_a_content_with_profile(&tab_buf, DEFAULT_FMT_TOLERANCE, &set.tablet);
         assert!(tab_rep.diagnostics.is_empty(), "diags: {:?}", tab_rep.diagnostics);
         assert_eq!(tab_rep.lines_fixed, 1);
         assert_eq!(tab_rep.formatted.lines().nth(1).unwrap().len(), SOVEREIGN_VAULT_COLS);
@@ -2888,19 +3417,45 @@ mod tests {
         assert!(set.c.same_target_shape(&emb.c));
         assert!(set.toml.same_target_shape(&emb.toml));
         assert!(set.toml_cargo.same_target_shape(&emb.toml_cargo));
+        assert!(
+            set.c_sub_orchestrator
+                .same_target_shape(&emb.c_sub_orchestrator)
+        );
+        assert!(set.toml_cargo_config.same_target_shape(&emb.toml_cargo_config));
         assert!(set.cmake.same_target_shape(&emb.cmake));
         assert!(set.cmake_module.same_target_shape(&emb.cmake_module));
         assert!(set.go.same_target_shape(&emb.go));
+        assert!(set.frame.same_target_shape(&emb.frame));
+        assert!(set.slate.same_target_shape(&emb.slate));
+        assert!(set.slate_cmake.same_target_shape(&emb.slate_cmake));
+        assert!(set.tablet.same_target_shape(&emb.tablet));
+        assert!(set.makefile.same_target_shape(&emb.makefile));
+        assert!(
+            set.makefile_forwarder
+                .same_target_shape(&emb.makefile_forwarder)
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("Makefile")),
+            TemplateFamily::Makefile
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("opening_block_forwarder.mk")),
+            TemplateFamily::MakefileForwarder
+        );
 
         assert_eq!(TemplateFamily::for_path(Path::new("x.rs")), TemplateFamily::Rust);
         assert_eq!(TemplateFamily::for_path(Path::new("Cargo.toml")), TemplateFamily::TomlCargo);
         assert_eq!(
             TemplateFamily::for_path(Path::new(".cargo/config.toml")),
-            TemplateFamily::TomlCargo
+            TemplateFamily::TomlCargoConfig
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("opening_block_cargo.toml")),
             TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("opening_block_cargo_config.toml")),
+            TemplateFamily::TomlCargoConfig
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("opening_block.toml")),
@@ -2911,12 +3466,24 @@ mod tests {
             TemplateFamily::TomlCargo
         );
         assert_eq!(
+            TemplateFamily::for_path(Path::new("body_block_cargo_config.toml")),
+            TemplateFamily::TomlCargoConfig
+        );
+        assert_eq!(
             TemplateFamily::for_path(Path::new("audit_block_cargo.toml")),
             TemplateFamily::TomlCargo
         );
         assert_eq!(
+            TemplateFamily::for_path(Path::new("audit_block_cargo_config.toml")),
+            TemplateFamily::TomlCargoConfig
+        );
+        assert_eq!(
             TemplateFamily::for_path(Path::new("closing_block_cargo.toml")),
             TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("closing_block_cargo_config.toml")),
+            TemplateFamily::TomlCargoConfig
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("closing_block.toml")),
@@ -2924,44 +3491,33 @@ mod tests {
         );
         assert!(emb.toml.bedrock_chambers.iter().any(|c| c == "O.0"));
         assert!(emb.toml_cargo.bedrock_chambers.iter().any(|c| c == "O.0"));
-        assert!(!EMBEDDED_TOML_BLOCKS[1].lines().any(|l| l.ends_with("||                 ||")));
-        assert!(
-            !EMBEDDED_TOML_CARGO_BLOCKS[1]
-                .lines()
-                .any(|l| l.ends_with("||                 ||"))
-        );
-        assert!(!EMBEDDED_TOML_BLOCKS[2].lines().any(|l| l.ends_with("||                 ||")));
-        assert!(
-            !EMBEDDED_TOML_CARGO_BLOCKS[2]
-                .lines()
-                .any(|l| l.ends_with("||                 ||"))
-        );
-        assert!(!EMBEDDED_TOML_BLOCKS[3].lines().any(|l| l.ends_with("||                 ||")));
-        assert!(
-            !EMBEDDED_TOML_CARGO_BLOCKS[3]
-                .lines()
-                .any(|l| l.ends_with("||                 ||"))
-        );
-        assert!(!EMBEDDED_TOML_BLOCKS[4].lines().any(|l| l.ends_with("||                 ||")));
-        assert!(
-            !EMBEDDED_TOML_CARGO_BLOCKS[4]
-                .lines()
-                .any(|l| l.ends_with("||                 ||"))
-        );
+        assert!(emb.toml_cargo_config.bedrock_chambers.iter().any(|c| c == "O.0"));
+        for blk in EMBEDDED_TOML_BLOCKS
+            .iter()
+            .chain(EMBEDDED_TOML_CARGO_BLOCKS.iter())
+            .chain(EMBEDDED_TOML_CARGO_CONFIG_BLOCKS.iter())
+        {
+            assert!(!blk.lines().any(|l| l.ends_with("||                 ||")));
+            assert!(blk.ends_with('\n'), "TOML template must end with LF");
+        }
         assert_eq!(TemplateFamily::for_path(Path::new("main.go")), TemplateFamily::Go);
         assert_eq!(TemplateFamily::for_path(Path::new("go.mod")), TemplateFamily::Go);
         assert_eq!(TemplateFamily::for_path(Path::new("x.h")), TemplateFamily::C);
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("opening_block_sub_orchestrator.h")),
+            TemplateFamily::CSubOrchestrator
+        );
         assert_eq!(
             TemplateFamily::for_path(Path::new("registry.toml")),
             TemplateFamily::Toml
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("track.frame")),
-            TemplateFamily::Toml
+            TemplateFamily::Frame
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("cargo.slate")),
-            TemplateFamily::Toml
+            TemplateFamily::Slate
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("CMakeLists.txt")),
@@ -2969,8 +3525,27 @@ mod tests {
         );
         assert_eq!(
             TemplateFamily::for_path(Path::new("cmake.slate")),
-            TemplateFamily::Cmake
+            TemplateFamily::SlateCmake
         );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("demo.tablet")),
+            TemplateFamily::Tablet
+        );
+        assert!(emb.frame.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert!(emb.slate.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert!(emb.slate_cmake.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert!(emb.tablet.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert_eq!(emb.tablet.bedrock_tags.len(), 24);
+        assert_eq!(emb.tablet.contract_markers.len(), 7);
+        for blk in EMBEDDED_FRAME_BLOCKS
+            .iter()
+            .chain(EMBEDDED_SLATE_BLOCKS.iter())
+            .chain(EMBEDDED_SLATE_CMAKE_BLOCKS.iter())
+            .chain(EMBEDDED_TABLET_BLOCKS.iter())
+        {
+            assert!(!blk.lines().any(|l| l.ends_with("||                 ||")));
+            assert!(blk.ends_with('\n'), "Frame/Slate/Tablet template must end with LF");
+        }
         assert_eq!(
             TemplateFamily::for_path(Path::new("opening_block.cmake")),
             TemplateFamily::Cmake
@@ -3001,18 +3576,27 @@ mod tests {
         assert!(emb.c.bedrock_chambers.iter().any(|c| c == "O.0"));
         assert_eq!(emb.c.bedrock_chambers.len(), 20);
         assert!(emb.c.contract_markers.iter().any(|c| c == "@metadata_contract"));
-        for (idx, blk) in EMBEDDED_C_BLOCKS.iter().enumerate() {
+        for (idx, blk) in EMBEDDED_C_BLOCKS
+            .iter()
+            .chain(EMBEDDED_C_SUB_ORCH_BLOCKS.iter())
+            .enumerate()
+        {
             assert!(
                 !blk.lines().any(|l| l.ends_with("||                 ||")),
-                "EMBEDDED_C_BLOCKS[{idx}] must have 0 blank gutters"
+                "EMBEDDED_C*_BLOCKS[{idx}] must have 0 blank gutters"
             );
             assert!(
                 blk.ends_with('\n'),
-                "EMBEDDED_C_BLOCKS[{idx}] must end with LF"
+                "EMBEDDED_C*_BLOCKS[{idx}] must end with LF"
             );
         }
-        let full_c_families: [(&str, [&str; 5]); 4] = [
-            ("tmpl.h", EMBEDDED_C_BLOCKS),
+        let full_c_families: [(&str, [&str; 5], &FmtTemplateProfile); 5] = [
+            ("tmpl.h", EMBEDDED_C_BLOCKS, &set.c),
+            (
+                "tmpl_sub_orchestrator.h",
+                EMBEDDED_C_SUB_ORCH_BLOCKS,
+                &set.c_sub_orchestrator,
+            ),
             (
                 "tmpl.c",
                 [
@@ -3022,6 +3606,7 @@ mod tests {
                     include_str!("../../templates/c/audit_block.c"),
                     include_str!("../../templates/c/closing_block.c"),
                 ],
+                &set.c,
             ),
             (
                 "tmpl.hpp",
@@ -3032,6 +3617,7 @@ mod tests {
                     include_str!("../../templates/c/audit_block.hpp"),
                     include_str!("../../templates/c/closing_block.hpp"),
                 ],
+                &set.c,
             ),
             (
                 "tmpl.cpp",
@@ -3042,14 +3628,15 @@ mod tests {
                     include_str!("../../templates/c/audit_block.cpp"),
                     include_str!("../../templates/c/closing_block.cpp"),
                 ],
+                &set.c,
             ),
         ];
-        for (fname, blocks) in full_c_families {
+        for (fname, blocks, prof) in full_c_families {
             let joined = blocks.join("\n");
             let rep = format_option_a_content_with_profile(
                 &joined,
                 DEFAULT_FMT_TOLERANCE,
-                &set.c,
+                prof,
             );
             assert!(
                 !rep.changed && rep.diagnostics.is_empty(),
@@ -3212,8 +3799,8 @@ mod tests {
             .replacen(&status_cell, &drift_status_cell, 1)
             .replacen(&m10_drawer, &drift_m10, 1)
             .replacen(
-                "wx_safe=true | no_leak=true        :",
                 "wx_safe=true | no_leak=true      :",
+                "wx_safe=true | no_leak=true    :",
                 1,
             );
         let repaired =

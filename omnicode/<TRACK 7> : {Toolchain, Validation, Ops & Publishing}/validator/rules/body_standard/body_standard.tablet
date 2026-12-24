@@ -1,33 +1,47 @@
 +=============================================================================================================================================+
-|| BLOCK 1: METADATA VAULT | Track 7 Four-State Body Standard & Engine of Composable Cogs             | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+|| BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 7 Body Standard Stone Twin          | [Z:+1] METADATA || [Z:+1] METADATA ||
+|| Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Tri-Aud | M.9 Contract      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & STONE CONTRACT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]----------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, version `0.2.0-dev` & dates.  | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System (18 auditors, 69 templates), Makefile classes & 30 body contract keys. | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC-96 cipher.          | || [M.0] ITEM_3    ||
+|| | - [M.8]      Tri-Audience Purpose  : Everyday Builder + Intermediate Developer + Senior Engineer/CPI-SI brief.     | || [M.0] ITEM_4    ||
+|| | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
 || | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                                                                        | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ]----------------------------------------------------- | || [M.1.1] ID_LIFE ||
+|| | - - [ Group M.1.1.a: Header Lineage & Identity Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
 || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
 || | @file          validator/rules/body_standard/body_standard.tablet                                                  | || [M.1] FILE      ||
 || | @id            omnicode.track7.validator.rules.body_standard.tablet                                                | || [M.2] IDENTITY  ||
 || | @group         track7.validator.rules                                                                              | || [M.2] GROUP     ||
 || | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                      | || [M.2] LAYER     ||
 || | @archetype     data_contract | body_standard | wx_safe                                                             | || [M.2] KIND      ||
-|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
-|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.b   ||
+|| | @version       0.2.0-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    20% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-12-24                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: BODY STANDARD VALIDATION INVARIANTS                                                                      | || [ROOM 1.2] INVAR||
-|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                                | || [M.4] SYSTEM    ||
-|| | @role          Twin Stone Tablet Defining Quad-State Body Ladder, B.0..B.N Cogs & Contract Truth                   | || [M.4] ROLE      ||
+|| | ---[ M.4.1: Architectural Role, Chassis Envelope & Body Seams ]--------------------------------------------------- | || [M.4.1] ROLE_SM ||
+|| | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
+|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`, 18 active auditors, 69 Option A templates)     | || [M.4] SYSTEM    ||
+|| | @role          Twin Stone Tablet Defining Quad-State Body Ladder, B.0..B.N Cogs, Makefile Classes & 30 Keys        | || [M.4] ROLE      ||
 || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of body_standard.toml)              | || [M.4] MATURITY  ||
 || | @chassis       plain-ascii | W^X pure data | passive geometric .tablet contract                                    | || [M.5] CHASSIS   ||
-|| | @scale         O(1) Block 3 engine schema governing 7 archetypes, B.0..B.N cogs & no_leak wall                     | || [M.5] SCALE     ||
+|| | @scale         O(1) Block 3 engine schema governing 13 archetypes, B.0..B.N cogs, 30 keys & no_leak wall           | || [M.5] SCALE     ||
+|| | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.b   ||
 || | @seams         pairs: body_standard.toml | out: omnicheck::rules, body                                             | || [M.6] SEAMS     ||
-|| | @invariants    1. Pure 7-bit ASCII; separates broken metabolism/leaks (-1) from legacy debt (0).                   | || [M.6] INVAR 1   ||
-|| | 2. Mirrors body_standard.toml 1:1 with RuleSet::builtin_rev5().                                                    | || [M.6] INVAR 2   ||
+|| | @invariants    1. Pure 7-bit ASCII; separates broken metabolism/leaks (NULL) from outdated (-1) & minimal (0).     | || [M.6] INVAR 1   ||
+|| |                2. Mirrors body_standard.toml 1:1 with RuleSet::builtin_rev5() & WholeFile/BlockUnit scopes.        | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
 ||   : @scripture_kjv 1 Chronicles 28:12                                                                                : || [Z:-1] KJV (0)  ||
@@ -35,38 +49,59 @@
 ||   :   "Also the burnt offerings were in abundance... So the service of the house of Yahweh was set in order."        : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C45.220] (1 Chronicles 28:12) | [C48.162] (2 Chronicles 29:35) dual-witness body                 : || [Z:-1] ANCHOR   ||
 ||   : @principle     Chamber stone patterns verify count honesty and <=100 code limits                                 : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:95200c784ea0f32923a7ac15:2a02bb5927b7c6e47f13d50af2ae2a2ba98789f4eeeca3f7         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:ed8d64801dd5b81507dbe75b:39c75b40dbc7d1e3d0180a2870a474db1dd5eaa410784818         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
 ||   :   For Everyday Builders: Organizes the main working section of every file cleanly from an index down through     : || [M.8] HUMAN     ||
-||   :     isolated cog rooms while keeping test harness code or closing trailers out of working rooms.                 : || [M.8] HUMAN     ||
-||   :   For Systems Programmers & Architects: Pins Block 3's 4-tier ladder, B.0..B.N gates, 7 archetypes, `PROTO |     : || [M.8] ENGINE    ||
-||   :     BODY | AUDIT` markers, and 5 `@body_contract` honesty keys 1:1 with `body_standard.toml`.                    : || [M.8] ENGINE    ||
+||   :     isolated cog rooms while keeping test harness code or closing trailers out of working rooms.                 : || [M.8] HUMAN+    ||
+||   :   For Intermediate Developers: Registers Makefile body classes (`makefile_body.{hub,forwarder}`), 4-level        : || [M.8] INTERMED  ||
+||   :     Subsection->Group contracts & BlockUnit template scoring across all 18 active auditors.                      : || [M.8] INTERMED+ ||
+||   :   For Senior Engineers & CPI-SI Agents: Pins Block 3's 4-tier ladder, B.0..B.N gates, 13 archetypes, `PROTO |    : || [M.8] ENGINE    ||
+||   :     BODY | AUDIT` markers, and 30 `@body_contract` honesty keys 1:1 with `body_standard.toml`.                   : || [M.8] ENGINE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+||   : @metadata_contract archetype=tablet_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                               : || [M.9] CONTR_2   ||
+||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Tri-Aud | O.6 Gate      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ O.0: OPENING INDEX & BODY RULE THRESHOLD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [O.0] INDEX     ||
+|| | - [class]    tablet_opening.rules : Stone twin of `body_standard.toml` (`ROOM 2.1..2.3` tiers & minimums).         | || [O.0] HOST_CLS  ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity & Block 3 jurisdiction firewall paired 1:1 with body_standard.toml.          | || [O.0] ITEM_1    ||
 || | - [O.3..O.4] ROOM 2.2..2.3 Quad-state body tier tokens & minimum Block 3 frame/org-chart rails.                    | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                  | || [O.0] ITEM_3    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` equilibrium gate yielding to Block 3.                   | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
 || | ROOM 2.1: RULE SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                             | || [ROOM 2.1] HDR  ||
+|| | DOC: WHAT - Locks stone identity, version `0.2.0-dev`, Rev 5 passivity & sibling `body_standard.toml` pair.        | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding ensures identity powers on before any Body tier rule loads.                | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Matched 1:1 against `body_standard.toml` `[schema]` via `omnicheck::rules` at startup.                 | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Rule Schema Identity & Twin Pairing (ROOM 2.1) ]------------------------------------------------------ | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Coordinate Lock ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 || | id            : omnicode.track7.validator.rules.body_standard                                                      | || [ROOM 2.1] ID   ||
 || | name          : body_standard                                                                                      | || [ROOM 2.1] NAME ||
-|| | version       : 0.1.3-dev                                                                                          | || [ROOM 2.1] VER  ||
+|| | version       : 0.2.0-dev                                                                                          | || [ROOM 2.1] VER  ||
 || | interface_rev : Rev 5                                                                                              | || [ROOM 2.1] REV  ||
 || | passivity     : wx_safe                                                                                            | || [ROOM 2.1] PASS ||
 || | toml_pair     : body_standard.toml                                                                                 | || [ROOM 2.1] PAIR ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 || +---[ O.2: JURISDICTION FIREWALL | Z=0 FIREWALL ]--------------------------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | DOC: WHAT - Keeps Block 3 strictly scoped to active cogs/tables without Block 2/4/5 contamination.                 | || [O.2] DOC_WHAT  ||
+|| | DOC: WHY  - Modular cogs stay clean when constants stay in Block 2 and tests/seals stay in Block 4/5.              | || [O.2] DOC_WHY   ||
+|| | DOC: HOW  - Enforced across `auditors/body.rs` & `@body_contract` (`no_leak=true`).                                | || [O.2] DOC_HOW   ||
 || | Pure passive stone cabinet (`wx_safe`); enforces strict Block 3 boundaries with zero Block 2/4/5 leakage.          | || [O.2] GUARD     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 || +---[ O.3: QUAD-STATE BODY TIER TOKENS | Z=0 TIERS ]-----------------------------------------------------------------+ || [O.3] TIERS     ||
 || | ROOM 2.2: QUAD-STATE BODY TIER TOKENS                                                                              | || [ROOM 2.2] HDR  ||
+|| | DOC: WHAT - Defines exact tier verdict tokens (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).           | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero magic status strings leak past Block 2 into `body.rs`.                                            | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Parsed by `parse_body_standard_tablet()` 1:1 with `[body_tiers]` & `RuleSet`.                          | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Four-State Body Conformance Tiers (ROOM 2.2) ]-------------------------------------------------------- | || [O.3.1] TIERS   ||
+|| | - - [ Group O.3.1.a: Balanced-Ternary Tier Verdict Tokens ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 || | body_tier_standard : +1:STANDARD                                                                                   | || [O.3] STANDARD  ||
 || | body_tier_minimal  : 0:MINIMAL                                                                                     | || [O.3] MINIMAL   ||
 || | body_tier_outdated : -1:OUTDATED                                                                                   | || [O.3] OUTDATED  ||
@@ -74,31 +109,46 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 || +---[ O.4: MINIMUM BODY GATES & 140-COL / ORG-CHART RAILS | Z=0 PASS_MIN ]-------------------------------------------+ || [O.4] PASS_MIN  ||
 || | ROOM 2.3: MINIMUM BODY GATES & 140-COL / ORG-CHART RAILS                                                           | || [ROOM 2.3] HDR  ||
+|| | DOC: WHAT - Declares predicate toggles gating `0:MINIMAL` vs `-1:OUTDATED` vs `NULL:ERROR` Block 3 admission.      | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Dynamic Structure Principle keeps threshold switches tunable here without breaking `body.rs`.          | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrored 1:1 with `[body_pass_minimum]` before Block 3 full archetypes & 30 contract keys load.        | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Minimum Body Threshold Gates (ROOM 2.3) ]------------------------------------------------------------- | || [O.4.1] PASSMIN ||
+|| | - - [ Group O.4.1.a: Baseline Frame & Org-Chart Switches ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 || | body_require_block3         : true                                                                                 | || [O.4] BLK3      ||
 || | body_require_frame_140      : true                                                                                 | || [O.4] FRM_REQ   ||
 || | body_require_org_chart      : true                                                                                 | || [O.4] ORG_REQ   ||
 || | body_require_non_empty      : true                                                                                 | || [O.4] NON_EMPTY ||
 || | body_allow_minimal_skeleton : true                                                                                 | || [O.4] MIN_ALLOW ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 ||   : For Everyday Builders: Requires a working index (`B.0`) and real cogs before Block 3 can pass cleanly.           : || [O.5] HUMAN     ||
-||   : For Systems Programmers & Architects: Preserves `body_require_frame_140` key parity while checking Option A      : || [O.5] ENGINE    ||
-||   :   `143+1` hulls cleanly against `-1:OUTDATED` legacy frames.                                                     : || [O.5] ENGINE    ||
+||   : For Intermediate Developers: Supports 30 `@body_contract` keys (including `subsections`, `groups` & Makefile     : || [O.5] INTERMED  ||
+||   :   `.PHONY` parity) while separating honest `-1:OUTDATED` legacy frames from `NULL:ERROR` cross-block leaks.      : || [O.5] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Preserves `body_require_frame_140` key parity while checking Option A      : || [O.5] ENGINE    ||
+||   :   `143+1` hulls cleanly against `-1:OUTDATED` legacy frames.                                                     : || [O.5] ENGINE+   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 ||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
-||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144              : || [O.6] POSTURE   ||
+||   : @intake_posture class=tablet_opening.rules | wx_safe=true | zero_deps=true | python=false | width_ceiling=143    : || [O.6] POSTURE   ||
+||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                           : || [O.6] POSTURE+  ||
+||   : @intake_posture+ subsections=3 | groups=3                                                                        : || [O.6] POSTURE++ ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Engine of Cogs & Contract Honesty               | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Org Chart | [B.1] ROOM 3.1 Full Gates | [B.2] ROOM 3.2 Lists | [B.3] WHY & Contract                || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Engine of Cogs & 30 Contract Keys               | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org Chart | [B.1] ROOM 3.1 Full Gates | [B.2] ROOM 3.2 Lists | [B.3] Tri-Aud & Contract            || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART & STANDARD ROOMS | Z=0 NAVIGATION MAP ]------------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [class]  tablet_body.rules : Stone twin of `body_standard.toml` (`ROOM 3.1..3.2` gates, classes & 30 keys).      | || [B.0] HOST_CLS  ||
 || | - [B.1] [Square]   ROOM 3.1: Full standard Boolean body gates (flow, dual audience, DOC triad, contract, no_leak). | || [B.0] COG_1     ||
-|| | - [B.2] <Triangle> ROOM 3.2: 7 archetypes, 3 flow markers, 2 TOML body classes & 22 `@body_contract` keys.         | || [B.0] COG_2     ||
-|| | - [B.3] {Circle} Z=-1 WHY & @body_contract: Pure stone schema locking Block 3 parity with zero leakage.            | || [B.0] COG_3     ||
+|| | - [B.2] <Triangle> ROOM 3.2: 13 archetypes, 3 flow markers, polyglot/Makefile classes & 30 `@body_contract` keys.  | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Z=-1 Tri-Aud WHY & @body_contract: Pure stone schema locking Block 3 parity with zero leakage.  | || [B.0] COG_3     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 || +---[ B.1: [Square] FULL STANDARD BODY GATES | Z=0 COGS ]------------------------------------------------------------+ || [B.1] FULL_STD  ||
 || | ROOM 3.1: FULL STANDARD BODY GATES                                                                                 | || [ROOM 3.1] HDR  ||
+|| | DOC: WHAT - Locks Block 3 boolean discipline gates (`flow_gate`, `colocated_doc`, `subsections`, `no_leak`).       | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps enforcement switches explicit and 1:1 with `body_standard.toml` `[body_full_standard]`.          | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Parsed by `parse_body_standard_tablet()` directly into `RuleSet`.                                      | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Boolean Conformance, Subsection & Firewall Gates (ROOM 3.1) ]----------------------------------------- | || [B.1.1] GATES   ||
+|| | - - [ Group B.1.1.a: Core Block 3 Discipline Switches ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 || | body_require_flow_gate        : true                                                                               | || [B.1] FLOW_REQ  ||
 || | body_require_dual_audience    : true                                                                               | || [B.1] DUAL_REQ  ||
 || | body_require_colocated_doc    : true                                                                               | || [B.1] DOC_REQ   ||
@@ -107,84 +157,177 @@
 || | body_require_contract_honesty : true                                                                               | || [B.1] HON_REQ   ||
 || | body_forbid_block_leakage     : true                                                                               | || [B.1] NO_LEAK   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-|| +---[ B.2: <Triangle> ARCHETYPES, CLASSES, FLOW MARKERS & 22 CONTRACT KEYS | Z=0 COGS ]------------------------------+ || [B.2] LISTS     ||
-|| | ROOM 3.2: ARCHETYPES, CLASSES, FLOW MARKERS & 22 CONTRACT KEYS                                                     | || [ROOM 3.2] HDR  ||
-|| | body_archetypes     : operational | pure_types | facade_umbrella                                                   | || [B.2] ARCH_CORE ||
-|| | body_archetypes_ext : quarantined_fallback | documentation | data_contract | protocol_prelude                      | || [B.2] ARCH_EXT  ||
-|| | body_flow_markers   : PROTO | BODY | AUDIT                                                                         | || [B.2] FLOW_MK   ||
-|| | body_toml_classes   : toml_body | cargo_body                                                                       | || [B.2] CLASSES   ||
-|| | body_cmake_classes  : cmake_orchestrator | cmake_module                                                            | || [B.2] CMK_CLS   ||
-|| | body_c_classes      : c_header | c_sub_orchestrator | c_unit | c_probe                                             | || [B.2] C_CLS     ||
-|| | body_cpp_classes    : cpp_header | cpp_sub_orchestrator | cpp_unit | cpp_probe                                     | || [B.2] CPP_CLS   ||
-|| | body_rust_classes   : rust_lib | rust_bin | rust_probe                                                             | || [B.2] RS_CLS    ||
-|| | body_go_classes     : go_pkg | go_cmd                                                                              | || [B.2] GO_CLS    ||
-|| | body_contract_keys  : class | archetype | acyclic_dag | no_leak | strict_lints | strict_link                       | || [B.2] CONT_KEYS ||
-|| | body_contract_more  : layers | surfaces | lib | tests | bins | records | tiers | subsystems                        | || [B.2] CONT_MORE ||
-|| | body_contract_ext   : factory | zero_heap | no_inline | omni_null | no_std | zero_unsafe | cgo | zero_deps         | || [B.2] CONT_EXT  ||
+|| +---[ B.2: <Triangle> ARCHETYPES, CLASSES, FLOW MARKERS & 30 CONTRACT KEYS | Z=0 COGS ]------------------------------+ || [B.2] LISTS     ||
+|| | ROOM 3.2: ARCHETYPES, CLASSES, FLOW MARKERS & 30 CONTRACT KEYS                                                     | || [ROOM 3.2] HDR  ||
+|| | DOC: WHAT - Pins 13 archetypes, 3 flow markers, polyglot/Makefile classes & all 30 `@body_contract` keys.          | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Zero drift between stone tablet, TOML rule file & `RuleSet::builtin_rev5()` across all 18 auditors.    | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Pipe-delimited rows joined cleanly via `body_contract_{more,ext,tail}` inside `rules.rs`.              | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Archetypes, Host Classes & 30 Body Contract Keys (ROOM 3.2) ]----------------------------------------- | || [B.2.1] LISTS   ||
+|| | - - [ Group B.2.1.a: Archetypes, Markers & Polyglot/Makefile Body Classes ] - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+|| | body_archetypes       : operational | pure_types | protocol_prelude | common_foundation | facade_umbrella          | || [B.2] ARCH_CORE ||
+|| | body_archetypes_ext   : split_orchestrator | capstone_orchestrator | schema_reader | abi_contract                  | || [B.2] ARCH_EXT  ||
+|| | body_archetypes_tail  : verification_probe | quarantined_fallback | documentation | data_contract                  | || [B.2] ARCH_TAIL ||
+|| | body_flow_markers     : PROTO | BODY | AUDIT                                                                       | || [B.2] FLOW_MK   ||
+|| | body_toml_classes     : toml_body | cargo_body                                                                     | || [B.2] CLASSES   ||
+|| | body_toml_subclasses  : data | config | rule | track | registry | ledger                                           | || [B.2] TOML_SUB  ||
+|| | body_cargo_subclasses : manifest | config                                                                          | || [B.2] CRG_SUB   ||
+|| | body_slate_classes    : slate_body                                                                                 | || [B.2] SLT_CLS   ||
+|| | body_slate_subclasses : cargo_manifest | cargo_config | cmake                                                      | || [B.2] SLT_SUB   ||
+|| | body_cmake_classes    : cmake_body | cmake_orchestrator | cmake_module                                             | || [B.2] CMK_CLS   ||
+|| | body_c_classes        : c_body | c_header | c_sub_orchestrator | c_unit | c_probe                                  | || [B.2] C_CLS     ||
+|| | body_cpp_classes      : cpp_body | cpp_header | cpp_sub_orchestrator | cpp_unit | cpp_probe                        | || [B.2] CPP_CLS   ||
+|| | c_subclasses          : base | header | sub_orchestrator | orchestrator | reader | abi | unit | entry | probe      | || [B.2] C_SUBCL   ||
+|| | body_rust_classes     : rust_lib | rust_bin | rust_probe                                                           | || [B.2] RS_CLS    ||
+|| | body_go_classes       : go_pkg | go_cmd                                                                            | || [B.2] GO_CLS    ||
+|| | body_makefile_classes : makefile_body | gnu_makefile | gnu_makefile_forwarder                                      | || [B.2] MK_CLS    ||
+|| | makefile_subclasses   : hub | forwarder                                                                            | || [B.2] MK_SUB    ||
+|| | - - [ Group B.2.1.b: Canonical 30 Verified @body_contract Keys ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.b   ||
+|| | body_contract_keys    : class | archetype | acyclic_dag | no_leak | strict_lints | strict_link                     | || [B.2] CONT_KEYS ||
+|| | body_contract_more    : layers | surfaces | lib | tests | bins | records | tiers | subsystems                      | || [B.2] CONT_MORE ||
+|| | body_contract_ext     : factory | zero_heap | no_inline | omni_null | no_std | zero_unsafe | cgo | zero_deps       | || [B.2] CONT_EXT  ||
+|| | body_contract_tail    : portable_aliases | audience | schema_tier | subsections | groups                           | || [B.2] CONT_TAIL ||
+|| | body_contract_tail    : zero_tab | zero_backslash | phony_parity                                                   | || [B.2] CONT_MK   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-||   + - [ B.3: {Circle} DUAL WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.3] WHY       ||
+||   + - [ B.3: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [B.3] WHY       ||
 ||   : For Everyday Builders: Ensures files pick their true role archetype so docs, data & kernels get fair checks.     : || [B.3] HUMAN     ||
-||   : For Systems Programmers & Architects: Locks 7 archetypes, 2 classes, `PROTO/BODY/AUDIT` & 22 contract keys 1:1   : || [B.3] ENGINE    ||
-||   :   against `body_standard.toml` (`body_archetypes_ext` & `body_contract_{more,ext}` joined cleanly by `rules.rs`).: || [B.3] ENGINE    ||
-||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.3] CONTRACT  ||
+||   : For Intermediate Developers: Lists dotted host classes (including `makefile_body.{hub,forwarder}`) & all 30      : || [B.3] INTERMED  ||
+||   :   `@body_contract` keys so Block 3 cogs verify 1:1 across WholeFile and BlockUnit template audits.               : || [B.3] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Locks 13 archetypes, 2 classes, `PROTO/BODY/AUDIT` & 30 contract keys 1:1  : || [B.3] ENGINE    ||
+||   :   against `body_standard.toml` (`body_archetypes_ext` & `body_contract_{more,ext,tail}` joined cleanly).         : || [B.3] ENGINE+   ||
+||   : @body_contract class=tablet_body.rules | archetype=data_contract | no_leak=true | audience=tri                   : || [B.3] CONTRACT  ||
+||   : @body_contract+ schema_tier=standard | subsections=2 | groups=3                                                  : || [B.3] CONTR_2   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Parity Bounds & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | 4x4 Proof & DAR Stone Twin   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX & BODY STANDARD VERIFICATION BENCH | Z=0 BENCH ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | [A.1] [VERIFY]   Always Pass   : Check ROOM 4.1 counts against `body_standard.toml` `[audit.parity]` cleanly.      | || [A.0] STEP_1    ||
-|| | [A.2] [VALIDATE] [ASSERT] Live : Verify via `./target/release/omnicheck rules -v` & `seal --verify` read-only.     | || [A.0] STEP_2    ||
-|| | [A.3] [EMERGE]   [PROOF]  Gate : Confirm `@audit_contract` honesty & quad-state T4 tripwires before Block 5.       | || [A.0] STEP_3    ||
+|| +---[ A.0: QA INDEX & BODY STANDARD 4x4 BENCH (A.0 -> A.1..A.6) | Z=0 BENCH ]----------------------------------------+ || [A.0] QA_INDEX  ||
+|| | - [class]   tablet_audit.rules : Stone twin of `body_standard.toml` 4x4 proof bench & DAR map.                     | || [A.0] HOST_CLS  ||
+|| | - [A.1]     [VERIFY]   Always Pass   : Check ROOM 4.1 counts against `body_standard.toml` `[audit.parity]` 1:1.    | || [A.0] STEP_1    ||
+|| | - [A.2]     [VALIDATE] Never Fail    : Hostile unknown archetype, cross-block leak & missing companion rejections. | || [A.0] STEP_2    ||
+|| | - [A.3]     [ASSERT]   Live Relations: `./target/release/omnicheck rules -v` & `seal --verify` non-destructive.    | || [A.0] STEP_3    ||
+|| | - [A.4]     [EMERGE]   1-Layer Up    : Track 7 Layer 0 -> `auditors::body` 1 layer up, 4-Signal Quad & DAR_MAP.    | || [A.0] STEP_4    ||
+|| | - [A.5]     [PROOF]    Proof Sheet   : Validity=VALID | Soundness=SOUND | Escalations=NONE | Verdict=+1:PROCEED.   | || [A.0] STEP_5    ||
+|| | - [A.6]     [WHY]      Tri-Aud/Seal  : Tri-audience WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).          | || [A.0] STEP_6    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-|| +---[ A.1: MACHINE-READABLE PARITY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
+|| +---[ A.1: [VERIFY] SECTION 1 - ALWAYS PASS (PARITY BOUNDS) | Z=0 ALWAYS_PASS ]--------------------------------------+ || [A.1] PARITY    ||
 || | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||
+|| | DOC: WHAT - Locks 4 tiers, 13 archetypes, 3 flow markers, 2 TOML classes, 30 contract keys & twin requirement.     | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any Section 1 count drift halts immediately on broken or truncated body rules.                         | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Compared 1:1 against `body_standard.toml` `[audit.parity]` & `RuleSet::builtin_rev5()`.                | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Machine-Readable Parity Bounds (ROOM 4.1) ]----------------------------------------------------------- | || [A.1.1] PARITY  ||
+|| | - - [ Group A.1.1.a: Body Archetype & Contract Key Parity ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 || | expected_body_tier_count         : 4                                                                               | || [A.1] TIER_CNT  ||
-|| | expected_archetype_count         : 7                                                                               | || [A.1] ARCH_CNT  ||
+|| | expected_archetype_count         : 13                                                                              | || [A.1] ARCH_CNT  ||
 || | expected_body_flow_marker_count  : 3                                                                               | || [A.1] FLOW_CNT  ||
 || | expected_body_toml_class_count   : 2                                                                               | || [A.1] CLS_CNT   ||
-|| | expected_body_contract_key_count : 22                                                                              | || [A.1] KEY_CNT   ||
+|| | expected_body_contract_key_count : 30                                                                              | || [A.1] KEY_CNT   ||
 || | require_tablet_pair              : true                                                                            | || [A.1] PAIR_REQ  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
-|| +---[ A.2: VERIFICATION BENCH & QUAD-STATE T4 TRIPWIRES | Z=0 TRIPWIRES ]--------------------------------------------+ || [A.2] TRIPWIRES ||
-|| | Verify Command : ./target/release/omnicheck rules -v  (checks B.0..B.N, 7 archetypes & 5 contract keys)            | || [A.2] CMD       ||
-|| | +1:PROCEED     : All 4 tiers, 7 archetypes, 3 flow markers & 5 keys match `body_standard.toml` 1:1.                | || [A.2] TRIP_POS1 ||
-|| | 0:AWAIT        : Minimal skeleton holds 0:MINIMAL; legacy [EXEC] bodies sit cleanly at -1:OUTDATED.                | || [A.2] TRIP_0    ||
-|| | -1:ROLLBACK    : Block leakage, empty Block 3, dishonest @body_contract, or pair count drift.                      | || [A.2] TRIP_NEG1 ||
-|| | NULL:HALT      : Missing companion `body_standard.toml` or W^X corruption halting body auditor.                    | || [A.2] TRIP_NULL ||
+|| +---[ A.2: [VALIDATE] SECTION 2 - NEVER FAIL (ADVERSARIAL FAULT INJECTION) | Z=0 NEVER_FAIL ]------------------------+ || [A.2] VALIDATE  ||
+|| | DOC: WHAT - Declares fail-closed `-1:ROLLBACK` / `NULL:HALT` triggers on bad archetypes, leaks & missing twin.     | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves `rules.rs` and `auditors/body.rs` reject unknown classes, lies & cross-block bleed cleanly.     | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Exercised non-destructively in `tests/unit/auditors/body` with zero disk mutation.                     | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Adversarial Fault Matrix ]---------------------------------------------------------------------------- | || [A.2.1] FAULTS  ||
+|| | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | reject_unknown_archetype   : returns -1:ROLLBACK when @body_contract uses unknown archetype                        | || [A.2] BAD_ARC   ||
+|| | reject_missing_tablet_pair : triggers NULL:HALT in load_ruleset_from_dir                                           | || [A.2] NO_TOML   ||
+|| | reject_cross_block_leak    : triggers NULL:HALT on Block 2/4/5 tables in Block 3                                   | || [A.2] NO_LEAK   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
-||   : For Everyday Builders: Confirms archetype & contract counts agree cleanly before scanning workspace bodies.      : || [A.3] HUMAN     ||
-||   : For Verifiers & Systems Architects: Non-destructive parity gate locking 4 tiers, 7 archetypes, 3 flow, 5 keys    : || [A.3] ENGINE    ||
-||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+|| +---[ A.3: [ASSERT] SECTION 3 - LIVE ASSERTIONS (DYNAMIC RELATIONS) | Z=0 ASSERTIONS ]-------------------------------+ || [A.3] ASSERT    ||
+|| | DOC: WHAT - Captures live triangle parity across `body_standard.tablet`, `.toml` & `RuleSet::builtin_rev5()`.      | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero stale snapshots: `< +1:CLEAR` flags Data Load, Axiom Config, or Theorem Logic drift immediately.  | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive `omnicheck rules -v` & `seal --verify` prove exact agreement across all 30 keys.       | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Relational Catches ]----------------------------------------------------------------------------- | || [A.3.1] LIVE    ||
+|| | - - [ Group A.3.1.a: Live Triangle Parity Commands ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | verify_cmd           : ./target/release/omnicheck rules -v                                                         | || [A.3] VFY_CMD   ||
+|| | seal_cmd             : ./target/release/omnicheck seal --verify                                                    | || [A.3] SEALCMD   ||
+|| | relational_invariant : body_standard.tablet == body_standard.toml == RuleSet::builtin_rev5                         | || [A.3] REL_INV   ||
+|| | below_clear_action   : flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)                            | || [A.3] FLAG      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+|| +---[ A.4: [EMERGE] SECTION 4 - 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR MAP | Z=0 EMERGENCE ]----------------------+ || [A.4] EMERGE    ||
+|| | DOC: WHAT - Places body rules on Track 7 Layer 0, mapping 4-Signal Quad semantics & O(1) DAR coordinates.          | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Prevents Body contract drift from corrupting Block 4 audits; forward DAG stops blind loops.            | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Combines rung boundary, quad states (`CLEAR/CATCH/THROW/TRIPWIRE`) & `DAR_MAP` repair targets.         | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Composition, Quad Signals & DAR Map ]---------------------------------------------------- | || [A.4.1] EMRG_HD ||
+|| | - - [ Group A.4.1.a: Rung, Quad Semantics & O(1) Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | rung_and_dag         : Track 7 Layer 0 -> auditors::body & omnicheck CLI 1 layer up (forward-only; NULL gate)      | || [A.4] RUNG      ||
+|| | +1:CLEAR  | 0:CATCH  : All 4 tiers, 7 archetypes, 3 flow, 2 classes & 30 keys 1:1 vs 0:MINIMAL (VALID/UNSOUND)     | || [A.4] SIG_POS   ||
+|| | -1:THROW  | NULL:TRP : Key skew, leak, or twin drift (`[A.1..A.4]` DAR) vs missing twin/W^X (`NULL:HALT`)          | || [A.4] SIG_NEG   ||
+|| | DAR_MAP              : A.1=[audit.parity]@R20 | A.2=body.rs@R10 | A.3=toml_twin@R15 | A.4=rules.rs@R5              | || [A.4] DAR_MAP   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+|| +---[ A.5: [PROOF] PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 PROOF_SHEET ]------------------------------------------+ || [A.5] PROOF     ||
+|| | DOC: WHAT - Summarizes A.1..A.4 verdicts, Valid vs Sound classification & Block 4 -> Block 5 readiness.            | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Valid minimal holds (`0:AWAIT`) must never impersonate Sound proof (`+1:PROCEED`).                     | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 `C.3` Proof Card (`proof_bound=true`) before closing seal executes.               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Summary ]------------------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass     : +1:CLEAR  |  sec2_never_fail : +1:CLEAR  |  sec3_assertions : +1:CLEAR  |  sec4 : +1:CLEAR  | || [A.5] SECS      ||
+|| | validity / soundness : VALID / SOUND  |  escalations : NONE  |  t4_verdict : +1:PROCEED                            | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [A.6] WHY       ||
+||   : For Everyday Builders: Confirms archetype & contract counts agree cleanly before scanning workspace bodies.      : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Verifies 30 `@body_contract` keys & Makefile body classes across TOML & Rust.       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive parity gate locking 4 tiers, 7 archetypes, 3 flow, 30 ky.  : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.rules | archetype=data_contract | verify=true | validate=true                 : || [A.6] CONTRACT  ||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [A.6] CONTRACT+ ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                      : || [A.6] CONTRACT++||
+||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=5 | groups=5                                  : || [A.6] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
+|| | - [class] tablet_closing.rules : C.1 PLAY | C.2 PROJECT Exits+Rails | C.3 RECORD | C.4 COMMIT | C.5 WITNESS+3rdKey | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
-|| +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & BODY STANDARD SEAL | Z=0 PORT ]----------------------------------+ || [C.1] PORT_BOX  ||
-|| | ROOM 5.1: TRACK 7 CONSUMER & BODY STANDARD SEAL                                                                    | || [ROOM 5.1] HDR  ||
-|| | consumer : track_7:validator/omnicheck                                                                             | || [C.1] CONSUMER  ||
-|| | t4_state : +1:PROCEED                                                                                              | || [C.1] T4_STATE  ||
-|| | status   : TRACK7_BODY_STANDARD_SEALED                                                                             | || [C.1] STATUS    ||
-|| | - proceed  : +1:PROCEED   ( B.0..B.N cog gates & @body_contract truth aligned 1:1 with body_standard.toml )        | || [C.1] POS_1     ||
-|| | - await    : 0:AWAIT      ( Minimal Block 3 skeleton holds 0:MINIMAL; legacy [EXEC] bodies sit at -1:OUTDATED )    | || [C.1] POS_2     ||
-|| | - rollback : -1:ROLLBACK  ( Cross-block leakage, dishonest contract claim, or TOML <-> tablet mismatch )           | || [C.1] POS_3     ||
-|| | - halt     : NULL:HALT    ( Unpaired tablet or corrupt seal halting body auditor startup )                         | || [C.1] POS_4     ||
-|| | - batons   : omnicheck::rules | auditors::body | body_standard.toml                                                | || [C.1] CONSUMERS ||
+|| +---[ C.1: [PLAY] TRACK 7 CONSUMER & LIFECYCLE DELEGATION | Z=0 PLAY ]-----------------------------------------------+ || [C.1] PLAY      ||
+|| | DOC: WHAT - Declares `rule_contract` role, `stateless_exempt` lifecycle & downstream Block 3 baton consumers.      | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden init: `omnicheck::rules` loads & arbitrates Block 3 working-room rules deterministically.  | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers confirm Block 4 `A.5` Proof Sheet before consuming `body_standard.tablet`.                   | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Rule Baton Consumers & Orchestrator Delegation ]------------------------------------------------------ | || [C.1.1] HANDOFF ||
+|| | - - [ Group C.1.1.a: Handoff Role & Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+|| | role            : rule_contract | lifecycle : stateless_exempt | orchestrator : track_7:omnicheck::rules           | || [C.1] LIFECYCLE ||
+|| | baton_consumers : [omnicheck_rules, auditors_body, body_standard_toml]                                             | || [C.1] CONSUMERS ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-||   : For Everyday Builders: Seals the Block 3 engine policy cleanly across both reference files.                      : || [C.2] HUMAN     ||
-||   : For Systems Programmers & Consumers: Releases verified Block 3 conformance schema to omnicheck::body.            : || [C.2] ENGINE    ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
-||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
-||   : @scripture_third_key Psalms 94:13 (open:WEB) [C63.139[0+-00]]                                                    : || [C.4] 3RD_KEY   ||
-||   :   "that you may give him rest from the days of adversity, until the pit is dug for the wicked."                  : || [C.4] 3RD_TXT   ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 PROJECT ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.            | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Safe stopping comes first: Single HALT recovers via 0:AWAIT while Double HALT locks autonomously.      | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` back to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Double-Rail Walk ]------------------------------------------------- | || [C.2.1] POS_HDR ||
+|| | - - [ Group C.2.1.a: Quad-State Exits & Reverse-Walk Rails ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+|| | - proceed  : +1:PROCEED   ( B.0..B.N cog gates & 30 `@body_contract` keys aligned 1:1 with body_standard.toml )    | || [C.2] POS_1     ||
+|| | - await    : 0:AWAIT      ( Minimal Block 3 skeleton holds 0:MINIMAL; legacy [EXEC] bodies sit at -1:OUTDATED )    | || [C.2] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Cross-block leakage, dishonest contract claim, or TOML <-> tablet mismatch )           | || [C.2] POS_3     ||
+|| | - halt     : NULL:HALT    ( Single HALT awaits repair; Double HALT <-- + --> locks body auditor autonomously )     | || [C.2] POS_4     ||
+|| | - rails    : Double-Rail Audit<->Closing (reverse walk Closing <-- Audit on !=+1; stopping at Block 2/1 ruler)     | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 RECORD ]---------------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.1: TRACK 7 CONSUMER & BODY STANDARD SEAL                                                                    | || [ROOM 5.1] HDR  ||
+|| | DOC: WHAT - Binds Body + Audit `A.5` Proof Sheet into one authoritative Closing Proof Card (`ROOM 5.1`).           | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over non-`+1:PROCEED` proofs.          | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 `v0.2.0-dev` coordinate ahead of `[COMMIT]`.                   | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Closing Proof Card Record (ROOM 5.1) ]---------------------------------------------------------------- | || [C.3.1] CARD_HD ||
+|| | - - [ Group C.3.1.a: Authoritative State Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                      | || [C.3] PROOF_REF ||
+|| | consumer        : track_7:validator/omnicheck | status : TRACK7_BODY_STANDARD_SEALED                               | || [C.3] CONSUMER  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT CHECK & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles back to Block 1.   : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.rules | archetype=data_contract | role=rule_contract | baton_consumers=3  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                    : || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=3 | groups=3                 : || [C.4] CONTR_3   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+||   : For Everyday Builders: Seals the Block 3 engine policy cleanly across both reference files.                      : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Releases 30-key Block 3 vocabulary & Makefile classes across WholeFile/BlockUnit.   : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Block 3 conformance schema to omnicheck::body.           : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : Tablet & TOML body rules agree 1:1; passing baton to BodyAuditor.             : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly in equilibrium for minimal skeletons and legacy frames.          : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags mismatched counts, leaks, or twin drift early.             : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Missing TOML twin or corrupt HMAC seal locks rule loading for Operator check. : || [C.5] WIT_NULL  ||
+||   : @scripture_third_key Psalms 94:13 (open:WEB) [C63.139[0+-00]]                                                    : || [C.5] 3RD_KEY   ||
+||   :   "that you may give him rest from the days of adversity, until the pit is dug for the wicked."                  : || [C.5] 3RD_TXT   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 +=============================================================================================================================================+

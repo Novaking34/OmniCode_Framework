@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.integrated.auditors
 // @layer         Track 7: Verification Floor - Tier 3 Track Pipeline Integration
 // @archetype     verification | integrated_domain_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Whole-Track Pipeline (`track.rs` -> all auditors)
@@ -282,6 +282,45 @@ fn test_int_auditors_sec3_invariants_no_tools_skips_compiler_probes() {
     let stub_p = std::path::Path::new("src/trit_stub.rs");
     omnicheck::auditors::rust_src::audit_rust_content(stub_p, b"", &mut direct_rs);
     assert_eq!(direct_rs.verdict(), T4Verdict::Rollback);
+
+    let g_cfg = TempDirGuard::new("cargo_cfg_schema");
+    let cfg_body = concat!(
+        "# BLOCK 1:\n# PURPOSE & ARCHITECTURAL ROLE:\n",
+        "# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @metadata_contract archetype=toml_metadata | no_leak=true | audience=tri\n",
+        "# @metadata_contract+ schema_tier=standard\n",
+        "# BLOCK 2:\n# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @intake_posture class=cargo_opening.config | wx_safe=true | audience=tri\n",
+        "# @intake_posture+ schema_tier=standard\n",
+        "[build]\ntarget-dir = \"target\"\n[net]\noffline = true\nretry = 0\n",
+        "# BLOCK 3:\n# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @body_contract class=cargo_body.config | archetype=data_contract\n",
+        "# @body_contract+ portable_aliases=1 | audience=tri | schema_tier=standard\n",
+        "[alias]\nlint = \"clippy --all-targets -- -D warnings\"\n",
+        "# BLOCK 4:\n# WHY: Clean-room verification.\n",
+        "# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @audit_contract class=cargo_audit.config | archetype=data_contract\n",
+        "# @audit_contract+ audience=tri | schema_tier=standard | non_destructive=true\n",
+        "# BLOCK 5:\n# WHY: Clean-room closing.\n",
+        "# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @closing_contract class=cargo_closing.config | archetype=data_contract\n",
+        "# @closing_contract+ audience=tri | schema_tier=standard | no_leak=true\n",
+        "[term]\ncolor = \"auto\"\nunicode = false\nprogress = { when = \"auto\", width = 80 }\n",
+    );
+    let cfg_p = g_cfg.write(".cargo/config.toml", cfg_body.as_bytes());
+    let mut r_cfg = CheckReport::default();
+    omnicheck::auditors::toml::audit_toml_content_with_rules(
+        &cfg_p,
+        cfg_body.as_bytes(),
+        &rules,
+        &mut r_cfg,
+    );
+    assert_eq!(r_cfg.verdict(), T4Verdict::Proceed, "{:?}", r_cfg.issues);
 }
 
 #[test]

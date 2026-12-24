@@ -1,64 +1,76 @@
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Class A Open-Ended Data & Subsections  | [Z:+1] BODY        || [Z:+1] BODY     ||
-# || Level 2 Cogs: [B.0] Org Map | [B.1] Tiers (B.1.1..2) | [B.2] Surfaces (B.2.1..2) | [B.3] Seams | [B.4] WHY/Contract  || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Class A Living TOML Data & Subsections   | [Z:+1] BODY      || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] Tiers (B.1.1..2) | [B.2] Surfaces (B.2.1..2) | [B.3] Seams | [B.4] Tri-Aud/Seal  || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: Internal Order & Subsection Map (class=toml_body | Open-Ended B.1..B.K-1 -> B.K) | Z=0 NAVIGATION ]-----+ || [B.0] ORG CHART ||
-# || | - [class]  toml_body : Open-ended major sections (B.1..B.K-1), each organized via B.x.1..B.x.M subsections.      | || [B.0] HOST_CLS  ||
-# || | - [B.1] [Square]   [[tiers]]       : Vertical capacity rungs (B.1.1 min/ideal, B.1.2 max ceiling).               | || [B.0] ITEM_1    ||
-# || | - [B.2] <Triangle> [[surfaces]]    : Operational surfaces (B.2.1 clock_entropy, B.2.2 storage fallback).         | || [B.0] ITEM_2    ||
-# || | - [B.3] {Circle}   [seams]         : Downstream read-only consumers (B.3.1 outward contract port).               | || [B.0] ITEM_3    ||
-# || | - [B.4] {Circle}   Dual WHY & Contract: Y=Body theorem boundary + `@body_contract` yielding cleanly to Block 4.  | || [B.0] ITEM_4    ||
+# || +---[ B.0: Internal Order & Living Subsection Map (class=toml_body.data | B.1..B.K-1 -> B.K) | Z=0 NAVIGATION ]----+ || [MIN/REQ] B.0   ||
+# || | - [class]  toml_body.<data|config|rule|track|registry|ledger> : Open-ended B.1..B.K-1 + B.x.1..B.x.M subsections.| || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   [[tiers]]    : Capacity rungs (`B.1.1` floor/nominal, `B.1.2` max ceiling).      | || [B.0] ITEM_1    ||
+# || | - [B.2]    [STD]     <Triangle> [[surfaces]] : Operational surfaces (`B.2.1` clock, `B.2.2` storage + dotted).   | || [B.0] ITEM_2    ||
+# || | - [B.3]    [OPT/EXT] {Circle}   [seams]      : Outward read-only consumer ports (`B.3.1` + inline routing map).  | || [B.0] ITEM_3    ||
+# || | - [B.4]    [MIN/REQ] {Circle}   Tri-Aud WHY  : Everyday + Intermediate + Senior/CPI-SI WHY + `@body_contract`.   | || [B.0] ITEM_4    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# || +---[ B.1: [Square] Vertical Elasticity Tiers ([[tiers]], Ranks 0..2) | Z=0 TIER TABLE ]---------------------------+ || [B.1] TIERS     ||
-# || | DOC: WHAT - Declares `min` (rank 0), `ideal` (rank 1), and `max` (rank 2) capacity rungs partitioned cleanly.    | || [B.1] DOC_WHAT  ||
+# || +---[ B.1: [MIN/REQ] [Square] Vertical Elasticity Tiers ([[tiers]], Ranks 0..2) | Z=0 TIER TABLE ]-----------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Declares `min` (rank 0), `ideal` (rank 1), and `max` (rank 2) capacity rungs with inline budgets.    | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Separating baseline survival from workstation ceiling mirrors Block 2 `O.4` without mixing levels.   | || [B.1] DOC_WHY   ||
-# || | DOC: HOW  - Sorted `[[tiers]]` organized into subsections `B.1.1` (floor/nominal) and `B.1.2` (upper bound).     | || [B.1] DOC_HOW   ||
+# || | DOC: HOW  - Sorted `[[tiers]]` in `B.1.1..B.1.2`; `[OPT/EXT]` `budget = { ... }` keeps related metrics atomic.   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Survival Floor & Nominal Target (min, ideal) ]------------------------------------------------------ | || [B.1.1] FLOOR   ||
+# || | - - [ Group B.1.1.a: Rank 0 Survival Floor (min) ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 [[tiers]]                                                                                                             # | || [B.1.1] TIER_0  ||
 name = "min"                                                                                                          # | || [B.1.1] T0_NAME ||
 rank = 0                                                                                                              # | || [B.1.1] T0_RANK ||
 floor_cap = 16                                                                                                        # | || [B.1.1] T0_CAP  ||
-                                                                                                                      # | || [B.1.1] GAP_01  ||
+budget = { align_b = 32, slab_b = 288 }                                                                               # | || [OPT/EXT] T0_BG ||
+# || | - - [ Group B.1.1.b: Rank 1 Nominal Target (ideal) ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.b   ||
 [[tiers]]                                                                                                             # | || [B.1.1] TIER_1  ||
 name = "ideal"                                                                                                        # | || [B.1.1] T1_NAME ||
 rank = 1                                                                                                              # | || [B.1.1] T1_RANK ||
 floor_cap = 64                                                                                                        # | || [B.1.1] T1_CAP  ||
+budget = { align_b = 64, slab_b = 576 }                                                                               # | || [OPT/EXT] T1_BG ||
 # || | ---[ B.1.2: Elastic Workstation Ceiling (max) ]----------------------------------------------------------------- | || [B.1.2] MAX_CAP ||
+# || | - - [ Group B.1.2.a: Rank 2 Elastic Ceiling (max) ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
 [[tiers]]                                                                                                             # | || [B.1.2] TIER_2  ||
 name = "max"                                                                                                          # | || [B.1.2] T2_NAME ||
 rank = 2                                                                                                              # | || [B.1.2] T2_RANK ||
 floor_cap = 256                                                                                                       # | || [B.1.2] T2_CAP  ||
+budget = { align_b = 128, slab_b = 1_152 }                                                                            # | || [OPT/EXT] T2_BG ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# || +---[ B.2: <Triangle> Declarative Surface Contracts ([[surfaces]]) | Z=0 SURFACE TABLE ]---------------------------+ || [B.2] SURFACES  ||
-# || | DOC: WHAT - Lists capability surfaces (`clock_entropy`, `storage`) with explicit safe-degrade fallback bindings. | || [B.2] DOC_WHAT  ||
+# || +---[ B.2: [STD] <Triangle> Declarative Surface Contracts ([[surfaces]]) | Z=0 SURFACE TABLE ]---------------------+ || [STD] B.2 SURF  ||
+# || | DOC: WHAT - Lists capability surfaces (`clock_entropy`, `storage`) with literal strings & dotted sub-keys.       | || [B.2] DOC_WHAT  ||
 # || | DOC: WHY  - Partitioning surfaces into per-subsystem `B.2.y` subsections exposes shared vs domain-specific seams.| || [B.2] DOC_WHY   ||
-# || | DOC: HOW  - Pure TOML `[[surfaces]]` array bound to `fallback_tier = "min"` and audited by `auditors/body.rs`.   | || [B.2] DOC_HOW   ||
+# || | DOC: HOW  - Pure TOML `[[surfaces]]` array bound to `fallback_tier = "min"` with `'read_only'` literal strings.  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Timing & Entropy Surface (clock_entropy) ]---------------------------------------------------------- | || [B.2.1] CLOCK   ||
+# || | - - [ Group B.2.1.a: Clock & Entropy Contract ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 [[surfaces]]                                                                                                          # | || [B.2.1] SURF_0  ||
-name = "clock_entropy"                                                                                                # | || [B.2.1] S0_NAME ||
+name = 'clock_entropy'                                                                                                # | || [B.2.1] S0_NAME ||
 fallback_tier = "min"                                                                                                 # | || [B.2.1] S0_FALL ||
-mode = "read_only"                                                                                                    # | || [B.2.1] S0_MODE ||
+probe.mode = 'read_only'                                                                                              # | || [OPT/EXT] S0_MD ||
 # || | ---[ B.2.2: Storage Persistence Surface (storage) ]------------------------------------------------------------- | || [B.2.2] STORAGE ||
+# || | - - [ Group B.2.2.a: Storage Persistence Contract ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.2.a   ||
 [[surfaces]]                                                                                                          # | || [B.2.2] SURF_1  ||
-name = "storage"                                                                                                      # | || [B.2.2] S1_NAME ||
+name = 'storage'                                                                                                      # | || [B.2.2] S1_NAME ||
 fallback_tier = "min"                                                                                                 # | || [B.2.2] S1_FALL ||
-mode = "read_only"                                                                                                    # | || [B.2.2] S1_MODE ||
+probe.mode = 'read_only'                                                                                              # | || [OPT/EXT] S1_MD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# || +---[ B.3: {Circle} Outward Downstream Consumer Seams ([seams]) | Z=0 PORT TABLE ]---------------------------------+ || [B.3] SEAMS     ||
+# || +---[ B.3: [OPT/EXT] {Circle} Outward Downstream Consumer Seams ([seams]) | Z=0 PORT TABLE ]-----------------------+ || [OPT/EXT] B.3   ||
 # || | DOC: WHAT - Declares read-only outward consumers wired to this file's `[[tiers]]` & `[[surfaces]]` contract.     | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Demonstrates open-ended `B.1..B.K-1` scaling past 2 sections while separating outward ports clearly. | || [B.3] DOC_WHY   ||
-# || | DOC: HOW  - Static `[seams]` table consumed by Block 4 QA checks before releasing baton downstream.              | || [B.3] DOC_HOW   ||
+# || | DOC: HOW  - Static `[seams]` table + inline `routing` metadata audited by Block 4 before baton handoff.          | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Outward Read-Only Consumers ([seams]) ]------------------------------------------------------------- | || [B.3.1] PORT    ||
+# || | - - [ Group B.3.1.a: Consumer Roster & Acyclic Routing ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 [seams]                                                                                                               # | || [B.3.1] SEAMS_T ||
 consumers = ["track_0:bedrock", "track_7:omnicheck"]                                                                  # | || [B.3.1] CONS    ||
 read_only = true                                                                                                      # | || [B.3.1] RO_FLAG ||
+routing = { direction = "downward", acyclic_dag = true }                                                              # | || [OPT/EXT] ROUTE ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   + - [ B.4: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.4   ||
 # ||   : For Everyday Builders: Groups working data into as many clear major sections & subsections as needed, leaving  : || [B.4] HUMAN     ||
 # ||   :   tests cleanly in Block 4 and launch/handoff seals in Block 5.                                                : || [B.4] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Establishes Class A `toml_body` `[PROTO] SYNTYNE` open-ended `B.1..B.3`  : || [B.4] ENGINE    ||
-# ||   :   + `B.x.y` subsection hierarchy (`tiers=3`, `surfaces=2`) with co-located `DOC:` and zero Block 2/4/5 leaks.  : || [B.4] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | tiers=3 | surfaces=2 | no_leak=true                 : || [B.4] CONTRACT  ||
+# ||   : For Intermediate Developers: Shows how `[[array_of_tables]]`, dotted keys (`probe.mode`), literal `'...'` &    : || [B.4] INTERMED  ||
+# ||   :   inline tables `{ ... }` keep TOML expressive and flat without exploding into noisy sub-header boilerplate.   : || [B.4] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Establishes Class A `toml_body.data` `[PROTO] SYNTYNE` open-ended        : || [B.4] ENGINE    ||
+# ||   :   `B.1..B.3` + `B.x.y` hierarchy (`tiers=3`, `surfaces=2`) with co-located `DOC:` and zero Block 2/4/5 leaks.  : || [B.4] ENGINE+   ||
+# ||   : @body_contract class=toml_body.data | archetype=data_contract | tiers=3 | surfaces=2 | no_leak=true            : || [B.4] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=template_schema | subsections=5 | groups=6                          : || [B.4] CONTRACT+ ||
 # ||   : Body data tables & subsections sealed inside 143+1 cols cleanly; yielding baton to Block 4 QA bench.           : || [B.4] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+

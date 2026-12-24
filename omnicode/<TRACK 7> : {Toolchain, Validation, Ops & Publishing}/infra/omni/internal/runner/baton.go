@@ -19,11 +19,11 @@
 // || | @archetype     operational | zero_dep_go_package                                                                | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <baton_engine> [ go_runner_baton ] | Option A 143+1 LF = 144 B                          | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-20                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-20                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -52,7 +52,7 @@
 // ||   :   [C118.75[-++0-]]                                                                                            : || [WEB +1] TXT+   ||
 // ||   :   Coordinates: [C69.10[--0-0]] (Proverbs 14:5) | [C118.75[-++0-]] (1 Corinthians 15:23) dual-witness anchor   : || [M.7] ANCHOR    ||
 // ||   : @principle     A faithful baton hands off proven results in acyclic order and never hides a real code change. : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:1d258e68421bc97c1cdfef26:faf167aa7328f1cb354a412bf12cbfbcce06e07dbe3e4a77      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:bee88cb9231db28039b45835:e93b6ac1af6834f80fe78f70e47b477feb1beb9124e51fc0      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -73,7 +73,7 @@
 // || +---[ O.0: Opening Index & Baton Engine Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [REQ] O.0 INDEX ||
 // || | - [class]  go_pkg : Sibling `package runner` module governing two-rail hashing, acyclic include DAG & batons.   | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Package & Imports  : Pure Go 1.26 stdlib (`crypto/sha256`, `encoding/hex`, `sync`, `time`).    | || [O.0] ITEM_1    ||
-// || | - [O.2]    [REQ] Baton Policy Pins  : Reuse ceiling (12), max env ceiling (64), relative paths & 16 CTest floors| || [O.0] ITEM_2    ||
+// || | - [O.2]    [REQ] Baton Policy Pins  : Reuse ceiling (12), max env ceiling (64), relative paths & 19 CTest floors| || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5 & bit/trit ladder constants matching sibling runner files.| || [O.0] ITEM_3    ||
 // || | - [O.4]    Corridor & Data Structs  : MIN=16/IDEAL=64/MAX=256 + `BatonEntry`, `BatonLedger`, `Track0DAG` PODs.  | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate : Plain builder + systems architecture model & `@intake_posture` gate.      | || [O.0] ITEM_5    ||
@@ -101,7 +101,7 @@ import (                                                                        
 )                                                                                                                    // | || [O.1] IMP_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Baton Freshness Policy, Paths & Track 0 Floor Quota Pins | Z=0 POLICY ]--------------------------------+ || [O.2] POLICY    ||
-// || | DOC: WHAT - Pins reuse ceiling (12), env override cap (64), out-of-source ledger paths & 16 CTest floor labels. | || [O.2] DOC_WHAT  ||
+// || | DOC: WHAT - Pins reuse ceiling (12), env override cap (64), out-of-source ledger paths & 19 CTest floor labels. | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Matches Track 0 `watchman.rs` freshness skip ceiling (12) and prevents unbounded stale caching.     | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Declares exported policy constants consumed by `LoadBatonLedger`, `CheckAndTouch` & Block 4 probes. | || [O.2] DOC_HOW   ||
 const (                                                                                                              // | || [O.2] C_BEG     ||
@@ -111,6 +111,7 @@ const (                                                                         
     BatonLedgerRelPath     string = "test_batons/ledger.toml"                                                        // | || [O.2] LDG_REL   ||
     BatonProbeCacheRelDir  string = "test_batons/c_probes"                                                           // | || [O.2] PRB_REL   ||
     BatonTrack0CTestFloors uint32 = 19                                                                               // | || [O.2] FLR_19    ||
+    BatonTrack7TestRungs   uint32 = 10                                                                               // | || [O.2] T7_RNG10  ||
 )                                                                                                                    // | || [O.2] C_END     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Option A Geometry & ABI Revision Pins | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
@@ -163,6 +164,13 @@ type CTestFloorSpec struct {                                                    
     Label   string                                                                                                   // | || [O.4] CFS_LBL   ||
     UnitRel string                                                                                                   // | || [O.4] CFS_UNT   ||
 }                                                                                                                    // | || [O.4] CFS_END   ||
+// Track7TestRungSpec pairs a bottom-up Track 7 test rung with its baton key, ladder & rail.                         // | || [O.4] DOC_T7R   ||
+type Track7TestRungSpec struct {                                                                                     // | || [O.4] TYPE_T7R  ||
+    Label  string                                                                                                    // | || [O.4] T7R_LBL   ||
+    Key    string                                                                                                    // | || [O.4] T7R_KEY   ||
+    Ladder string                                                                                                    // | || [O.4] T7R_LAD   ||
+    Rail   string                                                                                                    // | || [O.4] T7R_RL    ||
+}                                                                                                                    // | || [O.4] T7R_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Separates formatting/seal changes from real code edits so untouched tests hand off     : || [O.5] HUMAN     ||
@@ -173,7 +181,7 @@ type CTestFloorSpec struct {                                                    
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
 // ||   : @intake_posture class=go_pkg | archetype=operational | zero_deps=true | cgo=false | wx_safe=true              : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                           : || [O.6] POSTURE+  ||
-// ||   : Equilibrium Confirmed: Reuse ceiling=12, 16 CTest floor labels & DAG/Ledger structs locked ahead of Block 3.  : || [O.6] READY     ||
+// ||   : Equilibrium Confirmed: Reuse ceiling=12, 19 CTest floor labels & DAG/Ledger structs locked ahead of Block 3.  : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
@@ -182,7 +190,7 @@ type CTestFloorSpec struct {                                                    
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Org Chart & Earned Baton Flow (class=go_pkg | B.0->B.1..B.4) | Z=0 NAVIGATION MAP ]-----------+ || [B.0] ORG CHART ||
 // || | - [B.1] [Square]   Two-Rail Hashing : `RawBytesDigest`, `StripCommentsActiveCode`, `SemanticCodeDigest`.        | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Include DAG      : `BuildTrack0DAG`, 3-color cycle check, 16 CTest floors & closure hashes.  | || [B.0] ITEM_2    ||
+// || | - [B.2] <Triangle> Include DAG      : `BuildTrack0DAG`, 3-color cycle check, 19 CTest floors & closure hashes.  | || [B.0] ITEM_2    ||
 // || | - [B.3] <Triangle> Baton Ledger     : `LoadBatonLedger`, `CheckAndTouch`, `Mint`, atomic `Save`, `Clean`.       | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   WHY & Contract   : Anti-stale freshness ceiling & fail-safe ledger contract to Block 4.      | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -698,6 +706,325 @@ func TrackInputDigest(                                                          
     }                                                                                                                // | || [B.2.1] END_LPF ||
     return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.1] RET_TID ||
 }                                                                                                                    // | || [B.2.1] END_TID ||
+func t7Rung(label, ladder, rail string) Track7TestRungSpec {                                                         // | || [B.2.2] FN_MKR  ||
+    return Track7TestRungSpec{Label: label, Key: "t7:test:" + label, Ladder: ladder, Rail: rail}                     // | || [B.2.2] RET_MKR ||
+}                                                                                                                    // | || [B.2.2] END_MKR ||
+// Track7TestRungs returns the 10 ordered bottom-up Track 7 test rungs (Rust + Go ladders).                          // | || [B.2.2] DOC_T7R ||
+func Track7TestRungs() []Track7TestRungSpec {                                                                        // | || [B.2.2] FN_T7R  ||
+    return []Track7TestRungSpec{                                                                                     // | || [B.2.2] T7R_BEG ||
+        t7Rung("rust_lib", "rust", "semantic"),                                                                      // | || [B.2.2] R_01    ||
+        t7Rung("rust_bins", "rust", "semantic"),                                                                     // | || [B.2.2] R_02    ||
+        t7Rung("rust_unit", "rust", "semantic"),                                                                     // | || [B.2.2] R_03    ||
+        t7Rung("rust_functional", "rust", "semantic"),                                                               // | || [B.2.2] R_04    ||
+        t7Rung("rust_integrated", "rust", "semantic"),                                                               // | || [B.2.2] R_05    ||
+        t7Rung("rust_doc", "rust", "mixed"),                                                                         // | || [B.2.2] R_06    ||
+        t7Rung("rust_sys_fast", "rust", "mixed"),                                                                    // | || [B.2.2] R_07    ||
+        t7Rung("rust_sys_auditors", "rust", "mixed"),                                                                // | || [B.2.2] R_08    ||
+        t7Rung("go_vet", "go", "semantic"),                                                                          // | || [B.2.2] R_09    ||
+        t7Rung("go_race", "go", "semantic"),                                                                         // | || [B.2.2] R_10    ||
+    }                                                                                                                // | || [B.2.2] T7R_END ||
+}                                                                                                                    // | || [B.2.2] END_T7R ||
+func hashFileOpt(path, rail string) (string, error) {                                                                // | || [B.2.2] FN_HFO  ||
+    if _, err := os.Stat(path); err != nil {                                                                         // | || [B.2.2] CHK_HFO ||
+        return "missing", nil                                                                                        // | || [B.2.2] MS_HFO  ||
+    }                                                                                                                // | || [B.2.2] END_HFO ||
+    if rail == "semantic" && isCodeSourceExt(path) {                                                                 // | || [B.2.2] SEM_HFO ||
+        return SemanticFileDigest(path)                                                                              // | || [B.2.2] RET_SFO ||
+    }                                                                                                                // | || [B.2.2] END_SFO ||
+    return RawFileDigest(path)                                                                                       // | || [B.2.2] RET_RFO ||
+}                                                                                                                    // | || [B.2.2] END_FHO ||
+func hashDirFiltered(                                                                                                // | || [B.2.2] FN_HDF  ||
+    dir, rail string, exts map[string]bool, skipFn func(string) bool,                                                // | || [B.2.2] HDF_ARG ||
+) (string, error) {                                                                                                  // | || [B.2.2] HDF_RET ||
+    if _, err := os.Stat(dir); err != nil {                                                                          // | || [B.2.2] HDF_ST  ||
+        return "missing", nil                                                                                        // | || [B.2.2] HDF_MS  ||
+    }                                                                                                                // | || [B.2.2] END_HST ||
+    var paths []string                                                                                               // | || [B.2.2] HDF_SL  ||
+    err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, wErr error) error {                                   // | || [B.2.2] HDF_WLK ||
+        if wErr != nil {                                                                                             // | || [B.2.2] HDF_WE  ||
+            return wErr                                                                                              // | || [B.2.2] RET_HWE ||
+        }                                                                                                            // | || [B.2.2] END_HWE ||
+        if d.IsDir() {                                                                                               // | || [B.2.2] HDF_DIR ||
+            if isSkippedWalkDir(d.Name()) {                                                                          // | || [B.2.2] HDF_SKD ||
+                return filepath.SkipDir                                                                              // | || [B.2.2] RET_SKD ||
+            }                                                                                                        // | || [B.2.2] END_SKD ||
+            return nil                                                                                               // | || [B.2.2] CNT_DIR ||
+        }                                                                                                            // | || [B.2.2] END_DIR ||
+        if exts != nil && !exts[strings.ToLower(filepath.Ext(p))] {                                                  // | || [B.2.2] HDF_EXT ||
+            return nil                                                                                               // | || [B.2.2] SKP_EXT ||
+        }                                                                                                            // | || [B.2.2] END_EXT ||
+        rel, _ := filepath.Rel(dir, p)                                                                               // | || [B.2.2] HDF_REL ||
+        if skipFn != nil && skipFn(filepath.ToSlash(rel)) {                                                          // | || [B.2.2] HDF_SKP ||
+            return nil                                                                                               // | || [B.2.2] RET_SKP ||
+        }                                                                                                            // | || [B.2.2] END_SKP ||
+        paths = append(paths, p)                                                                                     // | || [B.2.2] ADD_HP  ||
+        return nil                                                                                                   // | || [B.2.2] OK_WLK  ||
+    })                                                                                                               // | || [B.2.2] END_WLK ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_ERR ||
+        return "", err                                                                                               // | || [B.2.2] RET_ERR ||
+    }                                                                                                                // | || [B.2.2] END_ERR ||
+    sort.Strings(paths)                                                                                              // | || [B.2.2] SRT_HP  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] MK_HH   ||
+    for _, p := range paths {                                                                                        // | || [B.2.2] LP_HP   ||
+        rel, _ := filepath.Rel(dir, p)                                                                               // | || [B.2.2] GET_REL ||
+        d, fErr := hashFileOpt(p, rail)                                                                              // | || [B.2.2] DO_HF   ||
+        if fErr != nil {                                                                                             // | || [B.2.2] CHK_FE  ||
+            return "", fErr                                                                                          // | || [B.2.2] RET_FE  ||
+        }                                                                                                            // | || [B.2.2] END_FE  ||
+        _, _ = fmt.Fprintf(h, "%s=%s\n", filepath.ToSlash(rel), d)                                                   // | || [B.2.2] WR_HP   ||
+    }                                                                                                                // | || [B.2.2] END_LP  ||
+    return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_HDF ||
+}                                                                                                                    // | || [B.2.2] END_HDF ||
+func isRustBinRel(rel string) bool {                                                                                 // | || [B.2.2] FN_RBIN ||
+    return rel == "main.rs" || strings.HasPrefix(rel, "bin/")                                                        // | || [B.2.2] CHK_RBN ||
+}                                                                                                                    // | || [B.2.2] END_RBN ||
+func t7RustLibCone(wsRoot, t7Dir string) (string, error) {                                                           // | || [B.2.2] FN_RLC  ||
+    valDir := filepath.Join(t7Dir, "validator")                                                                      // | || [B.2.2] VAL_DIR ||
+    crateDir := filepath.Join(valDir, "omnicheck")                                                                   // | || [B.2.2] CRT_DIR ||
+    rsExt := map[string]bool{".rs": true}                                                                            // | || [B.2.2] RS_EXT  ||
+    cfgDig, err := hashFileOpt(filepath.Join(wsRoot, ".cargo", "config.toml"), "raw")                                // | || [B.2.2] CFG_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_CG  ||
+        return "", err                                                                                               // | || [B.2.2] RET_CG  ||
+    }                                                                                                                // | || [B.2.2] END_CG  ||
+    manDig, err := hashFileOpt(filepath.Join(crateDir, "Cargo.toml"), "raw")                                         // | || [B.2.2] MAN_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_MN  ||
+        return "", err                                                                                               // | || [B.2.2] RET_MN  ||
+    }                                                                                                                // | || [B.2.2] END_MN  ||
+    rulDig, err := hashDirFiltered(filepath.Join(valDir, "rules"), "raw", nil, nil)                                  // | || [B.2.2] RUL_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_RL  ||
+        return "", err                                                                                               // | || [B.2.2] RET_RL  ||
+    }                                                                                                                // | || [B.2.2] END_RL  ||
+    tplDig, err := hashDirFiltered(filepath.Join(valDir, "templates"), "raw", nil, nil)                              // | || [B.2.2] TPL_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_TP  ||
+        return "", err                                                                                               // | || [B.2.2] RET_TP  ||
+    }                                                                                                                // | || [B.2.2] END_TP  ||
+    srcDig, err := hashDirFiltered(filepath.Join(crateDir, "src"), "semantic", rsExt, isRustBinRel)                  // | || [B.2.2] SRC_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_SR  ||
+        return "", err                                                                                               // | || [B.2.2] RET_SR  ||
+    }                                                                                                                // | || [B.2.2] END_SR  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] MK_RLH  ||
+    _, _ = fmt.Fprintf(h, "cfg=%s\nman=%s\nrul=%s\ntpl=%s\nsrc=%s\n",                                                // | || [B.2.2] WR_RL1  ||
+        cfgDig, manDig, rulDig, tplDig, srcDig)                                                                      // | || [B.2.2] WR_RL2  ||
+    return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_RLC ||
+}                                                                                                                    // | || [B.2.2] END_RLC ||
+func t7RustBinsCone(wsRoot, t7Dir string) (string, error) {                                                          // | || [B.2.2] FN_RBC  ||
+    libDig, err := t7RustLibCone(wsRoot, t7Dir)                                                                      // | || [B.2.2] GET_LIB ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_LB  ||
+        return "", err                                                                                               // | || [B.2.2] RET_LB  ||
+    }                                                                                                                // | || [B.2.2] END_LB  ||
+    srcDir := filepath.Join(t7Dir, "validator", "omnicheck", "src")                                                  // | || [B.2.2] SRC_DIR ||
+    rsExt := map[string]bool{".rs": true}                                                                            // | || [B.2.2] RS_EXT2 ||
+    mainDig, err := hashFileOpt(filepath.Join(srcDir, "main.rs"), "semantic")                                        // | || [B.2.2] MN_DIG  ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_MND ||
+        return "", err                                                                                               // | || [B.2.2] RET_MND ||
+    }                                                                                                                // | || [B.2.2] END_MND ||
+    binDig, err := hashDirFiltered(filepath.Join(srcDir, "bin"), "semantic", rsExt, nil)                             // | || [B.2.2] BIN_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_BN  ||
+        return "", err                                                                                               // | || [B.2.2] RET_BN  ||
+    }                                                                                                                // | || [B.2.2] END_BN  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] MK_RBH  ||
+    _, _ = fmt.Fprintf(h, "lib=%s\nmain=%s\nbin=%s\n", libDig, mainDig, binDig)                                      // | || [B.2.2] WR_RB   ||
+    return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_RBC ||
+}                                                                                                                    // | || [B.2.2] END_RBC ||
+func t7GoCone(t7Dir string) (string, error) {                                                                        // | || [B.2.2] FN_GOC  ||
+    goDir := filepath.Join(t7Dir, "infra", "omni")                                                                   // | || [B.2.2] GO_DIR  ||
+    goExt := map[string]bool{".go": true}                                                                            // | || [B.2.2] GO_EXT  ||
+    modDig, err := hashFileOpt(filepath.Join(goDir, "go.mod"), "raw")                                                // | || [B.2.2] MOD_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_MD  ||
+        return "", err                                                                                               // | || [B.2.2] RET_MD  ||
+    }                                                                                                                // | || [B.2.2] END_MD  ||
+    datDig, err := hashDirFiltered(filepath.Join(goDir, "data"), "raw", nil, nil)                                    // | || [B.2.2] DAT_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_DT  ||
+        return "", err                                                                                               // | || [B.2.2] RET_DT  ||
+    }                                                                                                                // | || [B.2.2] END_DT  ||
+    cmdDig, err := hashDirFiltered(filepath.Join(goDir, "cmd"), "semantic", goExt, nil)                              // | || [B.2.2] CMD_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_CM  ||
+        return "", err                                                                                               // | || [B.2.2] RET_CM  ||
+    }                                                                                                                // | || [B.2.2] END_CM  ||
+    intDig, err := hashDirFiltered(filepath.Join(goDir, "internal"), "semantic", goExt, nil)                         // | || [B.2.2] INT_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_IN  ||
+        return "", err                                                                                               // | || [B.2.2] RET_IN  ||
+    }                                                                                                                // | || [B.2.2] END_IN  ||
+    tstDig, err := hashDirFiltered(filepath.Join(goDir, "tests"), "semantic", goExt, nil)                            // | || [B.2.2] TST_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_TS  ||
+        return "", err                                                                                               // | || [B.2.2] RET_TS  ||
+    }                                                                                                                // | || [B.2.2] END_TS  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] MK_GOH  ||
+    _, _ = fmt.Fprintf(h, "mod=%s\ndat=%s\ncmd=%s\nint=%s\ntst=%s\n",                                                // | || [B.2.2] WR_GO1  ||
+        modDig, datDig, cmdDig, intDig, tstDig)                                                                      // | || [B.2.2] WR_GO2  ||
+    return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_GOC ||
+}                                                                                                                    // | || [B.2.2] END_GOC ||
+// Track7TestRungDigest computes the exact SHA-256 input-cone digest for one Track 7 test rung.                      // | || [B.2.2] DOC_TRD ||
+func Track7TestRungDigest(                                                                                           // | || [B.2.2] FN_TRD  ||
+    wsRoot string, tracks map[string]workspace.TrackDir, label string,                                               // | || [B.2.2] TRD_ARG ||
+) (string, error) {                                                                                                  // | || [B.2.2] TRD_RET ||
+    td7, ok := tracks["t7"]                                                                                          // | || [B.2.2] GET_T7  ||
+    if !ok {                                                                                                         // | || [B.2.2] CHK_T7  ||
+        return "", errors.New("track t7 unavailable for rung digest")                                                // | || [B.2.2] ERR_T7  ||
+    }                                                                                                                // | || [B.2.2] END_T7  ||
+    crateDir := filepath.Join(td7.AbsPath, "validator", "omnicheck")                                                 // | || [B.2.2] CRT_PTH ||
+    testsDir := filepath.Join(crateDir, "tests")                                                                     // | || [B.2.2] TST_PTH ||
+    rsExt := map[string]bool{".rs": true}                                                                            // | || [B.2.2] RS_MAP  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] MK_TRH  ||
+    _, _ = fmt.Fprintf(h, "baton_t7_v1|%s\n", label)                                                                 // | || [B.2.2] WR_THDR ||
+    switch label {                                                                                                   // | || [B.2.2] SW_LBL  ||
+    case "rust_lib":                                                                                                 // | || [B.2.2] C_RLIB  ||
+        d, err := t7RustLibCone(wsRoot, td7.AbsPath)                                                                 // | || [B.2.2] D_RLIB  ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RLIB  ||
+            return "", err                                                                                           // | || [B.2.2] R_RLIB  ||
+        }                                                                                                            // | || [B.2.2] X_RLIB  ||
+        _, _ = fmt.Fprintf(h, "lib=%s\n", d)                                                                         // | || [B.2.2] W_RLIB  ||
+    case "rust_doc":                                                                                                 // | || [B.2.2] C_RDOC  ||
+        libD, err := t7RustLibCone(wsRoot, td7.AbsPath)                                                              // | || [B.2.2] D_RD1   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RD1   ||
+            return "", err                                                                                           // | || [B.2.2] R_RD1   ||
+        }                                                                                                            // | || [B.2.2] X_RD1   ||
+        rawD, err := hashDirFiltered(filepath.Join(crateDir, "src"), "raw", rsExt, isRustBinRel)                     // | || [B.2.2] D_RD2   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RD2   ||
+            return "", err                                                                                           // | || [B.2.2] R_RD2   ||
+        }                                                                                                            // | || [B.2.2] X_RD2   ||
+        _, _ = fmt.Fprintf(h, "lib=%s\nraw_src=%s\n", libD, rawD)                                                    // | || [B.2.2] W_RDOC  ||
+    case "rust_bins":                                                                                                // | || [B.2.2] C_RBIN  ||
+        d, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                                // | || [B.2.2] D_RBIN  ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RBIN  ||
+            return "", err                                                                                           // | || [B.2.2] R_RBIN  ||
+        }                                                                                                            // | || [B.2.2] X_RBIN  ||
+        _, _ = fmt.Fprintf(h, "bins=%s\n", d)                                                                        // | || [B.2.2] W_RBIN  ||
+    case "rust_unit", "rust_functional", "rust_integrated":                                                          // | || [B.2.2] C_RTST  ||
+        sub := strings.TrimPrefix(label, "rust_")                                                                    // | || [B.2.2] SUB_NM  ||
+        libD, err := t7RustLibCone(wsRoot, td7.AbsPath)                                                              // | || [B.2.2] D_RT1   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RT1   ||
+            return "", err                                                                                           // | || [B.2.2] R_RT1   ||
+        }                                                                                                            // | || [B.2.2] X_RT1   ||
+        cmnD, err := hashDirFiltered(filepath.Join(testsDir, "common"), "semantic", rsExt, nil)                      // | || [B.2.2] D_RT2   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RT2   ||
+            return "", err                                                                                           // | || [B.2.2] R_RT2   ||
+        }                                                                                                            // | || [B.2.2] X_RT2   ||
+        subD, err := hashDirFiltered(filepath.Join(testsDir, sub), "semantic", rsExt, nil)                           // | || [B.2.2] D_RT3   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RT3   ||
+            return "", err                                                                                           // | || [B.2.2] R_RT3   ||
+        }                                                                                                            // | || [B.2.2] X_RT3   ||
+        _, _ = fmt.Fprintf(h, "lib=%s\ncmn=%s\nsub=%s\n", libD, cmnD, subD)                                          // | || [B.2.2] W_RTST  ||
+    case "rust_sys_fast":                                                                                            // | || [B.2.2] C_SYSF  ||
+        binD, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                             // | || [B.2.2] D_SF1   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SF1   ||
+            return "", err                                                                                           // | || [B.2.2] R_SF1   ||
+        }                                                                                                            // | || [B.2.2] X_SF1   ||
+        cmnD, err := hashDirFiltered(filepath.Join(testsDir, "common"), "semantic", rsExt, nil)                      // | || [B.2.2] D_SF2   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SF2   ||
+            return "", err                                                                                           // | || [B.2.2] R_SF2   ||
+        }                                                                                                            // | || [B.2.2] X_SF2   ||
+        sysDir := filepath.Join(testsDir, "system")                                                                  // | || [B.2.2] SYS_DR  ||
+        mnD, err := hashFileOpt(filepath.Join(sysDir, "main.rs"), "semantic")                                        // | || [B.2.2] D_SF3   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SF3   ||
+            return "", err                                                                                           // | || [B.2.2] R_SF3   ||
+        }                                                                                                            // | || [B.2.2] X_SF3   ||
+        cliD, err := hashDirFiltered(filepath.Join(sysDir, "cli"), "semantic", rsExt, nil)                           // | || [B.2.2] D_SF4   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SF4   ||
+            return "", err                                                                                           // | || [B.2.2] R_SF4   ||
+        }                                                                                                            // | || [B.2.2] X_SF4   ||
+        rulD, err := hashDirFiltered(filepath.Join(sysDir, "rules"), "semantic", rsExt, nil)                         // | || [B.2.2] D_SF5   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SF5   ||
+            return "", err                                                                                           // | || [B.2.2] R_SF5   ||
+        }                                                                                                            // | || [B.2.2] X_SF5   ||
+        _, _ = fmt.Fprintf(h, "bins=%s\ncmn=%s\nmn=%s\ncli=%s\nrul=%s\n",                                            // | || [B.2.2] W_SF1   ||
+            binD, cmnD, mnD, cliD, rulD)                                                                             // | || [B.2.2] W_SF2   ||
+    case "rust_sys_auditors":                                                                                        // | || [B.2.2] C_SYSA  ||
+        binD, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                             // | || [B.2.2] D_SA1   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA1   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA1   ||
+        }                                                                                                            // | || [B.2.2] X_SA1   ||
+        cmnD, err := hashDirFiltered(filepath.Join(testsDir, "common"), "semantic", rsExt, nil)                      // | || [B.2.2] D_SA2   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA2   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA2   ||
+        }                                                                                                            // | || [B.2.2] X_SA2   ||
+        sysDir := filepath.Join(testsDir, "system")                                                                  // | || [B.2.2] SYA_DR  ||
+        mnD, err := hashFileOpt(filepath.Join(sysDir, "main.rs"), "semantic")                                        // | || [B.2.2] D_SA3   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA3   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA3   ||
+        }                                                                                                            // | || [B.2.2] X_SA3   ||
+        audD, err := hashDirFiltered(filepath.Join(sysDir, "auditors"), "semantic", rsExt, nil)                      // | || [B.2.2] D_SA4   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA4   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA4   ||
+        }                                                                                                            // | || [B.2.2] X_SA4   ||
+        t7Raw, err := TrackInputDigest(wsRoot, "t7", td7, "raw", "")                                                 // | || [B.2.2] D_SA5   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA5   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA5   ||
+        }                                                                                                            // | || [B.2.2] X_SA5   ||
+        t0Raw := "absent"                                                                                            // | || [B.2.2] T0_DEF  ||
+        if td0, hasT0 := tracks["t0"]; hasT0 {                                                                       // | || [B.2.2] HAS_T0  ||
+            if d0, e0 := TrackInputDigest(wsRoot, "t0", td0, "raw", ""); e0 == nil {                                 // | || [B.2.2] D_SA6   ||
+                t0Raw = d0                                                                                           // | || [B.2.2] SET_T0R ||
+            }                                                                                                        // | || [B.2.2] END_D0  ||
+        }                                                                                                            // | || [B.2.2] END_HT0 ||
+        crgD, err := hashDirFiltered(filepath.Join(wsRoot, ".cargo"), "raw", nil, nil)                               // | || [B.2.2] D_SA7   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA7   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA7   ||
+        }                                                                                                            // | || [B.2.2] X_SA7   ||
+        rdmD, err := hashFileOpt(filepath.Join(wsRoot, "README.adoc"), "raw")                                        // | || [B.2.2] D_SA8   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA8   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA8   ||
+        }                                                                                                            // | || [B.2.2] X_SA8   ||
+        mkHubD, err := hashFileOpt(filepath.Join(wsRoot, "Makefile"), "raw")                                         // | || [B.2.2] D_SA9   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA9   ||
+            return "", err                                                                                           // | || [B.2.2] R_SA9   ||
+        }                                                                                                            // | || [B.2.2] X_SA9   ||
+        mkRootD, err := hashFileOpt(filepath.Join(wsRoot, "..", "Makefile"), "raw")                                  // | || [B.2.2] D_SA10  ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SA10  ||
+            return "", err                                                                                           // | || [B.2.2] R_SA10  ||
+        }                                                                                                            // | || [B.2.2] X_SA10  ||
+        _, _ = fmt.Fprintf(h,                                                                                        // | || [B.2.2] W_SA1   ||
+            "bins=%s\ncmn=%s\nmn=%s\naud=%s\nt7=%s\nt0=%s\ncrg=%s\nrdm=%s\nmk=%s\nrmk=%s\n",                         // | || [B.2.2] W_SA1B  ||
+            binD, cmnD, mnD, audD, t7Raw, t0Raw, crgD, rdmD, mkHubD, mkRootD)                                        // | || [B.2.2] W_SA2   ||
+    case "go_vet", "go_race":                                                                                        // | || [B.2.2] C_GO    ||
+        goD, err := t7GoCone(td7.AbsPath)                                                                            // | || [B.2.2] D_GO    ||
+        if err != nil {                                                                                              // | || [B.2.2] E_GO    ||
+            return "", err                                                                                           // | || [B.2.2] R_GO    ||
+        }                                                                                                            // | || [B.2.2] X_GO    ||
+        _, _ = fmt.Fprintf(h, "go=%s\n", goD)                                                                        // | || [B.2.2] W_GO    ||
+    default:                                                                                                         // | || [B.2.2] C_DEF   ||
+        return "", fmt.Errorf("unknown Track 7 test rung %q", label)                                                 // | || [B.2.2] ERR_DEF ||
+    }                                                                                                                // | || [B.2.2] END_SW  ||
+    return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_TRD ||
+}                                                                                                                    // | || [B.2.2] END_TRD ||
+// Track7LintRungDigest computes the exact SHA-256 input-cone digest for one Track 7 lint rung.                      // | || [B.2.2] DOC_TLD ||
+func Track7LintRungDigest(                                                                                           // | || [B.2.2] FN_TLD  ||
+    wsRoot string, td7 workspace.TrackDir, label, toolBin string,                                                    // | || [B.2.2] TLD_ARG ||
+) (string, error) {                                                                                                  // | || [B.2.2] TLD_RET ||
+    if label == "go_vet" {                                                                                           // | || [B.2.2] IF_GV   ||
+        return Track7TestRungDigest(wsRoot, map[string]workspace.TrackDir{"t7": td7}, "go_vet")                      // | || [B.2.2] SHR_GV  ||
+    }                                                                                                                // | || [B.2.2] END_GV  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] MK_TLH  ||
+    _, _ = fmt.Fprintf(h, "baton_t7_lint_v1|%s\n", label)                                                            // | || [B.2.2] WR_LHDR ||
+    switch label {                                                                                                   // | || [B.2.2] SW_LLBL ||
+    case "rust_clippy":                                                                                              // | || [B.2.2] C_CLP   ||
+        binD, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                             // | || [B.2.2] D_CL1   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_CL1   ||
+            return "", err                                                                                           // | || [B.2.2] R_CL1   ||
+        }                                                                                                            // | || [B.2.2] X_CL1   ||
+        rsExt := map[string]bool{".rs": true}                                                                        // | || [B.2.2] RS_CLP  ||
+        tDir := filepath.Join(td7.AbsPath, "validator", "omnicheck", "tests")                                        // | || [B.2.2] T_DIR   ||
+        tstD, err := hashDirFiltered(tDir, "semantic", rsExt, nil)                                                   // | || [B.2.2] D_CL2   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_CL2   ||
+            return "", err                                                                                           // | || [B.2.2] R_CL2   ||
+        }                                                                                                            // | || [B.2.2] X_CL2   ||
+        _, _ = fmt.Fprintf(h, "bins=%s\ntests=%s\n", binD, tstD)                                                     // | || [B.2.2] W_CLP   ||
+    case "self_audit":                                                                                               // | || [B.2.2] C_SA    ||
+        binD, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                             // | || [B.2.2] D_SL1   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SL1   ||
+            return "", err                                                                                           // | || [B.2.2] R_SL1   ||
+        }                                                                                                            // | || [B.2.2] X_SL1   ||
+        if toolBin != "" {                                                                                           // | || [B.2.2] HAS_TB  ||
+            if st, sErr := os.Stat(toolBin); sErr == nil {                                                           // | || [B.2.2] ST_TB   ||
+                _, _ = fmt.Fprintf(h, "tool=%d:%d\n", st.Size(), st.ModTime().UnixNano())                            // | || [B.2.2] WR_TB   ||
+            }                                                                                                        // | || [B.2.2] END_STB ||
+        }                                                                                                            // | || [B.2.2] END_TB  ||
+        _, _ = fmt.Fprintf(h, "bins=%s\n", binD)                                                                     // | || [B.2.2] W_SA    ||
+    default:                                                                                                         // | || [B.2.2] C_LDEF  ||
+        return "", fmt.Errorf("unknown Track 7 lint rung %q", label)                                                 // | || [B.2.2] ERR_LDF ||
+    }                                                                                                                // | || [B.2.2] END_LSW ||
+    return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_TLD ||
+}                                                                                                                    // | || [B.2.2] END_TLD ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: <Triangle> Out-of-Source Baton Ledger Persistence & Freshness Guard | Z=0 LEDGER ]---------------------+ || [B.3] LEDGER    ||
 // || | DOC: WHAT - Loads, checks, increments reuse counters, mints & atomically writes `target/test_batons/ledger.toml`| || [B.3] DOC_WHAT  ||
@@ -964,6 +1291,7 @@ func VerifyBatonCalipers() bool {                                               
         DefaultMaxBatonReuses == 12 &&                                                                               // | || [A.1.1] MAX_12  ||
         MaxBatonReusesCeiling == 64 &&                                                                               // | || [A.1.1] CAP_64  ||
         BatonTrack0CTestFloors == 19 &&                                                                              // | || [A.1.1] FLR_19  ||
+        BatonTrack7TestRungs == 10 &&                                                                                // | || [A.1.1] T7R_10  ||
         (BatonWordMinBits/2) == BatonTritMinLanes &&                                                                 // | || [A.1.1] LAD_PIN ||
         BatonFallbackMinCap > 0 &&                                                                                   // | || [A.1.1] MIN_NZ  ||
         BatonFallbackMinCap <= BatonIdealCap &&                                                                      // | || [A.1.1] MID_PIN ||
@@ -1012,6 +1340,9 @@ func PreflightBaton() error {                                                   
     if uint32(len(Track0CTestFloors())) != BatonTrack0CTestFloors {                                                  // | || [A.3.1] CHK_FLR ||
         return errors.New("baton preflight failed: Track 0 CTest floor roster count drifted")                        // | || [A.3.1] ERR_FLR ||
     }                                                                                                                // | || [A.3.1] END_FLR ||
+    if uint32(len(Track7TestRungs())) != BatonTrack7TestRungs {                                                      // | || [A.3.1] CHK_T7R ||
+        return errors.New("baton preflight failed: Track 7 test rung roster count drifted")                          // | || [A.3.1] ERR_T7R ||
+    }                                                                                                                // | || [A.3.1] END_T7R ||
     return nil                                                                                                     // ==| || [A.3.1] PF_OK   ||
 }                                                                                                                    // | || [A.3.1] END_PF  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||

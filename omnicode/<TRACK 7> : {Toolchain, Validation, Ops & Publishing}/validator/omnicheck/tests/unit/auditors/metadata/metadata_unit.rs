@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.metadata
 // @layer         Track 7: Automated Toolchain - Tier-2 Isolated Unit Suite
 // @archetype     verification | unit_mirror_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Metadata Auditor (`omnicheck::auditors::metadata`)
@@ -119,6 +119,60 @@ fn test_unit_metadata_sec2_never_fail_rejects_empty_tags_and_bad_dates() {
     );
     assert_eq!(a2.tier, MetadataTier::Misaligned);
     assert!(r2.error_count() >= 1);
+
+    let fake_tri = concat!(
+        "# BLOCK 1:\n",
+        "# For Everyday Builders: plain.\n",
+        "# For Systems Architects: deep.\n",
+        "# @metadata_contract archetype=toml_metadata | audience=tri | schema_tier=standard\n",
+        "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r3 = CheckReport::default();
+    let a3 = audit_metadata_with_rules(
+        Path::new("fake_tri.toml"),
+        fake_tri,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r3,
+    );
+    assert_eq!(a3.tier, MetadataTier::Misaligned);
+
+    let bad_tier = concat!(
+        "# BLOCK 1:\n",
+        "# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @metadata_contract archetype=toml_metadata | audience=tri | schema_tier=bogus\n",
+        "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r4 = CheckReport::default();
+    let a4 = audit_metadata_with_rules(
+        Path::new("bad_tier.toml"),
+        bad_tier,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r4,
+    );
+    assert_eq!(a4.tier, MetadataTier::Misaligned);
+
+    let good_tri = concat!(
+        "# BLOCK 1:\n# PURPOSE & ARCHITECTURAL ROLE:\n",
+        "# For Everyday Builders: a.\n# For Intermediate Developers: b.\n",
+        "# For Senior Engineers: c.\n",
+        "# @metadata_contract archetype=toml_metadata | no_leak=true | audience=tri\n",
+        "# @metadata_contract+ schema_tier=standard\n",
+        "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r5 = CheckReport::default();
+    let a5 = audit_metadata_with_rules(
+        Path::new("good_tri.toml"),
+        good_tri,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r5,
+    );
+    assert!(a5.extracted.has_tri_audience);
+    assert_ne!(a5.tier, MetadataTier::Misaligned);
+    assert_eq!(r5.error_count(), 0);
 }
 
 // -----------------------------------------------------------------------------

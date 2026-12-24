@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.functional.rules
 // @layer         Track 7: Verification Floor - Tier 1 Rules Surface
 // @archetype     verification | functional_domain_suite
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-22
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Rule Surface (`omnicheck::rules`)
@@ -115,10 +115,41 @@ fn test_func_rules_sec3_invariants_rev5_rulers() {
         r.audit_signal_states,
         vec!["CLEAR:+1", "CATCH:0", "THROW:-1", "TRIPWIRE:NULL"]
     );
-    assert_eq!(r.audit_domain_tags.len(), 19);
-    assert_eq!(r.audit_contract_keys.len(), 25);
+    assert_eq!(r.meta_c_archetypes.len(), 26);
+    assert_eq!(r.meta_c_qualifiers.len(), 6);
+    assert_eq!(r.open_posture_keys.len(), 24);
+    assert_eq!(r.open_toml_subclasses.len(), 6);
+    assert_eq!(r.open_cargo_subclasses.len(), 2);
+    assert_eq!(r.open_slate_classes.len(), 1);
+    assert_eq!(r.open_slate_subclasses.len(), 3);
+    assert_eq!(r.open_makefile_classes.len(), 3);
+    assert_eq!(r.makefile_subclasses.len(), 2);
+    assert_eq!(r.c_subclasses.len(), 9);
+    assert_eq!(r.body_archetypes.len(), 13);
+    assert_eq!(r.body_contract_keys.len(), 30);
+    assert_eq!(r.body_toml_subclasses.len(), 6);
+    assert_eq!(r.body_cargo_subclasses.len(), 2);
+    assert_eq!(r.body_slate_classes.len(), 1);
+    assert_eq!(r.body_slate_subclasses.len(), 3);
+    assert_eq!(r.body_makefile_classes.len(), 3);
+    assert_eq!(r.audit_c_archetypes.len(), 15);
+    assert_eq!(r.audit_domain_tags.len(), 32);
+    assert_eq!(r.audit_contract_keys.len(), 32);
+    assert_eq!(r.audit_toml_subclasses.len(), 6);
+    assert_eq!(r.audit_cargo_subclasses.len(), 2);
+    assert_eq!(r.audit_slate_classes.len(), 1);
+    assert_eq!(r.audit_slate_subclasses.len(), 3);
+    assert_eq!(r.audit_makefile_classes.len(), 3);
     assert_eq!(r.closing_flow_markers, vec!["AUDIT", "CLOSING", "T4"]);
-    assert_eq!(r.closing_contract_keys.len(), 24);
+    assert_eq!(r.closing_c_archetypes.len(), 8);
+    assert_eq!(r.closing_c_roles.len(), 12);
+    assert_eq!(r.closing_c_lifecycles.len(), 6);
+    assert_eq!(r.closing_contract_keys.len(), 30);
+    assert_eq!(r.closing_toml_subclasses.len(), 6);
+    assert_eq!(r.closing_cargo_subclasses.len(), 2);
+    assert_eq!(r.closing_slate_classes.len(), 1);
+    assert_eq!(r.closing_slate_subclasses.len(), 3);
+    assert_eq!(r.closing_makefile_classes.len(), 3);
 }
 
 #[test]

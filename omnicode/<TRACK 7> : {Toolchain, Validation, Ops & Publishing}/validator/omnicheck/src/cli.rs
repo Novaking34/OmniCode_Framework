@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.cli
 // @layer         Track 7: Automated Toolchain - Shared Dual-Mode CLI Library Core
 // @archetype     operational | zero_dep_posix_cli_engine
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-26
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Unified Chain (`omnitool`) & `omnicheck` Unit
@@ -60,17 +60,19 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use crate::auditors::adoc::audit_adoc_content_with_rules;
-use crate::auditors::md::audit_md_content_with_rules;
-use crate::auditors::c_src::audit_c_content_with_rules;
-use crate::auditors::cmake::audit_cmake_content_with_rules;
-use crate::auditors::frame::audit_frame_with_pair_with_rules;
+use crate::auditors::c_src::audit_c_content_scoped;
+use crate::auditors::cmake::audit_cmake_content_scoped;
+use crate::auditors::frame::audit_frame_with_pair_scoped;
 use crate::auditors::go_src::audit_go_content_with_rules;
+use crate::auditors::makefile::audit_makefile_content_scoped;
+use crate::auditors::md::audit_md_content_with_rules;
 use crate::auditors::omni_tape::audit_omni_tape_content_with_rules;
 use crate::auditors::rust_src::audit_rust_content_with_rules;
-use crate::auditors::slate::audit_slate_with_pair_with_rules;
-use crate::auditors::tablet::audit_tablet_with_pair_with_rules;
-use crate::auditors::toml::audit_toml_content_with_rules;
+use crate::auditors::slate::audit_slate_with_pair_scoped;
+use crate::auditors::tablet::audit_tablet_with_pair_scoped;
+use crate::auditors::toml::audit_toml_content_scoped;
 use crate::auditors::track::audit_track_dir_with_options;
+use crate::core::ScopeMode;
 pub use crate::fmt::FmtMode;
 use crate::fmt::{
     DEFAULT_FMT_TOLERANCE, FmtTemplateSet, format_option_a_file_with_templates,
@@ -160,6 +162,8 @@ pub struct GlobalOpts {
     pub rules_dir: Option<PathBuf>,
     /// Output rendering mode (`text`, `compact`, or `json`).
     pub format: OutputFormat,
+    /// Audit granularity (`auto`, `whole`, or `block` via `--block`/`--scope`).
+    pub scope: ScopeMode,
 }
 
 impl GlobalOpts {
@@ -174,6 +178,9 @@ impl GlobalOpts {
         }
         if self.format == OutputFormat::Text && outer.format != OutputFormat::Text {
             self.format = outer.format;
+        }
+        if self.scope == ScopeMode::Auto && outer.scope != ScopeMode::Auto {
+            self.scope = outer.scope;
         }
     }
 }
@@ -207,6 +214,11 @@ pub enum CheckCmd {
     },
     /// Audit one or more CMake orchestrators or module scripts.
     Cmake {
+        /// File paths to audit.
+        paths: Vec<PathBuf>,
+    },
+    /// Audit one or more GNU Makefiles (`Makefile`, `GNUmakefile`, or `*.mk`).
+    Make {
         /// File paths to audit.
         paths: Vec<PathBuf>,
     },
@@ -285,10 +297,18 @@ pub enum SealCmd {
         query: String,
         /// Maximum matching verse pairs to display (`1..=50`).
         limit: usize,
-        /// Optional path to ledger TOML for `[CLAIMED]` flagging.
+        /// Optional path to ledger TOML for combinator role and principle mining.
         ledger_path: Option<PathBuf>,
-        /// Exclude verses already claimed in the hash ledger.
+        /// Exclude verses already claimed in the hash ledger (strictly virgin `OPEN`).
         unclaimed_only: bool,
+        /// Restrict to combinator-eligible KJV anchors (`OPEN` or `KJV_MINT`).
+        for_kjv: bool,
+        /// Restrict to combinator-eligible WEB links (`OPEN` or `WEB_LINK`).
+        for_web: bool,
+        /// Optional KJV anchor citation paired with `--for-web`.
+        with_kjv: Option<String>,
+        /// Emit full 4-stage CPI-SI Concept-to-Scripture Epistemic Grounding Counsel.
+        ground: bool,
         /// Optional book filter (e.g., `"Exodus"` or `"Proverbs"`).
         book_filter: Option<String>,
         /// Optional testament filter (`"OT"` or `"NT"`).
@@ -314,8 +334,10 @@ pub enum SealCmd {
         web_ref: String,
         /// Governing principle (`@principle`).
         principle: String,
-        /// Triadic 3rd-key resolution posture (`--open` -> WEB, `--close` -> KJV).
+        /// Triadic 3rd-key resolution posture (`--open`, `--close`, or `--cross-lock`).
         seal_mode: crate::scripture::SealMode,
+        /// Optional explicit 3rd-key reference or `243..=255` cross-lock sentinel selector.
+        explicit_third: Option<String>,
         /// Allow pre-creation bootstrap minting without evaluating a live file on disk.
         bootstrap: bool,
         /// Optional explicit path to ledger TOML.
@@ -348,6 +370,7 @@ pub struct CheckInvocation {
 
 /// Top-level command tree supported by the unified Track 7 binary `omnitool`.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[allow(clippy::large_enum_variant)]
 pub enum ToolchainCmd {
     /// Delegate directly to the modular `omnicheck` validator subcommand tree.
     Check(CheckInvocation),
@@ -446,6 +469,19 @@ fn try_consume_global_flag(
             *idx += 1;
             return Ok(FlagStep::Consumed);
         }
+        "--block" => {
+            opts.scope = ScopeMode::Block;
+            *idx += 1;
+            return Ok(FlagStep::Consumed);
+        }
+        "--scope" => {
+            let val = args
+                .get(*idx + 1)
+                .ok_or_else(|| CliError::new("--scope requires auto, whole, or block"))?;
+            opts.scope = ScopeMode::parse(val).map_err(CliError::new)?;
+            *idx += 2;
+            return Ok(FlagStep::Consumed);
+        }
         "--rules" => {
             let val = args
                 .get(*idx + 1)
@@ -475,6 +511,11 @@ fn try_consume_global_flag(
     }
     if let Some(val) = arg.strip_prefix("--format=") {
         opts.format = OutputFormat::parse(val)?;
+        *idx += 1;
+        return Ok(FlagStep::Consumed);
+    }
+    if let Some(val) = arg.strip_prefix("--scope=") {
+        opts.scope = ScopeMode::parse(val).map_err(CliError::new)?;
         *idx += 1;
         return Ok(FlagStep::Consumed);
     }
@@ -681,6 +722,9 @@ pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> {
         "cmake" => CheckCmd::Cmake {
             paths: require_paths("cmake", rest)?,
         },
+        "make" | "makefile" => CheckCmd::Make {
+            paths: require_paths("make", rest)?,
+        },
         "tablet" => CheckCmd::Tablet {
             paths: require_paths("tablet", rest)?,
         },
@@ -763,6 +807,10 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
     let mut study_q: Option<String> = None;
     let mut limit = 12usize;
     let mut unclaimed_only = false;
+    let mut for_kjv = false;
+    let mut for_web = false;
+    let mut with_kjv: Option<String> = None;
+    let mut ground = false;
     let mut book_filter: Option<String> = None;
     let mut testament_filter: Option<String> = None;
     let mut cube_filter: Option<(usize, usize)> = None;
@@ -776,10 +824,12 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
     let mut kjv_ref = String::new();
     let mut web_ref = String::new();
     let mut principle = String::new();
+    let mut explicit_third: Option<String> = None;
     let mut ledger_path: Option<PathBuf> = None;
     let mut verify_paths: Vec<PathBuf> = Vec::new();
     let mut seal_open = false;
     let mut seal_close = false;
+    let mut seal_cross = false;
     let mut bootstrap = false;
     let mut tail_help = false;
     let mut tail_ver = false;
@@ -805,6 +855,19 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
             }
             "--unclaimed" => {
                 unclaimed_only = true;
+                i += 1;
+            }
+            "--for-kjv" => {
+                for_kjv = true;
+                i += 1;
+            }
+            "--for-web" => {
+                for_web = true;
+                i += 1;
+            }
+            "--with-kjv" => with_kjv = Some(next_val(&mut i, "--with-kjv")?),
+            "--ground" => {
+                ground = true;
                 i += 1;
             }
             "--book" => book_filter = Some(next_val(&mut i, "--book")?),
@@ -834,6 +897,18 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
                 seal_close = true;
                 i += 1;
             }
+            "--cross-lock" => {
+                seal_cross = true;
+                if let Some(next_tok) = tail.get(i + 1)
+                    && !next_tok.starts_with('-')
+                {
+                    explicit_third = Some(next_tok.clone());
+                    i += 2;
+                } else {
+                    i += 1;
+                }
+            }
+            "--third" => explicit_third = Some(next_val(&mut i, "--third")?),
             "--bootstrap" => {
                 bootstrap = true;
                 i += 1;
@@ -904,6 +979,10 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
             limit,
             ledger_path,
             unclaimed_only,
+            for_kjv,
+            for_web,
+            with_kjv,
+            ground,
             book_filter,
             testament_filter,
             cube_filter,
@@ -911,12 +990,16 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
             group_affinity: (!group_tag.is_empty()).then_some(group_tag),
         }
     } else if do_mint {
-        if seal_open && seal_close {
+        let mode_flags =
+            usize::from(seal_open) + usize::from(seal_close) + usize::from(seal_cross);
+        if mode_flags > 1 {
             return Err(CliError::new(
-                "'seal --mint' cannot specify both --open and --close together",
+                "'seal --mint' accepts at most one of --open, --close, or --cross-lock",
             ));
         }
-        let seal_mode = if seal_close {
+        let seal_mode = if seal_cross {
+            crate::scripture::SealMode::CrossLock
+        } else if seal_close {
             crate::scripture::SealMode::Close
         } else {
             crate::scripture::SealMode::Open
@@ -940,6 +1023,7 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
             web_ref,
             principle,
             seal_mode,
+            explicit_third,
             bootstrap,
             ledger_path,
         }
@@ -1314,26 +1398,32 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
             ),
             "self-audit" => "omnicheck self-audit: Run 4-section fixture, rule, and crate checks",
             "rules" => "omnicheck rules [dir]: Verify .toml == .tablet == builtin rule parity",
-            "doc" => "omnicheck doc <file.adoc...>: Audit AsciiDoc 5-Block, ASCII, links & CLI",
-            "md" => "omnicheck md <file.md...>: Audit Markdown 5-Block, fences & links",
-            "toml" => "omnicheck toml <file.toml...>: Audit TOML 5-Block, Block 4/5 & zero-deps",
-            "cmake" => "omnicheck cmake <file.cmake...>: Audit CMake 5-Block, parens & live T4",
-            "tablet" => "omnicheck tablet <file.tablet...>: Audit 100-col vault & pillars",
-            "frame" => "omnicheck frame <file.frame...>: Audit 80-col beam frame & W^X",
-            "slate" => "omnicheck slate <file.slate...>: Audit .slate roster & zero-deps",
-            "rust" => "omnicheck rust <file.rs...>: Audit Rust 5-Block, [80, 100] & docstrings",
-            "c" => "omnicheck c <file.h|c...>: Audit C/C++ 5-Block, guards & bedrock rules",
-            "go" => "omnicheck go <file.go|go.mod...>: Audit Go 5-Block, 0-dep & pure-Go",
-            "omni" => "omnicheck omni <file.omni|tape...>: Audit .omni/.tape W^X & 5-Block spine",
+            "doc" => "omnicheck doc <file|dir...>: Audit AsciiDoc 5-Block, ASCII, links & CLI",
+            "md" => "omnicheck md <file|dir...>: Audit Markdown 5-Block, fences & links",
+            "toml" => "omnicheck toml <file|dir...>: Audit TOML 5-Block, Block 4/5 & zero-deps",
+            "cmake" => "omnicheck cmake <file|dir...>: Audit CMake 5-Block, parens & live T4",
+            "make" | "makefile" => concat!(
+                "omnicheck make <file|dir...>: Audit GNU Makefiles (zero-tab, zero-Python, ",
+                "Hub/Forwarder & block-unit prefabs)",
+            ),
+            "tablet" => "omnicheck tablet <file|dir...>: Audit 100-col vault & pillars",
+            "frame" => "omnicheck frame <file|dir...>: Audit 80-col beam frame & W^X",
+            "slate" => "omnicheck slate <file|dir...>: Audit .slate roster & zero-deps",
+            "rust" => "omnicheck rust <file|dir...>: Audit Rust 5-Block, [80, 100] & docstrings",
+            "c" => "omnicheck c <file|dir...>: Audit C/C++ 5-Block, guards & bedrock rules",
+            "go" => "omnicheck go <file|dir...>: Audit Go 5-Block, 0-dep & pure-Go",
+            "omni" => "omnicheck omni <file|dir...>: Audit .omni/.tape W^X & 5-Block spine",
             "fmt" => concat!(
                 "omnicheck fmt [--check|--diff|--write] [--tolerance N] ",
-                "[--templates DIR] <paths...>: Template-driven 143-col Option A fmt",
+                "[--templates DIR] <file|dir...>: Template-driven 143-col Option A fmt",
             ),
             "track" => "omnicheck track <track_dir>: Audit whole Track via track.toml policy",
             "seal" => concat!(
-                "omnicheck seal (--study <q> [--unclaimed] [--book B] [--testament OT|NT] ",
-                "[--cube A.P] [--for-content S] [--group G] | --mint [--open|--close] ",
-                "[--bootstrap] ... | --remint <files...> | --verify <files...>)",
+                "omnicheck seal (--study <q> [--ground] [--unclaimed|--for-kjv|--for-web] ",
+                "[--with-kjv R] [--book B] [--testament OT|NT] [--cube A.P] ",
+                "[--for-content S] [--group G] | --mint [--open|--close|--cross-lock [S]] ",
+                "[--third R] [--bootstrap] ... | --remint <file|dir...> | ",
+                "--verify <file|dir...>)",
             ),
             "version" => "omnicheck version: Print version and Rev 5 platform identity",
             "help" => "omnicheck help [subcommand]: Display CLI usage help",
@@ -1369,6 +1459,8 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
     let _ = writeln!(out, "  -q, --quiet           Suppress cards, [INFO], and [WARN]");
     let _ = writeln!(out, "  -s, --strict          Promote warnings to -1:ROLLBACK");
     let _ = writeln!(out, "      --no-tools        Skip asciidoctor and gcc/g++ subprocesses");
+    let _ = writeln!(out, "      --block           Grade individual 1-block prefabs or WIP slices");
+    let _ = writeln!(out, "      --scope <mode>    Audit scope: auto (default), whole, or block");
     let _ = writeln!(out, "  -r, --rules <dir>     Load rule pair from explicit directory");
     let _ = writeln!(out, "  -f, --format <fmt>    Render output as text, compact, or json");
     let _ = writeln!(out, "  -V, --version         Print validator version and exit");
@@ -1377,18 +1469,19 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
     let _ = writeln!(out, "  status                Self-audit, rule parity, and 60-col card");
     let _ = writeln!(out, "  self-audit            Self-audit without telemetry card");
     let _ = writeln!(out, "  rules [dir]           Verify .toml == .tablet == builtin rules");
-    let _ = writeln!(out, "  doc <file.adoc...>    Audit AsciiDoc docs & local links");
-    let _ = writeln!(out, "  md <file.md...>       Audit Markdown 5-Block, fences & links");
-    let _ = writeln!(out, "  toml <file.toml...>   Audit TOML 5-Block & zero-deps");
-    let _ = writeln!(out, "  cmake <file.cmake...> Audit CMake orchestrators & modules");
-    let _ = writeln!(out, "  tablet <file.tablet.> Audit 100-col vault & pillars");
-    let _ = writeln!(out, "  frame <file.frame...> Audit 80-col beam frames & Track parity");
-    let _ = writeln!(out, "  slate <file.slate...> Audit .slate rosters & zero-deps");
-    let _ = writeln!(out, "  rust <file.rs...>     Audit Rust 5-Block & docstrings");
-    let _ = writeln!(out, "  c <file.h|c...>       Audit C/C++ headers, sources & bedrock");
-    let _ = writeln!(out, "  go <file.go|go.mod>   Audit Go 5-Block, zero-deps & pure Go");
-    let _ = writeln!(out, "  omni <file.omni|tape> Audit .omni/.tape W^X & 5-Block spine");
-    let _ = writeln!(out, "  fmt [mode] <paths...> Safely format/check 143-col Option A");
+    let _ = writeln!(out, "  doc <file|dir...>     Audit AsciiDoc docs & local links");
+    let _ = writeln!(out, "  md <file|dir...>      Audit Markdown 5-Block, fences & links");
+    let _ = writeln!(out, "  toml <file|dir...>    Audit TOML 5-Block & zero-deps");
+    let _ = writeln!(out, "  cmake <file|dir...>   Audit CMake orchestrators & modules");
+    let _ = writeln!(out, "  make <file|dir...>    Audit GNU Makefiles (Hub/Forwarder & *.mk)");
+    let _ = writeln!(out, "  tablet <file|dir...>  Audit 100-col vault & pillars");
+    let _ = writeln!(out, "  frame <file|dir...>   Audit 80-col beam frames & Track parity");
+    let _ = writeln!(out, "  slate <file|dir...>   Audit .slate rosters & zero-deps");
+    let _ = writeln!(out, "  rust <file|dir...>    Audit Rust 5-Block & docstrings");
+    let _ = writeln!(out, "  c <file|dir...>       Audit C/C++ headers, sources & bedrock");
+    let _ = writeln!(out, "  go <file|dir...>      Audit Go 5-Block, zero-deps & pure Go");
+    let _ = writeln!(out, "  omni <file|dir...>    Audit .omni/.tape W^X & 5-Block spine");
+    let _ = writeln!(out, "  fmt [mode] <file|dir> Safely format/check 143-col Option A");
     let _ = writeln!(out, "  track <track_dir>     Audit Track via track.toml policy");
     let _ = writeln!(out, "  seal <mode> [opts]    Study Scripture, mint or verify ALGO-02 seals");
 }
@@ -1670,14 +1763,274 @@ fn resolve_active_rules(rules_override: Option<&Path>, report: &mut CheckReport)
     rules
 }
 
-/// Reads each path in `paths` and dispatches one shared `audit_fn` callback cleanly.
+/// Subcommand file-eligibility filter used when expanding directory bundles.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum BundleKind {
+    Doc,
+    Md,
+    Toml,
+    Cmake,
+    Makefile,
+    Tablet,
+    Frame,
+    Slate,
+    Rust,
+    C,
+    Go,
+    Omni,
+    Fmt,
+    SealVerify,
+    SealRemint,
+}
+
+impl BundleKind {
+    /// Returns the short CLI subcommand label for directory-bundle notes.
+    fn label(self) -> &'static str {
+        match self {
+            Self::Doc => "doc",
+            Self::Md => "md",
+            Self::Toml => "toml",
+            Self::Cmake => "cmake",
+            Self::Makefile => "make",
+            Self::Tablet => "tablet",
+            Self::Frame => "frame",
+            Self::Slate => "slate",
+            Self::Rust => "rust",
+            Self::C => "c",
+            Self::Go => "go",
+            Self::Omni => "omni",
+            Self::Fmt => "fmt",
+            Self::SealVerify => "seal-verify",
+            Self::SealRemint => "seal-remint",
+        }
+    }
+
+    /// Returns `true` when `path` is eligible for this subcommand inside a directory bundle.
+    fn matches_path(self, path: &Path) -> bool {
+        let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+        let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
+        match self {
+            Self::Doc => ext.eq_ignore_ascii_case("adoc"),
+            Self::Md => ext.eq_ignore_ascii_case("md"),
+            Self::Toml => ext.eq_ignore_ascii_case("toml"),
+            Self::Cmake => {
+                name.eq_ignore_ascii_case("CMakeLists.txt") || ext.eq_ignore_ascii_case("cmake")
+            }
+            Self::Makefile => is_makefile_bundle_path(name, ext),
+            Self::Tablet => ext.eq_ignore_ascii_case("tablet"),
+            Self::Frame => ext.eq_ignore_ascii_case("frame"),
+            Self::Slate => ext.eq_ignore_ascii_case("slate"),
+            Self::Rust => ext.eq_ignore_ascii_case("rs"),
+            Self::C => is_c_bundle_ext(ext),
+            Self::Go => ext.eq_ignore_ascii_case("go") || name.eq_ignore_ascii_case("go.mod"),
+            Self::Omni => ext.eq_ignore_ascii_case("omni") || ext.eq_ignore_ascii_case("tape"),
+            Self::Fmt => is_option_a_fmt_path(name, ext),
+            Self::SealVerify => {
+                is_option_a_fmt_path(name, ext)
+                    || ext.eq_ignore_ascii_case("adoc")
+                    || ext.eq_ignore_ascii_case("md")
+            }
+            Self::SealRemint => {
+                if !Self::SealVerify.matches_path(path) {
+                    return false;
+                }
+                if name.eq_ignore_ascii_case("scripture_hash_ledger.toml") {
+                    return true;
+                }
+                fs::read(path).ok().is_some_and(|raw| {
+                    let txt = String::from_utf8_lossy(&raw);
+                    txt.contains("@scripture_seal") || txt.contains(":seal-head:")
+                })
+            }
+        }
+    }
+}
+
+/// Returns `true` for C/C++/ASM source and header extensions.
+fn is_c_bundle_ext(ext: &str) -> bool {
+    ext.eq_ignore_ascii_case("h")
+        || ext.eq_ignore_ascii_case("hpp")
+        || ext.eq_ignore_ascii_case("hh")
+        || ext.eq_ignore_ascii_case("c")
+        || ext.eq_ignore_ascii_case("cc")
+        || ext.eq_ignore_ascii_case("cpp")
+        || ext.eq_ignore_ascii_case("cxx")
+        || ext.eq_ignore_ascii_case("s")
+        || ext.eq_ignore_ascii_case("asm")
+}
+
+/// Returns `true` for GNU Makefiles (`Makefile`, `GNUmakefile`, `Makefile.*`, `*.mk`).
+fn is_makefile_bundle_path(name: &str, ext: &str) -> bool {
+    name == "Makefile"
+        || name == "GNUmakefile"
+        || name.starts_with("Makefile.")
+        || ext.eq_ignore_ascii_case("mk")
+}
+
+/// Returns `true` for Option A `143+1` formattable files (including Makefiles, excluding docs).
+fn is_option_a_fmt_path(name: &str, ext: &str) -> bool {
+    name.eq_ignore_ascii_case("CMakeLists.txt")
+        || name.eq_ignore_ascii_case("go.mod")
+        || is_makefile_bundle_path(name, ext)
+        || ext.eq_ignore_ascii_case("rs")
+        || ext.eq_ignore_ascii_case("go")
+        || is_c_bundle_ext(ext)
+        || ext.eq_ignore_ascii_case("cmake")
+        || ext.eq_ignore_ascii_case("toml")
+        || ext.eq_ignore_ascii_case("slate")
+        || ext.eq_ignore_ascii_case("frame")
+        || ext.eq_ignore_ascii_case("tablet")
+        || ext.eq_ignore_ascii_case("omni")
+        || ext.eq_ignore_ascii_case("tape")
+}
+
+/// Returns `true` for heavy build/VCS child directories skipped during recursive bundle walks.
+fn skip_bundle_child_dir(name: &str) -> bool {
+    matches!(name, ".git" | "target" | "node_modules" | ".asciidoctor")
+}
+
+/// Recursively collects regular files inside `dir` in deterministic lexicographical order.
+fn collect_bundle_files_sorted(dir: &Path, out: &mut Vec<PathBuf>, report: &mut CheckReport) {
+    let entries = match fs::read_dir(dir) {
+        Ok(rd) => rd,
+        Err(e) => {
+            report.push_error(dir, None, format!("Failed to read directory: {e}"));
+            return;
+        }
+    };
+    let mut children: Vec<(String, PathBuf)> = Vec::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        children.push((name, entry.path()));
+    }
+    children.sort_by(|a, b| a.0.cmp(&b.0));
+
+    for (name, path) in children {
+        let Ok(meta) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        let ft = meta.file_type();
+        if ft.is_symlink() {
+            continue;
+        }
+        if ft.is_dir() {
+            if !skip_bundle_child_dir(&name) {
+                collect_bundle_files_sorted(&path, out, report);
+            }
+        } else if ft.is_file() {
+            out.push(path);
+        }
+    }
+}
+
+/// Formats relative bundle paths concisely (showing up to 16 entries inline).
+fn format_bundle_rel_list(root: &Path, items: &[PathBuf]) -> String {
+    const MAX_INLINE: usize = 16;
+    let mut parts: Vec<String> = Vec::new();
+    for p in items.iter().take(MAX_INLINE) {
+        let rel = p.strip_prefix(root).unwrap_or(p);
+        parts.push(rel.display().to_string());
+    }
+    if items.len() > MAX_INLINE {
+        parts.push(format!("... (+{} more)", items.len() - MAX_INLINE));
+    }
+    parts.join(", ")
+}
+
+/// Expands any directory in `paths` into sorted auditable files while reporting skipped files.
+fn expand_path_bundles(
+    paths: &[PathBuf],
+    kind: BundleKind,
+    report: &mut CheckReport,
+) -> Vec<PathBuf> {
+    let mut expanded = Vec::new();
+    let label = kind.label();
+
+    for p in paths {
+        if !p.is_dir() {
+            expanded.push(p.clone());
+            continue;
+        }
+        let mut all_files = Vec::new();
+        collect_bundle_files_sorted(p, &mut all_files, report);
+
+        let mut auditable = Vec::new();
+        let mut skipped = Vec::new();
+        for f in all_files {
+            if kind.matches_path(&f) {
+                auditable.push(f);
+            } else {
+                skipped.push(f);
+            }
+        }
+        if kind == BundleKind::SealRemint {
+            auditable.sort_by_key(|f| {
+                f.file_name()
+                    .and_then(|s| s.to_str())
+                    .is_some_and(|n| n.eq_ignore_ascii_case("scripture_hash_ledger.toml"))
+            });
+        }
+
+        if auditable.is_empty() {
+            report.notes.push(format!(
+                "bundle {} [{label}]: can audit 0 file(s)",
+                p.display()
+            ));
+        } else {
+            report.notes.push(format!(
+                "bundle {} [{label}]: can audit {} file(s): {}",
+                p.display(),
+                auditable.len(),
+                format_bundle_rel_list(p, &auditable)
+            ));
+        }
+        if skipped.is_empty() {
+            report.notes.push(format!(
+                "bundle {} [{label}]: cannot audit 0 file(s)",
+                p.display()
+            ));
+        } else {
+            report.notes.push(format!(
+                "bundle {} [{label}]: cannot audit {} file(s): {}",
+                p.display(),
+                skipped.len(),
+                format_bundle_rel_list(p, &skipped)
+            ));
+        }
+
+        for f in &auditable {
+            report.push_trace("bundle-audit", f, format!("eligible for {label}"));
+        }
+        for f in &skipped {
+            report.push_trace("bundle-skip", f, format!("unsupported for {label}"));
+        }
+
+        if auditable.is_empty() {
+            report.push_error(
+                p,
+                None,
+                format!(
+                    "Directory bundle contains 0 files auditable by '{label}' ({} skipped)",
+                    skipped.len()
+                ),
+            );
+        } else {
+            expanded.extend(auditable);
+        }
+    }
+    expanded
+}
+
+/// Reads each path or directory bundle in `paths` and dispatches one shared `audit_fn` callback.
 fn audit_file_list(
     paths: &[PathBuf],
+    kind: BundleKind,
     rules: &RuleSet,
     report: &mut CheckReport,
     mut audit_fn: impl FnMut(&Path, &[u8], &RuleSet, &mut CheckReport),
 ) {
-    for p in paths {
+    let resolved = expand_path_bundles(paths, kind, report);
+    for p in &resolved {
         match fs::read(p) {
             Ok(bytes) => audit_fn(p, &bytes, rules, report),
             Err(e) => report.push_error(p, None, format!("Failed to read file: {e}")),
@@ -1750,77 +2103,141 @@ pub fn run_check_invocation(
         CheckCmd::Doc { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
             let run_cli = !inv.opts.no_tools;
-            audit_file_list(paths, &rules, &mut report, |path, raw, rl, r| {
-                audit_adoc_content_with_rules(path, raw, run_cli, rl, r);
-            });
+            audit_file_list(
+                paths,
+                BundleKind::Doc,
+                &rules,
+                &mut report,
+                |path, raw, rl, r| {
+                    audit_adoc_content_with_rules(path, raw, run_cli, rl, r);
+                },
+            );
             label = "doc";
         }
         CheckCmd::Md { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
-            audit_file_list(paths, &rules, &mut report, |path, raw, rl, r| {
-                audit_md_content_with_rules(path, raw, rl, r);
-            });
+            audit_file_list(
+                paths,
+                BundleKind::Md,
+                &rules,
+                &mut report,
+                |path, raw, rl, r| {
+                    audit_md_content_with_rules(path, raw, rl, r);
+                },
+            );
             label = "md";
         }
         CheckCmd::Toml { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
-            audit_file_list(paths, &rules, &mut report, audit_toml_content_with_rules);
+            let scope = inv.opts.scope;
+            audit_file_list(
+                paths,
+                BundleKind::Toml,
+                &rules,
+                &mut report,
+                |path, raw, rl, r| audit_toml_content_scoped(path, raw, rl, scope, r),
+            );
             label = "toml";
         }
         CheckCmd::Cmake { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
-            audit_file_list(paths, &rules, &mut report, audit_cmake_content_with_rules);
+            let scope = inv.opts.scope;
+            audit_file_list(
+                paths,
+                BundleKind::Cmake,
+                &rules,
+                &mut report,
+                |path, raw, rl, r| audit_cmake_content_scoped(path, raw, rl, scope, r),
+            );
             label = "cmake";
+        }
+        CheckCmd::Make { paths } => {
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            let scope = inv.opts.scope;
+            audit_file_list(
+                paths,
+                BundleKind::Makefile,
+                &rules,
+                &mut report,
+                |path, raw, rl, r| audit_makefile_content_scoped(path, raw, rl, scope, r),
+            );
+            label = "make";
         }
         CheckCmd::Tablet { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            let scope = inv.opts.scope;
             audit_file_list(
                 paths,
+                BundleKind::Tablet,
                 &rules,
                 &mut report,
-                audit_tablet_with_pair_with_rules,
+                |path, raw, rl, r| audit_tablet_with_pair_scoped(path, raw, rl, scope, r),
             );
             label = "tablet";
         }
         CheckCmd::Frame { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            let scope = inv.opts.scope;
             audit_file_list(
                 paths,
+                BundleKind::Frame,
                 &rules,
                 &mut report,
-                audit_frame_with_pair_with_rules,
+                |path, raw, rl, r| audit_frame_with_pair_scoped(path, raw, rl, scope, r),
             );
             label = "frame";
         }
         CheckCmd::Slate { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            let scope = inv.opts.scope;
             audit_file_list(
                 paths,
+                BundleKind::Slate,
                 &rules,
                 &mut report,
-                audit_slate_with_pair_with_rules,
+                |path, raw, rl, r| audit_slate_with_pair_scoped(path, raw, rl, scope, r),
             );
             label = "slate";
         }
         CheckCmd::Rust { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
-            audit_file_list(paths, &rules, &mut report, audit_rust_content_with_rules);
+            audit_file_list(
+                paths,
+                BundleKind::Rust,
+                &rules,
+                &mut report,
+                audit_rust_content_with_rules,
+            );
             label = "rust";
         }
         CheckCmd::C { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
-            audit_file_list(paths, &rules, &mut report, audit_c_content_with_rules);
+            let scope = inv.opts.scope;
+            audit_file_list(
+                paths,
+                BundleKind::C,
+                &rules,
+                &mut report,
+                |path, raw, rl, r| audit_c_content_scoped(path, raw, rl, scope, r),
+            );
             label = "c";
         }
         CheckCmd::Go { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
-            audit_file_list(paths, &rules, &mut report, audit_go_content_with_rules);
+            audit_file_list(
+                paths,
+                BundleKind::Go,
+                &rules,
+                &mut report,
+                audit_go_content_with_rules,
+            );
             label = "go";
         }
         CheckCmd::Omni { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
             audit_file_list(
                 paths,
+                BundleKind::Omni,
                 &rules,
                 &mut report,
                 audit_omni_tape_content_with_rules,
@@ -1843,19 +2260,30 @@ pub fn run_check_invocation(
                         "fmt-templates",
                         Path::new("templates"),
                         format!(
-                            "rust={} c={} go={} toml={} cmake={} cmake_mod={} target={} cols \
-                             pillar={}",
+                            "rust={} c={} c_sub_orch={} go={} toml={} toml_cargo={} \
+                             toml_cargo_cfg={} cmake={} cmake_mod={} frame={} slate={} \
+                             tablet={} make={} make_fwd={} target={} cols pillar={}",
                             templates.rust.source.describe(),
                             templates.c.source.describe(),
+                            templates.c_sub_orchestrator.source.describe(),
                             templates.go.source.describe(),
                             templates.toml.source.describe(),
+                            templates.toml_cargo.source.describe(),
+                            templates.toml_cargo_config.source.describe(),
                             templates.cmake.source.describe(),
                             templates.cmake_module.source.describe(),
+                            templates.frame.source.describe(),
+                            templates.slate.source.describe(),
+                            templates.tablet.source.describe(),
+                            templates.makefile.source.describe(),
+                            templates.makefile_forwarder.source.describe(),
                             templates.rust.target_cols,
                             templates.rust.pillar_idx,
                         ),
                     );
-                    for p in &fcmd.paths {
+                    let resolved =
+                        expand_path_bundles(&fcmd.paths, BundleKind::Fmt, &mut report);
+                    for p in &resolved {
                         format_option_a_file_with_templates(
                             p,
                             fcmd.mode,
@@ -2100,10 +2528,12 @@ fn evaluate_file_before_mint(
         | MetadataFileKind::Go
         | MetadataFileKind::Toml
         | MetadataFileKind::Cmake
+        | MetadataFileKind::Makefile
         | MetadataFileKind::Slate
-        | MetadataFileKind::Frame => match FmtTemplateSet::load_default() {
+        | MetadataFileKind::Frame
+        | MetadataFileKind::Tablet => match FmtTemplateSet::load_default() {
             Ok(tpls) => {
-                let profile = tpls.profile_for_path(target);
+                let profile = tpls.profile_for_path_and_text(target, &text);
                 let res = format_option_a_content_for_path(
                     target,
                     &text,
@@ -2200,7 +2630,7 @@ fn evaluate_file_before_mint(
                 cl.tier.as_token()
             );
         }
-        MetadataFileKind::Md | MetadataFileKind::Tablet | MetadataFileKind::OmniTape => {
+        MetadataFileKind::Md | MetadataFileKind::OmniTape => {
             template_summary = format!(
                 "blocks open={} body={} audit={} closing={}",
                 o.tier.as_token(),
@@ -2228,7 +2658,7 @@ struct MintWitnessTriad<'a> {
     _marker: std::marker::PhantomData<&'a ()>,
 }
 
-/// Loads KJV/WEB witnesses and derives the deterministic V2 3rd key witness.
+/// Loads KJV/WEB witnesses and derives the v0.2.0 3-regime 3rd key witness.
 #[allow(clippy::too_many_arguments)]
 fn load_mint_witness_triad<'a>(
     sc_root: &Path,
@@ -2238,10 +2668,12 @@ fn load_mint_witness_triad<'a>(
     group_tag: &str,
     principle: &str,
     seal_mode: crate::scripture::SealMode,
+    ledger: Option<&crate::scripture::ScriptureLedger>,
+    explicit_third: Option<&str>,
     report: &mut CheckReport,
 ) -> Option<MintWitnessTriad<'a>> {
     use crate::scripture::{
-        derive_third_key_witness, load_third_key_text, load_witness_from_store,
+        derive_third_key_for_ledger, load_third_key_text, load_witness_from_store,
         validate_distinct_witness_refs,
     };
 
@@ -2263,7 +2695,7 @@ fn load_mint_witness_triad<'a>(
             return None;
         }
     };
-    let third = match derive_third_key_witness(
+    let third = match derive_third_key_for_ledger(
         sc_root,
         &kjv,
         &web,
@@ -2271,6 +2703,8 @@ fn load_mint_witness_triad<'a>(
         group_tag,
         principle,
         seal_mode,
+        ledger,
+        explicit_third,
     ) {
         Ok(t) => t,
         Err(e) => {
@@ -2377,7 +2811,8 @@ fn execute_seal_command(
     use crate::scripture::{
         SEAL_MATURITY, SealMode, ScriptureLedger, SealVersion, StudyOptions,
         compute_file_shape_digest, detect_seal_version, discover_default_ledger_path,
-        discover_scripture_root, study_scripture_with_options, validate_distinct_witness_refs,
+        discover_scripture_root, extract_declared_third_ref, ground_concept_in_scripture,
+        study_scripture_with_options, validate_distinct_witness_refs,
     };
 
     let resolve_ledger_path = |explicit: Option<&PathBuf>| -> PathBuf {
@@ -2401,6 +2836,10 @@ fn execute_seal_command(
             limit,
             ledger_path,
             unclaimed_only,
+            for_kjv,
+            for_web,
+            with_kjv,
+            ground,
             book_filter,
             testament_filter,
             cube_filter,
@@ -2423,52 +2862,137 @@ fn execute_seal_command(
             let study_opts = StudyOptions {
                 limit: *limit,
                 unclaimed_only: *unclaimed_only,
+                for_kjv: *for_kjv,
+                for_web: *for_web,
+                with_kjv: with_kjv.clone(),
                 book_filter: book_filter.clone(),
                 testament_filter: testament_filter.clone(),
                 cube_filter: *cube_filter,
                 content_seed: content_seed.clone(),
                 group_affinity: group_affinity.clone(),
             };
-            match study_scripture_with_options(&sc_root, query, &study_opts, ledger.as_ref()) {
-                Ok(hits) => {
-                    if opts.format == OutputFormat::Text && !opts.quiet {
-                        let _ = writeln!(
-                            out,
-                            "SCRIPTURE STUDY [query='{}' hits={}]",
-                            query,
-                            hits.len()
-                        );
-                        for h in &hits {
-                            let tag = if h.already_claimed { "CLAIMED" } else { "OPEN" };
+            if *ground {
+                match ground_concept_in_scripture(&sc_root, query, &study_opts, ledger.as_ref()) {
+                    Ok(counsel) => {
+                        if opts.format == OutputFormat::Text && !opts.quiet {
                             let _ = writeln!(
                                 out,
-                                "  [{}] {} | {} [A{}.P{}] (score={} ord={} {})",
-                                tag,
-                                h.reference,
-                                h.coord,
-                                h.anchor,
-                                h.cube_pos,
-                                h.score,
-                                h.ordinal,
-                                h.testament
+                                "SCRIPTURE GROUNDING COUNSEL [posture={} books={} hits={}]",
+                                counsel.posture.as_token(),
+                                counsel.distinct_books,
+                                counsel.hits.len()
                             );
-                            let _ = writeln!(out, "    KJV: {}", h.kjv_text);
-                            let _ = writeln!(out, "    WEB: {}", h.web_text);
-                            let _ = writeln!(
-                                out,
-                                "    KJV_TXT: {} | WEB_TXT: {}",
-                                h.kjv_txt_path.display(),
-                                h.web_txt_path.display()
-                            );
+                            let _ = writeln!(out, "  query     : {}", counsel.query);
+                            if !counsel.bridge_terms.is_empty() {
+                                let _ = writeln!(
+                                    out,
+                                    "  seed_map  : {}",
+                                    counsel.bridge_terms.join(", ")
+                                );
+                            }
+                            if !counsel.pmi_terms.is_empty() {
+                                let _ = writeln!(
+                                    out,
+                                    "  pmi_terms : {}",
+                                    counsel.pmi_terms.join(", ")
+                                );
+                            }
+                            if !counsel.learned_terms.is_empty() {
+                                let _ = writeln!(
+                                    out,
+                                    "  learned   : {}",
+                                    counsel.learned_terms.join(", ")
+                                );
+                            }
+                            let _ = writeln!(out, "  counsel   : {}", counsel.guidance);
+                            if let Some(ref k) = counsel.recommended_kjv {
+                                let _ = writeln!(
+                                    out,
+                                    "  anchor 0  : {} [{}] | \"{}\"",
+                                    k.reference,
+                                    k.role.display_tag(),
+                                    k.kjv_text
+                                );
+                            }
+                            if let Some(ref w) = counsel.recommended_web {
+                                let _ = writeln!(
+                                    out,
+                                    "  light +1  : {} [{}] | \"{}\"",
+                                    w.reference,
+                                    w.role.display_tag(),
+                                    w.web_text
+                                );
+                            }
+                            for h in &counsel.hits {
+                                let _ = writeln!(
+                                    out,
+                                    "  [{}] {} | {} [A{}.P{}] (score={} ord={} {})",
+                                    h.role.display_tag(),
+                                    h.reference,
+                                    h.coord,
+                                    h.anchor,
+                                    h.cube_pos,
+                                    h.score,
+                                    h.ordinal,
+                                    h.testament
+                                );
+                                let _ = writeln!(out, "    KJV: {}", h.kjv_text);
+                                let _ = writeln!(out, "    WEB: {}", h.web_text);
+                            }
                         }
+                        report.push_trace(
+                            "study-ground",
+                            &sc_root,
+                            format!(
+                                "posture={} hits={} for '{query}'",
+                                counsel.posture.as_token(),
+                                counsel.hits.len()
+                            ),
+                        );
                     }
-                    report.push_trace(
-                        "study",
-                        &sc_root,
-                        format!("{} hit(s) for '{query}'", hits.len()),
-                    );
+                    Err(e) => report.push_error(Path::new("scripture"), None, e),
                 }
-                Err(e) => report.push_error(Path::new("scripture"), None, e),
+            } else {
+                match study_scripture_with_options(&sc_root, query, &study_opts, ledger.as_ref()) {
+                    Ok(hits) => {
+                        if opts.format == OutputFormat::Text && !opts.quiet {
+                            let _ = writeln!(
+                                out,
+                                "SCRIPTURE STUDY [query='{}' hits={}]",
+                                query,
+                                hits.len()
+                            );
+                            for h in &hits {
+                                let _ = writeln!(
+                                    out,
+                                    "  [{}] {} | {} [A{}.P{}] (score={} ord={} {})",
+                                    h.role.display_tag(),
+                                    h.reference,
+                                    h.coord,
+                                    h.anchor,
+                                    h.cube_pos,
+                                    h.score,
+                                    h.ordinal,
+                                    h.testament
+                                );
+                                let _ = writeln!(out, "    KJV: {}", h.kjv_text);
+                                let _ = writeln!(out, "    WEB: {}", h.web_text);
+                                let _ = writeln!(
+                                    out,
+                                    "    KJV_TXT: {} | WEB_TXT: {}",
+                                    h.kjv_txt_path.display(),
+                                    h.web_txt_path.display()
+                                );
+                            }
+                        }
+                        report.push_trace(
+                            "study",
+                            &sc_root,
+                            format!("{} hit(s) for '{query}'", hits.len()),
+                        );
+                    }
+                    Err(e) => report.push_error(Path::new("scripture"), None, e),
+                }
             }
         }
         SealCmd::Mint {
@@ -2479,6 +3003,7 @@ fn execute_seal_command(
             web_ref,
             principle,
             seal_mode,
+            explicit_third,
             bootstrap,
             ledger_path,
         } => {
@@ -2545,25 +3070,9 @@ fn execute_seal_command(
                 )
             };
 
-            let Some(triad) = load_mint_witness_triad(
-                &sc_root,
-                kjv_ref,
-                web_ref,
-                file_id,
-                group_tag,
-                principle,
-                *seal_mode,
-                report,
-            ) else {
-                return;
-            };
-            let (kjv, web, third, third_text) =
-                (triad.kjv, triad.web, triad.third, triad.third_text);
-
             let mut ledger = if lp.is_file() {
                 match fs::read(&lp).and_then(|b| {
-                    ScriptureLedger::from_toml_bytes(&b)
-                        .map_err(std::io::Error::other)
+                    ScriptureLedger::from_toml_bytes(&b).map_err(std::io::Error::other)
                 }) {
                     Ok(l) => l,
                     Err(e) => {
@@ -2574,6 +3083,23 @@ fn execute_seal_command(
             } else {
                 ScriptureLedger::empty()
             };
+
+            let Some(triad) = load_mint_witness_triad(
+                &sc_root,
+                kjv_ref,
+                web_ref,
+                file_id,
+                group_tag,
+                principle,
+                *seal_mode,
+                Some(&ledger),
+                explicit_third.as_deref(),
+                report,
+            ) else {
+                return;
+            };
+            let (kjv, web, third, third_text) =
+                (triad.kjv, triad.web, triad.third, triad.third_text);
 
             let entry = match ledger.mint_or_update_v2(
                 file_id,
@@ -2627,6 +3153,13 @@ fn execute_seal_command(
                     "  web (+1)  : {} | {} | \"{}\"",
                     entry.web_ref, entry.web_coord, web.text
                 );
+                if let Some(ref sig) = third.prelock_signal {
+                    let _ = writeln!(
+                        out,
+                        "  prelock   : SENTINEL 0x{:02X} ({}) -> {} [{} | {}]",
+                        sig.trite, sig.symbol, sig.t4_state, sig.reference, sig.meaning
+                    );
+                }
                 let var_tag = match third.variant_sentinel {
                     Some(v) => format!(" [VARIANT_SENTINEL 0x{v:02X}]"),
                     None => String::new(),
@@ -2665,8 +3198,9 @@ fn execute_seal_command(
             };
             let canon_lp = fs::canonicalize(&lp).ok();
             let mut ledger_dirty = false;
+            let resolved = expand_path_bundles(paths, BundleKind::SealRemint, report);
 
-            for p in paths {
+            for p in &resolved {
                 report.items_checked += 1;
                 let is_ledger = fs::canonicalize(p)
                     .ok()
@@ -2722,11 +3256,15 @@ fn execute_seal_command(
                 {
                     continue;
                 }
-                let mode = if existing.seal_mode == "close" {
-                    SealMode::Close
-                } else {
-                    SealMode::Open
+                let mode = match existing.seal_mode.as_str() {
+                    "close" => SealMode::Close,
+                    "cross" => SealMode::CrossLock,
+                    _ => SealMode::Open,
                 };
+                let declared_third = meta
+                    .has_block5_third_key
+                    .then(|| extract_declared_third_ref(&meta.block5_third_key_line))
+                    .flatten();
                 let Some(triad) = load_mint_witness_triad(
                     &sc_root,
                     &existing.kjv_ref,
@@ -2735,6 +3273,8 @@ fn execute_seal_command(
                     &existing.group_tag,
                     &existing.principle,
                     mode,
+                    Some(&ledger),
+                    declared_third.as_deref(),
                     report,
                 ) else {
                     continue;
@@ -2796,7 +3336,8 @@ fn execute_seal_command(
             let ledger = fs::read(&lp)
                 .ok()
                 .and_then(|b| ScriptureLedger::from_toml_bytes(&b).ok());
-            for p in paths {
+            let resolved = expand_path_bundles(paths, BundleKind::SealVerify, report);
+            for p in &resolved {
                 report.items_checked += 1;
                 match fs::read_to_string(p) {
                     Ok(text) => {
@@ -3343,6 +3884,80 @@ mod tests {
         );
         assert!(String::from_utf8_lossy(&out).contains("OMNICHECK [cmake]"));
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_cli_sec3_directory_bundle_partitions_auditable_and_skipped_files() {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_nanos());
+        let tmp = std::env::temp_dir().join(format!("omni_cli_bundle_{stamp}"));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(tmp.join("sub")).unwrap();
+        fs::write(
+            tmp.join("ok.rs"),
+            "// BLOCK 1:\n// BLOCK 2:\n//! Clean.\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+        )
+        .unwrap();
+        fs::write(tmp.join("Makefile"), "all:\n\techo hi\n").unwrap();
+        fs::write(tmp.join("notes.txt"), "plain notes\n").unwrap();
+        fs::write(tmp.join("sub/README.adoc"), "= Doc\n").unwrap();
+
+        let dir_s = tmp.display().to_string();
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        let code = run_standalone_cli(&vec_args(&["rust", &dir_s]), &mut out, &mut err);
+        let text = String::from_utf8_lossy(&out);
+        assert_eq!(code, ExitCode::from(EXIT_PROCEED), "out={text}");
+        assert!(text.contains("can audit 1 file(s): ok.rs"), "out={text}");
+        assert!(text.contains("cannot audit 3 file(s):"), "out={text}");
+        assert!(text.contains("Makefile"), "out={text}");
+        assert!(text.contains("notes.txt"), "out={text}");
+        assert!(text.contains("checked=1 errors=0"), "out={text}");
+
+        let tmp_empty = std::env::temp_dir().join(format!("omni_cli_bundle_empty_{stamp}"));
+        let _ = fs::remove_dir_all(&tmp_empty);
+        fs::create_dir_all(&tmp_empty).unwrap();
+        fs::write(tmp_empty.join("readme.txt"), "not rust\n").unwrap();
+        let mut out2 = Vec::new();
+        let mut err2 = Vec::new();
+        let code2 = run_standalone_cli(
+            &vec_args(&["rust", &tmp_empty.display().to_string()]),
+            &mut out2,
+            &mut err2,
+        );
+        let text2 = String::from_utf8_lossy(&out2);
+        assert_eq!(code2, ExitCode::from(EXIT_ROLLBACK), "out={text2}");
+        assert!(
+            text2.contains("Directory bundle contains 0 files auditable by 'rust'"),
+            "out={text2}"
+        );
+
+        let _ = fs::remove_dir_all(&tmp);
+        let _ = fs::remove_dir_all(&tmp_empty);
+    }
+
+    #[test]
+    fn test_cli_sec3_make_subcommand_and_block_scope_flags() {
+        let parsed = parse_check_args(&vec_args(&["make", "--block", "Makefile"]))
+            .expect("valid make --block args");
+        assert_eq!(parsed.opts.scope, ScopeMode::Block);
+        assert_eq!(
+            parsed.cmd,
+            CheckCmd::Make {
+                paths: vec![PathBuf::from("Makefile")]
+            }
+        );
+        let scoped = parse_check_args(&vec_args(&["--scope=whole", "makefile", "a.mk"]))
+            .expect("valid --scope=whole makefile args");
+        assert_eq!(scoped.opts.scope, ScopeMode::Whole);
+        assert_eq!(
+            scoped.cmd,
+            CheckCmd::Make {
+                paths: vec![PathBuf::from("a.mk")]
+            }
+        );
+        assert!(parse_check_args(&vec_args(&["--scope=bad", "make", "Makefile"])).is_err());
     }
 
     // -------------------------------------------------------------------------

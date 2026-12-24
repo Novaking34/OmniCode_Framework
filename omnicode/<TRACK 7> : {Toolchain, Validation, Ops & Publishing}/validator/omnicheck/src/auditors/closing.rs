@@ -66,7 +66,8 @@ use crate::auditors::opening::{
     has_c_call_token, has_rust_heap_alloc, strip_c_comments_on_line, strip_rust_comments_on_line,
 };
 use crate::core::{
-    CheckReport, ClosingTier, find_closing_frame_span, find_open_border_adoc_span,
+    AuditScope, CheckReport, ClosingTier, GroupCoord, SubsectionCoord,
+    audit_subsection_group_hierarchy, find_closing_frame_span, find_open_border_adoc_span,
     is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
     vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
@@ -115,6 +116,8 @@ pub struct ClosingContractProfile {
     pub has_flow_gate: bool,
     /// True when dual-audience Block 5 WHY rationale appears (`Everyday` + `Systems`).
     pub has_dual_audience: bool,
+    /// True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears.
+    pub has_tri_audience: bool,
     /// True when upstream Block 1-4 tables or build defs leaked into Block 5.
     pub has_block_leakage: bool,
     /// True when `[profile.dev]` or `[ [profile.dev] ]` is declared in Block 5.
@@ -175,6 +178,10 @@ pub struct ClosingContractProfile {
     pub has_room_doc: bool,
     /// Count of `---[ C.x.y:` sub-room dividers observed inside Block 5.
     pub subroom_count: usize,
+    /// Extracted 3-level `Subsection` coordinates (`---[ C.y.z: ... ]---`) inside Block 5.
+    pub subsections_found: Vec<SubsectionCoord>,
+    /// Extracted 4-level `Group` coordinates (`- - [ Group C.y.z.<g>: ... ] - -`) inside Block 5.
+    pub groups_found: Vec<GroupCoord>,
     /// True when forbidden heap allocator calls appear in active Block 5 code.
     pub observed_has_heap_alloc: bool,
     /// True when active Rust Block 5 exposes `is_*_ready()` and `*_status()`.
@@ -387,6 +394,11 @@ fn extract_closing_profile_inner(
             )
         });
     let block_slice = &lines[b5_idx..];
+    let (h_subs, h_grps, h_errs) = audit_subsection_group_hierarchy('C', block_slice, b5_line);
+    prof.subsections_found = h_subs;
+    prof.groups_found = h_grps;
+    prof.subroom_count = prof.subroom_count.max(prof.subsections_found.len());
+    prof.frame_geometry_errors.extend(h_errs);
     scan_block5_slice(block_slice, b5_line, kind, is_cpp_file, rules, &mut prof);
     verify_closing_contract_consistency(kind, path, cmake_module, rules, &mut prof);
     prof
@@ -437,6 +449,7 @@ fn scan_block5_slice(
 ) {
     let mut has_why = false;
     let mut has_everyday = false;
+    let mut has_intermediate = false;
     let mut has_systems = false;
     let mut has_arrow = false;
     let mut flow_seen: BTreeSet<String> = BTreeSet::new();
@@ -553,7 +566,12 @@ fn scan_block5_slice(
         {
             has_everyday = true;
         }
+        if upper.contains("FOR INTERMEDIATE") || upper.contains("INTERMEDIATE:") {
+            has_intermediate = true;
+        }
         if upper.contains("SYSTEMS")
+            || upper.contains("SENIOR")
+            || upper.contains("CPI-SI")
             || upper.contains("ARCHITECT")
             || upper.contains("CONSUMER")
             || upper.contains("EXPERT")
@@ -623,6 +641,17 @@ fn scan_block5_slice(
             inspect_go_block5_line(raw_line, &mut go_state, prof);
         }
 
+        if kind == MetadataFileKind::Frame
+            && let Some(rest) = raw_line.trim().strip_prefix("+==[")
+            && let Some(end) = rest.find(']')
+        {
+            let sec_low = rest[..end].trim().to_ascii_lowercase();
+            current_toml_section = sec_low.clone();
+            if sec_low == "closing" || sec_low.starts_with("closing.") {
+                prof.has_closing_table = true;
+            }
+        }
+
         let Some(active) = extract_active_closing_line(raw_line, kind) else {
             continue;
         };
@@ -649,6 +678,7 @@ fn scan_block5_slice(
     }
 
     prof.has_dual_audience = has_why && has_everyday && has_systems;
+    prof.has_tri_audience = has_why && has_everyday && has_intermediate && has_systems;
     prof.has_flow_gate = has_arrow
         && rules
             .closing_flow_markers
@@ -1189,20 +1219,27 @@ fn scan_closing_profiles_and_state(
     prof: &mut ClosingContractProfile,
 ) {
     let norm: String = active_low.chars().filter(|c| !c.is_whitespace()).collect();
-    if norm == "[profile.dev]" || norm == "[[profile.dev]]" {
+    let is_hdr = norm.starts_with('[') && norm.ends_with(']') && !norm.contains('=');
+    let sec_clean = if is_hdr {
+        norm.trim_matches(|c| c == '[' || c == ']')
+    } else {
+        ""
+    };
+    if sec_clean == "profile.dev" {
         prof.has_profile_dev = true;
-    } else if norm == "[profile.release]" || norm == "[[profile.release]]" {
+    } else if sec_clean == "profile.release" {
         prof.has_profile_release = true;
-    } else if norm == "[profile.bench]" || norm == "[[profile.bench]]" {
+    } else if sec_clean == "profile.bench" {
         prof.has_profile_bench = true;
     }
-    if norm == "[closing]" || norm.starts_with("[closing.") {
+    if sec_clean == "closing" || sec_clean.starts_with("closing.") {
         prof.has_closing_table = true;
     }
-    if norm == "[package.metadata.closing]" || norm.starts_with("[package.metadata.closing.") {
+    if sec_clean == "package.metadata.closing" || sec_clean.starts_with("package.metadata.closing.")
+    {
         prof.has_pkg_closing_table = true;
     }
-    if norm == "[term]" {
+    if sec_clean == "term" {
         prof.has_cargo_term_table = true;
     }
 
@@ -1221,46 +1258,66 @@ fn scan_closing_profiles_and_state(
         *current_section = norm.trim_matches(|c| c == '[' || c == ']').to_string();
     }
 
-    for seg in active.split('|') {
-        let seg_t = seg.trim();
-        if let Some((lhs, rhs)) = split_closing_kv(seg_t) {
-            if lhs == "t4_state" {
-                let clean = rhs.trim().trim_matches('"').to_string();
-                if !clean.is_empty() {
-                    prof.observed_t4_state = Some(clean);
-                }
-            } else if lhs == "role"
-                && matches!(
-                    current_section.as_str(),
-                    "closing.handoff" | "package.metadata.closing"
-                )
-            {
-                let clean = rhs.trim().trim_matches('"').to_string();
-                if !clean.is_empty() {
-                    prof.observed_closing_role = Some(clean);
-                }
-            } else if (lhs == "baton_consumers" || lhs == "downstream_consumers")
-                && !*in_baton_array
-            {
-                if rhs.contains('[') {
-                    baton_buf.clear();
-                    baton_buf.push_str(rhs);
-                    if rhs.contains(']') {
-                        prof.observed_baton_consumers = Some(count_bracket_items(baton_buf));
-                        baton_buf.clear();
-                    } else {
-                        *in_baton_array = true;
+    let unwrapped = active
+        .strip_prefix('[')
+        .and_then(|s| s.strip_suffix(']'))
+        .filter(|inner| inner.contains(":=") || inner.contains("=>"))
+        .map_or(active, str::trim);
+    for seg_outer in unwrapped.split("::") {
+        for seg in seg_outer.split('|') {
+            let seg_t = seg
+                .trim()
+                .trim_start_matches(['[', '<', '{', ' '])
+                .trim_end_matches(['>', '}', ' ']);
+            if let Some((lhs, rhs)) = split_closing_kv(seg_t) {
+                if lhs == "t4_state" {
+                    let clean = rhs
+                        .trim()
+                        .trim_end_matches(']')
+                        .trim()
+                        .trim_matches('"')
+                        .to_string();
+                    if !clean.is_empty() {
+                        prof.observed_t4_state = Some(clean);
                     }
-                } else {
-                    let clean_csv = rhs.trim().trim_end_matches(',').trim();
-                    if !clean_csv.is_empty() {
-                        let cnt = clean_csv
-                            .split(',')
-                            .map(str::trim)
-                            .filter(|s| !s.is_empty())
-                            .count();
-                        if cnt > 0 {
-                            prof.observed_baton_consumers = Some(cnt);
+                } else if lhs == "role"
+                    && matches!(
+                        current_section.as_str(),
+                        "closing.handoff" | "package.metadata.closing"
+                    )
+                {
+                    let clean = rhs
+                        .trim()
+                        .trim_end_matches(']')
+                        .trim()
+                        .trim_matches('"')
+                        .to_string();
+                    if !clean.is_empty() {
+                        prof.observed_closing_role = Some(clean);
+                    }
+                } else if (lhs == "baton_consumers" || lhs == "downstream_consumers")
+                    && !*in_baton_array
+                {
+                    if rhs.contains('[') {
+                        baton_buf.clear();
+                        baton_buf.push_str(rhs);
+                        if rhs.contains(']') {
+                            prof.observed_baton_consumers = Some(count_bracket_items(baton_buf));
+                            baton_buf.clear();
+                        } else {
+                            *in_baton_array = true;
+                        }
+                    } else {
+                        let clean_csv = rhs.trim().trim_end_matches(',').trim();
+                        if !clean_csv.is_empty() {
+                            let cnt = clean_csv
+                                .split(',')
+                                .map(str::trim)
+                                .filter(|s| !s.is_empty())
+                                .count();
+                            if cnt > 0 {
+                                prof.observed_baton_consumers = Some(cnt);
+                            }
                         }
                     }
                 }
@@ -1334,6 +1391,12 @@ fn verify_closing_contract_consistency(
         .and_then(|p| p.extension())
         .and_then(|e| e.to_str())
         .map(str::to_ascii_lowercase);
+    let is_v020_c = kind == MetadataFileKind::C
+        && (prof.declared_contract.contains_key("schema_tier")
+            || prof
+                .declared_contract
+                .get("class")
+                .is_some_and(|c| c.contains('.')));
     for (k, v) in &prof.declared_contract {
         if v.is_empty() {
             prof.contradictions
@@ -1341,7 +1404,30 @@ fn verify_closing_contract_consistency(
             continue;
         }
         match k.as_str() {
-            "archetype" | "lifecycle" => {}
+            "archetype" => {
+                if is_v020_c
+                    && !rules.closing_c_archetypes.is_empty()
+                    && !rules.closing_c_archetypes.iter().any(|a| a == v)
+                {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares unknown v0.2.0 C/C++ archetype '{v}' \
+                         (allowed: {:?})",
+                        rules.closing_c_archetypes
+                    ));
+                }
+            }
+            "lifecycle" => {
+                if is_v020_c
+                    && !rules.closing_c_lifecycles.is_empty()
+                    && !rules.closing_c_lifecycles.iter().any(|l| l == v)
+                {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares unknown v0.2.0 C/C++ lifecycle '{v}' \
+                         (allowed: {:?})",
+                        rules.closing_c_lifecycles
+                    ));
+                }
+            }
             "role" => {
                 if let Some(ref obs) = prof.observed_closing_role
                     && obs != v
@@ -1351,67 +1437,528 @@ fn verify_closing_contract_consistency(
                          role=\"{obs}\""
                     ));
                 }
-            }
-            "class" if kind == MetadataFileKind::Cmake => {
-                if !rules.closing_cmake_classes.iter().any(|c| c == v) {
+                if is_v020_c
+                    && !rules.closing_c_roles.is_empty()
+                    && !rules.closing_c_roles.iter().any(|r| r == v)
+                {
                     prof.contradictions.push(format!(
-                        "@closing_contract declares unknown CMake class '{v}' (allowed: {:?})",
-                        rules.closing_cmake_classes
-                    ));
-                } else if cmake_module == Some(true) && v != "cmake_module" {
-                    prof.contradictions.push(format!(
-                        "@closing_contract declares class={v} on CMake module (*.cmake); \
-                         expected class=cmake_module"
-                    ));
-                } else if cmake_module == Some(false) && v != "cmake_orchestrator" {
-                    prof.contradictions.push(format!(
-                        "@closing_contract declares class={v} on CMakeLists.txt; \
-                         expected class=cmake_orchestrator"
+                        "@closing_contract declares unknown v0.2.0 C/C++ role '{v}' \
+                         (allowed: {:?})",
+                        rules.closing_c_roles
                     ));
                 }
             }
-            "class"
-                if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate) =>
-            {
-                if !rules.closing_toml_classes.iter().any(|c| c == v) {
-                    prof.contradictions.push(format!(
-                        "@closing_contract key 'class={v}' unsupported for TOML/Slate Closing"
-                    ));
-                } else if v == "toml_closing" && !prof.has_closing_table {
-                    prof.contradictions.push(
-                        "@closing_contract claims class=toml_closing without [closing.*] tables"
-                            .to_string(),
-                    );
-                } else if v == "cargo_closing"
-                    && !prof.has_pkg_closing_table
-                    && !prof.has_cargo_term_table
-                {
-                    prof.contradictions.push(
-                        "@closing_contract claims class=cargo_closing without \
-                         [package.metadata.closing*] or [term]"
-                            .to_string(),
-                    );
+            "class" if kind == MetadataFileKind::Cmake => {
+                const CMAKE_SUBS: &[&str] = &["orchestrator", "module"];
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if !rules.closing_cmake_classes.iter().any(|c| c == root) {
+                            prof.contradictions.push(format!(
+                                "@closing_contract declares unknown CMake class '{v}' \
+                                 (allowed: {:?})",
+                                rules.closing_cmake_classes
+                            ));
+                        } else if root == "cmake_closing" {
+                            if let Some(s) = sub {
+                                if !CMAKE_SUBS.contains(&s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown CMake subclass '{s}' \
+                                         (allowed: {CMAKE_SUBS:?})"
+                                    ));
+                                } else if cmake_module == Some(true) && s != "module" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares class={v} on CMake module \
+                                         (*.cmake); expected class=cmake_closing.module or \
+                                         legacy class=cmake_module"
+                                    ));
+                                } else if cmake_module == Some(false) && s != "orchestrator" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares class={v} on CMakeLists.txt; \
+                                         expected class=cmake_closing.orchestrator or legacy \
+                                         class=cmake_orchestrator"
+                                    ));
+                                }
+                            }
+                        } else if sub.is_some() {
+                            prof.contradictions.push(format!(
+                                "@closing_contract legacy class={v} cannot take subclass \
+                                 (use class=cmake_closing.<orchestrator|module>)"
+                            ));
+                        } else if cmake_module == Some(true) && root != "cmake_module" {
+                            prof.contradictions.push(format!(
+                                "@closing_contract declares class={v} on CMake module (*.cmake); \
+                                 expected class=cmake_closing.module or legacy class=cmake_module"
+                            ));
+                        } else if cmake_module == Some(false) && root != "cmake_orchestrator" {
+                            prof.contradictions.push(format!(
+                                "@closing_contract declares class={v} on CMakeLists.txt; \
+                                 expected class=cmake_closing.orchestrator or legacy \
+                                 class=cmake_orchestrator"
+                            ));
+                        }
+                    }
+                }
+            }
+            "class" if kind == MetadataFileKind::Slate => {
+                let fname = path
+                    .and_then(|p| p.file_name())
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("");
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if rules.closing_slate_classes.iter().any(|c| c == root) {
+                            if let Some(s) = sub {
+                                if !rules.closing_slate_subclasses.iter().any(|c| c == s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown Slate subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.closing_slate_subclasses
+                                    ));
+                                } else if fname.eq_ignore_ascii_case("cargo.slate")
+                                    && s != "cargo_manifest"
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with cargo.slate \
+                                         (expected class=slate_closing.cargo_manifest)"
+                                    ));
+                                } else if fname.eq_ignore_ascii_case("config.slate")
+                                    && s != "cargo_config"
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with config.slate \
+                                         (expected class=slate_closing.cargo_config)"
+                                    ));
+                                } else if fname.eq_ignore_ascii_case("cmake.slate") && s != "cmake"
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with cmake.slate \
+                                         (expected class=slate_closing.cmake)"
+                                    ));
+                                } else if s == "cargo_manifest" && !prof.has_pkg_closing_table {
+                                    prof.contradictions.push(concat!(
+                                        "@closing_contract claims ",
+                                        "class=slate_closing.cargo_manifest ",
+                                        "without [ [package.metadata.closing*] ]"
+                                    ).to_string());
+                                } else if s == "cargo_config"
+                                    && !prof.has_cargo_term_table
+                                    && !prof.has_closing_table
+                                {
+                                    prof.contradictions.push(
+                                        "@closing_contract claims class=slate_closing.cargo_config \
+                                         without [ [term] ] or [ [closing.*] ]"
+                                            .to_string(),
+                                    );
+                                }
+                            } else if !prof.has_closing_table
+                                && !prof.has_pkg_closing_table
+                                && !prof.has_cargo_term_table
+                            {
+                                prof.contradictions.push(
+                                    "@closing_contract claims class=slate_closing without \
+                                     closing/term slate tables"
+                                        .to_string(),
+                                );
+                            }
+                        } else if rules.closing_toml_classes.iter().any(|c| c == root) {
+                            let allowed_subs = if root == "cargo_closing" {
+                                &rules.closing_cargo_subclasses
+                            } else {
+                                &rules.closing_toml_subclasses
+                            };
+                            if let Some(s) = sub
+                                && !allowed_subs.iter().any(|c| c == s)
+                            {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract declares unknown subclass '{s}' for \
+                                     '{root}' (allowed: {allowed_subs:?})"
+                                ));
+                            } else if root == "toml_closing" && !prof.has_closing_table {
+                                prof.contradictions.push(
+                                    "@closing_contract claims class=toml_closing without \
+                                     [closing.*] tables"
+                                        .to_string(),
+                                );
+                            } else if root == "cargo_closing"
+                                && !prof.has_pkg_closing_table
+                                && !prof.has_cargo_term_table
+                            {
+                                prof.contradictions.push(
+                                    "@closing_contract claims class=cargo_closing without \
+                                     [package.metadata.closing*] or [term]"
+                                        .to_string(),
+                                );
+                            }
+                        } else {
+                            prof.contradictions.push(format!(
+                                "@closing_contract key 'class={v}' unsupported for Slate Closing"
+                            ));
+                        }
+                    }
+                }
+            }
+            "class" if kind == MetadataFileKind::Frame => {
+                const FRAME_SUBS: &[&str] = &["track", "module", "house"];
+                let fname = path
+                    .and_then(|p| p.file_name())
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("");
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if root == "frame_closing" {
+                            if let Some(s) = sub {
+                                if !FRAME_SUBS.contains(&s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown Frame subclass '{s}' \
+                                         (allowed: {FRAME_SUBS:?})"
+                                    ));
+                                } else if fname.eq_ignore_ascii_case("track.frame") && s != "track"
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with track.frame \
+                                         (expected class=frame_closing.track)"
+                                    ));
+                                }
+                            }
+                            if !prof.has_closing_table {
+                                prof.contradictions.push(
+                                    "@closing_contract claims class=frame_closing without \
+                                     +==[ closing.* ]==+ sections"
+                                        .to_string(),
+                                );
+                            }
+                        } else {
+                            prof.contradictions.push(format!(
+                                "@closing_contract key 'class={v}' unsupported for Frame Closing \
+                                 (expected frame_closing.<track|module|house>)"
+                            ));
+                        }
+                    }
+                }
+            }
+            "class" if kind == MetadataFileKind::Tablet => {
+                const TABLET_SUBS: &[&str] = &[
+                    "abi",
+                    "data",
+                    "error_codes",
+                    "profile",
+                    "config",
+                    "rules",
+                    "rule",
+                ];
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if root == "tablet_closing" {
+                            if let Some(s) = sub
+                                && !TABLET_SUBS.contains(&s)
+                            {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract declares unknown Tablet subclass '{s}' \
+                                     (allowed: {TABLET_SUBS:?})"
+                                ));
+                            }
+                        } else if root == "toml_closing" {
+                            if let Some(s) = sub
+                                && !rules.closing_toml_subclasses.iter().any(|c| c == s)
+                            {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract declares unknown legacy Tablet subclass \
+                                     '{s}' (allowed: {:?})",
+                                    rules.closing_toml_subclasses
+                                ));
+                            }
+                        } else {
+                            prof.contradictions.push(format!(
+                                "@closing_contract key 'class={v}' unsupported for Tablet Closing \
+                                 (expected tablet_closing.<subclass>)"
+                            ));
+                        }
+                    }
+                }
+            }
+            "class" if kind == MetadataFileKind::Toml => {
+                let cargo_manifest =
+                    path.is_some_and(crate::auditors::opening::is_cargo_manifest_toml_path);
+                let cargo_config =
+                    path.is_some_and(crate::auditors::opening::is_cargo_config_toml_path);
+                let cargo_strict = cargo_manifest || cargo_config;
+                let fname = path
+                    .and_then(|p| p.file_name())
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("");
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if !rules.closing_toml_classes.iter().any(|c| c == root) {
+                            prof.contradictions.push(format!(
+                                "@closing_contract key 'class={v}' unsupported for TOML Closing"
+                            ));
+                        } else if root == "toml_closing" {
+                            if cargo_strict {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract class={v} conflicts with Cargo-strict TOML \
+                                     (expected class=cargo_closing.{})",
+                                    if cargo_config { "config" } else { "manifest" }
+                                ));
+                            } else if let Some(s) = sub {
+                                if !rules.closing_toml_subclasses.iter().any(|c| c == s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown TOML subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.closing_toml_subclasses
+                                    ));
+                                } else if fname.eq_ignore_ascii_case("track.toml") && s != "track" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with track.toml \
+                                         (expected class=toml_closing.track)"
+                                    ));
+                                } else if fname.eq_ignore_ascii_case("scripture_hash_ledger.toml")
+                                    && s != "ledger"
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with hash ledger \
+                                         (expected class=toml_closing.ledger)"
+                                    ));
+                                }
+                            }
+                            if !prof.has_closing_table {
+                                prof.contradictions.push(
+                                    "@closing_contract claims class=toml_closing without \
+                                     [closing.*] tables"
+                                        .to_string(),
+                                );
+                            }
+                        } else if root == "cargo_closing" {
+                            if path.is_some() && !cargo_strict {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract class={v} used on non-Cargo TOML \
+                                     (expected class=toml_closing)"
+                                ));
+                            } else if let Some(s) = sub {
+                                if !rules.closing_cargo_subclasses.iter().any(|c| c == s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown Cargo subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.closing_cargo_subclasses
+                                    ));
+                                } else if cargo_manifest && s != "manifest" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with Cargo.toml \
+                                         (expected class=cargo_closing.manifest)"
+                                    ));
+                                } else if cargo_config && s != "config" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with \
+                                         .cargo/config.toml (expected class=cargo_closing.config)"
+                                    ));
+                                } else if s == "manifest" && !prof.has_pkg_closing_table {
+                                    prof.contradictions.push(
+                                        "@closing_contract claims class=cargo_closing.manifest \
+                                         without [package.metadata.closing*]"
+                                            .to_string(),
+                                    );
+                                } else if s == "config" {
+                                    if !prof.has_cargo_term_table {
+                                        prof.contradictions.push(
+                                            "@closing_contract claims class=cargo_closing.config \
+                                             without [term]"
+                                                .to_string(),
+                                        );
+                                    }
+                                    if prof.has_pkg_closing_table {
+                                        prof.contradictions.push(
+                                            "@closing_contract class=cargo_closing.config forbids \
+                                             [package.metadata.closing*] (keep C.2..C.3 [RESERVED])"
+                                                .to_string(),
+                                        );
+                                    }
+                                }
+                            } else if !prof.has_pkg_closing_table && !prof.has_cargo_term_table {
+                                prof.contradictions.push(
+                                    "@closing_contract claims class=cargo_closing without \
+                                     [package.metadata.closing*] or [term]"
+                                        .to_string(),
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+            "class" if kind == MetadataFileKind::Makefile => {
+                let is_fwd_file = path
+                    .and_then(|p| p.file_name())
+                    .and_then(|s| s.to_str())
+                    .is_some_and(|n| n.to_ascii_lowercase().contains("forwarder"));
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if !rules.closing_makefile_classes.iter().any(|c| c == root) {
+                            prof.contradictions.push(format!(
+                                "@closing_contract declares unknown Makefile class '{v}' \
+                                 (expected makefile_closing.<hub|forwarder>)"
+                            ));
+                        } else if root == "makefile_closing" {
+                            if let Some(s) = sub {
+                                if !rules.makefile_subclasses.iter().any(|c| c == s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown Makefile subclass \
+                                         '{s}' (allowed: {:?})",
+                                        rules.makefile_subclasses
+                                    ));
+                                } else if is_fwd_file && s != "forwarder" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with forwarder \
+                                         template (expected class=makefile_closing.forwarder)"
+                                    ));
+                                }
+                            }
+                        } else if sub.is_some() {
+                            prof.contradictions.push(format!(
+                                "@closing_contract legacy class={v} cannot take subclass \
+                                 (use makefile_closing.<hub|forwarder>)"
+                            ));
+                        }
+                    }
                 }
             }
             "class" if kind == MetadataFileKind::C => {
-                if !rules.closing_c_classes.iter().any(|c| c == v) {
-                    prof.contradictions.push(format!(
-                        "@closing_contract declares unknown C/C++ class '{v}' (allowed: {:?})",
-                        rules.closing_c_classes
-                    ));
-                } else if let Some(ref ext) = path_ext {
-                    let allowed: &[&str] = match ext.as_str() {
-                        "h" => &["c_header", "c_sub_orchestrator"],
-                        "c" => &["c_unit", "c_probe"],
-                        "hpp" | "hh" | "hxx" => &["cpp_header", "cpp_sub_orchestrator"],
-                        "cpp" | "cc" | "cxx" => &["cpp_unit", "cpp_probe"],
-                        _ => &[],
-                    };
-                    if !allowed.is_empty() && !allowed.contains(&v.as_str()) {
-                        prof.contradictions.push(format!(
-                            "@closing_contract declares class={v} on .{ext} file \
-                             (expected one of {allowed:?})"
-                        ));
+                let fname_low = path
+                    .and_then(|p| p.file_name())
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("")
+                    .to_ascii_lowercase();
+                let is_sub_orch_tmpl = fname_low.contains("_sub_orchestrator.");
+                match crate::core::split_class_and_subclass(v) {
+                    Err(msg) => prof.contradictions.push(format!("@closing_contract {msg}")),
+                    Ok((root, sub)) => {
+                        if !rules.closing_c_classes.iter().any(|c| c == root) {
+                            prof.contradictions.push(format!(
+                                "@closing_contract declares unknown C/C++ class '{v}' \
+                                 (allowed: {:?})",
+                                rules.closing_c_classes
+                            ));
+                        } else if root == "c_closing" {
+                            if let Some(ref ext) = path_ext
+                                && matches!(
+                                    ext.as_str(),
+                                    "hpp" | "hh" | "hxx" | "cpp" | "cc" | "cxx"
+                                )
+                            {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract class={v} conflicts with .{ext} file \
+                                     (expected class=cpp_closing.<subclass>)"
+                                ));
+                            } else if let Some(s) = sub {
+                                if !rules.c_subclasses.iter().any(|c| c == s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown C subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.c_subclasses
+                                    ));
+                                } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with \
+                                         sub-orchestrator template (expected \
+                                         class=c_closing.sub_orchestrator)"
+                                    ));
+                                } else if path_ext.as_deref() == Some("h")
+                                    && !matches!(
+                                        s,
+                                        "base"
+                                            | "header"
+                                            | "sub_orchestrator"
+                                            | "orchestrator"
+                                            | "reader"
+                                            | "abi"
+                                    )
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares class={v} on .h file \
+                                         (expected base|header|sub_orchestrator|orchestrator|\
+                                         reader|abi)"
+                                    ));
+                                } else if path_ext.as_deref() == Some("c")
+                                    && !matches!(s, "unit" | "entry" | "probe")
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares class={v} on .c file \
+                                         (expected unit|entry|probe)"
+                                    ));
+                                }
+                            }
+                        } else if root == "cpp_closing" {
+                            if let Some(ref ext) = path_ext
+                                && matches!(ext.as_str(), "h" | "c")
+                            {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract class={v} conflicts with .{ext} file \
+                                     (expected class=c_closing.<subclass>)"
+                                ));
+                            } else if let Some(s) = sub {
+                                if !rules.c_subclasses.iter().any(|c| c == s) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares unknown C++ subclass '{s}' \
+                                         (allowed: {:?})",
+                                        rules.c_subclasses
+                                    ));
+                                } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract class={v} conflicts with \
+                                         sub-orchestrator template (expected \
+                                         class=cpp_closing.sub_orchestrator)"
+                                    ));
+                                } else if matches!(
+                                    path_ext.as_deref(),
+                                    Some("hpp" | "hh" | "hxx")
+                                ) && !matches!(
+                                    s,
+                                    "base"
+                                        | "header"
+                                        | "sub_orchestrator"
+                                        | "orchestrator"
+                                        | "reader"
+                                        | "abi"
+                                ) {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares class={v} on C++ header \
+                                         (expected base|header|sub_orchestrator|orchestrator|\
+                                         reader|abi)"
+                                    ));
+                                } else if matches!(
+                                    path_ext.as_deref(),
+                                    Some("cpp" | "cc" | "cxx")
+                                ) && !matches!(s, "unit" | "entry" | "probe")
+                                {
+                                    prof.contradictions.push(format!(
+                                        "@closing_contract declares class={v} on C++ unit \
+                                         (expected unit|entry|probe)"
+                                    ));
+                                }
+                            }
+                        } else if sub.is_some() {
+                            prof.contradictions.push(format!(
+                                "@closing_contract legacy class={v} cannot take subclass \
+                                 (use c_closing.<subclass> or cpp_closing.<subclass>)"
+                            ));
+                        } else if let Some(ref ext) = path_ext {
+                            let allowed: &[&str] = match ext.as_str() {
+                                "h" => &["c_header", "c_sub_orchestrator"],
+                                "c" => &["c_unit", "c_probe"],
+                                "hpp" | "hh" | "hxx" => &["cpp_header", "cpp_sub_orchestrator"],
+                                "cpp" | "cc" | "cxx" => &["cpp_unit", "cpp_probe"],
+                                _ => &[],
+                            };
+                            if !allowed.is_empty() && !allowed.contains(&root) {
+                                prof.contradictions.push(format!(
+                                    "@closing_contract declares class={v} on .{ext} file \
+                                     (expected one of {allowed:?})"
+                                ));
+                            }
+                        }
                     }
                 }
             }
@@ -1707,6 +2254,50 @@ fn verify_closing_contract_consistency(
                         .to_string(),
                 );
             }
+            "audience" => {
+                if v == "tri" && !prof.has_tri_audience {
+                    prof.contradictions.push(
+                        "@closing_contract claims audience=tri without WHY + Everyday + \
+                         Intermediate + Senior/Systems prose in Block 5"
+                            .to_string(),
+                    );
+                } else if !matches!(v.as_str(), "dual" | "tri") {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares unknown audience='{v}' (expected dual|tri)"
+                    ));
+                }
+            }
+            "schema_tier" if !crate::core::is_valid_schema_tier(v) => {
+                prof.contradictions.push(format!(
+                    "@closing_contract declares unknown schema_tier='{v}' \
+                     (minimum|standard|extended|template_schema)"
+                ));
+            }
+            "subsections" => match v.parse::<usize>() {
+                Ok(expected) if expected != prof.subsections_found.len() => {
+                    prof.contradictions.push(format!(
+                        "@closing_contract claims subsections={expected} while Block 5 \
+                         declares {}",
+                        prof.subsections_found.len()
+                    ));
+                }
+                Err(_) => prof.contradictions.push(format!(
+                    "@closing_contract key 'subsections={v}' is not a valid uint"
+                )),
+                _ => {}
+            },
+            "groups" => match v.parse::<usize>() {
+                Ok(expected) if expected != prof.groups_found.len() => {
+                    prof.contradictions.push(format!(
+                        "@closing_contract claims groups={expected} while Block 5 declares {}",
+                        prof.groups_found.len()
+                    ));
+                }
+                Err(_) => prof.contradictions.push(format!(
+                    "@closing_contract key 'groups={v}' is not a valid uint"
+                )),
+                _ => {}
+            },
             _ => {}
         }
     }
@@ -1718,6 +2309,18 @@ pub fn audit_closing_with_rules(
     text: &str,
     kind: MetadataFileKind,
     rules: &RuleSet,
+    report: &mut CheckReport,
+) -> ClosingAssessment {
+    audit_closing_scoped(path, text, kind, rules, AuditScope::WholeFile, report)
+}
+
+/// Audits Block 5 Closing Output Port with explicit whole-file vs block-unit [`AuditScope`].
+pub fn audit_closing_scoped(
+    path: &Path,
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+    _scope: AuditScope,
     report: &mut CheckReport,
 ) -> ClosingAssessment {
     let profile = extract_closing_profile_inner(Some(path), text, kind, rules);
@@ -1829,6 +2432,7 @@ pub fn audit_closing_with_rules(
         kind,
         MetadataFileKind::Toml
             | MetadataFileKind::Cmake
+            | MetadataFileKind::Makefile
             | MetadataFileKind::C
             | MetadataFileKind::Rust
             | MetadataFileKind::Go
@@ -1851,6 +2455,7 @@ pub fn audit_closing_with_rules(
         if matches!(
             kind,
             MetadataFileKind::Cmake
+                | MetadataFileKind::Makefile
                 | MetadataFileKind::C
                 | MetadataFileKind::Rust
                 | MetadataFileKind::Go
@@ -1885,7 +2490,22 @@ pub fn audit_closing_with_rules(
                 }
                 if matches!(
                     cls,
-                    "c_header" | "c_sub_orchestrator" | "cpp_header" | "cpp_sub_orchestrator"
+                    "c_header"
+                        | "c_sub_orchestrator"
+                        | "cpp_header"
+                        | "cpp_sub_orchestrator"
+                        | "c_closing.base"
+                        | "c_closing.header"
+                        | "c_closing.sub_orchestrator"
+                        | "c_closing.orchestrator"
+                        | "c_closing.reader"
+                        | "c_closing.abi"
+                        | "cpp_closing.base"
+                        | "cpp_closing.header"
+                        | "cpp_closing.sub_orchestrator"
+                        | "cpp_closing.orchestrator"
+                        | "cpp_closing.reader"
+                        | "cpp_closing.abi"
                 ) && profile.declared_contract.get("flight_card").map(String::as_str)
                     != Some("true")
                 {
@@ -1895,6 +2515,89 @@ pub fn audit_closing_with_rules(
                             .to_string(),
                     );
                 }
+            }
+        }
+    }
+    if !hard_failed
+        && matches!(
+            kind,
+            MetadataFileKind::Toml
+                | MetadataFileKind::Slate
+                | MetadataFileKind::Frame
+                | MetadataFileKind::Tablet
+                | MetadataFileKind::Cmake
+                | MetadataFileKind::Makefile
+                | MetadataFileKind::C
+        )
+        && profile.has_140_frame
+    {
+        if let Some(cls) = profile.declared_contract.get("class").map(String::as_str) {
+            if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_closing.") {
+                gaps.push(format!(
+                    "legacy:v0.2-tablet-class (upgrade class={cls} to tablet_closing.<subclass>)"
+                ));
+            } else if kind == MetadataFileKind::Makefile && !cls.starts_with("makefile_closing.") {
+                gaps.push(format!(
+                    "legacy:v0.2-makefile-class (upgrade class={cls} to \
+                     makefile_closing.<hub|forwarder>)"
+                ));
+            } else if !cls.contains('.') {
+                gaps.push(format!(
+                    "legacy:v0.2-subclass (upgrade bare class={cls} to dotted <root>.<subclass>)"
+                ));
+            }
+        } else if matches!(
+            kind,
+            MetadataFileKind::Slate | MetadataFileKind::Frame | MetadataFileKind::Tablet
+        ) {
+            gaps.push(
+                "legacy:v0.2-subclass (declare dotted class=<root>.<subclass> in \
+                 @closing_contract)"
+                    .to_string(),
+            );
+        }
+        let schema_tier = profile
+            .declared_contract
+            .get("schema_tier")
+            .map(|v| v.to_ascii_lowercase());
+        match schema_tier.as_deref() {
+            None => gaps.push(
+                "legacy:v0.2-schema-tier (declare schema_tier=minimum|standard|extended \
+                 in @closing_contract)"
+                    .to_string(),
+            ),
+            Some("minimum") => gaps.push(
+                "minimal:schema-tier-minimum (explicit v0.2.0 minimum schema tier)".to_string(),
+            ),
+            Some(_) => {}
+        }
+        let audience = profile
+            .declared_contract
+            .get("audience")
+            .map(|v| v.to_ascii_lowercase());
+        if schema_tier.as_deref() != Some("minimum")
+            && (audience.as_deref() != Some("tri") || !profile.has_tri_audience)
+        {
+            gaps.push(
+                "legacy:v0.2-tri-audience (upgrade Block 5 WHY & @closing_contract to \
+                 audience=tri)"
+                    .to_string(),
+            );
+        }
+        if kind == MetadataFileKind::Tablet && schema_tier.as_deref() != Some("minimum") {
+            if !profile.has_proof_sheet_binding {
+                gaps.push(
+                    "legacy:v0.2-proof-card (upgrade Block 5 to include PROOF_CARD / \
+                     proof_sheet_ref)"
+                        .to_string(),
+                );
+            }
+            if profile.observed_witness_states.len() < 4 {
+                gaps.push(format!(
+                    "legacy:v0.2-witness-states (upgrade Block 5 to 4 \
+                     witness_proceed..witness_halt statements, found {})",
+                    profile.observed_witness_states.len()
+                ));
             }
         }
     }
@@ -2029,6 +2732,13 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<113}|",
+                    "For Intermediate Developers: Maps [profile.*] & [closing.*] to 4 exits."
+                ),
+                "Z=-1 | MID",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<113}|",
                     "[C.1] Output Profiles | [C.2] 4 T4 Positions | [C.3] Handoff & 3RD KEY"
                 ),
                 "Z=-1 | MAP",
@@ -2053,9 +2763,19 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<113}|",
-                    "@closing_contract+ class=toml_closing | proof_bound=true | witness_states=4"
+                    concat!(
+                        "@closing_contract+ class=toml_closing.data | proof_bound=true | ",
+                        "witness_states=4"
+                    )
                 ),
                 "Z=-1 | CONTRACT2",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<113}|",
+                    "@closing_contract+ audience=tri | schema_tier=standard"
+                ),
+                "Z=-1 | CONTRACT3",
             ),
             row_hull(&box_bot, "Z=0 | [/C.0]"),
             row_hull(
@@ -2149,7 +2869,7 @@ mod tests {
                     "| {:<112}|",
                     concat!(
                         "WHY Everyday: Closes header bus cleanly. ",
-                        "WHY Systems: 4 T4 switches & extern C close."
+                        "Intermediate: Flight Card. Systems: 4 T4 switches."
                     )
                 ),
                 "Z=-1 | WHY",
@@ -2165,8 +2885,8 @@ mod tests {
                 &format!(
                     "| {:<112}|",
                     concat!(
-                        "@closing_contract class=c_header|archetype=c_header|seal_macro=true|",
-                        "guard_close=true|extern_c_close=true"
+                        "@closing_contract class=c_closing.header|archetype=c_closing_port|",
+                        "seal_macro=true|guard_close=true"
                     )
                 ),
                 "Z=-1 | CONTRACT",
@@ -2175,8 +2895,8 @@ mod tests {
                 &format!(
                     "| {:<112}|",
                     concat!(
-                        "@closing_contract+ t4_positions=4|double_rail=true|triple_rail=true|",
-                        "proof_bound=true|flight_card=true"
+                        "@closing_contract+ extern_c_close=true|t4_positions=4|",
+                        "double_rail=true|triple_rail=true|proof_bound=true"
                     )
                 ),
                 "Z=-1 | CONTRACT+",
@@ -2184,9 +2904,16 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "@closing_contract+ witness_states=4|third_key=true|zero_heap=true|no_leak=true"
+                    concat!(
+                        "@closing_contract+ flight_card=true|witness_states=4|",
+                        "third_key=true|zero_heap=true|no_leak=true"
+                    )
                 ),
                 "Z=-1 | CONTRACT2",
+            ),
+            row_hull(
+                &format!("| {:<112}|", "@closing_contract+ audience=tri|schema_tier=standard"),
+                "Z=-1 | CONTRACT3",
             ),
             row_hull(&box_bot, "Z=0 | [/C.0]"),
             row_hull(
@@ -2371,6 +3098,54 @@ mod tests {
         );
         assert_eq!(a_c10.tier, ClosingTier::Standard);
         assert_eq!(a_c10.profile.room_numbers, vec![1, 2, 3, 10]);
+
+        // v0.1.3 bare class + dual-only + no schema_tier -> -1:OUTDATED, 0 errors, PROCEED.
+        let v013_close = sample_standard_closing_toml()
+            .replace(
+                "For Intermediate Developers: Maps [profile.*] & [closing.*] to 4 exits.",
+                "Legacy v0.1.3 closing rationale line.                                  ",
+            )
+            .replace("class=toml_closing.data", "class=toml_closing     ")
+            .replace(
+                "@closing_contract+ audience=tri | schema_tier=standard",
+                "Legacy v0.1.3 closing summary note.                   ",
+            );
+        let mut r_leg = CheckReport::default();
+        let a_leg = audit_closing_with_rules(
+            Path::new("v013_close.toml"),
+            &v013_close,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_leg,
+        );
+        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
+        assert_eq!(r_leg.error_count(), 0);
+        assert_eq!(a_leg.tier, ClosingTier::AlignedOutdated, "gaps: {:?}", a_leg.gaps);
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-subclass")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-schema-tier")));
+        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-tri-audience")));
+
+        // v0.2.0 explicit schema_tier=minimum with dotted subclass -> 0:MINIMAL, 0 errors.
+        let v020_min = sample_standard_closing_toml()
+            .replace(
+                "For Intermediate Developers: Maps [profile.*] & [closing.*] to 4 exits.",
+                "Compact v0.2.0 minimum closing note.                                   ",
+            )
+            .replace(
+                "@closing_contract+ audience=tri | schema_tier=standard",
+                "@closing_contract+ schema_tier=minimum                ",
+            );
+        let mut r_min = CheckReport::default();
+        let a_min = audit_closing_with_rules(
+            Path::new("v020_min_close.toml"),
+            &v020_min,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_min,
+        );
+        assert_eq!(r_min.verdict(), T4Verdict::Proceed, "{:?}", r_min.issues);
+        assert_eq!(r_min.error_count(), 0);
+        assert_eq!(a_min.tier, ClosingTier::Minimal, "gaps: {:?}", a_min.gaps);
     }
 
     // -------------------------------------------------------------------------
@@ -2676,7 +3451,9 @@ mod tests {
         );
         assert_eq!(a1.tier, ClosingTier::Misaligned);
         assert!(
-            r1.issues.iter().any(|i| i.message.contains("expected class=cmake_module")),
+            r1.issues
+                .iter()
+                .any(|i| i.message.contains("expected class=cmake_closing.module")),
             "{:?}",
             r1.issues
         );
@@ -2747,11 +3524,16 @@ mod tests {
     #[test]
     fn test_closing_sec1_c_cpp_templates_standard_and_sec2_faults() {
         let rules = RuleSet::builtin_rev5();
-        let pairs: [(&str, &str, &str); 4] = [
+        let pairs: [(&str, &str, &str); 5] = [
             (
                 "omni_template.h",
                 include_str!("../../../templates/c/audit_block.h"),
                 include_str!("../../../templates/c/closing_block.h"),
+            ),
+            (
+                "omni_template_sub_orchestrator.h",
+                include_str!("../../../templates/c/audit_block_sub_orchestrator.h"),
+                include_str!("../../../templates/c/closing_block_sub_orchestrator.h"),
             ),
             (
                 "omni_template.c",
@@ -2783,18 +3565,15 @@ mod tests {
             );
             assert_eq!(
                 a.tier,
-                ClosingTier::Minimal,
-                "{fname} bare-minimum template expected Minimal, gaps={:?} issues={:?}",
+                ClosingTier::Standard,
+                "{fname} v0.2.0 living template expected Standard, gaps={:?} issues={:?}",
                 a.gaps,
                 rep.issues
             );
-            assert!(
-                a.gaps.iter().all(|g| g.starts_with("minimal:")),
-                "{fname} had non-minimal gaps={:?}",
-                a.gaps
-            );
+            assert!(a.gaps.is_empty(), "{fname} had unexpected gaps={:?}", a.gaps);
             assert_eq!(rep.error_count(), 0, "{fname} issues={:?}", rep.issues);
             assert!(a.profile.observed_c_readiness_probe, "{fname} readiness probe");
+            assert!(a.profile.has_double_rail_reverse_walk, "{fname} double rail");
             assert!(a.profile.has_triple_rail_reverse_walk, "{fname} triple rail");
             assert!(a.profile.has_proof_sheet_binding, "{fname} proof bound");
             assert_eq!(a.profile.observed_witness_states.len(), 4, "{fname} witnesses");
@@ -2803,7 +3582,7 @@ mod tests {
 
         // Legacy Stage-1 143-col C header missing class/DOC/PROOF_CARD/witnesses => -1:OUTDATED.
         let legacy_c = sample_standard_c_closing_header()
-            .replacen("class=c_header|", "               ", 1)
+            .replacen("class=c_closing.header|", "                       ", 1)
             .replacen("|proof_bound=true", "                 ", 1)
             .replacen("witness_states=4|", "                 ", 1)
             .replacen("DOC: WHAT", "NOTE: WHT", 1)
@@ -2826,70 +3605,39 @@ mod tests {
         );
         assert!(a_leg_c.gaps.iter().any(|g| g.starts_with("closing-class")));
 
-        // Upgrading closing_block.h with double_rail=true + flight_card=true yields +1:STANDARD.
-        let up_b5 = include_str!("../../../templates/c/closing_block.h")
+        // Clean v0.1.3 C header (flat class=c_header, no schema_tier) degrades to -1:OUTDATED.
+        let v013_c = sample_standard_c_closing_header()
+            .replacen("class=c_closing.header", "class=c_header        ", 1)
             .replacen(
-                "OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool omni_template_is_ready",
-                "static inline int omni_template_flight_card(void) { return 1; }\n\
-                 OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool omni_template_is_ready",
+                "|audience=tri|schema_tier=standard",
+                "                                  ",
                 1,
-            )
-            .replacen(
-                "t4_positions=4 | triple_rail=true",
-                "t4_positions=4 | double_rail=true | triple_rail=true",
-                1,
-            )
-            .replacen(
-                "omni_null=true | no_leak=true",
-                "omni_null=true | flight_card=true | no_leak=true",
-                1,
-            )
-            .lines()
-            .map(|l| {
-                if l.starts_with("static inline int omni_template_flight_card") {
-                    format!("{l:<117}// | || [C.1.1] FC      ||")
-                } else if l.contains("double_rail=true | triple_rail=true") {
-                    format!(
-                        "// ||   : {:<110}: || [C.4] CONTR_3   ||",
-                        "@closing_contract+ t4_positions=4 | double_rail=true | triple_rail=true \
-                         | proof_bound=true"
-                    )
-                } else if l.contains("flight_card=true | no_leak=true") {
-                    format!(
-                        "// ||   : {:<110}: || [C.4] CONTR_5   ||",
-                        "@closing_contract+ lifecycle=inline_exec | omni_null=true | \
-                         flight_card=true | no_leak=true"
-                    )
-                } else {
-                    l.to_string()
-                }
-            })
-            .collect::<Vec<_>>()
-            .join("\n");
-        let up_doc = format!(
-            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n{}\n{up_b5}",
-            include_str!("../../../templates/c/audit_block.h")
-        );
-        let mut r_up = CheckReport::default();
-        let a_up = audit_closing_with_rules(
-            Path::new("upgraded.h"),
-            &up_doc,
+            );
+        let mut r_v013 = CheckReport::default();
+        let a_v013 = audit_closing_with_rules(
+            Path::new("v013_hdr.h"),
+            &v013_c,
             MetadataFileKind::C,
             &rules,
-            &mut r_up,
+            &mut r_v013,
         );
+        assert_eq!(r_v013.error_count(), 0, "issues={:?}", r_v013.issues);
         assert_eq!(
-            a_up.tier,
-            ClosingTier::Standard,
+            a_v013.tier,
+            ClosingTier::AlignedOutdated,
             "gaps={:?} issues={:?}",
-            a_up.gaps,
-            r_up.issues
+            a_v013.gaps,
+            r_v013.issues
         );
+        assert!(a_v013.gaps.iter().any(|g| g.starts_with("legacy:v0.2-subclass")));
 
         let bad_cls = format!(
             "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",
-            include_str!("../../../templates/c/closing_block.h")
-                .replacen("@closing_contract class=c_header", "@closing_contract class=cpp_unit", 1)
+            include_str!("../../../templates/c/closing_block.h").replacen(
+                "@closing_contract class=c_closing.header",
+                "@closing_contract class=cpp_closing.unit",
+                1
+            )
         );
         let mut r_cls = CheckReport::default();
         let a_cls = audit_closing_with_rules(
@@ -2900,7 +3648,7 @@ mod tests {
             &mut r_cls,
         );
         assert_eq!(a_cls.tier, ClosingTier::Misaligned);
-        assert!(a_cls.profile.contradictions.iter().any(|c| c.contains("on .h file")));
+        assert!(a_cls.profile.contradictions.iter().any(|c| c.contains("conflicts with .h file")));
 
         let no_ns = format!(
             "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",

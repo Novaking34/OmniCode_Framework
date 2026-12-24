@@ -1,0 +1,100 @@
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | <FRAME> Airlock & 4x4 DAR | [Z:+1] AUDIT    || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Diamond+DAR | [A.5] Proof | [A.6] WHY   || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & Frame Airlock Bench (class=frame_audit.track | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----+ || [MIN/REQ] A.0   ||
+|| | - [class]   frame_audit.<track|module|house> : Raw timber `<AIRLOCK>` & `<DIAMOND>` 4x4 proofs + DAR + Proof Sheet.| || [A.0] HOST_CLS  ||
+|| | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass   : `<RECTANGLE>` `+==[ audit.invariants ]==+` standalone bounds.     | || [A.0] STEP_1    ||
+|| | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail    : `<AIRLOCK>` `+==[ audit.never_fail ]==+` adversarial exits.       | || [A.0] STEP_2    ||
+|| | - [A.3]     [STD]     [ASSERT]   Live Relations: `<BATON>` `+==[ audit.{commands,assertions} ]==+` parity.         | || [A.0] STEP_3    ||
+|| | - [A.4]     [STD]     [EMERGE]   1-Layer Up    : `<DIAMOND>` `+==[ audit.tripwires ]==+` & `+==[ audit.dar ]==+`.  | || [A.0] STEP_4    ||
+|| | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet   : `<AIRLOCK>` `+==[ audit.proof_sheet ]==+` Valid/Sound pinch gate. | || [A.0] STEP_5    ||
+|| | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal  : Everyday + Intermediate + Senior/CPI-SI WHY + `@audit_contract`.  | || [A.0] STEP_6    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+|| +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (<RECTANGLE> Standalone Bounds) | Z=0 ALWAYS_PASS ]------------+ || [MIN/REQ] A.1   ||
+|| | DOC: WHAT - Locks 5-Block rulers, 7-bit ASCII, zero external deps & `&!` zero-Python bounds paired with track.toml.| || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on obvious beam or dependency defects.          | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - `parse_track_policy_frame` parses every `::`/`&!` invariant clause 1:1 with `track.toml` Block 4.      | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Standalone Structural Bounds (+==[ audit.invariants ]==+) ]------------------------------------------- | || [A.1.1] BOUNDS  ||
+|| | - - [ Group A.1.1.a: Column, Zero-Dep & Passivity Rulers ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
++==[ audit.invariants ]===================================================================================================+===================+
+|   [ require_5block := true :: ascii_only := true :: structural_banner_cols := 80 ]                                    | || [A.1.1] RULERS  ||
+|   [ max_line_cols := 100 :: max_external_rust_deps := 0 :: non_destructive_audit := true ]                            | || [A.1.1] DEPS_0  ||
+|   [ wx_safe := true ] &! < python_allowed := false >                                                                  | || [A.1.1] NO_PY   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+|| +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (<AIRLOCK> Fault Injection) | Z=0 NEVER_FAIL ]----------------+ || [MIN/REQ] A.2   ||
+|| | DOC: WHAT - Declares intentional `-1:ROLLBACK` and `NULL:HALT` stops against hostile `.frame` mutations.           | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves the timber frame fails closed when beams misalign, DAG ranks invert, or scripts/deps sneak in.  | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Passive `+==[ audit.never_fail ]==+` records expected negative exits with zero disk mutation.          | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Adversarial Airlock Fault Matrix (+==[ audit.never_fail ]==+) ]--------------------------------------- | || [A.2.1] FAULTS  ||
+|| | - - [ Group A.2.1.a: Fail-Closed Negative Exit Rules ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
++==[ audit.never_fail ]===================================================================================================+===================+
+|   <AIRLOCK> =: > [ fault_injection_pinch ] <                                                                          | || [A.2.1] AIR_HDR ||
+|   reject_beam_or_dag_skew := "returns -1:ROLLBACK on bad beam, post, or upward rank"                                  | || [A.2.1] BEAM_SK ||
+|   reject_wx_or_python     := "triggers NULL:HALT on #! shebang, python, or bad seal"                                  | || [A.2.1] WX_HALT ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+|| +---[ A.3: [STD] [ASSERT] Section 3 - Live Assertions (<BATON> Command & Parity Matrix) | Z=0 ASSERTIONS ]-----------+ || [STD] A.3 LIVE  ||
+|| | DOC: WHAT - Binds live read-only verification commands and relational parity assertions against sibling track.toml.| || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Hardcoded snapshots rot; live catches below `+1:CLEAR` flag Data/Axiom/Theorem skew immediately.       | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck track -v .`, `fmt --check`, `seal --verify` & compiler sweeps non-destructively.       | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Command Baton & Relational Assertions ]---------------------------------------------------------- | || [A.3.1] LIVE    ||
+|| | - - [ Group A.3.1.a: Live Commands & Twin Parity Invariant ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
++==[ audit.commands ]=====================================================================================================+===================+
+|   omnicheck_track => "omnicheck track -v ."                                                                           | || [A.3.1] TRK_CMD ||
+|   omnicheck_fmt   => "omnicheck fmt --check track.frame"                                                              | || [A.3.1] FMT_CMD ||
+|   omnicheck_seal  => "omnicheck seal --verify track.frame"                                                            | || [A.3.1] SL_CMD  ||
++==[ audit.assertions ]===================================================================================================+===================+
+|   relational_invariant := "parse_track_policy_frame == parse_track_policy_toml (1:1)"                                 | || [A.3.1] REL_INV ||
+|   below_clear_action   := "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                          | || [A.3.1] FLAG    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+|| +---[ A.4: [STD] [EMERGE] Section 4 - 1-Layer-Up Emergence (<DIAMOND> 4-Signal Quad & DAR) | Z=0 EMERGENCE ]---------+ || [STD] A.4 EMRG  ||
+|| | DOC: WHAT - Places this `.frame` on the ladder, maps 4-Signal `<DIAMOND>` exits & binds DAR repair coordinates.    | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG checks and Halting Gates stop spirals while DAR pointers localize faults in O(1).     | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Combines `+==[ audit.emergence ]==+`, `+==[ audit.tripwires ]==+` (4 poles) & `+==[ audit.dar ]==+`.   | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Composition & Halting Gate (+==[ audit.emergence ]==+) ]--------------------------------- | || [A.4.1] EM_HDR  ||
+|| | - - [ Group A.4.1.a: Ladder Rung & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
++==[ audit.emergence ]====================================================================================================+===================+
+|   rung_layer    := "Track Root .frame -> omnicheck track/frame/fmt/seal 1 layer up"                                   | || [A.4.1] RUNG    ||
+|   dag_direction := "forward_only_one_layer_up_no_backward_rung_recursion"                                             | || [A.4.1] DAG     ||
+|   halting_gate  := "NULL:TRIPWIRE on cycle, W^X breach, or track.toml != track.frame parity skew"                     | || [A.4.1] HALT_GT ||
+|| | ---[ A.4.2: Four-Pole <DIAMOND> T4 Signal Quad (+==[ audit.tripwires ]==+) ]-------------------------------------- | || [A.4.2] SIG_HDR ||
+|| | - - [ Group A.4.2.a: Four-Pole Quad Outcomes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
++==[ audit.tripwires ]====================================================================================================+===================+
+|   <DIAMOND> =: < +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE >                                                      | || [A.4.2] DIA_HDR ||
+|   proceed_pos1  := "+1:CLEAR -> track.frame == track.toml 1:1, 4x4 green & V2 sealed"                                 | || [A.4.2] SIG_P1  ||
+|   await_0       := "0:CATCH -> clean frame parked VALID/UNSOUND (0:AWAIT) for next wave"                              | || [A.4.2] SIG_0   ||
+|   rollback_neg1 := "-1:THROW -> beam drift, rank inversion, or parity skew via audit.dar"                             | || [A.4.2] SIG_N1  ||
+|   halt_null     := "NULL:TRIPWIRE -> foreign dep, Python, #! shebang, or broken seal"                                 | || [A.4.2] SIG_NL  ||
+|| | ---[ A.4.3: DAR Fault-Localization Sub-Table (+==[ audit.dar ]==+) ]---------------------------------------------- | || [A.4.3] DAR_HDR ||
+|| | - - [ Group A.4.3.a: O(1) Repair Coordinate Rows ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
++==[ audit.dar ]==========================================================================================================+===================+
+|   check_verify     := "sec=A.1 | target=audit.invariants | res=R20 | restore=bounds | halt=NULL"                      | || [A.4.3] DAR_VFY ||
+|   check_validate   := "sec=A.2 | target=audit.never_fail | res=R10 | restore=guard | halt=NULL"                       | || [A.4.3] DAR_VAL ||
+|   check_assertions := "sec=A.3 | target=audit.assertions | res=R15 | restore=sync track.toml"                         | || [A.4.3] DAR_ASR ||
+|   check_emergence  := "sec=A.4 | target=audit.emergence | res=R5 | restore=break cycle"                               | || [A.4.3] DAR_EMR ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+|| +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (<AIRLOCK> Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]------------------------+ || [MIN/REQ] A.5   ||
+|| | DOC: WHAT - Collapses A.1..A.4 results into one Valid/Sound Proof Sheet gating entry into Block 5 Closing.         | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound `0:AWAIT` frames from Sound `+1:PROCEED` handoffs cleanly.             | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Machine-readable `+==[ audit.proof_sheet ]==+` locked 1:1 with Block 5 `closing.seal`.                 | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (+==[ audit.proof_sheet ]==+) ]--------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
++==[ audit.proof_sheet ]==================================================================================================+===================+
+|   [ sec1_always_pass := "+1:CLEAR" :: sec2_never_fail := "+1:CLEAR" ]                                                 | || [A.5] SEC1_2    ||
+|   [ sec3_assertions := "+1:CLEAR" :: sec4_emergence := "+1:CLEAR" ]                                                   | || [A.5] SEC3_4    ||
+|   [ validity := "VALID" :: soundness := "SOUND" ]                                                                     | || [A.5] VALID_S   ||
+|   [ escalations := "NONE" :: t4_verdict := "+1:PROCEED" ]                                                             | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - -+ || [MIN/REQ] A.6   ||
+||   : For Everyday Builders: Runs the Track frame through a strict four-part inspection pinch before letting Block 5   : || [A.6] HUMAN     ||
+||   :   open the handoff gate, so nothing half-checked reaches neighboring Tracks.                                     : || [A.6] HUMAN+    ||
+||   : For Intermediate Developers: Pairs `<RECTANGLE>` bounds, `<AIRLOCK>` fault pinches & `<DIAMOND>` 4-pole signals  : || [A.6] INTERMED  ||
+||   :   with O(1) DAR pointers so red tests localize directly to the exact broken beam or parity key.                  : || [A.6] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `frame_audit.track` proving `track.frame == track.toml`    : || [A.6] ENGINE    ||
+||   :   across 4x4 proofs, live assertions, DAR localization & Proof Sheet binding before Block 5 handoff.             : || [A.6] ENGINE+   ||
+||   : @audit_contract class=frame_audit.track | archetype=track_policy_frame | verify=true | validate=true             : || [A.6] CONTRACT  ||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [A.6] CONTRACT+ ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                      : || [A.6] CONTRACT++||
+||   : @audit_contract+ audience=tri | schema_tier=template_schema | subsections=7 | groups=7                           : || [A.6] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
++=========================================================================================================================+===================+

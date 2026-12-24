@@ -55,15 +55,40 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
+use crate::auditors::metadata::{MetadataFileKind, audit_metadata_scoped};
 use crate::core::{
-    CheckReport, T4Verdict, audit_common_hygiene_with_rules, banner_line_over_limit_with,
+    CheckReport, ScopeMode, T4Verdict, audit_common_hygiene_scoped, banner_line_over_limit_with,
+    detect_audit_scope,
 };
 use crate::rules::RuleSet;
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 2.2: Private Slate Manifest Contract Flags
 // -----------------------------------------------------------------------------
+
+/// Canonical OmniCode spatial & binding operators valid inside `.slate` rows (no bare `=`).
+const SLATE_SPATIAL_OPS: &[&str] = &[
+    ":=", "=>", "=:", "-->", "<--!", "!-->", "<--", "<=>", "|!", "&!",
+];
+
+/// Computes net unquoted `[` minus `]` depth delta for one `.slate` active row.
+fn slate_bracket_depth_delta(s: &str) -> isize {
+    let bytes = s.as_bytes();
+    let mut in_quote = false;
+    let mut delta = 0isize;
+    for (i, &b) in bytes.iter().enumerate() {
+        if b == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
+            in_quote = !in_quote;
+        } else if !in_quote {
+            if b == b'[' {
+                delta += 1;
+            } else if b == b']' {
+                delta -= 1;
+            }
+        }
+    }
+    delta
+}
 
 /// Observed presence of mandatory Block 4/5 contract sections on `cargo.slate`.
 #[derive(Default)]
@@ -81,17 +106,21 @@ struct SlateManifestFlags {
 // Sub-Assembly 3.1: Core `.slate` Roster & Dependency Firewall Auditor
 // -----------------------------------------------------------------------------
 
-/// Audits a `.slate` roster buffer using rules loaded into `rules`.
-pub fn audit_slate_content_with_rules(
+/// Audits a `.slate` roster buffer using rules loaded into `rules` and explicit [`ScopeMode`].
+pub fn audit_slate_content_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
     report.items_checked += 1;
-    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    let scope = detect_audit_scope(path, raw_str, scope_mode);
+    let Some(text) = audit_common_hygiene_scoped(path, raw, true, rules, scope, report) else {
         return;
     };
+    let scope = detect_audit_scope(path, &text, scope_mode);
 
     let lines: Vec<&str> = text.lines().collect();
     if let Some(first) = lines.first()
@@ -106,7 +135,7 @@ pub fn audit_slate_content_with_rules(
     }
 
     let mut current_section = String::new();
-    let mut in_array = false;
+    let mut array_depth = 0isize;
     let mut sections = 0usize;
     let mut flags = SlateManifestFlags::default();
 
@@ -127,14 +156,18 @@ pub fn audit_slate_content_with_rules(
         if trimmed.is_empty() {
             continue;
         }
-        if in_array {
-            if trimmed.contains(']') {
-                in_array = false;
-            }
+        if array_depth > 0 {
+            array_depth = (array_depth + slate_bracket_depth_delta(trimmed)).max(0);
             continue;
         }
 
-        if trimmed.starts_with('[') {
+        let has_spatial_op = rules
+            .config_binding_ops
+            .iter()
+            .any(|op| trimmed.contains(op.as_str()))
+            || SLATE_SPATIAL_OPS.iter().any(|op| trimmed.contains(op));
+
+        if trimmed.starts_with('[') && !has_spatial_op {
             let parsed_sec = parse_slate_section_header(trimmed);
             let Some(sec_name) = parsed_sec else {
                 report.push_error(
@@ -165,11 +198,19 @@ pub fn audit_slate_content_with_rules(
             );
         }
 
-        let has_binding_op = rules
-            .config_binding_ops
-            .iter()
-            .any(|op| trimmed.contains(op.as_str()));
-        if !has_binding_op {
+        if has_bare_slate_equals(trimmed) {
+            report.push_error(
+                path,
+                Some(line_no),
+                format!(
+                    "Slate entry uses bare '=' instead of canonical binding ops ({:?}): {trimmed}",
+                    rules.config_binding_ops
+                ),
+            );
+            continue;
+        }
+
+        if !has_spatial_op {
             report.push_error(
                 path,
                 Some(line_no),
@@ -181,12 +222,15 @@ pub fn audit_slate_content_with_rules(
             continue;
         }
 
-        if trimmed.contains('[') && !trimmed.contains(']') {
-            in_array = true;
+        let delta = slate_bracket_depth_delta(trimmed);
+        if delta > 0 {
+            array_depth = delta;
         }
     }
 
-    if sections == 0 {
+    if sections == 0
+        && (!scope.is_block_unit() || scope.has_block(2) || scope.has_block(3))
+    {
         report.push_error(
             path,
             None,
@@ -194,17 +238,19 @@ pub fn audit_slate_content_with_rules(
         );
     }
 
-    let meta_end = text.find("BLOCK 2:").unwrap_or(text.len());
-    let meta_slice = &text[..meta_end];
-    if !rules.wx_markers.iter().any(|m| meta_slice.contains(m.as_str())) {
-        report.push_error(
-            path,
-            None,
-            "Slate Block 1 missing W^X passivity marker (`wx_safe` or `pure_data`)",
-        );
+    if scope.has_block(1) {
+        let meta_end = text.find("BLOCK 2:").unwrap_or(text.len());
+        let meta_slice = &text[..meta_end];
+        if !rules.wx_markers.iter().any(|m| meta_slice.contains(m.as_str())) {
+            report.push_error(
+                path,
+                None,
+                "Slate Block 1 missing W^X passivity marker (`wx_safe` or `pure_data`)",
+            );
+        }
     }
 
-    if path.file_name().and_then(|s| s.to_str()) == Some("cargo.slate") {
+    if !scope.is_block_unit() && path.file_name().and_then(|s| s.to_str()) == Some("cargo.slate") {
         if !flags.has_pkg_audit {
             report.push_error(
                 path,
@@ -221,47 +267,98 @@ pub fn audit_slate_content_with_rules(
         }
     }
 
-    audit_metadata_with_rules(path, &text, MetadataFileKind::Slate, rules, report);
-    crate::auditors::opening::audit_opening_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Slate,
-        rules,
-        report,
-    );
-    crate::auditors::body::audit_body_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Slate,
-        rules,
-        report,
-    );
-    crate::auditors::audit::audit_audit_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Slate,
-        rules,
-        report,
-    );
-    crate::auditors::closing::audit_closing_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Slate,
-        rules,
-        report,
-    );
+    if scope.has_block(1) {
+        audit_metadata_scoped(path, &text, MetadataFileKind::Slate, rules, scope, report);
+    }
+    if scope.has_block(2) {
+        crate::auditors::opening::audit_opening_scoped(
+            path,
+            &text,
+            MetadataFileKind::Slate,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(3) {
+        crate::auditors::body::audit_body_scoped(
+            path,
+            &text,
+            MetadataFileKind::Slate,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(4) {
+        crate::auditors::audit::audit_audit_scoped(
+            path,
+            &text,
+            MetadataFileKind::Slate,
+            rules,
+            scope,
+            report,
+        );
+    }
+    if scope.has_block(5) {
+        crate::auditors::closing::audit_closing_scoped(
+            path,
+            &text,
+            MetadataFileKind::Slate,
+            rules,
+            scope,
+            report,
+        );
+    }
 
     report.push_trace(
         "slate",
         path,
-        format!("{} lines ({sections} sections)", lines.len()),
+        format!(
+            "{} lines ({sections} sections, mask=0x{:02X})",
+            lines.len(),
+            scope.present_mask()
+        ),
     );
+}
+
+/// Audits a `.slate` roster buffer using rules loaded into `rules`.
+pub fn audit_slate_content_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_slate_content_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 /// Audits a `.slate` roster file using compiled Rev 5 default rules.
 pub fn audit_slate_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
     let defaults = RuleSet::builtin_rev5();
     audit_slate_content_with_rules(path, raw, &defaults, report);
+}
+
+/// Returns `true` when `line` contains an unquoted bare `=` (not `:=`, `=>`, `=:`,
+/// `<=>`, `==`, `!=`, `<=`, or `>=`).
+fn has_bare_slate_equals(line: &str) -> bool {
+    let b = line.as_bytes();
+    let mut in_quote = false;
+    let mut i = 0usize;
+    while i < b.len() {
+        if b[i] == b'"' && (i == 0 || b[i - 1] != b'\\') {
+            in_quote = !in_quote;
+        } else if !in_quote && b[i] == b'=' {
+            let prev = if i > 0 { b[i - 1] } else { 0 };
+            let next = if i + 1 < b.len() { b[i + 1] } else { 0 };
+            let multi = matches!(prev, b':' | b'!' | b'<' | b'>' | b'=')
+                || matches!(next, b':' | b'>' | b'=');
+            if !multi {
+                return true;
+            }
+        }
+        i += 1;
+    }
+    false
 }
 
 /// Strips unquoted trailing `# ...` comments while leaving `"..."` intact.
@@ -333,16 +430,21 @@ fn find_sibling_toml(path: &Path) -> Option<(PathBuf, String)> {
     None
 }
 
-/// Runs [`audit_slate_content_with_rules`] and checks companion `.toml` reference
-/// whenever a matching `.toml` twin sits beside the `.slate` on disk.
-pub fn audit_slate_with_pair_with_rules(
+/// Runs [`audit_slate_content_scoped`] and checks companion `.toml` reference
+/// whenever a matching `.toml` twin sits beside a whole `.slate` on disk.
+pub fn audit_slate_with_pair_scoped(
     path: &Path,
     raw: &[u8],
     rules: &RuleSet,
+    scope_mode: ScopeMode,
     report: &mut CheckReport,
 ) {
-    audit_slate_content_with_rules(path, raw, rules, report);
+    audit_slate_content_scoped(path, raw, rules, scope_mode, report);
 
+    let raw_str = std::str::from_utf8(raw).unwrap_or("");
+    if detect_audit_scope(path, raw_str, scope_mode).is_block_unit() {
+        return;
+    }
     if let Some((_, expected_name)) = find_sibling_toml(path)
         && let Ok(text) = std::str::from_utf8(raw)
         && !text.contains(&expected_name)
@@ -353,6 +455,17 @@ pub fn audit_slate_with_pair_with_rules(
             format!("Sibling '{expected_name}' exists but is unreferenced inside .slate"),
         );
     }
+}
+
+/// Runs [`audit_slate_content_with_rules`] and checks companion `.toml` reference
+/// whenever a matching `.toml` twin sits beside the `.slate` on disk.
+pub fn audit_slate_with_pair_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_slate_with_pair_scoped(path, raw, rules, ScopeMode::Auto, report);
 }
 
 /// Runs companion `.toml` pair verification for `.slate` files using Rev 5 defaults.
@@ -495,6 +608,43 @@ mod tests {
         let mut r2 = CheckReport::default();
         audit_slate_content(Path::new("config.slate"), no_wx.as_bytes(), &mut r2);
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
+    }
+
+    #[test]
+    fn test_slate_sec3_shaped_composite_operators_and_bare_rejection() {
+        let shaped = concat!(
+            "# ==============================================================================\n",
+            "# BLOCK 1: METADATA | [wx_safe]\n",
+            "[ [package] ]\n",
+            "  [ name := \"sample\" :: version := \"0.2.0\" ]\n",
+            "# BLOCK 2: OPENING\n",
+            "[ [dependencies] ]\n",
+            "[ [features] ]\n",
+            "  { mode_dial } =: [ std ] |! [ bare_metal ]\n",
+            "# BLOCK 3: BODY\n",
+            "[ [[bin]] ]\n",
+            "  . bin => \"src/main.rs\" --> { std }\n",
+            "# BLOCK 4: AUDIT\n",
+            "[ [dev-dependencies] ]\n",
+            "[ [package.metadata.audit] ]\n",
+            "  max_external_deps := 0\n",
+            "# BLOCK 5: CLOSING\n",
+            "[ [package.metadata.closing] ]\n",
+            "  status := \"OK\"\n",
+        );
+        let mut r_ok = CheckReport::default();
+        audit_slate_content(Path::new("cargo.slate"), shaped.as_bytes(), &mut r_ok);
+        assert_eq!(r_ok.verdict(), T4Verdict::Proceed, "issues: {:?}", r_ok.issues);
+
+        let bare_hdr = shaped.replacen("[ [package] ]", "[package]", 1);
+        let mut r_hdr = CheckReport::default();
+        audit_slate_content(Path::new("cargo.slate"), bare_hdr.as_bytes(), &mut r_hdr);
+        assert_eq!(r_hdr.verdict(), T4Verdict::Rollback);
+
+        let bare_eq = shaped.replacen("name := \"sample\"", "name = \"sample\"", 1);
+        let mut r_eq = CheckReport::default();
+        audit_slate_content(Path::new("cargo.slate"), bare_eq.as_bytes(), &mut r_eq);
+        assert_eq!(r_eq.verdict(), T4Verdict::Rollback);
     }
 
     // -------------------------------------------------------------------------

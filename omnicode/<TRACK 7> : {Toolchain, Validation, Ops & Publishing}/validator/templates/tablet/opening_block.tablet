@@ -1,0 +1,63 @@
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <STONE> Shaped Tablet Intake         | [Z:+1] OPENING || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Clamp Pins | O.4 Sub-Bands | O.5 Tri-Aud | O.6 Gate    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & TABLET SUBCLASS MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------------+ || [MIN/REQ] O.0   ||
+|| | - [class]  tablet_opening.<abi|error_codes|profile|config|rules> : Engraved monolith intake paired 1:1 with .toml. | || [O.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Semantic Group (- - [ Group O.x.y.a ]).  | || [O.0] HIERARCHY ||
+|| | - [O.1]    [MIN/REQ] <CHAMBER> ROOM 2.1 Schema  : Byte-exact id/name/layer/version/rank/toml_pair identity lock.   | || [O.0] ITEM_1    ||
+|| | - [O.2]    [STD]     <AIRLOCK> W^X Firewall     : python_allowed=false, allow_global_egress=false, read-only lock. | || [O.0] ITEM_2    ||
+|| | - [O.3]    [MIN/REQ] <CLAMP>   ROOM 2.2 Pins    : Unified limb/req/leaves/spec_magic/spec_bytes & physical bounds. | || [O.0] ITEM_3    ||
+|| | - [O.4]    [OPT/EXT] <STELE>   ROOM 2.3 Bands   : Carved partition table grouping tiers, sub-bands, or DAG leaves. | || [O.0] ITEM_4    ||
+|| | - [O.5..6] [STD]     <SANCTUARY> Tri-Aud & Gate : Everyday + Intermediate + Senior/CPI-SI model & @intake_posture. | || [O.0] ITEM_5    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: [MIN/REQ] SCHEMA IDENTITY ([schema]) & O.2: [STD] <AIRLOCK> W^X POLICY | Z=0 VESTIBULE SURFACE ]----------+ || [MIN/REQ] O1..2 ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks schema id, name, layer, version, rank & sibling toml_pair plus passive W^X firewall switches.    | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding ensures stone identity & W^X stops power on before Block 3 tables load.    | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact match with sibling .toml [schema] via omni_data_identities_equal & auditors/tablet.rs.      | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+|| | id : omnicode.trackN.data.abi.template | name : template_stone_schema | toml_pair : template.toml                  | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : template_schema_live  | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Offline Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
+|| | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | zero_heap : true | O.2 Verified  | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: [MIN/REQ] <CLAMP> IMMUTABLE SILICON RULERS & DOMAIN AXIOM PINS | Z=0 SILICON RULER ]----------------------+ || [MIN/REQ] O.3   ||
+|| | ROOM 2.2: CANONICAL DOMAIN AXIOM STRIP & PHYSICAL GUARDRAILS                                                       | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins canonical limb/req/leaves/spec_magic/spec_bytes strip alongside Option A 144 B geometry rulers.   | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Uniform ROOM 2.2 axiom keys let every Floor 5 C/Rust dual reader hydrate PODs without per-file drift.  | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Key : Value | Key : Value strips parsed O(N) by omni_rdr_find_tablet_u64() with zero heap allocation.  | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Canonical Domain Axiom & Geometry Clamp Strip (ROOM 2.2) ]-------------------------------------------- | || [O.3.1] CLAMP   ||
+|| | - - [ Group O.3.1.a: Limb Mask, Magic & Vault Column Rulers ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+|| | rev : 5 | limb : 0x0001 | req : 0x0000 | leaves : 3 | spec_magic : TPL5 | spec_bytes : 128 | heap : 0              | || [O.3] AXIOM_PIN ||
+|| | vault_cols : 143 | rec_bytes : 144 | content_cols : 121 | pillar_col : 123 | clamp_band : [16, 256] | ideal : 64   | || [O.3] CLAMP_RL  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: [OPT/EXT] <STELE> CONTIGUOUS PARTITION / ELASTIC BAND TABLE | Z=0 PARTITION ]-----------------------------+ || [OPT/EXT] O.4   ||
+|| | ROOM 2.3: CONTIGUOUS ELASTICITY & SUB-BAND PARTITION STELE                                                         | || [O.4] HEADER    ||
+|| | DOC: WHAT - Groups survival floor, ideal workstation & max ceiling bands into one carved 5-column lookup stele.    | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Dynamic Structure Principle: scale tier ceilings here in Block 2 while Block 3 records stay stable.    | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Pipe-aligned <STELE> grid scanned cleanly by freestanding TabletVaultCursor inside ROOM 2.3.           | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Contiguous Elasticity Band Stele (ROOM 2.3) ]--------------------------------------------------------- | || [O.4.1] STELE   ||
+|| | - - [ Group O.4.1.a: Survival, Ideal & Max Band Partitions ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
+|| | BAND   | RANK | FLOOR_CAP | ALIGN_SLAB | ARCHITECTURAL ROLE                                                        | || [HDR] BANDS     ||
+|| +--------+------+-----------+------------+---------------------------------------------------------------------------+ || [DIV] TABLE     ||
+|| | min    |    0 |        16 | 32B / 288B | Survival floor for rescue shells, minimal QEMU & degraded hosts           | || [BAND 1] MIN    ||
+|| | ideal  |    1 |        64 | 64B / 576B | Balanced daily workstation & cloud-ideal target envelope                  | || [BAND 2] IDEAL  ||
+|| | max    |    2 |       256 | 128B/1152B | High-core workstation & multi-surface ceiling without code changes        | || [BAND 3] MAX    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Stone == TOML == C/Rust) | Z=-1 RECESSED SANCTUARY ] - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Sets the stone nameplate, safety locks, and measuring stops at the front of the tablet    : || [O.5] HUMAN     ||
+||   :   so you know exact identity, rules, and tier limits before reading any data table in Block 3.                   : || [O.5] HUMAN+    ||
+||   : For Intermediate Developers: Pairs ROOM 2.1 [schema] parity, ROOM 2.2 unified <CLAMP> axiom strips & ROOM 2.3    : || [O.5] INTERMED  ||
+||   :   <STELE> partitions so both human inspection and zero-heap scanners read identical physical landmarks.          : || [O.5] INTERMED+ ||
+||   : For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X inside ROOM 2.1..2.3 (`tablet_opening.abi`)   : || [O.5] ENGINE    ||
+||   :   with byte-exact `omni_data_identities_equal` parity against sibling `.toml` and `omni_rdr_find_tablet_u64`.    : || [O.5] ENGINE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] PROMISE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] PROMISE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=3 | groups=4                           : || [O.6] PROMISE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.3 identity, W^X airlock & <CLAMP> pins locked cleanly before Block 3 entry.   : || [O.6] READY     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+

@@ -19,11 +19,11 @@
 // || | @archetype     operational | zero_dep_go_package                                                                | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <conductor> [ go_runner_commands_ext ] | Option A 143+1 LF = 144 B                      | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-12                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | || [M.5] PROFILE   ||
-// || | @scale         O(P + F) over Track 0 CMake presets, 7 CMake House files & BIOS mirror files                     | || [M.5] SCALE     ||
+// || | @scale         O(P + F) over Track 0 CMake presets, 8 CMake House files & BIOS mirror files                     | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
@@ -52,7 +52,7 @@
 // ||   :   wonderful." [C46.44[-00++]]                                                                                 : || [WEB +1] TXT+   ||
 // ||   :   Coordinates: [C65.241[++++0]] (Psalms 119:138) | [C46.44[-00++]] (2 Chronicles 2:9) dual-witness anchor     : || [M.7] ANCHOR    ||
 // ||   : @principle     Faithful command extensions prepare CTest, Watchman, CMake, and BIOS cleanly from one bench.   : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:fad8356e55629c64eddb6d1f:f5f282e2f63343a63032dac55faf8a96a473cce16deacf5f      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:288b2d3eec2cc55038c701e9:e4bedb09193ec504dd3c970fd9344ad0ea23f098c1d47a10      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -73,7 +73,7 @@
 // || +---[ O.0: Opening Index & Extended Runner Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
 // || | - [class]  go_pkg : Sibling `package runner` file extending `omni` with 5 operational subcommand families.      | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Package & Imports  : Pure Go 1.26 stdlib + internal `presets` & `workspace` packages only.     | || [O.0] ITEM_1    ||
-// || | - [O.2]    [REQ] CMake & BIOS Pins  : Canonical preset lane names, 7-Floor CMake paths & local skip sentinels.  | || [O.0] ITEM_2    ||
+// || | - [O.2]    [REQ] CMake & BIOS Pins  : Canonical preset lane names, 8-Floor CMake paths & local skip sentinels.  | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5 & bit/trit ladder constants matching `runner.go`.         | || [O.0] ITEM_3    ||
 // || | - [O.4]    Elastic Corridor         : MIN=16 / IDEAL=64 / MAX=256 bounds for Block 4 triad verification.        | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate : Plain builder + systems architecture model & `@intake_posture` gate.      | || [O.0] ITEM_5    ||
@@ -99,7 +99,7 @@ import (                                                                        
 )                                                                                                                    // | || [O.1] IMP_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Canonical CMake Preset Lane Names & BIOS Mirror Constants | Z=0 SENTINELS ]----------------------------+ || [O.2] CONSTS    ||
-// || | DOC: WHAT - Locks the 3 Track 0 CMake preset identifiers and the 6 shared CMake module relative paths.          | || [O.2] DOC_WHAT  ||
+// || | DOC: WHAT - Locks the 3 Track 0 CMake preset identifiers and the 7 shared/track CMake module relative paths.    | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Eliminates scattered string literals across `cmdCMake` and `cmdBios` so audits stay deterministic.  | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Defines immutable `const` lane IDs and read-only path lists consumed directly by Block 3 handlers.  | || [O.2] DOC_HOW   ||
 const (                                                                                                              // | || [O.2] C_BEG     ||
@@ -110,12 +110,12 @@ const (                                                                         
 )                                                                                                                    // | || [O.2] C_END     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Option A Geometry & CMake House Count Pins | Z=0 PINS ]--------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Pins Rev 5, 7-Floor CMake House file count, 3 preset lanes & bit/trit symmetry bounds.              | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Pins Rev 5, 8-Floor CMake House file count, 3 preset lanes & bit/trit symmetry bounds.              | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Block 4 `VerifyCommandsExtCalipers()` exact compile-time anchors for drift detection.         | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Declares exported uint32 constants matching `runner.go` Rev 5 geometry invariants.                  | || [O.3] DOC_HOW   ||
 const (                                                                                                              // | || [O.3] P_BEG     ||
     ExtInterfaceRev    uint32 = 5                                                                                    // | || [O.3] REV5      ||
-    ExtCMakeHouseFiles uint32 = 7                                                                                    // | || [O.3] HOUSE_7   ||
+    ExtCMakeHouseFiles uint32 = 8                                                                                    // | || [O.3] HOUSE_8   ||
     ExtPresetLanes     uint32 = 3                                                                                    // | || [O.3] LANES_3   ||
     ExtWordMinBits     uint32 = 16                                                                                   // | || [O.3] BIT_MIN   ||
     ExtTritMinLanes    uint32 = 8                                                                                    // | || [O.3] TRT_MIN   ||
@@ -133,13 +133,13 @@ const (                                                                         
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Sets up the fixed preset names and safety bounds upfront before extended commands run. : || [O.5] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Locks 0-dep stdlib imports, 7-Floor CMake House file quota, and BIOS    : || [O.5] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Locks 0-dep stdlib imports, 8-Floor CMake House file quota, and BIOS    : || [O.5] ENGINE    ||
 // ||   :   mirror skip boundaries in Static Hemisphere X before any subprocess or filesystem walk executes in Block 3. : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
 // ||   : @intake_posture class=go_pkg | archetype=operational | zero_deps=true | cgo=false | wx_safe=true              : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                           : || [O.6] POSTURE+  ||
-// ||   : Equilibrium Confirmed: Preset names, 7-Floor CMake roster & stdlib imports locked cleanly ahead of Block 3.   : || [O.6] READY     ||
+// ||   : Equilibrium Confirmed: Preset names, 8-Floor CMake roster & stdlib imports locked cleanly ahead of Block 3.   : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
@@ -224,37 +224,39 @@ func (c *Context) cmdBareMetal() error {                                        
 }                                                                                                                    // | || [B.1.2] END_BM  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> CMake House Auditor, Isolated Preset Lanes & BIOS Mirror Sync | Z=0 CMAKE_BIOS ]------------+ || [B.2] CMK_BIOS  ||
-// || | DOC: WHAT - Audits the 7-Floor CMake House, runs isolated gcc/clang/release CMake+CTest, & audits/syncs BIOS.   | || [B.2] DOC_WHAT  ||
+// || | DOC: WHAT - Audits the 8-Floor CMake House, runs isolated gcc/clang/release CMake+CTest, & audits/syncs BIOS.   | || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps primary `target/cmake_track0` warm during Clang/Release sweeps & enforces 0-drift BIOS parity.| || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - Uses `presets.toml` isolated `build_dir` entries & pure stdlib file copy/verify for `![.agents]/`.  | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: CMake House Audit & Isolated Preset Runners (`cmdCMake`, `runCMakePresetAndTest`) ]---------------- | || [B.2.1] CMAKE   ||
-func (c *Context) cmakeHouseFiles(t0Dir string) ([]string, string, string) {                                         // | || [B.2.1] FN_CHF  ||
+func (c *Context) cmakeHouseFiles(t0Dir string) ([]string, string, string, string) {                                 // | || [B.2.1] FN_CHF  ||
     cmkFiles := []string{                                                                                            // | || [B.2.1] SL_CMK  ||
         filepath.Join(c.Root, "cmake", "toolchain.cmake"),                                                           // | || [B.2.1] F0_TC   ||
         filepath.Join(c.Root, "cmake", "probe_factory.cmake"),                                                       // | || [B.2.1] F1_PF   ||
-        filepath.Join(c.Root, "cmake", "track_0", "headers.cmake"),                                                  // | || [B.2.1] F2_HD   ||
-        filepath.Join(c.Root, "cmake", "track_0", "config_seam.cmake"),                                              // | || [B.2.1] F3_CS   ||
-        filepath.Join(c.Root, "cmake", "track_0", "asm_probes.cmake"),                                               // | || [B.2.1] F4_AP   ||
-        filepath.Join(c.Root, "cmake", "track_0", "probe_matrix.cmake"),                                             // | || [B.2.1] F5_PM   ||
-        filepath.Join(t0Dir, "CMakeLists.txt"),                                                                      // | || [B.2.1] F6_RT   ||
+        filepath.Join(c.Root, "cmake", "registry_reader.cmake"),                                                     // | || [B.2.1] F2_RR   ||
+        filepath.Join(c.Root, "cmake", "track_0", "headers.cmake"),                                                  // | || [B.2.1] F3_HD   ||
+        filepath.Join(c.Root, "cmake", "track_0", "config_seam.cmake"),                                              // | || [B.2.1] F4_CS   ||
+        filepath.Join(c.Root, "cmake", "track_0", "asm_probes.cmake"),                                               // | || [B.2.1] F5_AP   ||
+        filepath.Join(c.Root, "cmake", "track_0", "probe_matrix.cmake"),                                             // | || [B.2.1] F6_PM   ||
+        filepath.Join(t0Dir, "CMakeLists.txt"),                                                                      // | || [B.2.1] F7_RT   ||
     }                                                                                                                // | || [B.2.1] SL_END  ||
     regFile := filepath.Join(c.Root, "cmake", "registry.toml")                                                       // | || [B.2.1] REG_F   ||
+    regFrame := filepath.Join(c.Root, "cmake", "registry.frame")                                                     // | || [B.2.1] FRM_F   ||
     slateFile := filepath.Join(t0Dir, "cmake.slate")                                                                 // | || [B.2.1] SLT_F   ||
-    return cmkFiles, regFile, slateFile                                                                              // | || [B.2.1] RET_CHF ||
+    return cmkFiles, regFile, regFrame, slateFile                                                                    // | || [B.2.1] RET_CHF ||
 }                                                                                                                    // | || [B.2.1] END_CHF ||
 func (c *Context) auditCMakeHouse() error {                                                                          // | || [B.2.1] FN_AUD  ||
     _, td, err := c.track0Pair()                                                                                     // | || [B.2.1] GET_TD  ||
     if err != nil {                                                                                                  // | || [B.2.1] CHK_TD  ||
         return err                                                                                                   // | || [B.2.1] RET_TD  ||
     }                                                                                                                // | || [B.2.1] END_TD  ||
-    cmkFiles, regFile, slateFile := c.cmakeHouseFiles(td.AbsPath)                                                    // | || [B.2.1] GET_FLS ||
-    allNine := append(append([]string{}, cmkFiles...), regFile, slateFile)                                           // | || [B.2.1] ALL_9   ||
+    cmkFiles, regFile, regFrame, slateFile := c.cmakeHouseFiles(td.AbsPath)                                          // | || [B.2.1] GET_FLS ||
+    allEleven := append(append([]string{}, cmkFiles...), regFile, regFrame, slateFile)                               // | || [B.2.1] ALL_11  ||
     oc := c.omnicheckPath()                                                                                          // | || [B.2.1] OC_BIN  ||
-    fmtArgs := append([]string{"fmt", "--check"}, allNine...)                                                        // | || [B.2.1] FMT_A   ||
+    fmtArgs := append([]string{"fmt", "--check"}, allEleven...)                                                      // | || [B.2.1] FMT_A   ||
     if err := c.runCmd(c.Root, nil, oc, fmtArgs...); err != nil {                                                    // | || [B.2.1] RUN_FMT ||
         return err                                                                                                   // | || [B.2.1] ERR_FMT ||
     }                                                                                                                // | || [B.2.1] END_FMT ||
-    sealArgs := append([]string{"seal", "--verify"}, allNine...)                                                     // | || [B.2.1] SL_A    ||
+    sealArgs := append([]string{"seal", "--verify"}, allEleven...)                                                   // | || [B.2.1] SL_A    ||
     if err := c.runCmd(c.Root, nil, oc, sealArgs...); err != nil {                                                   // | || [B.2.1] RUN_SL  ||
         return err                                                                                                   // | || [B.2.1] ERR_SL  ||
     }                                                                                                                // | || [B.2.1] END_SL  ||
@@ -262,6 +264,9 @@ func (c *Context) auditCMakeHouse() error {                                     
     if err := c.runCmd(c.Root, nil, oc, cmkArgs...); err != nil {                                                    // | || [B.2.1] RUN_CMK ||
         return err                                                                                                   // | || [B.2.1] ERR_CMK ||
     }                                                                                                                // | || [B.2.1] END_CMK ||
+    if err := c.runCmd(c.Root, nil, oc, "frame", regFrame); err != nil {                                             // | || [B.2.1] RUN_FRM ||
+        return err                                                                                                   // | || [B.2.1] ERR_FRM ||
+    }                                                                                                                // | || [B.2.1] END_FRM ||
     return c.runCmd(c.Root, nil, oc, "slate", slateFile)                                                             // | || [B.2.1] RUN_SLT ||
 }                                                                                                                    // | || [B.2.1] END_AUD ||
 func (c *Context) runCMakePresetAndTest(presetName string) error {                                                   // | || [B.2.1] FN_PRST ||
@@ -458,7 +463,7 @@ func (c *Context) cmdBios() error {                                             
 // ||   : For Everyday Builders: Turns CTest labels, Watchman, bare-metal Rust, multi-compiler CMake, and BIOS mirror   : || [B.3] HUMAN     ||
 // ||   :   syncing into short, repeatable `omni` commands backed by zero third-party scripts or dependencies.          : || [B.3] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Preserves `target/cmake_track0` warmth across Clang/Release presets,    : || [B.3] ENGINE    ||
-// ||   :   audits all 7 CMake House files via `omnicheck`, and enforces byte-for-byte BIOS parity in pure Go stdlib.   : || [B.3] ENGINE+   ||
+// ||   :   audits all 8 CMake House files + twins via `omnicheck`, and enforces byte-for-byte BIOS parity in stdlib.   : || [B.3] ENGINE+   ||
 // ||   : @body_contract class=go_pkg | archetype=operational | cgo=false | zero_deps=true | commands=5 | no_leak=true  : || [B.3] CONTRACT  ||
 // ||   : Extended command handlers sealed inside 143+1 cols; yielding cleanly to Block 4 Cell-Level DAR Bench.         : || [B.3] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
@@ -468,7 +473,7 @@ func (c *Context) cmdBios() error {                                             
 // || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Extended Runner Cell Bench (class=go_pkg | A.0->A.1..A.6) | Z=0 BENCH ]---------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Always Pass  : `VerifyCommandsExtCalipers()` locks Rev 5, 7-Floor CMake count & corridor.    | || [A.0] ITEM_1    ||
+// || | - [A.1] [VERIFY]   Always Pass  : `VerifyCommandsExtCalipers()` locks Rev 5, 8-Floor CMake count & corridor.    | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Never Fail   : `ProbeBiosSkipFilter()` proves machine-local host cards never leak on sync.   | || [A.0] ITEM_2    ||
 // || | - [A.3] [ASSERT]   Assertions   : `PreflightCommandsExt()` locks calipers, skip guards & 3 preset identifiers.  | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Triad & DAR  : `CommandsExtTriadGate()` + `DAR_MAP 1..4` recovery coordinates.               | || [A.0] ITEM_4    ||
@@ -476,14 +481,14 @@ func (c *Context) cmdBios() error {                                             
 // || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_audit`, `no_leak=true`).              | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (O.3..O.4 Caliper Verification) | Z=0 ALWAYS_PASS ]-------------------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Checks Rev 5, 7 CMake House files, 3 preset lanes, bit/trit ladder & MIN..MAX bounds.               | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Checks Rev 5, 8 CMake House files, 3 preset lanes, bit/trit ladder & MIN..MAX bounds.               | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Ensures static pins cannot drift out of sync with Track 0 CMake House or `runner.go`.               | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Evaluates pure arithmetic invariants inside `VerifyCommandsExtCalipers()` with zero I/O.            | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Immutable Geometry & Corridor Caliper Check (`VerifyCommandsExtCalipers`) ]------------------------ | || [A.1.1] CALIPER ||
 // VerifyCommandsExtCalipers checks immutable Rev 5, CMake House count, and corridor bounds.                         // | || [A.1.1] DOC_CAL ||
 func VerifyCommandsExtCalipers() bool {                                                                              // | || [A.1.1] FN_CAL  ||
     return ExtInterfaceRev == 5 &&                                                                                   // | || [A.1.1] REV_PIN ||
-        ExtCMakeHouseFiles == 7 &&                                                                                   // | || [A.1.1] HSE_PIN ||
+        ExtCMakeHouseFiles == 8 &&                                                                                   // | || [A.1.1] HSE_PIN ||
         ExtPresetLanes == 3 &&                                                                                       // | || [A.1.1] LNE_PIN ||
         (ExtWordMinBits/2) == ExtTritMinLanes &&                                                                     // | || [A.1.1] LAD_PIN ||
         ExtFallbackMinCap > 0 &&                                                                                     // | || [A.1.1] MIN_NZ  ||
@@ -550,7 +555,7 @@ func CommandsExtTriadGate(capVal uint32) StatusCode {                           
     return StatusProceed                                                                                           // ==| || [A.4.1] RET_PR  ||
 }                                                                                                                    // | || [A.4.1] END_TG  ||
 // || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------ | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 -> target=ext_calipers | fix=restore O.3..O.4 Rev 5, 7-Floor CMake & corridor pins           | || [A.4.2] DAR_1   ||
+// || | DAR_MAP 1: sec=A.1 -> target=ext_calipers | fix=restore O.3..O.4 Rev 5, 8-Floor CMake & corridor pins           | || [A.4.2] DAR_1   ||
 // || | DAR_MAP 2: sec=A.2 -> target=bios_skip | fix=repair B.2.2 local host-card & cache exclusion rules               | || [A.4.2] DAR_2   ||
 // || | DAR_MAP 3: sec=A.3 -> target=preset_lanes | fix=restore O.2 distinct gcc/clang/release Track 0 preset names     | || [A.4.2] DAR_3   ||
 // || | DAR_MAP 4: sec=A.4 -> target=triad_bounds | fix=pass capacity inside [ExtFallbackMinCap ..= ExtMaxCap]          | || [A.4.2] DAR_4   ||

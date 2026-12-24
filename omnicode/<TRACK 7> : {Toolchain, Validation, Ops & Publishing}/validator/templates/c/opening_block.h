@@ -1,27 +1,31 @@
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <AXIOMS, CONFIG & FALLBACK>     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-// || Level 2 Chambers: [O.0] Index | O.1 Guard | O.2 Firewall | O.3 Axioms | O.4 Fallback & POD | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | C99..C23 Axioms, Config & Fallback | [Z:+1] OPEN   || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Guard | O.2 Firewall | O.3 Axioms | O.4 Fallback & POD | O.5 Tri-Aud | O.6 Gate || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ O.0: Opening Index & Multi-Form C/C++ Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------+ || [REQ] O.0 INDEX ||
-// || | - [class]  c_<header/sub_orchestrator/unit/probe> : Form-aware C99..C23 + C++17..C++23 axiom/fallback manifold. | || [O.0] HOST_CLS  ||
-// || | - [O.1]    [REQ] File Doc & Guard      : Hoverable @file docstring + once-guard (.c uses self-header #include). | || [O.0] ITEM_1    ||
-// || | - [O.2]    Polyglot Tier-1 Firewall    : Freestanding stddef/stdint/stdbool, __ASSEMBLER__ & extern "C" baton.  | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Unoverrideable Axioms : Immutable Rev/width/corridor walls (O.3.1) + host & enum pins (O.3.2). | || [O.0] ITEM_3    ||
-// || | - [O.4]    Config, Fallback & Ontology : __has_include seam (O.4.1), fallback clamp (O.4.2) & POD types (O.4.3).| || [O.0] ITEM_4    ||
-// || | - [O.5..6] Dual Model & Intake Gate    : Axiom/fallback mental model + verified @intake_posture handshake.      | || [O.0] ITEM_5    ||
+// || +---[ O.0: Opening Index & Class A C Leaf Header Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----+ || [REQ] O.0 INDEX ||
+// || | - [class]  c_opening.header : Polyglot C99..C23 + C++11..C++23 leaf header axiom, config & fallback manifold.   | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] File Doc & Guard      : Hoverable @file docstring + once-guard matched at EOF in Block 5.  | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Polyglot Firewall     : Freestanding stddef/stdint/stdbool, __ASSEMBLER__ & extern "C".    | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Unoverrideable Axioms : Rev/width/corridor + Rank-0 error pins (O.3.1) & host/enums (O.3.2)| || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Config, Fallback, POD : __has_include seam (O.4.1), clamps (O.4.2), rails & 20B Card (4.3).| || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Aud Model & Gate  : Tri-audience mental model + verified @intake_posture handshake.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Header Once-Guard | Z=0 THRESHOLD ]-----------------------------------------+ || [REQ] O.1 GUARD ||
 // || | DOC: WHAT - Binds a real @file docstring and canonical include once-guard matched at EOF in Block 5.            | || [O.1] DOC_WHAT  ||
 // || | DOC: WHY  - Zero-orphan Block 2 folding prevents macro loops while giving clangd/Doxygen a clean file doc root. | || [O.1] DOC_WHY   ||
-// || | DOC: HOW  - .h leaves lock #ifndef/#define; .c units include their self-header first; sub-orch splits guards.   | || [O.1] DOC_HOW   ||
-/** @file @brief Track N C99..C23 and C++17..C++23 axiom, config, and fallback intake manifold. */                   // | || [O.1] FILE_DOC  ||
+// || | DOC: HOW  - Leaf headers lock #ifndef/#define here; split-guard sub-orchestrators use opening_block_sub_orch.h. | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Hoverable File Brief & Canonical Once-Guard ([MIN/REQ]) ]------------------------------------------ | || [O.1.1] GUARD   ||
+// || | - - [ Group O.1.1.a: File Docstring & Include Guard Latch ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+/** @file @brief Track N C99..C23 and C++11..C++23 axiom, config, and fallback intake manifold. */                   // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACKN_MODULE_TEMPLATE_H                                                                            // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACKN_MODULE_TEMPLATE_H                                                                          // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Zero-Libc Freestanding Firewall & Polyglot Extern-C Baton | Z=0 FIREWALL ]-----------------------------+ || [O.2] FIREWALL  ||
 // || | DOC: WHAT - Admits Floor 0 prelude plus minimal freestanding C types while blocking hosted libc/heap bloat.     | || [O.2] DOC_WHAT  ||
-// || | DOC: WHY  - Keeps C99..C23, C++17..C++23, and ASM compilation clean; guards bool on pre-C23 without hosted I/O. | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Guards __ASSEMBLER__ away from C types and opens extern "C" (pure .c units omit file-wide extern C).| || [O.2] DOC_HOW   ||
+// || | DOC: WHY  - Keeps C99..C23, C++11..C++23, and ASM compilation clean; guards bool on pre-C23 without hosted I/O. | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Guards __ASSEMBLER__ away from C types and opens extern "C" closed deterministically in Block 5.    | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Freestanding Prelude, C Types & Polyglot Extern-C Linkage ([MIN/REQ]) ]---------------------------- | || [O.2.1] FIREWL  ||
+// || | - - [ Group O.2.1.a: Zero-Libc Includes & Extern-C Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #include <stddef.h>                                                                                                  // | || [!] ZERO_LIBC   ||
@@ -29,17 +33,17 @@
 #if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || (__STDC_VERSION__ < 202311L))                            // | || [O.2] C23_BOOL  ||
 #include <stdbool.h>                                                                                                 // | || [O.2] STDBOOL   ||
 #endif                                                                                                               // | || [O.2] END_BOOL  ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [O.2] EXTERN_C  ||
 #ifdef __cplusplus                                                                                                   // | || [C++] CPP_IF    ||
 extern "C" {                                                                                                       // ==| || [C++] LINKAGE   ||
 #endif                                                                                                               // | || [C++] CPP_END   ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.2] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Physical & ABI Axioms + Static Host Probes | Z=0 AXIOMS ]-------------------------------+ || [REQ] O.3 AXIOMS||
-// || | DOC: WHAT - Locks immutable Rev 5 ABI pins, bit/trit ladder, absolute corridor walls, and static host probes.   | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks immutable Rev 5 ABI pins, bit/trit ladder, Rank-0 error codes, walls & static host probes.    | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Hard constants live ONLY in Block 2 so Body code stays statically dynamic and dynamically static.   | || [O.3] DOC_WHY   ||
-// || | DOC: HOW  - O.3.1 pins ASM-safe axioms (never overridden); O.3.2 mirrors host probes + hoverable enum constants.| || [O.3] DOC_HOW   ||
-// || | ---[ O.3.1: ASM-Safe Immutable ABI, Bit-Trit Ladder & Absolute Corridor Walls ]-------------------------------- | || [O.3.1] AXIOMS  ||
+// || | DOC: HOW  - O.3.1 pins ASM-safe axioms + Rank-0 error band; O.3.2 mirrors host probes + hoverable enum pins.    | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: ASM-Safe Immutable ABI, Bit-Trit Ladder, Walls & Rank-0 Error Band ([MIN/REQ]) ]------------------- | || [O.3.1] AXIOMS  ||
+// || | - - [ Group O.3.1.a: Immutable ABI Revision, Width Ladder & Corridor Walls ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /** @brief Immutable module interface ABI revision pin (Rev 5). */                                                   // | || [O.3.1] DOC_REV ||
 #define OMNI_TEMPLATE_INTERFACE_REV OMNI_U_CONST(5)                                                                // ==| || [PIN] REV=5     ||
 /** @brief Immutable survival word minimum bits (16-bit rung). */                                                    // | || [O.3.1] DOC_WMN ||
@@ -54,14 +58,30 @@ extern "C" {                                                                    
 #define OMNI_TEMPLATE_ABS_MIN_CAP OMNI_U_CONST(8)                                                                    // | || [PIN] ABS_MIN=8 ||
 /** @brief Unoverrideable zero-heap stack ceiling wall bounding O.4 MAX_CAP overrides (1024). */                     // | || [O.3.1] DOC_AMX ||
 #define OMNI_TEMPLATE_ABS_MAX_CAP OMNI_U_CONST(1024)                                                                 // | || [PIN] ABS_MAX   ||
-// || | ---[ O.3.2: Static Host Width/Trit Probes & Hoverable Axiom Enum Mirrors ]------------------------------------- | || [O.3.2] HOST    ||
+// || | - - [ Group O.3.1.b: Rank-0 Module Error Code Band (16-Bit Atomic Pins) ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
+/** @brief Rank-0 clear error code (0x0000: zero error condition). */                                                // | || [O.3.1] DOC_E0  ||
+#define OMNI_TEMPLATE_ERR_OK OMNI_U_CONST(0x0000)                                                                    // | || [ERR] OK=0x0000 ||
+/** @brief Rank-0 error code: null pointer or missing caller sink (0x0F01). */                                       // | || [O.3.1] DOC_E1  ||
+#define OMNI_TEMPLATE_ERR_NULL_PTR OMNI_U_CONST(0x0F01)                                                              // | || [ERR] NULL_PTR  ||
+/** @brief Rank-0 error code: caller ABI revision pin mismatch (0x0F02). */                                          // | || [O.3.1] DOC_E2  ||
+#define OMNI_TEMPLATE_ERR_REV_MISMATCH OMNI_U_CONST(0x0F02)                                                          // | || [ERR] REV_BAD   ||
+/** @brief Rank-0 error code: requested capacity breached MIN..MAX corridor (0x0F03). */                             // | || [O.3.1] DOC_E3  ||
+#define OMNI_TEMPLATE_ERR_CORRIDOR OMNI_U_CONST(0x0F03)                                                              // | || [ERR] CORRIDOR  ||
+/** @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (0x0F04). */                               // | || [O.3.1] DOC_E4  ||
+#define OMNI_TEMPLATE_ERR_TRIPWIRE OMNI_U_CONST(0x0F04)                                                              // | || [ERR] TRIPWIRE  ||
+// || | ---[ O.3.2: Static Host Width/Trit Probes & Hoverable Axiom Enum Mirrors ([STD]) ]----------------------------- | || [O.3.2] HOST    ||
+// || | - - [ Group O.3.2.a: Host Width Probes, OMNI_ENUM_U32 Guard & Axiom Enum ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.2.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
+#ifndef OMNI_ENUM_U32                                                                                                // | || [O.3.2] IF_EU32 ||
+/** @brief Portable C99..C23 / C++11..23 enum underlying-type specifier fallback. */                                 // | || [O.3.2] DOC_EU  ||
+#define OMNI_ENUM_U32                                                                                                // | || [O.3.2] DEF_EU  ||
+#endif /* OMNI_ENUM_U32 */                                                                                           // | || [O.3.2] END_EU  ||
 /** @brief Static host binary word width resolved cleanly from Floor 0 prelude. */                                   // | || [O.3.2] DOC_HBT ||
 #define OMNI_TEMPLATE_HOST_BITS OMNI_HOST_WORD_BITS                                                                  // | || [HOST] BITS     ||
 /** @brief Static host dual-rail trit lane count (host word bits / 2). */                                            // | || [O.3.2] DOC_HTR ||
 #define OMNI_TEMPLATE_HOST_TRITS OMNI_HOST_TRIT_LANES                                                                // | || [HOST] TRITS    ||
 /** @brief Typed compile-time mirror of O.3.1 axioms for first-class IDE/clangd hover tooltips. */                   // | || [O.3.2] DOC_AXE ||
-enum omnicode_template_axiom_pins {                                                                                  // | || [O.3.2] AX_ENUM ||
+enum omnicode_template_axiom_pins OMNI_ENUM_U32 {                                                                    // | || [O.3.2] AX_ENUM ||
   OMNI_TMPL_AXIOM_REV = 5,       /**< Immutable Rev 5 ABI pin (OMNI_TEMPLATE_INTERFACE_REV). */                      // | || [O.3.2] AX_REV  ||
   OMNI_TMPL_AXIOM_ABS_MIN = 8,   /**< Absolute physical floor (OMNI_TEMPLATE_ABS_MIN_CAP). */                        // | || [O.3.2] AX_MIN  ||
   OMNI_TMPL_AXIOM_ABS_MAX = 1024 /**< Absolute stack ceiling (OMNI_TEMPLATE_ABS_MAX_CAP). */                         // | || [O.3.2] AX_MAX  ||
@@ -69,10 +89,11 @@ enum omnicode_template_axiom_pins {                                             
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config-Driven Seam, Quarantined Fallback Rungs & Data-Driven Ontology | Z=0 FALLBACK ]-----------------+ || [O.4] FALLBACK  ||
-// || | DOC: WHAT - Loads build/generated config first, falls back to quarantined MIN/IDEAL/MAX, and defines POD types. | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Loads build/generated config first, falls back to clamped rungs, and defines rails, cfg & 20B Card. | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Hardcoded rungs act strictly as survival fallbacks clamped by O.3 so data/config drives Body logic. | || [O.4] DOC_WHY   ||
-// || | DOC: HOW  - O.4.1 probes __has_include/-D; O.4.2 sets #ifndef fallbacks + clamp; O.4.3 defines provenance/POD.  | || [O.4] DOC_HOW   ||
-// || | ---[ O.4.1: External Config Intake Seam (__has_include & Build Override Latch) ]------------------------------- | || [O.4.1] CFGSEAM ||
+// || | DOC: HOW  - O.4.1 probes __has_include/-D; O.4.2 sets #ifndef fallbacks + clamp; O.4.3 defines rails & PODs.    | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: External Config Intake Seam (__has_include & Build Override Latch) ([STD]) ]----------------------- | || [O.4.1] CFGSEAM ||
+// || | - - [ Group O.4.1.a: Generated Header Probe & Build Injection Latch ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_template_config.gen.h")                                                                      // | || [O.4.1] PROBE_H ||
 #include "omni_template_config.gen.h"                                                                                // | || [O.4.1] LOAD_H  ||
@@ -94,7 +115,8 @@ enum omnicode_template_axiom_pins {                                             
 /** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 survival fallback rungs apply. */                      // | || [O.4.1] DOC_IN0 ||
 #define OMNI_TEMPLATE_CFG_INJECTED 0                                                                                 // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
-// || | ---[ O.4.2: Quarantined Hardcoded Fallback Rungs (MIN / IDEAL / MAX) & O.3 Axiom Clamp ]----------------------- | || [O.4.2] RUNGS   ||
+// || | ---[ O.4.2: Quarantined Hardcoded Fallback Rungs (MIN / IDEAL / MAX) & O.3 Axiom Clamp ([MIN/REQ]) ]----------- | || [O.4.2] RUNGS   ||
+// || | - - [ Group O.4.2.a: Elastic Fallback Defaults & Preprocessor Corridor Clamps ] - - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 #ifndef OMNI_TEMPLATE_FALLBACK_MIN_CAP                                                                               // | || [O.4.2] IF_MIN  ||
 /** @brief Quarantined survival floor capacity fallback (default 16; bounded by O.3 ABS_MIN_CAP). */                 // | || [O.4.2] DOC_MIN ||
 #define OMNI_TEMPLATE_FALLBACK_MIN_CAP OMNI_U_CONST(16)                                                              // | || [PIN] MIN_CAP   ||
@@ -133,40 +155,67 @@ enum omnicode_template_axiom_pins {                                             
 #if (OMNI_TEMPLATE_MAX_CAP > OMNI_TEMPLATE_ABS_MAX_CAP)                                                              // | || [O.4.2] CLM_AMX ||
 #error "O.4 MAX_CAP breached O.3 ABS_MAX_CAP zero-heap ceiling"                                                      // | || [O.4.2] ERR_AMX ||
 #endif                                                                                                               // | || [O.4.2] END_CMX ||
-// || | ---[ O.4.3: Data-Driven Provenance, Quad-State T4 Enum & 8B POD Config Ontology ]------------------------------ | || [O.4.3] ONTOLOGY||
+// || | ---[ O.4.3: 4-State Provenance, Double-Rail Enums, 8B Config & 20B Flight Card ([STD]) ]----------------------- | || [O.4.3] ONTOLOGY||
+// || | - - [ Group O.4.3.a: Uniform 2-Bit Provenance, Micro -SI & Macro CPI- Rail Enums ] - - - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
-/** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief Uniform 2-bit provenance tag (0=FALLBACK, 1=CONFIG, 2=DATA, 3=CONFIG_DATA). */                            // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_template_source {                                                                              // | || [O.4.3] SRC_ENM ||
-  OMNI_TMPL_SRC_FALLBACK = 0, /**< Block 2 O.4.2 survival fallback rung (0:AWAIT baseline). */                       // | || [O.4.3] SRC_FLB ||
-  OMNI_TMPL_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D flag. */                      // | || [O.4.3] SRC_CFG ||
-  OMNI_TMPL_SRC_DATA = 2      /**< Live external .tablet/.toml data verified at runtime (+1). */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_TMPL_SRC_FALLBACK = 0,    /**< Pure Block 2 O.4.2 survival fallback rung (0:AWAIT). */                        // | || [O.4.3] SRC_FLB ||
+  OMNI_TMPL_SRC_CONFIG = 1,      /**< Compile-time config injected via O.4.1 header or -D flag. */                   // | || [O.4.3] SRC_CFG ||
+  OMNI_TMPL_SRC_DATA = 2,        /**< Live external .tablet/.toml data verified at runtime (+1). */                  // | || [O.4.3] SRC_DAT ||
+  OMNI_TMPL_SRC_CONFIG_DATA = 3  /**< Compile-time config & live runtime data active (+1). */                        // | || [O.4.3] SRC_CD  ||
 } omnicode_template_source_t;                                                                                        // | || [O.4.3] SRC_END ||
-/** @brief Quad-state T4 outcome status across validation and triad gates (+1/0/-1/-2). */                           // | || [O.4.3] DOC_ST  ||
+/** @brief Micro -SI quad-state T4 outcome across validation and triad gates (+1/0/-1/-2). */                        // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_template_status {                                                                              // | || [O.4.3] ST_ENUM ||
   OMNI_TMPL_PROCEED = 1,   /**< Nominal +1:PROCEED: explicit state and bounds verified cleanly. */                   // | || [+1] PROCEED    ||
   OMNI_TMPL_AWAIT = 0,     /**< Balanced 0:AWAIT: survival fallback or degraded MIN mode active. */                  // | || [0] AWAIT       ||
   OMNI_TMPL_ROLLBACK = -1, /**< Reject -1:ROLLBACK: stale revision or corridor breach detected. */                   // | || [-1] ROLLBACK   ||
   OMNI_TMPL_HALT = -2      /**< Fail-closed NULL:HALT (-2): hard tripwire safety gate fired. */                      // | || [NULL] HALT     ||
 } omnicode_template_status_t;                                                                                        // | || [O.4.3] ST_END  ||
+/** @brief Macro CPI- governance rail paired 1:1 with Micro -SI status inside Flight Cards. */                       // | || [O.4.3] DOC_CPI ||
+typedef enum omnicode_template_cpi_rail {                                                                            // | || [O.4.3] CPI_ENM ||
+  OMNI_TMPL_CPI_CLEAR = 1, /**< +1:CLEAR: macro governance aligns with verified micro state. */                      // | || [+1] CLEAR      ||
+  OMNI_TMPL_CPI_AWAIT = 0, /**< 0:AWAIT: resting at survival fallback or paused review gate. */                      // | || [0] AWAIT       ||
+  OMNI_TMPL_CPI_THROW = -1,/**< -1:THROW: localized fault routed to DAR repair coordinates. */                       // | || [-1] THROW      ||
+  OMNI_TMPL_CPI_TRIP = -2  /**< NULL:TRIP: hard tripwire lock escalated to Operator review. */                       // | || [NULL] TRIP     ||
+} omnicode_template_cpi_rail_t;                                                                                      // | || [O.4.3] CPI_END ||
+// || | - - [ Group O.4.3.b: Zero-Padding 8B Config POD & 20B Stack Flight Card POD ] - - - - - - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
 /** @brief Stack-only 8B POD config matching Rust #[repr(C)] TemplateCfg (4B align, 0 padding). */                   // | || [O.4.3] DOC_CFG ||
 typedef struct omnicode_template_cfg {                                                                               // | || [O.4.3] CFG_STR ||
   uint32_t version_tag; /**< Interface rev matching OMNI_TEMPLATE_INTERFACE_REV (bytes 0..3). */                     // | || [POD] VERSION   ||
   uint32_t flags;       /**< Requested or normalized capacity in O.4 corridor (bytes 4..7). */                       // | || [POD] FLAGS     ||
 } omnicode_template_cfg_t;                                                                                         // ==| || [POD] END_CF    ||
+/** @brief Zero-padding 20B stack Flight Card pairing Macro CPI- & Micro -SI rails. */                               // | || [O.4.3] DOC_FC  ||
+typedef struct omnicode_template_flight_card {                                                                       // | || [O.4.3] FC_STR  ||
+  uint32_t rev_tag;    /**< Verified interface revision pin (bytes 0..3). */                                         // | || [POD] REV_TAG   ||
+  uint32_t active_cap; /**< Resolved active corridor capacity (bytes 4..7). */                                       // | || [POD] ACT_CAP   ||
+  uint16_t baton_mask; /**< Cumulative earned DAG baton bitmask (bytes 8..9). */                                     // | || [POD] BATON_MSK ||
+  uint16_t last_err;   /**< Rank-0 16-bit error code pin OMNI_TEMPLATE_ERR_* (bytes 10..11). */                      // | || [POD] LAST_ERR  ||
+  int8_t cpi_rail;     /**< Macro CPI- governance signal (+1/0/-1/-2; byte 12). */                                   // | || [POD] CPI_RAIL  ||
+  int8_t si_rail;      /**< Micro -SI structural verdict (+1/0/-1/-2; byte 13). */                                   // | || [POD] SI_RAIL   ||
+  int8_t final_t4;     /**< Combined safe-stop T4 exit verdict (+1/0/-1/-2; byte 14). */                             // | || [POD] FINAL_T4  ||
+  uint8_t provenance;  /**< Uniform 2-bit source tag (0..3; byte 15). */                                             // | || [POD] PROVEN    ||
+  uint8_t sec1_ok;     /**< Block 4 Section 1 Always-Pass witness flag (0/1; byte 16). */                            // | || [POD] SEC1_OK   ||
+  uint8_t sec2_ok;     /**< Block 4 Section 2 Never-Fail witness flag (0/1; byte 17). */                             // | || [POD] SEC2_OK   ||
+  uint8_t sec3_ok;     /**< Block 4 Section 3 Triad-Gate witness flag (0/1; byte 18). */                             // | || [POD] SEC3_OK   ||
+  uint8_t sec4_ok;     /**< Block 4 Section 4 Edge-Probe witness flag (0/1; byte 19). */                             // | || [POD] SEC4_OK   ||
+} omnicode_template_flight_card_t;                                                                                 // ==| || [POD] END_FC    ||
 /** @brief Survival fallback POD initializer built strictly from O.3 rev and O.4 buffer cap. */                      // | || [O.4.3] DOC_INI ||
 #define OMNI_TEMPLATE_DEFAULT_CFG { OMNI_TEMPLATE_INTERFACE_REV, OMNI_TEMPLATE_BUFFER_CAP }                          // | || [O.4.3] DFLT_CF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-// ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
+// ||   + - [ O.5: Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Keeps permanent rules in O.3 and safe backup numbers in O.4 so external config/data    : || [O.5] HUMAN     ||
 // ||   :   files steer the module normally while bare-metal startup still works cleanly if those files are absent.     : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X (Preamble -> Axioms -> Config/Fallback)   : || [O.5] ENGINE    ||
-// ||   :   with zero magic literals left for Block 3, pure closed /** */ hovers, and C99..C23 + C++17..C++23 parity.   : || [O.5] ENGINE+   ||
+// ||   : For Intermediate Developers: Separates Rank-0 error codes, 4-state provenance (FALLBACK..CONFIG_DATA), Macro  : || [O.5] INTERMED  ||
+// ||   :   CPI- / Micro -SI rails, 8B Config POD & 20B Flight Card inside 4-level Subsection->Group chambers cleanly.  : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Completes Static Hemisphere X (Preamble -> Axioms -> Config/Fallback)   : || [O.5] ENGINE    ||
+// ||   :   with zero magic literals left for Block 3, pure closed /** */ hovers, and C99..C23 + C++11..C++23 parity.   : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
-// ||   : @intake_posture class=c_header | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true           : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ polyglot=true | extern_c=true | asm_safe=true | width_ceiling=143 | record_bytes=144         : || [O.6] POSTURE+  ||
-// ||   : @intake_posture+ no_leak=true                                                                                 : || [O.6] POSTURE++ ||
-// ||   : Static Hemisphere X settled (class=c_<header/sub_orchestrator/unit/probe>); yielding across OPENING --> BODY. : || [O.6] READY     ||
+// ||   : @intake_posture class=c_opening.header | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true   : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ extern_c=true | asm_safe=true | width_ceiling=143 | record_bytes=144 | no_leak=true          : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=7 | groups=9                        : || [O.6] POSTURE++ ||
+// ||   : Static Hemisphere X settled (class=c_opening.header); yielding cleanly across OPENING --> BODY.               : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+

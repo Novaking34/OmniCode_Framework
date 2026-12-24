@@ -2,20 +2,21 @@
 // || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | C++17..23 Header 4x4 Bench| [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 // || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Triad | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ A.0: QA INDEX & C++ Header 4x4 Bench (class=cpp_header | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]-+ || [A.0] QA_INDEX  ||
-// || | - [class]  cpp_header : Native C++17..C++23 freestanding header airlock (-fno-exceptions -fno-rtti).            | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   Always Pass   : 5 static_assert + <type_traits> pins locking layout, corridor & T4 enum.  | || [A.0] ITEM_1    ||
-// || | - [A.2]    [VALIDATE] Never Fail    : constexpr bounds_probe & self_audit proven at compile time (+1 / -1).     | || [A.0] ITEM_2    ||
-// || | - [A.3]    [TRIAD]    Live Relations: static_assert tripwire & constexpr triad_gate checking resolve_config.    | || [A.0] ITEM_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up    : constexpr edge_probe (compile-time proven) & DAR_MAP fault pointers.      | || [A.0] ITEM_4    ||
-// || | - [A.5]    [PROOF]    Proof Sheet   : VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED before Block 5.  | || [A.0] ITEM_5    ||
-// || | - [A.6]    [WHY]      WHY/Contract  : Z=-1 dual WHY & honest @audit_contract (`AUDIT --> CLOSING`).             | || [A.0] ITEM_6    ||
+// || +---[ A.0: QA INDEX & C++ Header 4x4 Bench (class=cpp_audit.header | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-+ || [A.0] QA_INDEX  ||
+// || | - [class]  cpp_audit.header : Native C++17..C++23 freestanding header airlock (-fno-exceptions -fno-rtti).      | || [A.0] HOST_CLS  ||
+// || | - [A.1]    [VERIFY]   [MIN/REQ] Always Pass : 6 static_assert + <type_traits> pins locking 8B cfg, 20B Card, T4.| || [A.0] ITEM_1    ||
+// || | - [A.2]    [VALIDATE] [MIN/REQ] Never Fail  : constexpr bounds_probe & self_audit proven at compile time.       | || [A.0] ITEM_2    ||
+// || | - [A.3]    [TRIAD]    [STD]     Live Triad  : static_assert tripwire & constexpr triad_gate (4-state Source).   | || [A.0] ITEM_3    ||
+// || | - [A.4]    [EMERGE]   [STD]     1-Layer Up  : constexpr edge_probe, T4_COND & DAR_MAP w/ Rank-0 kErr* pins.     | || [A.0] ITEM_4    ||
+// || | - [A.5]    [PROOF]    [MIN/REQ] Proof Sheet : VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED -> B5.   | || [A.0] ITEM_5    ||
+// || | - [A.6]    [WHY]      [STD]     Tri-Aud/Gate: Z=-1 Tri-Audience WHY & honest @audit_contract (`AUDIT->CLOSING`).| || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Type-Trait & Corridor Calipers) | Z=0 ALWAYS_PASS ]-----------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Locks 5 native static_assert calipers over <type_traits> POD layout, corridor walls, host & T4 enum.| || [A.1] DOC_WHAT  ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Type-Trait, 20B Card & Corridor Pins) | Z=0 ALWAYS_PASS ]-----+ || [A.1] VERIFY    ||
+// || | DOC: WHAT - Locks 6 native static_assert calipers over <type_traits> 8B cfg, 20B FlightCard, walls & T4 enum.   | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - C++17 type traits prove standard-layout/trivially-copyable FFI safety at t=0 with zero runtime cost.| || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - A.1.1 evaluates all O.3..O.4 inline constexpr constants inside namespace omnicode::template_mod.    | || [A.1] DOC_HOW   ||
-// || | ---[ A.1.1: Five Compile-Time Type-Trait, Corridor Wall & Dual-Rail Symmetry Calipers ]------------------------ | || [A.1.1] PINS    ||
+// || | ---[ A.1.1: Six Compile-Time Type-Trait, 20B FlightCard & Dual-Rail Symmetry Calipers ([MIN/REQ]) ]------------ | || [A.1.1] PINS    ||
+// || | - - [ Group A.1.1.a: Standard-Layout POD, Envelope & T4 Enum Assertions ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 static_assert(                                                                                                       // | || [A.1.1] POD_OPN ||
     std::is_standard_layout_v<Config> && std::is_trivially_copyable_v<Config>,                                       // | || [A.1.1] POD_TRT ||
     "Config must remain standard-layout and trivially copyable for FFI safety"                                       // | || [A.1.1] POD_MSG ||
@@ -24,6 +25,11 @@ static_assert(                                                                  
     (sizeof(Config) == 8U) && (alignof(Config) == 4U),                                                               // | || [A.1.1] SZ_EQ   ||
     "Config ABI layout must remain exactly 8 bytes with 4-byte alignment"                                            // | || [A.1.1] SZ_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] SZ_PIN  ||
+static_assert(                                                                                                       // | || [A.1.1] FC_OPN  ||
+    std::is_standard_layout_v<FlightCard> && std::is_trivially_copyable_v<FlightCard>                                // | || [A.1.1] FC_TRT  ||
+        && (sizeof(FlightCard) == 20U) && (alignof(FlightCard) == 4U),                                               // | || [A.1.1] FC_SZ   ||
+    "FlightCard must remain zero-padding 20B standard-layout trivially-copyable POD"                                 // | || [A.1.1] FC_MSG  ||
+);                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 static_assert(                                                                                                       // | || [A.1.1] REV_OPN ||
     (kInterfaceRev == 5U) && ((kHostWordBits / 2U) == kHostTritLanes)                                                // | || [A.1.1] REV_TR  ||
         && ((kWordMinBits / 2U) == kTritMinLanes) && ((kTritMaxLanes * 2U) == kWordMaxBits),                         // | || [A.1.1] REV_LAD ||
@@ -40,12 +46,14 @@ static_assert(                                                                  
         && (static_cast<int>(Status::kRollback) == -1) && (static_cast<int>(Status::kHalt) == -2),                   // | || [A.1.1] T4_NEG  ||
     "T4 Status enum underlying values (+1/0/-1/-2) must stay pinned"                                                 // | || [A.1.1] T4_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] T4_PIN  ||
+// || | T4_COND: +1:PROCEED (6 static pins pass) | 0:AWAIT (fallback tier) | -1:ROLLBACK (ABI skew) | NULL:HALT (build) | || [A.1] T4_COND   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Constexpr Bounds & Adversarial Self-Audit) | Z=0 NEVER_FAIL ]-------+ || [A.2] VALIDATE  ||
 // || | DOC: WHAT - Defines constexpr bounds_probe & self_audit and proves nominal/fault inversion at compile time.     | || [A.2] DOC_WHAT  ||
 // || | DOC: WHY  - Evaluating self_audit() inside static_assert catches logic regressions before any object links.     | || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - A.2.1 tests default fallback, stale rev=0, MIN-1 & MAX+1 cleanly using nullptr & zero exceptions.   | || [A.2] DOC_HOW   ||
-// || | ---[ A.2.1: Constexpr Corridor Bounds Sensor & Compile-Time-Proven Self-Audit ]-------------------------------- | || [A.2.1] AUDIT   ||
+// || | ---[ A.2.1: Constexpr Corridor Bounds Sensor & Compile-Time-Proven Self-Audit ([MIN/REQ]) ]-------------------- | || [A.2.1] AUDIT   ||
+// || | - - [ Group A.2.1.a: Bounds Probe & Compile-Time Fault Inversion ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /** @brief Check cap sits in [kFallbackMinCap..kMaxCap]. @param[in] cap Count. @return T4 status. */                 // | || [A.2.1] DOC_BP  ||
 [[nodiscard]] constexpr Status bounds_probe(std::uint32_t cap) noexcept {                                            // | || [A.2.1] FN_BP   ||
   if ((cap < kFallbackMinCap) || (cap > kMaxCap)) {                                                                  // | || [A.2.1] COR_CHK ||
@@ -65,18 +73,20 @@ static_assert(                                                                  
   return (pass_ok && fail_rev && fail_cap) ? Status::kProceed : Status::kRollback;                                   // | || [A.2.1] VERDICT ||
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 static_assert(self_audit() == Status::kProceed, "Compile-time C++ self_audit must pass");                          // ==| || [A.2.1] SA_PIN  ||
+// || | T4_COND: +1:PROCEED (self_audit ok) | 0:AWAIT (degraded cap) | -1:ROLLBACK (fault leak) | NULL:HALT (corrupt)   | || [A.2] T4_COND   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Constexpr Signal Triad | AUDIT --> CLOSING ]----------+ || [A.3] TRIAD     ||
-// || | DOC: WHAT - Locks compile-time tripwire and runs constexpr triad_gate checking resolve_config provenance.       | || [A.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks compile-time tripwire and runs constexpr triad_gate checking 4-state Source provenance.       | || [A.3] DOC_WHAT  ||
 // || | DOC: WHY  - Native C++ constexpr triad returns typed Status (+1/0/-1/-2) with zero macros or exception tables.  | || [A.3] DOC_WHY   ||
 // || | DOC: HOW  - A.3.1 enforces Tripwire (kHalt) -> Throw (kRollback) -> Catch (kProceed/kAwait) & static_asserts.   | || [A.3] DOC_HOW   ||
-// || | ---[ A.3.1: Compile-Time Tripwire & Constexpr Provenance Signal Triad Interlock ]------------------------------ | || [A.3.1] GATE    ||
+// || | ---[ A.3.1: Compile-Time Tripwire & Constexpr 4-State Provenance Triad Interlock ([STD]) ]--------------------- | || [A.3.1] GATE    ||
+// || | - - [ Group A.3.1.a: Corridor Tripwire & Constexpr Catch/Throw/Tripwire Gate ] - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 static_assert(                                                                                                       // | || [A.3.1] WIRE_1  ||
     (kFallbackMinCap > 0U) && (kFallbackMinCap <= kMaxCap) && (kBufferCap <= kMaxCap),                               // | || [A.3.1] WIRE_2  ||
     "Tripwire: O.4 MIN <= IDEAL/BUFFER <= MAX envelope corridor must hold"                                           // | || [A.3.1] WIRE_3  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_4  ||
 /**
- * @brief Run live provenance assertion and constexpr Catch/Throw/Tripwire gate returning Status.
+ * @brief Run live 4-state provenance assertion and constexpr Catch/Throw/Tripwire gate.
  * @param[in] raw_cfg Optional borrowed config pointer (nullptr selects fallback rung).
  * @return Status::kProceed (+1), kAwait (0 fallback), kRollback (-1 fault), or kHalt (-2 wire).
  */                                                                                                                  // | || [A.3.1] DOC_TG  ||
@@ -93,7 +103,9 @@ static_assert(                                                                  
       || (bounds_probe(norm.flags) != Status::kProceed)) {                                                           // | || [A.3.1] THW_BND ||
     return Status::kRollback;                                                                                        // | || [A.3.1] RLB_RET ||
   }                                                                                                                  // | || [A.3.1] THW_EN  ||
-  const bool prov_ok = explicit_cfg ? (src == Source::kData) : (src != Source::kData);                               // | || [A.3.1] PRV_CHK ||
+  const bool prov_ok = explicit_cfg                                                                                  // | || [A.3.1] PRV_CH1 ||
+      ? ((src == Source::kData) || (src == Source::kConfigData))                                                     // | || [A.3.1] PRV_CH2 ||
+      : ((src == Source::kFallback) || (src == Source::kConfig));                                                    // | || [A.3.1] PRV_CH3 ||
   if (!prov_ok) {                                                                                                    // | || [A.3.1] THW_PRV ||
     return Status::kRollback;                                                                                        // | || [A.3.1] PRV_RET ||
   }                                                                                                                  // | || [A.3.1] PRV_EN  ||
@@ -101,14 +113,14 @@ static_assert(                                                                  
   return nominal_ok ? Status::kProceed : Status::kAwait;                                                           // ==| || [A.3.1] CAT_RET ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 static_assert(triad_gate(nullptr) == Status::kAwait, "Fallback triad_gate must yield kAwait");                     // ==| || [A.3.1] TG_PIN  ||
-// || | Catch (+1/0): returns kProceed (+1) or kAwait (0 fallback) | Throw (-1): returns kRollback on fault/drift.      | || [A.3.1] SIG_SUM ||
-// || | Tripwire (NULL/-2): compile-time static_assert + runtime kHalt (-2) lock unsafe state before AUDIT --> CLOSING. | || [A.3.1] SIG_WR  ||
+// || | T4_COND: +1:PROCEED (explicit data) | 0:AWAIT (fallback/cfg) | -1:ROLLBACK (throw) | NULL:HALT (tripwire -2)    | || [A.3] T4_COND   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Constexpr Edge Probe & DAR_MAP | Z=0 EMERGENCE ]------------+ || [A.4] EMERGE    ||
-// || | DOC: WHAT - Probes MIN-1..MAX+1 edges + triad convergence at compile time and publishes DAR_MAP fault pointers. | || [A.4] DOC_WHAT  ||
+// || | DOC: WHAT - Probes MIN-1..MAX+1 edges + triad convergence at compile time and publishes DAR_MAP w/ kErr* pins.  | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Compile-time edge_probe eliminates off-by-one corridor bugs before paired .cpp units link 1-up.     | || [A.4] DOC_WHY   ||
-// || | DOC: HOW  - A.4.1 proves edge_probe() via static_assert; A.4.2 maps A.1..A.4 faults to exact restore locations. | || [A.4] DOC_HOW   ||
-// || | ---[ A.4.1: Compile-Time-Proven Boundary Corridor & Triad Convergence Edge Probe ]----------------------------- | || [A.4.1] EDGE    ||
+// || | DOC: HOW  - A.4.1 proves edge_probe() via static_assert; A.4.2 maps A.1..A.4 faults to exact kErr* targets.     | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Compile-Time-Proven Boundary Corridor & Triad Convergence Edge Probe ([STD]) ]--------------------- | || [A.4.1] EDGE    ||
+// || | - - [ Group A.4.1.a: Boundary Sweep & Triad Convergence Witness ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 /** @brief Probe MIN-1, MIN, MAX, MAX+1 boundaries and triad convergence. @return T4 status. */                      // | || [A.4.1] DOC_EDG ||
 [[nodiscard]] constexpr Status edge_probe() noexcept {                                                               // | || [A.4.1] FN_EDG  ||
   const Config min_cfg{kInterfaceRev, kFallbackMinCap};                                                              // | || [A.4.1] MIN_CFG ||
@@ -125,27 +137,35 @@ static_assert(triad_gate(nullptr) == Status::kAwait, "Fallback triad_gate must y
       ? Status::kProceed : Status::kRollback;                                                                        // | || [A.4.1] EDG_VAL ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 static_assert(edge_probe() == Status::kProceed, "Compile-time C++ edge_probe must pass");                          // ==| || [A.4.1] EDG_PIN ||
-// || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Paired .cpp & Consumer Seam) ]------------------ | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=opening_block.hpp:O.3..O.4  | res=R20 | restore=sync ABI/corridor walls | halt=NULL | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=body_block.hpp:B.1..B.2     | res=R10 | restore=guard rev/corridor      | halt=NULL | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=body_block.hpp:resolve_cfg  | res=R15 | restore=align provenance triad  | halt=NULL | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=paired_cpp_tu:step_batch    | res=R5  | restore=reconcile .hpp <-> .cpp | halt=NULL | || [A.4.2] DAR_EMR ||
+// || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP | Rank-0 kErr* Pins) ([STD]) ]------------------------------- | || [A.4.2] DAR_MAP ||
+// || | - - [ Group A.4.2.a: O(1) Repair Targets & Rank-0 Error Codes ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+// || | DAR_MAP 1: sec=A.1 | err=kErrRevMismatch | target=opening_block.hpp:O.3..4 | res=R20 | restore=sync ABI walls   | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | err=kErrNullPtr     | target=body_block.hpp:B.1..2    | res=R10 | restore=guard rev/cor    | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | err=kErrCorridor    | target=body_block.hpp:resolve   | res=R15 | restore=align 2-bit src  | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | err=kErrTripwire    | target=paired_cpp_tu:step_batch | res=R5  | restore=reconcile edges  | || [A.4.2] DAR_EMR ||
+// || | T4_COND: +1:PROCEED (edges clear) | 0:AWAIT (fallback) | -1:ROLLBACK (DAR route) | NULL:HALT (tripwire lock)    | || [A.4] T4_COND   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis (Valid vs Sound -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]----------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Distills A.1..A.4 compile-time proofs into VALIDITY, SOUNDNESS, ESCALATIONS & T4_VERDICT posture.   | || [A.5] DOC_WHAT  ||
 // || | DOC: WHY  - Separates Valid-but-Unsound 0:AWAIT fallback holds cleanly from Sound +1:PROCEED execution.         | || [A.5] DOC_WHY   ||
 // || | DOC: HOW  - Gates Block 5 closing execution behind compile-time-verified static_assert, self_audit & triad_gate.| || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([MIN/REQ]) ]---------------------------------------------------- | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: Section Verdicts & T4 Release Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.5.1.a   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
 // || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-// ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Runs layout, good/bad input, and boundary self-checks directly inside the C++ compiler : || [A.6] HUMAN     ||
 // ||   :   so broken assumptions stop at build time instead of sneaking into running software.                         : || [A.6] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Freestanding C++17..C++23 DAR airlock (-fno-exceptions -fno-rtti) with  : || [A.6] ENGINE    ||
-// ||   :   9 static_asserts (<type_traits> + constexpr self_audit/triad/edge proofs), DAR_MAP & Proof Sheet.           : || [A.6] ENGINE+   ||
-// ||   : @audit_contract class=cpp_header | archetype=cpp_header_abi | verify=static_asserts | validate=self_audit     : || [A.6] CONTRACT  ||
-// ||   : @audit_contract+ static_asserts=9 | self_audit=true | signal_triad=true | t4_tripwires=true                   : || [A.6] CONTRACT+ ||
-// ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                : || [A.6] CONTR_3   ||
-// ||   : @audit_contract+ bounds_checked=true | dar_cell=true | zero_heap=true | non_destructive=true | no_leak=true   : || [A.6] CONTR_4   ||
+// ||   : For Intermediate Developers: Pairs 10 static_assert proofs (including 20B FlightCard), per-room T4_COND       : || [A.6] INTERMED  ||
+// ||   :   A.1..A.4, and Rank-0 kErr* DAR coordinates directly into Block 5's live constexpr FlightCard execution gate.: || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Freestanding C++17..C++23 DAR airlock (-fno-exceptions -fno-rtti) with  : || [A.6] ENGINE    ||
+// ||   :   10 static_asserts (<type_traits> + constexpr self_audit/triad/edge proofs), DAR_MAP & Proof Sheet.          : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=cpp_audit.header | archetype=cpp_header_abi | verify=static_asserts                     : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ validate=self_audit | domain=prelude | subsystems=3 | t4_conditions=true | static_asserts=10 : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ self_audit=true | signal_triad=true | t4_tripwires=true | four_sections=true                 : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ live_assertions=true | proof_sheet=true | dar_table=true | bounds_checked=true               : || [A.6] CONTR_4   ||
+// ||   : @audit_contract+ dar_cell=true | zero_heap=true | non_destructive=true | no_leak=true | audience=tri          : || [A.6] CONTR_5   ||
+// ||   : @audit_contract+ schema_tier=template_schema | subsections=6 | groups=6                                       : || [A.6] CONTR_6   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
