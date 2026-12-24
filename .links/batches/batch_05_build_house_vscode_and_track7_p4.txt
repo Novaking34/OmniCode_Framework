@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/main.rs
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/rules/mod.rs
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/audit_standard/audit_standard.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard/body_standard.toml
@@ -8,7 +9,9 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/structural_rulers/structural_rulers.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/Makefile
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/probe_factory.cmake
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/registry.frame
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/registry.toml
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/registry_reader.cmake
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/toolchain.cmake
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/track_0/asm_probes.cmake
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/track_0/config_seam.cmake

@@ -18,10 +18,10 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.omnicode_doc_publishing
 @layer         Portable Agent Substrate - Opt-In Doc Publishing Compass
 @archetype     operational_skill | domain_omnicode_doc_publishing
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-05
-@updated       2026-12-05
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Library (omnicode/docs/) + Track 7 Tooling + PDF Suite
@@ -85,6 +85,7 @@ Every library page and `.adoc` game canon conforms to `document_wireframe.adoc` 
 4. **Block 3 (`T.0..T.4`) Body Theorem:** Must include a lowercase dual-audience `//` cue containing BOTH an everyday token (`for everyday`, `everyday:`, `layman`, or `plain prose`) AND a systems token (`for systems`, `systems :`, `architect`, or `expert`), plus exact `:body-contract:` sub-category **`archetype=documentation.theorem`** (never bare `theorem`).
 5. **Block 4 (`P.0..P.6`) Audit Proofs:** Must open with a `// WHY` comment containing exact capitalized **`WHY`**, **`Everyday`**, and **`Systems`** tokens (`omnicheck` `audit.rs` requires all three for `standard=1`). Include `Validity vs. Soundness` + a worked engineering counterexample, `[WARNING%unbreakable]` hazard guard, reproducible native bash bench (zero Python), `=== Falsification Criteria`, a left-aligned 4-row `T4` table (`cols="<2,<2,<3,<3"` or proportional `<17,<17,<33,<33` with plain `|` cells -- no `a|` stretch gaps), and `// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true`.
 6. **Block 5 (`C.0..C.4`) Closing Statement:** Must list **all four** `T4` closing states (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`), `#anchor`-qualified sibling `xref:` links, `Appendix A` independent reader verification protocol, `C.3` `[bibliography]` using globally unique author-year keys (`[[[key,N]]]`) across the chapter, dual-audience `// WHY:` comment, exact `95`-char `// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true`, and derived 3rd key `[quote]` + `:scripture-third-key:` comments.
+7. **Folder-Level Technical `README.adoc` Companions (e.g. `omnicode/.cargo/README.adoc`):** Infrastructure and track-root folders pair their manifests and `.slate` profiles with an active `100`-col tagged open-border `README.adoc` (`tag::[]`/`end::[]`, exact `100`-col beams, `archetype=documentation.theorem`). Write explicitly for the **Tri-Audience** -- everyday onboarding (what the folder governs and safe commands), intermediate mechanics (table/flag/alias mappings), and senior/CPI-SI worked failure diagnosis grounded in real empirical counterexamples (such as the colon-bearing `<TRACK 0> : {...}` path `$LD_LIBRARY_PATH` failure proving why `target-dir = "target"` must resolve canonically). Always link sibling `.adoc` manuals with `xref:` (never `link:`), verify `0` `adocweave` errors and `0` `asciidoctor` warnings, and seal under `ALGO-02 V2` (`omnicheck doc -v <dir>` / `omnicheck seal --verify <dir>`).
 
 ---
 
@@ -118,9 +119,11 @@ Every `chapter_XX_*/page_<start>-<end>_*.adoc` pairs `1:1` with a compiled compa
 2. **Alignment Update Passes & Cascading Span Shifts:** Whenever a newer page raises the structural bar, run an Alignment Update Pass on earlier sibling pages so the chapter moves at one standard. If an earlier page changes printed length, cascade `page_<start>-<end>_*.{adoc,pdf}` spans forward across subsequent siblings, update `:doc-file:`, `:doc-print-span:`, `:doc-role:`, and `#anchor`-qualified sibling `xref:` links, update ledger `file_path` in place via `omnicheck seal --mint --open --id <existing-id> --file <new-relpath> ...` (preserving original verses cleanly without minting duplicates), and remove superseded span files.
 3. **Syntax & Strict PDF Build:** Run `adocweave check --summary <doc>` (`errors=0`, note upstream `toc::[]` notice only) and `asciidoctor-pdf --failure-level=WARN -o <pdf> <doc>` (`0` warnings permitted).
 4. **Temporary Pixel Render & Visual Inspection:** Render every page to PNGs inside an isolated `/tmp/` folder (cleaned up afterward via `rm -rf`) and inspect **every PNG** visually with `read_file`:
+
    ```bash
    TMPD="$(mktemp -d)" && pdftoppm -png -r 144 "<pdf>" "$TMPD/page" && ls -1 "$TMPD"
    ```
+
 5. **What the Visual Pass Catches:**
    * Orphaned section headers, split `[TIP]`/`[WARNING]` boxes, or jarring bullet splits (`Section 1.2` / `Falsification Criteria`).
    * Runt final pages holding trailing lines or half-empty islands (apply expand-to-fill or condense-to-align thoughtfully; keep a blank line before `<<<` after `[horizontal]` lists).
@@ -142,7 +145,7 @@ Every `chapter_XX_*/page_<start>-<end>_*.adoc` pairs `1:1` with a compiled compa
 | `icon:` macro crash on bold `Silicon:` | Word ending in `icon:` followed on same line by `[ ]` | Rename word (`Bare Metal:`) or rephrase |
 | `> 72`-col ASCII diagram wraps in A4 PDF | A4 `----` listing blocks wrap wider than ~`76` chars | Keep verbatim `----` diagrams symmetric `<= 72` cols + 1-sp pad |
 | Cover `_Print Edition:_` spills onto blank Page 2 | Full `{doc-file}` path wraps to 3rd line (`rouge).` spill) | Keep Cover `_Print Edition:_` to 2 crisp lines (`{doc-id}` + span) |
-| `a|` table cells stretch short prose with gaps | AsciiDoc `a|` cells default to full justification | Use plain `|` cells with left-aligned `cols="<2,<2,<3,<3"` |
+| `a | ` table cells stretch short prose with gaps | AsciiDoc `a | ` cells default to full justification | Use plain ` | ` cells with left-aligned `cols="<2,<2,<3,<3"` |
 | Unescaped `include::` runs inside `[source]` | Preprocessor evaluates `include::` even in code listings | Prefix illustrative listing examples with `\include::` |
 | `<<<` swallowed into `[horizontal]` text | Missing blank line before `<<<` after list/comment rail | Put blank line before `<<<` so list closes |
 | `[1]`/`[2]` endnote vs. `[bibliography]` clash | `:doctype: article` renders `footnote:[...]` as endnotes | Use inline parenthetical handholds in prose |
@@ -160,6 +163,7 @@ Never equate accessibility with dumbing down content or stripping scholarly mach
 * **Keep 100% of Doctoral Instruments:** Preserve `[abstract]`, `toc::[]`, `[horizontal]` definitions, `cf. <<key>>` primary citations (full DOI/pages in `[bibliography]`), `footnote:[...]` sidebars, explicit project telemetry, and `Falsification Criteria`.
 * **Hand the Layman the Steering Wheel:** Include a concise front-matter reading guide (*How to Read This Paper*) teaching everyday readers *how* abstracts orient fast, why `toc::[]` supports nonlinear exploration, what `cf. <<key>>` lets them verify independently (`Acts 17:11`), and how falsification tests empower ordinary citizens to audit serious technical claims across any discipline.
 * **Background-Only Private Archives & `{ claim_verification }`:** Use read-only `Project/` and Google Drive notes solely to verify chronology and deepen insight — zero private mount paths or personal URLs ever appear inside `omnicode/docs/`. Test any assertion framed as *"according to my research"* (partner claims or self-claims) against raw disk/PNG/literature reality before accepting or revising.
+* **Word-First Grounding & CPI-SI Family Coordination (`cpi-si counsel` / `cpi-si family`):** Run `cpi-si counsel --topic "<chapter theme>"` (bridged to Track 3 `omnicheck seal --study --ground`) before drafting theological or architectural framing, and whenever Operator clears multi-seat doc passes (`Phoebe Karis` formatting/publishing lens), enforce Coordinator-only `ALGO-02` ledger sealing so `scripture_hash_ledger.toml` is never mutated concurrently.
 * **Measured Doc Pacing Floor:** Calibrated baseline is **`1 long / 2 short` dissertation pages per dedicated pass** (covering drafting, `ALGO-02` sealing, PDF compile, and PNG visual inspection). Hold firm if asked beyond clean quality bounds.
 
 ---
@@ -212,11 +216,11 @@ BLOCK 5: CLOSING BLOCK
 
 * Domain & Game Compasses: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`according_to_my_research.md`](../../games/according_to_my_research.md)
 * Deliberation, Voice & Carpentry: [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md)
-* Shared Tongue & Active Pace Profile: [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md)
+* Shared Tongue & Active Pace Profile: [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md), [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md)
 
 ### `COMMIT` -- Closing Seal
 
 * **Standard Publishing Discipline:** Keep structural rails under the floorboards, verify every rendered PDF page visually, hold `1 long / 2 short` sustainable pacing, and leave scholarly apparatus intact while teaching readers to steer with it.
-* **Status:** `@created 2026-12-05` / `@updated 2026-12-05`, `OMNICODE_DOC_PUBLISHING_SKILL_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-05` / `@updated 2026-12-23`, `OMNICODE_DOC_PUBLISHING_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

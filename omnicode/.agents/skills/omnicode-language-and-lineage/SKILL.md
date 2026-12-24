@@ -17,16 +17,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.omnicode_language_and_lineage
 @layer         Portable Agent Substrate - Cross-Cutting Craft Skill
 @archetype     operational_skill | cross_cutting_language_and_lineage
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-15
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Language Stack + Active Provenance Quarry (lineage/)
 @role          Guard Tier 0 Bedrock & Concept Quarantine While Preserving
                Historical Lineage Without Premature Hard-Locking or Leakage
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | Lossless ladder + read-only archive boundaries
 @seams         charter: ../../language/language_living_charter.md |
                lang_reg: ../../language/language_registry.json |
@@ -134,7 +134,7 @@ Every OmniCode instruction set at its simplest root is **pure containerized logi
 
 ### Bidirectional Ontology Discovery (`{ instance } --^ < ROOT >`)
 
-The deeper strength of OmniCode is **not** merely carrying a fixed hand-written ontology — it is enabling the machine to **discover root ontology upward directly from structured instances**: classify concrete types cleanly (`< COLD START > --> [ Cold Start ] : { type }`), extract the invariant axis linking all instances, and then cross-verify that discovered root externally (web + Scripture). Meanwhile, Track 7's disk templates (`<TRACK 7>/validator/templates/{c,rust,toml,cmake}/` for closed `143+1` walls and `adoc/document_wireframe.adoc` for `100`-col tagged open-border ceilings/floors with `<= 100`-col prose) anchor how structural blocks realize cleanly in code and documentation without losing the four-era lessons recorded in [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md).
+The deeper strength of OmniCode is **not** merely carrying a fixed hand-written ontology — it is enabling the machine to **discover root ontology upward directly from structured instances**: classify concrete types cleanly (`< COLD START > --> [ Cold Start ] : { type }`), extract the invariant axis linking all instances, and then cross-verify that discovered root via Word-First inquiry (`cpi-si counsel --topic "<root>"` / `omnicheck seal --study --ground`). Meanwhile, Track 7's `11` template families (`82` templates / `50` `v0.2.0` living schemas across `toml/`, `cmake/`, `frame/`, `slate/`, `tablet/`, `makefile/`, `c/`, `rust/`, `go/`, `adoc/`, `md/` with 4-level `Subsection -> Group` and `ScopeMode::WholeFile|BlockUnit`) anchor how structural blocks realize cleanly across code, passive OmniCode shapes, and open-border docs without losing the four-era lessons in [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md). Whenever Operator clears multi-seat language/lineage work, route structural law through `Ezra Matthan` and read-only provenance surveys through `Tabitha Shiloh` via `cpi-si family --brief`.
 
 ---
 
@@ -199,6 +199,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Roots Deep, Leaves Agile:** Bedrock stays solid, new ideas trial cleanly in quarantine, and two years of hard-won heritage remain one click away.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-15`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-23`, `OMNICODE_LANGUAGE_AND_LINEAGE_V020_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

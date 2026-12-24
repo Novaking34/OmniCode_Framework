@@ -8,16 +8,16 @@ BLOCK 1: METADATA BLOCK
 @id            root.docs.grammar_guide
 @layer         Living Language Reference (docs/ & .agents/language/reference/)
 @archetype     living_guide | formal_grammar_and_seed_ebnf
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-13
-@updated       2026-12-15
+@updated       2026-12-22
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Fourth Reference Pillar)
 @role          Formalize Container Algebra, Causal Guards, Acoustic Signals,
                2-Bit Provenance & Track 1/2 Seed EBNF Productions
-@maturity      Living Growth (Pre-Hardening) | Coordinate v0.1.3 (13%)
+@maturity      Living Growth (Pre-Hardening) | Coordinate v0.2.0 (20%)
 @chassis       ascii-first | Emergent Complexity From Simple Orthogonal Roots
 @scale         O(1) production reference -> deterministic Track 1 AST seed
 @seams         in: ./SYNTAX.md, ./KEYWORD.md, ./TERMINOLOGY.md,
@@ -40,7 +40,7 @@ BLOCK 1: METADATA BLOCK
 
 *Simple at the root; rich in composition. How four brackets, four truth states, and plain-ASCII arrows assemble into deterministic executable structure.*
 
-[![Coordinate](https://img.shields.io/badge/Coordinate-v0.1.3%20(Living%20Growth)-2ea44f?style=flat-square)](../../README.md)
+[![Coordinate](https://img.shields.io/badge/Coordinate-v0.2.0%20(Living%20Growth)-2ea44f?style=flat-square)](../../README.md)
 [![Syntax](https://img.shields.io/badge/Floor-SYNTAX.md-0969da?style=flat-square)](SYNTAX.md)
 [![Keywords](https://img.shields.io/badge/Lexicon-KEYWORD.md-8250df?style=flat-square)](KEYWORD.md)
 
@@ -125,6 +125,28 @@ Hybrid borders (`< ]`, `< }`, `[ >`, `{ ]`, `( ]`, etc.) are grammatical **phase
 ```
 
 Parentheses `( ... )`, square work units `[ ... ]`, and outer scopes `{ ... }` always override default precedence explicitly so human readers and Track 1 parsers never have to guess grouping.
+
+### 2.3 Composite Shape Algebra (Homomorphic Forms & Heteromorphic Mechanisms)
+
+Every container in Section 2.1 doubles as a **geometric basis shape** (`<Triangle>`, `[Square]`, `{Circle}`, `(Arc)`). Combining two **similar** shapes (`S + S`) creates **homomorphic dimensional forms** (`<rectangle>`, `<cube>`, `<diamond>`, `<hourglass>`/`<airlock>`, `<pyramid>`, `<ring>`, `<figure_eight>`, `<spiral>`), while combining two **distinct** shapes (`S_1 x S_2`, mirrored by the `12` hybrid borders) creates **heteromorphic functional mechanisms** (`<house>`, `<baton>`, `<valve>`, `<cogwheel>`, `<compass>`, `<ratchet>`, plus triadic `<astrolabe>`/`<sovereign_engine>`):
+
+```text
+  S + S  (Homomorphic Forms)      :  [ k1 := v1 :: k2 := v2 ]           --> <rectangle> cell strip
+                                     [ [section] ]                      --> <cube> bounded chamber
+                                     r0 <--! r1 <--! r2                 --> <pyramid> rank staircase
+                                     > [ A.1 :: A.2 :: A.3 :: A.4 ] <   --> <airlock>/<diamond> pinch
+                                     { CPI- } <=> { -SI }               --> <figure_eight> twin rail
+  S1 x S2 (Heteromorphic Machines):  < HOUSE > =: [ rooms ]             --> <house> roofed frame
+                                     [ unit ] --> < target >            --> <baton> directed handoff
+                                     { dial } =: [ std ] |! [ bare ]    --> <valve> discrete switch
+                                     { reel } & < PLAY..WITNESS >       --> <cogwheel> closing cycle
+  Stone Vaults (.tablet Monolith) :  +===+ / || | ROOM X.Y | ||         --> <monolith>/<stone> 144B slab
+                                     [VIS] silicon / pipeline schematic --> <relief> carved diagram (ROOM 3.0)
+                                     COL1 | COL2 | ... | COL_N          --> <stele> aligned lookup matrix
+                                     min <= key <= max [lo, hi]         --> <clamp> hard safety rail
+```
+
+In Option A `143`-col `.frame`, `.slate`, and `.tablet` blueprints, these visual shapes carry **zero semantic divergence** from flat key-value schemas: a shaped `.frame`/`.slate` `<RECTANGLE>` strip (`[ k1 := v1 :: k2 := v2 ]`), exclusion guard (`&! < python_allowed := false >`), stepped `<PYRAMID>` (`rank <--! prev`), `<VALVE>` dial (`{ mode } =: [ opt_a ] |! [ opt_b ]`), or `.tablet` `<MONOLITH>` stone vault (`ROOM 2.1` identity, `ROOM 2.2` `<CLAMP>` bounds, `ROOM 3.0` `[VIS]` `<RELIEF>` schematic, `ROOM 3.1+` `<STELE>` matrices) lowers `1:1` to the same normalized AST as its host `.toml` twin while letting both humans and freestanding zero-heap scanners read one shared physical truth.
 
 ---
 
@@ -240,7 +262,7 @@ Acoustic keywords ([`KEYWORD.md`](KEYWORD.md#part-5-living-onomatopoeia-and-acou
 
 ## 7. Config-Driven Provenance and Fallback Grammar
 
-Track 0's freestanding C bedrock (`Floors 0..4A`, `33/33` active headers) realizes OmniCode's separation of **immutable law (`data/`)**, **tunable policy (`config/`)**, and **self-contained compiled fallback (`O.3`)** through a uniform **2-bit orthogonal provenance grammar**:
+Track 0's freestanding C bedrock (`Floors 0..6`, `103/103` active headers, `0` stubs, `18/18` Floor 5 `readers/` `0x1FFFF` + Floor 6 `bedrock.h` `0xFFFF` `"BDK5"`) realizes OmniCode's separation of **immutable law (`data/`)**, **tunable policy (`config/`)**, and **self-contained compiled fallback (`O.3`)** through a uniform **2-bit orthogonal provenance grammar**:
 
 ```text
   Provenance2b ::=  bit_1 (DATA)  |  bit_0 (CONFIG)
@@ -273,10 +295,22 @@ Every header therefore carries both a self-sufficient **immutable pure-`O.3` `FA
 Below is the compact pure-ASCII **Seed EBNF** ready for `Track 1` (`compiler/parser`, `ast`) and `Track 2` (`grammar`, `lexicon`) implementation:
 
 ```ebnf
-(* OmniCode Living Grammar Seed EBNF - Coordinate v0.1.3-dev *)
+(* OmniCode Living Grammar Seed EBNF - Coordinate v0.2.0-dev *)
 
 Program         = { Statement } ;
-Statement       = CausalExpr | FiveBlockHeader | AcousticStmt ;
+Statement       = ShapeBanner
+                | CellStrip
+                | PyramidRank
+                | SwitchLane
+                | CausalExpr
+                | FiveBlockHeader
+                | AcousticStmt ;
+
+ShapeBanner     = "<" , UPPER_IDENT , ">" , "=:" , Container ;
+CellStrip       = "[" , BindingClause , { ( "::" | "&!" ) , BindingClause } , "]" ;
+PyramidRank     = Identifier , "<--!" , ( Identifier | Container ) ;
+SwitchLane      = "{" , Identifier , "}" , "=:" , Container , { "|!" , Container } ;
+BindingClause   = Identifier , ( ":=" | "=>" ) , CausalExpr ;
 
 CausalExpr      = JunctionExpr , [ CausalGuardOp , CausalExpr ] ;
 CausalGuardOp   = "<--!" | "!-->" ;
@@ -382,7 +416,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Block 4 (Audit): Grammar Completeness & Parity Verification
 
-* **Four-Pillar Reconciliation:** Every terminal token in Section 8's Seed EBNF maps 1-to-1 to [`SYNTAX.md`](SYNTAX.md) (symbols) and [`KEYWORD.md`](KEYWORD.md) (keywords & Part 5 acoustic signals), while workshop concepts align cleanly with [`TERMINOLOGY.md`](TERMINOLOGY.md).
+* **Four-Pillar Reconciliation:** Every terminal token in Section 8's Seed EBNF maps 1-to-1 to [`SYNTAX.md`](SYNTAX.md) (symbols, including Step 11 Composite Shape forms) and [`KEYWORD.md`](KEYWORD.md) (keywords & Part 5 acoustic signals), while workshop concepts align cleanly with [`TERMINOLOGY.md`](TERMINOLOGY.md).
 * **Zero Non-ASCII Inside Fences:** All diagrams, EBNF rules, and parse trees use strictly 7-bit printable ASCII so `omnicheck md` and Go `cpi-si audit` verify cleanly.
 * **Inner/Outer Parity Gate:** Go `substrate/audit.go` enforces identical `@updated` dates and identical `## ` H2 headings between `.agents/language/reference/GRAMMAR.md` and root `docs/GRAMMAR.md`.
 

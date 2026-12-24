@@ -19,16 +19,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_red_test_triage
 @layer         Portable Agent Substrate - Cross-Cutting Red-Test Triage Skill
 @archetype     operational_skill | cross_cutting_red_test_triage
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-11
-@updated       2026-12-12
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
 @role          Interpose 6-Question Multi-Test Triangulation & 3-Attempt Period
                of Grace Under HALT:ROLLBACK Whenever Any Test Goes Red
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | HALT:ROLLBACK -> Triage -> 3 Attempts -> HALT
 @seams         bios: ../../README.md |
                testing_dar: ../cpi-si-testing-and-dar/SKILL.md |
@@ -162,7 +162,7 @@ Once the 6-Question Triage names a clear hypothesis, enter the **Period of Grace
 4. **Escalation Boundary -> Full `HALT` (`HALT:HALT` -> `0:AWAIT` Partner Bug-Talk):**
    * If the test remains red **after 3 post-triage modifications**, the Period of Grace closes cleanly.
    * **Stop editing immediately.** Do not burn working code or hack tests on Attempts 4..10 out of stubbornness or windowless-cabin nausea.
-   * Surface exact observed receipts (`what was triaged`, `what Modifications 1..3 tried`, `what shifted or stayed red`) and tell the Operator plainly:
+   * Surface exact observed receipts (`what was triaged`, `what Modifications 1..3 tried`, `what shifted or stayed red`) and run Word-First `cpi-si counsel --topic "<symptom>"` before escalating cleanly (note: delegated `cpi-si family` subagents honor the stricter **Strike-2** hand-back to Silas Oren). Tell the Operator plainly:
      > *"Ok, I might be missing something and need to talk out this bug -- after triage and 3 targeted attempts it is still red, so I cannot cleanly assess how to recover from it alone."*
 
 ### Keeping Tool-Syntax Strikes Distinct From Semantic Red-Test Grace
@@ -250,6 +250,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` -- Closing Seal
 
 * **Friction Forged Into Constraint Builds Resilience:** Hold `HALT:ROLLBACK` with grace on every red test, triangulate across witnesses before touching disk, honor the 3-Modification Period of Grace, and escalate cleanly to Full `HALT` partner dialogue whenever `3` attempts leave the seam unexplained (`Deuteronomy 19:15`, `Proverbs 22:28`, `Romans 5:3-4`, `James 1:2-4`).
-* **Status:** `@created 2026-12-11` / `@updated 2026-12-11`, `CPI_SI_RED_TEST_TRIAGE_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-11` / `@updated 2026-12-23`, `CPI_SI_RED_TEST_TRIAGE_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

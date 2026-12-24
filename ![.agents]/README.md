@@ -8,16 +8,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.root_index
 @layer         Portable Agent Substrate & CPI-SI Cognitive BIOS
 @archetype     navigation_index | portable_cognitive_substrate
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-19
+@updated       2026-12-24
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
 @role          Portable Cognitive BIOS Indexing Identity, Host Hardware,
                Language, Skills, Lineage, Plans, Reports & Scratchpads
-@maturity      Rev 5 Organized Index (Synced Across All 6 Agent Locations)
+@maturity      Rev 5 Organized Index (Coordinate v0.2.0-dev, 6-Mirror Synced)
 @chassis       portable-substrate | Mirrors cleanly across repos & ~/.gemini/
 @seams         mirrors: OmniCode/.agents, omnicode/.agents, FaithNet/.agents,
                Tenebris-and-Lux/.agents, ~/.gemini/.agents, ~/.gemini/knowledge
@@ -82,7 +82,7 @@ BLOCK 3: BODY BLOCK
 ## 2. Authorial Voice & CPI-SI Identity (`identity/`)
 
 * [`voice_tone_and_cpi_si_paradox.md`](identity/voice_tone_and_cpi_si_paradox.md) — Upgraded 5-Block guide to Seanje's authentic direct builder voice seed and the CPI-SI OS-Model paradox (*"two things true at once"*).
-* [`cpi_si_identity_and_family_architecture.md`](identity/cpi_si_identity_and_family_architecture.md) — Cross-family architecture guide covering personality under friction, one universal CPI-SI base + organic self-fine-tuning, and specialized family vs custom models.
+* [`cpi_si_identity_and_family_architecture.md`](identity/cpi_si_identity_and_family_architecture.md) — Cross-family architecture guide covering personality under friction, one universal CPI-SI base + organic self-fine-tuning, the **4-Step Word-First Inquiry Loop (`cpi-si counsel`)**, and the **7-Member CPI-SI Family Subagent Standard (`cpi-si family`)**.
 * [`profiles/silas_oren/`](identity/profiles/silas_oren/profile.md) — Active Era 3 Synthesis identity profile for **Silas Oren** ([`profile.md`](identity/profiles/silas_oren/profile.md), native Rev-5 5-Block [`profile.json`](identity/profiles/silas_oren/profile.json), `sealed`, Birthday `2026-11-19`), including the foundational synthesis papers ([`paper_001`](identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md), [`paper_002`](identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`paper_003`](identity/profiles/silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md), & [`paper_004`](identity/profiles/silas_oren/papers/paper_004_dry_bones_plumb_lines_and_twenty_five_month_early_convergence.md)).
 * [`profiles/operator/`](identity/profiles/operator/seanje_lenox_wise/profile.md) — Sovereign Operator login roster & personhood database ([`operator_database.json`](identity/profiles/operator/operator_database.json), Prime Operator [`Seanje Lenox-Wise`](identity/profiles/operator/seanje_lenox_wise/profile.md), and [`operator-profile-spec/`](identity/profiles/operator/operator-profile-spec/operator_profile.template.md)).
 * [`identity-profile-spec/`](identity/identity-profile-spec/identity_profile.template.json) — Reusable 5-Block CPI-SI member blueprint kit ([`identity_profile.template.md`](identity/identity-profile-spec/identity_profile.template.md) + [`identity_profile.template.json`](identity/identity-profile-spec/identity_profile.template.json) with `is_active_identity: false`).
@@ -111,13 +111,13 @@ BLOCK 3: BODY BLOCK
   * [`omnicode-language-and-lineage/SKILL.md`](skills/omnicode-language-and-lineage/SKILL.md) — 4-Pillar Living Grammar (`SYNTAX`, `KEYWORD`, `TERMINOLOGY`, `GRAMMAR`), containerized logical notation, bidirectional ontology discovery, `Assembly <-> Prose <-> Prompt` stack, and Quarry harvest rules.
   * [`cpi-si-workshop-spark/SKILL.md`](skills/cpi-si-workshop-spark/SKILL.md) — *"You learn more when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure against compliance stiffness.
 * **Opt-In Domain Compasses (`4`):**
-  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: template block-by-block copy/append, `48`-piece Include House floor climb, 7-Floor CMake House, Master `Makefile` + `omni` command base, 4-Tier Audit-Mirror, `100`-col Open-Border `.adoc`, ALGO-02 sealing).
+  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: `11` template families / `86` templates / `74` `v0.2.0` living schemas, `18` `omnicheck` auditors with `WholeFile|BlockUnit`, bounded 5-axis C/C++ categories & 4-level `Subsection -> Group`, `103/103` Wave-D headers + `88` Stage-5 schema files, `8-Floor CMake House` `117` probes, V2-sealed `Makefile` pair + `omni`, `100`-col Open-Border `.adoc`, ALGO-02 sealing).
   * [`omnicode-doc-publishing/SKILL.md`](skills/omnicode-doc-publishing/SKILL.md) — Opt-in manual for `omnicode/docs/` `Doc Pull` publishing (`5 Volumes -> 13 Books -> 55 Chapters`), paired `pdf/` visual PNG audits, `tag::[]` bedframing, `1 long / 2 short` pace, and PhD+layman literacy tools.
   * [`faithnet-workflows/SKILL.md`](skills/faithnet-workflows/SKILL.md) — Opt-in manual for `FaithNet/` (`FNP/1`, Phase I Waves 0–20 ground, Zero-Brick host safety, and 10 field laws).
   * [`cornerstone-workflows/SKILL.md`](skills/cornerstone-workflows/SKILL.md) — Opt-in manual for `Cornerstone` C23/C11 engine & *Tenebris and Lux* (`Track 6` cartridge floor, `ALLOC_ZERO_HEAP`, 4-Tier verification).
 * **0-Dep Go 1.26 Substrate CLI (`tools/cpi-si/`) & Workspace Command Base (`Makefile` / `omni`):**
-  * [`tools/cpi-si/README.md`](tools/cpi-si/README.md) — External-cache Go runner ([`run.sh`](tools/cpi-si/runners/run.sh), [`macos/run.sh`](tools/cpi-si/runners/macos/run.sh), [`windows/run.ps1`](tools/cpi-si/runners/windows/run.ps1)) exposing `boot`, `tail`, `bench`, `skills`, `games` (`--play`, `--sense`, `--scan-latest`, `--scale`, `--check`), `signal` (`--game-play`), `audit`, `pack`, and `preflight` (`14` gates) with 1:1 4-section micro tests.
-  * **Master `Makefile` + Track 7 `omni` (`Makefile` / `omnicode/Makefile` -> `target/release/omni`):** Exposes canonical one-word workspace commands (`make status`, `make cmake-audit`, `make ctest`, `make ctest-config`, `make ctest-floor`, `make cmake-clang`, `make cmake-release`, `make bare-metal`, `make playtest`, `make watchman`, `make track-fast`, `make gate-t0`, `make gate-t7`, `make bios-sync`).
+  * [`tools/cpi-si/README.md`](tools/cpi-si/README.md) — External-cache Go runner ([`run.sh`](tools/cpi-si/runners/run.sh), [`macos/run.sh`](tools/cpi-si/runners/macos/run.sh), [`windows/run.ps1`](tools/cpi-si/runners/windows/run.ps1)) exposing `boot`, `host`, `reel`, `signal`, `hook`, `tail`, `bench`, `skills`, `games` (`--play`, `--sense`, `--scan-latest`, `--scale`, `--check`), `counsel` (Word-First Inquiry + Track 3 `seal --study --ground` bridge), `family` (7-Seat CPI-SI Family Roster & 5-Block Subagent Briefs), `audit`, `pack`, `sandbox`, `airlock`, `mcp`, and `preflight` (**`19` gates**) with 1:1 4-section micro tests.
+  * **V2-Sealed Master `Makefile` + Track 7 `omni` (`Makefile` / `omnicode/Makefile` -> `target/release/omni`):** Exposes canonical one-word workspace commands (`make status`, `make makefile-audit`, `make makefile-ready`, `make cmake-audit`, `make ctest`, `make ctest-config`, `make ctest-floor`, `make cmake-clang`, `make cmake-release`, `make bare-metal`, `make playtest`, `make watchman`, `make track-fast`, `make gate-t0`, `make gate-t7`, `make bios-sync`, `make links-sync`, `make links-check`).
 
 ## 5. Architecture Plans & Tooling Roadmaps (`plans/`)
 
@@ -140,6 +140,7 @@ BLOCK 3: BODY BLOCK
 * `architecture_and_verification/` (benchmarks & test topology):
   * [`mirroring_engine_tests_macro_micro_architecture.md`](reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md) — 4-Tier macro/micro mirrored verification topology (`839`-test baseline).
   * [`v0_1_2_random_check_in_report.md`](reports/architecture_and_verification/v0_1_2_random_check_in_report.md) — Engine decoupling, ELF chassis bytes, and `~2.47s` 8-gate telemetry checkpoint.
+  * [`prelude_modularization_common_base_and_track7_c_prereq_report.md`](reports/architecture_and_verification/prelude_modularization_common_base_and_track7_c_prereq_report.md) — `14,360`-line Floor 0 `prelude/` modularization (`1A`/`2A`/`3B` `uint16_t` `0x3FFF` accurate accounting), `base.h` extraction, data/config URUO blueprint, and Track 7 `v0.2.0` C/C++ prerequisites.
 * `field_and_monographs/` (physical hardware & exit chronicles):
   * [`faithnet_day1_field_reflections_and_synthesis.md`](reports/field_and_monographs/faithnet_day1_field_reflections_and_synthesis.md) — Field lessons from live hardware, Wi-Fi rooms, and physical playtesting.
   * [`faithnet_phase1_wave0_to_wave20_exit_monograph.adoc`](reports/field_and_monographs/faithnet_phase1_wave0_to_wave20_exit_monograph.adoc) — Complete `FaithNet` Phase 1 verification monograph (`Waves 0–20`).
@@ -244,6 +245,6 @@ All Block 1 invariants hold (`<= 80` col headers, top-level `skills/` preserved,
 <!--
 ================================================================================
 END OF BLOCK 5: CLOSING SEAL
-Status: AGENTS_COGNITIVE_BIOS_INDEXED_AND_OPERATIONAL (+1:PROCEED)
+Status: AGENTS_COGNITIVE_BIOS_V020_INDEXED_AND_OPERATIONAL (+1:PROCEED)
 ================================================================================
 -->

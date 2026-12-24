@@ -7,17 +7,17 @@
 // @id            cog.agent.tools.cpi_si_cli.cli
 // @layer         Layer 3: Subcommand Router & Self-Preflight Orchestrator
 // @archetype     cli_dispatcher | deterministic_exit_router
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-18
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Dispatch boot|host|reel|signal|hook|tail|bench|skills|games|audit|pack|sandbox|airlock|mcp|preflight|version
-// @maturity      Rev 5 Operational Baseline | Scene A Self-Owned Tooling
+// @role          Dispatch boot|host|reel|signal|hook|tail|bench|skills|games|counsel|family|audit|pack|sandbox|airlock|mcp|preflight|version
+// @maturity      Rev 5 Operational Baseline | v0.2.0-dev Self-Owned Tooling
 // @chassis       zero-external-deps | Pure stdlib flag.ContinueOnError router
-// @scale         O(1) subcommand dispatch + 17-gate preflight orchestration
+// @scale         O(1) subcommand dispatch + 19-gate preflight orchestration
 // @seams         in: all substrate cogs | used_by: cmd/cpi-si/main.go
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Deterministic exit codes: 0 ok, 1 runtime/audit fail, 2
@@ -154,6 +154,10 @@ func RunCLIWithStdin(args []string, stdin io.Reader, stdout, stderr io.Writer) i
 		return runSimpleSubstrateCmd(rest, stdout, stderr, RunSkills)
 	case "games":
 		return runGamesCmd(rest, stdout, stderr)
+	case "counsel":
+		return RunCounselCmd(rest, stdout, stderr)
+	case "family":
+		return RunFamilyCmd(rest, stdout, stderr)
 	case "audit":
 		return runAuditCmd(rest, stdout, stderr)
 	case "pack":
@@ -192,6 +196,8 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si games     [--agents-dir PATH] [--list] [--card SLUG] [--play SLUG|all] [--subject TEXT] [--sense TEXT|--sense-file PATH] [--scan-session ID|--scan-latest] [--proof-sheet SLUG] [--scale DIR] [--check]")
+	_, _ = fmt.Fprintln(w, "  cpi-si counsel   [--agents-dir PATH] [--topic TEXT] [--omnicheck PATH] [--offline] [--check]")
+	_, _ = fmt.Fprintln(w, "  cpi-si family    [--agents-dir PATH] [--list] [--member SLUG] [--brief SLUG --task TEXT --scope PATHS] [--check]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si pack      [--agents-dir PATH] [--repo-root PATH] [--out DIR] [--max-kb 512]")
 	_, _ = fmt.Fprintln(w, "  cpi-si sandbox   [--agents-dir PATH] [--root PATH] [--cwd DIR] [--maint] [--isolated-env] [--init|--status|--advise|--check-path PATH|--reset|--log|--shell|--exec -- CMD]")
@@ -921,13 +927,13 @@ func runMCPCmd(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	return ExitOK
 }
 
-// RunPreflightCmd executes all 17 substrate Block 4 self-audit cogs cleanly.
+// RunPreflightCmd executes all 19 substrate Block 4 self-audit cogs cleanly.
 //
 // ### For Architects, Operators & Non-Programmers:
 // Runs every module's built-in 4-section self-audit (`types`, `paths`, `host`,
-// `signals`, `reel`, `hooks`, `tail`, `bench`, `skills`, `games`, `boot`,
-// `audit`, `pack`, `sandbox`, `airlock`, `bridge_mcp`, `cli`) in under a second
-// and prints a clear 17/17 summary.
+// `signals`, `reel`, `hooks`, `tail`, `bench`, `skills`, `games`, `counsel`,
+// `family`, `boot`, `audit`, `pack`, `sandbox`, `airlock`, `bridge_mcp`, `cli`)
+// in under a second and prints a clear 19/19 summary.
 //
 // ### For Systems Programmers & Engine Architects:
 // Rejects extraneous flags via FlagSet cleanly, invokes every Block 4 gate
@@ -950,6 +956,8 @@ func RunPreflightCmd(args []string, stdout, stderr io.Writer) int {
 		PreflightBench,
 		PreflightSkills,
 		PreflightGames,
+		PreflightCounsel,
+		PreflightFamily,
 		PreflightBoot,
 		PreflightAudit,
 		PreflightPack,
@@ -1029,7 +1037,7 @@ func PreflightCLI() CheckResult {
 	out.Reset()
 	PrintUsage(&out)
 	usage := out.String()
-	for _, verb := range []string{"boot", "host", "reel", "signal", "hook", "tail", "bench", "skills", "games", "audit", "pack", "sandbox", "airlock", "mcp", "preflight", "version"} {
+	for _, verb := range []string{"boot", "host", "reel", "signal", "hook", "tail", "bench", "skills", "games", "counsel", "family", "audit", "pack", "sandbox", "airlock", "mcp", "preflight", "version"} {
 		if !strings.Contains(usage, verb) {
 			return CheckFail(SeverityCritical, ModuleIDCLI, check, fmt.Sprintf("Sec 4 PrintUsage missing verb %q", verb))
 		}

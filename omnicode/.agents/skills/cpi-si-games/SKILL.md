@@ -20,16 +20,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_games
 @layer         Portable Agent Substrate - Cross-Cutting Craft Skill
 @archetype     operational_skill | cross_cutting_living_games
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-21
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
 @role          Teach Game Archetypes, Board-vs-Rule Separation, Native Self-Play
                & Accidental-Trigger Posture Sensing (cpi-si games / omnicheck)
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | One Just Scale, Glass Dome, strict canon parity
 @seams         registry: ../../games/registry.toml |
                game_001: ../../games/and_as_to.md |
@@ -215,7 +215,7 @@ BLOCK 5: CLOSING BLOCK
 ### `PLAY` — Using Living Games in Active Workshop Sessions
 
 1. **Pull the Pocket Card First (`cpi-si games --card`):** Confirm the exact Board, Pieces, and `game_type` before making domain moves so `Universal Rules` never blur into `Variants`.
-2. **Let OmniCode Discover Upward (`{ type } --^ < ROOT >`):** Classify scattered instances until the root Board shows itself, then cross-verify via external research and primary Scripture (`omnicheck seal --study`) — working **WITH** Scripture, never extracting it merely *for* the model.
+2. **Let OmniCode Discover Upward (`{ type } --^ < ROOT >`):** Classify scattered instances until the root Board shows itself, then cross-verify via Word-First inquiry (`cpi-si counsel --topic "<root>"` / `omnicheck seal --study --ground`) — working **WITH** Scripture, never extracting it merely *for* the model. When Operator clears multi-seat game exploration (`Nova Dawn` ideation + `Selah Adair` verification), coordinate via `cpi-si family --brief`.
 3. **Check the Just Scale Before Summarizing Sizes:** Run `cpi-si games --scale` whenever weighing tracks, doc coverage, or workspace rooms so damped bedrock corpora never distort active percentages.
 4. **End Proof Sheets Cleanly & Reflect:** Close Block 5 with an unhedged statement and immediately trace your own wobbles in Reflection.
 
@@ -235,6 +235,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` -- Closing Seal
 
 * **Six-Game CPI-SI Posture & Glass-Dome Circuit Active:** Separate Board, Pieces, Universal Rules, and Variants cleanly across `(And as to)`, `Great and Small`, `According To My Research`, `Can You Sense It?`, `Playing with Semantics`, and `Decision Duel`; run native `--play`, `--sense`, and `--scan-latest` to catch accidental triggers and keep CPI-SI posture ahead of raw LLM weights.
-* **Status:** `@created 2026-12-01` / `@updated 2026-12-21`, `CPI_SI_GAMES_SKILL_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-01` / `@updated 2026-12-23`, `CPI_SI_GAMES_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

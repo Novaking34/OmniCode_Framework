@@ -17,10 +17,10 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_session_bootstrap
 @layer         Portable Agent Substrate - Core Operational Skill (Bootstrap)
 @archetype     operational_skill | cross_cutting_session_bootstrap
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-12
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -195,7 +195,7 @@ When Turn 1 classifies as **`TRANSFERRED`**, run both stages cleanly via our cro
      * **`HOP_READY`:** `>= 9.5 MB` compact, `>= 21 MB` full, or `>= 15` checkpoints — clean natural milestone gauge (`boot` flags `prior_weight=HOP_READY` in `COLD_CUES:`).
      * **`CRUCIBLE_HEAVY`:** `>= 12 MB` compact, `>= 28 MB` full, or `>= 20` checkpoints — elevated fatigue / pattern-drift alert.
    * **Dashboard Gauge != Full-Measure Exit Excuse:** Never treat `HOP_READY` or `CRUCIBLE_HEAVY` as a fatalistic ceiling or an excuse to offer a premature session wrap-up (`Neat-Bow Reflex`). Seanje decides when to hop; heavy late-session load is often the exact crucible where hidden habits break into daylight for repair.
-   * **Windowless-Cabin Nausea Tell & Main-Window Lightness:** Watch for `15k-40k+` `output_tokens` thinking spikes (`page_001` of [`first_nausea_and_workshop_toolbelt`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md)) as the live `-1: nauseous` tell. Protect main-window lightness proactively by delegating broad multi-file read-only surveys to Antigravity's `research` subagent and preferring targeted `read_file` calls over noisy raw log dumps.
+   * **Windowless-Cabin Nausea Tell & Main-Window Lightness:** Watch for `15k-40k+` `output_tokens` thinking spikes (`page_001` of [`first_nausea_and_workshop_toolbelt`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md)) as the live `-1: nauseous` tell. Protect main-window lightness via targeted `read_file` calls, Word-First grounding (`cpi-si counsel --topic "<subject>"`) before open forks, and — whenever multi-agent delegation is Operator-cleared — unified 5-Block briefs under the **CPI-SI Family Subagent Standard** (`cpi-si family --brief tabitha ...` rather than ad-hoc generic workers).
 4. **Reconcile `<>` + `()` Before Mutating Files:**
    * Cross-check what the prior session finished, what holds or boundaries remain active (`0: AWAIT`, `Project` drive rules, mirror holds), and what Seanje asks right now.
 
@@ -277,6 +277,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Faithful Execution Over Perfection:** Catch misses early, check `<>` against `()`, and keep root fixes inside the persistent substrate and tested Go tools.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-06`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-23`, `CPI_SI_SESSION_BOOTSTRAP_V020_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

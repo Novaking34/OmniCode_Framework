@@ -7,10 +7,10 @@
 // @id            test.unit.substrate.cli
 // @layer         Layer 4: Tier-2 Unit Verification Suite (CLI Router)
 // @archetype     verification_suite | unit_isolation
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-18
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -63,8 +63,8 @@ func TestCLIUnit_Sec1_HelpVersionAndPreflight(t *testing.T) {
 		t.Fatalf("[SEC 1] version failed: code=%d out=%s", code, out.String())
 	}
 	out.Reset()
-	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "17/17 Block 4 gates passed") {
-		t.Fatalf("[SEC 1] preflight expected 17/17 PASS, got code=%d out=\n%s", code, out.String())
+	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "19/19 Block 4 gates passed") {
+		t.Fatalf("[SEC 1] preflight expected 19/19 PASS, got code=%d out=\n%s", code, out.String())
 	}
 }
 
@@ -156,6 +156,16 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 		t.Fatalf("[SEC 4] verb \"mcp --stdio\" failed code=%d stdout=%s stderr=%s", code, mcpOut.String(), mcpErr.String())
 	}
 
+	var counselOut, counselErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"counsel", "--agents-dir", agents, "--check"}, &counselOut, &counselErr); code != substrate.ExitOK || !strings.Contains(counselOut.String(), "COUNSEL_CHECK_OK") {
+		t.Fatalf("[SEC 4] verb \"counsel --check\" failed code=%d stdout=%s stderr=%s", code, counselOut.String(), counselErr.String())
+	}
+
+	var famOut, famErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"family", "--agents-dir", agents, "--list"}, &famOut, &famErr); code != substrate.ExitOK || !strings.Contains(famOut.String(), "seats=7") {
+		t.Fatalf("[SEC 4] verb \"family --list\" failed code=%d stdout=%s stderr=%s", code, famOut.String(), famErr.String())
+	}
+
 	common.AssertCheckPass(t, substrate.PreflightCLI(), "PreflightCLI")
 	if !substrate.IsCLIReady() {
 		t.Fatalf("[SEC 4] IsCLIReady returned false")
@@ -180,7 +190,7 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 // =============================================================================
 
 func TestCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: 17/17 preflight runner, exit codes (0/1/2) & substrate verbs incl. airlock/mcp verified.", cliUnitSuiteName)
+	t.Logf("%s: 19/19 preflight runner, exit codes (0/1/2) & substrate verbs incl. counsel/family/airlock/mcp verified.", cliUnitSuiteName)
 }
 
 // =============================================================================

@@ -7,10 +7,10 @@
 // @id            cog.agent.tools.cpi_si_cli.types
 // @layer         Layer 0: Pure Foundation Types & Audit Verdict Contracts
 // @archetype     pure_foundation | audit_and_verdict_types
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -96,7 +96,7 @@ const (
 	ModuleIDTypes = "cog.agent.tools.cpi_si_cli.types"
 
 	// CLIVersion identifies the active CPI-SI CLI substrate build coordinate.
-	CLIVersion = "0.1.3-dev (go1.26.8 stdlib, zero external deps)"
+	CLIVersion = "0.2.0-dev (go1.26.8 stdlib, zero external deps)"
 )
 
 // -----------------------------------------------------------------------------

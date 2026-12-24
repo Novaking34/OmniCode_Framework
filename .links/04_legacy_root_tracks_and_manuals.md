@@ -9,9 +9,9 @@
 | `.gitignore` | 262 L / 9.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitignore) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.gitignore) |
 | `.gitmodules` | 100 L / 5.0 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitmodules) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.gitmodules) |
 | `.markdownlint.json` | 9 L / 120 B | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.markdownlint.json) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.markdownlint.json) |
-| `AGENTS.md` | 310 L / 17.0 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/AGENTS.md) |
+| `AGENTS.md` | 338 L / 19.7 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/AGENTS.md) |
 | `Cargo.lock` | 167 L / 4.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Cargo.lock) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/Cargo.lock) |
-| `Cargo.toml` | 421 L / 58.6 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Cargo.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/Cargo.toml) |
+| `Cargo.toml` | 472 L / 65.8 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Cargo.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/Cargo.toml) |
 | `README.md` | 466 L / 33.0 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/README.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/README.md) |
 | `manifest.omni` | 712 L / 35.9 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/manifest.omni) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/manifest.omni) |
 | `manifest.tape` | 429 L / 21.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/manifest.tape) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/manifest.tape) |

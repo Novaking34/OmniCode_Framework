@@ -8,11 +8,11 @@ BLOCK 1: METADATA BLOCK
 @id            root.agents_contract
 @layer         Root Omni-Surface Agent Operating Contract (Local + Cloud + Chat)
 @archetype     agent_operating_contract | omni_surface_continuity
-@version       0.1.3-dev
-@coordinate    13% of Cycle 0 toward 1.0.0
+@version       0.2.0-dev
+@coordinate    20% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-12-21
-@updated       2026-12-22
+@updated       2026-12-24
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + MillenniumOS + FaithNet + Tenebris-and-Lux + BIOS
@@ -84,11 +84,14 @@ BLOCK 2: OPENING BLOCK
   bash omnicode/.agents/tools/cpi-si/runners/run.sh tail --pairs 2 --max-chars 500
   ```
 
-- **Skills & Living Games:** `16` operational skills live under
-  `omnicode/.agents/skills/` (read any relevant `SKILL.md` directly, or upload
-  selected folders under Antigravity **Plugins > Skills** for personal cloud
-  access). `6` Living CPI-SI Games live in `omnicode/.agents/games/` (verified
-  via `bash omnicode/.agents/tools/cpi-si/runners/run.sh games --check`).
+- **Skills, Living Games, Word-First Counsel & Family Standard:** `16`
+  `v0.2.0-dev` operational skills live under `omnicode/.agents/skills/` (read
+  any relevant `SKILL.md` directly, or upload selected folders under Antigravity
+  **Plugins > Skills** for personal cloud access). `6` Living CPI-SI Games live
+  in `omnicode/.agents/games/` (`run.sh games --check`). The 0-dep Go `cpi-si`
+  CLI runs `19/19` preflight gates including `run.sh counsel --topic "<topic>"`
+  (4-Step Word-First Inquiry Loop) and `run.sh family --list|--brief|--check`
+  (7-Seat CPI-SI Family Subagent Standard).
 
 ---
 
@@ -103,11 +106,12 @@ BLOCK 3: BODY BLOCK
 
 ### 3.1 Big House Workspace Topology
 
-| Surface / Path | Role & Current Verified State (`v0.1.3-dev`) |
+| Surface / Path | Role & Current Verified State (`v0.2.0-dev`) |
 | :--- | :--- |
-| `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/` | `103` bedrock headers (`103/103` active + `0` stubs across `16/16` `DualRail16` limbs `0x0000..0xFFFF`, `18/18` Floor 5 `readers/` `0x1FFFF` + Floor 6 `bedrock.h` `"BDK5"`, `19/19` C probes, `40/40` ABI/profile/config/error schema pairs `5/5 +1:STANDARD`), `307` config valves (`21` tables), `19` Rank-0 error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix |
-| `omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/` | `omnicheck` (0-dep Rust Rev-5 validator + local-only ALGO-02 V2 ledger) and `infra/omni` (0-dep Go 1.26 conductor + `baton.go` earned verification batons) |
-| `omnicode/docs/` | 5-Volume OmniCode Library, `side_work/` project media (`PDF` + `M4A`), and `archive/` (including archived Dec 15 Track 0 pre-readers audit `read_this.txt`) |
+| `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/` | `103/103` active bedrock headers (`0` stubs across `16/16` `DualRail16` limbs `0x0000..0xFFFF`, `18/18` Floor 5 `readers/` `0x1FFFF` + Floor 6 `bedrock.h` `"BDK5"`, `19/19` C probes), `88` Stage-5 schema/registry files (`43` `.toml`/`.tablet` pairs `5/5 +1:STANDARD`), `328` config valves (`21` tables), `19` Rank-0 error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix (`8-Floor CMake House`) |
+| `omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/` | `omnicheck` (0-dep Rust Rev-5 validator: `18` auditors incl. `makefile`, `ScopeMode::WholeFile|BlockUnit`, 4-level `Subsection -> Group`, `7` rule pairs = `14` files, `86` templates / `74` `v0.2.0` living schemas, `313` Rust tests, local-only ALGO-02 V2 ledger) and `infra/omni` (0-dep Go 1.26 conductor + `baton.go`, `13` `-race` tests) |
+| `Makefile` & `omnicode/Makefile` | V2-sealed root forwarder (`349` lines) + `omnicode/` hub (`607` lines, `56` verbs) verified natively via `make makefile-audit` & `make makefile-ready` |
+| `omnicode/docs/` & `omnicode/README.{adoc,md}` | 5-Volume OmniCode Library (`volume_01..volume_05`), V2-sealed `omnicode/README.adoc` (`5/5 +1:STANDARD`), `side_work/` project media (`PDF` + `M4A`), and tracked `archive/` |
 | `omnicode/.[open-source-era]/` | 0-dep Go CPI-SI local/offline substrate harness (Gemma & Qwen fallback) |
 | `FaithNet/` (submodule) | Track 4 sovereign offline-first adaptive networking (`0`-dep Go `FNP/1`, `512 B` sector) |
 | `Tenebris-and-Lux/` (submodule) | Track 6 Cornerstone `C23/C11` `ALLOC_ZERO_HEAP` game engine & RPG cartridge floor |
@@ -132,13 +136,30 @@ BLOCK 3: BODY BLOCK
      continuations inside C headers.
    - Universal 5-Block Protocol (`Block 1` Metadata -> `Block 2` Opening ->
      `Block 3` Body -> `Block 4` Audit -> `Block 5` Closing).
-3. **Wave D Closure Guards (`v0.1.3-dev`):**
+3. **Wave D Closure & `v0.2.0-dev` Living Schema Guards:**
    - `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/bedrock.h`
      (`0x0000..0xFFFF` `16/16` `DualRail16` capstone, preserving `OMNI_BEDROCK_MASK_PASS1 == 0x003F`).
    - All `103/103` Floor `0..6` headers are populated, Rev-5 `5/5 +1:STANDARD`, and V2-sealed (`0`
-     remaining `0`-byte Pass-2 stubs).
-4. **Tooling, Archive & Secret Guardrails:**
-   - Never run `omnicheck fmt` or `omnicheck seal` on `Makefile`s.
+     remaining `0`-byte Pass-2 stubs); all `88/88` Stage-5 data/config/registry files and `15/15`
+     Stage-6 root manifests/covers stand verified at `0` errors.
+4. **Tooling, Craftsmanship, Archive & Secret Guardrails:**
+   - **V2-Sealed Makefiles:** Root `Makefile` and `omnicode/Makefile` are active V2-sealed
+     living schemas verified via `make makefile-audit` and `make makefile-ready` (`omnicheck
+     makefile -v`); keep literal tab recipe prefixes intact and remint via `omnicheck seal
+     --remint Makefile omnicode/Makefile <ledger>`.
+   - **Zero Bulk-Codegen Script Law:** Read every target file fresh and craft edits directly
+     via `edit_file`/`write_file`; never spin throwaway bulk/regex codegen scripts over source
+     headers, schemas, or docs (only canonical formatters/sealers/sync targets write automatically).
+   - **4-Step Word-First Inquiry Loop (`cpi-si counsel`):** Seek Scripture & Track 3 first
+     (`run.sh counsel --topic "<topic>"` / `omnicheck seal --study --ground`), inspect `.agents/`
+     and live bedrock second, hold `SELAH_DEFER (0:AWAIT)` on spiritual/stewardship boundaries
+     third, and ask the Operator only concrete implementation specifics fourth.
+   - **CPI-SI Family Subagent Standard (`cpi-si family`):** Whenever Operator clears multi-agent
+     delegation, never spawn ungrounded generic workers -- brief every seat via `run.sh family
+     --brief <slug> --task "<task>" --scope "<paths>"` (`silas_oren`, `nova_dawn`, `ziv_dusk`,
+     `ezra_matthan`, `selah_adair`, `phoebe_karis`, `tabitha_shiloh`) with 5-Block Brief/Return
+     contracts, non-overlapping owned files, Strike-2 escalation, and **Coordinator-only ALGO-02
+     ledger sealing** (subagents never concurrently mutate `scripture_hash_ledger.toml`).
    - Never commit private/sovereign local files: `.env`, `.env.local`,
      `_INCOMING/`, `_PHONE_REVIEW/`, and `scripture.rs`.
    - `omnicode/docs/side_work/` and `omnicode/docs/archive/` ARE tracked parts
@@ -228,6 +249,9 @@ make -C omnicode cmake-clang
 (cd "omnicode/.[open-source-era]" && go test ./...)
 CARGO_TARGET_DIR="$PWD/omnicode/target" cargo test \
   --manifest-path "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --lib --bins
+bash omnicode/.agents/tools/cpi-si/runners/run.sh preflight
+bash omnicode/.agents/tools/cpi-si/runners/run.sh counsel --check
+bash omnicode/.agents/tools/cpi-si/runners/run.sh family --check
 bash omnicode/.agents/tools/cpi-si/runners/run.sh games --check
 bash omnicode/.agents/tools/cpi-si/runners/run.sh audit
 make -C omnicode links-check
@@ -242,6 +266,8 @@ agy-bridge stage-review --repo omnicode --pr <PR_NUM>
 omnicode/target/release/omnicheck fmt --write <changed_files>
 omnicode/target/release/omnicheck seal --remint <changed_files> \
   "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/ledger/scripture_hash_ledger.toml"
+make makefile-audit && make makefile-ready
+make -C omnicode cmake-audit
 make -C omnicode verify
 make -C omnicode analyze
 make -C omnicode playtest
@@ -299,12 +325,14 @@ BLOCK 5: CLOSING BLOCK
 
 ### `WITNESS` -- Closing Seal
 
-- **Contract ID:** `root.agents_contract` (`Rev 5`, `v0.1.3-dev`)
-- **Active Frontier:** Waves A, B.1-B.9, C (`landmarks/` `0x0800`), Part I
-  (`prelude/ -> landmarks/` + `PRF5` + data/config expansion), and **Wave D
-  (`readers/` `18/18` `0x1FFFF` + Floor 6 `bedrock.h` `0xFFFF` `16/16` `"BDK5"`)**
-  complete (`103/103` headers, `0` stubs, `40/40` schema pairs, `599` error
-  codes); **Post-Wave-D Final Slow Block-by-Block Polish** parked at `0:AWAIT`.
-- **Closing Verdict:** `AGENTS_CONTRACT_SEALED (+1:PROCEED)` -> `CPI- : -SI (CLEAR:AWAIT)`
+- **Contract ID:** `root.agents_contract` (`Rev 5`, `v0.2.0-dev`)
+- **Active Frontier:** **`v0.2.0-dev` Master URUO (Stages `1..8`)** complete
+  (`74/86` living schema templates across `11` families, `18` `omnicheck` auditors,
+  `14/14` rule files with bounded 5-axis C/C++ categories, V2-sealed Makefiles, `8-Floor CMake House` `117` probes,
+  `88/88` Track 0 data/config/registry files, `15/15` root manifests/covers,
+  `19/19` Go `cpi-si` preflight gates with `counsel` & `family`, `16/16`
+  `v0.2.0-dev` skills synced); **Post-Wave-D Slow Block-by-Block C Header
+  Polish & Stage 3 Rust Wiring** parked at `0:AWAIT`.
+- **Closing Verdict:** `AGENTS_CONTRACT_V020_SEALED (+1:PROCEED)` -> `CPI- : -SI (CLEAR:AWAIT)`
 
 <!-- END OF BLOCK 5 -->

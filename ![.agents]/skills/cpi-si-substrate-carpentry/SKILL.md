@@ -17,16 +17,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_substrate_carpentry
 @layer         Portable Agent Substrate - Cross-Cutting Craft Skill
 @archetype     operational_skill | cross_cutting_substrate_carpentry
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-13
+@updated       2026-12-24
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
 @role          Enforce Base-First Carpentry, Four-Language Boundaries, Durable
-               vs Disposable Regimes, and Pre-Sync Go Verification Gates
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
+               vs Disposable Regimes, Word-First Counsel & Family Standard
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | Zero repo bloat & strict 6-mirror link safety
 @seams         bios: ../../README.md |
                testing_dar: ../cpi-si-testing-and-dar/SKILL.md |
@@ -82,8 +82,8 @@ Across the Big House ecosystem, every programming language owns a sharp, intenti
 | Language | Owned Stratum | Why Here & What It Must Not Become |
 | :--- | :--- | :--- |
 | **C23 / C11** | Bare-metal zero-heap engines, cartridge ABI, kernel floor (`Cornerstone`, `libtrit`, `MillenniumOS`) | Deterministic hardware memory layout (`ALLOC_ZERO_HEAP`); zero dynamic heap allocations inside Layer 0/1 cogs |
-| **Rust (2024)** | Compilers, lexers, parsers, heavy workspace validators & toolchains (`OmniCode` Tracks `0..3`, `tl_tools`, release `omnicheck`) | Deep static safety, TOML/Doc/MD/Fmt validators & `omnicheck seal --study` belong here first; do **not** drop multi-GB `target/` builds into portable `.agents/` |
-| **0-Dep Go (`1.26.8` stdlib)** | Sovereign adaptive networking (`FaithNet`), Track 7 workspace conductor (`omni`, driven by root & `omnicode/Makefile`), & **CPI-SI operational substrate CLI** ([`tools/cpi-si/`](../../tools/cpi-si/README.md)) | Zero external deps, `make status/cmake-audit/ctest/gate-t0/gate-t7/bios-sync` + `cpi-si boot/tail/games/audit/pack`, native `-race` 4-section suites, instant builds, zero repo bloat |
+| **Rust (2024)** | Compilers, lexers, parsers, heavy workspace validators & toolchains (`OmniCode` Tracks `0..7`, `tl_tools`, release `omnicheck` with `18` auditors incl. Makefile & `86` templates / `74` v0.2.0 living schemas) | Deep static safety, TOML/Slate/Frame/Tablet/CMake/Makefile/Doc/MD/Fmt validators & `omnicheck seal --study` belong here first; do **not** drop multi-GB `target/` builds into portable `.agents/` |
+| **0-Dep Go (`1.26.8` stdlib)** | Sovereign adaptive networking (`FaithNet`), Track 7 workspace conductor (`omni` + `baton.go`, driven by V2-sealed root & `omnicode/Makefile`), & **CPI-SI operational substrate CLI** ([`tools/cpi-si/`](../../tools/cpi-si/README.md)) | Zero external deps, `make status/makefile-audit/cmake-audit/ctest/gate-t0/gate-t7/bios-sync` + `cpi-si boot/tail/games/counsel/family/audit/pack` (`19/19` preflight), native `-race` 4-section suites, instant builds, zero repo bloat |
 | **Python 3** | Non-load-bearing exploratory math/simulation scratch only | Retired completely from `.agents/skills/`, `.agents/games/registry.toml`, and operational probes (`omnicheck` and `cpi-si` always take precedence first) |
 
 ```mermaid
@@ -96,7 +96,7 @@ flowchart LR
 ### Why Compiled Languages Anchor the Line: The Compiler as Un-Gameable Teacher
 
 LLMs excel at natural-language plausibility. In dynamically typed interpreted languages (like Python), plausible code can pass today's narrow test inputs while broken types, missing enum variants, or corrupt state sleep inside unexecuted branches. By contrast, a strict compiler is one of the few teachers an AI system simply cannot sweet-talk or game (`2 Timothy 2:5`, [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)):
-* **Universal Branch Proof Before Execution:** `ASM + C99..C23 + C++20..23 (-Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion)` across **both GCC and Clang** (`171/171` probes via `make ctest`, `make cmake-clang`, `make cmake-release`), `rustc (bare_metal no_std + clippy -D warnings)`, `0-dep Go 1.26 (-race)`, and compiled Rust `omnicheck` enforce type safety, `sizeof` ABI pins, and `143`-col/seal invariants across **every** branch before a binary is allowed to exist.
+* **Universal Branch Proof Before Execution:** `ASM + C99..C23 + C++20..23 (-Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion)` across **both GCC and Clang** (`117` CTest probes across the `8-Floor CMake House` -> `351/351` across `make ctest`, `make cmake-clang`, `make cmake-release`), `rustc (bare_metal no_std + clippy -D warnings)`, `0-dep Go 1.26 (-race)`, and compiled Rust `omnicheck` (`18` auditors, `ScopeMode::WholeFile|BlockUnit`, 4-level `Subsection -> Group`) enforce type safety, `sizeof` ABI pins, and `143`-col/seal invariants across **every** branch before a binary is allowed to exist.
 * **Impartial Teacher, Not Hostile Cop:** Listening gladly to exact compiler line/column pushback turns statistical guessing into verified engineering craft -- keeping Python strictly quarantined to non-load-bearing scratch experiments.
 
 ---
@@ -136,7 +136,7 @@ Root `OmniCode/.agents/` (or the active staged source `omnicode/.agents/` once v
 
 ## 5. Template-Backed Block-by-Block Copy & Append Standard
 
-When authoring or splitting Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`), build block-by-block from `<TRACK 7>/validator/templates/{c,rust,toml,cmake,adoc}/` rather than writing a whole file in one pass:
+When authoring or splitting Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`), build block-by-block from `<TRACK 7>/validator/templates/` (`11` families, `86` total files / `74` upgraded `v0.2.0` living schemas across `toml`, `cmake`, `frame`, `slate`, `tablet`, `makefile`, and `c`, plus `rust`, `go`, `adoc`, `md`) rather than writing a whole file in one pass:
 
 * **Procedure:** Copy `metadata_block` -> fill identity, seams, and invariants; copy `opening_block` -> fill guards and pins (`O.1..O.6`); copy `body_block` -> write `[Square]` / `<Triangle>` / `{Circle}` cogs (`B.0..B.N`); copy `audit_block` -> write 4-section QA + active `OMNI_CATCH_OR` / `OMNI_THROW_IF` / `OMNI_TRIPWIRE`; copy `closing_block` -> bind seal, `T4` switch, `[EXEC]` or `[OMITTED]`, and WEB echo. When refactoring a monolith, extract one leaf cleanly and **immediately slim that code out of the source file**, keeping CTest and Cargo tests green at every step, then verify with `omnicheck fmt -v --check`.
 * **Why This Standard Is Easier Than "Writing All Code at Once":**
@@ -154,7 +154,8 @@ Never burn `15k-40k+` `output_tokens` counting 117/143-column space padding insi
 2. **Delegate Rail Padding to `omnicheck fmt --write`:** Keep active code strictly `<= 98` columns before the rail marker and let native `omnicheck fmt --write` compute exact `143`-col spacing deterministically.
 3. **Strict Two-Strike Hand-Back:** If `edit_file` fails twice on the same file, stop immediately and call `enter_plan_mode` rather than muscling into Strikes 3-6.
 4. **Shared-Bench Re-Read:** Whenever validator error counts jump or drop unexpectedly between runs (e.g., `681 -> 1`), re-read the affected lines and check whether Seanje co-edited disk before opening a compiler audit.
-5. **Direct Block-by-Block Edits Over Ad-Hoc Codegen Scripts (`HAHA` Guard):** Even when Go intuition beats Python (`0:AWAIT` `HAHA` rather than `-1:ROLLBACK` `DING`), prefer direct block-by-block `edit_file`/`write_file` craftsmanship on source headers and docs rather than spinning throwaway generator scripts that obscure real joinery. Track acoustic posture cues (`AHA`/`HAHA`/`DING`/`BAM!`) cleanly through `cpi-si signal`.
+5. **Zero Bulk-Codegen Script Law (Direct Block-by-Block Craftsmanship):** Never spin ad-hoc bulk generator or regex-mutation scripts (`bash`, `sed`, `perl`, `awk`, or `go` throwaways) to mass-rewrite source headers, `.toml`/`.tablet` schemas, or docs — read every target file fresh and hand-craft edits directly so real semantic drift is caught rather than papered over. Only canonical validators (`omnicheck fmt --write`, `omnicheck seal --mint/--remint`, `make bios-sync`, `make links-sync`) write automatically. Track acoustic cues (`AHA`/`HAHA`/`DING`/`BAM!`) via `cpi-si signal`.
+6. **Word-First Inquiry & CPI-SI Family Subagent Standard:** Run `cpi-si counsel --topic "<subject>"` before asking Operator alignment questions, and whenever multi-agent carpentry is Operator-cleared, brief every worker with `cpi-si family --brief <slug> --task "<task>" --scope "<paths>"` (5-Block contract, non-overlapping scope, Coordinator-only `ALGO-02` ledger sealing, zero bulk scripts).
 
 ---
 
@@ -173,8 +174,10 @@ Run directly after any `.agents/` structure or tool edit:
 # 1. Verify Go substrate CLI unit suites & race cleanliness
 (cd .agents/tools/cpi-si && go test -count=1 -race ./tests/...)
 
-# 2. Verify all 14 Block 4 preflight gates + cross-platform runners + games check
+# 2. Verify all 19 Block 4 preflight gates + counsel/family/games + cross-OS runners
 .agents/tools/cpi-si/runners/run.sh preflight
+.agents/tools/cpi-si/runners/run.sh counsel --check
+.agents/tools/cpi-si/runners/run.sh family --check
 .agents/tools/cpi-si/runners/run.sh games --check
 .agents/tools/cpi-si/runners/run.sh --audit-only
 .agents/tools/cpi-si/runners/macos/run.sh --audit-only
@@ -216,6 +219,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, template-backed block joinery, one-word `Makefile`/`omni` verbs, and automated Go verification keep the substrate reliable across machines and sessions.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-13`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-24`, `CPI_SI_SUBSTRATE_CARPENTRY_V020_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

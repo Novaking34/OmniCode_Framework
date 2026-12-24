@@ -19,16 +19,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_ladder_and_baton
 @layer         Portable Agent Substrate - Cross-Cutting Interlocking Skill
 @archetype     operational_skill | cross_cutting_ladder_and_baton_interlocking
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-19
-@updated       2026-12-19
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + MillenniumOS + FaithNet + Cornerstone + ~/.gemini
 @role          Mental Model for Parallel/Multi-Baton Crossing-Ladder Flow,
                Earned Joint Supply & Four-Layer Non-Circular Interlocking
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | Prov 4:12 Not Straitened, Not Stumbling
 @seams         bios: ../../README.md |
                omnicode_wf: ../omnicode-workflows/SKILL.md |
@@ -163,6 +163,17 @@ Before wiring a dependency, readiness check, loop, concurrency pool, or Scene-Re
 
 ---
 
+## 6. Track 7 Stratified Test & Lint `(Ladder, Rung)` Interlocking (`infra/omni`)
+
+Never trap an entire multi-language toolchain behind a single monolithic `"t7:test"` baton that runs slow E2E suites before fast unit checks or discards all cleared work when one late test fails. Apply the exact `(Ladder, Rung)` interlocking topology inside Track 7 `infra/omni` (`baton.go` + `runner.go`):
+
+1. **Ladder A (Rust `validator/omnicheck` -- bottom-up fail-fast):** Climb `rust_lib` (`--lib`) -> `rust_bins` (`--bins`) -> `rust_unit` (`unit_tests`) -> `rust_functional` (`functional_tests`) -> `rust_integrated` (`integrated_tests`) -> `rust_doc` (`--doc`) -> `rust_sys_fast` (`system_tests -- --skip auditors::`, covering `main`, `cli::`, `rules::`) -> `rust_sys_auditors` (`system_tests auditors::`, full live Track 0/7 sweep last).
+2. **Ladder B (Go `infra/omni` -- independent sibling ladder):** Climb `go_vet` (`go vet ./...`) -> `go_race` (`go test -count=1 -race ./tests/...`). Editing Rust code never invalidates Go batons; editing Go code never invalidates `rust_lib`..`rust_sys_fast`.
+3. **Stratified Lint (`lint t7`):** Split into `rust_clippy`, shared `go_vet` (`t7:test:go_vet` reused in `0ms` inside `gate t7`), and `self_audit`.
+4. **Immediate Per-Rung Persistence & Multi-Seat Interlocking:** Mint and save each rung's SHA-256 input-cone baton the instant that rung clears. If an upper rung fails during iteration, every lower rung that already passed stays trusted at `[BATON +1:PROCEED]` (`0ms`) on the retry. Likewise, whenever Operator-cleared multi-seat `cpi-si family --brief` workers run in parallel, assign strictly disjoint owned file paths so parallel batons never collide on `scripture_hash_ledger.toml` (Coordinator-only ALGO-02 sealing), and run `cpi-si counsel` before escalating cross-track alignment forks.
+
+---
+
 <!--
 ================================================================================
 BLOCK 4: AUDIT PROCEDURES BLOCK
@@ -216,13 +227,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` -- Linked Substrate Anchors
 
 * Portable BIOS Index & Language Pillars: [`.agents/README.md`](../../README.md), [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`GRAMMAR.md`](../../language/reference/GRAMMAR.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
-* Architecture Vision, Scene-Reel & Reflective Lineage: [`omnicode_architecture_and_vision.md`](../../plans/vision/omnicode_architecture_and_vision.md), [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`Journal 014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json)
+* Architecture Vision, Scene-Reel & Reflective Lineage: [`omnicode_architecture_and_vision.md`](../../plans/vision/omnicode_architecture_and_vision.md), [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`Journal 014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json)
 * Sibling Core & Domain Skills: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md), [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-concept-evolution`](../cpi-si-concept-evolution/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md)
 * Codebase Interlocking Witnesses (Outside `.agents/`): `manifest.omni` (Law Four), `<TRACK 0>/include/bedrock/prelude.h`, `<TRACK 0>/include/bedrock/time/pacer.h`, `<TRACK 0>/include/bedrock/std/arena.h`, `<TRACK 0>/include/registry.toml`, `<TRACK 7>/infra/omni/internal/runner/concurrency.go`
 
 ### `COMMIT` -- Closing Seal
 
 * **Crossing Ladders, Parallel Batons, Zero Circularization:** Walk without straitened rigidity and run without loose stumbling (`Proverbs 4:12`, `2 Corinthians 3:6`, `Ezekiel 1:12, 16`, `Joel 2:7-8`, `Deuteronomy 2:3` <-> `Hebrews 12:1` `.81[0----]`, `Nehemiah 3:2, 4`, `Ephesians 4:16`).
-* **Status:** `@created 2026-12-19` / `@updated 2026-12-19`, `CPI_SI_LADDER_AND_BATON_INTERLOCKING_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-19` / `@updated 2026-12-23`, `CPI_SI_LADDER_AND_BATON_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

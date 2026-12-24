@@ -7,10 +7,10 @@
 // @id            cog.agent.tools.cpi_si_cli.skills
 // @layer         Layer 2: Operational Tooling (YAML Frontmatter & Skill Roster)
 // @archetype     skill_discovery | yaml_frontmatter_parser
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -93,19 +93,25 @@ const (
 // SkillEntry captures parsed discovery metadata for one `SKILL.md` file.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Holds a skill's canonical name, description, folder, and whether it is a
-// cross-cutting studio skill or an opt-in domain compass.
+// Holds a skill's canonical name, description, version, folder, whether it is
+// a cross-cutting studio skill or an opt-in domain compass, and whether it
+// carries Word-First Inquiry and CPI-SI Family Subagent guidance.
 //
 // ### For Systems Programmers & Engine Architects:
 // Populated deterministically from Line-1 YAML frontmatter plus Block 1
-// `@archetype` / `@layer` scope classification.
+// `@id`/`@version`/`@updated`/`@archetype` headers and posture markers.
 type SkillEntry struct {
-	DirName     string
-	Name        string
-	Description string
-	Scope       string
-	HasYAML     bool
-	FilePath    string
+	DirName      string
+	ID           string
+	Name         string
+	Version      string
+	Updated      string
+	Description  string
+	Scope        string
+	HasYAML      bool
+	HasWordFirst bool
+	HasFamilyStd bool
+	FilePath     string
 }
 
 // =============================================================================
@@ -205,6 +211,37 @@ func classifySkillScope(text, name, dirName string) string {
 	return ScopeCrossCutting
 }
 
+// ParseSkillMeta extracts Block 1 `@id`, `@version`, `@updated`, and v0.2.0
+// Word-First / CPI-SI Family markers from raw `SKILL.md` text.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Surfaces each skill's coordinate version and whether it embeds Word-First
+// Scripture inquiry and Family Subagent delegation discipline.
+//
+// ### For Systems Programmers & Engine Architects:
+// Bounded single-pass line scan with zero regular expressions.
+func ParseSkillMeta(text string) (id, version, updated string, hasWordFirst, hasFamilyStd bool) {
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	for _, ln := range lines {
+		trim := strings.TrimSpace(ln)
+		switch {
+		case id == "" && strings.HasPrefix(trim, "@id"):
+			id = strings.TrimSpace(strings.TrimPrefix(trim, "@id"))
+		case version == "" && strings.HasPrefix(trim, "@version"):
+			version = strings.TrimSpace(strings.TrimPrefix(trim, "@version"))
+		case updated == "" && strings.HasPrefix(trim, "@updated"):
+			updated = strings.TrimSpace(strings.TrimPrefix(trim, "@updated"))
+		}
+	}
+	lower := strings.ToLower(text)
+	hasWordFirst = strings.Contains(lower, "word-first") ||
+		strings.Contains(lower, "cpi-si counsel") ||
+		strings.Contains(lower, "seal --study")
+	hasFamilyStd = strings.Contains(lower, "cpi-si family") ||
+		strings.Contains(lower, "family subagent")
+	return id, version, updated, hasWordFirst, hasFamilyStd
+}
+
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.2: Directory Discovery & Roster Renderer
 // -----------------------------------------------------------------------------
@@ -243,13 +280,19 @@ func DiscoverSkills(agentsDir string) ([]SkillEntry, error) {
 		text := string(raw)
 		name, desc, hasYAML := ParseSkillFrontmatter(text)
 		scope := classifySkillScope(text, name, entry.Name())
+		id, version, updated, hasWordFirst, hasFamilyStd := ParseSkillMeta(text)
 		skills = append(skills, SkillEntry{
-			DirName:     entry.Name(),
-			Name:        name,
-			Description: desc,
-			Scope:       scope,
-			HasYAML:     hasYAML,
-			FilePath:    skillPath,
+			DirName:      entry.Name(),
+			ID:           id,
+			Name:         name,
+			Version:      version,
+			Updated:      updated,
+			Description:  desc,
+			Scope:        scope,
+			HasYAML:      hasYAML,
+			HasWordFirst: hasWordFirst,
+			HasFamilyStd: hasFamilyStd,
+			FilePath:     skillPath,
 		})
 	}
 
@@ -292,13 +335,21 @@ func RunSkills(agentsDir string, w io.Writer) error {
 		return err
 	}
 	for _, s := range core {
-		_, _ = fmt.Fprintf(w, "  - %-34s yaml=%v | %s\n", s.Name, s.HasYAML, TruncateRunes(s.Description, 90))
+		ver := s.Version
+		if ver == "" {
+			ver = "-"
+		}
+		_, _ = fmt.Fprintf(w, "  - %-34s yaml=%v ver=%-9s wf=%v fam=%v | %s\n", s.Name, s.HasYAML, ver, s.HasWordFirst, s.HasFamilyStd, TruncateRunes(s.Description, 72))
 	}
 	if _, err := fmt.Fprintln(w, "\n[Opt-In Domain Compasses]"); err != nil {
 		return err
 	}
 	for _, s := range domain {
-		_, _ = fmt.Fprintf(w, "  - %-34s yaml=%v | %s\n", s.Name, s.HasYAML, TruncateRunes(s.Description, 90))
+		ver := s.Version
+		if ver == "" {
+			ver = "-"
+		}
+		_, _ = fmt.Fprintf(w, "  - %-34s yaml=%v ver=%-9s wf=%v fam=%v | %s\n", s.Name, s.HasYAML, ver, s.HasWordFirst, s.HasFamilyStd, TruncateRunes(s.Description, 72))
 	}
 	return nil
 }

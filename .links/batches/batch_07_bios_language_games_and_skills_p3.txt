@@ -1,3 +1,6 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_006_convergence_divergence_and_what_the_race_missed.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_001_step1_toml_metadata_block_unit.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_002_step2_smart_fmt_and_track0_toml_floor.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_003_step3_toml_opening_block_classes_and_rollout.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_004_step4_toml_body_block_classes_subsections_and_ledger_grouping.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_005_step5_toml_audit_block_4x4_signals_and_dar_localization.md
@@ -40,6 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/methodology/06_paired_coding_vs_vibe_coding_and_surprises.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/proofs_and_bridges/02_trit_math_cube_model_and_formal_proofs.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/proofs_and_bridges/05_empirical_proof_run_and_c99_vs_c23_bridge.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/omnicode_v1_clean_room_runway.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/sovereign_ecosystem_bridge_and_offshoots_plan.md

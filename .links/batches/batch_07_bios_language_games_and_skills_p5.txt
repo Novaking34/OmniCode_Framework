@@ -1,3 +1,7 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/04_stage4_orchestrator_registry_gitignore.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/05_stage5_five_block_standards.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/06_stage6_post_eval_and_verification.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_cmake_t4_ladder_journal/07_final_template_sweep_and_standard_parity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_google_ai_ultra_and_colab_leverage_note.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-11-29_turn_operations_syntax_seed_note.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/2026-12-01_omnicode_docs_pull_posture_and_handoff.md
@@ -12,6 +16,7 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/mobile_inbox_2026_12_18_capture_light_ide_ping_ack_and_posture_check_1m_xbjhz.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/scripture_os_check_and_v2_hash_alignment_note.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/stage2_track0_headers_wave.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/active/v020_uruo_master_ladder_progress.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/bench-templates/mobile_inbox_note.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/bench-templates/quick_bench_note.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/bench-templates/report_out_draft.template.md
@@ -38,8 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-session-bootstrap/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-substrate-carpentry/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-testing-and-dar/SKILL.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-workshop-spark/SKILL.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/faithnet-workflows/SKILL.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/omnicode-doc-publishing/SKILL.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/omnicode-language-and-lineage/SKILL.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/omnicode-workflows/SKILL.md

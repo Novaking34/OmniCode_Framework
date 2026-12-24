@@ -7,10 +7,10 @@
 // @id            cmd.cpi_si.cli
 // @layer         Layer 4: Thin Imperative CPI-SI Substrate CLI Entrypoint
 // @archetype     operational | cli_entrypoint
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -176,9 +176,10 @@ func ExecuteToolSpecCard() string {
 			"| Module:   %-48s |\n"+
 			"| Deps:     0-Deps Pure Go Stdlib (Linux / macOS / Windows)  |\n"+
 			"| Verbs:    boot | host | reel | signal | hook | tail        |\n"+
-			"|           bench | games | skills | audit | pack | preflight|\n"+
+			"|           bench | games | skills | counsel | family        |\n"+
+			"|           audit | pack | sandbox | airlock | mcp | preflgt |\n"+
 			"+------------------------------------------------------------+",
-		ModuleIDMain+" (v0.1.3-dev, zero deps)",
+		ModuleIDMain+" (v0.2.0-dev, zero deps)",
 	)
 }
 

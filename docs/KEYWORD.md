@@ -8,15 +8,15 @@ BLOCK 1: METADATA BLOCK
 @id            root.docs.keyword_guide
 @layer         Living Language Guide (docs/ & .agents/language/)
 @archetype     living_guide | keyword_taxonomy_and_rosetta_stone
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-15
+@updated       2026-12-22
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Keyword Layer)
 @role          Audit manifest.tape Keywords & Decipher Symbol -> Keyword Forms
-@maturity      Rev 5 Compiler Alignment | Coordinate v0.1.3 (13%)
+@maturity      Rev 5 Compiler Alignment | Coordinate v0.2.0 (20%)
 @chassis       ascii-first | lowercase concept -> ALL CAPS keyword ladder
 @scale         O(1) bidirectional map: SYNTAX symbols <-> KEYWORD words
 @seams         in: docs/SYNTAX.md, docs/GRAMMAR.md, manifest.tape,
@@ -39,7 +39,7 @@ BLOCK 1: METADATA BLOCK
 
 *Where plain-keyboard symbols step upward into readable keywords without losing a single direction, border weight, or flipped meaning.*
 
-[![Coordinate](https://img.shields.io/badge/Coordinate-v0.1.3%20(Initial%20Setup)-2ea44f?style=flat-square)](../README.md)
+[![Coordinate](https://img.shields.io/badge/Coordinate-v0.2.0%20(Living%20Schemas)-2ea44f?style=flat-square)](../README.md)
 [![Syntax Pair](https://img.shields.io/badge/Paired%20With-SYNTAX.md-0969da?style=flat-square)](SYNTAX.md)
 [![Logic](https://img.shields.io/badge/Logic-T4%20Complete-8250df?style=flat-square)](../manifest.omni)
 
@@ -337,6 +337,10 @@ Because every border is simply **`Opening Wall -> Closing Wall`**, its keyword f
 | **`( ... ]`** | A Ctx $\to$ A Def | **`DEFINE`** *(or **`COMMIT`**)* | Turn a personal intention or thought into a concrete definition |
 | **`( ... }`** | A Ctx $\to$ THE Ctx | **`SHARE`** *(or **`OPEN`**)* | Open a private aside into shared living context |
 
+#### D. Composite Shape Algebra & Quarantine Discipline (As of 2026-12-22)
+
+Because [`SYNTAX.md` Step 11](SYNTAX.md#step-11-composite-shape-algebra----similar-forms-and-distinct-mechanisms-as-of-2026-12-22) builds dimensional forms (`S + S`) and functional mechanisms (`S_1 x S_2`) strictly out of the `4` pure borders (`LAW`, `DEF`, `CONTEXT`, `ASIDE`), `12` hybrid borders (`APPLY`, `SEAL`, `CAPTURE`, `PROJECT`, `CRYSTALLIZE`, `MANIFEST`), and existing Tier-1 operators (`::`, `&!`, `=:`, `|!`, `-->`, `<--!`, `!-->`, `<=>`), **Composite Shape Algebra introduces zero new `ALL CAPS` compiler keywords**. All `15` composite shape nouns (`<rectangle>`, `<cube>`, `<diamond>`, `<hourglass>`, `<airlock>`, `<pyramid>`, `<ring>`, `<figure_eight>`, `<spiral>`, `<house>`, `<baton>`, `<valve>`, `<cogwheel>`, `<compass>`, `<ratchet>`, plus triadic `<astrolabe>`/`<sovereign_engine>`) remain lowercase **`tier_2_quarantine`** concepts (`Category 8` in [`language_registry.json`](../omnicode/.agents/language/language_registry.json)) while shaping real `.frame` and `.slate` living templates cleanly on disk.
+
 ---
 
 ### 2.7 Math & Balanced Ternary Arithmetic Keywords
@@ -498,6 +502,8 @@ PROMPT ISA (L4): yes (+1:PROCEED/CLEAR)  ok (0:AWAIT/CATCH)  no (-1:ROLLBACK/THR
 4 PURE BORDERS:  < > LAW   [ ] DEF   { } CONTEXT   ( ) ASIDE
 6 OUT HYBRIDS:   < ] APPLY   < } MANIFEST   < ) SPEAK   [ } PROJECT   [ ) NUANCE   { ) FRAME
 6 IN  HYBRIDS:   [ > SEAL   { > CRYSTALLIZE   ( > TESTIFY   { ] CAPTURE   ( ] DEFINE   ( } SHARE
+SHAPES (TIER 2): <rectangle> <cube> <diamond> <hourglass>/<airlock> <pyramid> <ring> <figure_eight> <spiral>
+                 <house> <baton> <valve> <cogwheel> <compass> <ratchet>  (0 new ALL-CAPS keywords)
 ```
 
 </details>
@@ -513,7 +519,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Keyword Reference Audit Checks
 
-* **Complete `SYNTAX.md` + Math, Breaker/Reel, `27`-Register & Acoustic Coverage (`As of 2026-12-13`):** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) maps to a distinct keyword preserving operand order and direction (including causal guards `!-->` `GUARD_TO` and `<--!` `PROVIDED_FIRST`/`GATED_FROM`), alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CLEAR`, `CATCH`, `THROW`, `TRIPWIRE`), **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`), the **`27`-Pronoun Main Cast + `27`-Alias Register Rosetta** (`54` pairwise distinct lowercase tokens, Option 4 `@-7` `hal_ptr` vs `@-8` `cap48_u64`), and **Part 5 Living Onomatopoeia & Acoustic Signal Keywords** (`AHA`, `HAHA`, `DING`, `BAM!`, plus quarantined `<snap>` and `<mute>`).
+* **Complete `SYNTAX.md` + Math, Breaker/Reel, `27`-Register, Acoustic & Composite Shape Coverage (`As of 2026-12-22`):** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) maps to a distinct keyword preserving operand order and direction (including causal guards `!-->` `GUARD_TO` and `<--!` `PROVIDED_FIRST`/`GATED_FROM`), alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CLEAR`, `CATCH`, `THROW`, `TRIPWIRE`), **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`), the **`27`-Pronoun Main Cast + `27`-Alias Register Rosetta** (`54` pairwise distinct lowercase tokens, Option 4 `@-7` `hal_ptr` vs `@-8` `cap48_u64`), **Part 5 Living Onomatopoeia & Acoustic Signal Keywords** (`AHA`, `HAHA`, `DING`, `BAM!`, plus quarantined `<snap>` and `<mute>`), and **Section 2.6.D Composite Shape Algebra** keeping all `15` emergent shape nouns in lowercase `tier_2_quarantine` with zero keyword bloat.
 * **Freestanding Keyword Law & Three-Case Registers Verified:** Unguarded `FOCUS` resolves as `<FOCUS>` (`11`), yielding `FOCUS (= <FOCUS>, 11) > <focus> (10) > [FOCUS] (9) > [focus] (8) > {FOCUS} (5) > {focus} (4) > (FOCUS) (3) > (focus) (2) > focus (0)`, with `[ Proper Case ]` cast nouns isolated from `ALL CAPS` dictionary keywords and `lowercase` concepts.
 * **Complete 5-Block `manifest.tape` Alignment:** [`manifest.tape`](../manifest.tape) now implements the full `METADATA -> HEAD -> BODY (TAPE / ROLL) -> AUDIT (CATCH / THROW / TRIPWIRE) -> REEL (PLAY -> TRACK / SCENE)` lifecycle and `docs/KEYWORD.md` mirrors cleanly across `.agents/language/` and `~/.gemini/`.
 

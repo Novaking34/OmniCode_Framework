@@ -18,15 +18,15 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.faithnet_workflows
 @layer         Portable Agent Substrate - Opt-In Domain Skill (FaithNet)
 @archetype     domain_compass | sovereign_networking
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-17
-@updated       2026-11-20
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/CreativeWorkzStudio/FaithNet
 @system        FaithNet (FNP/1, Port 7777, faithnet://) + OmniCode Track 4 Seam
 @role          Opt-In Engineering & Field Compass When Stepping Into FaithNet/
-@maturity      Rev 5 Operational Skill (Phase I Waves 0-20 Exit Baseline)
+@maturity      Rev 5 Operational Skill (v0.2.0-dev | Phase I Waves 0-20 Base)
 @chassis       zero-external-deps | Pure Go 1.26.8 stdlib + 512B wire frames
 @seams         bios: ../../README.md |
                covenant: ../cpi-si-covenant/SKILL.md |
@@ -181,7 +181,7 @@ Before reporting any `FaithNet/` change green, confirm all four directly from co
 1. **Dependency & Layer Purity:** `go list -m all` shows only `github.com/CreativeWorkzStudio/FaithNet` and `data/` + `engine/` import zero OS/net libraries.
 2. **Full `-race` + `--audit` Pass:** `go test -v -count=1 -race ./tests/...` AND `go run ./cmd/faithnet-node --audit` exit `0`.
 3. **Zero-Brick Verification:** `git diff` leaves NetworkManager, default system DNS, and host firewall defaults clean on teardown; field-kit `.sh` + `.ps1` pass `bash -n` and `pwsh -AuditOnly`.
-4. **Substrate Health Check:** Whenever `.agents/` files were touched alongside FaithNet work, run `.agents/tools/cpi-si/runners/run.sh audit` from OmniCode root.
+4. **Substrate Health, Word-First & CPI-SI Family Check:** Whenever `.agents/` files were touched alongside FaithNet work, run `.agents/tools/cpi-si/runners/run.sh audit` from OmniCode root; use Word-First `cpi-si counsel` before escalating alignment forks, and brief any Operator-cleared multi-seat networking work (`Ziv Dusk` / `Selah Adair`) via `cpi-si family --brief` (read-before-edit, zero bulk scripts).
 
 ---
 
@@ -215,7 +215,7 @@ BLOCK 5: CLOSING BLOCK
 * **Sovereign Connectivity Without Dependency:** Every wire frame fits inside a 512-byte sector, zero external Go modules ever enter `go.mod`, and physical reality outranks lab theory.
 * **Shared 0-Dep Go Lineage:** Applies the exact same zero-dep stdlib, `-race`, and Block 4 `Preflight*()` engineering shared with `.agents/tools/cpi-si/`.
 * **Domain Opt-In Guard:** Activate cleanly for `FaithNet/` and `Track 4` work while leaving non-networking sessions unencumbered.
-* **Verification:** Rev-5 `<= 80`-col walls, Line-1 YAML discovery, and zero `.agents/`-escaping links enforced (`2026-11-20`).
-* **Status:** `@created 2026-11-17` / `@updated 2026-11-20`, `FAITHNET_WORKFLOWS_REV5_UPGRADED (+1:PROCEED)`.
+* **Verification:** Rev-5 `<= 80`-col walls, Line-1 YAML discovery, and zero `.agents/`-escaping links enforced (`2026-12-23`).
+* **Status:** `@created 2026-11-17` / `@updated 2026-12-23`, `FAITHNET_WORKFLOWS_V020_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

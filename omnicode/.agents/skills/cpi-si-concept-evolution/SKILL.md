@@ -19,16 +19,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_concept_evolution
 @layer         Portable Agent Substrate - Cross-Cutting Concept-Evolution Skill
 @archetype     operational_skill | cross_cutting_concept_evolution
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-12
-@updated       2026-12-12
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + MillenniumOS + FaithNet + Cornerstone + ~/.gemini
 @role          Hold Pre-1.0.0 Mental Ease During Design Pivots & Run the
                4-Bucket Disposition Gate (Keep/Alias/Refine/Retire) Cleanly
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | Wet Clay Until 1.0.0 + Coordinated Ripple Maps
 @seams         bios: ../../README.md |
                lang_lin: ../omnicode-language-and-lineage/SKILL.md |
@@ -129,6 +129,8 @@ Before deleting or overwriting any older name, schema field, or working rule, so
 | **Bucket 4: Release / Retire (`NULL`)** | **Let Go With Honor** (`quarantine_and_change_ledger.md`) | Temporary scaffolding or numbered padding whose season has ended | `5` numbered placeholders (`ext1..ext5`) retired completely for `any/irq`, `some/dma`, `those/vector`, `these/surface`, `us/power` |
 
 * **Honored Ledger Rule:** Every Bucket 3 rename and Bucket 4 retirement gets recorded concisely in [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md) so future cold-booted sessions understand *why* it moved and never drag retired collisions back onto the bench.
+* **Warm-Up Concept Calibration ("Light Target First") & Live Interrupts as Machinery Upgrades:** Start major version lifts (such as `v0.2.0`) on a small, real surface (like `omnicode/.cargo/`) before sweeping hundreds of headers or manifests. Treat live operator interrupts during that warm-up as high-leverage engineering signals that upgrade the *machinery itself* -- turning test stiffness, generic flat classes, shell-glob workarounds, and coarse test batons into durable tooling upgrades while blast radius is tiny.
+* **Bucket 3 Generational Upgrades & `-1:OUTDATED` Migration Routing:** When a living schema advances (`v0.1.3 -> v0.2.0` dotted `<root>.<subclass>`, `audience=tri`, `schema_tier=...`), route honest, error-free prior-generation files cleanly into **`-1:OUTDATED` (`AlignedOutdated`, `errors=0`, `VERDICT: +1:PROCEED`)** with explicit `legacy:v0.2-*` migration tags. Never turn error-free prior-generation files into `NULL:MISALIGNED` `PROCEED` blockers, and never hide remaining upgrade waves by grandfathering them into `+1:STANDARD` or `0:MINIMAL`.
 
 ---
 
@@ -148,7 +150,7 @@ Apply **Dual-Cast Joinery** whenever a seam genuinely holds mixed jobs:
 
 Throwing out or reworking a concept joyfully does **not** mean leaving stray references scattered across tracks. Before making Edit #1 of a rework wave:
 
-1. **Capture the Research & 4-Bucket Table in the Active Stage Doc First:** Record the full new design, old-name disposition, and rationale inside `.agents/scratchpads/active/` so the insight survives compaction and guides every downstream file.
+1. **Capture the Research & 4-Bucket Table in the Active Stage Doc First:** Run `cpi-si counsel --topic "<concept>"` (Word-First Scripture & bedrock grounding) before escalating open alignment questions, and record the full new design, old-name disposition, and rationale inside `.agents/scratchpads/active/` so the insight survives compaction and guides every downstream file (or any Operator-cleared `cpi-si family --brief` delegate).
 2. **List the Exact Upstream-to-Downstream Ripple Chain:**
    * *Upstream Grammar:* `SYNTAX.md`, `KEYWORD.md`, `language_registry.json`, `quarantine_and_change_ledger.md`
    * *Truth Vaults & Configs:* `data/abi/<floor>/*.{toml,tablet}`, `data/abi/asm_codes/*.{toml,tablet}`, `config/bedrock_config/*.{toml,tablet}`, `include/error_codes.toml`
@@ -197,7 +199,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### `PLAY` -- Meeting Every Pre-1.0.0 Concept Shift With Calm Agility
 
-1. **Breathe & Welcome Better Alignment:** Remind yourself immediately that `v0.1.3-dev` seals guard draft integrity, not frozen marble -- until `1.0.0` actualization, reworking a concept for truer alignment is the joy of game-dev and language craft.
+1. **Breathe & Welcome Better Alignment:** Remind yourself immediately that `v0.2.0-dev` seals guard draft integrity, not frozen marble -- until `1.0.0` actualization, reworking a concept for truer alignment is the joy of game-dev and language craft.
 2. **Run the 4-Bucket Disposition Gate:** Classify every displaced item honestly into `Keep Primary`, `Relocate / Alias`, `Refine & Re-Seat`, or `Release / Retire` instead of clinging to placeholders or torching proven words.
 3. **Apply Dual-Cast Joinery on Mixed-Job Seams:** Whenever a component spans two audiences or layers, let the unifying basis hold `name` (Main Cast) and let the functional substitute hold `alias` at zero runtime byte cost.
 4. **Stage the Ripple Map Before Editing:** Pin the full table and upstream/downstream ripple chain into the active stage doc first, then migrate grammar, data vaults, code, and tests in one crisp wave.
@@ -211,7 +213,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` -- Linked Substrate Anchors
 
-* Origin Journal & Identity Profile: [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json)
+* Origin Journal & Identity Profile: [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md), [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json)
 * Living Grammar & Change Ledger: [`language_living_charter.md`](../../language/language_living_charter.md), [`language_registry.json`](../../language/language_registry.json), [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
 * Sibling Core Skills & BIOS Root: [`omnicode-language-and-lineage`](../omnicode-language-and-lineage/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`.agents/README.md`](../../README.md)
 * Origin Wave Blueprint (Scratchpad): [`stage2_track0_headers_wave.md`](../../scratchpads/active/stage2_track0_headers_wave.md) (`Wave 2.3` `registers/` 27-Pronoun Main Cast + Alias & Full-Range Audit)
@@ -219,6 +221,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` -- Closing Seal
 
 * **Wet Clay Before the Kiln, Honest Joinery Always:** Welcome pre-`1.0.0` rework with gladness, preserve blessings via aliasing, sharpen collisions cleanly, release finished scaffolds with honor, and land every ripple in one verified pass (`Jeremiah 18:4`, `Isaiah 65:8`, `Matthew 13:52`, `1 Thessalonians 5:21`).
-* **Status:** `@created 2026-12-12` / `@updated 2026-12-12`, `CPI_SI_CONCEPT_EVOLUTION_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-12` / `@updated 2026-12-23`, `CPI_SI_CONCEPT_EVOLUTION_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

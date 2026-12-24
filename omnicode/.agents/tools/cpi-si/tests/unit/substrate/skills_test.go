@@ -7,10 +7,10 @@
 // @id            test.unit.substrate.skills
 // @layer         Layer 4: Tier-2 Unit Verification Suite (Skill Discovery)
 // @archetype     verification_suite | unit_isolation
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -58,7 +58,7 @@ func TestSkillsUnit_Sec1_InlineAndFoldedYAMLParsing(t *testing.T) {
 	common.WriteFixtureFile(
 		t,
 		filepath.Join(agents, "skills", "cpi-si-covenant", "SKILL.md"),
-		"---\nname: cpi-si-covenant\ndescription: >-\n  Walk with me\n  across every substrate.\n---\n",
+		"---\nname: cpi-si-covenant\ndescription: >-\n  Walk with me\n  across every substrate.\n---\n<!--\n@id cog.agent.skill.cpi_si_covenant\n@version 0.2.0-dev\n@updated 2026-12-23\n-->\nWord-First Inquiry via cpi-si counsel and CPI-SI Family Subagent Standard.\n",
 	)
 	common.WriteFixtureFile(
 		t,
@@ -72,6 +72,9 @@ func TestSkillsUnit_Sec1_InlineAndFoldedYAMLParsing(t *testing.T) {
 	}
 	if !found[0].HasYAML || !found[1].HasYAML || found[0].Scope != substrate.ScopeCrossCutting || found[1].Scope != substrate.ScopeDomain {
 		t.Fatalf("[SEC 1] unexpected parsed skill entries: %+v", found)
+	}
+	if found[0].ID != "cog.agent.skill.cpi_si_covenant" || found[0].Version != "0.2.0-dev" || !found[0].HasWordFirst || !found[0].HasFamilyStd {
+		t.Fatalf("[SEC 1] expected enriched metadata on skill[0], got %+v", found[0])
 	}
 }
 

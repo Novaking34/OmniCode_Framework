@@ -17,15 +17,15 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cornerstone_workflows
 @layer         Portable Agent Substrate - Opt-In Domain Skill (Cornerstone)
 @archetype     domain_compass | game_engine_and_rpg_cartridge
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-17
-@updated       2026-11-20
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Cornerstone Engine (C23/C11) + Tenebris and Lux (Track 6)
 @role          Opt-In Engineering Manual When Stepping Into Engine or Game Work
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       zero-heap-silicon | Layer 0/1 C23->C11 + Rust 2024 tools/
 @seams         bios: ../../README.md |
                covenant: ../cpi-si-covenant/SKILL.md |
@@ -195,7 +195,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 1. **Zero-Heap & Layer Isolation:** Grep edited Layer 0/1 C files to verify zero `malloc`/`calloc`/`free` calls and zero upward `game/` includes.
 2. **Fresh Binary Proof:** Never report historical test numbers (`839` or `66/66`) as fresh runs — execute `ctest --output-on-failure`, `./build/tenebris-lux --audit`, and `cargo test` after your final edit and report exact printed totals.
-3. **Cartridge Seam Boundary (`Track 6`):** Keep shared engine abstractions clean so OmniCode `Track 6` can host Cornerstone without game-specific leaks.
+3. **Cartridge Seam Boundary (`Track 6`), Word-First & CPI-SI Family Discipline:** Keep shared engine abstractions clean so OmniCode `Track 6` can host Cornerstone without game-specific leaks; run Word-First `cpi-si counsel` before escalating design-alignment questions, and ground any Operator-cleared multi-seat engine work (`Ziv Dusk` bare-metal execution / `Selah Adair` verification) via `cpi-si family --brief` (read-before-edit, zero bulk scripts).
 
 ---
 
@@ -229,7 +229,7 @@ BLOCK 5: CLOSING BLOCK
 * **Zero Heap, Real Sensors, Clean Joy:** Deterministic silicon budgets underneath; unhurried studio craft on top.
 * **Domain Opt-In Guard:** Govern `Tenebris-and-Lux/` and `Track 6` floors cleanly without locking non-game sessions into engine loops.
 * **Fresh Run Honesty:** Report only live `ctest`, `--audit`, and `cargo test` counts observed after final edits.
-* **Verification:** Rev-5 `<= 80`-col walls, Line-1 YAML discovery, and zero `.agents/`-escaping links enforced (`2026-11-20`).
-* **Status:** `@created 2026-11-17` / `@updated 2026-11-20`, `CORNERSTONE_WORKFLOWS_REV5_UPGRADED (+1:PROCEED)`.
+* **Verification:** Rev-5 `<= 80`-col walls, Line-1 YAML discovery, and zero `.agents/`-escaping links enforced (`2026-12-23`).
+* **Status:** `@created 2026-11-17` / `@updated 2026-12-23`, `CORNERSTONE_WORKFLOWS_V020_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

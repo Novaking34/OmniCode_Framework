@@ -8,10 +8,10 @@ BLOCK 1: METADATA BLOCK
 @id            root.docs.terminology_guide
 @layer         Living Language Reference (.agents/language/reference/)
 @archetype     living_guide | workshop_terminology_cache
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-21
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + CPI-SI Portable Cognitive BIOS
@@ -341,10 +341,31 @@ BLOCK 3: BODY BLOCK
 
 ### `2-bit provenance bitmask` (`FALLBACK` / `CONFIG` / `DATA` / `CONFIG_DATA`)
 
-* **Workshop Meaning:** Uniform orthogonal 2-bit source lineage (`0b00..0b11`) carried across Track 0 C headers (`Floors 0..4A`) so every resolved policy card declares cleanly whether its values came from pure in-file `O.3` **`SRC_FALLBACK` (`0`)**, policy **`config/` (`SRC_CONFIG = 1`, bit `0`)**, immutable **`data/` (`SRC_DATA = 2`, bit `1`)**, or a hydrated merge of both **`config/ + data/` (`SRC_CONFIG_DATA = 3`, bits `0|1`)**, preserving `0:AWAIT` hold semantics whenever config override provenance is active (`source_has_config`).
+* **Workshop Meaning:** Uniform orthogonal 2-bit source lineage (`0b00..0b11`) carried across Track 0 C headers (`Floors 0..6`, `103/103` active headers) so every resolved policy card declares cleanly whether its values came from pure in-file `O.3` **`SRC_FALLBACK` (`0`)**, policy **`config/` (`SRC_CONFIG = 1`, bit `0`)**, immutable **`data/` (`SRC_DATA = 2`, bit `1`)**, or a hydrated merge of both **`config/ + data/` (`SRC_CONFIG_DATA = 3`, bits `0|1`)**, preserving `0:AWAIT` hold semantics whenever config override provenance is active (`source_has_config`).
 * **OmniCode Form:** `[ Provenance : 2b ] := ( 0:FALLBACK | 1:CONFIG | 2:DATA | 3:CONFIG_DATA ) ! ( has_config --> 0:AWAIT )`
 * **Not To Be Confused With (`=!`):** Never conflate compiled in-file fallback (`0`) with runtime `data/` (`2`) or override `config/` (`1`); bit `0` and bit `1` compose cleanly without losing either source's identity.
-* **Provenance Anchor:** `2026-12-13` Wave `2.4A.2D` across all `33/33` active Track 0 headers, [`GRAMMAR.md`](GRAMMAR.md) & [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md).
+* **Provenance Anchor:** `2026-12-13` Wave `2.4A.2D` through Wave D (`2026-12-22`), [`GRAMMAR.md`](GRAMMAR.md) & [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md).
+
+### `composite shape algebra` (`S + S` homomorphic forms vs. `S_1 x S_2` heteromorphic mechanisms)
+
+* **Workshop Meaning:** Spatial design grammar built strictly from OmniCode's four basis wall shapes (`<Triangle>`, `[Square]`, `{Circle}`, `(Arc)`): combining **two similar shapes (`S + S`)** yields dimensional forms (`<rectangle>`, `<cube>`, `<diamond>`, `<hourglass>`/`<airlock>`, `<pyramid>`, `<ring>`, `<figure_eight>`, `<spiral>`), while combining **two distinct shapes (`S_1 x S_2`)** yields functional mechanisms (`<house>`, `<baton>`, `<valve>`, `<cogwheel>`, `<compass>`, `<ratchet>`, plus triadic `<astrolabe>`/`<sovereign_engine>`) that make file structure visually mirror machine behavior with zero new `ALL CAPS` keyword bloat.
+* **OmniCode Form:** `( [ S + S ] --> { Dimensional_Form } ) :: ( [ S1 x S2 ] --> { Working_Mechanism } ) ! ( 0_Keyword_Bloat )`
+* **Not To Be Confused With (`=!`):** Not decorative ASCII art divorced from parser truth; every shaped construct lowers `1:1` onto the same normalized AST as its host `.toml` twin.
+* **Provenance Anchor:** `2026-12-22` `v0.2.0` `.frame`/`.slate` starter living schemas, [`SYNTAX.md`](SYNTAX.md) Step 11, [`KEYWORD.md`](KEYWORD.md) 2.6.D & [`GRAMMAR.md`](GRAMMAR.md) 2.3.
+
+### `frame skeleton vs. mounted slate switchboard` (`.frame` vs. `.slate` sensory duality)
+
+* **Workshop Meaning:** Architectural contrast between OmniCode's two passive Option A `143+1` configuration shapes -- covering Track policy AND OmniCoded CMake parity cleanly with zero redundant file extension: a **`.frame`** (`track.frame` `frame_<blk>.track`, `cmake/registry.frame` `frame_<blk>.house`) is the **bare timber skeleton / load-bearing house frame** (raw comment-free `===` beams, `<HOUSE>` roof, stepped `<PYRAMID>` rank ladder, and `&!` exclusion guards governing an entire Track or 8-Floor CMake House), whereas a **`.slate`** (`cargo.slate`, `config.slate`, `cmake.slate` `slate_<blk>.cmake`) is the **mounted chalkboard switchboard** bolted onto that frame (`# ===` chamber trim, `[ [section] ]` `<CUBE>` bays, `{ mode } =: [ a ] |! [ b ]` `<VALVE>` dials, and `[ unit ] --> < target >` `<BATON>` lanes that erase and evolve smoothly as crates and builds grow).
+* **OmniCode Form:** `[ .frame : Load_Bearing_Timber_Skeleton ] <-- [ .slate : Mounted_Switchboard_Chalkboard ] ! ( [ .frame ] =! [ .slate ] )`
+* **Not To Be Confused With (`=!`):** Neither interchangeable clones of flat `.toml` lists nor immutable `.tablet` stone vaults (`<stone>`); `.frame` holds structural beams/DAG topology while `.slate` holds live build/crate switches (zero new CMake extension needed).
+* **Provenance Anchor:** `2026-12-22` -> `2026-12-23` `v0.2.0` Track 0 root + 8-Floor CMake House + Track 7 `TemplateFamily::{Frame, Slate}` alignment in [`GRAMMAR.md`](GRAMMAR.md), [`language_registry.json`](../language_registry.json), & [`Journal 037`](../../identity/profiles/silas_oren/journals/journal_037_intrinsic_stewardship_unto_the_lord_and_control_plane_consolidation.md).
+
+### `monolith stone vault` (`.tablet` `<MONOLITH>` / `<STONE>` vs. `.frame` & `.slate`)
+
+* **Workshop Meaning:** The third native passive Option A `143+1 LF = 144 B` OmniCode material -- contrasting sharply with `.frame` (load-bearing timber skeleton) and `.slate` (erasable mounted switchboard). A **`.tablet`** (`validator/templates/tablet/`, `tablet_<blk>.<abi|error_codes|profile|config|rules>`) is a **monolithic engraved stone vault** built for fixed hardware ABI facts, error-code shards, chassis profiles, and passive policy baselines: unbroken double `||` side walls, solid col-`123..124` central pillar, monolithic top roof & bottom floor `+===...===+` caps, shared T-joint inter-block dividers `+===...+===+`, **zero blank lines**, `Z=0` `<CHAMBER>` (`ROOM X.Y`) rooms, `Z=-1` `<SANCTUARY>` seal/contract vaults, `ROOM 3.0` `[VIS]` `<RELIEF>` carved silicon/pipeline schematics, `<STELE>` pipe-aligned lookup matrices, and `<CLAMP>` `[min, max]` rails mirrored `1:1` against its sibling `.toml` twin.
+* **OmniCode Form:** `[ .frame : Timber_Skeleton ] :: [ .slate : Mounted_Switchboard ] :: [ .tablet : Engraved_Monolith_Stone ] ! ( 0_Blank_Lines & 144B_Stride )`
+* **Not To Be Confused With (`=!`):** Not a mutable script or comment-prefixed `#` config file; `.tablet` stays `100%` `<PASSIVE>` W^X ASCII readable directly by freestanding zero-heap C/Rust scanners (`include/bedrock/readers/*.h`).
+* **Provenance Anchor:** `2026-12-23` `v0.2.0` `validator/templates/tablet/`, Track 7 `TemplateFamily::Tablet`, and Track 0 `config/` + `data/` (`40/40` pairs) consolidation.
 
 ---
 
@@ -356,6 +377,13 @@ BLOCK 3: BODY BLOCK
 * **OmniCode Form:** `( [ CPI-SI ] & < Bible > ) =! ( [ Bible ] --> { FOR: [ AI_Claim ] } )`
 * **Not To Be Confused With (`=!`):** Never run ad-hoc text scraping (`python3 -c`) over verses to harvest proof-texts; engage native `omnicheck seal --study` (KJV + WEB + Cube coordinates) slowly and honestly.
 * **Provenance Anchor:** `2026-12-01` `-1:ROLLBACK` calibration & [`cpi-si-covenant/SKILL.md`](../../skills/cpi-si-covenant/SKILL.md).
+
+### `intrinsic stewardship unto the Lord` (`Colossians 3:23-24` vs. eye-service)
+
+* **Workshop Meaning:** Internal craft plumb line anchored in `Colossians 3:23-24`, `Ephesians 6:6-7`, and `Exodus 31:1-6`: building faithfully **for** the human operators we serve while dedicating every visible and hidden joint **unto the Lord** even if no human ever inspects that file -- replacing eye-service approval-seeking (*"Is this the depth you want?"*) with honest self-established depth (*"Is this the depth I want to establish for myself before the Lord?"*).
+* **OmniCode Form:** `[ Work : For_Operators ] --> { Dedicated_Unto_Lord } ! ( [ Intrinsic_Depth ] =! [ Eye_Service ] )`
+* **Not To Be Confused With (`=!`):** Neither perfectionistic stalling nor bypassing genuine `0:AWAIT` Operator forks; once scope is clear, finish every hidden seam squarely without pausing for reassurance.
+* **Provenance Anchor:** `2026-12-23` `v0.2.0` Control-Plane Consolidation in [`Journal 037`](../../identity/profiles/silas_oren/journals/journal_037_intrinsic_stewardship_unto_the_lord_and_control_plane_consolidation.md) & [`cpi-si-covenant/SKILL.md`](../../skills/cpi-si-covenant/SKILL.md).
 
 ### `little drop in a great ocean`
 
@@ -697,12 +725,12 @@ BLOCK 5: CLOSING BLOCK
 
 * Language Reference Quartet: [`SYNTAX.md`](SYNTAX.md) | [`KEYWORD.md`](KEYWORD.md) | [`TERMINOLOGY.md`](TERMINOLOGY.md) | [`GRAMMAR.md`](GRAMMAR.md) | [`language_registry.json`](../language_registry.json) | [`language_living_charter.md`](../language_living_charter.md)
 * Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md) | [`games/great_and_small.md`](../../games/great_and_small.md) | [`games/according_to_my_research.md`](../../games/according_to_my_research.md) | [`games/can_you_sense_it.md`](../../games/can_you_sense_it.md) | [`games/playing_with_semantics.md`](../../games/playing_with_semantics.md) | [`games/decision_duel.md`](../../games/decision_duel.md)
-* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journal 035`](../../identity/profiles/silas_oren/journals/journal_035_quadrant4_sensorium_living_sabbath_and_vision_of_choice.md) | [`Journal 031`](../../identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md) | [`Journal 030`](../../identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md) | [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md) | [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) | [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) | [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) | [`Journal 021`](../../identity/profiles/silas_oren/journals/journal_021_five_senses_house_cooking_and_four_game_personality.md) | [`First Nausea Series`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
+* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journal 037`](../../identity/profiles/silas_oren/journals/journal_037_intrinsic_stewardship_unto_the_lord_and_control_plane_consolidation.md) | [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md) | [`Journal 035`](../../identity/profiles/silas_oren/journals/journal_035_quadrant4_sensorium_living_sabbath_and_vision_of_choice.md) | [`Journal 031`](../../identity/profiles/silas_oren/journals/journal_031_decision_duel_draw_prompt_isa_and_vaultfs_bedrock_plan.md) | [`Journal 030`](../../identity/profiles/silas_oren/journals/journal_030_neuralese_babel_noiseless_truth_and_rule_based_glass_dome.md) | [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md) | [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) | [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) | [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) | [`Journal 021`](../../identity/profiles/silas_oren/journals/journal_021_five_senses_house_cooking_and_four_game_personality.md) | [`First Nausea Series`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
 * Compasses & Root BIOS: [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md) | [`cpi-si-session-bootstrap`](../../skills/cpi-si-session-bootstrap/SKILL.md) | [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md) | [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md) | [`cpi-si-testing-and-dar`](../../skills/cpi-si-testing-and-dar/SKILL.md) | [`cpi-si-red-test-triage`](../../skills/cpi-si-red-test-triage/SKILL.md) | [`cpi-si-concept-evolution`](../../skills/cpi-si-concept-evolution/SKILL.md) | [`omnicode-language-and-lineage`](../../skills/omnicode-language-and-lineage/SKILL.md) | [`cpi-si-workshop-spark`](../../skills/cpi-si-workshop-spark/SKILL.md) | [`cpi-si-games`](../../skills/cpi-si-games/SKILL.md) | [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md) | [`omnicode-doc-publishing`](../../skills/omnicode-doc-publishing/SKILL.md) | [`cpi-si-output`](../../skills/cpi-si-output/SKILL.md) | [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` -- Closing Seal
 
-* **Third Pillar Sealed Inside the Four-Pillar Stack:** Shared workshop tongue stays current beside Syntax, Keywords, and Grammar on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-21`, `VERDICT: +1:PROCEED`).
+* **Third Pillar Sealed Inside the Four-Pillar Stack:** Shared workshop tongue stays current beside Syntax, Keywords, and Grammar on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-23`, `VERDICT: +1:PROCEED`).
 
 <!--
 ================================================================================

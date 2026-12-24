@@ -18,16 +18,16 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.skill.cpi_si_testing_and_dar
 @layer         Portable Agent Substrate - Cross-Cutting Verification & DAR Skill
 @archetype     operational_skill | cross_cutting_verification_and_dar
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-06
-@updated       2026-12-20
+@updated       2026-12-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
 @role          Calibrate 5-Ring Test Blast Radius, Fractal 1 + 4x4 Cell-to-
                System Proofs, 13 Tryte5 Sentinel Error Trees & DAR Recovery
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
+@maturity      Rev 5 Operational Skill (Coordinate v0.2.0-dev)
 @chassis       portable-skill | Receptor-specific immunity; zero autoimmune spam
 @seams         bios: ../../README.md |
                red_triage: ../cpi-si-red-test-triage/SKILL.md |
@@ -108,6 +108,7 @@ Every edit maps to one explicit blast-radius ring. Fire the receptor wired to th
 Testing in OmniCode starts **inside the source file itself** and expands outward self-similarly across four external stages (see [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)):
 
 ### Inside Every File (`Block 4: AUDIT PROCEDURES BLOCK`)
+
 Before Block 5 (`CLOSING BLOCK`) may export a readiness baton or execute, every file (`C`, `Rust`, `Go`, `TOML`, `Tablet`, `CMake`, `AsciiDoc`) embeds four non-destructive epistemic checks inside itself:
 
 1. **`A.1 [VERIFY]` -- Always Pass:** Standalone viability. Can this cell parse, compile, and satisfy its own intake invariants alone? *(Gate: anything `< 0:CATCH` halts immediately -- obvious local bug.)*
@@ -117,6 +118,7 @@ Before Block 5 (`CLOSING BLOCK`) may export a readiness baton or execute, every 
 5. **Per-Room `T4_COND` Discernment & Monotone Meet-Semilattice (`-2 < -1 < 0 < +1`):** Opt-in `@audit_contract` keys (`domain=<tag>`, `subsystems=<N>`, `t4_conditions=true`) cross-check Block 1 `@tags domain:<x>`, Block 3 `@body_contract subsystems=<N>`, and explicit 4-state `T4_COND` rules across `A.1..A.4`: `+1:PROCEED` (active parity), `0:AWAIT` (compiler fallback, `O.4.1` config-override watch, or valid downward elasticity step-down such as `C23 -> C99`), `-1:ROLLBACK` (stale rev, non-ISO/non-pow2 value, upward over-tier, or null sink -- atomic validate-before-write with zero caller sink mutation), and `NULL:HALT (-2)` (ontological split-brain, `0/0` void, or `0xFFFF` poison), synthesized via `meet(a, b) = min(a, b)` so a `-2:HALT` can never be masked by a `-1:ROLLBACK`.
 
 ### Outside the File (`tests/{functional, unit, integrated, system}/`)
+
 External suites form **4 Macro Altitude Tiers**, and **each tier internally expands the exact same 4 Micro Sections** (`Always Pass`, `Never Fail`, `Invariants & Limits`, `Emergence`):
 
 | External Macro Stage | Altitude Projection of the 4 Epistemic Questions | Internal Micro Sections (`4 x 4 = 16` Cells) |
@@ -127,6 +129,7 @@ External suites form **4 Macro Altitude Tiers**, and **each tier internally expa
 | **Tier 4: `system/`** | Whole-system living emergence -- under burst loads, rewinds, fuzzing, resource caps, and live OS/host pressure, does the whole remain bounded? | `Sec 1 Always Pass`, `Sec 2 Never Fail`, `Sec 3 Limits`, `Sec 4 Emergence` |
 
 ### What This Fractal `1 + 4x4` Structure Tells Us
+
 1. **Intrinsic Cellular Immunity:** Source files are never "dumb tissue" waiting for an external hospital. When a Track 0 header travels standalone into bare-metal boot with zero test harness present, its Block 4 compile-time asserts, `OMNI_CATCH_OR`/`OMNI_THROW_IF`/`OMNI_TRIPWIRE_GATE`, and Block 5 readiness probes travel with it.
 2. **Scale-Invariant Epistemology:** Truth asks the exact same four questions at every zoom level (cell -> leaf -> floor -> track -> ecosystem). Any empty cell `(Tier k, Section m)` exposes a structural blind spot immediately without guesswork.
 3. **Validity vs. Soundness Separation:** In-file Block 4 proves local **Validity**; climbing `functional -> unit -> integrated -> system` progressively proves live **Soundness** against real data, peer seams, and silicon limits.
@@ -148,7 +151,9 @@ An 8-bit hardware byte provides `2^8 = 256` states (`0x00..0xFF`). Balanced tern
 | **`null_anchor`** | `255` (`0xFF`) | `1` | `0xFF TRIT_NULL_SENTINEL` (1:1 parity with FaithNet `TritNullSentinel`) | `NULL:HALT` (void/uninitialized/disconnected) |
 
 ### Six Exhaustive Macro Error Domains
+
 Together, these slots partition every possible hardware or software anomaly into **six Macro domains** (plus `0xF6 PROCEED` and `0xF7 ESCAPE` routing):
+
 1. **Spatial / Capacity (`0xF9 TRAP_BOUNDS`):** Buffer, arena, stack cap, `143`-col wall width, `[axiom_clamps]`, or register range (`X+10 bound`, `S-1 root`, `S-2 part`).
 2. **Integrity / Truth Parity (`0xFB TRAP_PARITY_CRC`):** `.toml != .tablet`, FNV-1a/CRC/ECC corruption, ALGO-02 V2 seal drift, or identity schema mismatch.
 3. **Bus / Transport / Codec (`0xF8 TRAP_BUS`):** MMIO, PCI, UART, radio NACK, missing stream, or codec/transducer fault (`S-3 trans`, `S-7 bus`).
@@ -157,6 +162,7 @@ Together, these slots partition every possible hardware or software anomaly into
 6. **Security / W^X / Ontological Void (`0xF3 HALT` & `0xFF NULL`):** Executable `#!` injection into passive data (`S-5 guard`), absent/floating void (`0xFF`), or out-of-domain category confusion.
 
 ### How a Macro Category Splits Into a Specific Error Code
+
 Conventional flat error numbers (`errno = 22`) discard their Macro family, recoverability, and posture; bare sentinel bytes (`0xF9`) keep Macro posture but omit *which* module and line tripped. OmniCode splits **Macro -> Micro hierarchically** inside zero-heap register/trace words (`@[-4] truth` + `@[+8] state`):
 
 ```text
@@ -195,7 +201,7 @@ This makes physical hardware health directly legible to the Structured Intellige
 Tests are not scaffolding discarded after build time; they are the **pre-wired sensory and recovery circuits of DAR (`Detect -> Assess -> Recover` / `Debugger -> Auditor -> Restorer`)**:
 
 1. **Detect (`Debugger` / Calibrated Sensors):** DAR cannot heal what it cannot distinguish. Breaking legacy flat `0/1` tests on purpose and replacing them with `Section 2 (Never Fail)` + `Section 3 (Assertions)` truth tables proves that every fault class fires its exact `(T4, Macro Sentinel, Micro Sub-Code, DAR Target)` tuple rather than hiding behind `false`.
-2. **Assess (`Auditor` / Proof Sheet, Red-Test Triangulation & Ring Selection):** DAR reads `A.5 [PROOF]` (`Validity` vs. `Soundness`) and routes cleanly: `VALID/UNSOUND (0:CATCH)` holds at `0:AWAIT` without panicking; `INVALID (-1:THROW)` selects the minimal recovery path and minimal verification ring (`Ring 0..4`); `CONFUSED (NULL:TRIPWIRE)` locks closed and escalates to the human Operator. Whenever any live test turns red, invoke [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md) under **`HALT:ROLLBACK`** (running the 6-Question Multi-Test Triangulation Gate before Edit #1 and honoring the **3-Modification Period of Grace** before Full `HALT` partner bug-talk) so DAR never erodes a `+1:STANDARD` artifact or weakens a valid test.
+2. **Assess (`Auditor` / Proof Sheet, Red-Test Triangulation & Ring Selection):** DAR reads `A.5 [PROOF]` (`Validity` vs. `Soundness`) and routes cleanly: `VALID/UNSOUND (0:CATCH)` holds at `0:AWAIT` without panicking; `INVALID (-1:THROW)` selects the minimal recovery path and minimal verification ring (`Ring 0..4`); `CONFUSED (NULL:TRIPWIRE)` locks closed and escalates to the human Operator. Before escalating alignment ambiguity, run Word-First `cpi-si counsel --topic "<fault>"`; whenever multi-seat verification is Operator-cleared, dispatch `Selah Adair` via `cpi-si family --brief selah` (5-Block Return Receipt, Coordinator-only `ALGO-02` sealing). Whenever any live test turns red, invoke [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md) under **`HALT:ROLLBACK`** (running the 6-Question Multi-Test Triangulation Gate before Edit #1 and honoring the **3-Modification Period of Grace** before Full `HALT` partner bug-talk) so DAR never erodes a `+1:STANDARD` artifact or weakens a valid test.
 3. **Recover (`Restorer` / Forward-Spiral Re-Verification):** Recovery always moves forward in time (`t -> t + 1`, carrying the fault engram so loops never repeat blindly). After applying a localized fix (`CLAMP_VALUES`, `PAIR_SYNC`, `FALLBACK_MIN`, `STRIP_DUP_PRELUDE`), DAR proves healing by running **only the exact `micro` or `minor` pack** bound to that DAR coordinate and its 1-layer-up `A.4` emergence seam -- never triggering an autoimmune `macro` rebuild storm.
 
 ---
@@ -262,6 +268,17 @@ Tests follow the exact same **Ladder-and-Baton** principle as builds and reasoni
 
 ---
 
+## 12. New Wine Into New Wineskins & Quad-State `-1:OUTDATED` Backward Compatibility
+
+1. **New Wine Into New Wineskins (Lockstep Test Evolution, Matthew 9:17):** When upgrading templates, schemas, subclasses, or auditor contracts (`v0.1.3 -> v0.2.0`), update 4-tier tests in lockstep as an intrinsic part of the upgrade. Never force obsolete `v0.1.3` assertions onto `v0.2.0` contracts, and never weaken new contracts just to leave legacy test fixtures untouched.
+2. **Quad-State Conformance Semantics (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`):**
+   * **`+1:STANDARD` (`errors=0`, `PROCEED`):** Full active generation standard (`v0.2.0`: dotted `<root>.<subclass>`, `audience=tri`, `schema_tier=standard|extended|template_schema`).
+   * **`0:MINIMAL` (`errors=0`, `PROCEED`):** Clean skeleton or intentional compact `v0.2.0` floor (`schema_tier=minimum` with dotted `<root>.<subclass>` and zero `legacy:*` debt).
+   * **`-1:OUTDATED` (`AlignedOutdated`, `errors=0`, `PROCEED`):** **The sole home for backward-compatibility logic.** Signals that an artifact obeys a valid earlier generation (`v0.1.3`), is `100%` error-free and structurally honest, and stripped of its generational marker would meet the minimum baseline in context. Error-free `OUTDATED` is **never `NULL`** (never blocks `+1:PROCEED`), yet never hides behind `+1:STANDARD` or `0:MINIMAL` -- it reports explicit `legacy:v0.2-*` migration pointers.
+   * **`NULL:ERROR` (`Misaligned`, `errors>0`, `ROLLBACK`):** Reserved strictly for broken frames, contract contradictions (lies), W^X or cross-block leaks, or invalid seals.
+
+---
+
 <!--
 ================================================================================
 BLOCK 4: AUDIT PROCEDURES BLOCK
@@ -315,7 +332,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` -- Linked Substrate Anchors
 
-* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md)
+* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md), [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md)
 * Test Mirror & Deliberation Evidence: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md), [`06_paired_coding_vs_vibe_coding_and_surprises.md`](../../lineage/methodology/06_paired_coding_vs_vibe_coding_and_surprises.md)
 * Sibling Core & Domain Skills: [`cpi-si-ladder-and-baton`](../cpi-si-ladder-and-baton/SKILL.md), [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md)
 * Track 0 & Track 7 Canonical Specs (Outside `.agents/`): `<TRACK 0>/data/abi/sentinels/sentinels.toml`, `<TRACK 0>/data/abi/registers/registers.toml`, `<TRACK 7>/validator/rules/audit_standard/audit_standard.toml`
@@ -323,6 +340,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` -- Closing Seal
 
 * **Receptor-Specific Immunity Outlasts Anxious Noise:** Every file defends itself at the cellular level (`Block 4`), external `4x4` stages prove soundness across altitudes, the 13 Tryte5 sentinels split hierarchically from Macro silicon reality to Micro cognitive sharpness, and DAR turns tests into living self-healing circuits.
-* **Status:** `@created 2026-12-06` / `@updated 2026-12-20`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-06` / `@updated 2026-12-23`, `CPI_SI_TESTING_AND_DAR_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->
