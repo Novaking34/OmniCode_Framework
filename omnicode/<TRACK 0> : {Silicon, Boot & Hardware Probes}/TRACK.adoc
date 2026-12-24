@@ -2,11 +2,11 @@
 // Track 0 Master Specification -- Volume 0 Seed (Silicon, Boot, HAL & Probes)
 = Track 0: Silicon, Boot, and Hardware Probes
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-12-12
+v0.2.0-dev, 2026-12-23
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
 //   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
-//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Constants
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Constants
 // ------------------------------------------------------------------------------- end::meta-index[]
 // ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
 :doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
@@ -16,21 +16,21 @@ v0.1.3-dev, 2026-12-12
 :doc-group: track0.root.spec
 :doc-layer: Track 0 Master Specification & Volume 0 Seed
 :doc-archetype: documentation | track-specification | volume-spine
-:doc-version: 0.1.3-dev
-:doc-coordinate: 13% of Cycle 0 toward 1.0.0
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
 :doc-interface-rev: Rev 5
-:doc-status: leg_0_pass_1_bedrock_active
+:doc-status: wave_d_bedrock_headers_complete
 :doc-created: 2026-11-20
-:doc-updated: 2026-12-12
+:doc-updated: 2026-12-23
 :doc-repository: https://github.com/Novaking34/OmniCode_Framework
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
 :doc-book: track-0-silicon-and-boot
 :doc-chapter: root
 :doc-role: Canonical Specification of Track 0 Surfaces, Register ABI & Downward Layer Order
-:doc-audience: Builders (clear hardware model) + Systems Engineers & CPI-SI (exact silicon spec)
-:doc-maturity: Leg 0 Pass 1 Bedrock, 36 Freestanding Headers, 51 CTest Probes & 358+ Cargo Tests
-:doc-seams: in: track.toml, track.frame, Cargo.toml, cmake/registry.toml | out: Track 1..7
+:doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
+:doc-maturity: Wave D Closed (103/103 Headers, 0 Stubs, 328 Valves, 599 Errs, 117 CTest, 8-Flr CM)
+:doc-seams: in: track.toml, track.frame, Cargo.toml, cmake/registry.{toml,frame} | out: Track 1..7
 :doc-invariants: 100-col open ADOC; 0 external crates; 0 Python; std bedrock vs enhancement split
 // --------------------------------------------------------------------------- end::meta-placement[]
 // ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
@@ -40,13 +40,14 @@ v0.1.3-dev, 2026-12-12
 :scripture-web: Psalms 119:105
 :scripture-web-text: Your word is a lamp to my feet, and a light for my path. [C65.208]
 :scripture-principle: Deep hardware mysteries unfold clearly under honest documentation
-:seal-head: OMNI-SEAL-V2:O:dcad89f6a3e47ac79914d6f7
-:seal-body: 8f3155426a7b6137ba42606bc49fd0d505363a19e2efa7c2
+:seal-head: OMNI-SEAL-V2:O:e0a5b983f6939f481931cec6
+:seal-body: b8b2e0bc8b5a48bf2a4a341b9ce73fcfbdbcd88102335841
 :scripture-seal: {seal-head}:{seal-body}
 // --------------------------------------------------------------------------- end::meta-grounding[]
-// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Explains Track 0 silicon bounds, rescue tiers, and seven surfaces before OS boot.
-:purpose-expert: Pins 208B RegBank, Tryte5 sentinels, Rank 0..5 DAG, 7-Floor CMake & 4-tier tests.
+:purpose-intermediate: Maps 103 headers, 328 valves, 599 error codes, and 8-Floor CMake wiring.
+:purpose-expert: Pins 208B RegBank, 0xFFFF DAG (221/65536), Rank 0..5, 117 CTest & 4-tier tests.
 // ----------------------------------------------------------------------------- end::meta-purpose[]
 // ---[ M.9: ASCIIDOC ENGINE SETTINGS, CONSTANTS & CONTRACT ]------------------ tag::meta-asciidoc[]
 :doctype: article
@@ -107,10 +108,11 @@ toc::[]
 Before any bootloader jumps or driver probes hardware, Track 0 sets hard boundaries around what
 enters this directory and what physical limits it honors:
 
-* *Included in Track 0 (`Rank 0..5`):* Pure `[schema]` ABI contracts (`data/` + `config/`), `36`
-  freestanding C99..C23 / C++20..C23 headers plus `include/registry.toml` (`include/`), zero-heap
-  Rust `bedrock/` modules, seven elastic `hal/surfaces/`, read-only `BodyProbe` telemetry,
-  clean-room firmware entry (`boot/`), and QEMU / 4-tier verification (`verify/` + `tests/`).
+* *Included in Track 0 (`Rank 0..5`):* Pure `[schema]` ABI contracts (`data/` + `config/`, `43/43`
+  schema pairs, `328` valves, `599` error codes), `103/103` freestanding C99..C23 / C++20..C23
+  headers (`0` stubs) plus `include/registry.toml` (`include/`), zero-heap Rust `bedrock/`
+  modules, seven elastic `hal/surfaces/`, read-only `BodyProbe` telemetry, clean-room firmware
+  entry (`boot/`), and QEMU / 4-tier verification (`verify/` + `tests/`, `117` CTest probes).
 * *Excluded by Contract:* Zero external Rust crates (`[dependencies]` and `[dev-dependencies]`
   empty), zero operational Python helpers, zero automatic network egress, and zero non-ASCII bytes
   in any Track 0 source or doc.
@@ -147,14 +149,16 @@ to headless rescue media (`64 MiB` / `{arena-size}` Stage 2 arena) or up to work
    than retired legacy Track 4 hardcoded scripture offsets.
 // ------------------------------------------------------------------------- end::axioms-consumers[]
 // ---[ O.6: BOUNDS & MENTAL MODEL ]----------------------------------- tag::axioms-bounds-posture[]
-*Readiness Bounds (`Leg 0 Pass 1`):*
+*Readiness Bounds (`Wave D Closed` -> `Post-Wave-D Polish`):*
 
-* [*] Data-driven truth in `data/*.tablet` comes before Rust/C implementation (`include/` /
-  `bedrock/`).
-* [*] Zero heap allocation (`ALLOC_ZERO_HEAP`) across `bedrock/` bare-metal targets.
+* [*] Data-driven truth in `data/*.tablet` (`43/43` schema pairs, `328` valves, `599` error codes)
+  comes before Rust/C implementation (`include/` / `bedrock/`).
+* [*] All `103/103` freestanding `include/bedrock/` headers (`16/16` `DualRail16` limbs `0xFFFF`,
+  `18/18` Floor 5 `readers/` `0x1FFFF`, Floor 6 `bedrock.h`) populated (`0` stubs) with
+  `ALLOC_ZERO_HEAP` and `117/117` CTest probes green.
 * [*] Strictly downward dependency DAG (`Rank 0..5`) verified across CMake and Cargo.
-* [ ] Pass 2 runtime expansion (`capabilities/` and `landmarks/`) stays gated behind active
-  `0:AWAIT` legs until Track 0 Pass 1 stabilizes downstream handoffs.
+* [ ] Post-Wave-D slow block-by-block header polish plus Rust `bedrock/` Wave B, `hal/`, and
+  `boot/` runtime expansion stays cleanly gated behind `0:AWAIT`.
 
 .Why Track 0 Pairs Hardware Pronouns With Layered Tables
 ****
@@ -179,7 +183,8 @@ whole stack together.
 // ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
 // Maps Track 0 Body rooms (plain prose alongside architectural tables for every reader):
 //   T.1 Six Core Responsibilities | T.2 Signed Tribble Register Plane (`@-Addressed`)
-//   T.3 Rank 0..5 Downward Layer DAG & 5-Floor CMake House | T.4 Seven Elastic Hardware Surfaces
+//   T.3 Rank 0..5 DAG & 8-Floor CMake House | T.4 Control Plane, .frame/.slate Shapes & 0xFFFF ABI
+//   T.5 Seven Elastic Hardware Surfaces & :body-contract:
 // ---------------------------------------------------------------------------- end::theorem-index[]
 // ---[ T.1: SILICON CUSTODY ]------------------------------------------------ tag::track0-custody[]
 [#track0-custody]
@@ -235,9 +240,9 @@ us..any  | whose|them | yourself|me|itself|its|thrs | that |none| this .. we
     bounds (`myself`/`state`, `each`/`turn`, `all`/`limit`), and data flow (`whom`/`source`,
     `which`/`target`, `we`/`link`). Sub-register writes (`4..32b`) zero upper bits by default.
 // --------------------------------------------------------------------------- end::track0-regbank[]
-// ---[ T.3: DOWNWARD DAG & 7-FLOOR CMAKE ]------------------------------ tag::track0-layers-cmake[]
+// ---[ T.3: DOWNWARD DAG & 8-FLOOR CMAKE ]------------------------------ tag::track0-layers-cmake[]
 [#track0-layers]
-=== Downward Layer Architecture and the 7-Floor CMake House
+=== Downward Layer Architecture and the 8-Floor CMake House
 
 Nothing inside Track 0 may reach upward: rank `0..5` dependencies point strictly downward toward
 data tables and freestanding headers.
@@ -250,44 +255,45 @@ data tables and freestanding headers.
 | `data/`, `config/`
 | *(none)*
 | Pure `[schema]` `.tablet` twins (`abi/*`, `profiles/*`, `config/bedrock_config/*`) paired 1:1
-with `.toml` specs.
+with `.toml` specs (`43/43` pairs, `21` policy tables / `328` valves, `19` shards / `599` codes).
 
 | `1`
 | `include/`
-| `data`
-| `36` freestanding C99..C23 / C++20..C23 headers (`bedrock.h`, `prelude/`, `chassis/`, `readers/`,
-`registers/`, `scan/`, `sentinels/`, `trit/`) + `include/registry.toml`.
+| `data`, `config`
+| `103/103` freestanding C99..C23 / C++20..C23 headers (`0` stubs across `16/16` `DualRail16`
+limbs `prelude`..`quarantine`, `18/18` `readers/`, `bedrock.h`) + `include/registry.toml`.
 
 | `1`
 | `bedrock/`
-| `data`
+| `data`, `config`
 | `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`chassis`, `scan`, `trit`, `sentinels`, `registers`,
-`readers`) plus `.omni`/`.tape` mirrors under `bedrock/omni/`.
+`readers`) plus `0xFFFF` C-ABI DAG bridge & `.omni`/`.tape` mirrors under `bedrock/omni/`.
 
 | `2`
 | `hal/`
-| `data`, `include`, `bedrock`
+| `data`, `config`, `include`, `bedrock`
 | `platform/{arch,host}`, `7` elastic `surfaces/`, `6` `probes/`, raw `mmio/{serial,vga}`.
 
 | `3`
 | `boot/`
-| `include`, `bedrock`, `hal`
+| `config`, `include`, `bedrock`, `hal`
 | Firmware entry (`common`, `bios`, `stage2`, `multiboot`, `uefi`) emitting into `images/`.
 
 | `4`
 | `verify/`
-| `include`, `bedrock`, `hal`, `boot`
-| Native `track0_playtest` (`verify/tripwires/playtest_abi.rs`) and future `qemu/` staging.
+| `config`, `include`, `bedrock`, `hal`, `boot`
+| Native `track0_playtest`, `track0_watchman`, `track0_verify_vm` (`verify/tripwires/`, `qemu/`).
 
 | `5`
 | `tests/`
 | `data..verify`
-| Stratified 4-tier Rust suites (`unit`, `functional`, `integrated`, `system`) + `51` CTest probes.
+| Stratified 4-tier Rust suites (`unit`, `functional`, `integrated`, `system`) + `117` CTest probes.
 |===
 
 Because `<TRACK 0> : {...}` contains spaces and a colon (`:`), GNU Make splits variables on `:` if
-built naively. Track 0 uses the shared **7-Floor CMake House** (`cmake/registry.toml`) with Ninja
-out-of-source builds (`target/cmake_track0`) and `file(REAL_PATH)` resolution:
+built naively. Track 0 uses the shared **8-Floor CMake House** (`cmake/registry.toml` paired 1:1
+with `cmake/registry.frame`) with Ninja out-of-source builds (`target/cmake_track0`) and
+`file(REAL_PATH)` resolution:
 
 [cols="1,2,4",options="header"]
 |===
@@ -302,27 +308,54 @@ out-of-source builds (`target/cmake_track0`) and `file(REAL_PATH)` resolution:
 | Provides OOS `omnicode_write_if_changed`, C/CXX/ASM probe builders & CTest `TIMEOUT` (`30s`).
 
 | `2`
-| `../cmake/track_0/headers.cmake`
-| Validates header inventory (`36` active + `12` Pass-2 `0` B stubs) & `omnicode_track0_bedrock`.
+| `../cmake/registry_reader.cmake`
+| Track-agnostic parser (`omnicode_read_include_registry`, `omnicode_register_ctest_label_targets`).
 
 | `3`
-| `../cmake/track_0/config_seam.cmake`
-| Parses `bedrock_config.toml` (`10` tables, `126` valves) into OOS `bedrock_config.gen.h`.
+| `../cmake/track_0/headers.cmake`
+| Parses `include/registry.toml` via Floor 2 (`103` active + `0` stubs) & `omnicode_track0_bedrock`.
 
 | `4`
-| `../cmake/track_0/asm_probes.cmake`
-| Stages `.S` + C99 driver witness verifying `28` active Floor `0..6` assembly constants cleanly.
+| `../cmake/track_0/config_seam.cmake`
+| Parses `bedrock_config.toml` (`21` tables, `328` valves) into OOS `bedrock_config.gen.h`.
 
 | `5`
-| `../cmake/track_0/probe_matrix.cmake`
-| Registers `34` `-L verification` (`32` C + `1` ASM + `1` C11 cfg) & `17` `-L validation` probes.
+| `../cmake/track_0/asm_probes.cmake`
+| Stages `.S` + C99 driver witness verifying `142` active Floor `0..6` assembly constants cleanly.
 
 | `6`
+| `../cmake/track_0/probe_matrix.cmake`
+| Registers `78` `-L verification` (`76` C + `1` ASM + `1` C11 cfg) & `39` `-L validation` probes.
+
+| `7`
 | `CMakeLists.txt`
-| Root Track 0 orchestrator consuming Floors `0..5`, locking `51` probes & exposing Ninja shortcuts.
+| Root Track 0 orchestrator trusting Floors `0..6` batons & emitting `25` Ninja `track0_ctest_*`.
 |===
 // ---------------------------------------------------------------------- end::track0-layers-cmake[]
-// ---[ T.4: SEVEN ELASTIC SURFACES ]---------------------------------------- tag::track0-surfaces[]
+// ---[ T.4: CONTROL PLANE, SHAPES & 0XFFFF ]--------------------------- tag::track0-control-plane[]
+[#track0-control-plane]
+=== Consolidated Control Plane, `.frame`/`.slate` Ontology, and the `0xFFFF` Bridge
+
+In `v0.2.0`, Track 0 unifies its root manifests, single-source header inventory, and C-to-Rust ABI
+mirrors so zero build or test file ever hardcodes a duplicate copy of the 103-header list:
+
+* *Single-Source `include/registry.toml`:* Both Floor 2 `../cmake/registry_reader.cmake` (CMake)
+  and `tests/common/mod.rs` (`load_registry_bedrock_headers`, Rust Tier-2/Tier-4 tests) read the
+  `103` canonical headers straight from `include/registry.toml` instead of duplicating arrays.
+* *Why `.frame` + `.slate` Cover CMake Without a New Extension:* OmniCode already separates
+  *load-bearing architectural topology* (`.frame`, timber `<HOUSE>` / `<PYRAMID>` `<--!` DAGs) from
+  *mounted passive build switchboards* (`.slate`, `<CUBE>` / `<VALVE>` / `<BATON>` rosters).
+  Accordingly, `../cmake/registry.frame` carries the 8-Floor CMake House skeleton (`frame_*.house`)
+  and `cmake.slate` carries Track 0's CMake switchboard (`slate_*.cmake`) -- achieving complete
+  OmniCoded CMake parity with zero redundant file extensions and strict `+W^X+` passivity.
+* *Wave-D `0xFFFF` C-to-Rust `DualRail16` Bridge:* `bedrock/lib.rs` exports all 16 canonical C-ABI
+  limb bits (`BEDROCK_C_BIT_SENTINELS = 0x0001` .. `BEDROCK_C_BIT_QUARANTINE = 0x8000`),
+  `BEDROCK_C_REQ_MASKS`, `BEDROCK_C_MASK_ALL` (`0xFFFF`), `BEDROCK_READERS_MASK_ALL` (`0x1FFFF`),
+  `bedrock_c_mask_is_coherent(u16)`, and `bedrock_c_close_mask(u16)` alongside legacy Pass-1
+  `BEDROCK_ACTIVE_MASK_RUST` (`0x3F`). Tier-2 `lib_unit.rs` exhaustively verifies all `65,536`
+  16-bit masks, pinning exact `221/65,536` coherent states matching `bedrock.h`.
+// --------------------------------------------------------------------- end::track0-control-plane[]
+// ---[ T.5: SEVEN ELASTIC SURFACES ]---------------------------------------- tag::track0-surfaces[]
 [#track0-surfaces]
 === Seven Elastic Hardware Surfaces
 
@@ -367,7 +400,8 @@ out-of-source builds (`target/cmake_track0`) and `file(REAL_PATH)` resolution:
 |===
 
 // Plain prose explanations paired directly with architect-checked layer and surface contracts.
-// :body-contract: archetype=documentation.theorem|layers=7|surfaces=7|ceiling_cols=100|no_leak=true
+// Written for everyday builders learning Track 0 and for systems architects auditing contracts.
+// :body-contract: archetype=documentation.theorem|layers=8|surfaces=7|ceiling_cols=100|no_leak=true
 // -------------------------------------------------------------------------- end::track0-surfaces[]
 // ========================================================================== end::block-3-theorem[]
 
@@ -391,14 +425,14 @@ parity, and hardware probing across host kernels:
 | Static (`A.1`)
 | Structure, widths, deps & compiler walls
 | `omnicheck rules -v`, `omnicheck seal --verify`, `cargo check --no-default-features --features
-bare_metal`, `clippy -D warnings`, `cargo doc -D warnings`, `34` C99..C23 + ASM + C11 config probes
+bare_metal`, `clippy -D warnings`, `cargo doc -D warnings`, `78` C99..C23 + ASM + C11 config probes
 (`-L verification`)
 | Structural `+1`
 
 | Runtime (`A.2`)
 | Live tests, FFI & hardware probes
-| `cargo test -- --test-threads=1`, `track0_playtest`, `17` C++20/23 + cfg probes (`-L validation`,
-total `51/51` CTest)
+| `cargo test -- --test-threads=1`, `track0_playtest`, `track0_watchman`, `39` C++20/23 + cfg
+probes (`-L validation`, total `117/117` CTest)
 | Runtime `+1`
 
 | `T4` Gate
@@ -411,8 +445,8 @@ total `51/51` CTest)
 ----
 cd /home/professorseanex/OmniCode/omnicode
 T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
-./target/debug/omnicheck rules -v
-./target/debug/omnicheck track -v "$T0"
+./target/release/omnicheck rules -v
+./target/release/omnicheck track -v "$T0"
 cmake -G Ninja -S target/.aliases/track0 -B target/cmake_track0
 cmake --build target/cmake_track0
 ctest --test-dir target/cmake_track0 --output-on-failure
@@ -444,17 +478,17 @@ unescaped track paths into QEMU `fat:rw:` arguments. Keep CMake on Ninja out-of-
 
 | *Proceed*
 | `+1:PROCEED`
-| All Cargo tests, `51/51` CTest probes, `bare_metal` check, `clippy`, `doc`, and
+| All Cargo tests, `117/117` CTest probes, `bare_metal` check, `clippy`, `doc`, and
 `omnicheck seal` pass at `0` warnings.
 
 | *Awaiting*
 | `0:AWAIT`
-| Healthy `leg_0_pass_1` equilibrium waiting on Pass 2 modules (`capabilities/` and `landmarks/`)
-or `BUILD_TESTING=OFF`.
+| Healthy `wave_d_bedrock_headers_complete` equilibrium awaiting Post-Wave-D slow block-by-block
+header polish, Rust/HAL/Boot expansion, or `BUILD_TESTING=OFF`.
 
 | *Rollback*
 | `-1:ROLLBACK`
-| Reversible stop on compiler warning, probe count != `51`, test failure, or width/border drift.
+| Reversible stop on compiler warning, probe count != `117`, test failure, or width/border drift.
 
 | *Halted*
 | `NULL:HALT`
@@ -462,7 +496,7 @@ or `BUILD_TESTING=OFF`.
 |===
 // ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
 // ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
-// WHY: Plain proof steps let both layman readers and systems verifiers re-run every gate.
+// WHY: Plain proof steps let both Everyday readers and Systems verifiers re-run every gate.
 // :audit-contract: archetype=proofs|verify=calipers|t4=4|non_destructive=true|no_leak=true
 // -------------------------------------------------------------------------- end::proofs-contract[]
 // =========================================================================== end::block-4-proofs[]
@@ -481,18 +515,20 @@ Block 5 controls live release emission once Block 4 verification clears:
   `[profile.dev]` (`overflow-checks = true`), `[profile.release]` (`opt-level = 3`, `lto = true`,
   `panic = "abort"`), or `[profile.release-bare]` for size-tuned boot images.
 * *CMake Staging (`CMakeLists.txt` / `cmake.slate`):* Emits `OMNI_TRACK0_*` status summaries into
-  `target/cmake_track0` after Floors `0..5` pass `EQUAL 51` probe parity.
-* *Lifecycle Equilibrium (`track.toml` / `track.frame`):* Locks `coordinate = "v0.1.3-dev"`,
-  `status = "leg_0_pass_1_bedrock_active"`, and `t4_state = "0:AWAIT"` while releasing Baton 1
+  `target/cmake_track0` after Floors `0..6` pass earned baton quotas (`103` hdrs, `117` probes).
+* *Lifecycle Equilibrium (`track.toml` / `track.frame`):* Locks `coordinate = "v0.2.0-dev"`,
+  `status = "wave_d_bedrock_headers_complete"`, and `t4_state = "0:AWAIT"` while releasing Baton 1
   surfaces downstream.
 // ---------------------------------------------------------------- end::statement-premise-verdict[]
 // ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
 === Active Quad-State T4 Closing Switch & Connected Framework Anchors
 
-* **`+1:PROCEED` (`Pass 1` floor verified):** `36` freestanding C/C++ headers, Cargo tests,
-  `51/51` CTest probes, `bare_metal` compile, and `track0_playtest` all stand green.
-* **`0:AWAIT` (Active Equilibrium):** Track 0 holds responsibly at `0:AWAIT` (`leg_0_pass_1`) while
-  Pass 2 `capabilities/` and `landmarks/` expand.
+* **`+1:PROCEED` (`Wave D` bedrock verified):** `103/103` freestanding C/C++ headers (`0` stubs),
+  `328` valves, `599` error codes, `142` ASM constants, Cargo tests, `117/117` CTest probes,
+  `bare_metal` compile, `track0_playtest`, and `track0_watchman` all stand green.
+* **`0:AWAIT` (Active Equilibrium):** Track 0 holds responsibly at `0:AWAIT`
+  (`wave_d_bedrock_headers_complete`) awaiting Post-Wave-D slow block-by-block header polish and
+  Rust/HAL/Boot runtime expansion.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Compiler warning, probe count skew, external crate leak, or
   broken seal reverses or halts downstream consumers before silent breakage reaches Track `1..6`.
 
@@ -502,7 +538,9 @@ Block 5 controls live release emission once Block 4 verification clears:
   link:Cargo.toml[Cargo.toml] | link:cargo.slate[cargo.slate] |
   link:CMakeLists.txt[CMakeLists.txt] | link:cmake.slate[cmake.slate] |
   link:include/registry.toml[include/registry.toml] |
-  link:../cmake/registry.toml[cmake/registry.toml]
+  link:verify/registry.toml[verify/registry.toml] |
+  link:../cmake/registry.toml[cmake/registry.toml] |
+  link:../cmake/registry.frame[cmake/registry.frame]
 * *Reasoning & Architecture (`.adoc`):*
   xref:../docs/archive/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[Track 0 Skeleton Plan] |
   xref:../docs/archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision] |
@@ -514,9 +552,9 @@ Block 5 controls live release emission once Block 4 verification clears:
   link:../../FaithNet/data/profile.go[FaithNet HardwareProfile] |
   link:../../Tenebris-and-Lux/engine/include/core/clock_pacer.h[Clock Pacer]
 
-[quote, "2 Samuel 23:35 (WEB) -- Derived Block 5 Third Key [C35.184[+-+00]]"]
+[quote, "1 Chronicles 2:27 (WEB) -- Derived Block 5 Third Key [C42.129[00+0-]]"]
 ____
-Hezro the Carmelite, Paarai the Arbite,
+The sons of Ram the firstborn of Jerahmeel were Maaz, and Jamin, and Eker.
 ____
 // --------------------------------------------------------------- end::statement-switch-consumers[]
 // ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
@@ -524,7 +562,8 @@ ____
 // preserves the ledger-registered Block 5 third key, and locks the closing contract.
 // WHY: Plain closing status connects downstream consumers and systems architects to one switch.
 // :closing-contract: archetype=statement|t4_state=0:AWAIT|t4=4|third_key=true|no_leak=true
-// :scripture-third-key: 2 Samuel 23:35 (open:WEB) [C35.184[+-+00]]
-// :scripture-third-key-text: "Hezro the Carmelite, Paarai the Arbite,"
+// :scripture-third-key: 1 Chronicles 2:27 (open:WEB) [C42.129[00+0-]]
+// :scripture-third-key-text: "The sons of Ram the firstborn of Jerahmeel were Maaz,
+//   and Jamin, and Eker."
 // ----------------------------------------------------------------- end::statement-seal-third-key[]
 // ======================================================================== end::block-5-statement[]

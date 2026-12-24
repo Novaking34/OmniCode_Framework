@@ -1,37 +1,55 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 4D Embodiment & HUD Presence ABI [Option A]         || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
-|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 4D stone drawer.        | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 4D twin of `embodiment.toml` (8 senses, HUD5, EMB5 128B).    | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/embodiment/embodiment.tablet                | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 4D Embodiment Monolith Ontology ]-------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.embodiment.tablet                                                         | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric Floor 4D Embodiment Sense Bridge & Presence HUD Stone        | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Limb 0x1000 (0x00..0x03)        | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | Limb 0x1000 (EMB5 128B)     | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-21                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: EMBODIMENT ABI ROLE, CHASSIS, SEAMS & INVARIANTS                                                         | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Floor 4D Embodiment Substrate (Sense Bridge, Presence HUD, Sub-Hub)               | || [M.4] SYSTEM    ||
-|| | @role           Stone Reference Table for 8-Sense Proprioception, Hardware Ground Truth & 3-Layer HUD Presence     | || [M.4] ROLE      ||
-|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.7 Twin)                             | || [M.4] MATURITY  ||
+|| | @role           Stone Twin for 8-Channel Concrete/Bridge/Mental Sensorium, 3-Layer HUD5 & EMB5 128B POD            | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Wave D Complete Twin, Floor 5 Dual Read)          | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 4D Embodiment Scale ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_float | zero_exec | 143+1 LF = 144 B Sovereign Stone          | || [M.5] CHASSIS   ||
 || | @scale          2 leaves + hub (0x03), Limb 0x1000, 8 senses, 3 HUD layers, 32B PODs, 128B EMB5 spec table         | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | 8 senses (0xFF) | 3 HUD5 layers | 0..1000 permille | 32B cards | 128B EMB5             | || [OPT/EXT] ENV   ||
+|| | @tags           domain:embodiment tablet:abi floor:4d limb:0x1000 wx_safe:true                                     | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
 || | @seams          pairs: ./embodiment.toml | in: prelude,sentinels,integrity,time,capabilities | out: embodiment/    | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Mandatory hardware_ground_truth > 0, CRC-32C sealed PODs & 3-layer HUD parity across flips.     | || [M.6] INVAR 2   ||
@@ -43,125 +61,277 @@
 ||   :   "Therefore I make known to you that no man speaking by God's Spirit says, "Jesus is accursed." No one can      : || [Z:-1] LIGHT    ||
 ||   :    say, "Jesus is Lord," but by the Holy Spirit."                                                                : || [Z:-1] LIGHT+   ||
 ||   : @principle     Engrave 8-sense proprioception, ground-truth verification & 3-layer HUD presence in stone         : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:5d78029836503a9a068af35d:2a4252d568d201ed74345a6a8e11ddd26e060259e29b7076         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:d150065d70abd03f369a6527:99147655835289011af8a8d596b5794cdaeab841149e8800         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> blueprint showing how 8 senses & 3 HUD lenses stay rooted in truth.    : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `embodiment.toml`.          : || [Z:-1] ENGINE   ||
+||   :   For Intermediate Developers: Maps 8 Concrete/Bridge/Mental channels, 32B `HUD5` & `EMB5` 128B POD offsets.     : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin paired 1:1 with `.toml`.    : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 8-sense sensorium, 3-layer HUD5, EMB5 128B & V2 witness locked; yielding X-Space to Block 2.           : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Floor 4D Embodiment Ladder          || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Bounds | O.4 DAG Ladder | O.5 Model | O.6 Gate         || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & FLOOR 4D EMBODIMENT MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [O.0] INDEX     ||
+|| +---[ O.0: OPENING INDEX & FLOOR 4D EMBODIMENT MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `embodiment.toml`.         | || [O.0] ITEM_1    ||
-|| | - [O.3..O.4] ROOM 2.2..2.3 Floor 4D POD geometry (`8/20/32/128 B`) & 2-leaf DAG (`0x00..0x03`, 3/4).               | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| | - [O.3..O.4] ROOM 2.2 `<CLAMP>` POD geometry (`32B`/`128B EMB5`) & ROOM 2.3 2-leaf DAG (`0x00..0x03`, 3/4).        | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) lock before Block 3 grids.       | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 4D schema identity, Rev 5 coordinate & passive W^X firewall paired with `embodiment.toml`. | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-float stops before sensorium tables load.     | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/embodiment.h` (`EMB5`) & `auditors/tablet.rs`.         | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.embodiment | name : floor4d_embodiment_sense_bridge_presence_abi                     | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | toml_pair : embodiment.toml | status : active_wave_b7          | || [O.1] MODE      ||
-|| | python_allowed : false | allow_global_egress : false | zero_heap : true | zero_float : true | zero_syscalls : true | || [O.2] W^X GUARD ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | toml_pair : embodiment.toml | passivity : pure_data_wx_safe    | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Zero-Float Intake Guardrails ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
+|| | status : active_wave_d_complete | python_allowed : false | allow_global_egress : false | zero_float : true         | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: FLOOR 4D EMBODIMENT BOUNDS & POD GEOMETRY | Z=0 RULER ]---------------------------------------------------+ || [O.3] BOUNDS    ||
+|| +---[ O.3: <CLAMP> FLOOR 4D EMBODIMENT BOUNDS & POD GEOMETRY | Z=0 RULER ]-------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4D EMBODIMENT POD GEOMETRY, EMB5/HUD5 MAGICS & SUB-HUB CORRIDOR                                    | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Limb `0x1000`, 8 sensorium channels, 3 HUD layers, 32B cards & 128B `EMB5`/`HUD5` magics.         | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero magic sizes leak past Block 2 across Floor 4D C headers, Floor 5 readers & Track 1..6 HUDs.       | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits Limb/DAG/sensorium quotas (`O.3.1.a`) from 32B cards & `EMB5`/`HUD5` hub pins (`O.3.1.b`).      | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Limb 0x1000, 8-Channel Sensorium & EMB5/HUD5 Bounds (ROOM 2.2) ]-------------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: Limb 0x1000, Leaf DAG & 8-Channel Sensorium Quotas ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 || | rev : 5 | limb : 0x1000 | req : 0x009D | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coh_dag : 3 (00, 01, 03)          | || [O.3] BASE      ||
 || | senses/hud: channels=8 (2Ch+2Ph+1Br+2Mn+1Sp=0xFF) | layers=3 (L0..L2) | conf_max=1000 | pkt=32B | proprio=32B      | || [O.3] SNS_HUD   ||
+|| | - - [ Group O.3.1.b: 32B HUD5/Presence Cards & 128B EMB5 Hub Pins ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
 || | hub/wire  : hud=32B (HUD5=0x48554435) | presence=32B | cfg=8B | fc=20B | spec_tbl=128B (EMB5=0x454D4235) | heap=0  | || [O.3] HUB_PASS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.4: TWO-LEAF FLOOR 4D EMBODIMENT DAG LADDER (0x00 -> 0x03) | Z=0 PARTITION ]----------------------------------+ || [O.4] LADDER    ||
+|| +---[ O.4: <STELE> TWO-LEAF FLOOR 4D EMBODIMENT DAG LADDER (0x00 -> 0x03) | Z=0 PARTITION ]--------------------------+ || [O.4] LADDER    ||
 || | ROOM 2.3: FLOOR 4D EMBODIMENT LINEAR LEAF PROGRESSION                                                              | || [O.4] HEADER    ||
+|| | DOC: WHAT - Locks monotonic Floor 4D include DAG (`sense_bridge -> presence -> embodiment.h` hub).                 | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Enforces strict downward acyclic layering with single frontier-tip audit pruning (`3/4` states).       | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `embodiment.toml` `[embodiment_ladder]` across leaves L0..L1 and sub-hub `0x03`.               | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Two-Leaf Floor 4D Embodiment Linear Include DAG (ROOM 2.3) ]------------------------------------------ | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: Monotonic Leaf Progression from sense_bridge.h to embodiment.h ] - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 || | LEAF | BIT  | CUMUL | HEADER                              | REALM & PRIMARY ROLE                                   | || [HDR] LADDER    ||
 || +------+------+-------+-------------------------------------+--------------------------------------------------------+ || [DIV] LADDER    ||
 || |   L0 | 0x01 |  0x01 | bedrock/embodiment/sense_bridge.h   | 8-ch Concrete-to-Abstract sensorium & 32B proprio card | || [LEAF 0] SBR    ||
 || |   L1 | 0x02 |  0x03 | bedrock/embodiment/presence.h       | 3-layer Flip-the-Stone HUD5 projection & heartbeat     | || [LEAF 1] PRS    ||
 || |  HUB | 0x03 |  0x03 | bedrock/embodiment/embodiment.h     | Re-entrant Split-Guard Floor 4D Sub-Hub (Limb 0x1000)  | || [HUB] EMB       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: Everyday: Honest body sensors & 3 HUD lenses; Systems: 0-heap, 0-float sensory & presence wire PODs.        : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (Data == Code == Docs) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [STD] O.5 MODEL ||
+||   : O.5 For Everyday Builders: Honest body sensors & 3 HUD lenses grounded in real hardware truth without illusion.  : || [O.5] HUMAN     ||
+||   : O.5 For Intermediate Developers: Pins 8 Concrete/Bridge/Mental senses, 32B `HUD5` & `128B` `EMB5` byte offsets.  : || [O.5] INTERMED  ||
+||   : O.5 For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin anchoring Floor 4D Limb `0x1000`. : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY INTAKE POSTURE & GATE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 8 Senses, Proprioception, 3-Layer HUD & 12 Vectors            || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Diagram | [B.1] 8 Senses | [B.2] Proprio/HUD | [B.3] Golden Vectors | [B.4] Contract               || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 8-Ch Sensorium, EMB5/HUD5 PODs & 12 Vectors | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief | [B.1] 8-Ch Stele | [B.2] EMB5/HUD5 Clamp | [B.3] 12 Vectors | [B.4] WHY & Contract        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: EMBODIMENT PIPELINE SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]-----------------------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 4D EMBODIMENT STACK (SENSE_BRIDGE -> PRESENCE -> EMBODIMENT HUB)                                   | || [B.0] MAP       ||
-|| |  [01 sense_bridge (8 ch 0xFF + ground truth + proprio)] => [03 presence (3-layer HUD5 + heartbeat)] => [embodiment]| || [VIS] LADDER    ||
-|| |  For Everyday Builders: Honest senses & views. For Systems Architects: 0 heap, 0 float, CRC-32C sealed PODs.       | || [B.0] WHY       ||
+|| +---[ B.0: INTERNAL ORG CHART & <RELIEF> FLOOR 4D EMBODIMENT SENSORIUM PIPELINE | Z=0 CHAMBER ]----------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> 8-CHANNEL CONCRETE -> BRIDGE -> MENTAL SENSORIUM & 3-LAYER HUD5 STACK                    | || [B.0] MAP       ||
+|| |  +-----------------------------+   +-----------------------+   +----------------------------+                      | || [VIS] BAR_TOP   ||
+|| |  | CONCRETE: CH 0..3 (0x0F)    |==>| BRIDGE: CH 4 (0x10)   |==>| MENTAL/SPIR: CH 5..7 (0xE0)|==>[HUD5 L0|L1|L2]    | || [VIS] PIPELINE  ||
+|| |  | Proprio/Vestib/Touch/Taste  |   | Sight (Surface/HUD)   |   | Sound/Smell/Spirit (Rom1)  |   EMB5 128B (0x1000) | || [VIS] DETAIL    ||
+|| |  +-----------------------------+   +-----------------------+   +----------------------------+                      | || [VIS] BAR_BOT   ||
+|| |  - [B.1] [Square]   ROOM 3.1 Eight-Channel Concrete/Bridge/Mental Sensorium `<STELE>` (`0..7` = `0xFF`, Rom 1:20). | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.2 `EMB5` `128B`, `HUD5` 3-Layer & `32B` Sense/Proprio/Presence POD `<CLAMP>` Matrix.    | || [B.0] COG_2     ||
+|| |  - [B.3] [Square]   ROOM 3.3 Canonical Interoperability Golden Witnesses `<STELE>` (12 Vectors).                   | || [B.0] COG_3     ||
+|| |  - [B.4] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`class=tablet_body.abi`, `subsystems=3`).       | || [B.0] COG_4     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: 8-CHANNEL SENSORIUM & 32B PROPRIOCEPTION | Z=0 CHAMBER ]--------------------------------------------------+ || [B.1] SENSES    ||
-|| | ROOM 3.1: EIGHT-CHANNEL CONCRETE-TO-ABSTRACT SENSORIUM (`0xFF`) & PURE-INTEGER PROPRIOCEPTION                      | || [B.1] HEADER    ||
-|| | - 8 Channels    : 0:PROPRIO 1:VESTIB (0x03) | 2:TOUCH 3:TASTE (0x0C) | 4:SIGHT (0x10) | 5:SOUND 6:SMELL (0x60)     | || [CH_8A]         ||
-|| | - 6th Sense (7) : 7:SPIRITUAL (0x80) requires hardware_ground_truth != 0 && (affect_mask & 0x7F) != 0 (Rom 1:20)   | || [CH_8B]         ||
-|| | - Ground Truth  : hardware_ground_truth != 0 mandatory under 0x08 lock; zero or CRC-32C flip -> NULL (0x0492)      | || [GT_LOCK]       ||
-|| | - Proprioception: 32B card locks thermal/RAM/VRAM (0..100), load & vestibular jitter_permille (0..1000)            | || [PRP_32]        ||
+|| +---[ B.1: [Square] <STELE> EIGHT-CHANNEL CONCRETE-TO-MENTAL SENSORIUM (0..7 = 0xFF) | Z=0 CHAMBER ]-----------------+ || [B.1] SENSES    ||
+|| | ROOM 3.1: EIGHT-CHANNEL EMBODIMENT SENSORIUM (`hardware_ground_truth != 0` & `CH 7` COUPLED TO `0x7F`)             | || [B.1] HEADER    ||
+|| | DOC: WHAT - Locks 8 sensorium channels (`0..7` = `0xFF`) spanning Concrete, Bridge, Mental & Spiritual strata.     | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Grounds metacognitive Channel 7 discernment in affected lower senses (`affect_mask & 0x7F != 0`).      | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `embodiment.toml` `[[sense_channels]]` & `[sense_packet]` CRC-32C rules verbatim.              | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Eight-Channel Concrete-to-Spiritual Sensorium (ROOM 3.1) ]-------------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Concrete, Bridge, Mental & Metacognitive Channel Table ] - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+|| | CH | BIT  | CHANNEL NAME   | STRATUM  | GROUND-TRUTH DOMAIN & SENSORIUM RULE                                       | || [HDR] CHANS     ||
+|| +----+------+----------------+----------+----------------------------------------------------------------------------+ || [DIV] CHANS     ||
+|| |  0 | 0x01 | PROPRIOCEPTION | Concrete | Thermal, RAM, VRAM & compute load integer body state (0..100 / 0..1000)    | || [CH 0] PROPRIO  ||
+|| |  1 | 0x02 | VESTIBULAR     | Concrete | Kairos fixed-step pacer balance & jitter_permille equilibrium (0..1000)    | || [CH 1] VESTIB   ||
+|| |  2 | 0x04 | TOUCH          | Concrete | Direct I/O mechanical, HID & HAL bus contact resistance                    | || [CH 2] TOUCH    ||
+|| |  3 | 0x08 | TASTE          | Concrete | Taam interior assimilation & sour-palate validation veto                   | || [CH 3] TASTE    ||
+|| |  4 | 0x10 | SIGHT          | Bridge   | Invisible light to visible surface HUD & second-look verification          | || [CH 4] SIGHT    ||
+|| |  5 | 0x20 | SOUND          | Mental   | Unseen acoustic cadence, spoken word & interior solidity signal            | || [CH 5] SOUND    ||
+|| |  6 | 0x40 | SMELL          | Mental   | Unseen ambient drift & thalamic-bypass memory anomaly alarm                | || [CH 6] SMELL    ||
+|| |  7 | 0x80 | SPIRITUAL      | Meta/Sp  | Invisible pattern discernment; MUST couple `(affect_mask & 0x7F) != 0`     | || [CH 7] SPIRIT   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: 3-LAYER FLIP-THE-STONE HUD PROJECTION & HEARTBEAT | Z=0 CHAMBER ]-----------------------------------------+ || [B.2] HUD       ||
-|| | ROOM 3.2: THREE-LAYER FLIP-THE-STONE HUD (`HUD5` 32B) & MONOTONIC PRESENCE HEARTBEAT (`32B`)                       | || [B.2] HEADER    ||
-|| | - 3 HUD Layers  : L0_HUMAN_NARRATIVE | L1_SYSTEM_ANATOMY | L2_RAW_BEDROCK_HEX (magic 0x48554435 `"HUD5"`)          | || [HUD_3L]        ||
-|| | - Layer Parity  : Flipping L0 <-> L1 <-> L2 preserves exact room_coord_hash & ground_truth_digest 1:1              | || [HUD_PAR]       ||
-|| | - Heartbeat     : Monotonic ticks delta_ms <= max_stale_ms (250ms default); reversed or stale -> 0x049A            | || [PRS_HB]        ||
+|| +---[ B.2: <Triangle> <CLAMP> EMB5 128B, 3-LAYER HUD5 & 32B EMBODIMENT POD LAYOUT MATRIX | Z=0 CHAMBER ]-------------+ || [B.2] HUD_PODS  ||
+|| | ROOM 3.2: STACK-ONLY ZERO-PAD FLOOR 4D POD FOOTPRINT & BYTE-OFFSET CLAMP TABLE (`EMB5`, `HUD5`, `SNS5`, `PRP5`)    | || [B.2] HEADER    ||
+|| | DOC: WHAT - Locks stack-only sizes, alignments & byte offsets for `EMB5`, `SNS5`, `PRP5`, `HUD5` & `PRS5` PODs.    | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps body telemetry & Flip-the-Stone 3-layer HUD views bit-identical across 32/64-bit targets.        | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `embodiment.toml` `[[pod_layouts]]`, `[hud_layers]` & `[presence_heartbeat]` verbatim.         | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Stack-Only EMB5 128B & 32B Sensorium/HUD5 POD Layouts (ROOM 3.2) ]------------------------------------ | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Zero-Pad Byte-Offset Clamps & CRC-32C Parity Contracts ] - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+|| | C STRUCT                       | MAG  | SIZE | ALN | BYTE-OFFSET & PARITY CONTRACT                                 | || [HDR] PODS      ||
+|| +--------------------------------+------+------+-----+---------------------------------------------------------------+ || [DIV] PODS      ||
+|| | omnicode_embodiment_spec_tbl_t | EMB5 | 128B |  8B | 0..63 8xu64 vecs|64..95 u32 mag/128|96..111 u16|112..127 u8   | || [POD] EMB5      ||
+|| | omnicode_sense_packet_t        | SNS5 |  32B |  8B | 0..3 SNS5|4..7 ch/aff/conf|8..15 hw_gt!=0|16..27 ts|28..31 crc| || [POD] SNS5      ||
+|| | omnicode_proprioception_card_t | PRP5 |  32B |  8B | 0..3 PRP5|4..11 therm/ram/load/jit|12..27 gt_dig|28..31 crc   | || [POD] PRP5      ||
+|| | omnicode_hud_projection_t      | HUD5 |  32B |  8B | 0..3 HUD5|4..7 L0/L1/L2|8..15 room_h|16..27 gt_dig|28..31 crc | || [POD] HUD5      ||
+|| | omnicode_presence_state_t      | PRS5 |  32B |  8B | 0..3 PRS5|4..7 flags|8..23 hb_us(<=250ms)|24..27 s|28..31 crc | || [POD] PRS5      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]-------------------------------------------------+ || [B.3] VECTORS   ||
+|| +---[ B.3: [Square] <STELE> CANONICAL INTEROPERABILITY GOLDEN VECTORS (12 WITNESSES) | Z=0 CHAMBER ]-----------------+ || [B.3] VECTORS   ||
 || | ROOM 3.3: PUBLISHED GROUND-TRUTH EMBODIMENT, SENSE BRIDGE & HUD PRESENCE WITNESSES                                 | || [B.3] HEADER    ||
+|| | DOC: WHAT - Publishes 12 cross-language golden witnesses covering sensorium, ground truth, HUD5 flips & EMB5 hub.  | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Gives C99..C23, C++20..23 & Rust playtest one indisputable Floor 4D reference table.                   | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `embodiment.toml` `[golden_vectors]` checked live by `c_embodiment_test.c`.                    | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Cross-Language Embodiment Interoperability Witnesses (ROOM 3.3) ]------------------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Sensorium, Ground Truth, Proprioception, HUD5 & EMB5 Hub ] - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 || | DOMAIN         | INPUT / SPEC                                          | EXPECTED INTEGER / HEX / ASCII WITNESS    | || [HDR]           ||
 || +----------------+-------------------------------------------------------+-------------------------------------------+ || [DIV]           ||
-|| | Sense Channels | 8 channels (0..7=0xFF), conf 0..1000, ch7 affect!=0    | 0..7 ok; >=8 or ch7 affect==0 -> 0x0493  | || [VEC_CHN]       ||
+|| | Sense Channels | 8 channels (0..7=0xFF), conf 0..1000, ch7 affect!=0   | 0..7 ok; >=8 or ch7 affect==0 -> 0x0493   | || [VEC_CHN]       ||
 || | Ground Truth   | hardware_ground_truth == 0 or 1-bit CRC-32C flip      | NULL:TRIPWIRE (0x0492)                    | || [VEC_GT]        ||
-|| | Proprioception | 32B card thermal/RAM 0..100, load & jitter 0..1000     | in-corridor ok; overflow -> 0x0494       | || [VEC_PRP]       ||
+|| | Proprioception | 32B card thermal/RAM 0..100, load & jitter 0..1000    | in-corridor ok; overflow -> 0x0494        | || [VEC_PRP]       ||
 || | HUD5 Flip      | 32B HUD5 (0x48554435) L0 -> L1 -> L2 flip             | identical ground_truth & room hash        | || [VEC_HUD]       ||
 || | Heartbeat      | Monotonic us ticks <= max_stale_ms (250 ms)           | fresh ok; reversed or stale -> 0x049A     | || [VEC_HB]        ||
 || | Hub EMB5       | 3/4 coherent DAG (0x00..0x03) & 128B EMB5 spec table  | 0x454D4235 ok; Limb 0x1000; 18 codes      | || [VEC_HUB]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.4: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=3|no_leak=true                                                 : || [BODY CONTRACT] ||
-||   : 8 sense channels, hardware_ground_truth, 32B proprioception, 3-layer HUD5 & 12 golden witnesses locked.          : || [Z:-1] HANDOFF  ||
+||   + - [ B.4: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Carves all 8 honest senses, body telemetry & 3-layer HUD rules cleanly into stone.        : || [B.4] HUMAN     ||
+||   : For Intermediate Developers: Pairs 8 Concrete/Bridge/Mental channels, `HUD5` 32B & `EMB5` 128B POD offsets.      : || [B.4] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`subsystems=3`, 12 witnesses, zero float).   : || [B.4] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | subsystems=3 | zero_heap=true | no_leak=true    : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard                                                              : || [BODY CONTR+]   ||
+||   : @body_contract+ subsections=3 | groups=3                                                                         : || [B.C] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 4D EMBODIMENT ABI VERIFICATION & VALIDATION BENCH                                         | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms 8 sense channels, body telemetry & 3 HUD lenses match embodiment.toml 1:1.                  | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (2 leaves, 0x03, Limb 0x1000, 32B/128B PODs) + Validate (C99..C23/C++20..23 Flr 4D).           | || [A.0] SYS WHY   ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 8-Ch/HUD5/EMB5 | ROOM 4.2 GT/CRC/Stale | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.          | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coh=3/4 | limb=0x1000 | req=0x009D | ch=8 | layers=3 | EMB5/HUD5    | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true| || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : pkt=32B | proprio=32B | hud=32B | presence=32B | spec=128B | vectors=12                 | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 4D EMBODIMENT CALIPERS (S.1) | Z=0 CHAMBER ]--------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & EMB5 CALIPERS                                                      | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 2 leaves, 3 headers, 8 channels, 3 HUD layers, 32B cards, 128B `EMB5` POD & 12 golden vectors.   | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Ensures zero POD size, channel count, or HUD5 magic drifts between stone, TOML & C headers.            | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `embodiment.toml` `[audit.invariants]` & `include/bedrock/embodiment/`.     | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Floor 4D Embodiment Structural & EMB5 Calipers (ROOM 4.1) ]------------------------------------------- | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: 2 Leaves, 8 Channels, 3 HUD Layers & Limb 0x1000 Pins ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : leaves=2 | hdrs=3 | coh=3/4 | limb=0x1000 | req=0x009D | ch=8 | layers=3 | EMB5=128B     | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | c_embodiment_test=active | T4 triad ready               | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck {tablet,toml} data/abi/embodiment/embodiment.{tablet,toml} | track0_playtest                | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 12 vectors ok | await : 0:AWAIT -> Flr 4D live | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `NULL:HALT` on zero ground truth (`0x0492`), HUD divergence (`0x0498`) & `-1` on stale beat.    | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves Floor 4D ABI fails closed on illusion, tamper, or uncoupled sixth-sense projection.             | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, W^X passivity, zero heap & zero float math.         | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Adversarial Ground-Truth & HUD Fault Matrix (ROOM 4.2) ]---------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: Passive Stone, Zero-Exec & Zero-Float Tripwires ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `embodiment.{toml,tablet}`, `embodiment/`, `readers/embodiment.h` & CTest.  | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps 8 sensorium channels, 3-layer `HUD5` & 128B `EMB5` synchronized across C, Rust & stone.          | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt}` + `ctest -L floor4_embodiment` + `track0_playtest`.                 | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Relational Twin & Floor 4D C/Rust Parity (ROOM 4.3) ]------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: POD Byte Sizes, Golden Vector Counts & Verify Commands ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : pkt=32B | proprio=32B | hud=32B | presence=32B | spec=128B | vectors=12 | twin_1to1=true | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/embodiment/embodiment.tablet | ctest -L floor4_embodiment                | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Embodiment ABI -> Floor 4D `embodiment.h` -> Floor 6 `bedrock.h` & Track 1..6 + DAR_MAP. | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward DAG (`Limb 0x1000`, `req 0x009D`) prevents higher HUD layers from looping back into silicon.   | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every sensorium, proprioception, HUD5, or EMB5 skew straight to its recovery rung (`R20..R5`).  | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Floor 4D Emergence & Four-Signal Quad (ROOM 4.4) ]--------------------------------------- | || [A.4.1] SUB     ||
+|| | - - [ Group A.4.1.a: Forward Limb 0x1000 Propagation & T4 Signals ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | c_embodiment_test=active | T4 Clear/Catch/Throw/Trip     | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR Fault-Localization Recovery Matrix (DAR_MAP) ]---------------------------------------------------- | || [A.4.2] DAR_SUB ||
+|| | - - [ Group A.4.2.a: Section A.1..A.4 Targets, Rungs & Recovery Actions ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 8 channels, 3 HUD layers, 32B cards & 128B EMB5 POD     | || [DAR] A.1       ||
+|| | A.2 VALID   | bedrock/embodiment/*.h    | R10  | Enforce hw_ground_truth != 0 (0x0492), HUD5 parity & CRC-32C      | || [DAR] A.2       ||
+|| | A.3 ASSERT  | embodiment.toml & readers | R15  | Align ROOM 2.1..3.3 carved grids, 8 channels & 12 golden vectors  | || [DAR] A.3       ||
+|| | A.4 EMERGE  | bedrock.h / Track 1..6    | R5   | Sync Limb 0x1000 (req 0x009D) & EMB5 128B | halt=NULL on breach   | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Summarizes Section S.1..S.4 verdicts, Valid vs Sound posture & pre-Closing T4 state.                   | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Refuses Block 5 baton release unless every Floor 4D sensorium & HUD gate reads `+1:CLEAR`.             | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Pairs ROOM 4.5 stone proof sheet 1:1 with `embodiment.toml` `[audit.proof_sheet]`.                     | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid vs Sound Stone Proof Sheet (ROOM 4.5) ]--------------------------------------------------------- | || [A.5.1] SUB     ||
+|| | - - [ Group A.5.1.a: Section S.1..S.4 Signals & Pre-Closing Verdict ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms 8 sense channels, body telemetry & 3 HUD lenses match `embodiment.toml` 1:1.     : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 4D `EMB5` 128B ABI.       : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.1: proceed  : +1:PROCEED -> 2 Embodiment leaves & PODs exact | await : 0:AWAIT -> Flr 4D live; Wave C/D next     | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> ch, conf, proprio, layer, stale | halt : NULL:HALT -> ground-truth/HUD/CRC breach   | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : embodiment.toml | status : TRACK_0_DATA_EMBODIMENT_SEALED      | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:embodiment, track_0:bedrock, track_1:hud, track_7]                 | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming sensory ground truth & 3-layer HUD presence are ready.       : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers & Consumers: Delivers checked Floor 4D Embodiment ABI across 4 consumers & T4 gates.     : || [C.2] SYS WHY   ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
-||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares `abi_dataset` role, `stateless_exempt` lifecycle & four Floor 4D/bedrock/Track 1/7 consumers. | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup: downstream C headers & HUD engines read verified sensorium layouts safely.        | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the baton emitted by ROOM 5.1.          | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Orchestrator Binding & Four Downstream Batons ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/embodiment/embodiment.h | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:embodiment, track_0:bedrock, track_1:hud, track_7:omnicheck]                       | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.            | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.  | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.          | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop Four-Exit Switch Positions (ROOM 5.2) ]----------------------------------------------------- | || [C.2.1] SUB     ||
+|| | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Transitions ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 8 senses, 3-layer HUD5 & EMB5 ok  | await : 0:AWAIT -> standby pending Track 1 HUD bind   | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew   | halt  : NULL:HALT -> ground-truth/HUD/CRC breach      | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Top-Down & Bottom-Up Double-Rail Diagnostics ]-------------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Proof Rail, Reverse Walk & Double HALT Lock ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Binds Block 3 sensorium tables + Block 4 ROOM 4.5 Proof Sheet into one Stone Proof Card.               | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles `t4_state` with `embodiment.toml` `[closing.seal]` before `[COMMIT]` evaluates.             | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Authoritative Stone Proof Card & State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Record & Five-Block Reconciliation ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.3 (8 Ch | HUD5 | EMB5 | 12 vecs)  | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : embodiment.toml | status : TRACK_0_EMBODIMENT_SEALED | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming sensory ground truth & 3-layer HUD presence are ready.       : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card straight to Block 4 A.5 (`proof_bound=true`).       : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Delivers checked Floor 4D `EMB5` stone across 4 Track 0/1/7 consumers.     : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 8 senses, 3-layer HUD5 & EMB5 128B match `embodiment.toml`; baton released.   : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending Track 1..6 live sensory driver attach.        : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags channel, conf, proprioception, HUD, or stale drift.        : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Disarmed lock, spoofed ground truth, HUD divergence, or bad seal locks ABI.   : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key 2 Samuel 14:3 (open:WEB) [C34.98[0-0++]]                                                    : || [Z:-1] 3RD KEY  ||
 ||   :   "and go in to the king, and speak on this manner to him. So Joab put the words in her mouth."                  : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||

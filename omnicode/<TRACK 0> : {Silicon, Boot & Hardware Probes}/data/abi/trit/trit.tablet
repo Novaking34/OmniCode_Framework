@@ -1,37 +1,55 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Bit-Trit & 8b Pack [Option A] | [Z:+1] OUTER HULL         || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
-|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 2C stone drawer.        | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 2C twin of `trit.toml` (8 packs, 27 powers, 4 walls).        | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/trit/trit.tablet                            | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 2C Monolith Ontology ]------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.trit.tablet                                                               | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric ABI Vault (Truth Source)                                     | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Bit-Trit 1..8 (skip 6)          | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | Bit-Trit 1..8 (skip 6)      | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-11-27                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-16                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: SILICON BIT-TRIT ROLE, CHASSIS, SEAMS & INVARIANTS                                                       | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Bit-Trit Silicon Codec (`Tryte5` / `Tribble3` / `DualRail{2..64}`)                | || [M.4] SYSTEM    ||
 || | @role           Stone Reference Table for Bit-Trit Ladder (2-3-4-5-7-8), 8-Bit Packs, Powers & T4 Logic Gates      | || [M.4] ROLE      ||
-|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Twin)                                      | || [M.4] MATURITY  ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of trit.toml)                            | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 2C Ternary Scale ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
 || | @scale          4 dual-rail codes, 8 T3 packets, 8 byte layouts, 27 powers (3^0..3^26), 4 arithmetic wall guards   | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | Limb 0x0004 | TRT5 128B | 6 DualRail Rungs | 8 Byte Packs | 27 Powers (3^0..3^26)      | || [OPT/EXT] ENV   ||
+|| | @tags           domain:trit tablet:abi floor:2c limb:0x0004 wx_safe:true                                           | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
 || | @seams          pairs: ./trit.toml | out: include/bedrock/trit/, bedrock/trit/, Track 1 VM                         | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. `00=0`, `01=+1`, `10=-1`, `11=NULL`; matches `OMNI_RAIL_*` and `trit.toml` byte-for-byte.       | || [M.6] INVAR 2   ||
@@ -43,42 +61,65 @@
 ||   :   "For our light affliction, which is for the moment, works for us more and more exceedingly an eternal weight   : || [Z:-1] LIGHT    ||
 ||   :    of glory;" [C118.202]                                                                                         : || [Z:-1] LIGHT+   ||
 ||   : @principle     Honest balanced weights reject deceitful carry overflow across every silicon byte                 : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:ab38ea2b824f1d802a36ba1e:e2dc4469daeb44746819cd84b0f569bb92503c566b76a9e3         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:704ec0c0299b1f4f2b460303:e5174e997e2eb6c213b53fa5533a3d34086ce9dc927602dd         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> blueprint showing how 2 binary wires build a balanced ternary trit.    : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A W^X truth parsed 1:1 with `trit.toml` by scan/vault.  : || [Z:-1] ENGINE   ||
+||   :   For Intermediate Developers: Maps Bit-Trit Tower (skip 6), 8 byte packs, `TRT5` 128B POD & 3^0..3^26 weights.  : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin parsed 1:1 with trit.toml.  : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, Floor 2C Bit-Trit Tower, TRT5 128B POD & V2 witness locked; yielding Static Hemisphere X to Block 2.   : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Bit-Trit Ladder    | [Z:+1] OPENING || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Silicon Bounds | O.4 Bit-Trit Ladder | O.5 Model | O.6 || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & SILICON BIT-TRIT LADDER MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [O.0] INDEX     ||
+|| +---[ O.0: OPENING INDEX & SILICON BIT-TRIT LADDER MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `trit.toml`.               | || [O.0] ITEM_1    ||
 || | - [O.3..O.4] ROOM 2.2..2.3 Radix-3 bounds, `DualRail2..64` (6 rungs) & Bit-Trit Tower (1..8 skip 6).               | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) gate before Block 3 tables.      | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 2C ternary schema identity, Rev 5 coordinate & passive W^X firewall paired w/ `trit.toml`. | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-exec stops before any ternary table loads.    | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/trit.h` & Track 7 `auditors/tablet.rs`.                | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.trit | name : balanced_ternary_silicon_codec | toml_pair : trit.toml                 | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_leg_0_pass_1   | || [O.1] MODE      ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_leg_0_pass_1   | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Read-Only Probe Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
 || | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | O.2 Firewall Verified            | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: SILICON TERNARY BOUNDS & DUAL-RAIL WORD LAYOUT | Z=0 SILICON RULER ]--------------------------------------+ || [O.3] BOUNDS    ||
+|| +---[ O.3: <CLAMP> SILICON TERNARY BOUNDS & DUAL-RAIL WORD LAYOUT | Z=0 SILICON RULER ]------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: RADIX-3 BOUNDS & DUAL-RAIL WORKBENCH GEOMETRY                                                            | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins radix-3 spans, 6 DualRail rungs (`4..128b`), `TRT5` 128B hub POD, FaithNet & VX02 cube constants. | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Eliminates magic ternary literals across Floor 2C C headers, Rust `bedrock/trit/` & Track 1 VM.        | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits radix-3/DualRail spans (`O.3.1.a`) from `TRT5` hub, FaithNet & VX02 cube bounds (`O.3.1.b`).    | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Radix-3 Spans, DualRail Workbench & TRT5 Hub Bounds (ROOM 2.2) ]-------------------------------------- | || [O.3.1] BOUNDS  ||
+|| | - - [ Group O.3.1.a: Radix-3 Atoms, Tribble3/Tryte5 & 6-Rung DualRail Spans ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 || | radix : 3 | t4_states : 4 | valid_trit : 3 (-1/0/+1) | dual_rail : 2b | byte : 8b (256) | heap : 0 (ZERO)          | || [O.3] BASE      ||
 || | Tribble3 : 3T/5b/27 (-13..+13) | Tryte5 : 5T/8b/243 (-121..+121) + 13 ctrl                                         | || [O.3] WORDS     ||
 || | DualRail2 : 4b/1B (-4..+4) | DualRail4 : 8b/1B (-40..+40) | 6 rungs: {4..128}b <-> {2..64}t                        | || [O.3] SUBWORD   ||
 || | DualRail8 : 2B (+-3280) | DualRail16 : 4B (+-21.5M) | DualRail32 : 8B (+-9.26e14) | DualRail64 : 16B | Word27 : 27T| || [O.3] WORKBENCH ||
+|| | - - [ Group O.3.1.b: Limb 0x0004 TRT5 Hub POD, Leaf Axioms & FaithNet/VX02 Bridges ] - - - - - - - - - - - - - - - | || [GRP] O.3.1.b   ||
 || | trit_hub : rev=5 | leaves=4 | mask=0x0F/16 | dag=5 | tip=0x08 | cfg=8B | fc=20B | omnicode_trit_{cfg,flight_card}_t| || [HUB: CFG/CARD] ||
 || | trit_limb : limb=0x0004 | req=0x0001 | spec=128B TRT5 (omnicode_trit_spec_table_t, 8B aln, 0 pad)                  | || [O.3] LIMB_TRT5 ||
 || | leaf_axioms : trib_trap=31 | pad_sh=27 | win=27 | ops=7+2=9 | status=0/F3/F8/F9/FB | mode=0x0F (null_lock=0x08)    | || [O.3] LEAF_AX   ||
 || | bridge_cube : FaithNet 6T/1B bias=128 (-128..+127) | glyph='-0+' | VX02 1..31102 = 128x243 (9x27) {-1,0,+1}^3      | || [O.3] BRDG_CUBE ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.4: BIT-TRIT TOWER (PARTS 1 -> 2-3-4-5-[SKIP 6]-7-8) | Z=0 PARTITION ]----------------------------------------+ || [O.4] TOWER     ||
+|| +---[ O.4: <STELE> BIT-TRIT TOWER (PARTS 1 -> 2-3-4-5-[SKIP 6]-7-8) | Z=0 PARTITION ]--------------------------------+ || [O.4] TOWER     ||
 || | ROOM 2.3: BINARY BIT TO BALANCED TRIT LADDER                                                                       | || [O.4] HEADER    ||
+|| | DOC: WHAT - Maps binary bit widths `1..8` to balanced-trit containers, recording why Rung 6 is skipped cleanly.    | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Exposes exact binary-to-ternary packing economics ahead of Block 3 dual-rail & 8-bit layout tables.    | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `trit.toml` `[bit_trit_tower]` rungs `R1..R8` 1:1 in engraved `<STELE>` table format.          | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Binary-to-Balanced-Trit Rung Ladder Stele (ROOM 2.3) ]------------------------------------------------ | || [O.4.1] TOWER   ||
+|| | - - [ Group O.4.1.a: Rungs R1..R8 (Active 1-2-3-4-5-7-8 & Skipped R6) ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 || | RUNG | BITS | STATES | ARCHITECTURAL ROLE & WHY RUNG 6 IS SKIPPED                                                  | || [HDR] LADDER    ||
 || +------+------+--------+---------------------------------------------------------------------------------------------+ || [DIV] LADDER    ||
 || |   R1 |    1 |      2 | Binary seed wire {0, 1}: unpolarized base bit; cannot encode sign or NULL contradiction     | || [RUNG 1] BIN    ||
@@ -90,24 +131,40 @@
 || |   R7 |    7 |    128 | Printable W^X 7-bit ASCII corridor + 7+1 parity/lock envelope (`0x00..0x7F`)                | || [RUNG 7] ASCII  ||
 || |   R8 |    8 |    256 | Canonical silicon byte: dense `Tryte5` (243 data + 13 T4/control spare) and 8 pack families | || [RUNG 8] TRYTE5 ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: For Everyday Builders: Wires pair up at Rung 2 for -1/0/+1; For Systems Architects: 8 packs + 3^0..3^26.    : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Shows how two standard wires pair at Rung 2 for -1, 0, +1 & hardware fault (`11`).        : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Pins Bit-Trit Tower (skip 6), `TRT5` 128B POD, 6 DualRail rungs & VX02 strides.     : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin parsed by `readers/trit.h`.           : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.3 radix-3 bounds, TRT5 hub & Bit-Trit Tower locked before Block 3 tables.     : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Dual-Rail, 8-Bit Packs, 3^0..3^26 & Gates    | [Z:+1] BODY    || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Dual-Rail Map | [B.1] 2b & T3 | [B.2] 8-Bit Packs | [B.3] 3^0..3^26 | [B.4] T4 | [B.5] Walls       || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: VISUAL BIT-TRIT PACKING SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]-------------------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: 2-BIT DUAL-RAIL ATOM & EIGHT 8-BIT PACKING SIGNATURES                                                    | || [B.0] MAP       ||
+|| +---[ B.0: <RELIEF> VISUAL BIT-TRIT PACKING SCHEMATIC & BODY ORG CHART | Z=0 CHAMBER ]-------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> 2-BIT DUAL-RAIL ATOM & EIGHT 8-BIT PACKING SIGNATURES                                    | || [B.0] MAP       ||
 || |  [1b bin] => [2b: 00=0, 01=+1, 10=-1, 11=NULL] => [3b T3: d|r1 r0] => [5b Tribble3: -13..+13] => [8b Tryte5: +-121]| || [VIS] LADDER    ||
 || |  +--------------------+--------------------+--------------------+--------------------+---------------------------+ | || [VIS] PACKS     ||
 || |  | 8: Tryte5(243+13)  | 7+1: ASCII + lock  | 5+3: lo5 + hi3 T3  | 4+4: dual T4 nib   | 4+2+2 / 3+3+2 / 4x2 / 8x1 | | || [VIS] 8-BIT MAP ||
 || |  +--------------------+--------------------+--------------------+--------------------+---------------------------+ | || [VIS] FLOOR     ||
-|| |  For Everyday Builders: Every 8-bit byte packs trits safely. For Systems Architects: Matches prelude/trit_lift.h.  | || [B.0] WHY       ||
+|| |  - [B.1] [Square]   ROOM 3.1 Dual-Rail Codes & `[d|b1 b0]` T3 Packets `<STELE>` (`00..11`, `000..111`).            | || [B.0] COG_1     ||
+|| |  - [B.2] [Square]   ROOM 3.2 Eight 8-Bit Packing Layouts `<STELE>` (`8`, `7+1`, `5+3`, `4+4`, `4+2+2..8x1`).       | || [B.0] COG_2     ||
+|| |  - [B.3] <Triangle> ROOM 3.3 Balanced Ternary Powers `<STELE>` (`3^0..3^26`, `Word27` max `3.81T`).                | || [B.0] COG_3     ||
+|| |  - [B.4] {Circle}   ROOM 3.4 T4 Arithmetic, SWAR Bitplane Connectives, 4 Wall Policies & FaithNet/VX02 Bridges.    | || [B.0] COG_4     ||
+|| |  - [B.5] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`tablet_body.abi`, `subsystems=5`).             | || [B.0] COG_5     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: DUAL-RAIL CODES (00/01/10/11) & [d|b1 b0] T3 PACKETS | Z=0 CHAMBER ]--------------------------------------+ || [B.1] DUAL RAIL ||
+|| +---[ B.1: [Square] <STELE> DUAL-RAIL CODES (00/01/10/11) & [d|b1 b0] T3 PACKETS | Z=0 CHAMBER ]---------------------+ || [B.1] DUAL RAIL ||
 || | ROOM 3.1: DUAL-RAIL 2-BIT ATOM & 3-BIT DIRECTIONAL PACKET TABLE                                                    | || [B.1] HEADER    ||
+|| | DOC: WHAT - Pins the 2-bit dual-rail wire codes (`00..11`) and 8 directed 3-bit `[d|b1 b0]` packets.               | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps balanced `{0, +1, -1, NULL}` wire states bit-exact with `prelude/trit_lift.h` & `bedrock/trit/`. | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `trit.toml` `[dual_rail_2bit]` and `[t3_packets]` rows 1:1 in one stone reference stele.       | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Dual-Rail 2-Bit Atom & 3-Bit T3 Packet Stele (ROOM 3.1) ]--------------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Wire Codes 00..11 & Forward/Reverse T3 Packet Matrix ] - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 || | CODE | RAIL  | VAL  | T3_FWD (d=0)       | T3_REV (d=1)       | HARDWARE SEMANTIC & XOR/SWAP INVARIANT             | || [HDR]           ||
 || +------+-------+------+--------------------+--------------------+----------------------------------------------------+ || [DIV]           ||
 || |   00 | ZERO  |    0 | 000 (ZERO_FWD)     | 100 (ZERO_REV)     | Neutral flux equilibrium; neither +1/-1 wire high  | || [RAIL 00=0]     ||
@@ -115,8 +172,13 @@
 || |   10 | NEG1  |   -1 | 010 (NEG1_FWD)     | 110 (NEG1_REV)     | Negative assertion rail (`b0=0, b1=1`); swaps +1   | || [RAIL 10=-1]    ||
 || |   11 | NULL  |    X | 011 (NULL_FWD)     | 111 (NULL_REV)     | Fault/Contradiction (`b0 & b1 == 1`); invariant    | || [RAIL 11=NULL]  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: EIGHT 8-BIT PACKING LAYOUT MAP | Z=0 CHAMBER ]------------------------------------------------------------+ || [B.2] PACK MAP  ||
+|| +---[ B.2: [Square] <STELE> EIGHT 8-BIT PACKING LAYOUT MAP | Z=0 CHAMBER ]-------------------------------------------+ || [B.2] PACK MAP  ||
 || | ROOM 3.2: COMPLETE 8-BIT SILICON PACKING COMBINATION MAP                                                           | || [B.2] HEADER    ||
+|| | DOC: WHAT - Enumerates all 8 canonical byte layouts (`8`, `7+1`, `5+3`, `4+4`, `4+2+2`, `3+3+2`, `4x2`, `8x1`).    | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Packs mixed ternary/binary packets into native 8-bit hardware lanes with exact 8-bit conservation.     | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `trit.toml` `[pack_8bit]` bit ranges, capacities & Track 0 producer/consumer owners 1:1.       | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Complete 8-Bit Packing Layout Stele (ROOM 3.2) ]------------------------------------------------------ | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Dense Tryte5, ASCII, Hybrid, Quad & Bitmask Byte Layouts ] - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 || | LAYOUT | PARTITION BITS  | CAP/STATES    | PURPOSE & TRACK 0 PRODUCER/CONSUMER                                     | || [HDR]           ||
 || +--------+-----------------+---------------+-------------------------------------------------------------------------+ || [DIV]           ||
 || | 8      | [7..0] Tryte5   | 243 + 13 ctrl | Dense radix-243 signed tryte (-121..+121); 243..255 reserved T4 tags    | || [PACK 8]        ||
@@ -128,8 +190,13 @@
 || | 4x2    | 4x [1..0] trits | 81 + traps    | SIMD/wire quad of 4 balanced dual-rail trits (shifts 0, 2, 4, 6)        | || [PACK 4x2]      ||
 || | 8x1    | 8 single wires  | 2^8 = 256     | Individual binary switches & Track 0 8-bit limb bitmask (0x01..0x80)    | || [PACK 8x1]      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: BALANCED TERNARY POWERS (3^0..3^26) & WORD27 SPAN | Z=0 CHAMBER ]-----------------------------------------+ || [B.3] POWERS    ||
+|| +---[ B.3: <Triangle> <STELE> BALANCED TERNARY POWERS (3^0..3^26) & WORD27 SPAN | Z=0 CHAMBER ]----------------------+ || [B.3] POWERS    ||
 || | ROOM 3.3: RADIX-3 WEIGHT TABLE (3^0..3^26)                                                                         | || [B.3] HEADER    ||
+|| | DOC: WHAT - Locks all 27 precomputed powers of three (`3^0..3^26`) alongside Tribble3, Tryte5, DR & Word27 caps.   | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Eliminates runtime exponentiation loops & magic numbers across freestanding C/Rust ternary codecs.     | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `trit.toml` `[powers_of_3]` three-column weight grid (`p0..p26`) byte-for-byte.                | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Precomputed Radix-3 Weight Grid Stele (ROOM 3.3, 3^0..3^26) ]----------------------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Low (3^0..3^8), Mid (3^9..3^17) & Word27 (3^18..3^26) Weights ] - - - - - - - - - - - - - - - | || [GRP] B.3.1.a   ||
 || | POW | VALUE               | POW | VALUE               | POW | VALUE                 | NOTE                         | || [HDR]           ||
 || +-----+---------------------+-----+---------------------+-----+-----------------------+------------------------------+ || [DIV]           ||
 || | 3^0 |                   1 | 3^9 |               19683 | 3^18|             387420489 | Tribble3 max = 13 (sum 3^0..2| || [POW 0/9/18]    ||
@@ -142,64 +209,160 @@
 || | 3^7 |                2187 | 3^16|            43046721 | 3^25|          847288609443 | DR16..64: 1-cycle neg/shift  | || [POW 7/16/25]   ||
 || | 3^8 |                6561 | 3^17|           129140163 | 3^26|         2541865828329 | Word27   max = 3812798742493 | || [POW 8/17/26]   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.4: T4 ARITHMETIC, CONNECTIVES & WALL POLICIES | Z=0 CHAMBER ]------------------------------------------------+ || [B.4] GATES     ||
+|| +---[ B.4: {Circle} T4 ARITHMETIC, CONNECTIVES & WALL POLICIES | Z=0 CHAMBER ]---------------------------------------+ || [B.4] GATES     ||
 || | ROOM 3.4: T4 HALF/FULL-ADDER MATRIX, CONNECTIVES & FOUR WALL POLICIES                                              | || [B.4] HEADER    ||
+|| | DOC: WHAT - Locks T4 half-add/mul/sub, 7+2 SWAR connectives, 4 overflow walls & FaithNet/VX02 cube codecs.         | || [B.4] DOC_WHAT  ||
+|| | DOC: WHY  - Enforces strict fail-closed `11=NULL` poison & explicit overflow policy across every ternary width.    | || [B.4] DOC_WHY   ||
+|| | DOC: HOW  - Splits T4 arithmetic & SWAR connectives (`B.4.1.a`) from wall policies & FaithNet/VX02 (`B.4.1.b`).    | || [B.4] DOC_HOW   ||
+|| | ---[ B.4.1: T4 Arithmetic, SWAR Connectives, Wall Policies & Cube Bridges (ROOM 3.4) ]---------------------------- | || [B.4.1] SUB     ||
+|| | - - [ Group B.4.1.a: T4 Half-Add, Multiply, Full-Sub & SWAR Bitplane Connectives ] - - - - - - - - - - - - - - - - | || [GRP] B.4.1.a   ||
 || | - Half-Add (-1,0,+1)^2: (-1)+(-1)=+1 cry -1; (-1)+(+1)=0 cry 0; (+1)+(+1)=-1 cry +1; any NULL input -> NULL, NULL. | || [B.4] ADD       ||
 || | - Multiply (-1,0,+1)^2: sign flips on -1; any NULL input traps strictly to NULL (0 * NULL -> NULL).                | || [B.4] MUL       ||
 || | - Full-Sub (a-b-bin)  : full_add(a, negate(b), negate(bin)); any NULL operand poisons diff & bout strictly NULL.   | || [B.4] SUB       ||
 || | - Connectives: WITH `&`, OR `|`, EITHER `|!`, NEITHER `!|`, WITHOUT `&!`, NOT_BOTH `!&`, CONSENSUS & ACCEPT.       | || [B.4] LOGIC     ||
 || | - SWAR DR8/32/64      : O(1) WITH, OR, CONSENSUS ((ap&bp)|nm,(an&bn)|nm) & ACCEPT (a|(~(ap|an)&b)|nm) + NULL trap. | || [B.4] SWAR      ||
+|| | - - [ Group B.4.1.b: Four Overflow Wall Policies, Multi-Rung Engine & FaithNet/VX02 Bridges ] - - - - - - - - - -  | || [GRP] B.4.1.b   ||
 || | - Wall Policies: trap -> NULL fault | hold -> clamp +-max | wrap -> mod 3^k | carry -> emit carry trit out.        | || [B.5] WALLS     ||
 || | - Wall Engine (1..64T): 1..27T UB-free val%span, shifts, checked mul (DR16/W27) & DR32/DR64 4-wall add/sub.        | || [B.5] ENGINE    ||
 || | - FaithNet & VX02 Cube: 6-trit LE byte bridge (+128 bias), '-/0/+' glyphs, DR32<->i64 & VX02 243-stride cube math. | || [B.5] CUBE_FN   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   + - [ B.5: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Every 8-bit byte packs balanced trits cleanly without silent carry or sign bugs.          : || [B.5] HUMAN     ||
+||   : For Intermediate Developers: Mirrors 2b/3b packets, 8 packs, 3^0..3^26, SWAR connectives & 4 wall rules 1:1.     : || [B.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`subsystems=4`, `no_leak=true`) for Flr 2C.  : || [B.5] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | subsystems=4 | no_leak=true                     : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4 | groups=5                                   : || [B.C] SUBS_GRP  ||
 ||   : Bit-Trit Tower, 8 byte packs, 27 powers of 3 & T4 logic gates verified cleanly; handing off to Block 4 Audit.    : || [Z:-1] HANDOFF  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 ABI VERIFICATION & VALIDATION BENCH                                                             | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms bit math, 8-bit layouts, and 3^n table match trit.toml honestly before compilation.         | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verification (5+3=8, 243+13=256, Word27=3.81T) + Validation (C99..23 & Rust Floor 2C parity suite).   | || [A.0] SYS WHY   ||
-|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 8-pack/27-pow pins | ROOM 4.2 W^X/11 traps | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.      | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : active_rungs=7 | skip=1 (R6) | packs=8 | dual_rail_rungs=6 | powers=27 (3^0..3^26)      | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | forbid_heap_strings=true        | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : rail_00_zero=true | rail_11_null=true | pack_sum_8_exact=true | walls=4                 | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 2C BIT-TRIT CALIPERS (S.1) | Z=0 CHAMBER ]----------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & PACK-SUM CALIPERS                                                  | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 7 active rungs (R6 skipped), 8 byte packs, 6 DualRail rungs, 27 powers (`3^0..3^26`) & 4 walls.  | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any pack-width sum != 8 or radix-3 drift halts before Floor 2C codecs build into Track 1 VM ALU.       | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `trit.toml` `[audit.invariants]` & `include/bedrock/trit/trit.h`.           | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Section 1 Structural & Pack-Sum Calipers (ROOM 4.1) ]------------------------------------------------- | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Rung, Pack-Count, DualRail & Power Quotas ] - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : active_rungs=7 | skip=1 (R6) | packs=8 | dual_rail_rungs=6 | powers=27 (3^0..3^26)       | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : prelude_trit_lift_match=true | c_trit_test=active | T4 triad Catch/Throw/Tripwire=ready | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck {tablet,toml} data/abi/trit/trit.{tablet,toml} | track0_playtest                            | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 8 packs ok | await : 0:AWAIT -> Flr 2C live; VM ALU | rollback : -1:ROLLBACK | halt : NULL | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `-1:ROLLBACK` / `NULL:HALT` on bit-width drift, `OMNI_RAIL_*` clashes & `11=NULL` traps.        | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves C `trit_lift.h`, Rust `bedrock/trit/` & stone twin reject dual-rail faults fail-closed.         | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, `exec_lines=0` & zero heap strings.                 | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Section 2 Adversarial Negative Tripwires (ROOM 4.2) ]------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: W^X Passivity & Dual-Rail 11 Trap Gates ] - - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | forbid_heap_strings=true         | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `trit.{toml,tablet}`, `prelude/trit_lift.h`, `trit/` & `bedrock/trit/`.     | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps `00=0`, `11=NULL`, exact 8-bit pack sums & 4 wall policies locked across C, Rust & stone twins.  | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -R trit` + `cargo test trit` + `track0_playtest`.     | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Section 3 Live Twin Parity Assertions (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Read-Only Verification Commands & Dual-Rail Checks ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : rail_00_zero=true | rail_11_null=true | pack_sum_8_exact=true | walls=4                  | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/trit/trit.{tablet,toml} | ctest -R trit | track0_playtest            | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Bit-Trit ABI -> Floor 2C `trit/` & Track 1 VM ALU + `<STELE>` `DAR_MAP`.                 | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG anchors ternary arithmetic across Track 0 & Track 1 with zero backward cycles.        | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every pack-width, rail-code, or twin parity drift straight to its recovery rung (`R20..R5`).    | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : prelude_trit_lift_match=true | c_trit_test=active | T4 Quad=active                       | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: R20..R5 Fault-Localization Routing Rows ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 8 byte packs, 6 DualRail rungs, 27 powers & R6 skip     | || [DAR] A.1       ||
+|| | A.2 VALID   | trit_lift.h & trit/       | R10  | Enforce fail-closed `11=NULL` trap & `OMNI_RAIL_*` orthogonality  | || [DAR] A.2       ||
+|| | A.3 ASSERT  | trit.toml twin            | R15  | Align ROOM 2.1..3.4, 8-pack table & `3^0..3^26` grid 1:1          | || [DAR] A.3       ||
+|| | A.4 EMERGE  | bedrock/trit & Track 1 VM | R5   | Sync `TRT5` 128B POD & 4 walls | halt=NULL on 11/seal breach      | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms bit math, 8-bit layouts & 3^n table match `trit.toml` before compilation.        : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 2C Limb `0x0004`.         : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
-|| | C.1: proceed  : +1:PROCEED -> Bit-Trit 1..8 & 8 packs exact | await : 0:AWAIT -> 2C live; pending Track 1 VM ALU   | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> OMNI_RAIL_* or width skew | halt  : NULL:HALT -> 11 trap or broken seal locks ABI   | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : trit.toml | status : TRACK_0_DATA_TRIT_SEALED                  | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:bedrock/trit, track_0:registers, track_1:vm, track_7:omnicheck]    | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3 CONTRACT SANCTUARY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [Z:-1] CLOSING  ||
-||   : C.2: For Everyday Builders: Shipping sign-off confirming balanced ternary packing rules are ready for C & Rust.  : || [C.2] HUMAN WHY ||
-||   : C.2: For Systems Programmers & Consumers: Delivers checked Bit-Trit ABI to 4 consumers across 4 T4 switches.     : || [C.2] SYS WHY   ||
-||   : C.3: @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive `abi_dataset` role, `stateless_exempt` delegation & 4 downstream Track consumers.     | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup code: Floor 2C C/Rust codecs & Track 1 VM ingest Bit-Trit bounds read-only.        | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the Floor 2C baton via ROOM 5.1.        | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Role, Orchestrator & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:bedrock/trit                            | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:bedrock/trit, track_0:registers, track_1:vm, track_7:omnicheck]                    | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail recovery semantics.     | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits walk `Closing <-- Audit` backward up to Block 2/1 rulers before locking gate.     | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First Four Exit Positions (ROOM 5.2) ]------------------------------------------------------ | || [C.2.1] EXITS   ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> Bit-Trit 1..8 & 8 packs exact | await : 0:AWAIT -> 2C live; pending Track 1 VM ALU        | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> OMNI_RAIL_* or width skew    | halt  : NULL:HALT -> 11 trap or broken seal locks ABI     | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Formalizes Block 3 dual-rail/pack/power/wall tables + Block 4 A.5 Proof Sheet into one Proof Card.     | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over any non-PROCEED Proof Sheet.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict`, Block 1 coordinate & `trit.toml` `[closing.seal]`.           | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Reconciliation & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.4 (Bit-Trit|8 packs|27 pow|4 wall)| || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : trit.toml | status : TRACK_0_DATA_TRIT_SEALED        | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming balanced ternary packing rules are ready for C & Rust.       : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card & `TRT5` 128B POD straight to Block 4 A.5.          : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Delivers checked Bit-Trit ABI across 4 consumers, Double Rails & T4.       : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : Bit-Trit 1..8, 8 packs & 27 powers match `trit.toml`; passing baton on.       : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Floor 2C live; rests calmly at standby pending Track 1 VM ALU lowering.       : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags OMNI_RAIL_* or 8-bit pack width mismatch pre-halt.         : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : 11 fault signal, W^X breach, or broken seal locks Bit-Trit ABI plane.         : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Psalms 18:40 (open:WEB) [C58.67[-+000]]                                                     : || [Z:-1] 3RD KEY  ||
 ||   :   "You have also made my enemies turn their backs to me, that I might cut off those who hate me."                : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||

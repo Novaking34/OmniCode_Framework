@@ -1,37 +1,55 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 4F Quarantine & Choice ABI [Option A]               || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
-|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 4F stone drawer.        | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 4F twin of `quarantine.toml` (96B CAT5, 64B CHC5, 128B QRN5).| || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/quarantine/quarantine.tablet                | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 4F Monolith Ontology ]------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.quarantine.tablet                                                         | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric Floor 4F Quarantine MSB Wall & Uncoerced Choice Stone        | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Limb 0x8000 (0x00..0x03)        | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | Limb 0x8000 (0x00..0x03)    | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-21                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: QUARANTINE ABI ROLE, CHASSIS, SEAMS & INVARIANTS                                                         | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Floor 4F Quarantine MSB Wall (Catch-All Airlock, Covenant Choice, Sub-Hub)        | || [M.4] SYSTEM    ||
 || | @role           Stone Reference Table for 96B W^X Airlock Capsule, 4-Posture Uncoerced Choice & Redemption         | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.9 Twin)                             | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 4F Quarantine Scale ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_float | zero_exec | 143+1 LF = 144 B Sovereign Stone          | || [M.5] CHASSIS   ||
 || | @scale          2 leaves + hub (0x03), Limb 0x8000 MSB, 96B CAT5 capsule, 64B CHC5 choice, 128B QRN5 spec table    | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=2 leaves/0x03/96B CAT5 | IDEAL=64B CHC5/4 postures | MAX=128B QRN5/Limb 0x8000     | || [OPT/EXT] ENV   ||
+|| | @tags           domain:quarantine tablet:abi floor:4f limb:0x8000 wx_safe:true                                     | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
 || | @seams          pairs: ./quarantine.toml | in: prelude,sentinels,integrity,vault,isa | out: quarantine/            | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. W^X NULL airlock forbids EXEC forever; Covenant Choice forbids coercion, data hostage & brick.  | || [M.6] INVAR 2   ||
@@ -42,69 +60,117 @@
 ||   : @scripture_web 2 Samuel 22:32                                                                                    : || [Z:-1] WEB (+1) ||
 ||   :   "For who is God, besides Yahweh? Who is a rock, besides our God?"                                              : || [Z:-1] LIGHT    ||
 ||   : @principle     Engrave outer W^X airlock containment, uncoerced Covenant choice & redemption in stone            : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:dc642cbee31d0c7f4a37aaa2:90fb2ccfc5d38e458675ded0b0df5a14ee4c7c69d824e45c         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:6db9e91d28334804335c07f7:c82a605fb4e9dd1d2f37fb885ce9555891c15cf2b8fee31b         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> blueprint showing outer airlock safety & uncoerced Covenant choice.    : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `quarantine.toml`.          : || [Z:-1] ENGINE   ||
+||   :   For Intermediate Developers: Pins 96B `CAT5` airlock, 64B `CHC5` Vision/Choice card & 128B `QRN5` offsets.     : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin of `quarantine.toml` SSOT.  : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 96B CAT5 airlock, 64B CHC5 choice card & V2 witness locked; yielding Static Hemisphere X to Block 2.   : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Floor 4F Quarantine Ladder          || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Bounds | O.4 DAG Ladder | O.5 Model | O.6 Gate         || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & FLOOR 4F QUARANTINE MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [O.0] INDEX     ||
+|| +---[ O.0: OPENING INDEX & FLOOR 4F QUARANTINE MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `quarantine.toml`.         | || [O.0] ITEM_1    ||
 || | - [O.3..O.4] ROOM 2.2..2.3 Floor 4F POD geometry (`8/20/64/96/128 B`) & 2-leaf DAG (`0x00..0x03`, 3/4).            | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) gate before Block 3 tables.      | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 4F schema identity, Rev 5 coordinate & passive W^X lock paired 1:1 with `quarantine.toml`. | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-exec stops before airlock tables load.        | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/quarantine.h` (`QRN5`) & `auditors/tablet.rs`.         | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.quarantine | name : floor4f_quarantine_airlock_choice_abi                            | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | toml_pair : quarantine.toml | status : active_wave_b9          | || [O.1] MODE      ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | toml_pair : quarantine.toml | status : active_wave_b9          | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Zero-Syscall Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
 || | python_allowed : false | allow_global_egress : false | zero_heap : true | zero_float : true | zero_syscalls : true | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: FLOOR 4F QUARANTINE BOUNDS & POD GEOMETRY | Z=0 RULER ]---------------------------------------------------+ || [O.3] BOUNDS    ||
+|| +---[ O.3: <CLAMP> FLOOR 4F QUARANTINE BOUNDS & POD GEOMETRY | Z=0 RULER ]-------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4F QUARANTINE POD GEOMETRY, QRN5/CAT5/CHC5 MAGICS & SUB-HUB CORRIDOR                               | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Floor 4F rev 5, Limb `0x8000` MSB, 2 leaves (`0x03`), `96B CAT5`, `64B CHC5` & `128B QRN5`.       | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps every airlock & Covenant choice constant explicit in stone ahead of Block 3 tables & vectors.    | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits DAG/Limb base pins (`O.3.1.a`) from airlock/choice/QRN5 wire footprints (`O.3.1.b`).            | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Floor 4F Quarantine DAG Masks & POD Geometry (ROOM 2.2) ]--------------------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: Revision, MSB Limb Mask & 3/4 Coherent DAG ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 || | rev : 5 | limb : 0x8000 | req : 0x0FDF | leaves : 2 | hdrs : 3 | mask : 0x03/4 | coh_dag : 3 (00, 01, 03)          | || [O.3] BASE      ||
+|| | - - [ Group O.3.1.b: CAT5 Airlock, CHC5 Choice & QRN5 Hub Footprints ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
 || | airlock   : capsule=96B (CAT5=0x43415435) | capture_buf=64B (scrub+vision_sandbox) | wx_exec=FORBID | postures=4   | || [O.3] AIRLOCK   ||
 || | choice/hub: card=64B (CHC5=0x43484335) | phases=4 | cfg=8B | fc=20B | spec_tbl=128B (QRN5) | band=0x04D1..0x04E2   | || [O.3] HUB_PASS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.4: TWO-LEAF FLOOR 4F QUARANTINE DAG LADDER (0x00 -> 0x03) | Z=0 PARTITION ]----------------------------------+ || [O.4] LADDER    ||
+|| +---[ O.4: <STELE> TWO-LEAF FLOOR 4F QUARANTINE DAG LADDER (0x00 -> 0x03) | Z=0 PARTITION ]--------------------------+ || [O.4] LADDER    ||
 || | ROOM 2.3: FLOOR 4F QUARANTINE LINEAR LEAF PROGRESSION                                                              | || [O.4] HEADER    ||
+|| | DOC: WHAT - Locks monotonic Floor 4F leaf order (`catch_all -> choice -> quarantine.h`, `3/4` coherent masks).     | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Enforces strict downward acyclic layering (Floor 4 -> <=3 only; zero sideways Floor 4 imports).        | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `quarantine.toml` `[quarantine_ladder]` and `include/bedrock/quarantine/quarantine.h` guards.  | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Two-Leaf + Hub Quarantine DAG Progression (ROOM 2.3) ]------------------------------------------------ | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: Catch-All Airlock, Choice & MSB Sub-Hub Leaves ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 || | LEAF | BIT  | CUMUL | HEADER                            | REALM & PRIMARY ROLE                                     | || [HDR] LADDER    ||
 || +------+------+-------+-----------------------------------+----------------------------------------------------------+ || [DIV] LADDER    ||
 || |   L0 | 0x01 |  0x01 | bedrock/quarantine/catch_all.h    | 96B CAT5 W^X NULL airlock, Vision Mini-Sandbox & scrub   | || [LEAF 0] CTA    ||
 || |   L1 | 0x02 |  0x03 | bedrock/quarantine/choice.h       | 64B CHC5 Vision-of-Choice, T4 learning & Gen 3:22-24 wall| || [LEAF 1] CHC    ||
 || |  HUB | 0x03 |  0x03 | bedrock/quarantine/quarantine.h   | Re-entrant Split-Guard Floor 4F MSB Sub-Hub (Limb 0x8000)| || [HUB] QRN       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: Everyday: Non-executable outer wall, safe choice preview & learning; Systems: 96B CAT5 + 64B CHC5 0x8000.   : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Non-executable outer wall, safe choice preview & honest redemption engraved in stone.     : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Maps 2 leaves (`0x03`), 96B `CAT5`, 64B `CHC5` choice card & 128B `QRN5` offsets.   : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin parsed by `readers/quarantine.h`.     : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.3 identity, CAT5/CHC5/QRN5 pins & 2-leaf ladder locked before Block 3.        : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 96B Airlock Capsule, 4-Posture Choice & 12 Golden Vectors     || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Diagram | [B.1] Catch-All Airlock | [B.2] Covenant Choice | [B.3] Golden Vectors | [B.4] Contract  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: QUARANTINE PIPELINE SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]-----------------------------------------+ || [B.0] ORG CHART ||
+|| +---[ B.0: QUARANTINE PIPELINE <RELIEF> & INTERNAL ORG CHART | Z=0 CHAMBER ]-----------------------------------------+ || [B.0] ORG CHART ||
 || | ROOM 3.0: FLOOR 4F QUARANTINE STACK (CATCH_ALL -> CHOICE -> QUARANTINE HUB)                                        | || [B.0] MAP       ||
 || |  [01 catch_all (96B CAT5 W^X/Vision)] => [03 choice (64B CHC5 T4 learning + Gen 3:22-24)] => [quarantine (0x8000)] | || [VIS] LADDER    ||
-|| |  For Everyday Builders: Safe outer wall & free partnership. For Systems Architects: 0 heap, W^X lock, zero hostage.| || [B.0] WHY       ||
+|| |  - [B.1] [Square]   ROOM 3.1 96B Universal Negative-Space W^X `NULL` Airlock (`CAT5`, 64B volatile scrub).         | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.2 64B Living Choice (`CHC5`), Vision Mini-Sandbox, T4 Learning & Gen 3:22-24 Wall.      | || [B.0] COG_2     ||
+|| |  - [B.3] [Square]   ROOM 3.3 Canonical Cross-Language Interoperability Golden Vectors `<STELE>` (12 checks).       | || [B.0] COG_3     ||
+|| |  - [B.4] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`tablet_body.abi`, `subsystems=3`).             | || [B.0] COG_4     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: 96B UNIVERSAL NEGATIVE-SPACE W^X AIRLOCK (`CAT5`) | Z=0 CHAMBER ]-----------------------------------------+ || [B.1] CATCH_ALL ||
+|| +---[ B.1: [Square] 96B UNIVERSAL NEGATIVE-SPACE W^X AIRLOCK (`CAT5`) | Z=0 CHAMBER ]--------------------------------+ || [B.1] CATCH_ALL ||
 || | ROOM 3.1: UNIVERSAL NEGATIVE-SPACE W^X `NULL` AIRLOCK CAPSULE (`0x43415435`)                                       | || [B.1] HEADER    ||
+|| | DOC: WHAT - Locks 96B `CAT5` passive W^X airlock & Vision-of-Choice sandbox (`sealed_flag=2`) + volatile scrub.    | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Captures untrusted or rehearsed inputs strictly read-only and wipes all 64 payload bytes on release.   | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `quarantine.toml` `[catch_all_airlock]` & `include/bedrock/quarantine/catch_all.h` CRC-32C.    | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: 96B CAT5 Airlock & Volatile Scrub Laws (ROOM 3.1) ]--------------------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: W^X Prohibition, 64B Capture & Volatile Zero Release ] - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 || | - W^X Lock      : EXEC (0x04) & WRITE (0x02) forbidden on sealed capsules -> NULL:TRIPWIRE (0x04D2)                | || [CAT_WX]        ||
 || | - Capture & Wipe: 64B fixed capture_buf CRC-32C sealed (1=contain, 2=vision_sandbox); scrub_release wipes all 64B  | || [CAT_SCR]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: 64B LIVING CHOICE, VISION MINI-SANDBOX & T4 LEARNING (`CHC5`) | Z=0 CHAMBER ]-----------------------------+ || [B.2] CHOICE    ||
+|| +---[ B.2: <Triangle> 64B LIVING CHOICE, VISION SANDBOX & T4 LEARNING (`CHC5`) | Z=0 CHAMBER ]-----------------------+ || [B.2] CHOICE    ||
 || | ROOM 3.2: FOUR-POSTURE / FOUR-PHASE CHOICE, VISION SANDBOX, T4 LEARNING & GEN 3:22-24 WALL (`0x43484335`)          | || [B.2] HEADER    ||
+|| | DOC: WHAT - Locks 4 Covenant postures, Gen 3:22-24 `0x0C` anti-hostage guard & `Knowing != Doing` T4 learning.     | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Guarantees uncoerced partnership, full export on withdrawal & open redemption preserving wisdom.       | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `quarantine.toml` `[[choice_postures]]` & `[choice_invariants]` `0..3` byte-for-byte.          | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Four Covenant Postures, Gen 3:22-24 Wall & Vision Learning (ROOM 3.2) ]------------------------------- | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Choice Postures 0..3, Anti-Hostage Lock & Redemption Re-Entry ] - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 || | - 4 Postures    : 0=COVENANT_ACTIVE | 1=STANDALONE_UNPARTNERED | 2=CONSENT_WITHDRAWN_EXPORT | 3=HARM_REFUSAL_LOCK  | || [POST_4]        ||
 || | - Gen 3:22-24   : 0x0C (export+nobrick) & brick_attempt==0 locked; only bricking blocked (-> 0x04D8); Knowing!=Do  | || [NO_HST]        ||
 || | - Vision/Learn  : rehearse_vision (CAT5) -> chosen_t4 -> harvest_after_effect (delta) -> reconcile keeps wisdom    | || [REDEEM]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]-------------------------------------------------+ || [B.3] VECTORS   ||
+|| +---[ B.3: [Square] <STELE> CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]--------------------------------+ || [B.3] VECTORS   ||
 || | ROOM 3.3: PUBLISHED GROUND-TRUTH QUARANTINE AIRLOCK & COVENANT CHOICE WITNESSES                                    | || [B.3] HEADER    ||
+|| | DOC: WHAT - Publishes cross-language golden witnesses covering CAT5 airlock, scrub, Vision, Gen 3:22-24 & QRN5.    | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Gives C99..C23, C++20..23 & Rust playtest one indisputable Floor 4F reference table in stone.          | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `quarantine.toml` `[golden_vectors]` `v01..v12` verified live by `c_quarantine_test.c`.        | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Ground-Truth Quarantine Verification Witnesses (ROOM 3.3) ]------------------------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: CAT5 Airlock, Scrub, Vision/Choice, Anti-Hostage & QRN5 Witnesses ] - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 || | DOMAIN         | INPUT / SPEC                                          | EXPECTED INTEGER / HEX / ASCII WITNESS    | || [HDR]           ||
 || +----------------+-------------------------------------------------------+-------------------------------------------+ || [DIV]           ||
 || | CAT5 Airlock   | 96B capsule capture 0..64B RO vs EXEC/WRITE flag      | RO+CRC ok; EXEC/WRITE -> 0x04D2           | || [VEC_CAT]       ||
@@ -114,51 +180,142 @@
 || | Redemption     | reconcile_return w/ valid reconcile_seed + counsel    | restores ACTIVE keeping lesson & stumbles | || [VEC_RDM]       ||
 || | Hub QRN5       | 3/4 coherent DAG (0x00..0x03) & 128B QRN5 spec table  | 0x51524E35 ok; Limb 0x8000; 18 codes      | || [VEC_HUB]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.4: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=3|no_leak=true                                                 : || [BODY CONTRACT] ||
-||   : 96B CAT5 airlock/sandbox, 64B CHC5 Vision/T4 learning choice, Gen 3:22-24 wall & 12 golden witnesses locked.     : || [Z:-1] HANDOFF  ||
+||   + - [ B.4: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Outer W^X airlock safety & uncoerced Covenant choice visible together in stone.           : || [B.4] HUMAN     ||
+||   : For Intermediate Developers: Pairs 96B CAT5 airlock, 64B CHC5 Vision/Learning card & 12 witnesses 1:1 with TOML. : || [B.4] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`subsystems=3`, Limb `0x8000`, `QRN5` 128B). : || [B.4] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | subsystems=3 | no_leak=true                     : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard | subsections=3 | groups=3                                   : || [BODY CONTR+]   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 4F QUARANTINE ABI VERIFICATION & VALIDATION BENCH                                         | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms W^X outer airlock & uncoerced Covenant choice rules match quarantine.toml 1:1.              | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (2 leaves, 0x03, Limb 0x8000, 96B/64B/128B PODs) + Validate (C99..C23/C++20..23 Flr 4F).       | || [A.0] SYS WHY   ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 CAT5/CHC5/QRN5 pins | ROOM 4.2 W^X/hostage traps | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.| || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=2 | hdrs=3 | coh=3/4 | limb=0x8000 | req=0x0FDF | postures=4 | CAT5/CHC5/QRN5    | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true| || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : capsule=96B | capture=64B | choice=64B | phases=4 | spec=128B | vectors=12              | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 4F QUARANTINE & QRN5 CALIPERS (S.1) | Z=0 CHAMBER ]-------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & POD CALIPERS                                                       | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 2 leaves (`0x03`), 3/4 DAG, Limb `0x8000`, 4 postures/phases & `96/64/128B` PODs.                | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any posture-count, airlock-size, or `QRN5` magic skew halts before Floor 4F mounts at bedrock MSB.     | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `quarantine.toml` `[audit.invariants]` & `include/bedrock/quarantine/`.     | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Section 1 Structural & POD Calipers (ROOM 4.1) ]------------------------------------------------------ | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Leaf Count, MSB Limb Mask, Postures & POD Pins ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : leaves=2 | hdrs=3 | coh=3/4 | limb=0x8000 | postures=4 | CAT5=96B | CHC5=64B | QRN5=128B | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | c_quarantine_test=active | T4 triad ready               | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck {tablet,toml} data/abi/quarantine/quarantine.{tablet,toml} | track0_playtest                | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 12 vectors ok | await : 0:AWAIT -> Flr 4F live | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `NULL:HALT` on capsule EXEC/WRITE, Gen 3:22-24 brick/hostage, disarmed lock & W^X breach.       | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves Floor 4F rejects executable capsules, data coercion & hostage locks fail-closed with zero heap. | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, passive stone & `0x04D2`/`0x04D8`/`0x04D9` traps.   | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Section 2 Adversarial Negative Tripwires (ROOM 4.2) ]------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: W^X Passivity, Exec-Trap & Anti-Hostage Gates ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `quarantine.{toml,tablet}`, `include/bedrock/quarantine/` & C probes.       | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps 96B `CAT5`, 64B `CHC5` & `128B QRN5` offsets locked across C99..C23, Rust & stone twins.         | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -L floor4_quarantine` + `track0_playtest` read-only.  | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Section 3 Live Twin Parity Assertions (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Read-Only Verification Commands & POD/Vector Checks ] - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : capsule=96B | capture=64B | choice=64B | phases=4 | spec=128B | vectors=12 | twin=1:1    | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/quarantine/quarantine.tablet | ctest -L floor4_quarantine | playtest     | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Quarantine ABI -> Floor 4F headers, `bedrock.h` & Track 1..7 MSB + `<STELE>` `DAR_MAP`.  | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG (`Limb 0x8000 -> bedrock/track_1..7`) prevents circular perimeter dependencies.       | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every airlock, W^X, anti-hostage, or twin parity skew straight to its recovery rung.            | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | c_quarantine_test=active | T4 Quad=active                | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: R20..R5 Fault-Localization Routing Rows ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 2 leaves, 4 postures/phases & 96B/64B/128B POD sizes    | || [DAR] A.1       ||
+|| | A.2 VALID   | quarantine/{catch,choice} | R10  | Restore W^X exec (0x04D2), Gen 3:22-24 (0x04D8) & counsel traps   | || [DAR] A.2       ||
+|| | A.3 ASSERT  | quarantine.toml twin      | R15  | Align ROOM 2.1..3.3, CAT5/CHC5 laws & 12 golden witness vectors   | || [DAR] A.3       ||
+|| | A.4 EMERGE  | bedrock.h & track_1..7    | R5   | Sync Limb 0x8000 MSB & QRN5 128B offsets | halt=NULL on breach    | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms W^X outer airlock & uncoerced Covenant choice rules match `quarantine.toml` 1:1. : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP`, `QRN5` 128B & `A.5` Proof Sheet.          : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 4F MSB Limb `0x8000`.     : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.1: proceed  : +1:PROCEED -> 2 Quarantine leaves & PODs exact | await : 0:AWAIT -> Flr 4F live; Wave C/D next     | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> len, counsel, reconcile, cfg    | halt : NULL:HALT -> W^X exec/coercion/hostage     | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : quarantine.toml | status : TRACK_0_DATA_QUARANTINE_SEALED      | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:quarantine, track_0:bedrock, track_1:quarantine, track_7]          | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming outer W^X airlock & uncoerced Covenant choice are ready.     : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers & Consumers: Delivers checked Floor 4F Quarantine ABI across 4 consumers & T4 gates.     : || [C.2] SYS WHY   ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
-||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive `abi_dataset` role, `stateless_exempt` delegation & 4 downstream Track consumers.     | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup code: Floor 4F C headers & perimeter guards ingest Quarantine stone read-only.     | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the Floor 4F baton via ROOM 5.1.        | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Role, Orchestrator & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/quarantine/quarantine.h | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:quarantine, track_0:bedrock, track_1:quarantine, track_7:omnicheck]                | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail recovery semantics.     | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits walk `Closing <-- Audit` backward up to Block 2/1 rulers before locking gate.     | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First Four Exit Positions (ROOM 5.2) ]------------------------------------------------------ | || [C.2.1] EXITS   ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 2 Quarantine leaves & PODs exact | await : 0:AWAIT -> Flr 4F live; Wave C/D next          | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> len, counsel, reconcile, cfg    | halt  : NULL:HALT -> W^X exec/coercion/hostage         | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Formalizes Block 3 airlock/choice/vector tables + Block 4 A.5 Proof Sheet into one Stone Proof Card.   | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over any non-PROCEED Proof Sheet.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict`, Block 1 coordinate & `quarantine.toml` `[closing.seal]`.     | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Reconciliation & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : B.1..B.3 (96B CAT5 | 64B CHC5 | 12 vecs)         | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : quarantine.toml                                      | || [C.3] STATE     ||
+|| | status : TRACK_0_DATA_QUARANTINE_SEALED | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING     | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming outer W^X airlock & uncoerced Covenant choice are ready.     : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card & `QRN5` 128B PODs straight to Block 4 A.5.         : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 4F Quarantine ABI across 4 consumers & Rails.      : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 2 leaves + hub match `quarantine.toml`; passing Floor 4F baton cleanly.       : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby with Floor 4F airlock & choice laws aligned.          : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints capture len, counsel, reconcile, or cfg drift.         : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : W^X exec breach, data hostage/coercion, CRC tamper, or broken seal locks ABI. : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Matthew 23:20 (open:WEB) [C98.132[00++-]]                                                   : || [Z:-1] 3RD KEY  ||
 ||   :   "He therefore who swears by the altar, swears by it, and by everything on it."                                 : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||

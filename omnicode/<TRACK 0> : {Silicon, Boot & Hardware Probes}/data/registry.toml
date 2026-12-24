@@ -1,0 +1,713 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Data & Config House Registry    | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Rank-0 registry drawer.      | || [M.0] TIER_KEY  ||
+# || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
+# || | - [class]  toml_<blk>.registry : Rank-0 Data/Config House Atlas paired 1:1 with `data/registry.tablet` (43 prs). | || [M.0] CLASS     ||
+# || | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+# || | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 43 Rank-0 twin pairs across 5 strata.       | || [M.0] ITEM_2    ||
+# || | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+# || | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Rank-0 SSOT registry.     | || [M.0] ITEM_4    ||
+# || | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & Registry File Lineage ]------------------------------------------------------------------- | || [M.1.1] LINEAGE ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/registry.toml                                  | || [M.1] FILE      ||
+# || | ---[ M.2.1: Identity, Strata & Rank-0 Registry Ontology ]------------------------------------------------------- | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+# || | @id            omnicode.track0.data.registry                                                                     | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Single-Source Rank-0 Data & Config House Registry (43 Twin Pairs)               | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+# || | @archetype     data | data_config_house_registry | wx_safe                                                       | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_registry ] | Option A 143+1 LF = 144 B | 43 Pairs (86 Files) SSOT        | || [M.2] ONTOLOGY  ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+# || | @created       2026-12-23                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
+# || | @system        OmniCode Track 0 Foundation Trainyard (Rank-0 Devicetree `data/` + Kconfig `config/` SSOT)        | || [M.4] SYSTEM    ||
+# || | @role          Single-Source Registry of All 43 Rank-0 TOML/.tablet Twin Pairs & 2 Rank-1 Companion Registers    | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 43/43 Pairs, 328 Valves, 599 Codes, 103 Headers) | || [M.4] MATURITY  ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
+# || | @scale         43 twin pairs (1 Reg + 1 Cfg + 2 Prof + 20 Domain/Seed ABIs + 19 Error Shards) + 2 Rank-1 regs    | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        toml_registry                                                                                     | || [OPT/EXT] FMT   ||
+# || | @schema_kind   schema_tablet_pair                                                                                | || [OPT/EXT] KIND  ||
+# || | @envelope      NULL:HALT | MIN=1 Reg + 1 Cfg | IDEAL=43 Pairs (86 Files)/5 Strata | MAX=103 Headers/599 Codes    | || [OPT/EXT] ENV   ||
+# || | @tags          domain:registry rank:0 pairs:43 strata:5 wx_safe:true                                             | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
+# || | @seams         pairs: ./registry.tablet | rank1: include/{registry,error_codes}.toml | out: tests/common/mod.rs  | || [M.6] WIRING    ||
+# || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
+# || |                2. Single Source of Truth: `tests/common/mod.rs` reconciles disk pairs 1:1 against this file.     | || [M.6] INVAR 2   ||
+# || |                3. Every Rank-0 `.toml` has a paired `.tablet` twin with exact matching `[schema].id` & ROOM 2.1. | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Numbers 4:2                                                                                     : || [Z:-1] KJV (0)  ||
+# ||   :   "Take the sum of the sons of Kohath from among the sons of Levi, after their families, by the house of       : || [Z:-1] ANCHOR   ||
+# ||   :    their fathers," [C15.100[0-+-0]]                                                                            : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Numbers 34:10                                                                                   : || [Z:-1] WEB (+1) ||
+# ||   :   "You shall mark out your east border from Hazar Enan to Shepham;" [C19.209[+0+-+]]                           : || [Z:-1] LIGHT    ||
+# ||   : @principle     One honest single-source inventory accounts for every data twin and policy stone in the house   : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:92e1d384b3c188ad405a53ce:392ff0cf1b517ec671c98b4d04113e43d8c4fd59e80a47b8       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: The front-hall directory listing all 43 paired data & config files in Track 0 so no   : || [M.8] HUMAN     ||
+# ||   :     stone sheet or hardware chart is ever lost, duplicated, or forgotten as the codebase grows.                : || [M.8] HUMAN+    ||
+# ||   :   For Intermediate Developers: Single source of truth loaded by `tests/common/mod.rs::load_registry_schema_`   : || [M.8] INTERMED  ||
+# ||   :     `pairs()`, keeping Rust tests, `playtest_abi.rs`, `c_dual_reader_parity.c` & `omnicheck track` in lock.    : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Rank-0 Devicetree+Kconfig index (`toml_<blk>.registry`) grouping all   : || [M.8] ENGINE    ||
+# ||   :     43 pairs across 5 monotonic strata (`1+1+2+20+19=43`) and linking the 2 Rank-1 `include/` registers.       : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+# ||   : @metadata_contract archetype=toml_registry | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
+# ||   : Identity, 43-pair 5-stratum SSOT inventory & W^X passivity locked; yielding Static Hemisphere X to Block 2.    : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Rank-0 Data & Config House Intake | [Z:+1] THRESH   || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 House Bounds | O.4 Strata | O.5 Model | O.6 Gate       || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Rank-0 Data/Config House Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------+ || [MIN/REQ] O.0   ||
+# || | - [class]  toml_opening.registry : Track 0 Rank-0 Data & Config House SSOT (`43` pairs across `5` strata).       | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [REQ] Schema Identity Anchor  : Folded `[schema]` paired 1:1 with `data/registry.tablet` ROOM 2.1.    | || [O.0] ITEM_1    ||
+# || | - [O.2]    Passivity & SSOT Wall         : `[opening.policy]` locking zero heap, W^X & single-source parity.     | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] House Capacity Quotas   : `[house_bounds]` (`43` pairs, `86` files, `328` valves, `599` codes). | || [O.0] ITEM_3    ||
+# || | - [O.4]    Five-Stratum Partition Counts : `[strata_counts]` (`1 + 1 + 2 + 20 + 19 == 43` monotonic order).      | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Tri-Audience Model & Gate     : Plain + Intermediate + Senior model & `@intake_posture` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks schema id, name, layer `data`, rank 0, version `0.2.0-dev`, Rev 5 & stone twin pointer.        | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures identity powers on cleanly before 43-pair rosters load.          | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against `data/registry.tablet` ROOM 2.1 by `omnicheck` & `tests/common/mod.rs`.          | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Schema Table & Twin Pairing ([schema]) ]------------------------------------------------------------ | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Schema Identity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.registry"                                                                                  # | || [O.1] ID        ||
+name = "track0_data_and_config_house_registry"                                                                        # | || [O.1] NAME      ||
+layer = "data"                                                                                                        # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+# || | - - [ Group O.1.1.b: Lifecycle, Passivity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_43_pairs_ssot"                                                                                       # | || [O.1] STATUS    ||
+tablet_pair = "registry.tablet"                                                                                       # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & SINGLE-SOURCE PARITY FIREWALL ([opening.policy]) | Z=0 CHAMBER ]--------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks zero Python/libc/heap, strict Devicetree vs Kconfig separation & 1:1 TOML/.tablet pairing.     | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates scattered duplicate pair lists across Rust tests, C parity harnesses & Track manifests.   | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans govern `tests/common/mod.rs::load_registry_schema_pairs()`.              | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Passive W^X & Single-Source Parity Policy ([opening.policy]) ]-------------------------------------- | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: Zero-Exec, Twin Pairing & Unique V2 Seal Guardrails ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_libc = true                                                                                                      # | || [O.2] ZERO LIBC ||
+zero_heap = true                                                                                                      # | || [O.2] ZERO HEAP ||
+single_source_of_truth = true                                                                                         # | || [O.2] SSOT      ||
+require_toml_tablet_twin = true                                                                                       # | || [O.2] TWIN_1TO1 ||
+enforce_unique_scripture_pairs = true                                                                                 # | || [O.2] UNIQ_SEAL ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: RANK-0 HOUSE CAPACITY QUOTAS ([house_bounds]) | Z=0 CHAMBER ]-------------------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Fixes 43 twin pairs (86 files), 5 strata, 328 config valves, 220 clamps, 19 shards & 599 codes.      | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Unifies every Track 0 data, config, profile, ABI & error quota in one verified Rank-0 authority.     | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles 1:1 with `track.toml`, `bedrock.h`, `readers.h`, `config_seam.cmake` & `error_codes.toml`.| || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Rank-0 House Capacity Quotas ([house_bounds]) ]----------------------------------------------------- | || [O.3.1] BOUNDS  ||
+# || | - - [ Group O.3.1.a: Pair, File, Valve, Clamp, Error-Code & Header Totals ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+[house_bounds]                                                                                                        # | || [O.3] TABLE     ||
+total_schema_pairs = 43                                                                                               # | || [O.3] PAIRS_43  ||
+total_rank0_files = 86                                                                                                # | || [O.3] FILES_86  ||
+total_strata = 5                                                                                                      # | || [O.3] STRATA_5  ||
+config_policy_tables = 21                                                                                             # | || [O.3] CFGT_21   ||
+config_policy_valves = 328                                                                                            # | || [O.3] VLV_328   ||
+config_axiom_clamps = 220                                                                                             # | || [O.3] CLMP_220  ||
+error_shard_pairs = 19                                                                                                # | || [O.3] SHD_19    ||
+total_error_codes = 599                                                                                               # | || [O.3] EC_599    ||
+rank1_companion_registers = 2                                                                                         # | || [O.3] R1_REGS_2 ||
+registered_c_headers = 103                                                                                            # | || [O.3] HDRS_103  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: FIVE-STRATUM MONOTONIC PARTITION COUNTS ([strata_counts]) | Z=0 CHAMBER ]-------------------------------+ || [O.4] STRATA    ||
+# || | DOC: WHAT - Partitions all 43 pairs cleanly across 5 monotonic strata (`1 + 1 + 2 + 20 + 19 == 43`).             | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Groups registry, policy config, profiles, Floor 0..6 ABIs & Floor 0..6 error shards without scatter. | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Five counters in `[strata_counts]` match Block 3 `B.1.1..B.1.5` sub-subsections 1:1.                 | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Five-Stratum Monotonic Partition Counts ([strata_counts]) ]----------------------------------------- | || [O.4.1] STRATA  ||
+# || | - - [ Group O.4.1.a: Strata S0..S4 Pair Distribution (1+1+2+20+19 = 43) ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+[strata_counts]                                                                                                       # | || [O.4] TABLE     ||
+stratum0_house_registry = 1                                                                                           # | || [O.4] S0_REG=1  ||
+stratum1_policy_config = 1                                                                                            # | || [O.4] S1_CFG=1  ||
+stratum2_hardware_profiles = 2                                                                                        # | || [O.4] S2_PRF=2  ||
+stratum3_domain_and_seed_abis = 20                                                                                    # | || [O.4] S3_ABI=20 ||
+stratum4_error_code_shards = 19                                                                                       # | || [O.4] S4_ERR=19 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 SANCTUARY ] - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: One master table of contents for every hardware chart, policy switch & error list.      : || [O.5] HUMAN     ||
+# ||   : For Intermediate Developers: Drives `tests/common/mod.rs::load_registry_schema_pairs()` across all 43 twins.   : || [O.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Rank-0 Foundation Trainyard index (`1+1+2+20+19 = 43` pairs, 86 files).  : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening.registry | wx_safe=true | zero_deps=true | zero_heap=true | python=false    : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true           : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=4 | groups=5                                : || [O.6] PROMISE++ ||
+# ||   : Rank-0 House capacity (`43` pairs, `5` strata) & SSOT wall locked; yielding cleanly to Block 3 rosters.        : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | All 43 Rank-0 Twin Pairs & 2 Rank-1 Registers               || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Trainyard Map | [B.1] 43 Schema Pairs (5 Strata) | [B.2] Rank-1 Companions | [B.3] WHY          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: RANK-0 FOUNDATION TRAINYARD MAP (class=toml_body.registry | BODY --> AUDIT) | Z=0 DIAGRAM ]-------------+ || [B.0] VISUAL    ||
+# || |  [Rank 0: data/ (42) + config/ (1) = 43 Twin Pairs] ==> [Rank 1: include/{registry,error_codes}.toml]            | || [B.0] PIPELINE  ||
+# || |    ==> [Track 7 omnicheck] + [Track 2 transpiler] + [Track 1 kernel] + [Open-Source-Era local CPI-SI]            | || [B.0] CONSUMERS ||
+# || | - [B.1] [Square]   43 Rank-0 Schema Pairs (`[[schema_pairs]]`): Reg(1), Cfg(1), Prof(2), ABIs(20), Shards(19).   | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> 2 Rank-1 Companion Registers (`[[rank1_registers]]`: `include/registry.toml` & `error_codes`).| || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`pairs=43`, `strata=5`, `rank1=2`).            | || [B.0] COG_3     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Forty-Three Rank-0 TOML/.tablet Twin Pairs (`[[schema_pairs]]`) | Z=0 CHAMBER ]----------------+ || [B.1] 43 PAIRS  ||
+# || | DOC: WHAT - Enumerates every Rank-0 `.toml` + `.tablet` pair under `data/` and `config/` in monotonic order.     | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Single source of truth preventing orphan pairs or drifted test arrays across C, Rust & Track 7.      | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Partitioned into 5 strata (`B.1.1..B.1.5`) parsed directly by `tests/common/mod.rs`.                 | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Stratum 0 -- Rank-0 House Registry (1 Pair) ]------------------------------------------------------- | || [B.1.1] S0_REG  ||
+# || | - - [ Group B.1.1.a: Rank-0 Data & Config House Atlas (P01) ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+[[schema_pairs]]                                                                                                      # | || [P01] REGISTRY  ||
+id = "omnicode.track0.data.registry"                                                                                  # | || [P01] ID        ||
+stratum = "stratum0_house_registry"                                                                                   # | || [P01] STRAT     ||
+floor = "Rank 0 Root"                                                                                                 # | || [P01] FLOOR     ||
+toml = "data/registry.toml"                                                                                           # | || [P01] TOML      ||
+tablet = "data/registry.tablet"                                                                                       # | || [P01] TABLET    ||
+owner_header = "include/registry.toml"                                                                                # | || [P01] OWNER     ||
+# || | ---[ B.1.2: Stratum 1 -- Rank-0 Policy Configuration (1 Pair, 21 Tables, 328 Valves, 220 Clamps) ]-------------- | || [B.1.2] S1_CFG  ||
+# || | - - [ Group B.1.2.a: Monotonic Floor 0..6 Kconfig Policy Pair (P02) ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
+[[schema_pairs]]                                                                                                      # | || [P02] CONFIG    ||
+id = "omnicode.track0.config.bedrock_config"                                                                          # | || [P02] ID        ||
+stratum = "stratum1_policy_config"                                                                                    # | || [P02] STRAT     ||
+floor = "Floor 0..6 Policy"                                                                                           # | || [P02] FLOOR     ||
+toml = "config/bedrock_config/bedrock_config.toml"                                                                    # | || [P02] TOML      ||
+tablet = "config/bedrock_config/bedrock_config.tablet"                                                                # | || [P02] TABLET    ||
+owner_header = "include/bedrock/readers/config.h"                                                                     # | || [P02] OWNER     ||
+# || | ---[ B.1.3: Stratum 2 -- Rank-0 Hardware & Continuity Profiles (2 Pairs, Floor 1 PRF5 Domain) ]----------------- | || [B.1.3] S2_PRF  ||
+# || | - - [ Group B.1.3.a: Elasticity Tiers & Inspiron Host Profiles (P03..P04) ] - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.3.a   ||
+[[schema_pairs]]                                                                                                      # | || [P03] ELASTIC   ||
+id = "omnicode.track0.data.profiles.elasticity_tiers"                                                                 # | || [P03] ID        ||
+stratum = "stratum2_hardware_profiles"                                                                                # | || [P03] STRAT     ||
+floor = "Floor 1 Profiles"                                                                                            # | || [P03] FLOOR     ||
+toml = "data/profiles/elasticity_tiers/elasticity_tiers.toml"                                                         # | || [P03] TOML      ||
+tablet = "data/profiles/elasticity_tiers/elasticity_tiers.tablet"                                                     # | || [P03] TABLET    ||
+owner_header = "include/bedrock/readers/profiles.h"                                                                   # | || [P03] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P04] HOST_PC   ||
+id = "omnicode.track0.data.profiles.host_inspiron_16_5640"                                                            # | || [P04] ID        ||
+stratum = "stratum2_hardware_profiles"                                                                                # | || [P04] STRAT     ||
+floor = "Floor 1 Profiles"                                                                                            # | || [P04] FLOOR     ||
+toml = "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml"                                               # | || [P04] TOML      ||
+tablet = "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet"                                           # | || [P04] TABLET    ||
+owner_header = "include/bedrock/readers/profiles.h"                                                                   # | || [P04] OWNER     ||
+# || | ---[ B.1.4: Stratum 3 -- Floor 0..6 Domain & Seed ABIs (20 Pairs, Monotonic Floor 0 -> Floor 6) ]--------------- | || [B.1.4] S3_ABI  ||
+# || | - - [ Group B.1.4.a: Floor 0..1 Foundation & Floor 2A..2G Primitives ABIs (P05..P13) ] - - - - - - - - - - - -   | || [GRP] B.1.4.a   ||
+[[schema_pairs]]                                                                                                      # | || [P05] PRELUDE   ||
+id = "omnicode.track0.data.abi.prelude"                                                                               # | || [P05] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P05] STRAT     ||
+floor = "Floor 0 Prelude"                                                                                             # | || [P05] FLOOR     ||
+toml = "data/abi/prelude/prelude.toml"                                                                                # | || [P05] TOML      ||
+tablet = "data/abi/prelude/prelude.tablet"                                                                            # | || [P05] TABLET    ||
+owner_header = "include/bedrock/prelude.h"                                                                            # | || [P05] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P06] CHASSIS   ||
+id = "omnicode.track0.data.abi.chassis"                                                                               # | || [P06] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P06] STRAT     ||
+floor = "Floor 1 Chassis"                                                                                             # | || [P06] FLOOR     ||
+toml = "data/abi/chassis/chassis.toml"                                                                                # | || [P06] TOML      ||
+tablet = "data/abi/chassis/chassis.tablet"                                                                            # | || [P06] TABLET    ||
+owner_header = "include/bedrock/chassis/chassis.h"                                                                    # | || [P06] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P07] SENTINELS ||
+id = "omnicode.track0.data.abi.sentinels"                                                                             # | || [P07] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P07] STRAT     ||
+floor = "Floor 2A Sentinels"                                                                                          # | || [P07] FLOOR     ||
+toml = "data/abi/sentinels/sentinels.toml"                                                                            # | || [P07] TOML      ||
+tablet = "data/abi/sentinels/sentinels.tablet"                                                                        # | || [P07] TABLET    ||
+owner_header = "include/bedrock/sentinels/sentinels.h"                                                                # | || [P07] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P08] SCAN      ||
+id = "omnicode.track0.data.abi.scan"                                                                                  # | || [P08] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P08] STRAT     ||
+floor = "Floor 2B Scan"                                                                                               # | || [P08] FLOOR     ||
+toml = "data/abi/scan/scan.toml"                                                                                      # | || [P08] TOML      ||
+tablet = "data/abi/scan/scan.tablet"                                                                                  # | || [P08] TABLET    ||
+owner_header = "include/bedrock/scan/scan.h"                                                                          # | || [P08] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P09] TRIT      ||
+id = "omnicode.track0.data.abi.trit"                                                                                  # | || [P09] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P09] STRAT     ||
+floor = "Floor 2C Trit"                                                                                               # | || [P09] FLOOR     ||
+toml = "data/abi/trit/trit.toml"                                                                                      # | || [P09] TOML      ||
+tablet = "data/abi/trit/trit.tablet"                                                                                  # | || [P09] TABLET    ||
+owner_header = "include/bedrock/trit/trit.h"                                                                          # | || [P09] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P10] INTEGRITY ||
+id = "omnicode.track0.data.abi.integrity"                                                                             # | || [P10] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P10] STRAT     ||
+floor = "Floor 2D Integrity"                                                                                          # | || [P10] FLOOR     ||
+toml = "data/abi/integrity/integrity.toml"                                                                            # | || [P10] TOML      ||
+tablet = "data/abi/integrity/integrity.tablet"                                                                        # | || [P10] TABLET    ||
+owner_header = "include/bedrock/integrity/integrity.h"                                                                # | || [P10] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P11] TIME      ||
+id = "omnicode.track0.data.abi.time"                                                                                  # | || [P11] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P11] STRAT     ||
+floor = "Floor 2E Time"                                                                                               # | || [P11] FLOOR     ||
+toml = "data/abi/time/time.toml"                                                                                      # | || [P11] TOML      ||
+tablet = "data/abi/time/time.tablet"                                                                                  # | || [P11] TABLET    ||
+owner_header = "include/bedrock/time/time.h"                                                                          # | || [P11] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P12] STD       ||
+id = "omnicode.track0.data.abi.std"                                                                                   # | || [P12] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P12] STRAT     ||
+floor = "Floor 2F Std"                                                                                                # | || [P12] FLOOR     ||
+toml = "data/abi/std/std.toml"                                                                                        # | || [P12] TOML      ||
+tablet = "data/abi/std/std.tablet"                                                                                    # | || [P12] TABLET    ||
+owner_header = "include/bedrock/std/std.h"                                                                            # | || [P12] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P13] VAULT     ||
+id = "omnicode.track0.data.abi.vault"                                                                                 # | || [P13] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P13] STRAT     ||
+floor = "Floor 2G Vault"                                                                                              # | || [P13] FLOOR     ||
+toml = "data/abi/vault/vault.toml"                                                                                    # | || [P13] TOML      ||
+tablet = "data/abi/vault/vault.tablet"                                                                                # | || [P13] TABLET    ||
+owner_header = "include/bedrock/vault/vault.h"                                                                        # | || [P13] OWNER     ||
+# || | - - [ Group B.1.4.b: Floor 3A..3B Execution & ASM Seed ABIs (P14..P16) ] - - - - - - - - - - - - - - - - - - - - | || [GRP] B.1.4.b   ||
+[[schema_pairs]]                                                                                                      # | || [P14] REGISTERS ||
+id = "omnicode.track0.data.abi.registers"                                                                             # | || [P14] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P14] STRAT     ||
+floor = "Floor 3A Registers"                                                                                          # | || [P14] FLOOR     ||
+toml = "data/abi/registers/registers.toml"                                                                            # | || [P14] TOML      ||
+tablet = "data/abi/registers/registers.tablet"                                                                        # | || [P14] TABLET    ||
+owner_header = "include/bedrock/registers/registers.h"                                                                # | || [P14] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P15] ISA       ||
+id = "omnicode.track0.data.abi.isa"                                                                                   # | || [P15] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P15] STRAT     ||
+floor = "Floor 3B ISA"                                                                                                # | || [P15] FLOOR     ||
+toml = "data/abi/isa/isa.toml"                                                                                        # | || [P15] TOML      ||
+tablet = "data/abi/isa/isa.tablet"                                                                                    # | || [P15] TABLET    ||
+owner_header = "include/bedrock/isa/isa.h"                                                                            # | || [P15] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P16] ASM_SEED  ||
+id = "omnicode.track0.data.abi.asm_codes"                                                                             # | || [P16] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P16] STRAT     ||
+floor = "Floor 3B ASM Seed"                                                                                           # | || [P16] FLOOR     ||
+toml = "data/abi/asm_codes/asm_codes.toml"                                                                            # | || [P16] TOML      ||
+tablet = "data/abi/asm_codes/asm_codes.tablet"                                                                        # | || [P16] TABLET    ||
+owner_header = "include/bedrock/isa/opcodes.h"                                                                        # | || [P16] OWNER     ||
+# || | - - [ Group B.1.4.c: Floor 4A..4F System & Covenant ABIs (P17..P22) ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.4.c   ||
+[[schema_pairs]]                                                                                                      # | || [P17] CAPS      ||
+id = "omnicode.track0.data.abi.capabilities"                                                                          # | || [P17] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P17] STRAT     ||
+floor = "Floor 4A Capabilities"                                                                                       # | || [P17] FLOOR     ||
+toml = "data/abi/capabilities/capabilities.toml"                                                                      # | || [P17] TOML      ||
+tablet = "data/abi/capabilities/capabilities.tablet"                                                                  # | || [P17] TABLET    ||
+owner_header = "include/bedrock/capabilities/capabilities.h"                                                          # | || [P17] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P18] VAULTFS   ||
+id = "omnicode.track0.data.abi.fs"                                                                                    # | || [P18] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P18] STRAT     ||
+floor = "Floor 4B VaultFS"                                                                                            # | || [P18] FLOOR     ||
+toml = "data/abi/fs/fs.toml"                                                                                          # | || [P18] TOML      ||
+tablet = "data/abi/fs/fs.tablet"                                                                                      # | || [P18] TABLET    ||
+owner_header = "include/bedrock/fs/fs.h"                                                                              # | || [P18] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P19] LANDMARKS ||
+id = "omnicode.track0.data.abi.landmarks"                                                                             # | || [P19] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P19] STRAT     ||
+floor = "Floor 4C Landmarks"                                                                                          # | || [P19] FLOOR     ||
+toml = "data/abi/landmarks/landmarks.toml"                                                                            # | || [P19] TOML      ||
+tablet = "data/abi/landmarks/landmarks.tablet"                                                                        # | || [P19] TABLET    ||
+owner_header = "include/bedrock/landmarks/landmarks.h"                                                                # | || [P19] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P20] EMBODIMENT||
+id = "omnicode.track0.data.abi.embodiment"                                                                            # | || [P20] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P20] STRAT     ||
+floor = "Floor 4D Embodiment"                                                                                         # | || [P20] FLOOR     ||
+toml = "data/abi/embodiment/embodiment.toml"                                                                          # | || [P20] TOML      ||
+tablet = "data/abi/embodiment/embodiment.tablet"                                                                      # | || [P20] TABLET    ||
+owner_header = "include/bedrock/embodiment/embodiment.h"                                                              # | || [P20] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P21] SABBATH   ||
+id = "omnicode.track0.data.abi.sabbath"                                                                               # | || [P21] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P21] STRAT     ||
+floor = "Floor 4E Sabbath"                                                                                            # | || [P21] FLOOR     ||
+toml = "data/abi/sabbath/sabbath.toml"                                                                                # | || [P21] TOML      ||
+tablet = "data/abi/sabbath/sabbath.tablet"                                                                            # | || [P21] TABLET    ||
+owner_header = "include/bedrock/sabbath/sabbath.h"                                                                    # | || [P21] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P22] QUARANTINE||
+id = "omnicode.track0.data.abi.quarantine"                                                                            # | || [P22] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P22] STRAT     ||
+floor = "Floor 4F Quarantine"                                                                                         # | || [P22] FLOOR     ||
+toml = "data/abi/quarantine/quarantine.toml"                                                                          # | || [P22] TOML      ||
+tablet = "data/abi/quarantine/quarantine.tablet"                                                                      # | || [P22] TABLET    ||
+owner_header = "include/bedrock/quarantine/quarantine.h"                                                              # | || [P22] OWNER     ||
+# || | - - [ Group B.1.4.d: Floor 5 Readers & Floor 6 Capstone ABIs (P23..P24) ] - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.4.d   ||
+[[schema_pairs]]                                                                                                      # | || [P23] READERS   ||
+id = "omnicode.track0.data.abi.readers"                                                                               # | || [P23] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P23] STRAT     ||
+floor = "Floor 5 Readers"                                                                                             # | || [P23] FLOOR     ||
+toml = "data/abi/readers/readers.toml"                                                                                # | || [P23] TOML      ||
+tablet = "data/abi/readers/readers.tablet"                                                                            # | || [P23] TABLET    ||
+owner_header = "include/bedrock/readers/readers.h"                                                                    # | || [P23] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P24] BEDROCK   ||
+id = "omnicode.track0.data.abi.bedrock"                                                                               # | || [P24] ID        ||
+stratum = "stratum3_domain_and_seed_abis"                                                                             # | || [P24] STRAT     ||
+floor = "Floor 6 Bedrock"                                                                                             # | || [P24] FLOOR     ||
+toml = "data/abi/bedrock/bedrock.toml"                                                                                # | || [P24] TOML      ||
+tablet = "data/abi/bedrock/bedrock.tablet"                                                                            # | || [P24] TABLET    ||
+owner_header = "include/bedrock/bedrock.h"                                                                            # | || [P24] OWNER     ||
+# || | ---[ B.1.5: Stratum 4 -- Floor 0..6 Error-Code Shards (19 Pairs, 599 Atomic Codes, 103 Headers) ]--------------- | || [B.1.5] S4_ERR  ||
+# || | - - [ Group B.1.5.a: Floor 0..2G Foundation & Primitives Error Shards (P25..P33) ] - - - - - - - - - - - - - -   | || [GRP] B.1.5.a   ||
+[[schema_pairs]]                                                                                                      # | || [P25] EC_PRE    ||
+id = "omnicode.track0.data.abi.error_codes.prelude"                                                                   # | || [P25] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P25] STRAT     ||
+floor = "Floor 0 Prelude"                                                                                             # | || [P25] FLOOR     ||
+toml = "data/abi/error_codes/prelude.toml"                                                                            # | || [P25] TOML      ||
+tablet = "data/abi/error_codes/prelude.tablet"                                                                        # | || [P25] TABLET    ||
+owner_header = "include/bedrock/prelude.h"                                                                            # | || [P25] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P26] EC_CHS    ||
+id = "omnicode.track0.data.abi.error_codes.chassis"                                                                   # | || [P26] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P26] STRAT     ||
+floor = "Floor 1 Chassis"                                                                                             # | || [P26] FLOOR     ||
+toml = "data/abi/error_codes/chassis.toml"                                                                            # | || [P26] TOML      ||
+tablet = "data/abi/error_codes/chassis.tablet"                                                                        # | || [P26] TABLET    ||
+owner_header = "include/bedrock/chassis/chassis.h"                                                                    # | || [P26] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P27] EC_SNT    ||
+id = "omnicode.track0.data.abi.error_codes.sentinels"                                                                 # | || [P27] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P27] STRAT     ||
+floor = "Floor 2A Sentinels"                                                                                          # | || [P27] FLOOR     ||
+toml = "data/abi/error_codes/sentinels.toml"                                                                          # | || [P27] TOML      ||
+tablet = "data/abi/error_codes/sentinels.tablet"                                                                      # | || [P27] TABLET    ||
+owner_header = "include/bedrock/sentinels/sentinels.h"                                                                # | || [P27] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P28] EC_SCN    ||
+id = "omnicode.track0.data.abi.error_codes.scan"                                                                      # | || [P28] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P28] STRAT     ||
+floor = "Floor 2B Scan"                                                                                               # | || [P28] FLOOR     ||
+toml = "data/abi/error_codes/scan.toml"                                                                               # | || [P28] TOML      ||
+tablet = "data/abi/error_codes/scan.tablet"                                                                           # | || [P28] TABLET    ||
+owner_header = "include/bedrock/scan/scan.h"                                                                          # | || [P28] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P29] EC_TRT    ||
+id = "omnicode.track0.data.abi.error_codes.trit"                                                                      # | || [P29] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P29] STRAT     ||
+floor = "Floor 2C Trit"                                                                                               # | || [P29] FLOOR     ||
+toml = "data/abi/error_codes/trit.toml"                                                                               # | || [P29] TOML      ||
+tablet = "data/abi/error_codes/trit.tablet"                                                                           # | || [P29] TABLET    ||
+owner_header = "include/bedrock/trit/trit.h"                                                                          # | || [P29] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P30] EC_INT    ||
+id = "omnicode.track0.data.abi.error_codes.integrity"                                                                 # | || [P30] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P30] STRAT     ||
+floor = "Floor 2D Integrity"                                                                                          # | || [P30] FLOOR     ||
+toml = "data/abi/error_codes/integrity.toml"                                                                          # | || [P30] TOML      ||
+tablet = "data/abi/error_codes/integrity.tablet"                                                                      # | || [P30] TABLET    ||
+owner_header = "include/bedrock/integrity/integrity.h"                                                                # | || [P30] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P31] EC_TIM    ||
+id = "omnicode.track0.data.abi.error_codes.time"                                                                      # | || [P31] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P31] STRAT     ||
+floor = "Floor 2E Time"                                                                                               # | || [P31] FLOOR     ||
+toml = "data/abi/error_codes/time.toml"                                                                               # | || [P31] TOML      ||
+tablet = "data/abi/error_codes/time.tablet"                                                                           # | || [P31] TABLET    ||
+owner_header = "include/bedrock/time/time.h"                                                                          # | || [P31] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P32] EC_STD    ||
+id = "omnicode.track0.data.abi.error_codes.std"                                                                       # | || [P32] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P32] STRAT     ||
+floor = "Floor 2F Std"                                                                                                # | || [P32] FLOOR     ||
+toml = "data/abi/error_codes/std.toml"                                                                                # | || [P32] TOML      ||
+tablet = "data/abi/error_codes/std.tablet"                                                                            # | || [P32] TABLET    ||
+owner_header = "include/bedrock/std/std.h"                                                                            # | || [P32] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P33] EC_VLT    ||
+id = "omnicode.track0.data.abi.error_codes.vault"                                                                     # | || [P33] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P33] STRAT     ||
+floor = "Floor 2G Vault"                                                                                              # | || [P33] FLOOR     ||
+toml = "data/abi/error_codes/vault.toml"                                                                              # | || [P33] TOML      ||
+tablet = "data/abi/error_codes/vault.tablet"                                                                          # | || [P33] TABLET    ||
+owner_header = "include/bedrock/vault/vault.h"                                                                        # | || [P33] OWNER     ||
+# || | - - [ Group B.1.5.b: Floor 3A..3B Execution Error Shards (P34..P35) ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.5.b   ||
+[[schema_pairs]]                                                                                                      # | || [P34] EC_REG    ||
+id = "omnicode.track0.data.abi.error_codes.registers"                                                                 # | || [P34] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P34] STRAT     ||
+floor = "Floor 3A Registers"                                                                                          # | || [P34] FLOOR     ||
+toml = "data/abi/error_codes/registers.toml"                                                                          # | || [P34] TOML      ||
+tablet = "data/abi/error_codes/registers.tablet"                                                                      # | || [P34] TABLET    ||
+owner_header = "include/bedrock/registers/registers.h"                                                                # | || [P34] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P35] EC_ISA    ||
+id = "omnicode.track0.data.abi.error_codes.isa"                                                                       # | || [P35] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P35] STRAT     ||
+floor = "Floor 3B ISA"                                                                                                # | || [P35] FLOOR     ||
+toml = "data/abi/error_codes/isa.toml"                                                                                # | || [P35] TOML      ||
+tablet = "data/abi/error_codes/isa.tablet"                                                                            # | || [P35] TABLET    ||
+owner_header = "include/bedrock/isa/isa.h"                                                                            # | || [P35] OWNER     ||
+# || | - - [ Group B.1.5.c: Floor 4A..4F System & Covenant Error Shards (P36..P41) ] - - - - - - - - - - - - - - - - -  | || [GRP] B.1.5.c   ||
+[[schema_pairs]]                                                                                                      # | || [P36] EC_CAP    ||
+id = "omnicode.track0.data.abi.error_codes.capabilities"                                                              # | || [P36] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P36] STRAT     ||
+floor = "Floor 4A Capabilities"                                                                                       # | || [P36] FLOOR     ||
+toml = "data/abi/error_codes/capabilities.toml"                                                                       # | || [P36] TOML      ||
+tablet = "data/abi/error_codes/capabilities.tablet"                                                                   # | || [P36] TABLET    ||
+owner_header = "include/bedrock/capabilities/capabilities.h"                                                          # | || [P36] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P37] EC_FS     ||
+id = "omnicode.track0.data.abi.error_codes.fs"                                                                        # | || [P37] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P37] STRAT     ||
+floor = "Floor 4B VaultFS"                                                                                            # | || [P37] FLOOR     ||
+toml = "data/abi/error_codes/fs.toml"                                                                                 # | || [P37] TOML      ||
+tablet = "data/abi/error_codes/fs.tablet"                                                                             # | || [P37] TABLET    ||
+owner_header = "include/bedrock/fs/fs.h"                                                                              # | || [P37] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P38] EC_LMK    ||
+id = "omnicode.track0.data.abi.error_codes.landmarks"                                                                 # | || [P38] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P38] STRAT     ||
+floor = "Floor 4C Landmarks"                                                                                          # | || [P38] FLOOR     ||
+toml = "data/abi/error_codes/landmarks.toml"                                                                          # | || [P38] TOML      ||
+tablet = "data/abi/error_codes/landmarks.tablet"                                                                      # | || [P38] TABLET    ||
+owner_header = "include/bedrock/landmarks/landmarks.h"                                                                # | || [P38] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P39] EC_EMB    ||
+id = "omnicode.track0.data.abi.error_codes.embodiment"                                                                # | || [P39] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P39] STRAT     ||
+floor = "Floor 4D Embodiment"                                                                                         # | || [P39] FLOOR     ||
+toml = "data/abi/error_codes/embodiment.toml"                                                                         # | || [P39] TOML      ||
+tablet = "data/abi/error_codes/embodiment.tablet"                                                                     # | || [P39] TABLET    ||
+owner_header = "include/bedrock/embodiment/embodiment.h"                                                              # | || [P39] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P40] EC_SAB    ||
+id = "omnicode.track0.data.abi.error_codes.sabbath"                                                                   # | || [P40] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P40] STRAT     ||
+floor = "Floor 4E Sabbath"                                                                                            # | || [P40] FLOOR     ||
+toml = "data/abi/error_codes/sabbath.toml"                                                                            # | || [P40] TOML      ||
+tablet = "data/abi/error_codes/sabbath.tablet"                                                                        # | || [P40] TABLET    ||
+owner_header = "include/bedrock/sabbath/sabbath.h"                                                                    # | || [P40] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P41] EC_QRN    ||
+id = "omnicode.track0.data.abi.error_codes.quarantine"                                                                # | || [P41] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P41] STRAT     ||
+floor = "Floor 4F Quarantine"                                                                                         # | || [P41] FLOOR     ||
+toml = "data/abi/error_codes/quarantine.toml"                                                                         # | || [P41] TOML      ||
+tablet = "data/abi/error_codes/quarantine.tablet"                                                                     # | || [P41] TABLET    ||
+owner_header = "include/bedrock/quarantine/quarantine.h"                                                              # | || [P41] OWNER     ||
+# || | - - [ Group B.1.5.d: Floor 5 Readers & Floor 6 Capstone Error Shards (P42..P43) ] - - - - - - - - - - - - - - -  | || [GRP] B.1.5.d   ||
+[[schema_pairs]]                                                                                                      # | || [P42] EC_RDR    ||
+id = "omnicode.track0.data.abi.error_codes.readers"                                                                   # | || [P42] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P42] STRAT     ||
+floor = "Floor 5 Readers"                                                                                             # | || [P42] FLOOR     ||
+toml = "data/abi/error_codes/readers.toml"                                                                            # | || [P42] TOML      ||
+tablet = "data/abi/error_codes/readers.tablet"                                                                        # | || [P42] TABLET    ||
+owner_header = "include/bedrock/readers/readers.h"                                                                    # | || [P42] OWNER     ||
+[[schema_pairs]]                                                                                                      # | || [P43] EC_BDK    ||
+id = "omnicode.track0.data.abi.error_codes.bedrock"                                                                   # | || [P43] ID        ||
+stratum = "stratum4_error_code_shards"                                                                                # | || [P43] STRAT     ||
+floor = "Floor 6 Bedrock"                                                                                             # | || [P43] FLOOR     ||
+toml = "data/abi/error_codes/bedrock.toml"                                                                            # | || [P43] TOML      ||
+tablet = "data/abi/error_codes/bedrock.tablet"                                                                        # | || [P43] TABLET    ||
+owner_header = "include/bedrock/bedrock.h"                                                                            # | || [P43] OWNER     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Rank-1 Companion Registers (`[[rank1_registers]]`) | Z=0 CHAMBER ]---------------------------+ || [B.2] RANK1     ||
+# || | DOC: WHAT - Binds the two Rank-1 companion directories (`include/registry.toml` & `include/error_codes.toml`).   | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Rank-0 physical/policy SSOT clearly separated from Rank-1 C/Rust header wiring indices.        | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Two `[[rank1_registers]]` entries link `103` headers and `599` error codes upward cleanly.           | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Rank-1 Include House & Error-Code Companion Registers ]--------------------------------------------- | || [B.2.1] R1_HDR  ||
+# || | - - [ Group B.2.1.a: Include House DAG & Rank-1 Error-Code Registers ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+[[rank1_registers]]                                                                                                   # | || [B.2.1] R1_INC  ||
+id = "omnicode.track0.include.registry"                                                                               # | || [B.2.1] ID_1    ||
+path = "include/registry.toml"                                                                                        # | || [B.2.1] PTH_1   ||
+role = "Include House Floor 0..6 acyclic C/C++/ASM header DAG (103 active, 0 stubs)"                                  # | || [B.2.1] RL_1    ||
+[[rank1_registers]]                                                                                                   # | || [B.2.1] R1_ERR  ||
+id = "omnicode.track0.include.error_codes"                                                                            # | || [B.2.1] ID_2    ||
+path = "include/error_codes.toml"                                                                                     # | || [B.2.1] PTH_2   ||
+role = "Rank-1 Error-Code Register indexing 13 Tryte5 trunks, 19 shards & 599 codes"                                  # | || [B.2.1] RL_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# ||   + - [ B.3: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.3] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Lists all 43 paired data & config files in exact floor order so nothing hides.          : || [B.3] HUMAN     ||
+# ||   : For Intermediate Developers: Feeds `load_registry_schema_pairs()` in `tests/common/mod.rs` with zero drift.    : || [B.3] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Rank-0 Foundation Trainyard SSOT (`pairs=43`, `strata=5`, `rank1=2`).    : || [B.3] ENGINE    ||
+# ||   : @body_contract class=toml_body.registry | archetype=data_contract | pairs=43 | strata=5 | rank1=2              : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=6 | groups=12                 : || [B.3] CONTRACT+ ||
+# ||   : All 43 Rank-0 twin pairs & 2 Rank-1 companions indexed monotonically; yielding to Block 4 Audit Gate.          : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Rank-0 Registry 4x4 Bench  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Rank-0 Registry 4x4 Bench (class=toml_audit.registry | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit.registry : Rank-0 Data/Config House SSOT (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).| || [A.0] HOST_CLS  ||
+# || | - [A.1..A.6] [VERIFY] 43/86/5 | [VALIDATE] orphan/dup traps | [ASSERT] disk & mod.rs parity | [EMERGE]+[PROOF].  | || [A.0] STEPS     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (43-Pair Arithmetic Calipers) | Z=0 ALWAYS_PASS ]----------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Proves `1 + 1 + 2 + 20 + 19 == 43` pairs (`86` files), `328` valves, `220` clamps & `599` codes.     | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any unregistered or missing pair halts immediately before `omnicheck track` or Rust tests run.       | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` mirrors `track.toml`, `bedrock.h`, `readers.h` & `tests/common/mod.rs` 1:1.     | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Registry Quotas ([audit.invariants]) ]---------------------------------------------- | || [A.1.1] INVAR   ||
+# || | - - [ Group A.1.1.a: 43-Pair Stratum Sums, Valves, Clamps & Error Totals ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+expected_schema_pairs = 43                                                                                            # | || [A.1.1] PRS43   ||
+expected_rank0_files = 86                                                                                             # | || [A.1.1] FLS86   ||
+stratum_sum_check = "1 + 1 + 2 + 20 + 19 == 43"                                                                       # | || [A.1.1] SUM43   ||
+expected_config_valves = 328                                                                                          # | || [A.1.1] VLV328  ||
+expected_axiom_clamps = 220                                                                                           # | || [A.1.1] CLM220  ||
+expected_error_codes = 599                                                                                            # | || [A.1.1] EC599   ||
+expected_rank1_registers = 2                                                                                          # | || [A.1.1] R1_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Rejects unregistered disk files, missing `.tablet` twins, duplicate paths & duplicate V2 seals.      | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Track 0's Rank-0 library sealed against silent drift or half-built single-file schemas.        | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` codifies failure gates enforced by `tests/integrated/` & `omnicheck track`.     | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Unregistered Pair, Missing Twin & Duplicate Seal Exits ] - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_unregistered_pair = "returns -1:ROLLBACK if any disk pair is absent from [[schema_pairs]]"                     # | || [A.2.1] NO_ORPH ||
+reject_missing_twin = "returns -1:ROLLBACK if any .toml lacks its .tablet or ROOM 2.1 differs"                        # | || [A.2.1] NO_TWIN ||
+reject_duplicate_seal = "triggers NULL:HALT on duplicate (KJV, WEB) pair or bad V2 witness"                           # | || [A.2.1] UNIQ_SL ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Verifies `load_registry_schema_pairs()` matches `TRACK0_DATA_SCHEMA_PAIRS` & disk 1:1.               | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates manual drift across Rust tests, C parity harnesses, `track.toml` & `omnicheck`.           | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `omnicheck {toml,tablet,track}`, `cargo test` & `track0_playtest` non-destructively.            | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Disk, Twin & Rust SSOT Live Parity Verification ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml -v data/registry.toml"                                                               # | || [A.3.1] TOMLCHK ||
+omnicheck_tablet = "omnicheck tablet -v data/registry.tablet"                                                         # | || [A.3.1] TAB_CHK ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
+rust_ssot_check = "cargo test --test integrated_tests (registry pairs == TRACK0_DATA_SCHEMA_PAIRS)"                   # | || [A.3.1] RS_SSOT ||
+relational_invariant = "data/registry.{toml,tablet} (43 pairs) == disk data/+config/ == track.toml"                   # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Orphan Pair / Stratum Skew / Twin Mismatch (< +1:CLEAR)"                                   # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models Rank-0 Registry -> Track 0 C/Rust tests, Track 7 `omnicheck` & future Track 1/2/OSE pull-up.  | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Forward DAG anchors every upward library and transpiler cleanly to one authoritative Rank-0 atlas.   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every registry drift cleanly.        | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Forward Rank-0 SSOT DAG & Registry Halting Gate ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Rank-0 Registry -> tests/common/mod.rs, playtest_abi.rs & Track 7 omnicheck"                    # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_rank0_ssot_to_rank1_include_and_higher_tracks"                                          # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if disk pair count != 43, twin identity skews, or V2 seal fails"                        # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: T4 Clear, Catch, Throw & Tripwire Signal Mapping ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all 43 pairs (86 files) match disk, registry.tablet & mod.rs 1:1"                           # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Registry steady at standby while Post-Wave-D header polish prepares"                            # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> Orphan pair, missing twin, or stratum sum mismatch routed via [audit.dar]"                  # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> Duplicate V2 seal, W^X breach, or corrupt registry stone"                           # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: R20..R5 Rank-0 Registry Recovery Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.3.a   ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 1+1+2+20+19==43"                         # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=[[schema_pairs]] | res=R10 | restore=pair missing .toml/.tablet"                   # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=tests/common/mod.rs | res=R15 | restore=sync SSOT list 1:1"                      # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=track.toml & omnicheck | res=R5 | restore=sync 43 | halt=NULL"                    # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Collapses A.1..A.4 verdicts into one Valid/Sound Proof Sheet before Block 5 consumer handoff.        | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Confirms all 43 pairs are Sound before `tests/common/mod.rs` and `omnicheck track` consume them.     | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` bound directly by Block 5 `[closing.seal]`.                   | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid vs Sound Proof Sheet ([audit.proof_sheet]) ]-------------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Pre-Closing Verdict & Escalation Seal ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.5.1.a   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms every single data & config twin on disk appears in this front-hall ledger.     : || [A.6] HUMAN     ||
+# ||   : For Intermediate Developers: Reconciles 43 pairs across `mod.rs`, `playtest_abi.rs`, C parity & `track.toml`.  : || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `toml_audit.registry` sealing the Rank-0 Trainyard SSOT. : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.registry | archetype=data_contract | verify=true | validate=true              : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.registry | role=data_registry | AUDIT --> CLOSING) | Z=0 T4 PORT ]----+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing.registry : Rank-0 Data/Config House Registry closing (`PLAY..WITNESS`).                 | || [C.0] CLASS     ||
+# || | - [C.1..5]  [PLAY] handoff, [PROJECT] 4 exits+rails, [RECORD] Proof Card, [COMMIT] contract & [WITNESS] 3rd key. | || [C.0] ITEMS     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Pairs 1:1 with `data/registry.tablet`, handing the 43-pair SSOT to 4 verification consumers.         | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero duplicate lists: Rust, C, CMake & Track 7 anchor to one verified Rank-0 House Registry.         | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Lists exact orchestrator, stone twin & 4 baton consumers cleanly in `[closing.handoff]`.             | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Twin Binding & Four Verification Consumers ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "data_registry"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:tests/common/mod.rs"                                                                          # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/registry.tablet"                                                                         # | || [C.1.1] PAIR    ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:tests/common/mod.rs",                                                                                    # | || [C.1.1] MOD_RS  ||
+    "track_0:verify/tripwires",                                                                                       # | || [C.1.1] TRIP_0  ||
+    "track_0:tests/unit/bedrock/readers",                                                                             # | || [C.1.1] C_PAR   ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1.1] TRACK_7 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 exits and bounded Double-Rail reverse-walk recovery.      | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.   | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits walk `Closing <-- Audit` up to Block 2/1 rulers before locking the gate.      | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> all 43 pairs (86 files) match disk, registry.tablet & mod.rs 1:1"                       # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Healthy standby settled cleanly ahead of Post-Wave-D polish & Track 7 pull-up"                  # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches orphan pair, missing twin, or skew"                         # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Rank-0 Registry"                        # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Forward Intent, Reverse Walk & Single/Double HALT Rules ] - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Rank-0 Registry proof bench)"                         # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates pair drift; shifts to 0:AWAIT cleanly once reconciled"                   # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Rank-0 House Registry for Operator"                       # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Registry Seal ([closing.seal]) | Z=0 RECORD ]-----------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Closing Proof Card (`[closing.seal]`).         | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over non-PROCEED Proof Sheets.       | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles A.5 `t4_verdict` + `data/registry.tablet` parity prior to `[COMMIT]` evaluation.          | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof-Bound State & 5-Block Reconciliation Seal ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.2 (43 Rank-0 pairs across 5 strata | 2 Rank-1 registers)"                                  # | || [C.3.1] BODY    ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_REGISTRY_TOML_SEALED"                                                                          # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing.registry | archetype=data_contract_closing | role=data_registry           : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4      : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard                         : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ subsections=4 | groups=4                                                                    : || [C.4] SUBS_GRP  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms all 43 paired data & config files are accounted for in one clean directory.    : || [C.5] HUMAN     ||
+# ||   : For Intermediate Developers: Links `43` pairs (`1+1+2+20+19`) directly into `mod.rs`, `playtest` & `omnicheck`.: || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Pairs 1:1 with `data/registry.tablet`, sealing the Rank-0 Trainyard.     : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : All 43 pairs match disk, `registry.tablet` & `mod.rs`; passing baton on.    : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby ahead of Post-Wave-D header polish & Track 7 sync.  : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints orphan pair, missing stone twin, or stratum skew.    : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Duplicate V2 seal, W^X breach, or Double HALT locks Rank-0 Registry gate.   : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Judges 5:15 (open:WEB) [C27.78[-+++-]]                                                    : || [C.5] 3RD_KEY   ||
+# ||   :   "The princes of Issachar were with Deborah. As was Issachar, so was Barak. They rushed into the valley at    : || [C.5] 3RD_TXT   ||
+# ||   :    his feet. By the watercourses of Reuben, there were great resolves of heart."                               : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

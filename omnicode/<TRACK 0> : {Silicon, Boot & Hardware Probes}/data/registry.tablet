@@ -1,0 +1,362 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Data & Config House Registry [Opt A]  | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Rank-0 stone drawer.          | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.data : Engraved <STONE> atlas twin of `data/registry.toml` (43 pairs across 5 strata).    | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & STONE ONTOLOGY LOCK                                                               | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/registry.tablet                                 | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Rank-0 Stone Atlas Ontology ]------------------------------------------------------ | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+|| | @id             omnicode.track0.data.registry.tablet                                                               | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric Stone Vault (43-Pair Rank-0 House Registry Twin)             | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | 43-Pair SSOT Stone Atlas    | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+|| | @created        2026-12-23                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
+|| | ROOM 1.2: RANK-0 HOUSE REGISTRY ROLE, CHASSIS, SEAMS & INVARIANTS                                                  | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
+|| | @system         OmniCode Track 0 Foundation Trainyard (Rank-0 Devicetree `data/` + Kconfig `config/` SSOT)         | || [M.4] SYSTEM    ||
+|| | @role           Carved Stone Atlas Indexing All 43 Rank-0 TOML/.tablet Twin Pairs & 2 Rank-1 Companion Registers   | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 43/43 Pairs, 328 Valves, 599 Codes, 103 Headers)  | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & 43-Pair Atlas Scale ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.a   ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
+|| | @scale          43 twin pairs (1 Reg + 1 Cfg + 2 Prof + 20 Domain/Seed ABIs + 19 Error Shards) + 2 Rank-1 regs     | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=1 Reg + 1 Cfg | IDEAL=43 Pairs (86 Files)/5 Strata | MAX=103 Headers/599 Codes     | || [OPT/EXT] ENV   ||
+|| | @tags           domain:registry tablet:data rank:0 pairs:43 strata:5 wx_safe:true                                  | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
+|| | @seams          pairs: ./registry.toml | rank1: include/{registry,error_codes}.toml | out: tests/common/mod.rs     | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
+|| |                 2. Single source of truth: disk `data/`+`config/` pairs reconcile 1:1 against this 43-pair atlas.  | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Numbers 4:22                                                                                      : || [Z:-1] KJV (0)  ||
+||   :   "Take also the sum of the sons of Gershon, throughout the houses of their fathers, by their families;"         : || [Z:-1] ANCHOR   ||
+||   :    [C15.120[0000-]]                                                                                              : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Numbers 33:44                                                                                     : || [Z:-1] WEB (+1) ||
+||   :   "They traveled from Oboth, and encamped in Iye Abarim, in the border of Moab." [C19.187[+-++0]]                : || [Z:-1] LIGHT    ||
+||   : @principle     Engraved front-hall stone accounts for every data twin and config switch across five strata       : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:09c78caaf76efe3e5263d1bf:25bb6b2b89770d24748befdae0aabd377d69ec585e4f9550         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Engraved front-hall directory of all 43 paired data & config sheets across Track 0.     : || [Z:-1] HUMAN    ||
+||   :   For Intermediate Developers: Mirrors `data/registry.toml` 1:1 across 5 strata feeding `tests/common/mod.rs`.   : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.data` twin of Rank-0 Trainyard SSOT.  : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 43-pair 5-stratum Rank-0 atlas & V2 witness locked in stone; yielding X-Space -> Block 2.              : || [M.9] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Rank-0 House Atlas Intake  | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 House Quotas | O.4 5 Strata | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & RANK-0 HOUSE ATLAS MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data`) & W^X Single-Source Lock paired 1:1 with `data/registry.toml`.      | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 `<CLAMP>` quotas (`43` pairs, `328` valves, `599` codes) & ROOM 2.3 5-Stratum `<STELE>`.     | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.data`) gate before Block 3 rosters.    | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X SINGLE-SOURCE PASSIVITY LOCK                                                       | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Rank-0 House Registry schema identity, Rev 5 coordinate & SSOT passivity paired with TOML.       | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves identity & twin pairing laws before 43-pair rosters load.           | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `tests/common/mod.rs` & `omnicheck tablet`.                     | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Single-Source Lock (ROOM 2.1) ]------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+|| | id : omnicode.track0.data.registry | name : track0_data_and_config_house_registry | toml_pair : registry.toml      | || [O.1] SCHEMA    ||
+|| | layer : data | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_43_pairs_ssot      | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Single-Source Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
+|| | python_allowed : false | allow_global_egress : false | single_source_of_truth : true | O.2 Firewall Verified       | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: <CLAMP> RANK-0 HOUSE CAPACITY QUOTA STRIP | Z=0 SILICON RULER ]-------------------------------------------+ || [O.3] QUOTAS    ||
+|| | ROOM 2.2: CANONICAL RANK-0 HOUSE QUOTAS & ECOSYSTEM ANCHORS                                                        | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins `43` pairs (`86` files), `5` strata, `328` valves, `220` clamps, `599` error codes & `103` hdrs.  | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Unifies every Rank-0 data, policy, profile & error quota in stone before Block 3 pair tables load.     | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `data/registry.toml` `[house_bounds]` 1:1 across C, Rust & Track 7 consumers.                  | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Rank-0 House Capacity Quota Strip (ROOM 2.2) ]-------------------------------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: Pairs, Files, Valves, Clamps, Error Codes & Headers ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+|| | pairs : 43 | rank0_files : 86 | strata : 5 | valves : 328 | clamps : 220 | policy_tables : 21 | heap : 0           | || [O.3] QUOTA_1   ||
+|| | error_shards : 19 | error_codes : 599 | rank1_regs : 2 | headers : 103 | stubs : 0 | vault_cols : 143              | || [O.3] QUOTA_2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: <STELE> FIVE-STRATUM MONOTONIC PARTITION (`1 + 1 + 2 + 20 + 19 = 43`) | Z=0 PARTITION ]-------------------+ || [O.4] STRATA    ||
+|| | ROOM 2.3: FIVE-STRATUM RANK-0 DATA & CONFIG HOUSE PARTITION STELE                                                  | || [O.4] HEADER    ||
+|| | DOC: WHAT - Partitions all 43 Rank-0 pairs (`86` files) monotonically across Strata `S0..S4`.                      | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Groups registry, policy, profiles, Floor 0..6 ABIs & error shards clearly without scatter.             | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `data/registry.toml` `[strata_counts]` (`1 + 1 + 2 + 20 + 19 == 43`) row-for-row.              | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Five-Stratum Monotonic Partition Stele (ROOM 2.3) ]--------------------------------------------------- | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: Strata S0..S4 Pair Counts & Architectural Scopes ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+|| | STRATUM | NAME                         | PAIRS | FILES | ARCHITECTURAL SCOPE                                       | || [HDR] STRATA    ||
+|| +---------+------------------------------+-------+-------+-----------------------------------------------------------+ || [DIV] TABLE     ||
+|| | S0      | stratum0_house_registry      |     1 |     2 | Single-source Rank-0 Data & Config House Atlas (`data/`)  | || [STR 0] REG=1   ||
+|| | S1      | stratum1_policy_config       |     1 |     2 | Monotonic Floor 0..6 Kconfig (`21` tables, `328` valves)  | || [STR 1] CFG=1   ||
+|| | S2      | stratum2_hardware_profiles   |     2 |     4 | Min/Ideal/Max + Cloud/5-Rung & Inspiron-16-5640 baseline  | || [STR 2] PRF=2   ||
+|| | S3      | stratum3_domain_and_seed_abis|    20 |    40 | Floor 0 `prelude` -> Floor 6 `bedrock` + `asm_codes` seed | || [STR 3] ABI=20  ||
+|| | S4      | stratum4_error_code_shards   |    19 |    38 | Floor 0..6 atomic error shards (`599` codes, `103` hdrs)  | || [STR 4] ERR=19  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Front-hall map listing all 5 strata and exact file totals before the full roster.         : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Pairs 43 twins (`86` files) cleanly for `tests/common/mod.rs` & `omnicheck`.        : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.data` stone sealing Rank-0 Trainyard SSOT.      : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.data | wx_safe=true | zero_deps=true | zero_heap=true | python=false        : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=4                                  : || [O.6] POSTURE++ ||
+||   : Rank-0 quotas (`43` pairs, `5` strata) & SSOT wall locked in stone; yielding cleanly -> Block 3.                 : || [O.6] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Trainyard Relief & 43-Pair 5-Stratum Roster | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief Map | [B.1] 43 Pairs Across 5 Strata | [B.2] Rank-1 Companions | [B.3] WHY & Contract       || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & <RELIEF> FOUNDATION TRAINYARD ARCHITECTURE | Z=0 CHAMBER ]---------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> RANK-0 DEVICETREE + KCONFIG -> RANK-1 -> MULTI-TRACK CONSUMER TRAINYARD                  | || [B.0] MAP       ||
+|| |  +--------------------------------------------+     +-------------------------------+     +---------------------+  | || [VIS] BAR_TOP   ||
+|| |  | RANK 0 SSOT (43 Pairs / 86 Files)          |---->| RANK 1 REGISTERS (2 Files)    |---->| ECOSYSTEM CONSUMERS |  | || [VIS] BAR_MID1  ||
+|| |  | S0 Reg(1) | S1 Cfg(1) | S2 Prof(2)         |     | include/registry.toml (103)   |     | Track 7 omnicheck   |  | || [VIS] BAR_MID2  ||
+|| |  | S3 Domain ABIs(20) | S4 Error Shards(19)   |     | include/error_codes.toml(599) |     | Track 2 / Track 1   |  | || [VIS] BAR_MID3  ||
+|| |  +--------------------------------------------+     +-------------------------------+     +---------------------+  | || [VIS] BAR_BOT   ||
+|| |  - [B.1] [Square]   ROOM 3.1..3.3 Engraved 43-Pair `<STELE>` Rosters (`1 + 1 + 2 + 20 + 19 = 43` pairs).           | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.4 Rank-1 Companion Registers (`include/registry.toml` & `include/error_codes.toml`).    | || [B.0] COG_2     ||
+|| |  - [B.3] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`pairs=43`, `strata=5`, `rank1=2`).             | || [B.0] COG_3     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: [Square] <STELE> FORTY-THREE RANK-0 TOML/.TABLET TWIN PAIRS (STRATA 0..4) | Z=0 CHAMBER ]-----------------+ || [B.1] 43 PAIRS  ||
+|| | ROOM 3.1: STRATUM 0 REGISTRY (1), STRATUM 1 CONFIG (1) & STRATUM 2 PROFILES (2) [PAIRS 01..04]                     | || [B.1.1..3] HDR  ||
+|| | DOC: WHAT - Carves all 43 Rank-0 TOML/.tablet twin pairs (`P01..P43`) monotonically across Strata `S0..S4`.        | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Single source of truth preventing orphan pairs or drifted test arrays across C, Rust & Track 7.        | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Splits Strata 0..2 (`B.1.1`), Stratum 3 Domain ABIs (`B.1.2`) & Stratum 4 Error Shards (`B.1.3`).      | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Strata 0..2 Registry, Policy Config & Hardware Profiles (Pairs P01..P04) ]---------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: House Registry, Bedrock Config & Elasticity/Host Profiles ] - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
+|| | IDX | STRAT | FLOOR             | TOML / TABLET TWIN PATH STEM                       | OWNER HEADER                | || [HDR]           ||
+|| +-----+-------+-------------------+----------------------------------------------------+-----------------------------+ || [DIV]           ||
+|| | P01 | S0    | Rank 0 Root       | data/registry.{toml,tablet}                        | include/registry.toml       | || [P01] REGISTRY  ||
+|| | P02 | S1    | Floor 0..6 Policy | config/bedrock_config/bedrock_config.{toml,tablet} | readers/config.h            | || [P02] CONFIG    ||
+|| | P03 | S2    | Floor 1 Profiles  | data/profiles/elasticity_tiers/elasticity_tiers.*  | readers/profiles.h          | || [P03] ELASTIC   ||
+|| | P04 | S2    | Floor 1 Profiles  | data/profiles/host_inspiron_16_5640/host_inspiron* | readers/profiles.h          | || [P04] HOST_PC   ||
+|| | ROOM 3.2: STRATUM 3 FLOOR 0..6 DOMAIN & SEED ABIS (20 PAIRS, MONOTONIC FLOOR 0 -> FLOOR 6) [PAIRS 05..24]          | || [B.1.4] HDR     ||
+|| | ---[ B.1.2: Stratum 3 Floor 0..6 Domain & Seed ABIs (Pairs P05..P24) ]-------------------------------------------- | || [B.1.2] SUB     ||
+|| | - - [ Group B.1.2.a: Prelude..Bedrock Domain ABIs & ASM Seed (20 Pairs) ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
+|| | P05 | S3    | Floor 0 Prelude   | data/abi/prelude/prelude.{toml,tablet}             | bedrock/prelude.h           | || [P05] PRELUDE   ||
+|| | P06 | S3    | Floor 1 Chassis   | data/abi/chassis/chassis.{toml,tablet}             | chassis/chassis.h           | || [P06] CHASSIS   ||
+|| | P07 | S3    | Floor 2A Sentinels| data/abi/sentinels/sentinels.{toml,tablet}         | sentinels/sentinels.h       | || [P07] SENTINELS ||
+|| | P08 | S3    | Floor 2B Scan     | data/abi/scan/scan.{toml,tablet}                   | scan/scan.h                 | || [P08] SCAN      ||
+|| | P09 | S3    | Floor 2C Trit     | data/abi/trit/trit.{toml,tablet}                   | trit/trit.h                 | || [P09] TRIT      ||
+|| | P10 | S3    | Floor 2D Integrity| data/abi/integrity/integrity.{toml,tablet}         | integrity/integrity.h       | || [P10] INTEGRITY ||
+|| | P11 | S3    | Floor 2E Time     | data/abi/time/time.{toml,tablet}                   | time/time.h                 | || [P11] TIME      ||
+|| | P12 | S3    | Floor 2F Std      | data/abi/std/std.{toml,tablet}                     | std/std.h                   | || [P12] STD       ||
+|| | P13 | S3    | Floor 2G Vault    | data/abi/vault/vault.{toml,tablet}                 | vault/vault.h               | || [P13] VAULT     ||
+|| | P14 | S3    | Floor 3A Registers| data/abi/registers/registers.{toml,tablet}         | registers/registers.h       | || [P14] REGISTERS ||
+|| | P15 | S3    | Floor 3B ISA      | data/abi/isa/isa.{toml,tablet}                     | isa/isa.h                   | || [P15] ISA       ||
+|| | P16 | S3    | Floor 3B ASM Seed | data/abi/asm_codes/asm_codes.{toml,tablet}         | isa/opcodes.h               | || [P16] ASM_SEED  ||
+|| | P17 | S3    | Floor 4A Caps     | data/abi/capabilities/capabilities.{toml,tablet}   | capabilities/capabilities.h | || [P17] CAPS      ||
+|| | P18 | S3    | Floor 4B VaultFS  | data/abi/fs/fs.{toml,tablet}                       | fs/fs.h                     | || [P18] VAULTFS   ||
+|| | P19 | S3    | Floor 4C Landmarks| data/abi/landmarks/landmarks.{toml,tablet}         | landmarks/landmarks.h       | || [P19] LANDMARKS ||
+|| | P20 | S3    | Floor 4D Embodimnt| data/abi/embodiment/embodiment.{toml,tablet}       | embodiment/embodiment.h     | || [P20] EMBODIMENT||
+|| | P21 | S3    | Floor 4E Sabbath  | data/abi/sabbath/sabbath.{toml,tablet}             | sabbath/sabbath.h           | || [P21] SABBATH   ||
+|| | P22 | S3    | Floor 4F Quarantn | data/abi/quarantine/quarantine.{toml,tablet}       | quarantine/quarantine.h     | || [P22] QUARANTINE||
+|| | P23 | S3    | Floor 5 Readers   | data/abi/readers/readers.{toml,tablet}             | readers/readers.h           | || [P23] READERS   ||
+|| | P24 | S3    | Floor 6 Bedrock   | data/abi/bedrock/bedrock.{toml,tablet}             | bedrock/bedrock.h           | || [P24] BEDROCK   ||
+|| | ROOM 3.3: STRATUM 4 FLOOR 0..6 ERROR-CODE SHARDS (19 PAIRS | 599 CODES | 103 HEADERS) [PAIRS 25..43]               | || [B.1.5] HDR     ||
+|| | ---[ B.1.3: Stratum 4 Floor 0..6 Error-Code Shards (Pairs P25..P43) ]--------------------------------------------- | || [B.1.3] SUB     ||
+|| | - - [ Group B.1.3.a: Prelude..Bedrock Atomic Error Shards (19 Pairs, 599 Codes) ] - - - - - - - - - - - - - - - -  | || [GRP] B.1.3.a   ||
+|| | P25 | S4    | Floor 0 Prelude   | data/abi/error_codes/prelude.{toml,tablet}         | bedrock/prelude.h           | || [P25] EC_PRE    ||
+|| | P26 | S4    | Floor 1 Chassis   | data/abi/error_codes/chassis.{toml,tablet}         | chassis/chassis.h           | || [P26] EC_CHS    ||
+|| | P27 | S4    | Floor 2A Sentinels| data/abi/error_codes/sentinels.{toml,tablet}       | sentinels/sentinels.h       | || [P27] EC_SNT    ||
+|| | P28 | S4    | Floor 2B Scan     | data/abi/error_codes/scan.{toml,tablet}            | scan/scan.h                 | || [P28] EC_SCN    ||
+|| | P29 | S4    | Floor 2C Trit     | data/abi/error_codes/trit.{toml,tablet}            | trit/trit.h                 | || [P29] EC_TRT    ||
+|| | P30 | S4    | Floor 2D Integrity| data/abi/error_codes/integrity.{toml,tablet}       | integrity/integrity.h       | || [P30] EC_INT    ||
+|| | P31 | S4    | Floor 2E Time     | data/abi/error_codes/time.{toml,tablet}            | time/time.h                 | || [P31] EC_TIM    ||
+|| | P32 | S4    | Floor 2F Std      | data/abi/error_codes/std.{toml,tablet}             | std/std.h                   | || [P32] EC_STD    ||
+|| | P33 | S4    | Floor 2G Vault    | data/abi/error_codes/vault.{toml,tablet}           | vault/vault.h               | || [P33] EC_VLT    ||
+|| | P34 | S4    | Floor 3A Registers| data/abi/error_codes/registers.{toml,tablet}       | registers/registers.h       | || [P34] EC_REG    ||
+|| | P35 | S4    | Floor 3B ISA      | data/abi/error_codes/isa.{toml,tablet}             | isa/isa.h                   | || [P35] EC_ISA    ||
+|| | P36 | S4    | Floor 4A Caps     | data/abi/error_codes/capabilities.{toml,tablet}    | capabilities/capabilities.h | || [P36] EC_CAP    ||
+|| | P37 | S4    | Floor 4B VaultFS  | data/abi/error_codes/fs.{toml,tablet}              | fs/fs.h                     | || [P37] EC_FS     ||
+|| | P38 | S4    | Floor 4C Landmarks| data/abi/error_codes/landmarks.{toml,tablet}       | landmarks/landmarks.h       | || [P38] EC_LMK    ||
+|| | P39 | S4    | Floor 4D Embodimnt| data/abi/error_codes/embodiment.{toml,tablet}      | embodiment/embodiment.h     | || [P39] EC_EMB    ||
+|| | P40 | S4    | Floor 4E Sabbath  | data/abi/error_codes/sabbath.{toml,tablet}         | sabbath/sabbath.h           | || [P40] EC_SAB    ||
+|| | P41 | S4    | Floor 4F Quarantn | data/abi/error_codes/quarantine.{toml,tablet}      | quarantine/quarantine.h     | || [P41] EC_QRN    ||
+|| | P42 | S4    | Floor 5 Readers   | data/abi/error_codes/readers.{toml,tablet}         | readers/readers.h           | || [P42] EC_RDR    ||
+|| | P43 | S4    | Floor 6 Bedrock   | data/abi/error_codes/bedrock.{toml,tablet}         | bedrock/bedrock.h           | || [P43] EC_BDK    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: <Triangle> <CLAMP> RANK-1 COMPANION REGISTERS (2 FILES) | Z=0 CHAMBER ]-----------------------------------+ || [B.2] RANK1     ||
+|| | ROOM 3.4: RANK-1 INCLUDE HOUSE & ERROR-CODE COMPANION REGISTERS                                                    | || [B.2] HEADER    ||
+|| | DOC: WHAT - Binds the two Rank-1 companion directories (`include/registry.toml` & `include/error_codes.toml`).     | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps Rank-0 physical/policy SSOT cleanly separated from Rank-1 C/Rust header wiring indices.          | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `data/registry.toml` `[[rank1_registers]]` linking `103` headers and `599` error codes.        | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Rank-1 Include House & Error-Code Companion Registers (ROOM 3.4) ]------------------------------------ | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Include House DAG & Rank-1 Error-Code Registers ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+|| | PATH                     | SCHEMA ID                              | ROLE                                           | || [HDR]           ||
+|| +--------------------------+----------------------------------------+------------------------------------------------+ || [DIV]           ||
+|| | include/registry.toml    | omnicode.track0.include.registry       | Floor 0..6 C/C++/ASM header DAG (103, 0 stubs) | || [R1_1] INC_REG  ||
+|| | include/error_codes.toml | omnicode.track0.include.error_codes    | 13 Tryte5 trunks, 19 shards & 599 atomic codes | || [R1_2] ERR_REG  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.3: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Carves all 43 paired data & config files in floor order so every chart is easy to find.   : || [B.3] HUMAN     ||
+||   : For Intermediate Developers: Pairs 43 twins (`1+1+2+20+19`) & 2 Rank-1 registers 1:1 with `data/registry.toml`.  : || [B.3] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.data` (`pairs=43`, `strata=5`, `rank1=2`).         : || [B.3] ENGINE    ||
+||   : @body_contract class=tablet_body.data | archetype=data_contract | pairs=43 | strata=5 | rank1=2 | no_leak=true   : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4 | groups=4                                   : || [BODY CONTR+]   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.data | A.0 -> A.1..A.6) | Z=0 INDEX ]-----------------+ || [MIN/REQ] A.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (A.x.y) -> Group (- - [ Group A.x.y.a ]).         | || [A.0] HIERARCHY ||
+|| | - [A.1..A.4] ROOM 4.1 43/86/5 pins | ROOM 4.2 orphan/twin traps | ROOM 4.3 disk & mod.rs parity | ROOM 4.4 DAR_MAP.| || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- 43-PAIR ARITHMETIC CALIPERS (S.1) | Z=0 CHAMBER ]---------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS HOUSE INVENTORY CALIPERS                                                        | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks `1 + 1 + 2 + 20 + 19 == 43` pairs (`86` files), `328` valves, `220` clamps & `599` codes.        | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any unregistered or missing pair halts immediately before `omnicheck track` or Rust tests run.         | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `data/registry.toml` `[audit.invariants]` & `track.toml`.                   | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Always Pass House Inventory Calipers (S.1) ]---------------------------------------------------------- | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: 43-Pair Stratum Sums, Valves, Clamps & Error Totals ] - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : pairs=43 | files=86 | strata=5 | valves=328 | clamps=220 | codes=599 | rank1=2           | || [S.1] VERIFY    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Rejects unregistered disk files, missing `.tablet` twins, duplicate paths & duplicate V2 seals.        | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps Track 0's Rank-0 library sealed against silent drift or unpaired single-file schemas.            | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, W^X passivity & 1:1 twin pairing invariants.        | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Never Fail Negative Tripwires (S.2) ]----------------------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: ASCII, Immutability & Twin-Pairing Enforcement ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | require_toml_tablet_twin=true    | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & SINGLE-SOURCE PARITY                                                      | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies `load_registry_schema_pairs()` matches `TRACK0_DATA_SCHEMA_PAIRS` & disk 1:1.                 | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Eliminates manual drift across Rust tests, C parity harnesses, `track.toml` & `omnicheck`.             | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,track}`, `cargo test` & `track0_playtest` read-only.                      | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Assertions & Single-Source Parity (S.3) ]-------------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: 43-Pair SSOT, Unique Seals & Live Verify Commands ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : ssot_43_pairs=true | unique_scripture_pairs=true | zero_heap=true | twin_1to1=true       | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/registry.tablet | omnicheck track -v . | cargo test --test integrated_tests  | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Registry -> `tests/common/mod.rs`, `omnicheck` & higher Track pull-up + `DAR_MAP`.       | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG anchors every upward library and transpiler cleanly to one authoritative Rank-0 map.  | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every orphan file, twin mismatch, or seal collision straight to its recovery rung (`R20..R5`).  | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Emergence & 4-Signal Quad (S.4) ]-------------------------------------------------------- | || [A.4.1] SUB     ||
+|| | - - [ Group A.4.1.a: Rust SSOT Wiring & T4 Signal Readiness ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : mod_rs_ssot_wired=true | toml_pair_match=true | T4 Clear/Catch/Throw/Tripwire=active     | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR Fault-Localization Matrix (<STELE> DAR_MAP) ]----------------------------------------------------- | || [A.4.2] DAR     ||
+|| | - - [ Group A.4.2.a: R20..R5 Rank-0 Registry Recovery Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile `1+1+2+20+19 == 43` pairs & `328/220/599` sums          | || [DAR] A.1       ||
+|| | A.2 VALID   | [[schema_pairs]]          | R10  | Register every disk pair & restore missing `.tablet` twin         | || [DAR] A.2       ||
+|| | A.3 ASSERT  | tests/common/mod.rs       | R15  | Align `TRACK0_DATA_SCHEMA_PAIRS` & `data/registry.toml` 1:1       | || [DAR] A.3       ||
+|| | A.4 EMERGE  | track.toml & omnicheck    | R5   | Sync `expected_schema_pairs=43` | halt=NULL on duplicate V2 seal  | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 stone verdicts into one authoritative Valid/Sound Proof Sheet.                      | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Refuses Block 5 release unless all 43 pairs reconcile cleanly across disk, Rust & Track 7.             | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound directly by Block 5 ROOM 5.3 (`proof_bound=true`) before baton handoff.                          | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid vs Sound Stone Proof Sheet (ROOM 4.5) ]--------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Pre-Closing Section Signals & T4 Verdict ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms all 43 paired data & config files on disk match this front-hall stone ledger.    : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.data` sealing the Rank-0 Trainyard SSOT.     : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.data | archetype=data_contract | verify=true | validate=true                  : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.data | role=data_registry | AUDIT --> CLOSING) | Z=0 INDEX ]----------+ || [MIN/REQ] C.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (C.x.y) -> Group (- - [ Group C.x.y.a ]).         | || [C.0] HIERARCHY ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Pairs 1:1 with `data/registry.toml` and binds `tests/common/mod.rs` + 4 verification consumers.        | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero duplicate pair lists: Rust, C, CMake & Track 7 anchor to one verified Rank-0 House Registry.      | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `data/registry.toml` `[closing.handoff]` consumer list and `stateless_exempt` lifecycle.       | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Orchestrator Binding & Four Verification Consumers ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+|| | role : data_registry | lifecycle : stateless_exempt | orchestrator : track_0:tests/common/mod.rs                   | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:tests/common, track_0:tripwires, track_0:c_parity, track_7:omnicheck]              | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Maps Block 4 proof onto 4 safe-stop T4 exits and bounded Double-Rail reverse-walk diagnostics.         | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Safe stopping comes first: Single HALT steps to `0:AWAIT`; Double HALT locks the Rank-0 Registry gate. | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Splits 4 safe-stop switch exits (`C.2.1`) from Double-Rail reverse-walk laws (`C.2.2`).                | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Four Safe-Stop Switch Positions (ROOM 5.2) ]---------------------------------------------------------- | || [C.2.1] SUB     ||
+|| | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> all 43 pairs match disk & mod.rs  | await : 0:AWAIT -> standby pending Post-Wave-D polish | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches orphan | halt  : NULL:HALT -> duplicate seal or W^X breach     | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ]-------------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent, Reverse Walk & Double-HALT Gate ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Binds Body + Block 4 ROOM 4.5 Proof Sheet into the authoritative Rank-0 Registry Stone Proof Card.     | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` prevents split status and refuses promotion over non-PROCEED verdicts.               | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles `METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING` prior to `[COMMIT]` evaluation.       | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound State & 5-Block Reconciliation Seal ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.2 (43 pairs | 5 strata | 2 R1)    | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : registry.toml | status : TRACK_0_DATA_REGISTRY_SLD   | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.data | archetype=data_contract_closing | role=data_registry               : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming all 43 paired data & config sheets stand accounted for.      : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card straight to Block 4 A.5 (`proof_bound=true`).       : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified 43-pair Rank-0 stone atlas across 4 consumers & T4.      : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : All 43 pairs match disk, `registry.toml` & `mod.rs`; passing baton forward.   : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby ahead of Post-Wave-D header polish & Track 7 sync.    : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints orphan pair, missing stone twin, or stratum skew.      : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Duplicate V2 seal, W^X breach, or Double HALT locks Rank-0 Registry gate.     : || [C.5] WIT_NULL  ||
+||   : @scripture_third_key Psalms 132:9 (open:WEB) [C66.126[00+--]]                                                    : || [Z:-1] 3RD KEY  ||
+||   :   "Let your priest be clothed with righteousness. Let your saints shout for joy!"                                : || [Z:-1] VERSE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

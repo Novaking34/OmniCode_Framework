@@ -1,167 +1,380 @@
-# +===========================================================================================================================================+
-# || BLOCK 1: METADATA VAULT | [ slate ] Shared Cargo Workspace Slate (`config.toml` Twin, Option A)  | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 # +=======================================================================================================================+===================+
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
-# || | ROOM 1.1: SLATE IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                             | || [ROOM 1.1] PROV ||
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Shared Cargo Workspace Slate (`config.toml` Twin) | Z:+1  || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Tri-Audience Purpose  : Everyday, Intermediate & Senior/CPI-SI contract stewardship summary.        | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ]--------------------------------------------------- | || [M.1.1] ID_LIFE ||
+# || | - - [ Group M.1.1.a: Header Lineage & Identity Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
-# || | @file          omnicode/.cargo/config.slate                                                                      | || [M.1] FILE      ||
-# || | @id            omnicode.workspace.cargo_config.slate                                                             | || [M.2] IDENTITY  ||
+# || | @file          .cargo/config.slate                                                                               | || [M.1] FILE      ||
+# || | @id            omnicode.workspace.cargo_config.slate                                                             | || [M.2] ID        ||
 # || | @group         workspace.cargo.config                                                                            | || [M.2] GROUP     ||
-# || | @layer         Clean-Room Multi-Track Build Routing & Lint Roster                                                | || [M.2] LAYER     ||
+# || | @layer         Clean-Room Multi-Track Build Routing & Portable Alias Roster                                      | || [M.2] LAYER     ||
 # || | @archetype     config_slate | wx_safe | tier_2_quarantine                                                        | || [M.2] KIND      ||
-# || | @ontology      [ slate ] :: <PASSIVE> <inert> inside <FRAME> | 143+1 LF = 144 B                                  | || [M.2] ONTOLOGY  ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @ontology      [ slate ] :: <PASSIVE> <inert> inside <FRAME> | Option A 143+1 LF = 144 B                         | || [M.2] ONTOLOGY  ||
+# || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.b   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-25                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
-# || | ROOM 1.2: GEOMETRIC & ONTOLOGICAL SLATE INVARIANTS                                                               | || [ROOM 1.2] INVAR||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | ---[ M.4.1: Architectural Role, Chassis Envelope & Structural Seams ]------------------------------------------- | || [M.4.1] ROLE_SM ||
+# || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
 # || | @system        OmniCode Clean-Room Workspace Cargo Config (`config.toml` Twin)                                   | || [M.4] SYSTEM    ||
-# || | @role          Route Track Build Targets into Colon-Free target/ & Expose Standard Aliases                       | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of config.toml)                         | || [M.4] MATURITY  ||
-# || | @chassis       clean-room | plain-ascii | <PASSIVE> <inert> wx_safe | colon-free target-dir                      | || [M.5] CHASSIS   ||
-# || | @scale         O(1) shared build routing and workspace alias card across Tracks 0..7                             | || [M.5] SCALE     ||
-# || | @seams         pairs: config.toml | serves: Track 0..7 Cargo crates                                              | || [M.6] SEAMS     ||
+# || | @role          Mirror Colon-Free target/ Routing, Offline Wall & 14 Aliases in Passive [ slate ] Syntax          | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of config.toml & README.adoc)           | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | plain-ascii | <PASSIVE> <inert> wx_safe | colon-free target-dir                      | || [M.5] PROFILE   ||
+# || | @scale         O(1) shared build routing and 14-alias workspace card across Tracks 0..7                          | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @format        omni_slate_roster                                                                                 | || [EXT] FORMAT    ||
+# || | @schema_kind   cargo_workspace_slate                                                                             | || [EXT] SCHEMA    ||
+# || | @envelope      NULL:HALT | MIN=1 | IDEAL=8 | MAX=32                                                              | || [EXT] ENVELOPE  ||
+# || | @tags          domain:workspace slate:cargo_config portable:true offline:true wx_safe:true                       | || [EXT] CUSTOM    ||
+# || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.b   ||
+# || | @seams         pairs: config.toml | doc: README.adoc | serves: Track 0 & Track 7 Cargo crates                    | || [M.6] WIRING    ||
 # || | @invariants    1. Strictly <PASSIVE> <inert> (wx_safe, zero shebangs; 143+1 LF = 144 B Vault; <=100 code).       | || [M.6] INVAR 1   ||
 # || |                2. Routes targets into colon-free omnicode/target/ avoiding LD_LIBRARY_PATH separator bugs.       | || [M.6] INVAR 2   ||
+# || |                3. Mirrors config.toml 1:1 ([build], [net] offline/retry=0, 14 aliases & [term] progress).        | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 # ||   : @scripture_kjv 1 Kings 5:17                                                                                    : || [Z:-1] KJV (0)  ||
 # ||   :   KJV=0 coordinate [C36.147[0+00-]] costly hewed stone foundation witness anchor.                              : || [Z:-1] ANCHOR   ||
 # ||   : @scripture_web Numbers 4:10                                                                                    : || [Z:-1] WEB (+1) ||
 # ||   :   WEB=+1 coordinate [C15.108[00---]] carrying frame & cover witness anchor.                                    : || [Z:-1] LIGHT    ||
-# ||   : @principle     Inert workspace cargo settings align build lanes without scripts                                : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:d299c651f1faf18b2418547a:b51182d8240ca4cb27cab3b454ce1135aa386103ecc540b9       : || [Z:-1] CIPHER   ||
+# ||   : @principle     Inert workspace cargo settings align build lanes without scripts                                : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:c70de2e5ea2babad6b526668:fd2d090a72213b182f6b311c31be1d5318779cec6752377b       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
-# ||   :   For Everyday Builders: Routes compiled Rust artifacts to a single colon-free `target/` folder so Track paths : || [M.8] HUMAN     ||
-# ||   :     containing spaces or colons build smoothly across all Tracks without brittle shell scripts.                : || [M.8] HUMAN     ||
-# ||   :   For Systems Programmers & Architects: Shapes Option A `143+1 LF = 144 B` <inert> [ slate ] twin of           : || [M.8] ENGINE    ||
-# ||   :     `.cargo/config.toml` locking `[ [build] ]`, `[ [alias] ]`, and `L(10)=121` geometry across Tracks 0..7.    : || [M.8] ENGINE    ||
+# ||   :   For Everyday Builders: Mirrors `.cargo/config.toml` as a readable chalkboard showing colon-free `target/`    : || [M.8] HUMAN     ||
+# ||   :     routing, air-gapped offline safety, and all 14 shortcut commands without hidden scripts.                   : || [M.8] HUMAN+    ||
+# ||   :   For Intermediate Developers: Demonstrates how passive `[ slate ]` (`:=`/`=>`) holds active Block 4/5 audit   : || [M.8] INTERMED  ||
+# ||   :     and closing tables that Cargo's strict `.cargo/config.toml` parser must keep comment-framed.               : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Locks 1:1 `slate_<blk>.cargo_config` parity (`143+1 LF = 144 B`,       : || [M.8] ENGINE    ||
+# ||   :     `L(10)=121`) across `[ [build] ]`, `[ [net] ]`, `[ [alias] ]` (x14), `[ [audit.*] ]` & `[ [closing.*] ]`.  : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=slate_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true     : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                             : || [M.9] CONTRACT+ ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
-# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | [ slate ] Build Routing          | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-# || Level 2 Chambers: O.1 Identity | O.2 Firewall | O.3 Build Routing | O.4 Targets | O.5 Model | O.6 Gate               || [Z:0] BLUEPRINT ||
+
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [O.1] OPEN      ||
-# || +---[ O.1: Folded Workspace Routing & Identity | Z=0 SLATE SURFACE ]-----------------------------------------------+ || [O.1] Z=0 BOX   ||
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | [ slate ] Workspace Config       | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Build | O.2 Firewall | O.3 Bounds | O.4 Consumers | O.5 Model | O.6 Gate         || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Cargo Config Slate Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  slate_opening.cargo_config : Passive 1:1 twin of `.cargo/config.toml` (`[ [build] ]` & `[ [net] ]`).  | || [O.0] HOST_CLS  ||
+# || | - [O.1..2] Folded `[ [build] ]` colon-free routing + `[ [net] ]` offline/zero-retry W^X firewall.                | || [O.0] ITEM_1    ||
+# || | - [O.3..4] Colon-path `LD_LIBRARY_PATH` bounds & paired `config.toml` + `README.adoc` consumer roster.           | || [O.0] ITEM_2    ||
+# || | - [O.5..6] Tri-Audience mental model & verified `@intake_posture` gate yielding to Block 3 `[ [alias] ]`.        | || [O.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Folded Workspace Build & Rustdoc Routing ([ [build] ]) | Z=0 SLATE SURFACE ]----------------------------+ || [REQ] O.1 BUILD ||
+# || | DOC: WHAT - Mirrors `target-dir = "target"` and `rustdocflags = ["-D", "warnings"]` in passive slate syntax.     | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps double-bracket declarations folded inside O.1 (`orphan_preamble == 0`) with 1:1 Cargo parity.  | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Binds `[ [build] ]` keys via `:=`/`=>` so `slate.rs` and `config.toml` stay aligned across Tracks.   | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Folded Workspace Build & Rustdoc Routing ([ [build] ]) ]-------------------------------------------- | || [O.1.1] BUILD   ||
+# || | - - [ Group O.1.1.a: Target Directory, Rustdoc & Z-Relief ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 [ [build] ]                                                                                                           # | || [O.1] BUILD_TBL ||
-  target-dir := "target"                                                                                              # | || [O.1] TGT_DIR   ||
-  z_relief   => "Z=+1:headers | Z=0:rosters | Z=-1:notes"                                                             # | || [O.1] Z_RELIEF  ||
+  target-dir   := "target"                                                                                            # | || [O.1] TGT_DIR   ||
+  rustdocflags => [ "-D", "warnings" ]                                                                                # | || [O.1] RUSTDOC   ||
+  z_relief     => "Z=+1:headers | Z=0:rosters | Z=-1:notes"                                                           # | || [O.1] Z_RELIEF  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
-# ||                                                                                                                      || [O.2] OPEN      ||
-# || +---[ O.2: Zero-Script <PASSIVE> <inert> Firewall | Z=0 FIREWALL ]-------------------------------------------------+ || [O.2] Z=0 BOX   ||
-# || | Pure <inert> [ slate ] data (`wx_safe`, zero shebangs); never executes shell hooks or alters Cargo deps.         | || [O.2] FIREWALL  ||
+# || +---[ O.2: Offline Supply-Chain Firewall & Zero-Script Wall ([ [net] ]) | Z=0 FIREWALL ]---------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Mirrors `[net] offline = true`, `retry = 0` and locks pure `<PASSIVE> <inert>` slate zero-script.    | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Air-gapped zero-retry + zero host hardcoding keep builds reproducible across every machine.          | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Audited by `auditors/slate.rs` (zero shebangs, W^X passive); host speedups stay in `~/.cargo`.       | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Offline Supply-Chain Firewall ([ [net] ]) ]--------------------------------------------------------- | || [O.2.1] NET     ||
+# || | - - [ Group O.2.1.a: Zero-Retry Air-Gap Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+[ [net] ]                                                                                                             # | || [O.2] NET_TBL   ||
+  offline := true                                                                                                     # | || [O.2] OFFLINE   ||
+  retry   := 0                                                                                                        # | || [O.2] NO_RETRY  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-# ||                                                                                                                      || [O.3] OPEN      ||
-# || +---[ O.3: Colon-Free Path & LD_LIBRARY_PATH Bounds | Z=0 BOUNDS ]-------------------------------------------------+ || [O.3] Z=0 BOX   ||
-# || | - Shared `omnicode/target/` avoids Unix `LD_LIBRARY_PATH` `:` split failures inside `{... : ...}` Track folders. | || [O.3] COLON_WALL||
+# || +---[ O.3: Colon-Free Path & LD_LIBRARY_PATH Bounds | Z=0 BOUNDS ]-------------------------------------------------+ || [REQ] O.3 PINS  ||
+# || | DOC: WHAT - Locks Unix `:` separator hazard bounds (`omnicode/target/`) and Option A `143+1 LF = 144 B` walls.   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Track folders hold `<TRACK N> : {...}`; routing output outside Track paths keeps `:` out of libs.    | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `.cargo/config.toml` O.3 and `structural_rulers.toml` (`vault=143 | lucas=121 | code=100`).  | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Colon-Free Path & Option A Frame Bounds ]----------------------------------------------------------- | || [O.3.1] BOUNDS  ||
+# || | - - [ Group O.3.1.a: LD_LIBRARY_PATH Colon Isolation ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+# || | - Shared `omnicode/target/` avoids Unix `LD_LIBRARY_PATH` `:` split failures inside `{... : ...}` Track dirs.    | || [O.3] COLON_WALL||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-# ||                                                                                                                      || [O.4] OPEN      ||
-# || +---[ O.4: Paired Companion Manifest & Consumers | Z=0 PAIR ]------------------------------------------------------+ || [O.4] Z=0 BOX   ||
-# || | - Companion: config.toml | Serves: `<TRACK 0>/Cargo.toml`, `<TRACK 7>/validator/omnicheck/Cargo.toml`.           | || [O.4] CONSUMERS ||
+# || +---[ O.4: Paired Companion Manifest, Guide & Consumers | Z=0 PAIR ]-----------------------------------------------+ || [O.4] CONSUMERS ||
+# || | DOC: WHAT - Anchors 1:1 companion `config.toml`, guide `README.adoc` & Track 0 / Track 7 crate consumers.        | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps workspace config documentation, passive slate, and live Cargo TOML locked in one triad.        | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Verified by `audit_slate_with_pair_with_rules` (`config.toml` sibling presence & parity).            | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Companion Triad & Downstream Crate Consumers ]------------------------------------------------------ | || [O.4.1] PAIRS   ||
+# || | - - [ Group O.4.1.a: Workspace Config Triad & Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+# || | - Companion: config.toml | Doc: README.adoc | Serves: `<TRACK 0>/Cargo.toml`, `<TRACK 7>/.../Cargo.toml`.        | || [O.4] PAIR      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||                                                                                                                      || [O.5] OPEN      ||
-# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Explains why every crate compiles into `omnicode/target/` instead of tripping over      : || [O.5] HUMAN     ||
-# ||   :   colons inside Track directory names.                                                                         : || [O.5] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Mirrors `.cargo/config.toml` intake cleanly across Option A `143+1`      : || [O.5] ENGINE    ||
-# ||   :   <inert> [ slate ] walls (`L(10)=121`) ahead of Block 3 workspace alias rosters.                              : || [O.5] ENGINE    ||
+# ||   + - [ O.5: Tri-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Explains why every crate compiles offline into `omnicode/target/` without tripping      : || [O.5] HUMAN     ||
+# ||   :   over colons inside Track directory names.                                                                    : || [O.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Maps `[ [build] ]` & `[ [net] ]` 1:1 against `.cargo/config.toml` using passive   : || [O.5] INTERMED  ||
+# ||   :   `slate_opening.cargo_config` notation (`:=` scalar pin, `=>` list/command binding).                          : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Mirrors `.cargo/config.toml` intake cleanly across Option A `143+1`      : || [O.5] ENGINE    ||
+# ||   :   <inert> [ slate ] walls (`L(10)=121`) ahead of Block 3's 14-alias workspace roster.                          : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
-# ||                                                                                                                      || [O.6] OPEN      ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture wx_safe=true | zero_deps=true | python=false | read_only=true                                  : || [O.6] PROMISE   ||
-# ||   : Colon-free workspace routing verified cleanly inside <inert> [ slate ] bounds for Block 3 aliases.             : || [O.6] READY     ||
+# ||   : @intake_posture class=slate_opening.cargo_config | wx_safe=true | zero_deps=true | python=false | offline=true : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ no_leak=true | portable=true | zero_host_hardcode=true | colon_free_target=true               : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ ascii_only=true | width_ceiling=143 | record_bytes=144 | audience=tri | schema_tier=standard  : || [O.6] PROMISE++ ||
+# ||   : @intake_posture+ subsections=4 | groups=4                                                                      : || [O.6] PROMISE3  ||
+# ||   : Colon-free routing & zero-retry offline wall locked inside <inert> [ slate ] bounds for Block 3 aliases.       : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Workspace Aliases                         | [Z:+1] BODY      || [Z:+1] BODY     ||
-# || Level 2 Cogs: [B.0] Org Map | [B.1] [alias] Cargo Aliases | [B.2] WHY & Contract                                     || [Z:0] BLUEPRINT ||
+
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [B.0] OPEN      ||
-# || +---[ B.0: Internal Org Chart & Workspace [ slate ] Cogs | Z=0 NAVIGATION MAP ]------------------------------------+ || [B.0] Z=0 BOX   ||
-# || | - [B.1] [Square] [ [alias] ] : Portable `lint`, `docs`, `check-bare`, `t0-test`, & `playtest` workspace aliases. | || [B.0] COG_1     ||
-# || | - [B.2] Z=-1 WHY & @body_contract: Passive configuration guarantee mirroring `config.toml` with zero leakage.    | || [B.0] COG_2     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Workspace Aliases Slate                 | [Z:+1] BODY       || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] [ [alias] ] 14 Clean-Room Commands | [B.2] WHY & Contract                           || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Workspace Slate Org Chart (slate_body.cargo_config | B.0->B.1..B.2 | BODY --> AUDIT) | Z=0 ]---+ || [B.0] Z=0 BOX   ||
+# || | - [B.1] [Square]   [ [alias] ] : 14 portable aliases mirroring `.cargo/config.toml` across 3 verification lanes. | || [B.0] COG_1     ||
+# || | - [B.2] {Circle}   Tri-Audience WHY & `@body_contract` (`class=slate_body.cargo_config`, `portable_aliases=14`). | || [B.0] COG_2     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# ||                                                                                                                      || [B.1] OPEN      ||
-# || +---[ B.1: Standard Clean-Room Cargo Aliases ([ [alias] ]) | Z=0 ALIAS COG ]---------------------------------------+ || [B.1] Z=0 BOX   ||
-[ [alias] ]                                                                                                           # | || [B.1] ALIAS_TBL ||
-  . lint       => "clippy --all-targets -- -D warnings"                                                               # | || [B.1] LINT_AL   ||
-  . docs       => "doc --no-deps --document-private-items"                                                            # | || [B.1] DOCS_AL   ||
-  . check-bare => "check --no-default-features --features bare_metal"                                                 # | || [B.1] BARE_AL   ||
-  . t0-test    => "test -- --test-threads=1"                                                                          # | || [B.1] T0TEST_AL ||
-  . playtest   => "run --bin track0_playtest"                                                                         # | || [B.1] PLAY_AL   ||
+# || +---[ B.1: [Square] Standard Clean-Room Cargo Aliases ([ [alias] ]) | Z=0 ALIAS COG ]------------------------------+ || [B.1] Z=0 BOX   ||
+# || | DOC: WHAT - Mirrors all 14 portable Cargo aliases (`lint`/`docs`, `test-*`, `*-bare`, tripwire binaries).        | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps passive chalkboard roster 1:1 with live `.cargo/config.toml` so command drift fails fast.      | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Uses `. <alias> => "<cmd>"` entries counted directly by `body.rs` (`portable_aliases=14`).           | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Cross-Track Clean-Room Lint & Docs Aliases ([ [alias] ]) ]------------------------------------------ | || [B.1.1] XTRACK  ||
+# || | - - [ Group B.1.1.a: Clippy & Rustdoc Workspace Aliases ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+[ [alias] ]                                                                                                           # | || [B.1.1] ALIAS_S ||
+  . lint       => "clippy --all-targets -- -D warnings"                                                               # | || [B.1.1] LINT_AL ||
+  . docs       => "doc --no-deps --document-private-items"                                                            # | || [B.1.1] DOCS_AL ||
+# || | ---[ B.1.2: Stratified 4-Tier Verification Harness Aliases ([ [alias] ]) ]-------------------------------------- | || [B.1.2] TIERS4  ||
+# || | - - [ Group B.1.2.a: Functional, Unit, Integrated & System Test Lanes ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
+  . test-func  => "test --test functional_tests"                                                                      # | || [B.1.2] TFUNC_A ||
+  . test-unit  => "test --test unit_tests"                                                                            # | || [B.1.2] TUNIT_A ||
+  . test-integ => "test --test integrated_tests"                                                                      # | || [B.1.2] TINTG_A ||
+  . test-sys   => "test --test system_tests"                                                                          # | || [B.1.2] TSYS_AL ||
+# || | ---[ B.1.3: Track 0 Bare-Metal, Serial Test & Tripwire Binary Aliases ([ [alias] ]) ]--------------------------- | || [B.1.3] T0_LANE ||
+# || | - - [ Group B.1.3.a: Bare-Metal, Serial & Live Tripwire Commands ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.3.a   ||
+  . check-bare => "check --no-default-features --features bare_metal"                                                 # | || [B.1.3] BARE_AL ||
+  . lint-bare  => "clippy --lib --tests --no-default-features --features bare_metal -- -D warnings"                   # | || [B.1.3] LBARE_A ||
+  . test-bare  => "test --no-default-features --features bare_metal"                                                  # | || [B.1.3] TBARE_A ||
+  . build-bare => "build --profile release-bare --no-default-features --features bare_metal"                          # | || [B.1.3] BBARE_A ||
+  . t0-test    => "test -- --test-threads=1"                                                                          # | || [B.1.3] T0_TEST ||
+  . playtest   => "run --bin track0_playtest"                                                                         # | || [B.1.3] PLAY_AL ||
+  . watchman   => "run --bin track0_watchman"                                                                         # | || [B.1.3] WTCH_AL ||
+  . verify-vm  => "run --bin track0_verify_vm"                                                                        # | || [B.1.3] VVM_AL  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# ||                                                                                                                      || [B.2] OPEN      ||
-# ||   + - [ B.2: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Keeps short memorable commands (`cargo lint`, `cargo docs`) identical across Tracks.    : || [B.2] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Draws `.cargo/config.toml` aliases inside `L(10)=121` <inert> [ slate ]  : || [B.2] ENGINE    ||
-# ||   :   walls with strict `=>` binding syntax before Block 4 locks audit command discipline.                         : || [B.2] ENGINE    ||
-# ||   : @body_contract archetype=data_contract | no_leak=true                                                          : || [B.2] CONTRACT  ||
+# ||   + - [ B.2: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Keeps short memorable commands (`cargo lint`, `cargo test-unit`, `cargo playtest`)      : || [B.2] HUMAN     ||
+# ||   :   identical and documented across every Track.                                                                 : || [B.2] HUMAN+    ||
+# ||   : For Intermediate Developers: Separates cross-track gates, 4-tier external harnesses, and freestanding Track 0  : || [B.2] INTERMED  ||
+# ||   :   binaries cleanly inside passive `=>` slate notation matching `config.toml` 1:1.                              : || [B.2] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Draws `.cargo/config.toml` aliases inside `L(10)=121` <inert> [ slate ]  : || [B.2] ENGINE    ||
+# ||   :   walls with `portable_aliases=14` verified directly before Block 4 locks structured slate audit tables.       : || [B.2] ENGINE+   ||
+# ||   : @body_contract class=slate_body.cargo_config | archetype=data_contract | portable_aliases=14 | no_leak=true    : || [B.2] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=3 | groups=3                                 : || [B.2] CONTRACT+ ||
+# ||   : Fourteen workspace aliases mirrored 1:1 inside <inert> [ slate ] bounds; yielding to Block 4 audit benches.    : || [B.2] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
 # +=======================================================================================================================+===================+
-# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Clean-Room Gates           | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
-# || Level 2 Rooms: [A.0] QA Index | [A.1] [audit.gates] | [A.2] WHY & Contract                                           || [Z:0] BLUEPRINT ||
+
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [A.0] OPEN      ||
-# || +---[ A.0: QA INDEX & VERIFICATION BENCH (AUDIT --> CLOSING) | Z=0 ATRIUM ]----------------------------------------+ || [A.0] MAP       ||
-# || | [A.1] Shared Cargo Audit Command Roster | [A.2] Dual-Audience WHY & Non-Destructive Contract                     | || [A.0] STEP_1    ||
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Workspace Slate 4x4 Proofs | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Workspace Slate 4x4 Bench (slate_audit.cargo_config | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]------+ || [A.0] QA_INDEX  ||
+# || | - [class]   slate_audit.cargo_config : Active passive-slate QA tables (`[ [audit.*] ]`) mirroring config.toml.   | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[ [audit.gates] ]` clean-room command roster & 14-alias count bounds.    | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[ [audit.never_fail] ]` bare-header, shebang, colon & net fault exits.   | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[ [audit.assertions] ]` live 1:1 parity across `.cargo/` bundle triad.   | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[ [audit.{emergence,signals,dar}] ]` + 4-Signal Quad & DAR coordinates.  | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[ [audit.proof_sheet] ]` Valid/Sound summary (`t4_verdict=+1:PROCEED`).  | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 Tri-Audience WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).   | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-# ||                                                                                                                      || [A.1] OPEN      ||
-# || +---[ A.1: CLEAN-ROOM AUDIT GATE ROSTER ([ [audit.gates] ]) | Z=0 GATE BENCH ]-------------------------------------+ || [A.1] BENCH     ||
-[ [audit.gates] ]                                                                                                     # | || [A.1] GATES_TBL ||
-  . cargo_lint => "cargo lint"                                                                                        # | || [A.1] LINT_GATE ||
-  . cargo_test => "cargo test"                                                                                        # | || [A.1] TEST_GATE ||
-  . cargo_docs => "cargo docs"                                                                                        # | || [A.1] DOCS_GATE ||
-  . validator  => "omnicheck / omnitool"                                                                              # | || [A.1] OMNICHK   ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Clean-Room Audit Gate Roster) | Z=0 ALWAYS_PASS ]---------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Declares verified workspace Cargo gate lanes and structural bounds (`aliases=14`, `offline=true`).   | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken offline zero-host-lock routing.     | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Records machine-readable `[ [audit.gates] ]` entries paired 1:1 with `.cargo/config.toml` Block 4.   | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Clean-Room Audit Gate Roster ([ [audit.gates] ]) ]-------------------------------------------------- | || [A.1.1] GATES   ||
+# || | - - [ Group A.1.1.a: Clean-Room Gate Lanes & Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+[ [audit.gates] ]                                                                                                     # | || [A.1.1] GATES_T ||
+  . cargo_lint      => "cargo lint"                                                                                   # | || [A.1.1] LINT_G  ||
+  . cargo_docs      => "cargo docs"                                                                                   # | || [A.1.1] DOCS_G  ||
+  . cargo_tiers     => "cargo test-func / test-unit / test-integ / test-sys"                                          # | || [A.1.1] TIERS_G ||
+  . cargo_bare      => "cargo check-bare / lint-bare / test-bare / build-bare"                                        # | || [A.1.1] BARE_G  ||
+  . cargo_tripwires => "cargo t0-test / playtest / watchman / verify-vm"                                              # | || [A.1.1] TRIP_G  ||
+  . validator       => "omnicheck toml/slate/doc/fmt/seal .cargo"                                                     # | || [A.1.1] OMNI_G  ||
+  expected_aliases  := 14                                                                                             # | || [A.1.1] AL_CNT  ||
+  max_line_cols     := 100                                                                                            # | || [A.1.1] CODE100 ||
+  offline_required  := true                                                                                           # | || [A.1.1] OFFLINE ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
-# ||                                                                                                                      || [A.2] OPEN      ||
-# ||   + - [ A.2: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.2] SANCTUARY ||
-# ||   : For Everyday Builders: Lists the four everyday verification commands to run before promoting any Track change. : || [A.2] WHY       ||
-# ||   : For Verifiers & Systems Architects: Mirrors `.cargo/config.toml` gate discipline with zero destructive side    : || [A.2] ENGINE    ||
-# ||   :   effects and non-destructive T4 tripwire awareness ahead of Block 5 closing output.                           : || [A.2] ENGINE    ||
-# ||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true              : || [A.2] CONTRACT  ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.2] FLOOR     ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on bare TOML, shebangs or host leaks.    | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `slate.rs` & `audit.rs` reject executable hooks, bare brackets, colon paths & network fetch.  | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[ [audit.never_fail] ]` declares expected negative exits non-destructively inside passive slate.    | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([ [audit.never_fail] ]) ]------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Slate Faults ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+[ [audit.never_fail] ]                                                                                                # | || [A.2.1] NF_TB   ||
+  reject_bare_toml_hdr := "returns -1:ROLLBACK if bare [build] or [alias] leaks into config.slate"                    # | || [A.2.1] BARE_HD ||
+  reject_colon_dir     := "triggers NULL:HALT if colon target-dir or local user path leaks here"                      # | || [A.2.1] NO_COL  ||
+  reject_shebang_or_net := "triggers NULL:HALT on #! shebang or removal of offline=true / retry=0"                    # | || [A.2.1] NO_SHEB ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Asserts live 1:1 parity across `config.toml`, `config.slate` & `README.adoc` inside `.cargo/`.       | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches keep the workspace config triad honest & flag drift immediately when signal < +1:CLEAR. | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `omnicheck slate -v .cargo`, `omnicheck seal --verify .cargo` & live `cargo` aliases read-only. | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([ [audit.assertions] ]) ]-------------------------------------------------- | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Read-Only Slate & Seal Catches ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+[ [audit.assertions] ]                                                                                                # | || [A.3.1] AS_TB   ||
+  verify_cmd           := "./target/release/omnicheck slate -v .cargo"                                                # | || [A.3.1] VFY_CMD ||
+  seal_cmd             := "./target/release/omnicheck seal --verify .cargo"                                           # | || [A.3.1] SL_CMD  ||
+  relational_invariant := "config.slate (aliases=14, offline=true) == config.toml == README.adoc"                     # | || [A.3.1] REL_INV ||
+  below_clear_action   := "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                          # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `.cargo/` directory-bundle auditing, 4-Signal Quad & DAR repair coordinates.       | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Workspace config slate drift breaks twin verification; forward DAG & Halting Gate stop blind loops.  | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Binds rung rank, 4 signals & exact DAR coordinates for rapid fault localization.                     | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([ [audit.emergence] ]) ]------------------------------------ | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Workspace Rung & Forward DAG ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+[ [audit.emergence] ]                                                                                                 # | || [A.4.1] EM_TB   ||
+  rung_layer    := "Workspace .cargo/ Slate -> omnicheck slate/fmt/seal & Track 0/7 1 layer up"                       # | || [A.4.1] RUNG    ||
+  dag_direction := "forward_only_one_layer_up_no_backward_rung_recursion"                                             # | || [A.4.1] DAG     ||
+  halting_gate  := "NULL:TRIPWIRE if shebangs, colon paths, alias drift, or broken V2 seals trigger"                  # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([ [audit.signals] ]) ]-------------------------------------------------- | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Quad-State Clear, Catch, Throw & Tripwire ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+[ [audit.signals] ]                                                                                                   # | || [A.4.2] SIG_TB  ||
+  clear_pos1    := "+1:CLEAR -> config.slate == config.toml 1:1 with 14 aliases & 5/5 +1:STANDARD"                    # | || [A.4.2] SIG_P1  ||
+  catch_0       := "0:CATCH -> clean companion slate parked as VALID/UNSOUND (0:AWAIT)"                               # | || [A.4.2] SIG_0   ||
+  throw_neg1    := "-1:THROW -> alias count drift, bare table, or missing config.toml ref via DAR"                    # | || [A.4.2] SIG_N1  ||
+  tripwire_null := "NULL:TRIPWIRE -> shebang, host leak, or corrupt V2 seal locks -> Operator"                        # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([ [audit.dar] ]) ]------------------------------------------------ | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Fault-Localization Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
+[ [audit.dar] ]                                                                                                       # | || [A.4.3] DAR_TB  ||
+  check_verify     := "sec=A.1 | target=[ [audit.gates] ] | res=R20 | restore=sync 14 aliases"                        # | || [A.4.3] DAR_VFY ||
+  check_validate   := "sec=A.2 | target=auditors/slate.rs | res=R10 | restore=guard double brackets"                  # | || [A.4.3] DAR_VAL ||
+  check_assertions := "sec=A.3 | target=.cargo/config.toml | res=R15 | restore=align 1:1 triad"                       # | || [A.4.3] DAR_ASR ||
+  check_emergence  := "sec=A.4 | target=config.slate | res=R5 | restore=remint V2 | halt=NULL"                        # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 `[ [term] ]` / T4 seal readiness.      | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Separates Valid staged `0:AWAIT` slates from Sound `+1:PROCEED` workspace releases.                  | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[ [audit.proof_sheet] ]` seals readiness pre-Closing handoff.                      | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Proof Sheet Summary ([ [audit.proof_sheet] ]) ]----------------------------------------------------- | || [A.5.1] PF_HDR  ||
+# || | - - [ Group A.5.1.a: Valid, Sound & Final T4 Verdict ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.5.1.a   ||
+[ [audit.proof_sheet] ]                                                                                               # | || [A.5] PS_TB     ||
+  sec1_always_pass := "+1:CLEAR"                                                                                      # | || [A.5] SEC1      ||
+  sec2_never_fail  := "+1:CLEAR"                                                                                      # | || [A.5] SEC2      ||
+  sec3_assertions  := "+1:CLEAR"                                                                                      # | || [A.5] SEC3      ||
+  sec4_emergence   := "+1:CLEAR"                                                                                      # | || [A.5] SEC4      ||
+  validity         := "VALID"                                                                                         # | || [A.5] VALID     ||
+  soundness        := "SOUND"                                                                                         # | || [A.5] SOUND     ||
+  escalations      := "NONE"                                                                                          # | || [A.5] ESCAL     ||
+  t4_verdict       := "+1:PROCEED"                                                                                    # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Lists every workspace verification command to run before promoting any Track change.    : || [A.6] HUMAN     ||
+# ||   : For Intermediate Developers: Shows why passive `[ slate ]` can hold live `[ [audit.*] ]` tables with active    : || [A.6] INTERMED  ||
+# ||   :   `bounds_checked=true` while `.cargo/config.toml` keeps Block 4 comment-framed for Cargo's strict parser.     : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Mirrors `.cargo/config.toml` gate discipline with zero destructive side  : || [A.6] ENGINE    ||
+# ||   :   effects, 4x4 DAR coordinates & verified `bounds_checked=true` ahead of Block 5 closing output.               : || [A.6] ENGINE+   ||
+# ||   : @audit_contract class=slate_audit.cargo_config | archetype=data_contract | verify=true | validate=true         : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
-# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
-# || Level 2 Rooms: [C.0] Index | [C.1] Term, Positions & Seal | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo              || [Z:0] BLUEPRINT ||
+
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [C.0] OPEN      ||
-# || +---[ C.0: CLOSING INDEX (AUDIT --> CLOSING) | Z=0 T4 OUTPUT PORT ]------------------------------------------------+ || [C.0] MAP       ||
-# || | C.1 [term], T4 Positions & [closing.seal] | C.2 Dual WHY | C.3 @closing_contract | C.4 WEB Echo                  | || [C.0] STEP_1    ||
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=slate_closing.cargo_config | role=cargo_config | AUDIT --> CLOSING) | Z=0 PORT ]---+ || [C.0] INDEX     ||
+# || | - [class]   slate_closing.cargo_config : Passive slate closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).       | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]                     : Mirrored `[ [term] ]` (`color`, `unicode=false`, `progress` 80-col).    | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]                  : `[ [closing.positions] ]` (4 exits) & `[ [closing.rails] ]` double-rail.| || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]                   : `[ [closing.seal] ]` Proof Card binding `B.1..B.2` + `A.5` Proof Sheet. | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]                   : Commit Law gate (`pass_on` | `rest` only) & `slate_closing.cargo_config`| || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]                  : Tri-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.| || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
-# ||                                                                                                                      || [C.1] OPEN      ||
-# || +---[ C.1: TERMINAL PRESENTATION, QUAD-STATE T4 SWITCH & SEAL | Z=0 PORT ]-----------------------------------------+ || [C.1] PORT      ||
-[ [term] ]                                                                                                            # | || [C.1] TERM_TBL  ||
-  color := "auto"                                                                                                     # | || [C.1] COLOR     ||
-[ [closing.positions] ]                                                                                               # | || [C.1] POSITIONS ||
-  proceed_pos1  := "+1:PROCEED -> config.toml == config.slate 1:1 + colon-free target active"                         # | || [C.1] POS_1     ||
-  await_0       := "0:AWAIT -> shared Cargo routing armed awaiting workspace crate additions"                         # | || [C.1] POS_2     ||
-  rollback_neg1 := "-1:ROLLBACK -> target-dir colon drift or alias mismatch triggers rollback"                        # | || [C.1] POS_3     ||
-  halt_null     := "NULL:HALT -> shebang or non-passive hook inside .slate locks inspect"                             # | || [C.1] POS_4     ||
-[ [closing.seal] ]                                                                                                    # | || [C.1] SEAL_TBL  ||
-  t4_state := "+1:PROCEED"                                                                                            # | || [C.1] STATE     ||
-  status   := "WORKSPACE_CARGO_CONFIG_SLATE_SEALED"                                                                   # | || [C.1] SEALED    ||
+# || +---[ C.1: [PLAY] Terminal Presentation Output ([ [term] ]) | Z=0 PLAY ]-------------------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Mirrors adaptive colors (`auto`), pure-ASCII (`unicode=false`) & 80-col bounded progress bar.        | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps terminal logs 100% 7-bit printable ASCII across local shells and remote CI sandboxes.          | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Pairs 1:1 with `.cargo/config.toml` `[term]` (`color`, `unicode`, `progress`).                       | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Native Cargo Terminal Presentation ([ [term] ]) ]--------------------------------------------------- | || [C.1.1] TERM_HD ||
+# || | - - [ Group C.1.1.a: Color, ASCII & 80-Col Progress Bar ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+[ [term] ]                                                                                                            # | || [C.1.1] TERM_TB ||
+  color          := "auto"                                                                                            # | || [C.1.1] COLOR   ||
+  unicode        := false                                                                                             # | || [C.1.1] UNICODE ||
+  progress_when  := "auto"                                                                                            # | || [C.1.1] PROG_W  ||
+  progress_width := 80                                                                                                # | || [C.1.1] PROG_80 ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
-# ||                                                                                                                      || [C.2] OPEN      ||
-# ||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & BATON HANDOFF | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-# ||   : For Everyday Builders: Confirms shared terminal colors, aliases, and target folder routing across Tracks 0..7. : || [C.2] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `.cargo/config.toml`; exports unified lint/doc aliases and : || [C.2] ENGINE    ||
-# ||   :   quad-state T4 switch positions cleanly across workspace Cargo crates at `t4_state = +1:PROCEED`.             : || [C.2] ENGINE    ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
-# ||                                                                                                                      || [C.3] OPEN      ||
-# ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED                               : || [C.3] VERDICT   ||
-# ||   : @closing_contract+ third_key=true | no_leak=true                                                               : || [C.3] VERDICT+  ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||                                                                                                                      || [C.4] OPEN      ||
-# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
-# ||   : @scripture_third_key Psalms 133:3 (open:WEB) [C66.138[0+-0-]]                                                  : || [C.4] 3RD_KEY   ||
-# ||   :   "like the dew of Hermon, that comes down on the hills of Zion: for there Yahweh gives the blessing, even     : || [C.4] 3RD_TXT   ||
-# ||   :    life forevermore."                                                                                          : || [C.4] 3RD_TXT+  ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([ [closing.*] ]) | Z=0 PROJECT ]-----------------+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects workspace config slate outcomes onto 4 safe-stop exits & top-down/bottom-up Double-Rail.    | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks safely.      | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([ [closing.positions] ]) ]---------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt States ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+[ [closing.positions] ]                                                                                               # | || [C.2.1] POS_TB  ||
+  proceed_pos1  := "+1:PROCEED -> config.toml == config.slate 1:1 + 14 aliases & colon-free target"                   # | || [C.2.1] POS_1   ||
+  await_0       := "0:AWAIT -> shared Cargo routing armed awaiting downstream crate invocation"                       # | || [C.2.1] POS_2   ||
+  rollback_neg1 := "-1:ROLLBACK -> colon drift or alias mismatch triggers Closing <-- Audit walk"                     # | || [C.2.1] POS_3   ||
+  halt_null     := "NULL:HALT -> shebang, non-passive hook, or corrupt V2 seal locks inspect"                         # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([ [closing.rails] ]) ]-------------------------------- | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Bounded Closing <-- Audit Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
+[ [closing.rails] ]                                                                                                   # | || [C.2.2] RAIL_TB ||
+  rail_mode            := "double_rail"                                                                               # | || [C.2.2] R_MODE  ||
+  forward_path         := "Audit --> Closing (top-down intent from Block 4 slate proof bench)"                        # | || [C.2.2] R_FWD   ||
+  reverse_walk         := "Closing <-- Audit on != +1:PROCEED (bounded to Block 2/1 ruler)"                           # | || [C.2.2] R_REV   ||
+  single_halt_recovery := "Single HALT isolates config drift; steps to 0:AWAIT once cleared"                          # | || [C.2.2] R_1HALT ||
+  double_halt_lock     := "Double HALT (NULL --> + NULL <--) locks config slate for Operator"                         # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Slate Seal ([ [closing.seal] ]) | Z=0 RECORD ]----------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into one authoritative Workspace Config Closing Proof Card.       | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proofs.          | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `[ [audit.proof_sheet] ]` `t4_verdict` + Block 1 version pre-`[COMMIT]`.                     | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([ [closing.seal] ]) ]---------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof Sheet & Coordinate Reconciliation ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+[ [closing.seal] ]                                                                                                    # | || [C.3.1] SEAL_TB ||
+  proof_sheet_ref := "Block 4 A.5 [ [audit.proof_sheet] ] (VALID+SOUND)"                                              # | || [C.3.1] PROOF   ||
+  body_ref        := "B.1 ([ [alias] ] x 14) + O.1 [ [build] ] + O.2 [ [net] ] + C.1 [ [term] ]"                      # | || [C.3.1] BODY    ||
+  role            := "cargo_config"                                                                                   # | || [C.3.1] ROLE    ||
+  companion       := "config.toml"                                                                                    # | || [C.3.1] COMP    ||
+  primary_doc     := "README.adoc"                                                                                    # | || [C.3.1] DOC     ||
+  coordinate      := "v0.2.0-dev"                                                                                     # | || [C.3.1] COORD   ||
+  t4_state        := "+1:PROCEED"                                                                                     # | || [C.3.1] T4STATE ||
+  reconciliation  := "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                            # | || [C.3.1] RECON   ||
+  status          := "WORKSPACE_CARGO_CONFIG_SLATE_SEALED"                                                            # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=slate_closing.cargo_config | archetype=data_contract | role=cargo_config               : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4               : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# +===========================================================================================================================================+
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms shared terminal colors, 14 aliases, offline safety, and colon-free target.     : || [C.5] HUMAN     ||
+# ||   : For Intermediate Developers: Pairs active `[ [closing.*] ]` Proof Cards cleanly against `.cargo/config.toml`   : || [C.5] INTERMED  ||
+# ||   :   while keeping `.cargo/config.toml` warn-free under Cargo's strict workspace parser.                          : || [C.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Pairs 1:1 with `.cargo/config.toml`; exports unified 14-alias roster and : || [C.5] ENGINE    ||
+# ||   :   quad-state T4 switch positions cleanly across workspace Cargo crates at `t4_state = +1:PROCEED`.             : || [C.5] ENGINE+   ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Colon-free target, offline firewall, 14 aliases & ASCII `[ [term] ]` active.: || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly while downstream tracks or schemas align at equilibrium.       : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints colon drift, bare table, or alias count skew.        : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken seal, W^X breach, or corrupt slate locks workspace inspection safely.: || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Psalms 133:3 (open:WEB) [C66.138[0+-0-]]                                                  : || [C.5] 3RD_KEY   ||
+# ||   :   "like the dew of Hermon, that comes down on the hills of Zion: for there Yahweh gives the blessing, even     : || [C.5] 3RD_TXT   ||
+# ||   :    life forevermore."                                                                                          : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

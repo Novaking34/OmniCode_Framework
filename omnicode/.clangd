@@ -2,18 +2,23 @@
 # BLOCK 1: METADATA BLOCK
 # ( Clean-Room OmniCode Workspace clangd Compilation-Database Routing )
 # ==============================================================================
+# ---[ M.1.1: Project, File, Identity & Lifecycle ]-----------------------------
+# - - [ Group M.1.1.a: Canonical Identifiers & Coordinate ] - - - - - - - - - -
 # @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
 # @file          omnicode/.clangd
 # @id            omnicode.workspace.clangd_config
+# @group         workspace.ide.clangd
 # @layer         Clean-Room Multi-Track IDE Diagnostics & Include Routing
 # @archetype     ide_config | operational | yaml
-# @version       0.1.3-dev
-# @coordinate    13% of Cycle 0 toward 1.0.0
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
 # @created       2026-12-06
-# @updated       2026-12-06
+# @updated       2026-12-23
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
+# ---[ M.4.1: System Role & Isolation Invariants ]------------------------------
+# - - [ Group M.4.1.a: Multi-Repo CompilationDatabase Separation ] - - - - - - -
 # @system        OmniCode Clean-Room Tracks 0..7 C/C++/ASM Headers & Probes
 # @role          Route clangd Inside omnicode/ to target/cmake_track0 Without
 #                Shadowing Root build/compile_commands.json (Tenebris-and-Lux)
@@ -26,26 +31,40 @@
 
 # ==============================================================================
 # BLOCK 2: OPENING BLOCK
-# ( Why Scoped CompilationDatabase Routing Eliminates Cross-Repo Redlines )
+# ( Tri-Audience Orientation: Scoped CompilationDatabase Routing )
 # ==============================================================================
-# Everyday Builders: Tells the editor's C/C++ inspector where Track 0's include
-#   folders live so headers like "bedrock/prelude/dialect.h" resolve cleanly.
-# Systems Architects: Overrides root build/compile_commands.json fallback solely
-#   for files under omnicode/ by binding relative target/cmake_track0/.
+# ---[ O.1.1: Tri-Audience Explanation ]----------------------------------------
+# - - [ Group O.1.1.a: Everyday, Intermediate & Senior/CPI-SI Lens ] - - - - - -
+# For Everyday Builders: Tells the editor's C/C++ inspector where Track 0's
+#   include folders live so headers like "bedrock/bedrock.h" resolve cleanly.
+# For Intermediate Developers: Scopes `CompilationDatabase: target/cmake_track0`
+#   strictly under `omnicode/` so `Tenebris-and-Lux/` keeps its root build DB.
+# For Senior Engineers & CPI-SI Agents: Enables background indexing and header
+#   include-cleanliness routing aligned with Track 0's 103 freestanding headers
+#   and 117-probe 6-dialect CMake/Ninja compilation database.
 
 # ==============================================================================
 # BLOCK 3: BODY BLOCK
-# ( Active Portable clangd CompilationDatabase Binding )
+# ( Active Portable clangd CompilationDatabase & Index Configuration )
 # ==============================================================================
+# ---[ B.1.1: Compilation Database & Background Index Binding ]-----------------
+# - - [ Group B.1.1.a: Track 0 Ninja DB & Background Indexing ] - - - - - - - -
 CompileFlags:
   CompilationDatabase: target/cmake_track0
+Index:
+  Background: Build
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
 
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ( Non-Destructive clangd Resolution Verification Commands )
 # ==============================================================================
-# Verify Track 0 headers resolve target/cmake_track0 with zero redlines:
-#   clangd --check="omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/prelude/attrs.h"
+# ---[ A.1.1: Live Non-Destructive clangd Resolution Checks ]-------------------
+# - - [ Group A.1.1.a: Track 0 Bedrock & Sibling Isolation Probes ] - - - - - -
+# Verify Track 0 freestanding headers resolve target/cmake_track0 cleanly:
+#   clangd --check="omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/bedrock.h"
 # Verify Tenebris-and-Lux still resolves root build/compile_commands.json:
 #   clangd --check="Tenebris-and-Lux/engine/src/core/manifest.c"
 
@@ -53,7 +72,9 @@ CompileFlags:
 # BLOCK 5: CLOSING BLOCK
 # ( Scope Guarantee & Status Seal )
 # ==============================================================================
-# - Applies cleanly to all C/C++/ASM headers and probes under omnicode/.
+# ---[ C.1.1: Closing Invariants & Seal ]---------------------------------------
+# - - [ Group C.1.1.a: Portability & Zero Cross-Repo Drift ] - - - - - - - - - -
+# - Applies cleanly to all 103 C/C++/ASM headers and 117 probes under omnicode/.
 # - Portable relative path; zero host lock-in and zero Tenebris-and-Lux drift.
 # Status: OMNICODE_CLANGD_ROUTING_ACTIVE (+1:PROCEED)
 # ==============================================================================

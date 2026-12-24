@@ -1,38 +1,56 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 4B VaultFS & Zone Airlock ABI [Option A]            || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
-|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 4B stone drawer.        | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 4B twin of `fs.toml` (512B, 64B OFD1, 13 ext, VFS5 128B).    | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/fs/fs.tablet                                | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 4B VaultFS Monolith Ontology ]----------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.fs.tablet                                                                 | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric Floor 4B VaultFS Sector, OFD & T4 Zone Airlock Stone         | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Limb 0x0400 (0x00..0x0F)        | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | Limb 0x0400 (VFS5 128B)     | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-20                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-20                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: VAULTFS ABI ROLE, CHASSIS, SEAMS & INVARIANTS                                                            | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Floor 4B VaultFS Substrate (Types, Sector, OFD, T4 Zone Airlock, Hub)             | || [M.4] SYSTEM    ||
-|| | @role           Stone Reference Table for 512B/4KiB Sectors, Merkle CoW, root.ofd, 8B .health & 4-State T4 Zones   | || [M.4] ROLE      ||
-|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.6 Twin)                             | || [M.4] MATURITY  ||
+|| | @role           Stone Twin for 512B Floppy Sector, 64B OFD1, 13 Extensions, 8B .health, T4 Zones & VFS5 128B POD   | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Wave D Complete Twin, Floor 5 Dual Read)          | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 4B VaultFS Scale ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_float | zero_exec | 143+1 LF = 144 B Sovereign Stone          | || [M.5] CHASSIS   ||
-|| | @scale          4 leaves + hub (0x0F), Limb 0x0400, 243 FDs, 27 mounts, 13 ext, 512B/4KiB, 64B SB/OFD1, 8B .health | || [M.5] SCALE     ||
-|| | @seams          pairs: ./fs.toml | in: chassis,scan,integrity,vault,registers,isa | out: fs/, track_3, track_7     | || [M.6] SEAMS     ||
+|| | @scale          4 leaves + hub (0x0F), Limb 0x0400, 243 FDs, 27 mounts, 13 ext, 512B/4KiB, 64B OFD1, VFS5 128B     | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | 512B sector | 4096B slab | 243 FDs | 27 mounts | 13 ext | 64B OFD1 | 128B VFS5         | || [OPT/EXT] ENV   ||
+|| | @tags           domain:fs tablet:abi floor:4b limb:0x0400 wx_safe:true                                             | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
+|| | @seams          pairs: ./fs.toml | in: chassis,scan,integrity,vault,registers,isa | out: fs/, readers/, track_3..7 | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Exact Track 3 8B LE `.health`, 64B OFD1/VFS5 PODs, acyclic `.omni-order` & zero OS syscalls.    | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -43,38 +61,61 @@
 ||   : @scripture_web 1 Chronicles 26:19                                                                                : || [Z:-1] WEB (+1) ||
 ||   :   "These were the divisions of the doorkeepers; of the sons of the Korahites, and of the sons of Merari."        : || [Z:-1] LIGHT    ||
 ||   : @principle     Engrave Floor 4B VaultFS sectors, Merkle CoW, root.ofd rooms, 8B .health & T4 airlocks in stone   : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:41b928b8e3b3b65eb8c7077a:9323748049e4abf5f0f643d7c9dd22be777fd190524546e7         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:3f88a589f2822d2b6b0725fb:e47c58b1756bbbb4a7ecda97615b008b68cb2e2b44369d43         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> blueprint showing VaultFS bricks, room orders, health & safe zones.    : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `fs.toml`.                  : || [Z:-1] ENGINE   ||
+||   :   For Intermediate Developers: Maps 512B sector, 64B `OFD1`, 13 extensions, T4 storage zones & `VFS5` 128B POD.  : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin paired 1:1 with `fs.toml`.  : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 512B sector, 64B OFD1, 8B .health, VFS5 128B & V2 witness locked; yielding X-Space to Block 2.         : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Floor 4B VaultFS Ladder | [Z:+1]    || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 FS Bounds | O.4 DAG Ladder | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & FLOOR 4B VAULTFS MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------------+ || [O.0] INDEX     ||
+|| +---[ O.0: OPENING INDEX & FLOOR 4B VAULTFS MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `fs.toml`.                 | || [O.0] ITEM_1    ||
-|| | - [O.3..O.4] ROOM 2.2..2.3 Floor 4B POD geometry (`8/16/32/64/128 B`) & 4-leaf DAG (`0x00..0x0F`, 5/16).           | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| | - [O.3..O.4] ROOM 2.2 `<CLAMP>` POD geometry (`512B`/`64B OFD1`/`VFS5 128B`) & ROOM 2.3 4-leaf DAG (`0x00..0x0F`). | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) lock before Block 3 tables.      | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 4B VaultFS schema identity, Rev 5 coordinate & W^X firewall paired 1:1 with `fs.toml`.     | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-syscall stops before storage tables load.     | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/fs.h` (`VFS5`) & `auditors/tablet.rs`.                 | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.fs | name : floor4b_vaultfs_sector_ofd_zone_airlock_abi                              | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | toml_pair : fs.toml | status : active_wave_b6                  | || [O.1] MODE      ||
-|| | python_allowed : false | allow_global_egress : false | zero_heap : true | zero_float : true | zero_syscalls : true | || [O.2] W^X GUARD ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | toml_pair : fs.toml | passivity : pure_data_wx_safe            | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Zero-Syscall Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+|| | status : active_wave_d_complete | python_allowed : false | allow_global_egress : false | zero_syscalls : true      | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: FLOOR 4B VAULTFS BOUNDS & POD GEOMETRY | Z=0 RULER ]------------------------------------------------------+ || [O.3] BOUNDS    ||
+|| +---[ O.3: <CLAMP> FLOOR 4B VAULTFS BOUNDS & POD GEOMETRY | Z=0 RULER ]----------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 4B VAULTFS POD GEOMETRY, VFS5/OFD1 MAGICS & SUB-HUB CORRIDOR                                       | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Limb `0x0400`, 243 FDs, 27 mounts, 13 ext, 512B/4KiB slabs, 64B `OFD1` & 128B `VFS5` POD.         | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero magic sizes leak past Block 2 across Floor 4B C headers, Track 3 VFS & Rust playtest.             | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits Limb/FD/sector quotas (`O.3.1.a`) from OFD1, `.health`, T4 airlock & `VFS5` hub (`O.3.1.b`).    | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Limb 0x0400, Sector, OFD1, .health & VFS5 Bounds (ROOM 2.2) ]----------------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: Limb 0x0400, Leaf DAG, FD/Mount Quotas & 512B Sector ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 || | rev : 5 | limb : 0x0400 | req : 0x03CF | leaves : 4 | hdrs : 5 | mask : 0x0F/16 | coh_dag : 5 (00..0F linear)      | || [O.3] BASE      ||
 || | types/sec : fds=243 | mounts=27 | ext=13 | sector=512B | slab=8x512=4096B | sb=64B (VFS5/CRC32C) | merkle=32B      | || [O.3] TYP_SEC   ||
+|| | - - [ Group O.3.1.b: 64B OFD1, 8B .health, 32B Airlock & 128B VFS5 Hub ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
 || | ofd/zone  : ofd=64B (OFD1 rev=1 verses=31102) | order=16B | xattrs=8 | health=8B LE | airlock=32B | T4=-2..+1      | || [O.3] OFD_ZON   ||
 || | hub/wire  : cfg=8B | fc=20B | spec_tbl=128B (VFS5=0x56465335) | error_band=0x0381..0x039E (30 codes) | heap=0      | || [O.3] HUB_PASS  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.4: FOUR-LEAF FLOOR 4B VAULTFS DAG LADDER (0x00 -> 0x0F) | Z=0 PARTITION ]------------------------------------+ || [O.4] LADDER    ||
+|| +---[ O.4: <STELE> FOUR-LEAF FLOOR 4B VAULTFS DAG LADDER (0x00 -> 0x0F) | Z=0 PARTITION ]----------------------------+ || [O.4] LADDER    ||
 || | ROOM 2.3: FLOOR 4B VAULTFS LINEAR LEAF PROGRESSION                                                                 | || [O.4] HEADER    ||
+|| | DOC: WHAT - Locks monotonic Floor 4B include DAG (`types -> sector -> ofd -> zone -> fs.h` hub).                   | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Enforces strict downward acyclic layering with single frontier-tip audit pruning (`5/16` states).      | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `fs.toml` `[fs_ladder]` bit-for-bit across leaves L0..L3 and sub-hub `0x0F`.                   | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Four-Leaf Floor 4B VaultFS Linear Include DAG (ROOM 2.3) ]-------------------------------------------- | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: Monotonic Leaf Progression from types.h to fs.h Hub ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 || | LEAF | BIT  | CUMUL | HEADER                          | REALM & PRIMARY ROLE                                       | || [HDR] LADDER    ||
 || +------+------+-------+---------------------------------+------------------------------------------------------------+ || [DIV] LADDER    ||
 || |   L0 | 0x01 |  0x01 | bedrock/fs/types.h              | VFS5 magic, 243 FDs, 27 mounts, 13 ext W^X & dual-proj path| || [LEAF 0] TYP    ||
@@ -83,40 +124,93 @@
 || |   L3 | 0x08 |  0x0F | bedrock/fs/zone.h               | 8B Track 3 .health LE, 4-state T4 airlock, Cap48 & promote | || [LEAF 3] ZON    ||
 || |  HUB | 0x0F |  0x0F | bedrock/fs/fs.h                 | Re-entrant Split-Guard Floor 4B Sub-Hub (Limb 0x0400)      | || [HUB] FS        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: Everyday: 512B bricks, loop-free rooms & safe zone walls; Systems: 0-heap freestanding VaultFS wire PODs.   : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (Data == Code == Docs) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [STD] O.5 MODEL ||
+||   : O.5 For Everyday Builders: 512B bricks, loop-free room maps, health stamps & safe zone walls before disk I/O.    : || [O.5] HUMAN     ||
+||   : O.5 For Intermediate Developers: Pins 13 Composite Shape extensions, 64B `OFD1`, T4 storage zones & `VFS5` 128B. : || [O.5] INTERMED  ||
+||   : O.5 For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin anchoring Floor 4B Limb `0x0400`. : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY INTAKE POSTURE & GATE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Extensions, Sectors/CoW, root.ofd, T4 Zones & 16 Vectors      || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Diagram | [B.1] Types & Ext | [B.2] Sector/CoW | [B.3] OFD/Zone/Health | [B.4] Golden Vectors      || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 13 Ext, 512B/OFD1, T4 Zones, VFS5 POD & Vectors | [Z:+1]      || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief | [B.1] 13 Ext | [B.2] Sector/OFD1/VFS5 | [B.3] T4 Zones | [B.4] Vectors | [B.5] WHY        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: VAULTFS PIPELINE SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]--------------------------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 4B VAULTFS STACK (TYPES -> SECTOR -> OFD -> ZONE -> FS HUB)                                        | || [B.0] MAP       ||
-|| |  [01 types (13 ext + proj)] => [03 sector (512B CoW)] => [07 ofd (OFD1/DAG)] => [0F zone (8B/T4/C48)] => [fs.h]    | || [VIS] LADDER    ||
-|| |  For Everyday Builders: Safe bricks, maps & airlocks. For Systems Architects: 0 heap, 0 OS syscalls, 0 raw deref.  | || [B.0] WHY       ||
+|| +---[ B.0: INTERNAL ORG CHART & <RELIEF> FLOOR 4B VAULTFS PIPELINE | Z=0 CHAMBER ]-----------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> FLOOR 4B VAULTFS STACK (`TYPES -> SECTOR -> OFD1 -> T4 ZONE AIRLOCK -> VFS5 HUB`)        | || [B.0] MAP       ||
+|| |  +--------------------+   +----------------------+   +--------------------+   +-----------------------------+      | || [VIS] BAR_TOP   ||
+|| |  | L0: TYPES (0x01)   |==>| L1: SECTOR (0x02)    |==>| L2: OFD1 (0x04)    |==>| L3: T4 ZONE AIRLOCK (0x08)  |      | || [VIS] PIPELINE  ||
+|| |  | 13 Ext + Dual Proj |   | 512B/4KiB + 32B CoW  |   | 64B + 16B DAG + 8x |   | -2 QRN|-1 SCR|0 WRD|+1 ROM  |      | || [VIS] DETAIL    ||
+|| |  +--------------------+   +----------------------+   +--------------------+   +-----------------------------+      | || [VIS] BAR_BOT   ||
+|| |  TRACK 3 .HEALTH 8B LE (`00 00 00 00 4D DA 39 69`) + 128B `VFS5` (0x56465335) -> Limb 0x0400 (req 0x03CF)          | || [VIS] BRIDGE    ||
+|| |  - [B.1] [Square]   ROOM 3.1 Thirteen Sovereign Composite-Shape Extensions `<STELE>` (IDs `1..13`, W^X classes).   | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.2 512B Sector, 64B `OFD1` & 128B `VFS5` POD Byte-Offset `<CLAMP>` Matrix.               | || [B.0] COG_2     ||
+|| |  - [B.3] <Triangle> ROOM 3.3 4-State T4 Storage Zone Airlock, `@-8` Cap48 & 8B `.health` `<STELE>` Grid.           | || [B.0] COG_3     ||
+|| |  - [B.4] [Square]   ROOM 3.4 Canonical Interoperability Golden Witnesses `<STELE>` (16 Vectors).                   | || [B.0] COG_4     ||
+|| |  - [B.5] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`class=tablet_body.abi`, `subsystems=4`).       | || [B.0] COG_5     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: 13 SOVEREIGN EXTENSIONS, W^X CLASSES & DUAL-PROJECTION PATHS | Z=0 CHAMBER ]------------------------------+ || [B.1] TYPES     ||
-|| | ROOM 3.1: VAULTFS FILE EXTENSIONS, CAPACITIES (243 FDs / 27 MOUNTS) & DUAL-PROJECTION PATHS                        | || [B.1] HEADER    ||
-|| | - 13 Extensions : .omni .tape .tablet .toml .frame .slate .ofd .health .omni-order .adoc .c/.h .rs/.go .elf/.bin   | || [EXT_13]        ||
-|| | - W^X Gate      : READ(0x01) | WRITE(0x02) | EXEC(0x04); any WRITE+EXEC (0x06/0x07) trips NULL:HALT (0x0382)       | || [WX_GATE]       ||
-|| | - Dual-Proj     : `vaultfs://`/`rom://` (RO) & `<TRACK N> : {...}` <-> `/vaultfs/by-id/trackN` via `scan/path.h`   | || [DUAL_PROJ]     ||
+|| +---[ B.1: [Square] <STELE> THIRTEEN SOVEREIGN COMPOSITE-SHAPE VAULTFS EXTENSIONS (1..13) | Z=0 CHAMBER ]------------+ || [B.1] TYPES     ||
+|| | ROOM 3.1: ALL 13 SOVEREIGN EXTENSIONS, W^X PERMISSION CLASSES & DUAL-PROJECTION PATHS (`243` FDs, `27` MOUNTS)     | || [B.1] HEADER    ||
+|| | DOC: WHAT - Locks 13 sovereign file extensions (`1..13`), W^X permission classes & dual human/by-id projection.    | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps human `<TRACK N>` paths & `/vaultfs/by-id/` deterministic while rejecting W+X permissions.       | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `fs.toml` `[[sovereign_extensions]]` from `.omni` (ID 1) through `.elf/.bin` (ID 13).          | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Thirteen Sovereign VaultFS Extensions & W^X Classes (ROOM 3.1) ]-------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Source, Stone, Data, Index, Wire, Doc & Sealed Exec Extensions ] - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+|| | ID | SUFFIX      | W^X CLASS         | PERMS | ROLE IN COMPOSITE-SHAPE VAULTFS ECOSYSTEM                           | || [HDR] EXT13     ||
+|| +----+-------------+-------------------+-------+---------------------------------------------------------------------+ || [DIV] EXT13     ||
+|| |  1 | .omni       | READ_ONLY_SOURCE  | R     | OmniCode source program (pure read-only source slab)                | || [EX 01] OMNI    ||
+|| |  2 | .tape       | READ_ONLY_SOURCE  | R     | OmniCode declarative tape stream (read-only source slab)            | || [EX 02] TAPE    ||
+|| |  3 | .tablet     | PASSIVE_STONE_RO  | R     | Sovereign carved stone twin (`143+1 LF = 144 B`, zero blank lines)  | || [EX 03] TABLET  ||
+|| |  4 | .toml       | PASSIVE_DATA_RW   | R|W   | Structured ABI/config twin (data-only, never executable)            | || [EX 04] TOML    ||
+|| |  5 | .frame      | PASSIVE_STONE_RO  | R     | Track stone boundary frame (immutable read-only architectural wall) | || [EX 05] FRAME   ||
+|| |  6 | .slate      | PASSIVE_DATA_RW   | R|W   | Build/manifest twin (passive data-only slate, never executable)     | || [EX 06] SLATE   ||
+|| |  7 | .ofd        | ROOM_INDEX_RO     | R     | 64B `OFD1` room descriptor & causal index (`root.ofd`)              | || [EX 07] OFD     ||
+|| |  8 | .health     | HEALTH_WIRE_8B    | R     | 8-byte Track 3 little-endian health wire (`[status_u32, epoch_u32]`)| || [EX 08] HEALTH  ||
+|| |  9 | .omni-order | CAUSAL_ORDER_RO   | R     | 16B acyclic causal manifest (`dep_mask32 & ~seen == 0`)             | || [EX 09] ORDER   ||
+|| | 10 | .adoc       | PASSIVE_DOC_RW    | R|W   | Open-Border AsciiDoc volume & chapter documentation (never exec)    | || [EX 10] ADOC    ||
+|| | 11 | .c/.h       | SOURCE_TEXT_RW    | R|W   | Freestanding C99..C23 & C++20..23 source/header text (never exec)   | || [EX 11] C_H     ||
+|| | 12 | .rs/.go     | SOURCE_TEXT_RW    | R|W   | Rust 2024 & 0-dep Go 1.26 tooling source text (never exec)          | || [EX 12] RS_GO   ||
+|| | 13 | .elf/.bin   | SEALED_EXEC_RX    | R|X   | Sealed executable binary image (W^X enforces R|X only, never W+X)   | || [EX 13] ELF_BIN ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: 512B SECTOR, 4096B SLAB, 64B SUPERBLOCK & 32B MERKLE COW | Z=0 CHAMBER ]----------------------------------+ || [B.2] SECTOR    ||
-|| | ROOM 3.2: CRASH-SAFE STORAGE BRICKS, CRC-32C SUPERBLOCK & MONOTONIC FNV-1A64 MERKLE COW                            | || [B.2] HEADER    ||
-|| | - Geometry      : 512B/4096B `chassis/cells.h` lock | checked LBA/ceil math & align ceiling guards (0x0389)        | || [SEC_512]       ||
-|| | - 64B Superblock: VFS5 (0x56465335) header sealed with CRC-32C (Castagnoli) over bytes 0..59 (tamper -> 0x0388)    | || [SB_64B]        ||
-|| | - 32B Merkle CoW: FNV-1a64 parent chain; next.gen == prev.gen + 1 & rollback restores prev LBA/gen cleanly         | || [MRK_32B]       ||
+|| +---[ B.2: <Triangle> <CLAMP> 512B SECTOR, 64B OFD1 & 128B VFS5 POD LAYOUT MATRIX | Z=0 CHAMBER ]--------------------+ || [B.2] SECTOR    ||
+|| | ROOM 3.2: STACK-ONLY ZERO-PAD FLOOR 4B VAULTFS POD FOOTPRINT & BYTE-OFFSET CLAMP TABLE                             | || [B.2] HEADER    ||
+|| | DOC: WHAT - Pins zero-pad byte offsets for `VFS5` 128B, superblock 64B, `OFD1` 64B, Merkle 32B & `.health` 8B.     | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps crash-safe CoW, CRC-32C superblocks & Track 3 `.health` wire exact across 32/64-bit targets.     | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `fs.toml` `[[pod_layouts]]`, `[sector_superblock]` & `[health_wire8]` verbatim.                | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Stack-Only Floor 4B VFS5, Superblock, OFD1 & Airlock PODs (ROOM 3.2) ]-------------------------------- | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Zero-Pad Byte-Offset Clamps & Cryptographic Integrity Maps ] - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+|| | C STRUCT                      | MAG  | SIZE | ALN | BYTE-OFFSET & CRYPTOGRAPHIC INTEGRITY CONTRACT                 | || [HDR] PODS      ||
+|| +-------------------------------+------+------+-----+----------------------------------------------------------------+ || [DIV] PODS      ||
+|| | omnicode_fs_spec_table_t      | VFS5 | 128B |  8B | 0..63 8xu64 vecs|64..95 u32 mag/512/4096|96..111 u16|112..127  | || [POD] VFS5      ||
+|| | omnicode_fs_superblock_t      | VFS5 |  64B |  8B | 0..3 VFS5|4..15 512B/8-sec/gen|16..59 root/mrk|60..63 CRC-32C  | || [POD] SB64      ||
+|| | omnicode_fs_ofd_desc_t        | OFD1 |  64B |  8B | 0..3 OFD1|4..7 rev=1|8..15 31102 vrs|16..59 VX02|60..63 CRC    | || [POD] OFD1      ||
+|| | omnicode_fs_merkle_ptr_t      | MRKL |  32B |  8B | 0..7 parent_hash|8..15 self_hash|16..23 lba|24..31 gen (FNV64) | || [POD] MRK32     ||
+|| | omnicode_fs_mount_airlock_t   | ZONE |  32B |  8B | 0..7 @-8 cap48|8..15 health8|16..23 T4 zone/perm|24..31 flags  | || [POD] AIR32     ||
+|| | Track 3 .health LE Wire       | HLTH |   8B |  4B | 0..3 status_u32 (0=ok)|4..7 epoch_u32 (`00000000 4DDA3969`)    | || [POD] HLT8      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: 64B OFD1, 16B ACYCLIC .OMNI-ORDER, 8B .HEALTH & T4 ZONE AIRLOCK | Z=0 CHAMBER ]---------------------------+ || [B.3] OFD_ZONE  ||
-|| | ROOM 3.3: ROOM INDEXES, FLIP-THE-STONE XATTRS, TRACK 3 .HEALTH WIRE & 4-STATE T4 AIRLOCK                           | || [B.3] HEADER    ||
-|| | - 64B OFD1 & DAG: magic 0x4F464431 rev=1 verses=31102 + VX02 capsule bind; 16B .omni-order cycle -> 0x038E         | || [OFD_DAG]       ||
-|| | - 8 Xattrs      : `user.vaultfs.{id,layer,archetype,ontology,wx_safe,seal_v2,t4_zone,ofd_hash}` + nospec index     | || [XATTR_8]       ||
-|| | - 8B .health LE : `[u32 status_word, u32 checked_epoch_s]`; Track 3 scripture = `00 00 00 00 4D DA 39 69`          | || [HLTH_8B]       ||
-|| | - T4 Zone & C48 : -2..+1 airlock, `@-8` Cap48, `0->+1` promote & ISA `@-4` syndrome + 24B passive DAR ticket       | || [ZONE_T4]       ||
+|| +---[ B.3: <Triangle> <STELE> FOUR-STATE T4 STORAGE ZONE AIRLOCK & 8 XATTRS | Z=0 CHAMBER ]--------------------------+ || [B.3] ZONE_T4   ||
+|| | ROOM 3.3: T4 STORAGE ZONES (`-2..+1`), `@-8` CAP48 ATTENUATION, `0:word -> +1:tov` & 8 `user.vaultfs.*` XATTRS     | || [B.3] HEADER    ||
+|| | DOC: WHAT - Locks 4-state T4 storage zones (`-2` Quarantine through `+1` ROM), Cap48 attenuation & 4-proof gate.   | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Shields `+1:tov` bedrock ROM from mutation while letting Academy Trials write safely into CoW slabs.   | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `fs.toml` `[t4_zone_airlock]` & `[vaultfs_xattrs]` across all four T4 permission states.       | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Four-State T4 Storage Zone Airlock & Promotion Guards (ROOM 3.3) ]------------------------------------ | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Quarantine, Academy Trial CoW, Active Word & Bedrock ROM ] - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+|| | T4 | ZONE NAME                | PERM POLICY  | AIRLOCK & PROMOTION GUARD                                           | || [HDR] ZONES     ||
+|| +----+--------------------------+--------------+---------------------------------------------------------------------+ || [DIV] ZONES     ||
+|| | -2 | QUARANTINE               | R only / 0 X | Isolated airlock; any exec trips NULL:HALT (0x0394)                 | || [ZN -2] QRN     ||
+|| | -1 | SCRATCH_ACADEMY_TRIAL    | CoW R|W      | `ACADEMY_TRIAL` redirects writes to CoW slab; zero +1 ROM mutation  | || [ZN -1] SCR     ||
+|| |  0 | ACTIVE_WORD              | Checked R|W  | Live work bench; promotes `0:word -> +1:tov` on 4-proof gate        | || [ZN  0] WRD     ||
+|| | +1 | BEDROCK_ROM_TOV          | Sealed R / X | Immutable ROM; any write trips NULL:HALT (0x0394); 8 xattrs bound   | || [ZN +1] ROM     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.4: CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]-------------------------------------------------+ || [B.4] VECTORS   ||
+|| +---[ B.4: [Square] <STELE> CANONICAL INTEROPERABILITY GOLDEN VECTORS (16 WITNESSES) | Z=0 CHAMBER ]-----------------+ || [B.4] VECTORS   ||
 || | ROOM 3.4: PUBLISHED GROUND-TRUTH VAULTFS, SECTOR, OFD1, .HEALTH & ZONE AIRLOCK WITNESSES                           | || [B.4] HEADER    ||
+|| | DOC: WHAT - Publishes 16 cross-language golden witnesses covering extensions, sectors, OFD1, `.health` & airlock.  | || [B.4] DOC_WHAT  ||
+|| | DOC: WHY  - Gives C99..C23, C++20..23, Rust playtest & Track 3 VFS one indisputable reference table.               | || [B.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `fs.toml` `[golden_vectors]` checked live by `c_fs_test.c` & Floor 4B `sec2_never_fail()`.     | || [B.4] DOC_HOW   ||
+|| | ---[ B.4.1: Cross-Language VaultFS Interoperability Golden Witnesses (ROOM 3.4) ]--------------------------------- | || [B.4.1] SUB     ||
+|| | - - [ Group B.4.1.a: Types, Sector, Merkle CoW, OFD1, 8B .health, Zone & VFS5 Hub ] - - - - - - - - - - - - - - -  | || [GRP] B.4.1.a   ||
 || | DOMAIN      | INPUT / SPEC                                             | EXPECTED INTEGER / HEX / ASCII WITNESS    | || [HDR]           ||
 || +-------------+----------------------------------------------------------+-------------------------------------------+ || [DIV]           ||
 || | Types/W^X   | 13 extensions, 243 FDs, 27 mounts, W+X (0x06/0x07)       | id 1..13 ok; W+X -> 0x0382; >cap -> 0x0383| || [VEC_TYP]       ||
@@ -129,53 +223,143 @@
 || | Zone/Cap48  | +1 ROM write, -2 exec, `@-8` Cap48 & `0:word -> +1:tov`  | ROM/Q -> 0x0394; C48 -> 0x0395; 4-proof ok| || [VEC_ZON]       ||
 || | Hub VFS5    | 5/16 coherent DAG (0x00..0x0F) & 128B VFS5 spec table    | 0x56465335 ok; Limb 0x0400; 30 codes      | || [VEC_HUB]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=4|no_leak=true                                                 : || [BODY CONTRACT] ||
-||   : 13 extensions, 512B Merkle CoW, 64B OFD1, 8B Track 3 .health, T4 zone airlocks & 16 witnesses locked.            : || [Z:-1] HANDOFF  ||
+||   + - [ B.5: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Carves VaultFS 512B bricks, 13 file kinds, room orders & safe storage airlocks in stone.  : || [B.5] HUMAN     ||
+||   : For Intermediate Developers: Pairs 13 extensions, 64B `OFD1`, 4 T4 storage zones & 128B `VFS5` POD offsets.      : || [B.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`subsystems=4`, 16 witnesses, zero heap).    : || [B.5] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | subsystems=4 | zero_heap=true | no_leak=true    : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard                                                              : || [BODY CONTR+]   ||
+||   : @body_contract+ subsections=4 | groups=4                                                                         : || [B.C] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 4B VAULTFS ABI VERIFICATION & VALIDATION BENCH                                            | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms VaultFS bricks, room orders, health stamps & safe zone airlocks match fs.toml 1:1.          | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (4 leaves, 0x0F, Limb 0x0400, 8/16/32/64/128B PODs) + Validate (C99..C23/C++20..23 Flr 4B).    | || [A.0] SYS WHY   ||
-|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 13/512B/VFS5 | ROOM 4.2 W^X/Cycle/ROM | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.           | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=4 | hdrs=5 | coh=5/16 | limb=0x0400 | req=0x03CF | sec=512B | sb=64B | VFS5      | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_sys=true  | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : fds=243 | mounts=27 | ext=13 | xattrs=8 | ofd=64B | verses=31102 | vectors=16           | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 4B VAULTFS CALIPERS (S.1) | Z=0 CHAMBER ]-----------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & VFS5 CALIPERS                                                      | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 4 leaves, 5 headers, 13 extensions, 512B sector, 64B SB/OFD1, 8B `.health` & 128B `VFS5` POD.    | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Ensures zero POD size, magic, or Track 3 `.health` wire offset drifts between stone, TOML & C headers. | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `fs.toml` `[audit.invariants]` & `include/bedrock/fs/fs.h`.                 | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Floor 4B VaultFS Structural & VFS5 Calipers (ROOM 4.1) ]---------------------------------------------- | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Leaf DAG, 13 Extensions, 512B Sector & 128B VFS5 Pins ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : leaves=4 | hdrs=5 | ext=13 | sec=512B | sb=64B | ofd=64B | limb=0x0400 | VFS5=128B       | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | c_fs_test=active | T4 triad Catch/Throw/Trip=ready      | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck {tablet,toml} data/abi/fs/fs.{tablet,toml} | track0_playtest                                | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 16 vectors ok | await : 0:AWAIT -> Flr 4B live | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `NULL:HALT` on W+X (`0x0382`), +1 ROM write (`0x0394`), `.omni-order` cycle (`0x038E`) & CRC.   | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves VaultFS ABI fails closed on illegal writes, circular orders, bad health stamps & bad seals.     | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, W^X passivity, zero heap & zero OS syscalls.        | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Adversarial W^X, ROM Write & Cycle Fault Matrix (ROOM 4.2) ]------------------------------------------ | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: Passive Stone, Zero-Exec & Zero-Syscall Tripwires ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_sys=true   | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `fs.{toml,tablet}`, `include/bedrock/fs/`, `readers/fs.h` & Track 3 wire.   | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps 13 extensions, 512B sectors, 64B `OFD1` & 128B `VFS5` synchronized across C, Track 3 & stone.    | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt}` + `ctest -L floor4_fs` + `track0_playtest`.                         | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Relational Twin & Floor 4B C/Rust Parity (ROOM 4.3) ]------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Live Verification Commands & Golden Vector Counts ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : fds=243 | mounts=27 | ext=13 | xattrs=8 | ofd=64B | verses=31102 | vectors=16            | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/fs/fs.tablet | ctest -L floor4_fs | track0_playtest                      | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 VaultFS ABI -> Floor 4B `fs.h` -> Floor 6 `bedrock.h`, Track 3 VFS & Track 7 + `DAR_MAP`.| || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward DAG (`Limb 0x0400`, `req 0x03CF`) prevents Track 3 storage engines from looping back down.     | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every sector, OFD1, `.health` or T4 airlock skew straight to its recovery rung (`R20..R5`).     | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Floor 4B Emergence & Four-Signal Quad (ROOM 4.4) ]--------------------------------------- | || [A.4.1] SUB     ||
+|| | - - [ Group A.4.1.a: Forward Limb 0x0400 Propagation & T4 Signals ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | c_fs_test=active | T4 Clear/Catch/Throw/Tripwire=active  | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR Fault-Localization Recovery Matrix (DAR_MAP) ]---------------------------------------------------- | || [A.4.2] DAR_SUB ||
+|| | - - [ Group A.4.2.a: Section A.1..A.4 Targets, Rungs & Recovery Actions ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 13 ext, 512B/4KiB, 64B OFD1/SB, 8B .health & VFS5 128B  | || [DAR] A.1       ||
+|| | A.2 VALID   | include/bedrock/fs/*.h    | R10  | Enforce W^X 0x0382, +1 ROM 0x0394 & acyclic .omni-order 0x038E    | || [DAR] A.2       ||
+|| | A.3 ASSERT  | fs.toml & readers/fs.h    | R15  | Align ROOM 2.1..3.4 grids, 13 extensions & 16 golden witnesses    | || [DAR] A.3       ||
+|| | A.4 EMERGE  | bedrock / track_3 / trk_7 | R5   | Sync Limb 0x0400 (req 0x03CF) & VFS5 128B | halt=NULL on breach   | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Summarizes Section S.1..S.4 verdicts, Valid vs Sound posture & pre-Closing T4 state.                   | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Refuses Block 5 baton release unless every Floor 4B VaultFS caliper & parity gate reads `+1:CLEAR`.    | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Pairs ROOM 4.5 stone proof sheet 1:1 with `fs.toml` `[audit.proof_sheet]`.                             | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid vs Sound Stone Proof Sheet (ROOM 4.5) ]--------------------------------------------------------- | || [A.5.1] SUB     ||
+|| | - - [ Group A.5.1.a: Section S.1..S.4 Signals & Pre-Closing Verdict ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms VaultFS bricks, room orders, health stamps & safe zone airlocks match 1:1.       : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 4B `VFS5` 128B ABI.       : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
-|| | C.1: proceed  : +1:PROCEED -> 4 VaultFS leaves & PODs exact | await : 0:AWAIT -> Flr 4B live; Wave C/D next        | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> ext, align, Merkle, Cap48, or promote skew | halt : NULL:HALT -> ROM/cycle breach   | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : fs.toml | status : TRACK_0_DATA_FS_SEALED                      | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:fs, track_0:bedrock, track_3:vfs, track_3:scripture, track_7]      | || [C.1] BATON=5   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming VaultFS bricks, maps, health & zone airlocks are ready.      : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers & Consumers: Delivers checked Floor 4B VaultFS ABI across 5 consumers & T4 gates.        : || [C.2] SYS WHY   ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=5 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
-||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares `abi_dataset` role, `stateless_exempt` lifecycle & five Floor 4B/Track 3/7 baton consumers.   | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup: downstream C headers & Track 3 VFS read verified VaultFS wire geometry safely.    | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the baton emitted by ROOM 5.1.          | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Orchestrator Binding & Five Downstream Batons ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/fs/fs.h                 | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:fs, track_0:bedrock, track_3:vfs, track_3:scripture, track_7:omnicheck]            | || [C.1] BATON=5   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.            | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.  | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.          | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop Four-Exit Switch Positions (ROOM 5.2) ]----------------------------------------------------- | || [C.2.1] SUB     ||
+|| | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Transitions ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 13 ext, 512B, 64B OFD1 & VFS5 ok  | await : 0:AWAIT -> standby pending Track 3 VFS mount  | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew   | halt  : NULL:HALT -> ROM write, cycle, or CRC tamper  | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Top-Down & Bottom-Up Double-Rail Diagnostics ]-------------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Proof Rail, Reverse Walk & Double HALT Lock ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Binds Block 3 VaultFS tables + Block 4 ROOM 4.5 Proof Sheet into one Stone Proof Card.                 | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles `t4_state` with `fs.toml` `[closing.seal]` before `[COMMIT]` evaluates.                     | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Authoritative Stone Proof Card & State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Record & Five-Block Reconciliation ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.4 (13 Ext|512B|OFD1|T4|VFS5)      | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : fs.toml | status : TRACK_0_DATA_FS_SEALED            | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=5 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming VaultFS bricks, maps, health & zone airlocks are ready.      : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card straight to Block 4 A.5 (`proof_bound=true`).       : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Delivers checked Floor 4B `VFS5` stone across 5 Track 0/3/7 consumers.     : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 13 ext, 512B CoW, 64B OFD1 & VFS5 128B match `fs.toml`; baton released.       : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending live Track 3 block/FUSE storage mount.        : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags ext, align, Merkle, Cap48, or promotion drift.             : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Disarmed lock, ROM write, cycle, CRC tamper, or bad seal locks VaultFS ABI.   : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Galatians 1:18 (open:WEB) [C119.167[+--0+]]                                                 : || [Z:-1] 3RD KEY  ||
 ||   :   "Then after three years I went up to Jerusalem to visit Peter, and stayed with him fifteen days."              : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||

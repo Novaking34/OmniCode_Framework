@@ -1,0 +1,628 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+= OmniCode Workspace Cargo Configuration Guide (`.cargo/`)
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.2.0-dev, 2026-12-23
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Workspace Spine (.cargo/)
+:doc-file: .cargo/README.adoc
+:doc-id: omnicode.workspace.cargo.readme
+:doc-group: workspace.cargo.config
+:doc-layer: Workspace Build Spine - Portable Cargo Configuration & Alias Manual
+:doc-archetype: documentation | workspace-guide | cargo-config-triad
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-22
+:doc-updated: 2026-12-23
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: workspace-build-spine
+:doc-chapter: .cargo
+:doc-role: Tri-Audience Operator & Architecture Guide for .cargo/config.toml & .cargo/config.slate
+:doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
+:doc-maturity: Option A Open-Border Active (100-Col Tagged Ceiling/Floor; V2 Sealed)
+:doc-seams: pairs: config.toml, config.slate | serves: Track 0 & Track 7 Cargo crates
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: 1 Kings 6:8
+:scripture-kjv-text: The door for the middle chamber was in the right side of the house: \
+  and they went up with winding stairs into the middle chamber, and out of the middle into \
+  the third.
+:scripture-web: Proverbs 3:10
+:scripture-web-text: so your barns will be filled with plenty, and your vats will overflow \
+  with new wine.
+:scripture-principle: Route clean-room Cargo lanes and three-audience schemas cleanly without \
+  brittle host locks.
+:seal-head: OMNI-SEAL-V2:O:86481edd57ca71f839a0759d
+:seal-body: aa87607f20466463190735cc9769a17b1f9dfc9414fe4abb
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains how .cargo/ routes Rust builds offline into one safe target/ folder \
+  and exposes 14 short commands that behave identically across machines.
+:purpose-intermediate: Maps portable .cargo/config.toml tables ([build], [net], [alias], [term]) \
+  against personal ~/.cargo/config.toml speedups, Cargo.toml manifests, and config.slate twins.
+:purpose-expert: Pins colon-free LD_LIBRARY_PATH physics, v0.2.0 4-level Subsection->Group \
+  dotted cargo_<blk>.config / slate_<blk>.cargo_config schemas, and 18-auditor bundle benches.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph ([quote]) | O.2 Lead, Tri-Audience Abstract & toc::[] | O.3 Backend Conditionals
+// O.4 Scope & Ground Rules | O.5 Shared Vocabulary | O.6 Fixed Format Bounds | O.7 Tri-Audience Box
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TABLE OF CONTENTS ]--------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+Every Rust build inside `omnicode/` walks through one small doorway first: `.cargo/`. When that
+doorway stays portable, air-gapped, and colon-free, every Track from silicon probes to Track 7
+validators compiles cleanly on any machine without brittle setup scripts.
+
+[abstract]
+--
+icon:book[] *For Everyday Builders ({doc-version}, `{doc-status}`):* {purpose-layman} +
+icon:wrench[] *For Intermediate Developers:* {purpose-intermediate} +
+icon:compass[] *For Senior Engineers & CPI-SI Agents:* {purpose-expert}
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & EDITION NOTES ]----------------------- tag::preamble-book-conditionals[]
+
+ifdef::backend-pdf[]
+_Print Edition:_ Compiled from `{doc-id}` (`{doc-version}`, `{doc-interface-rev}`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Live clean-room source at `{doc-file}` (`{doc-coordinate}`).
+endif::[]
+
+'''
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & GROUND RULES ]--------------------------------- tag::axioms-scope-admonitions[]
+
+[#axioms-scope]
+== Ground Rules, Scope, and Portability Walls
+
+This guide governs the three-file triad inside `omnicode/.cargo/`:
+link:config.toml[config.toml] (live Cargo workspace configuration),
+link:config.slate[config.slate] (passive 1:1 double-bracket chalkboard twin), and this
+`README.adoc` manual. Together they set workspace-wide Rust build defaults ahead of individual
+crate manifests (`Cargo.toml`) across Tracks 0 through 7.
+
+[IMPORTANT]
+====
+*Two Non-Negotiable Workspace Laws:* First, compiled Rust artifacts MUST route into a colon-free
+`omnicode/target/` directory so Unix `LD_LIBRARY_PATH` never splits Track folder names containing
+colons (`<TRACK N> : {...}`). Second, repository `.cargo/config.toml` MUST remain strictly
+portable and air-gapped (`[net] offline = true`, `retry = 0`), leaving host CPU job counts and
+local linkers (`sccache`, `mold`) inside the operator's personal `~/.cargo/config.toml`.
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+[#axioms-vocabulary]
+=== Shared Vocabulary Across Three Reader Lanes
+
+[horizontal,labelwidth=26,itemwidth=74]
+((Colon-Free Target)):: Redirecting Cargo's output directory to `omnicode/target/` so dynamic
+loader paths never inherit `:` characters from `<TRACK N> : {...}` folders.(((Cargo, Target Dir)))
+((Portable Workspace Config)):: Settings committed in `omnicode/.cargo/config.toml` that work
+identically on every developer laptop, cloud microVM, and air-gapped build host.(((Cargo, Config)))
+((Host-Local Tuning)):: Machine-specific flags (`jobs`, `rustc-wrapper`, `mold`) kept strictly
+inside `~/.cargo/config.toml` outside Git so one workstation never breaks another.(((Cargo, Host)))
+((Dotted Subclass)):: The `v0.2.0` schema key (`cargo_<blk>.config` vs `cargo_<blk>.manifest` vs
+`slate_<blk>.cargo_config`) telling `omnicheck` exact per-role table rules.(((Schema, Subclass)))
+((Directory Bundle)):: Passing `.cargo` directly to `omnicheck` so the validator reports which
+files in the folder it can and cannot audit, then audits all eligible files.(((CLI, Bundle)))
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[]
+
+[#axioms-bounds]
+=== Fixed Clean-Room Bounds
+
+* [*] Target directory locked to `target-dir = "target"` (resolved cleanly to `omnicode/target/`).
+* [*] Air-gapped supply-chain wall locked to `[net] offline = true` and `retry = 0`.
+* [*] Strict documentation compiler wall locked to `rustdocflags = ["-D", "warnings"]`.
+* [*] Pure 7-bit printable ASCII terminal logs (`[term] unicode = false`, `progress.width = 80`).
+* [*] All 14 portable Cargo aliases stay zero-host-hardcode and align 1:1 with `config.slate`.
+* [*] Line ceiling strictly `+<= 100+` ASCII columns in `README.adoc` and exact `143+1 LF = 144 B`
+  Option A walls in `config.toml` and `config.slate`.
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// ---[ O.7: TRI-AUDIENCE MENTAL MODEL & POSTURE ]----------------------- tag::axioms-mental-model[]
+
+.How Three Readers Walk `.cargo/`
+****
+[discrete]
+=== Choosing Your Entry Rung
+
+If you are an *everyday builder*, start with the 14 shortcut commands in
+<<theorem-aliases,Portable Cargo Aliases>> (`cargo lint`, `cargo test-unit`, `cargo playtest`).
+You never need to remember long `--no-default-features` flag chains.
+
+If you are an *intermediate developer*, compare <<theorem-portability,Portable vs. Host-Local>>
+and <<theorem-taxonomy,Schema Taxonomy>> to see why `[build]` and `[net]` belong in
+`.cargo/config.toml` while `[package]` and `[dependencies]` belong in each crate's `Cargo.toml`.
+
+If you are a *senior engineer or CPI-SI partner*, inspect <<theorem-colon-physics,Colon Physics>>,
+the `TemplateFamily::TomlCargoConfig` rules, and the directory-bundle proof bench in
+<<proofs-bench,Reproducible Verification Bench>>.
+****
+
+// Everyday builders and systems architects share one settled ground before Block 3 begins.
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Colon-Free Target Physics | T.2 Portable vs Host-Local Split | T.3 14 Portable Aliases
+// T.4 1:1 Twin Architecture & v0.2.0 Schema Taxonomy | T.5 Tri-Audience Synthesis & :body-contract:
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: COLON-FREE TARGET PHYSICS ]------------------------ tag::theorem-colon-target-physics[]
+
+[#theorem-colon-physics]
+== Why `.cargo/` Exists: Colon Physics, Air-Gapped Lanes, and Aliases
+
+OmniCode's eight Tracks use expressive human-readable directory names such as
+`<TRACK 0> : {Silicon, Boot & Hardware Probes}` and
+`<TRACK 7> : {Toolchain, Validation, Ops & Publishing}`. Under `[STANDARD OS BEDROCK]` POSIX
+semantics, however, Unix environment lists (`PATH`, `LD_LIBRARY_PATH`, `DYLD_LIBRARY_PATH`) use
+the literal colon character (`:`) as their path delimiter (cf. <<cargo2024>>).
+
+When Cargo executes procedural macros, build scripts, or `cargo run` / `cargo test` binaries, it
+prepends the crate's target output directory to `$LD_LIBRARY_PATH`. If `target/` lived inside a
+Track folder -- or if a shell script passed an un-canonicalized path string like
+`CARGO_TARGET_DIR="$PWD/../target"` from inside a Track folder -- Cargo's path joiner immediately
+aborts with `path segment contains separator ':'`.
+
+Under `[OMNICODE ENHANCEMENT]`, placing `.cargo/config.toml` at `omnicode/.cargo/` with
+`target-dir = "target"` causes Cargo to walk upward from any Track crate, discover
+`omnicode/.cargo/config.toml`, and resolve `target` relative to `omnicode/` into a clean,
+colon-free `omnicode/target/` tree shared across all Tracks.
+// ------------------------------------------------------------- end::theorem-colon-target-physics[]
+// ---[ T.2: PORTABLE VS HOST-LOCAL SPLIT ]--------------------- tag::theorem-portability-firewall[]
+
+[#theorem-portability]
+=== Portable Clean-Room Settings vs. Host-Local Tuning
+
+Cargo merges configuration files hierarchically from the crate upward to `$HOME/.cargo/config.toml`
+(cf. <<cargo2024>>). OmniCode turns that hierarchy into a clean boundary between *shared truth* and
+*private hardware speedups*:
+
+.Workspace `.cargo/config.toml` vs. Personal `~/.cargo/config.toml`
+[cols="<2,<3,<3",options="header",stripes=even]
+|===
+| Layer & File | Settings Owned Here | Why This Boundary Holds
+
+| *Repo Portable* (`omnicode/.cargo/config.toml`)
+| `[build]` `target-dir`, `rustdocflags`; `[net]` `offline = true`, `retry = 0`; `[alias]` (14
+  commands); `[term]` `color = "auto"`, `unicode = false`, `progress` (`when="auto"`, `width=80`)
+| Every developer, cloud microVM, and air-gapped CI runner gets identical offline safety, colon-free
+  paths, strict docs, and 7-bit ASCII logs.
+
+| *Host-Local* (`~/.cargo/config.toml`)
+| `[build]` `jobs = 8`, `rustc-wrapper = "sccache"`; `[target.*.linker]` (`mold`/`lld`)
+| Prevents hardcoding one laptop's CPU core count or optional third-party linker binaries into Git
+  where a `TIER_MIN` container or fresh workstation lacks them.
+|===
+
+Notice the `[net]` hardening added in `v0.2.0`: pairing `offline = true` with `retry = 0` ensures
+that if any accidental dependency slips into a manifest, Cargo fails instantaneously rather than
+retrying network sockets across air-gapped environments. Likewise, `[term]` uses native TOML inline
+table syntax `progress = { when = "auto", width = 80 }` (cf. <<toml2021>>) alongside
+`unicode = false` so progress output stays strictly pure 7-bit ASCII and fits narrow terminals.
+// ------------------------------------------------------------- end::theorem-portability-firewall[]
+// ---[ T.3: FOURTEEN PORTABLE CARGO ALIASES ]------------------------- tag::theorem-cargo-aliases[]
+
+[#theorem-aliases]
+=== The 14 Portable Workspace Aliases Across Three Lanes
+
+Block 3 (`[alias]`) organizes 14 zero-host-hardcode commands into three clear verification lanes
+so builders never need ad-hoc shell wrappers:
+
+.Complete 14-Alias Roster (`omnicode/.cargo/config.toml` `[alias]`)
+[cols="<2,<2,<4,<2",options="header",stripes=even]
+|===
+| Lane | Alias | Expanded Cargo Command | Target Scope
+
+| `B.1.1` Cross-Track
+| `cargo lint`
+| `clippy --all-targets -- -D warnings`
+| All Tracks
+
+| `B.1.1` Cross-Track
+| `cargo docs`
+| `doc --no-deps --document-private-items`
+| All Tracks
+
+| `B.1.2` 4-Tier
+| `cargo test-func`
+| `test --test functional_tests`
+| Track 0 / Track 7
+
+| `B.1.2` 4-Tier
+| `cargo test-unit`
+| `test --test unit_tests`
+| Track 0 / Track 7
+
+| `B.1.2` 4-Tier
+| `cargo test-integ`
+| `test --test integrated_tests`
+| Track 0 / Track 7
+
+| `B.1.2` 4-Tier
+| `cargo test-sys`
+| `test --test system_tests`
+| Track 0 / Track 7
+
+| `B.1.3` Track 0
+| `cargo check-bare`
+| `check --no-default-features --features bare_metal`
+| Track 0 `no_std`
+
+| `B.1.3` Track 0
+| `cargo lint-bare`
+| `clippy --lib --tests --no-default-features --features bare_metal -- -D warnings`
+| Track 0 `no_std`
+
+| `B.1.3` Track 0
+| `cargo test-bare`
+| `test --no-default-features --features bare_metal`
+| Track 0 `no_std`
+
+| `B.1.3` Track 0
+| `cargo build-bare`
+| `build --profile release-bare --no-default-features --features bare_metal`
+| Track 0 `no_std`
+
+| `B.1.3` Track 0
+| `cargo t0-test`
+| `test -- --test-threads=1`
+| Track 0 Serial
+
+| `B.1.3` Track 0
+| `cargo playtest`
+| `run --bin track0_playtest`
+| Track 0 Host Probe
+
+| `B.1.3` Track 0
+| `cargo watchman`
+| `run --bin track0_watchman`
+| Track 0 Watchman
+
+| `B.1.3` Track 0
+| `cargo verify-vm`
+| `run --bin track0_verify_vm`
+| Track 0 VM Check
+|===
+// -------------------------------------------------------------------- end::theorem-cargo-aliases[]
+// ---[ T.4: TWIN ARCHITECTURE & V0.2.0 TAXONOMY ]------------------- tag::theorem-schema-taxonomy[]
+
+[#theorem-taxonomy]
+=== 1:1 Twin Architecture and the `v0.2.0` Dotted Subclass Taxonomy
+
+Cargo parses two completely different TOML schemas: a *crate manifest* (`Cargo.toml`) accepts
+`[package]`, `[dependencies]`, `[package.metadata.*]`, and `[profile.*]`, whereas a *workspace
+config* (`.cargo/config.toml`) accepts `[build]`, `[net]`, `[alias]`, and `[term]` -- and rejects
+unknown root tables such as `[opening.*]`, `[audit.*]`, or `[package.metadata.*]`.
+
+In `v0.2.0`, OmniCode's TOML and Slate schemas model that exact real-world separation through
+dotted `<root_class>.<subclass>` contracts rather than forcing every file into one rigid mold:
+
+.Three Complementary Cargo/Slate Schemas in `v0.2.0`
+[cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| File Role | Block 2..5 Classes | Active TOML / Slate Tables | Formatter Template Family
+
+| Crate Manifest (`Cargo.toml`)
+| `cargo_<blk>.manifest`
+| `[package]`, `[dependencies]`, `[lib]`, `[[bin]]`, `[[test]]`, `[package.metadata.audit*]`,
+  `[profile.*]`, `[package.metadata.closing*]`
+| `TemplateFamily::TomlCargo`
+
+| Workspace Config (`.cargo/config.toml`)
+| `cargo_<blk>.config`
+| `[build]`, `[net]`, `[alias]`, `[term]` (Block 4 and `C.2..C.3` stay comment-framed `[RESERVED]`)
+| `TemplateFamily::TomlCargoConfig`
+
+| Passive Twin (`.cargo/config.slate`)
+| `slate_<blk>.cargo_config`
+| `[ [build] ]`, `[ [net] ]`, `[ [alias] ]`, `[ [audit.*] ]`, `[ [term] ]`, `[ [closing.*] ]`
+| `TemplateFamily::Toml` (passive `+W^X+` slate)
+|===
+
+Because `.cargo/config.slate` is never fed to Cargo's TOML parser, it carries live structured
+`[ [audit.*] ]` and `[ [closing.*] ]` Proof Cards (`bounds_checked=true`, `t4_state=+1:PROCEED`)
+in parallel with `.cargo/config.toml`'s comment-framed `[RESERVED]` Block 4/5 rails. Both files
+implement the `v0.2.0` 4-level `Block -> Section -> Subsection -> Group` hierarchy (`subsections`
+and `groups` contract-verified) and pass `omnicheck` (`18` active auditors) at `5/5 +1:STANDARD`
+with `100%` template alignment.
+// ------------------------------------------------------------------ end::theorem-schema-taxonomy[]
+// ---[ T.5: THEOREM HANDOFF & CONTRACT ]----------------------------------- tag::theorem-contract[]
+
+// Written for everyday builders learning Cargo hygiene and for systems architects auditing rules.
+Every workspace rule across `T.1..T.4` now stands ready for empirical proof: colon-free path
+physics, zero-retry offline builds, 14 portable aliases, and exact dotted schema separation.
+
+// :body-contract: archetype=documentation.theorem|rooms=5|ceiling_cols=100|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY: Everyday builders and Systems architects verify .cargo/ against live parsers and omnicheck.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs Soundness & Counterexample | P.2 Hazards (WARNING/CAUTION) | P.3 Live Bash Bench
+// P.4 Falsification Criteria | P.5 Quad-State T4 Proof Matrix | P.6 Proofs Handoff & Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS & COUNTEREXAMPLE ]------- tag::proofs-bridge-validity-soundness[]
+
+[#proofs-bridge]
+== Verifying `.cargo/` Against Live Cargo and `omnicheck`
+
+A configuration file that looks neat in an editor can still break builds at runtime. Before
+granting `+1:CLEAR`, `.cargo/` must satisfy both *Structural Validity* (zero-warning Cargo config
+parsing, `5/5 +1:STANDARD` across `toml`, `slate`, `doc`, `fmt`, and `seal`) and *Semantic
+Soundness* (colon-free `$LD_LIBRARY_PATH` execution across real Track 0 and Track 7 crates).
+
+.Worked Counterexample: Valid Shell Variable, Fatal Colon-Path Breakage
+====
+Running Cargo inside `<TRACK 0> : {Silicon, Boot & Hardware Probes}` with an un-canonicalized
+override such as:
+
+[source,bash]
+----
+CARGO_TARGET_DIR="$PWD/../target" cargo watchman -- --help
+----
+
+passes compilation (`Finished dev profile`), yet aborts immediately before executing the binary:
+
+....
+error: failed to join paths from `$LD_LIBRARY_PATH` together
+  "/home/.../omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/../target/debug"
+Caused by:
+  path segment contains separator `:`
+....
+
+Dropping the override lets `omnicode/.cargo/config.toml` resolve `target-dir = "target"` cleanly
+to `/home/.../omnicode/target`, executing `cargo watchman -- --help` with zero errors. The exact
+same parser boundary rejects injecting `[package.metadata.audit]` or `[opening.pins]` into
+`.cargo/config.toml`: both Cargo and `omnicheck` (`cargo_opening.config` / `cargo_audit.config`)
+flag the misplaced table immediately.
+====
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: HAZARDS - WARNING & CAUTION ]------------------ tag::proofs-hazards-warnings-cautions[]
+
+[#proofs-hazards]
+=== Failure Traps and Host Safety Boundaries
+
+[WARNING%unbreakable]
+====
+*Three Silent Configuration Traps:* +
+1. *Mixing Manifest & Config Tables:* Placing `[package]`, `[dependencies]`, or `[profile.*]` in
+`.cargo/config.toml` triggers Cargo warnings and fails `cargo_<blk>.config` audits. +
+2. *Un-Canonicalized `CARGO_TARGET_DIR`:* Passing `"$PWD/../target"` from inside a `<TRACK N> :`
+folder re-injects `:` into `$LD_LIBRARY_PATH`; always let `.cargo/config.toml` resolve `target/`. +
+3. *Commit-Leak of Host Tuning:* Hardcoding `jobs = 8`, `sccache`, or absolute `/home/<user>` paths
+in repo `.cargo/config.toml` breaks cloud `TIER_MIN` containers and sibling workstations.
+====
+
+[CAUTION%unbreakable]
+====
+*Air-Gapped Supply-Chain Guard:* Never delete `[net] offline = true` or `retry = 0` from
+`omnicode/.cargo/config.toml` to pull ad-hoc third-party crates into Track 0 or Track 7. Both
+Tracks enforce `max_external_deps = 0` across `Cargo.toml`, `cargo.slate`, and `omnicheck`.
+====
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE VERIFICATION BENCH ]--------------------- tag::proofs-reproducible-bench[]
+
+[#proofs-bench]
+=== Reproducible Directory-Bundle Verification Bench
+
+Run the following native shell commands from `omnicode/` (zero Python). Because `omnicheck`
+`v0.2.0` treats directories as file bundles, passing `.cargo` directly reports which files each
+subcommand can and cannot audit before auditing all eligible files:
+
+.Live `.cargo/` Directory-Bundle & Cargo Alias Bench
+[source,bash,linenums]
+----
+./target/release/omnicheck toml -v .cargo                         # <1>
+./target/release/omnicheck slate -v .cargo                        # <2>
+./target/release/omnicheck doc -v .cargo                          # <3>
+./target/release/omnicheck fmt -v --check .cargo                  # <4>
+./target/release/omnicheck seal --verify .cargo                   # <5>
+(cd "<TRACK 0> : {Silicon, Boot & Hardware Probes}" && \
+  cargo check-bare && cargo watchman -- --help)                   # <6>
+(cd "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck" && \
+  cargo test-unit -- test_unit_cli_sec4)                          # <7>
+----
+<1> Audits `config.toml` (`cargo_<blk>.config`, `5/5 +1:STANDARD`); reports `config.slate` &
+    `README.adoc` as non-TOML bundle entries.
+<2> Audits `config.slate` (`slate_<blk>.cargo_config`, `5/5 +1:STANDARD`) and verifies 1:1 pairing
+    with `config.toml`.
+<3> Audits `README.adoc` (`100`-col tagged open-border, `5/5 +1:STANDARD`).
+<4> Verifies `config.toml` (`template=toml_cargo_config`) and `config.slate` (`template=toml`)
+    at `OnTemplate` `100%` while cleanly skipping `README.adoc`.
+<5> Cryptographically verifies all three `ALGO-02 V2` seals against the Track 7 hash ledger.
+<6> Confirms live Track 0 bare-metal check and watchman execution with zero Cargo config warnings.
+<7> Confirms live Track 7 Tier-2 unit alias resolution via `.cargo/config.toml`.
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#proofs-falsification]
+=== Falsification Criteria
+
+* [*] *Zero Cargo Warnings:* Live `cargo check-bare`, `cargo watchman`, and `cargo test-unit`
+  execute with zero unknown-key warnings and zero `$LD_LIBRARY_PATH` colon failures.
+* [*] *Triad 5/5 Parity:* `omnicheck toml -v .cargo`, `slate -v .cargo`, `doc -v .cargo`,
+  `fmt -v --check .cargo`, and `seal --verify .cargo` all return `+1:PROCEED` (`errors=0`).
+* [*] *Alias Count Lock:* `config.toml` (`[alias]`), `config.slate` (`[ [alias] ]`), and
+  <<theorem-aliases,The 14 Portable Workspace Aliases>> agree exactly on all 14 entries.
+* [ ] *Falsification Rule (Active Watch):* Any Cargo config warning, colon path error, host-specific
+  tool path leak, alias count skew, or failed `ALGO-02 V2` seal immediately falsifies `+1:CLEAR`
+  into `-1:ROLLBACK` or `NULL:HALT`.
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 PROOF MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+[#proofs-t4-matrix]
+=== Quad-State T4 Proof Signals
+
+.Quad-State T4 `.cargo/` Proof Matrix
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable `.cargo/` State | Required Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| All 3 triad files pass `5/5 +1:STANDARD`, V2 seals verify, and live Cargo aliases emit 0 warnings.
+| Earn Block 5 `+1:PROCEED` and route Track 0..7 builds cleanly through `omnicode/target/`.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| New Track alias planned or downstream crate manifest awaiting v0.2.0 alignment.
+| Hold cleanly at equilibrium and note staged consumers without weakening existing bounds.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Alias count mismatch, active Block 4 table in `config.toml`, line `> 100`, or Cargo parse warning.
+| Repair drift immediately and re-run the directory-bundle bench before advancing.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| Colon `target-dir`, removed `[net] offline = true`, shebang in `.slate`, or broken V2 seal.
+| Hard lock workspace builds and inspect config integrity with the operator first.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+
+Every workspace claim across `P.1..P.5` has faced live Cargo execution, `omnicheck` directory-bundle
+auditing, and explicit falsification criteria ahead of Block 5's closing statement.
+
+// :audit-contract: archetype=proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Premise Verdict Statements | C.2 Downstream Consumers, T4 Switch & 3rd Key Quote
+// C.3 Appendix A (Host-Local ~/.cargo/config.toml) & Bibliography | C.4 Reconciliation & Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+
+[#statement-verdict]
+== Closing Statement: Verified Workspace Cargo Foundation
+
+Block 2 wagered that one small, disciplined `.cargo/` directory can keep multi-Track Rust builds
+colon-free, offline, and readable across three skill levels without locking contributors to one
+machine. Passing Blocks `1..4` establishes four verified conclusions:
+
+1. *Colon-Free Routing Protects Expressive Track Names:* Keeping `target-dir = "target"` inside
+   `omnicode/.cargo/config.toml` cleanly prevents POSIX `$LD_LIBRARY_PATH` colon-delimiter failures
+   across `<TRACK N> : {...}` folders (cf. <<cargo2024>>).
+2. *Portable Rules Never Collide With Personal Speedups:* Keeping `[build]`, `[net]` (`offline =
+   true`, `retry = 0`), `[alias]` (14 commands), and pure-ASCII `[term]` inside Git while leaving
+   CPU/linker flags in `~/.cargo/config.toml` serves `TIER_MIN`, `TIER_IDEAL`, and `TIER_MAX` alike.
+3. *Schemas Match Real Parsers (`v0.2.0`):* Separating `cargo_<blk>.config`,
+   `cargo_<blk>.manifest`, and `slate_<blk>.cargo_config` lets both strict Cargo TOML and passive
+   double-bracket slates reach `5/5 +1:STANDARD` honestly (cf. <<toml2021>>).
+4. *Directory-Bundle Auditing Removes Friction:* Running `omnicheck <subcmd> .cargo` transparently
+   partitions auditable vs. skipped files and verifies the entire `.cargo/` triad without brittle
+   shell globs.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
+
+[#statement-handoff]
+=== Downstream Consumers, Active T4 Switch, and Closing Witness
+
+[horizontal,labelwidth=26,itemwidth=74]
+Track 0 Silicon Crate:: Consumes colon-free `target/` and all 8 Track 0 aliases (`+*-bare+`,
+`t0-test`, `playtest`, `watchman`, `verify-vm`) via
+xref:../README.adoc[omnicode/README.adoc].
+Track 7 Validator Crate:: Consumes `lint`, `docs`, and all 4 stratified external test aliases
+(`test-func`, `test-unit`, `test-integ`, `test-sys`) with zero external dependencies.
+Workspace Companions:: Pairs 1:1 with link:config.toml[config.toml] and
+link:config.slate[config.slate] under `group = workspace.cargo.config`.
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** `config.toml`, `config.slate`, and `README.adoc` pass `5/5 +1:STANDARD` with
+  valid `ALGO-02 V2` seals and zero-warning live Cargo alias runs.
+* **`0:AWAIT`:** Staged Track 1..6 Rust crates will inherit these shared lanes cleanly as they
+  graduate without modifying host-local config.
+* **`-1:ROLLBACK`:** Any alias skew, `> 100`-col line, or Cargo config warning triggers Block 4
+  repair before promoting changes.
+* **`NULL:HALT`:** Any colon target-dir regression, offline bypass, or tampered V2 seal locks
+  workspace builds immediately.
+
+[quote, "Proverbs 19:14 (WEB) -- Derived Block 5 Third Key [C69.176[+-00+]]"]
+____
+House and riches are an inheritance from fathers, but a prudent wife is from Yahweh.
+____
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: APPENDIX A & BIBLIOGRAPHY ]------------------------------- tag::statement-back-matter[]
+
+[appendix]
+[#appendix-host-local-cargo]
+== Example Host-Local `~/.cargo/config.toml` (Never Committed)
+
+Builders who want faster local incremental compiles on a dedicated workstation can place optional
+host-specific settings in their personal `~/.cargo/config.toml` without touching repository files:
+
+.Optional Personal Workstation Tuning (`~/.cargo/config.toml`)
+[source,toml]
+----
+[build]
+jobs = 8
+# Optional local cache when sccache is installed on the host:
+# rustc-wrapper = "sccache"
+
+[target.x86_64-unknown-linux-gnu]
+# Optional fast linker when mold or lld is installed on the host:
+# linker = "clang"
+# rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+----
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[cargo2024,1]]] The Rust Project Developers. _The Cargo Book: Configuration and Environment
+  Variables_. Rust Programming Language Documentation, 2024.
+* [[[toml2021,2]]] Tom Preston-Werner, Pradyun Gedam, et al. _TOML v1.0.0 Specification_.
+  https://toml.io/en/v1.0.0, 2021.
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// WHY: Everyday builders and Systems architects confirm Block 5 matches Block 1 and V2 seals 1:1.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Proverbs 19:14 (open:WEB) [C69.176[+-00+]]
+// :scripture-third-key-text: "House and riches are an inheritance from fathers,
+//   but a prudent wife is from Yahweh."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

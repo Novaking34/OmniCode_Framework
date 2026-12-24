@@ -6,40 +6,48 @@
 # || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
 # || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
 # || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
-# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 1 factory summary. | || [M.0] ITEM_4    ||
+# || | - [M.8]      Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Floor 1 factory summary.| || [M.0] ITEM_4    ||
 # || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 # || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [M.1] OPEN      ||
+# || | ---[ M.1.1: Project & File Lineage ]---------------------------------------------------------------------------- | || [M.1.1] LINEAGE ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          cmake/probe_factory.cmake                                                                         | || [M.1] FILE      ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | ---[ M.2.1: Identity, Strata & Build Ontology ]----------------------------------------------------------------- | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 # || | @id            omnicode.cmake.probe_factory                                                                      | || [M.2] ID        ||
 # || | @group         workspace.cmake.floor0_probe_factory                                                              | || [M.2] GROUP     ||
 # || | @layer         Workspace Floor 1 - Track-Agnostic C, CXX, and Pre-Staged ASM Probe Factory                       | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Active Cog Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 # || | @archetype     operational | cmake_module                                                                        | || [M.2] KIND      ||
 # || | @ontology      ACTIVE build_cog [ cmake_module ] | Floor 1 Track-Agnostic Factory | Option A 143+1 LF = 144 B    | || [M.2] ONTOLOGY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Shared CMake House (Floor 1 Track-Agnostic Probe Factory)                                | || [M.4] SYSTEM    ||
 # || | @role          Stage C/CXX/.S Probes & Register Freestanding Multi-Track CTest Executables Over `link_lib`       | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Floor 1 Shared Module Sealed)                                  | || [M.4] MATURITY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Build Drawers ]--------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       zero-deps | Floor 0 toolchain | out-of-source generated_probes | Triple-Rail T4 | wx_safe         | || [M.5] PROFILE   ||
 # || | @scale         O(P) parameterized freestanding probes + 4 exported Floor 1 factory cogs across Track 0..7        | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Generator & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.b   ||
 # || | @format        cmake_module | floor1_shared_probe_factory                                                        | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_trackN`) via parent `CMakeLists.txt`                        | || [EXT] GENERATOR ||
 # || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=C99..C23+C++11..23 | MAX=C+CXX+ASM+link_lib+timeout               | || [EXT] ENVELOPE  ||
 # || | @tags          domain:build class:cmake_module floor:1 rank:1 track_agnostic:true t4:triple_rail                 | || [EXT] CUSTOM    ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
 # || | @seams         in: cmake/toolchain.cmake | out: cmake/track_<N>/probe_matrix.cmake | orch: <TRACK N>/CMakeLists  | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
 # || |                2. Zero Track-private code in Floor 1: no `.S` macro payloads, no `omnicode_add_track0_probe`.    | || [M.6] INVAR 2   ||
@@ -53,18 +61,20 @@
 # ||   :   "You shall make a veil of blue, and purple, and scarlet, and fine twined linen, with cherubim. The work of   : || [Z:-1] LIGHT    ||
 # ||   :    the skillful workman shall it be made." [C9.79]                                                             : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Single-cog C, CXX, and ASM probe staging shapes heterogeneous standards with skillful precision : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:a47d68121c59d3e1b5f0b936:a5b052fa14afda98c4d317c36c64636c631b274ce945a1e9       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:8ee3a5332136fb72d6fc1c7e:a5cff8bb47b11628a48c09a20b8d819c05c1fdb92cbf0393       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -  + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Prepares C, C++, or pre-staged assembly test files out-of-source and wires each test  : || [M.8] HUMAN     ||
 # ||   :     target to the chosen Track library and compiler safety rules through clean helper calls.                   : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Composes `omnicode_write_if_changed`, `omnicode_prepare_probe_source`, : || [M.8] ENGINE    ||
-# ||   :     `omnicode_add_probe`, and `omnicode_add_asm_probe` on Floor 1 (`rank=1`, `deps=[Floor 0]`), enforcing      : || [M.8] ENGINE+   ||
-# ||   :     out-of-source `CMAKE_BINARY_DIR` containment and CTest `TIMEOUT` cleanly across every Track.               : || [M.8] ENGINE2   ||
+# ||   :   For Intermediate Developers: Exports `omnicode_write_if_changed`, `omnicode_prepare_probe_source`,           : || [M.8] INTERMED  ||
+# ||   :     `omnicode_add_probe` & `omnicode_add_asm_probe` at Floor 1 (`rank=1`) so Ninja reconfigs stay no-op clean. : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Enforces `CMAKE_BINARY_DIR` containment, `OMNI_PROBE_TIMEOUT_SEC`      : || [M.8] ENGINE    ||
+# ||   :     clamps (`[5, 300]`), and zero Track-private leakage (`deps=[Floor 0]`) across all Track 0..7 CTest suites. : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
 # ||   : @metadata_contract archetype=cmake_module | floor=1 | rank=1 | deps=1 | seal=V2 | wx_safe=true | no_leak=true  : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
 # ||   : Identity, Floor 1 Track-agnostic purity, W^X passivity & ALGO-02 V2 witness locked; yielding to Block 2.       : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -84,6 +94,8 @@
 # || | DOC: WHAT - Locks `include_guard(GLOBAL)` and imports strictly lower Floor 0 `toolchain.cmake`.                  | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Guarantees `omnicode_t4_reduce`, warning flags & `omnicode_bind_polyglot_std` exist at rank 0 < 1.   | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Calls `include_guard(GLOBAL)` then `include(toolchain)` ahead of Floor 1 function definitions.       | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Global Include Guard & Floor 0 Toolchain Mount ]---------------------------------------------------- | || [O.1.1] GUARD   ||
+# || | - - [ Group O.1.1.a: Idempotent Guard & Floor 0 Import ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 include_guard(GLOBAL)                                                                                                 # | || [O.1] INC_GUARD ||
 include(toolchain)                                                                                                    # | || [O.1] INC_TC    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -91,6 +103,8 @@ include(toolchain)                                                              
 # || | DOC: WHAT - Locks zero-Python, zero-Fetch, and out-of-source-only generated wrapper staging rules upfront.       | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Generated `.cpp`/`.S` files must never pollute track source directories or use dynamic downloads.    | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - Defines immutable `FALSE` policy switches verified by Audit Section 1 (`A.1`).                       | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Offline & Zero-Python Staging Policy ]-------------------------------------------------------------- | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: No-Python & No-Fetch Booleans ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 set(OMNI_FACTORY_PYTHON_ALLOWED FALSE)                                                                                # | || [O.2] NO_PYTHON ||
 set(OMNI_FACTORY_ALLOW_FETCH FALSE)                                                                                   # | || [O.2] NO_FETCH  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -98,6 +112,8 @@ set(OMNI_FACTORY_ALLOW_FETCH FALSE)                                             
 # || | DOC: WHAT - Sets `OMNI_GENERATED_PROBES_SUBDIR` and absolute `OMNI_FACTORY_BINARY_STAGE` inside Ninja tree.      | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps generated C++ COPYONLY wrappers and Track-supplied ASM sources isolated out-of-source.         | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Binds `generated_probes` relative to `CMAKE_CURRENT_BINARY_DIR` cleanly inside Opening.              | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Binary Stage Directory & CTest Timeout Clamps ]----------------------------------------------------- | || [O.3.1] STAGE   ||
+# || | - - [ Group O.3.1.a: Out-of-Source Stage Path & Timeout Bounds ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 set(OMNI_GENERATED_PROBES_SUBDIR "generated_probes")                                                                  # | || [O.3] GEN_DIR   ||
 set(OMNI_FACTORY_BINARY_STAGE "${CMAKE_CURRENT_BINARY_DIR}/${OMNI_GENERATED_PROBES_SUBDIR}")                          # | || [O.3] BIN_STAGE ||
 set(OMNI_PROBE_TIMEOUT_MIN 5)                                                                                         # | || [O.3] TMO_MIN   ||
@@ -110,17 +126,23 @@ endif()                                                                         
 # || | DOC: WHAT - Captures Floor 0 readiness baton and caller `BUILD_TESTING` switch at Floor 1 entry.                 | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Lets Block 4 Airlock fail cleanly into DAR when Floor 0 aborted or sleep calmly on `TESTING=OFF`.    | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Records `_pf_flr0_ready` and `_pf_flr0_state` from Floor 0 globals without mutating parent state.    | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Upstream Floor 0 Baton Snapshot ]------------------------------------------------------------------- | || [O.4.1] SEAM    ||
+# || | - - [ Group O.4.1.a: Floor 0 Toolchain Readiness Latch ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 set(_pf_flr0_ready "${OMNI_CMAKE_TOOLCHAIN_READY}")                                                                   # | || [O.4] F0_READY  ||
 set(_pf_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                                                           # | || [O.4] F0_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   + - [ O.5: Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Sets up the clean staging folder and checks that Floor 0 compiler rules arrived safely  : || [O.5] HUMAN     ||
 # ||   :   before defining any reusable test-target helper functions.                                                   : || [O.5] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Establishes Floor 1 (`rank=1`, `deps=[Floor 0]`) staging boundaries      : || [O.5] ENGINE    ||
+# ||   : For Intermediate Developers: Pins `generated_probes/` inside `CMAKE_CURRENT_BINARY_DIR`, clamps CTest timeouts : || [O.5] INTERMED  ||
+# ||   :   (`5..300s`), and snapshots the Floor 0 readiness baton ahead of Block 3 generic factory definitions.         : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Establishes Floor 1 (`rank=1`, `deps=[Floor 0]`) staging boundaries      : || [O.5] ENGINE    ||
 # ||   :   with zero Track-private assumptions and strict out-of-source build containment.                              : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=1 | floor=1 | rank=1 | zero_python=true | no_fetch=true | wx_safe=true | track_agnostic=1 : || [O.6] POSTURE   ||
+# ||   : @intake_posture class=cmake_opening.module | deps=1 | floor=1 | rank=1 | zero_python=true | no_fetch=true      : || [O.6] POSTURE   ||
+# ||   : @intake_posture+ wx_safe=true | track_agnostic=true | audience=tri | schema_tier=standard                      : || [O.6] POSTURE+  ||
+# ||   : @intake_posture+ subsections=4 | groups=4                                                                      : || [O.6] POSTURE++ ||
 # ||   : Floor 0 baton snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                                : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -128,7 +150,7 @@ set(_pf_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                     
 # || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 1 Track-Agnostic Probe Cogs (4-Cog)  | [Z:+1] BODY    || [Z:+1] BODY     ||
 # || Level 2 Cogs: [B.0] Org Chart | [B.1] Write-If-Changed + Prepare | [B.2] Add Probe + Add ASM | [B.3] Dual WHY        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: Internal Order & Floor 1 Factory Cog Map (class=cmake_module | B.1..B.2 -> B.3) | Z=0 NAVIGATION ]------+ || [B.0] ORG CHART ||
+# || +---[ B.0: Internal Order & Floor 1 Factory Cog Map (class=cmake_body.module | B.1..B.2 -> B.3) | Z=0 MAP ]--------+ || [B.0] ORG CHART ||
 # || | B.0 Internal Flow (Y-Space):                                                                                     | || [B.0] FLOW      ||
 # || |   [O.6] -> [B.1] write_if_changed() + prepare_probe_source() -> [B.2] add_probe() + add_asm_probe() -> [B.3]     | || [B.0] PIPELINE  ||
 # || | - [B.1] [Square] Safe Stage         : `omnicode_write_if_changed` (`B.1.1`) & `prepare_probe_source` (`B.1.2`).  | || [B.0] ITEM_1    ||
@@ -140,6 +162,7 @@ set(_pf_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                     
 # || | DOC: WHY  - Keeps Ninja mtimes untouched on reconfigure while blocking any accidental source-tree write.         | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Defines `omnicode_write_if_changed` (`B.1.1`) and `omnicode_prepare_probe_source` (`B.1.2`).         | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Out-of-Source Guarded `omnicode_write_if_changed` ]------------------------------------------------- | || [B.1.1] FN_WIC  ||
+# || | - - [ Group B.1.1.a: Binary-Dir Containment & Mtime-Safe Writer ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 function(omnicode_write_if_changed dst_path content_txt out_wrote_var)                                                # | || [B.1.1] SIG_W   ||
     if(NOT dst_path OR NOT out_wrote_var)                                                                             # | || [B.1.1] CHK_WA  ||
         set(OMNI_FACTORY_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                        # | || [B.1.1] TRP_WA  ||
@@ -172,6 +195,7 @@ function(omnicode_write_if_changed dst_path content_txt out_wrote_var)          
     set(OMNI_FACTORY_LAST_DAR "" PARENT_SCOPE)                                                                        # | || [B.1.1] DAR_CLR ||
 endfunction()                                                                                                         # | || [B.1.1] END_WIC ||
 # || | ---[ B.1.2: Domain-Guarded `omnicode_prepare_probe_source` ]---------------------------------------------------- | || [B.1.2] FN_PREP ||
+# || | - - [ Group B.1.2.a: Polyglot C/CXX/ASM Source Staging ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_var)                                  # | || [B.1.2] SIG     ||
     if(NOT target_name OR NOT lang_kind MATCHES "^(C|CXX|ASM)$")                                                      # | || [B.1.2] CHK_DOM ||
         set(OMNI_FACTORY_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                        # | || [B.1.2] TRP_DOM ||
@@ -220,6 +244,7 @@ endfunction()                                                                   
 # || | DOC: WHY  - Parameterizing `link_lib` and ASM driver paths keeps Floor 1 cleanly reusable across Tracks 0..7.    | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Defines `omnicode_add_probe` (`B.2.1`) and `omnicode_add_asm_probe` (`B.2.2`) calling Floor 0 bind.  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Generic Multi-Track Probe Builder (`omnicode_add_probe`) ]------------------------------------------ | || [B.2.1] GEN_ADD ||
+# || | - - [ Group B.2.1.a: C/CXX Executable & CTest Registration ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 function(omnicode_add_probe target_name source_rel lang_kind std_ver link_lib)                                        # | || [B.2.1] FN_PRB  ||
     if(NOT TARGET "${link_lib}")                                                                                      # | || [B.2.1] CHK_LIB ||
         set(OMNI_FACTORY_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                        # | || [B.2.1] TRP_LIB ||
@@ -245,6 +270,7 @@ function(omnicode_add_probe target_name source_rel lang_kind std_ver link_lib)  
     set(OMNI_FACTORY_LAST_T4 "+1:CLEAR" PARENT_SCOPE)                                                                 # | || [B.2.1] CLR_T4  ||
 endfunction()                                                                                                         # | || [B.2.1] END_ADD ||
 # || | ---[ B.2.2: Generic Pre-Staged ASM + Driver Probe Builder (`omnicode_add_asm_probe`) ]-------------------------- | || [B.2.2] ASM_ADD ||
+# || | - - [ Group B.2.2.a: Pre-Staged ASM + Driver CTest Registration ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.2.a   ||
 function(omnicode_add_asm_probe target_name asm_abs drv_abs std_ver link_lib)                                         # | || [B.2.2] FN_ASM  ||
     if(NOT TARGET "${link_lib}" OR NOT EXISTS "${asm_abs}")                                                           # | || [B.2.2] CHK_ASM ||
         set(OMNI_FACTORY_LAST_T4 "-1:THROW" PARENT_SCOPE)                                                             # | || [B.2.2] THW_ASM ||
@@ -274,13 +300,16 @@ function(omnicode_add_asm_probe target_name asm_abs drv_abs std_ver link_lib)   
 endfunction()                                                                                                         # | || [B.2.2] END_ASM ||
 set(OMNI_FACTORY_BODY_T4 "+1:CLEAR")                                                                                  # | || [B.2.2] BDY_ST  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
+# ||   + - [ B.3: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.3] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Prepares C, C++ or `.S` tests cleanly out-of-source and wires them to any library you   : || [B.3] HUMAN     ||
 # ||   :   pass in without hardcoding Track 0 details inside shared Floor 1.                                            : || [B.3] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Keeps Floor 1 factory cogs parameterized over `link_lib` & pre-staged    : || [B.3] ENGINE    ||
-# ||   :   ASM drivers with explicit T4 guards (`NULL:TRIPWIRE` / `-1:THROW`) and Floor 0 delegation cleanly separated. : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=4 | track_agnostic=true | t4_rails=3 : || [B.3] CONTRACT  ||
-# ||   : @body_contract+ delegates_floor0_bind=true | no_track0_leak=true | no_leak=true                                : || [B.3] CONTRACT+ ||
+# ||   : For Intermediate Developers: Keeps `omnicode_write_if_changed`, `prepare_probe_source`, `add_probe` &          : || [B.3] INTERMED  ||
+# ||   :   `add_asm_probe` parameterized over `link_lib` so Tracks 0..7 share one idempotent probe factory.             : || [B.3] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Enforces `CMAKE_BINARY_DIR` containment and explicit T4 guards           : || [B.3] ENGINE    ||
+# ||   :   (`NULL:TRIPWIRE` / `-1:THROW`) with Floor 0 delegation cleanly separated under `cmake_body.module`.          : || [B.3] ENGINE+   ||
+# ||   : @body_contract class=cmake_body.module | archetype=operational | exported_cogs=4 | track_agnostic=true         : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ t4_rails=3 | delegates_floor0_bind=true | no_track0_leak=true | no_leak=true                   : || [B.3] CONTRACT+ ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4 | groups=4                                 : || [B.3] CONTR_2   ||
 # ||   : Floor 1 Track-agnostic factory cogs sealed inside 143+1 cols; yielding baton to Block 4 Audit Airlock.         : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -288,7 +317,7 @@ set(OMNI_FACTORY_BODY_T4 "+1:CLEAR")                                            
 # || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 1 Airlock 4x4 Proof  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 # || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY              || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ A.0: QA INDEX & Floor 1 Factory Proof Bench (class=cmake_module | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-----+ || [A.0] QA_INDEX  ||
+# || +---[ A.0: QA INDEX & Floor 1 Factory Proof Bench (class=cmake_audit.module | A.0 -> A.1..A.6 | AUDIT->CLOSE) ]----+ || [A.0] QA_INDEX  ||
 # || | - [A.1] [VERIFY]     : Verifies Floor 0 baton (`OMNI_CMAKE_TOOLCHAIN_READY`), staging path & strict flags.       | || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Adversarial probes on `write_if_changed` (source block) & `prepare_probe_source` domain.  | || [A.0] ITEM_2    ||
 # || | - [A.3] [ASSERT]     : Counts live Floor 1 cogs (`4/4`) & verifies zero Track 0 leakage in Floor 1 scope.        | || [A.0] ITEM_3    ||
@@ -301,6 +330,7 @@ set(OMNI_FACTORY_BODY_T4 "+1:CLEAR")                                            
 # || | DOC: WHY  - Prevents Floor 1 from blindly constructing broken probes when Floor 0 toolchain failed upstream.     | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Populates Airlock `_pf_sec1` (`-1:THROW`) with DAR localization ahead of `A.2..A.5`.                 | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Floor 0 Baton, Staging Path & CTest Timeout Calipers ]---------------------------------------------- | || [A.1.1] STG_CK  ||
+# || | - - [ Group A.1.1.a: Signal Registers, Floor 0 Baton & Stage Checks ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 set(_pf_sec1 "+1:CLEAR")                                                                                              # | || [A.1.1] S1_INIT ||
 set(_pf_sec2 "+1:CLEAR")                                                                                              # | || [A.1] S2_INIT   ||
 set(_pf_sec3 "+1:CLEAR")                                                                                              # | || [A.1] S3_INIT   ||
@@ -345,6 +375,7 @@ endif()                                                                         
 # || | DOC: WHY  - Never registers fake CTest targets in Audit; tests Body domain guards cleanly at configure time.     | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - Calls `prepare_probe_source` & `write_if_changed` with hostile inputs (`NULL:TRIPWIRE` / `-1`).      | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Compiler ID & Live Adversarial Write/Prepare Probes ]----------------------------------------------- | || [A.2.1] ADV_RUN ||
+# || | - - [ Group A.2.1.a: Compiler Guard & Hostile Write/Prepare Probes ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 if(_pf_sec1 STREQUAL "+1:CLEAR" OR _pf_sec1 STREQUAL "0:CATCH")                                                       # | || [A.2.1] GATE_S1 ||
     if(NOT CMAKE_C_COMPILER_ID)                                                                                       # | || [A.2] CHK_CC    ||
         set(_pf_sec2 "-1:THROW")                                                                                      # | || [A.2] S2_CC     ||
@@ -389,6 +420,7 @@ endif()                                                                         
 # || | DOC: WHY  - Replaces the old tautological count check with real `COMMAND` counting across B.1..B.2 symbols.      | || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Increments `_pf_observed_cogs` in a real loop and trips `-1:THROW` if count != 4 or T0 wrapper leaks.| || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Command Definition & Zero-Leakage Count Loop (EQUAL 4 Cogs) ]---------------------------------- | || [A.3.1] LIVE_R  ||
+# || | - - [ Group A.3.1.a: Dynamic Exported-Cog & Zero-Leakage Loop ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 set(OMNI_FACTORY_EXPECTED_COGS 4)                                                                                     # | || [A.3.1] EXP_N   ||
 set(_pf_observed_cogs 0)                                                                                              # | || [A.3.1] OBS_0   ||
 foreach(_pf_fn IN ITEMS omnicode_write_if_changed omnicode_prepare_probe_source                                       # | || [A.3.1] LP_FNA  ||
@@ -420,10 +452,12 @@ endif()                                                                         
 # || | DOC: WHY  - Matches `C.2.1 POS_2` verbatim while refusing any Track 0 symbol contamination inside Floor 1.       | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - Emits `0:CATCH` when `BUILD_TESTING=OFF` (unless upstream failed) and records `DAR_MAP 1..4`.        | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Testing Posture & Four-Signal Quad ]--------------------------------------------------- | || [A.4.1] SIG_MAP ||
+# || | - - [ Group A.4.1.a: Build-Testing Standby Catch ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 if(DEFINED BUILD_TESTING AND NOT BUILD_TESTING)                                                                       # | || [A.4.1] CHK_BT  ||
     set(_pf_sec4 "0:CATCH")                                                                                           # | || [A.4.1] S4_BT   ||
 endif()                                                                                                               # | || [A.4.1] END_S4  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+# || | - - [ Group A.4.2.a: O(1) Floor 1 Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 # || | DAR_MAP 1: sec=A.1 -> target=floor0_baton+stage | fix=repair Floor 0 baton, O.3 stage path or timeout clamp      | || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 -> target=prep_write_guards | fix=restore B.1.1..B.1.2 NULL:TRIPWIRE / -1:THROW guards        | || [A.4.2] DAR_2   ||
 # || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.1..B.1.2 + B.2.1..B.2.2 functions (`4/4`)              | || [A.4.2] DAR_3   ||
@@ -433,6 +467,8 @@ endif()                                                                         
 # || | DOC: WHAT - Reduces `A.1..A.4` via Floor 0 `omnicode_t4_reduce` into `OMNI_CMAKE_PROBE_FACTORY_*` proof vars.    | || [A.5] DOC_WHAT  ||
 # || | DOC: WHY  - Preserves Block 5 as the sole commit/halt judge across `+1`, `0`, `-1`, and `NULL` outcomes.         | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Invokes `omnicode_t4_reduce` and exports DAR coordinates cleanly to Block 5 Closing.                 | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Live T4 Proof Sheet Reduction & DAR Export ]-------------------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Floor 1 T4 Synthesis & DAR Exports ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 if(COMMAND omnicode_t4_reduce)                                                                                        # | || [A.5] IF_RED    ||
     omnicode_t4_reduce(                                                                                               # | || [A.5] CALL_RED  ||
         "${_pf_sec1}" "${_pf_sec2}" "${_pf_sec3}" "${_pf_sec4}"                                                       # | || [A.5] ARG_RED   ||
@@ -451,13 +487,16 @@ set(OMNI_CMAKE_PROBE_FACTORY_FAULT_MSG "${_pf_fault_msg}")                      
 # || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR     | || [A.5] PS_SECS   ||
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms staging paths, Floor 0 toolchain baton, and all 4 generic factory helpers are  : || [A.6] HUMAN     ||
 # ||   :   ready -- and sits calmly idle without failing when tests are switched off.                                   : || [A.6] HUMAN+    ||
-# ||   : For Verifiers & Systems Architects: Non-aborting Floor 1 Airlock proving Floor 0 baton continuity, zero        : || [A.6] ENGINE    ||
-# ||   :   tautological counts, adversarial `prepare_probe_source` domain rejection & live `BUILD_TESTING=OFF` `0:CATCH`: || [A.6] ENGINE+   ||
-# ||   : @audit_contract class=cmake_module | floor=1 | rank=1 | verify=true | validate=true | t4_tripwires=true        : || [A.6] CONTRACT  ||
+# ||   : For Intermediate Developers: Exercises live negative probes against `prepare_probe_source` & `write_if_changed`: || [A.6] INTERMED  ||
+# ||   :   (blocking source-tree writes), verifies `4/4` cogs & catches `BUILD_TESTING=OFF` as calm `0:CATCH`.          : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-aborting Floor 1 `cmake_audit.module` proving Floor 0 baton parity,  : || [A.6] ENGINE    ||
+# ||   :   zero tautological counts, zero Track 0 symbol leaks & live `0:AWAIT` synthesis ahead of Block 5 Closing.     : || [A.6] ENGINE+   ||
+# ||   : @audit_contract class=cmake_audit.module | floor=1 | rank=1 | verify=true | validate=true | t4_tripwires=true  : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | never_fail_asserted=true | airlock_only=true | no_leak=true              : || [A.6] CONTR_2   ||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                                : || [A.6] CONTR_3   ||
 # ||   : Floor 1 Airlock Proof Sheet locked; handing verdict baton cleanly across Audit --> Closing seam.               : || [A.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -465,7 +504,7 @@ set(OMNI_CMAKE_PROBE_FACTORY_FAULT_MSG "${_pf_fault_msg}")                      
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING | FLOOR 1 | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
 # || Level 2 Rooms: [C.0] Index | C.1 Baton Router | C.2 Safe-Stop | C.3 Proof Card | C.4 Commit | C.5 Witness+Key        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ C.0: CLOSING INDEX (class=cmake_module | floor=1 | PLAY->PROJECT->RECORD->COMMIT->WITNESS) | Z=0 T4 PORT ]---+ || [C.0] INDEX     ||
+# || +---[ C.0: CLOSING INDEX (class=cmake_closing.module | floor=1 | PLAY..WITNESS) | Z=0 T4 PORT ]--------------------+ || [C.0] INDEX     ||
 # || | - [C.1] [PLAY]     : Live 4-way T4 baton router + Triple-Rail reverse walk (`Closing <-- Audit <-- Body`).       | || [C.0] ITEM_1    ||
 # || | - [C.2] [PROJECT]  : 4 safe-stop exit positions (`[C.2.1] POS_1..POS_4`) matching live `BUILD_TESTING` posture.  | || [C.0] ITEM_2    ||
 # || | - [C.3] [RECORD]   : Floor 1 Proof Card + root orchestrator cleanup delegation boundary.                         | || [C.0] ITEM_3    ||
@@ -477,6 +516,7 @@ set(OMNI_CMAKE_PROBE_FACTORY_FAULT_MSG "${_pf_fault_msg}")                      
 # || | DOC: WHY  - Publishes `OMNI_CMAKE_PROBE_FACTORY_READY` on `+1:PROCEED` or calm `0:AWAIT` without mutating CTest. | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Executes `if/elseif` 4-way router with Triple-Rail reverse walk + DAR output on fault.               | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Parent Baton Export & Live 4-Way Verdict Switch ]--------------------------------------------------- | || [C.1.1] BATON   ||
+# || | - - [ Group C.1.1.a: Quad-State Floor 1 Baton Router ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 if(OMNI_CMAKE_PROBE_FACTORY_T4_VERDICT STREQUAL "+1:PROCEED")                                                         # | || [C.1.1] SW_P1   ||
     set(OMNI_CMAKE_PROBE_FACTORY_COMMIT_MODE "pass_on")                                                               # | || [C.1.1] CMT_P1  ||
     set(OMNI_CMAKE_PROBE_FACTORY_CLOSING_STATE "+1:PROCEED")                                                          # | || [C.1.1] ST_P1   ||
@@ -514,6 +554,7 @@ endif()                                                                         
 # || | DOC: WHY  - Separates factory rest (`BUILD_TESTING=OFF -> 0:AWAIT`) cleanly from upstream Floor 0 or cog faults. | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_FACTORY_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body` reverse walk.      | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Factory Exit Positions (OMNI_FACTORY_T4_*) ]-------------------------------------- | || [C.2.1] EXITS   ||
+# || | - - [ Group C.2.1.a: Quad-State Factory Exit Labels ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 set(OMNI_FACTORY_T4_PROCEED "+1:PROCEED -> staging, prepare, add_probe/asm & Rails clear")                            # | || [C.2.1] POS_1   ||
 set(OMNI_FACTORY_T4_AWAIT "0:AWAIT -> generated_probes idle while BUILD_TESTING=OFF")                                 # | || [C.2.1] POS_2   ||
 set(OMNI_FACTORY_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches baton or cog fault")                      # | || [C.2.1] POS_3   ||
@@ -524,19 +565,23 @@ set(OMNI_FACTORY_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks
 # || | DOC: WHY  - Keeps Floor 1 Track-agnostic factory pure: root `CMakeLists.txt` owns clean targets, never modules.  | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Records Proof Card metadata & delegates `generated_probes/` cleanup solely to root build targets.    | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Probe Factory Proof Card Record & Parent Delegation ]----------------------------------------------- | || [C.3.1] CARD    ||
+# || | - - [ Group C.3.1.a: Proof Card & Stateless Clean Rule ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 # || | PROOF_CARD  : proof_sheet=Block 4 A.5 (VALID+SOUND) | t4_state=+1:PROCEED | status=FLOOR1_PROBE_FACTORY_SEALED   | || [C.3.1] PCARD   ||
 # || | RECONCILE   : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING | owner=parent `CMakeLists.txt` orchestrator   | || [C.3.1] RECON   ||
 # || | CLEAN_RULE  : Probe factory never deletes generated outputs directly; root Ninja targets own clean actions.      | || [C.3.1] CLEAN   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Exports baton ONLY on pass_on (+1:PROCEED) or settled rest (0:AWAIT); halts -1/NULL back to B1.    : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=cmake_module | floor=1 | rank=1 | role=floor1_factory | t4_state=+1:PROCEED            : || [C.4] CONTRACT  ||
+# ||   : @closing_contract class=cmake_closing.module | floor=1 | rank=1 | role=floor1_factory | t4_state=+1:PROCEED    : || [C.4] CONTRACT  ||
 # ||   : @closing_contract+ t4_positions=4 | triple_rail=true | proof_bound=true | commit_mode=pass_on                  : || [C.4] CONTRACT+ ||
-# ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true                                            : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true | audience=tri | schema_tier=standard      : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ subsections=3 | groups=3                                                                    : || [C.4] CONTR_4   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms live 4-way routing, 4 safe-stop outcomes, Proof Card & Job 15:9 witness key.   : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Hosts C.1 [EXEC] router, Triple-Rail walk, 4 T4 vars & zero Track 0 leak. : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Publishes `OMNI_CMAKE_PROBE_FACTORY_READY` cleanly for downstream Track config,   : || [C.5] INTERMED  ||
+# ||   :   ASM & probe-matrix floors while staying calmly idle (`0:AWAIT`) whenever `BUILD_TESTING=OFF`.                : || [C.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Hosts `cmake_closing.module` C.1 `[EXEC]` router, Triple-Rail & T4 vars. : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 1 probe factory baton cleanly.   : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Factory sits calmly idle on standby while `BUILD_TESTING=OFF`.              : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints Floor 0 baton or missing cog in DAR_MAP. : || [C.5] WIT_N1    ||

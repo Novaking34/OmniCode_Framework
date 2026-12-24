@@ -1,38 +1,56 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <configs> Sovereign Vault: Bedrock Policy Config [Option A]    | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
-|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional policy stone drawer.          | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.config : Engraved <STONE> policy twin of `bedrock_config.toml` (21 tables, 328 valves).   | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/config/bedrock_config/bedrock_config.tablet          | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Policy Monolith Ontology ]--------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.config.bedrock_config.tablet                                                       | || [M.2] IDENTITY  ||
 || | @group          track0.config                                                                                      | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Bedrock Compile-Time & Boot Configuration Policy Twin                            | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Switchboard Monolith Ontology ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      config_contract | wx_safe                                                                          | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <configs> | Option A 143+1 LF = 144 B | L(10)=121 | Policy Valve Control Schematic       | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <configs> | Option A 143+1 LF = 144 B | L(10)=121 | Monotonic Floor 0..6 Switchboard     | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-05                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-22                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: RANK-0 CONFIGURATION POLICY, AXIOM CLAMPS & SEAM INVARIANTS                                              | || [ROOM 1.2] INVAR||
-|| | @system         OmniCode Track 0 Bedrock Policy Layer (Rank 0 `< configs ]` Twin)                                  | || [M.4] SYSTEM    ||
-|| | @role           Stone Schematic Twin for Bounded Floor 0..6 Policy Valves (Chassis..Quarantine, Readers & Bedrock) | || [M.4] ROLE      ||
+|| | ---[ M.4.1: Stone Policy Ownership & Maturity Posture ]----------------------------------------------------------- | || [M.4.1] ROLE    ||
+|| | @system         OmniCode Track 0 Bedrock Policy Layer (Rank 0 `< configs ]` Monotonic Floor 0..6 Twin)             | || [M.4] SYSTEM    ||
+|| | @role           Stone Schematic Twin for Bounded Floor 0..6 Policy Valves (Prelude..Quarantine, 17 Readers, BDK5)  | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of bedrock_config.toml)                  | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Policy Valve Scale ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 || | @chassis        wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                                 | || [M.5] CHASSIS   ||
-|| | @scale          196 axiom clamps + 5 seam keys + 21 policy tables (307 bounded Floor 0..6 valves incl. Fl 5..6)    | || [M.5] SCALE     ||
-|| | @seams          pairs: ./bedrock_config.toml | feeds: bedrock/bedrock_config.gen.h, include/bedrock/, omnicheck    | || [M.6] SEAMS     ||
+|| | @scale          220 axiom clamps + 5 seam keys + 21 Floor-ordered tables (328 bounded Floor 0..6 valves)           | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=TIER_0 | IDEAL=TIER_1 | MAX=TIER_2 (21 tables, 328 valves, 220 clamps)             | || [OPT/EXT] ENV   ||
+|| | @tags           domain:config tablet:config kconfig:bedrock_config wx_safe:true                                    | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
+|| | @seams          pairs: ./bedrock_config.toml | reg: ../../data/registry.tablet | feeds: bedrock_config.gen.h       | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. `< configs ]` steers posture inside `[axiom_clamps]`; never mutates immutable `data/abi/` facts.| || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -42,162 +60,126 @@
 ||   : @scripture_web Proverbs 8:16                                                                                     : || [Z:-1] WEB (+1) ||
 ||   :   "By me princes rule; nobles, and all the righteous rulers of the earth." [C68.98[0-0++]]                       : || [Z:-1] LIGHT    ||
 ||   : @principle     Policy switches govern runtime behavior cleanly without mutating physical data facts              : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:9cd5764cb3c1213387cdaecd:3e16a8c2c2b2608730bb36e93558e43f9afe131b6d3044b4         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:c56ed472d0d91e5fcf07956c:bb79a7a3b267a13baf4ed55d45e50acae7aaf20e59ff9ea1         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
-||   :   For Everyday Builders: Control panel stone showing every adjustable build valve and its safe factory rails.    : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Immutable Option A `< configs ]` schematic paired with bedrock_config.   : || [Z:-1] ENGINE   ||
+||   :   For Everyday Builders: Monotonic Floor 0..6 control panel stone showing every build valve and its safe rail.   : || [Z:-1] HUMAN    ||
+||   :   For Intermediate Developers: Mirrors 220 `<CLAMP>` bounds and 21 Floor-ordered tables (`328` valves) cleanly.  : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.config` twin of Kconfig-class `.toml`.: || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=config_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 220-clamp & 328-valve Kconfig stone twin locked; yielding Static Hemisphere X to Block 2.              : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Axiom Clamps & Seam        | [Z:+1] OPENING  || [Z:+1] OPENING  ||
-|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Axiom Clamps | O.4 Header Seam | O.5 Model | O.6 Gate  || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Floor 0..6 Clamps & Seam   | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Clamps (O.3.1..O.3.7) | O.4 Seam | O.5..O.6 Gate       || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & BEDROCK POLICY CLAMP MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [O.0] INDEX     ||
+|| +---[ O.0: OPENING INDEX & BEDROCK POLICY CLAMP MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`config/bedrock`) & W^X Passivity Lock paired 1:1 with bedrock_config.toml. | || [O.0] ITEM_1    ||
-|| | - [O.3..O.4] ROOM 2.2 196 immutable `[axiom_clamps]` bounds + optional `bedrock_config.gen.h` `__has_include` seam.| || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model (`Data != Config`) & `@intake_posture` equilibrium lock before Block 3.    | || [O.0] ITEM_3    ||
+|| | - [O.3..O.4] ROOM 2.2 220 Floor-ordered `[axiom_clamps]` (`O.3.1..O.3.7`) + optional `bedrock_config.gen.h` seam.  | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model (`Data != Config`) & `@intake_posture` (`tablet_opening.config`) gate.      | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks config schema identity, version, coordinate & passive W^X firewall paired with TOML `[schema]`.  | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-exec stops before any valve table loads.      | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/config.h` (`CFG5`) & `auditors/tablet.rs`.             | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.config.bedrock_config | name : bedrock_compile_and_boot_config | toml_pair:bedrock_config.toml| || [O.1] SCHEMA    ||
-|| | layer : config/bedrock | version : 0.1.3-dev | rank : 0 | status : active_leg_0_pass_1 | interface_rev : Rev 5     | || [O.1] LAYER/VER ||
-|| | passivity : wx_safe | coordinate : 13% of Cycle 0 toward 1.0.0                                                     | || [O.1] MODE      ||
+|| | layer : config/bedrock | version : 0.2.0-dev | rank : 0 | status : active_wave_d_complete | interface_rev : Rev 5  | || [O.1] LAYER/VER ||
+|| | passivity : wx_safe | coordinate : 20% of Cycle 0 toward 1.0.0                                                     | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Offline Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
 || | python_allowed : false | allow_global_egress : false | zero_exec_lines : true | O.2 Firewall Verified              | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: IMMUTABLE AXIOM CLAMPS & O.4: GENERATED HEADER SEAM | Z=0 BOUNDS ]----------------------------------------+ || [O.3/O.4] Z=0   ||
-|| | ROOM 2.2: HARD AXIOM CLAMP RAILS & OPTIONAL `__has_include` HEADER SEAM                                            | || [O.3] HEADER    ||
-|| | interface_rev : 5 | view_cols : [80, 512] | view_rows : [24, 200] | cacheline : [32, 128] | tier : [0, 2]          | || [O.3] CHAS_BND  ||
-|| | ptr_bytes : [2, 16] | schema_str : [32, 192] | schema_layer : [16, 96] | schema_ver : [16, 64] | limb_mask : 0x3F  | || [O.3] SCH_BND   ||
-|| | generic_sec : [16, 128] | generic_key : [16, 128] | generic_val : [32, 255] | records : [8, 256] | cols : [4, 32]  | || [O.3] GEN_BND   ||
-|| | c_std : [9, 23] | cxx_std : [11, 23] | attrs_align : [1, 4096] | triad_catch : [1, 64] | word : [16, 64]           | || [O.3] FL0_BND1  ||
-|| | bytes_copy_cap : [1, 255] | bytes_bulk_max : [4096, 1073741824] | trit_lift_lo5 : [1, 31] | prelude_mask : 0xFF    | || [O.3] FL0_BND2  ||
-|| | order_mode_abs : 0x0F | bits_mode_abs : 0x0F | bits_align_pow2_abs : [1, 4096] (Floor 0 0x08 mandatory locks)      | || [O.3] FL0_BND3  ||
-|| | chassis_mask_abs : 0x0F | ptr_bits : [32, 64] | view_mode : [0, 5] | simd_bytes : [8, 64] | bool_flag : [0, 1]     | || [O.3] FL1_BND   ||
-|| | sentinels_mask_abs : 0x07 | codes_plane_mode_abs : 0x0F | dispatch_band_mask_abs : 0x0F                            | || [O.3] FL2A_BN1  ||
-|| | table_verify_mask_abs : 0x0F | sentinel_escape_payload_abs : [1, 242] (Floor 2A 0x08 NULL_LOCK mandatory)          | || [O.3] FL2A_BN2  ||
-|| | scan_mask_abs : 0x1F | scan_{types,parse,vault,identity,path}_mode : 0x0F | path_bytes:[32,4096] | depth:[2,64]    | || [O.3] FL2B_BND  ||
-|| | trit_mask_abs : 0x0F | trit_{types,codec,arith,cube}_mode : 0x0F | cube_ord:[1,31102] | wall:[0,3] (0x08 lock)     | || [O.3] FL2C_BND  ||
-|| | cap_mask_abs : 0x0F | cap_{types,env,bus,probe}_mode : 0x0F | cap_thermal_floor_pct : [5, 80] (Floor 4A clamps)    | || [O.3] FL4A_BND  ||
-|| | cap_ram_reserve_mib_abs : [64, 16384] | cap_vram_reserve_mib_abs : [0, 4096] (Zero-Brick Floor 4A reserve clamps)  | || [O.3] FL4A_BN2  ||
-|| | cap_faithnet_rung : [0,4] | offline_rung : [1,3] | pacer_delta_ms : [16,1000] | pacer_substeps : [1,16] (bus.h)    | || [O.3] FL4A_BN3  ||
-|| | cap_probe_headroom_pct : [5,100] | fallback_ram : [64,65534] | fallback_vram : [0,65534] (probe.h clamps)          | || [O.3] FL4A_BN4  ||
-|| | lmk_mask:0x7F | limb:0x0800 | 7 leaf_mode:0x0F | pa/va:[32..57] | map:[1..32] | cpu:[1..256] (Floor 4C clamps)     | || [O.3] FL4C_BND1 ||
-|| | lmk_numa:[1..8] | boot_mods:[1..16] | flight_slots:[8..256] | wx_perm_max:0x05 (Floor 4C Landmarks clamps)         | || [O.3] FL4C_BND2 ||
-|| | reg_mask_abs : 0x07 | aligned_bank_bytes : 256 | reg_slots_total : 27 | cap_rights_bits : 48 (Floor 3 / Option 4)  | || [O.3] FL3_BND   ||
-|| | reg_{types,bank,table}_mode_abs : 0x0F | bus_ptr_align : 8 | reg_label_cap : 16 | reg_csr_neg_slot : [-13, -1]     | || [O.3] FL3_BND2  ||
-|| | integrity_mask : 0x07 | {fnv,crc,seal}_mode : 0x0F | span : [64, 1GiB] | seal_v2 : 88B | limb : 0x0008 (Fl 2D)     | || [O.3] FL2D_BND  ||
-|| | time_mask : 0x07 | {ticks,cal,pacer}_mode : 0x0F | kHz:[1..10M] | yr:[1..9999] | sunset:[14..22] | limb:0x0010     | || [O.3] FL2E_BN1  ||
-|| | pacer_step_us:[250..1M] | delta_ms:[16..1000] | substeps:[1..16] | kairos_db:[10..90] | wdg_frames:[1..3600]       | || [O.3] FL2E_BN2  ||
-|| | std_mask:0x07 | {arena,rbs,afm}_mode:0x0F | limb:0x0020 | bytes:[64..1G] | align:[1..4096] | slots:[1..65534]      | || [O.3] FL2F_BN1  ||
-|| | ring_cap:[2..32768] | seqlatch:[1..4096] | bitset_w:[1..128] | sort_elems:[1..65535] | fmt_buf:[16..65535]         | || [O.3] FL2F_BN2  ||
-|| | vault_mask:0x3F | 6 leaf_mode:0x0F | limb:0x0040 | rec:144 | blk:5 | tags:[8..24] | rights:48b | canon:31102 | 143 | || [O.3] FL2G_BND  ||
-|| | isa_mask:0x0F | 4 leaf_mode:0x0F | limb:0x0100 | max_inst_bytes:[1..15] | dar_grace:[1..16] (Floor 3B ISA clamps)  | || [O.3] FL3B_BND  ||
-|| | fs_mask:0x0F | 4 leaf_mode:0x0F | limb:0x0400 | fds:[9..243] | mnt:[3..27] | sec:[512..4096] | slb:[1..64] (Fl 4B) | || [O.3] FL4B_FS1  ||
-|| | fs_ext:13 | fs_ofd_ch:[4..256] | xattrs:8 | health:8B | zone_t4:[-2..1] | spec:128B (Floor 4B VaultFS clamps)      | || [O.3] FL4B_FS2  ||
-|| | emb_mask:0x03 | {sbr,prs}_mode:0x0F | limb:0x1000 | ch:8 | conf:[100..1000] | lyr:[0..2] | stale:[16..10k] (Fl 4D) | || [O.3] FL4D_BND  ||
-|| | sab_mask:0x03 | {slf,sqs}_mode:0x0F | limb:0x2000 | fsm:11 | rest:[10..60k] | rec:[1..16] | fls:[16..10k] (Fl 4E)  | || [O.3] FL4E_BND  ||
-|| | qrn_mask:0x03 | {cta,chc}_mode:0x0F | limb:0x8000 | cap:[8..64] | cps:96B | post:4 | card:48B (Fl 4F MSB clamps)   | || [O.3] FL4F_BND  ||
-|| | rdr_mask:0x1FFFF | rdr_limb:0x4000 | rdr_leaves:17 | rdr_rooms:18 (Floor 5 Readers immutable clamps)               | || [O.3] FL5_BND   ||
-|| | bdk_mask:0xFFFF | bdk_limbs:16 | bdk_spec:128B | bdk_errs:6 (Floor 6 Bedrock orchestrator clamps)                  | || [O.3] FL6_BND   ||
+|| +---[ O.3: MONOTONIC FLOOR 0..6 AXIOM CLAMPS (220) & O.4: GENERATED HEADER SEAM | Z=0 BOUNDS ]-----------------------+ || [O.3/O.4] Z=0   ||
+|| | ROOM 2.2: HARD AXIOM CLAMP RAILS (`O.3.1..O.3.7`) & OPTIONAL `__has_include` HEADER SEAM                           | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins all 220 Floor 0..6 legal `[min, max]` rails and the optional `bedrock_config.gen.h` latch seam.   | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Ensures every policy switch in Block 3 stays inside immutable hardware bounds without mutating data.   | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Grouped monotonically Floor 0..6 (`O.3.1..O.3.7`) plus generated-header provenance (`O.4.1`).          | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Global Envelope & Floor 0 Prelude Clamps (18 Pins) ]-------------------------------------------------- | || [O.3.1] FL0_CLM ||
+|| | - - [ Group O.3.1.a: Global Revision, Mask & Language Dialect Clamps ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] O.3.1.a   ||
+|| | interface_rev:5 | bool:[0,1] | pass1:0x3F | full_limb:0xFFFF | rdr_hub:0x1FFFF | c:[9,23] | cxx:[11,23]            | || [O.3.1] GLB_STD ||
+|| | - - [ Group O.3.1.b: Floor 0 Prelude Alignment, Width & Lift Clamp Pins ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
+|| | prelude_mask:0xFF | align:[1,4096] | triad_catch:[1,64] | word:[16,64] | ptr:[2,16] | ord/bits:0x0F | pow2:[1,4096]| || [O.3.1] FL0_BN1 ||
+|| | bytes_copy_cap:[1,255] | bytes_bulk_max:[4096,1073741824] | trit_lift_lo5:[1,31] (Floor 0 0x08 mandatory locks)    | || [O.3.1] FL0_BN2 ||
+|| | ---[ O.3.2: Floor 1 Silicon Chassis Clamps (8 Pins) ]------------------------------------------------------------- | || [O.3.2] FL1_CLM ||
+|| | chassis_mask:0x0F | ptr_bits:[32,64] | view_cols:[80,512] | view_rows:[24,200] | view_mode:[0,5]                   | || [O.3.2] FL1_BN1 ||
+|| | cacheline:[32,128] | simd_bytes:[8,64] | tier:[0,2] (Floor 1 physical elasticity envelope rails)                   | || [O.3.2] FL1_BN2 ||
+|| | ---[ O.3.3: Floor 2A..2G Primitives & Stack Budget Clamps (75 Pins) ]--------------------------------------------- | || [O.3.3] FL2_CLM ||
+|| | - - [ Group O.3.3.a: Floor 2A..2D Sentinels, Scanner, Trit & Integrity Clamps ] - - - - - - - - - - - - - - - - -  | || [O.3.3.a] FL2AD ||
+|| | [2A Sent] mask:0x07 | codes/dispatch/table:0x0F | escape_payload:[1,242] (0x08 NULL_LOCK mandatory)                | || [O.3.3.1] FL2A  ||
+|| | [2B Scan] mask:0x1F | types..path:0x0F | path_bytes:[32,4096] | path_depth:[2,64]                                  | || [O.3.3.2] FL2B1 ||
+|| | [2B Stk ] sch_str:[32,192] | sch_lyr:[16,96] | sch_ver:[16,64] | sec/key:[16,128] | val:[32,255] | rec:[8,256] |24 | || [O.3.3.2] FL2B2 ||
+|| | [2C Trit] mask:0x0F | types..cube:0x0F | cube_ord:[1,31102] | wall:[0,3] (0x08 NULL_LOCK mandatory)                | || [O.3.3.3] FL2C  ||
+|| | [2D Intg] mask:0x07 | fnv/crc/seal:0x0F | span:[64,1GiB] | seal_v2:88B | limb:0x0008                               | || [O.3.3.3] FL2D  ||
+|| | - - [ Group O.3.3.b: Floor 2E..2G Time, Std & Sovereign Vault Clamps ] - - - - - - - - - - - - - - - - - - - - - - | || [O.3.3.b] FL2EG ||
+|| | [2E Time] mask:0x07 | ticks/cal/pacer:0x0F | kHz:[1..10M] | yr:[1..9999] | sunset:[14..22] | limb:0x0010           | || [O.3.3.4] FL2E1 ||
+|| | [2E Pace] step_us:[250..1M] | delta_ms:[16..1000] | substeps:[1..16] | kairos_db:[10..90] | wdg_frames:[1..3600]   | || [O.3.3.4] FL2E2 ||
+|| | [2F Std ] mask:0x07 | arena/rbs/afm:0x0F | limb:0x0020 | bytes:[64..1G] | align:[1..4096] | slots:[1..65534]       | || [O.3.3.4] FL2F1 ||
+|| | [2F Ring] ring_cap:[2..32768] | seqlatch:[1..4096] | bitset_w:[1..128] | sort:[1..65535] | fmt_buf:[16..65535]     | || [O.3.3.4] FL2F2 ||
+|| | [2G Vlt ] mask:0x3F | 6 leaf_mode:0x0F | limb:0x0040 | rec:144 | blk:5 | tags:[8..24] | rights:48b | canon:31102   | || [O.3.3.5] FL2G  ||
+|| | ---[ O.3.4: Floor 3A Registers & Floor 3B ISA Clamps (18 Pins) ]-------------------------------------------------- | || [O.3.4] FL3_CLM ||
+|| | [3A Regs] mask:0x07 | bank:256B | slots:27 | cap48:48b | types/bank/tbl:0x0F | bus_aln:8 | lbl:16 | csr:[-13,-1]   | || [O.3.4] FL3A    ||
+|| | [3B ISA ] mask:0x0F | op/syn/dar/frm:0x0F | limb:0x0100 | max_inst_bytes:[1..15] | dar_grace:[1..16]               | || [O.3.4] FL3B    ||
+|| | ---[ O.3.5: Floor 4A..4F System, Memory & Covenant Surface Clamps (72 Pins) ]------------------------------------- | || [O.3.5] FL4_CLM ||
+|| | - - [ Group O.3.5.a: Floor 4A..4C Capabilities, VaultFS & Landmarks Clamps ] - - - - - - - - - - - - - - - - - - - | || [O.3.5.a] FL4AC ||
+|| | [4A Caps] mask:0x0F | types..probe:0x0F | therm:[5,80] | ram:[64,16384] | vram:[0,4096] | rung:[0,4] | off:[1,3]   | || [O.3.5.1] FL4A1 ||
+|| | [4A BusP] delta:[16,1000] | sub:[1,16] | hdrm:[5,100] | fb_ram:[64,65534] | fb_vram:[0,65534]                      | || [O.3.5.1] FL4A2 ||
+|| | [4B VFS ] mask:0x0F | 4 leaf:0x0F | limb:0x0400 | fds:[9..243] | mnt:[3..27] | sec:[512..4096] | slb:[1..64]       | || [O.3.5.1] FL4B1 ||
+|| | [4B OFD ] ext:13 | ch:[4..256] | xattrs:8 | health:8B | zone_t4:[-2..1] | spec:128B                                | || [O.3.5.1] FL4B2 ||
+|| | [4C Lmk ] mask:0x7F | limb:0x0800 | 7 leaf:0x0F | pa/va:[32..57] | map:[1..32] | cpu:[1..256] | numa:[1..8]        | || [O.3.5.2] FL4C1 ||
+|| | [4C Rec ] boot_mods:[1..16] | flight_slots:[8..256] | wx_perm_max:0x05 (strict W^X <= 0x05)                        | || [O.3.5.2] FL4C2 ||
+|| | - - [ Group O.3.5.b: Floor 4D..4F Embodiment, Sabbath & Quarantine Clamps ] - - - - - - - - - - - - - - - - - - -  | || [O.3.5.b] FL4DF ||
+|| | [4D Emb ] mask:0x03 | sbr/prs:0x0F | limb:0x1000 | ch:8 | conf:[100..1000] | lyr:[0..2] | stale:[16..10k]          | || [O.3.5.3] FL4D  ||
+|| | [4E Sab ] mask:0x03 | slf/sqs:0x0F | limb:0x2000 | fsm:11 | rest:[10..60k] | rec:[1..16] | fls:[16..10k]           | || [O.3.5.3] FL4E  ||
+|| | [4F Qrn ] mask:0x03 | cta/chc:0x0F | limb:0x8000 | cap:[8..64] | cps:96B | post:4 | card:48B                       | || [O.3.5.3] FL4F  ||
+|| | ---[ O.3.6: Floor 5 Dual Readers Hub & 17-Leaf Clamps (23 Pins) ]------------------------------------------------- | || [O.3.6] FL5_CLM ||
+|| | [5 Rdrs ] mask:0x1FFFF | limb:0x4000 | leaves:17 | rooms:18 | min_sec:[19,32] | pairs:[40,64] | 17x leaf_mode:0x0F | || [O.3.6] FL5_BND ||
+|| | ---[ O.3.7: Floor 6 Bedrock Capstone Orchestrator Clamps (6 Pins) ]----------------------------------------------- | || [O.3.7] FL6_CLM ||
+|| | [6 Bdk  ] mask:0xFFFF | limbs:16 | spec:128B | errs:6 | def_mode:0x0F | pairs:[40,64] (DualRail16 16-limb cap)     | || [O.3.7] FL6_BND ||
+|| | ---[ O.4.1: Optional Generated Header Seam & 2-Bit Provenance ]--------------------------------------------------- | || [O.4.1] SEAM    ||
+|| | - - [ Group O.4.1.a: Header Probe, Latch Macros & Provenance Bits ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 || | generated_header : bedrock/bedrock_config.gen.h | probe : __has_include("bedrock/bedrock_config.gen.h")            | || [O.4] SEAM_HDR  ||
 || | latch_macro : OMNI_BEDROCK_HAS_GEN_CONFIG | leaf_latch : OMNI_<LEAF>_HAS_GEN_CONFIG                                | || [O.4] SEAM_LTC  ||
 || | provenance_enum : [SRC_FALLBACK=0, SRC_CONFIG=1, SRC_DATA=2, SRC_CONFIG_DATA=3] (2-bit orthogonal bitmask)         | || [O.4] SEAM_PROV ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: For Everyday Builders: Safe factory rails; For Systems Engineers: Rank 0 `< configs ]` seam over `data/`.   : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA != CONFIG) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Floor 0..6 safety rails separating adjustable switches from immutable silicon stone.      : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: 220 `<CLAMP>` bounds guard all 328 valves before `bedrock_config.gen.h` emits.      : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Rank 0 `< configs ]` Kconfig stone twin (`tablet_opening.config`).         : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.config | wx_safe=true | zero_deps=true | zero_heap=true | python=false      : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | no_leak=true | audience=tri | schema_tier=standard              : || [O.6] POSTURE+  ||
+||   : @intake_posture+ subsections=9 | groups=9                                                                        : || [O.6] POSTURE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.2 identity, 220 clamps & optional seam locked cleanly before Block 3 entry.   : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 307 Bounded Bedrock Policy Valves           | [Z:+1] BODY     || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Org | B.1..B.8 Pass-1 | B.9..B.19 Fl 4..4F | B.20..B.21 Fl 5..6 | B.22 WHY & Contract              || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Monotonic Floor 0..6 Policy Valves (328/21) | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org | B.1..B.2 Fl 0..1 | B.3..B.10 Fl 2 | B.11..B.12 Fl 3 | B.13..B.18 Fl 4 | B.19..B.21 Fl 5..6   || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART & DATA-VS-CONFIG BOUNDARY SCHEMATIC | Z=0 CHAMBER ]------------------------------------+ || [B.0] ORG CHART ||
 || | ROOM 3.0: TRACK 0 POLICY CONTROL PANEL (`data/` AXIOMS -> `config/` VALVES -> `include/bedrock/` HEADERS)          | || [B.0] MAP       ||
-|| |  - [B.1] [Square]   Chassis Policy     : 15 knobs (hub 0x0F/0/1, target 64b/0, view 80..143x24..40/1, cells, prb). | || [B.0] COG_1     ||
-|| |  - [B.2] <Triangle> Stack Budgets      : 8 knobs (`schema` 96/48/32 B & `generic` 64/64/128 B, 64 rows, 24 cols).  | || [B.0] COG_2     ||
-|| |  - [B.3] <Triangle> Limb Routing       : 23 knobs (`ALL` direct include, 16 active limbs 0xFFFF, pass1 0x003F).    | || [B.0] COG_3     ||
-|| |  - [B.4] {Circle}   Scanner Policy     : 15 knobs (hub 0x1F/0/1, types..path 0x0F, 512B/32d, tab/CR, 143 & R1.1).  | || [B.0] COG_4     ||
-|| |  - [B.5] {Circle}   Prelude Policy     : 24 knobs (hub 0xFF/0, attrs, triad, word/ptr, order, bits, bytes, lift).  | || [B.0] COG_5     ||
-|| |  - [B.6] {Circle}   Sentinels Policy   : 13 knobs (hub 0x07/0/1, codes/dispatch/table 0x0F masks, esc 242B, scrub).| || [B.0] COG_6     ||
-|| |  - [B.7] {Circle}   Trit Policy        : 15 knobs (hub 0x0F/0/1, types/codec/arith/cube 0x0F, 31102 ord, wall).    | || [B.0] COG_7     ||
-|| |  - [B.8] {Circle}   Registers Policy   : 17 knobs (hub 0x07/0/1, leaf 0x0F, CSR RO, cap48, bus, scrub, table).     | || [B.0] COG_8     ||
-|| |  - [B.9] {Circle}   Capabilities Policy: 30 knobs (hub 0x0F, types/env/bus/probe 0x0F, rsv, therm, RAM/VRAM/bus).  | || [B.0] COG_9     ||
-|| |  - [B.10]{Circle}   Landmarks Policy   : 25 knobs (hub 0x7F/0/1, types..handoff 0x0F, PA/VA, W^X, 32-slot, CSR).   | || [B.0] COG_10    ||
-|| |  - [B.11]{Circle}   Integrity Policy   : 9 knobs (hub 0x07/0/1, fnv/crc/seal 0x0F, 64MiB spans, reject zero).      | || [B.0] COG_11    ||
-|| |  - [B.12]{Circle}   Time Policy        : 15 knobs (hub 0x07/0/1, ticks, civil+biblical cal/sunset, pacer, wdg).    | || [B.0] COG_12    ||
-|| |  - [B.13]{Circle}   Std Policy         : 14 knobs (hub 0x07/0/1, arena/slab, ring/seqlatch/bitset, sort & fmt).    | || [B.0] COG_13    ||
-|| |  - [B.14]{Circle}   Vault Policy       : 15 knobs (hub 0x3F/0/1, types, block, signet, covenant, scripture, wire). | || [B.0] COG_14    ||
-|| |  - [B.15]{Circle}   ISA Policy         : 15 knobs (hub 0x0F/0/1, opcodes 29/15B, @-4 syn, DAR grace=3, @-9 frame). | || [B.0] COG_15    ||
-|| |  - [B.16]{Circle}   VaultFS Policy     : 15 knobs (hub 0x0F/0/1, 243 FDs, 27 mnt, 512B/8x, OFD/xattr, Cap48/Acad). | || [B.0] COG_16    ||
-|| |  - [B.17]{Circle}   Embodiment Policy  : 11 knobs (hub 0x03/0/1, 8 ch, conf 500, ground truth, 3 HUD, stale 250).  | || [B.0] COG_17    ||
-|| |  - [B.18]{Circle}   Sabbath Policy     : 11 knobs (hub 0x03/0/1, conscience stop, sunset, rest 100, rec 16, wdg).  | || [B.0] COG_18    ||
-|| |  - [B.19]{Circle}   Quarantine Policy  : 11 knobs (hub 0x03/0/1, cap 64B, scrub, no-exec, standalone/export/redm). | || [B.0] COG_19    ||
-|| |  - [B.20]{Circle}   Readers Policy     : 3 knobs (hub 0x1FFFF, explicit 0, require_all 1; 17 leaves, 0 stubs).     | || [B.0] COG_20    ||
-|| |  - [B.21]{Circle}   Bedrock Policy     : 3 knobs (hub 0xFFFF, require_all 1, strict DualRail16 1; 16 limbs).       | || [B.0] COG_21    ||
+|| |  +-----------------+     +--------------------+     +-----------------------+     +----------------------------+   | || [VIS] PIPELINE  ||
+|| |  | data/abi (0x02) |---->| [axiom_clamps 219] |---->| 21 Tables (328 Valves)|---->| bedrock_config.gen.h (0x01)|   | || [VIS] FLOW_1    ||
+|| |  +-----------------+     +--------------------+     +-----------------------+     +-------------+--------------+   | || [VIS] FLOW_2    ||
+|| |                                                                                                 v                  | || [VIS] FLOW_3    ||
+|| |  [SRC_FALLBACK=0 | SRC_CONFIG=1 | SRC_DATA=2 | SRC_CONFIG_DATA=3] ===> 103 Headers (Fl 0..6 | 0xFFFF | 0x1FFFF)    | || [VIS] PROV_OUT  ||
+|| |  - [B.1..B.2]   Stratum I..II  (Fl 0..1) : Prelude (24) | Chassis (15) -> 39 valves.                               | || [B.0] STRAT_01  ||
+|| |  - [B.3..B.10]  Stratum III    (Fl 2A-2G): Sent(13)|Scan(15)|Stk(8)|Trit(15)|Int(9)|Time(15)|Std(14)|Vlt(15)->104. | || [B.0] STRAT_2   ||
+|| |  - [B.11..B.12] Stratum IV     (Fl 3A-3B): Registers (17) | ISA (15) -> 32 valves.                                 | || [B.0] STRAT_3   ||
+|| |  - [B.13..B.18] Stratum V      (Fl 4A-4F): Cap(30)|FS(15)|Lmk(25)|Emb(11)|Sab(11)|Qrn(11) -> 103 valves.           | || [B.0] STRAT_4   ||
+|| |  - [B.19..B.21] Stratum VI..VII(Fl 5..6) : Readers (22: hub + 17 leaves + 2 guards) | Routing (23) | Bdk (5) -> 50.| || [B.0] STRAT_56  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: [Square] CHASSIS DEFAULT & ELASTICITY POLICY (`[chassis_policy]`) | Z=0 CHAMBER ]-------------------------+ || [B.1] CHASSIS   ||
-|| | ROOM 3.1: FLOOR 1 HUB, REQUIRE_ALL, TARGET, VIEWPORT, CACHELINE, SIMD & PROBE VALVES                               | || [B.1] HEADER    ||
-|| | VALVE KEY                        | DEFAULT | CLAMP RAIL | TARGET CONSUMER                                          | || [HDR]           ||
-|| +----------------------------------+---------+------------+----------------------------------------------------------+ || [DIV]           ||
-|| | omni_view_default_cols           |      80 | [80, 512]  | include/bedrock/chassis/view.h fallback terminal columns | || [V_COLS]        ||
-|| | omni_view_default_rows           |      24 | [24, 200]  | include/bedrock/chassis/view.h fallback terminal rows    | || [V_ROWS]        ||
-|| | omni_chassis_ideal_cacheline     |      64 | [32, 128]  | include/bedrock/chassis/cells.h host coherency stride    | || [CACHE]         ||
-|| | omni_chassis_elastic_tier        |       1 | [0, 2]     | include/bedrock/chassis/cells.h default elasticity tier  | || [EL_TIER]       ||
-|| | omni_chassis_boot_tier           |       0 | [0, 2]     | include/bedrock/chassis/probe.h minimal survival boot    | || [BT_TIER]       ||
-|| | omni_chassis_def_mask_hex        |    0x0F | 0x00..0x0F | include/bedrock/chassis/chassis.h coherent auto-load     | || [C_MASK]        ||
-|| | omni_chassis_stage_explicit      |       0 | [0, 1]     | include/bedrock/chassis/chassis.h explicit staging latch | || [C_EXPL]        ||
-|| | omni_chassis_require_all_default |       1 | [0, 1]     | include/bedrock/chassis/chassis.h 0x0F closure default   | || [C_REQA]        ||
-|| | omni_target_ideal_ptr_bits       |      64 | [32, 64]   | include/bedrock/chassis/target.h ideal workstation ptr   | || [T_PTR]         ||
-|| | omni_target_allow_unknown_arch   |       0 | [0, 1]     | include/bedrock/chassis/target.h unknown ISA bring-up    | || [T_UNK]         ||
-|| | omni_view_ideal_cols             |     143 | [80, 512]  | include/bedrock/chassis/view.h Sovereign ideal columns   | || [V_IDEAL]       ||
-|| | omni_view_ideal_rows             |      40 | [24, 200]  | include/bedrock/chassis/view.h ideal console row height  | || [V_IDROW]       ||
-|| | omni_view_default_mode           |       1 | [0, 5]     | include/bedrock/chassis/view.h SERIAL_TTY default mode   | || [V_MODE]        ||
-|| | omni_chassis_ideal_simd          |      32 | [8, 64]    | include/bedrock/chassis/cells.h ideal AVX2 SIMD width    | || [SIMD]          ||
-|| | omni_probe_require_64bit         |       0 | [0, 1]     | include/bedrock/chassis/probe.h strict 64-bit host gate  | || [P_REQ64]       ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: <Triangle> ZERO-HEAP STACK BUFFER BUDGETS (`[stack_budgets]`) | Z=0 CHAMBER ]-----------------------------+ || [B.2] STACK     ||
-|| | ROOM 3.2: SCHEMA IDENTITY & GENERIC RECORD STACK CAPACITIES                                                        | || [B.2] HEADER    ||
-|| | VALVE KEY                | DEFAULT | CLAMP RAIL | BOUNDED STACK BUFFER PURPOSE                                     | || [HDR]           ||
-|| +--------------------------+---------+------------+------------------------------------------------------------------+ || [DIV]           ||
-|| | omni_schema_str_cap      |      96 | [32, 192]  | Max bytes for `id` / `name` / twin pointer strings               | || [SCH_STR]       ||
-|| | omni_schema_layer_cap    |      48 | [16, 96]   | Max bytes for `layer` directory label string                     | || [SCH_LYR]       ||
-|| | omni_schema_ver_cap      |      32 | [16, 64]   | Max bytes for semantic version string (`0.1.3-dev`)              | || [SCH_VER]       ||
-|| | omni_generic_sec_cap     |      64 | [16, 128]  | Max bytes for TOML `[section]` or tablet `ROOM` header           | || [GEN_SEC]       ||
-|| | omni_generic_key_cap     |      64 | [16, 128]  | Max bytes for generic record key identifier                      | || [GEN_KEY]       ||
-|| | omni_generic_val_cap     |     128 | [32, 255]  | Max bytes for generic record scalar or cell payload              | || [GEN_VAL]       ||
-|| | omni_generic_max_records |      64 | [8, 256]   | Max fixed-array rows per stack-allocated generic table           | || [GEN_REC]       ||
-|| | omni_generic_max_cols    |      24 | [4, 32]    | Max columns per pipe-delimited tablet row                        | || [GEN_COL]       ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: <Triangle> BEDROCK UMBRELLA LIMB ROUTING (`[limb_routing]`) | Z=0 CHAMBER ]-------------------------------+ || [B.3] ROUTING   ||
-|| | ROOM 3.3: `bedrock.h` DIRECT-INCLUDE & PER-LIMB FEATURE SWITCHBOARD                                                | || [B.3] HEADER    ||
-|| | default_direct_include : ALL | default_bedrock_mask_hex : 0xFFFF | pass1_compat_mask_hex : 0x003F | explicit : 0   | || [B.3] MODE      ||
-|| | active_16_limbs (1)    : sentinels, scan, trit, integrity, time, std, vault, registers, isa, capabilities, fs,     | || [B.3] LIMBS_ON1 ||
-|| |                          landmarks, embodiment, sabbath, readers, quarantine (0x0001..0x8000 = 0xFFFF; 0 stubs)    | || [B.3] LIMBS_ON2 ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.4: {Circle} FLOOR 2B SCANNER HUB & LEAF POLICY (`[scanner_policy]`) | Z=0 CHAMBER ]--------------------------+ || [B.4] SCAN_POL  ||
-|| | ROOM 3.4: FLOOR 2B HUB, TYPES, PARSE, VAULT & IDENTITY POLICY VALVES                                               | || [B.4] HEADER    ||
-|| | VALVE KEY                           | DEFAULT | CLAMP RAIL | TARGET FLOOR 2B SCANNER CONSUMER                      | || [HDR]           ||
-|| +-------------------------------------+---------+------------+-------------------------------------------------------+ || [DIV]           ||
-|| | omni_scan_def_mask_hex              |    0x1F | 0x00..0x1F | scan.h coherent auto-load Floor 2B DAG mask           | || [SC_MASK]       ||
-|| | omni_scan_stage_explicit            |       0 | [0, 1]     | scan.h explicit-staging default latch                 | || [SC_EXPL]       ||
-|| | omni_scan_require_all_default       |       1 | [0, 1]     | scan.h 0x1F full-closure default policy latch         | || [SC_REQA]       ||
-|| | omni_scan_types_def_mode_hex        |    0x0F | 0x08..0x0F | types.h 4-lane mode (0x08 WX_LOCK mandatory)          | || [ST_MODE]       ||
-|| | omni_scan_parse_def_mode_hex        |    0x0F | 0x08..0x0F | parse.h 4-lane mode (0x08 WX_LOCK mandatory)          | || [SP_MODE]       ||
-|| | omni_scan_parse_allow_tab_cr        |       1 | [0, 1]     | parse.h ASCII TAB/CR whitespace tolerance switch      | || [SP_TBCR]       ||
-|| | omni_scan_vault_def_mode_hex        |    0x0F | 0x08..0x0F | vault.h 4-lane mode (0x08 WX_LOCK mandatory)          | || [SV_MODE]       ||
-|| | omni_scan_vault_strict_143          |       1 | [0, 1]     | vault.h enforce Option A 143+1 LF = 144 B walls       | || [STR_143]       ||
-|| | omni_scan_allow_legacy_vault        |       0 | [0, 1]     | vault.h quarantine 140/100 legacy vaults off          | || [NO_LEG]        ||
-|| | omni_scan_identity_def_mode_hex     |    0x0F | 0x08..0x0F | identity.h 4-lane mode (0x08 WX_LOCK mandatory)       | || [SI_MODE]       ||
-|| | omni_scan_identity_require_complete |       1 | [0, 1]     | identity.h require all 5 core schema POD fields       | || [SI_COMP]       ||
-|| | omni_scan_identity_allow_room11     |       1 | [0, 1]     | identity.h allow ROOM 1.1 fallback schema extraction  | || [SI_RM11]       ||
-|| | omni_scan_path_def_mode_hex         |    0x0F | 0x08..0x0F | path.h 4-lane mode (0x08 WX_LOCK mandatory)           | || [PT_MODE]       ||
-|| | omni_scan_path_max_bytes            |     512 | [32, 4096] | path.h maximum semantic path/URI byte length          | || [PT_BYTS]       ||
-|| | omni_scan_path_max_depth            |      32 | [2, 64]    | path.h maximum '/' path segment depth ceiling         | || [PT_DPTH]       ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.5: {Circle} FLOOR 0 PRELUDE LEAF & HUB POLICY (`[prelude_policy]`) | Z=0 CHAMBER ]---------------------------+ || [B.5] PREL_POL  ||
-|| | ROOM 3.5: FLOOR 0 HUB MASK/STAGE, ALIGNMENT, TRIAD CATCH/QUAD, WORD WIDTH, BYTE & TRIT-LIFT VALVES                 | || [B.5] HEADER    ||
+|| +---[ B.1: [Square] FLOOR 0 PRELUDE POLICY (`[prelude_policy]`, 24 Valves) | Z=0 CHAMBER ]---------------------------+ || [B.1] PREL_POL  ||
+|| | ROOM 3.1: FLOOR 0 HUB (`B.1.1`), ATTRS/TRIAD/WIDTH (`B.1.2`), ORDER/BITS (`B.1.3`) & BYTES/LIFT (`B.1.4`)          | || [B.1] HEADER    ||
+|| | ---[ B.1.1: Floor 0 Prelude Policy Valve Table (24 Valves) ]------------------------------------------------------ | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Hub Routing, Attrs, Triad, Width, Order, Bits, Bytes & Lift ] - - - - - - - - - - - - - - - - | || [B.1.1.a] GRP   ||
 || | VALVE KEY                   | DEFAULT | CLAMP RAIL | TARGET FLOOR 0 HUB / LEAF CONSUMER                            | || [HDR]           ||
 || +-----------------------------+---------+------------+---------------------------------------------------------------+ || [DIV]           ||
 || | omni_prelude_def_mask_hex   |    0xFF | 0x00..0xFF | include/bedrock/prelude.h coherent auto-load DAG mask         | || [P_MASK]        ||
@@ -225,8 +207,28 @@
 || | omni_trit_lift_max_lo5      |      31 | [1, 31]    | include/bedrock/prelude/trit_lift.h upper 5-bit slot ceiling  | || [L_MAX]         ||
 || | omni_trit_lift_def_mode_hex |    0x0F | 0x08..0x0F | include/bedrock/prelude/trit_lift.h 4-lane (0x08 NULL_TRAP)   | || [L_MODE]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.6: {Circle} FLOOR 2A SENTINELS LEAF & HUB POLICY (`[sentinels_policy]`) | Z=0 CHAMBER ]----------------------+ || [B.6] SENT_POL  ||
-|| | ROOM 3.6: FLOOR 2A HUB, CODES, DISPATCH & TABLE MASK, EXPLICIT, ESCAPE, TRAP, PARITY & SCRUB VALVES                | || [B.6] HEADER    ||
+|| +---[ B.2: [Square] FLOOR 1 CHASSIS POLICY (`[chassis_policy]`, 15 Valves) | Z=0 CHAMBER ]---------------------------+ || [B.2] CHASSIS   ||
+|| | ROOM 3.2: FLOOR 1 HUB (`B.2.1`), TARGET (`B.2.2`), VIEW (`B.2.3`) & CELLS/PROBE (`B.2.4`) VALVES                   | || [B.2] HEADER    ||
+|| | VALVE KEY                        | DEFAULT | CLAMP RAIL | TARGET CONSUMER                                          | || [HDR]           ||
+|| +----------------------------------+---------+------------+----------------------------------------------------------+ || [DIV]           ||
+|| | omni_chassis_def_mask_hex        |    0x0F | 0x00..0x0F | include/bedrock/chassis/chassis.h coherent auto-load     | || [C_MASK]        ||
+|| | omni_chassis_stage_explicit      |       0 | [0, 1]     | include/bedrock/chassis/chassis.h explicit staging latch | || [C_EXPL]        ||
+|| | omni_chassis_require_all_default |       1 | [0, 1]     | include/bedrock/chassis/chassis.h 0x0F closure default   | || [C_REQA]        ||
+|| | omni_target_ideal_ptr_bits       |      64 | [32, 64]   | include/bedrock/chassis/target.h ideal workstation ptr   | || [T_PTR]         ||
+|| | omni_target_allow_unknown_arch   |       0 | [0, 1]     | include/bedrock/chassis/target.h unknown ISA bring-up    | || [T_UNK]         ||
+|| | omni_view_default_cols           |      80 | [80, 512]  | include/bedrock/chassis/view.h fallback terminal columns | || [V_COLS]        ||
+|| | omni_view_default_rows           |      24 | [24, 200]  | include/bedrock/chassis/view.h fallback terminal rows    | || [V_ROWS]        ||
+|| | omni_view_ideal_cols             |     143 | [80, 512]  | include/bedrock/chassis/view.h Sovereign ideal columns   | || [V_IDEAL]       ||
+|| | omni_view_ideal_rows             |      40 | [24, 200]  | include/bedrock/chassis/view.h ideal console row height  | || [V_IDROW]       ||
+|| | omni_view_default_mode           |       1 | [0, 5]     | include/bedrock/chassis/view.h SERIAL_TTY default mode   | || [V_MODE]        ||
+|| | omni_chassis_ideal_cacheline     |      64 | [32, 128]  | include/bedrock/chassis/cells.h host coherency stride    | || [CACHE]         ||
+|| | omni_chassis_ideal_simd          |      32 | [8, 64]    | include/bedrock/chassis/cells.h ideal AVX2 SIMD width    | || [SIMD]          ||
+|| | omni_chassis_elastic_tier        |       1 | [0, 2]     | include/bedrock/chassis/cells.h default elasticity tier  | || [EL_TIER]       ||
+|| | omni_chassis_boot_tier           |       0 | [0, 2]     | include/bedrock/chassis/probe.h minimal survival boot    | || [BT_TIER]       ||
+|| | omni_probe_require_64bit         |       0 | [0, 1]     | include/bedrock/chassis/probe.h strict 64-bit host gate  | || [P_REQ64]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: {Circle} FLOOR 2A SENTINELS POLICY (`[sentinels_policy]`, 13 Valves) | Z=0 CHAMBER ]----------------------+ || [B.3] SENT_POL  ||
+|| | ROOM 3.3: FLOOR 2A HUB (`B.3.1`), CODES (`B.3.2`) & DISPATCH/TABLE (`B.3.3`) POLICY VALVES                         | || [B.3] HEADER    ||
 || | VALVE KEY                          | DEFAULT | CLAMP RAIL | TARGET FLOOR 2A SENTINELS CONSUMER                     | || [HDR]           ||
 || +------------------------------------+---------+------------+--------------------------------------------------------+ || [DIV]           ||
 || | omni_sentinels_def_mask_hex        |    0x07 | 0x00..0x07 | sentinels.h coherent auto-load Floor 2A DAG mask       | || [S_MASK]        ||
@@ -243,8 +245,41 @@
 || | omni_table_strict_seed_parity      |       1 | [0, 1]     | table.h Leaf 1 ROM seed parity enforcement valve       | || [T_SEED]        ||
 || | omni_table_scrub_on_zero           |       1 | [0, 1]     | table.h volatile omni_memzero_fixed zero-scrub valve   | || [T_SCRB]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.7: {Circle} FLOOR 2C BALANCED TRIT LEAF & HUB POLICY (`[trit_policy]`) | Z=0 CHAMBER ]-----------------------+ || [B.7] TRIT_POL  ||
-|| | ROOM 3.7: FLOOR 2C HUB, TYPES, CODEC & ARITH MASK, NULL-TRAP, SUBWORD, TRYTE5/WORD27 & WALL VALVES                 | || [B.7] HEADER    ||
+|| +---[ B.4: {Circle} FLOOR 2B SCANNER POLICY (`[scanner_policy]`, 15 Valves) | Z=0 CHAMBER ]--------------------------+ || [B.4] SCAN_POL  ||
+|| | ROOM 3.4: FLOOR 2B HUB (`B.4.1`), TYPES/PARSE (`B.4.2`), VAULT/IDENTITY (`B.4.3`) & PATH (`B.4.4`) VALVES          | || [B.4] HEADER    ||
+|| | VALVE KEY                           | DEFAULT | CLAMP RAIL | TARGET FLOOR 2B SCANNER CONSUMER                      | || [HDR]           ||
+|| +-------------------------------------+---------+------------+-------------------------------------------------------+ || [DIV]           ||
+|| | omni_scan_def_mask_hex              |    0x1F | 0x00..0x1F | scan.h coherent auto-load Floor 2B DAG mask           | || [SC_MASK]       ||
+|| | omni_scan_stage_explicit            |       0 | [0, 1]     | scan.h explicit-staging default latch                 | || [SC_EXPL]       ||
+|| | omni_scan_require_all_default       |       1 | [0, 1]     | scan.h 0x1F full-closure default policy latch         | || [SC_REQA]       ||
+|| | omni_scan_types_def_mode_hex        |    0x0F | 0x08..0x0F | types.h 4-lane mode (0x08 WX_LOCK mandatory)          | || [ST_MODE]       ||
+|| | omni_scan_parse_def_mode_hex        |    0x0F | 0x08..0x0F | parse.h 4-lane mode (0x08 WX_LOCK mandatory)          | || [SP_MODE]       ||
+|| | omni_scan_parse_allow_tab_cr        |       1 | [0, 1]     | parse.h ASCII TAB/CR whitespace tolerance switch      | || [SP_TBCR]       ||
+|| | omni_scan_vault_def_mode_hex        |    0x0F | 0x08..0x0F | vault.h 4-lane mode (0x08 WX_LOCK mandatory)          | || [SV_MODE]       ||
+|| | omni_scan_vault_strict_143          |       1 | [0, 1]     | vault.h enforce Option A 143+1 LF = 144 B walls       | || [STR_143]       ||
+|| | omni_scan_allow_legacy_vault        |       0 | [0, 1]     | vault.h quarantine 140/100 legacy vaults off          | || [NO_LEG]        ||
+|| | omni_scan_identity_def_mode_hex     |    0x0F | 0x08..0x0F | identity.h 4-lane mode (0x08 WX_LOCK mandatory)       | || [SI_MODE]       ||
+|| | omni_scan_identity_require_complete |       1 | [0, 1]     | identity.h require all 5 core schema POD fields       | || [SI_COMP]       ||
+|| | omni_scan_identity_allow_room11     |       1 | [0, 1]     | identity.h allow ROOM 1.1 fallback schema extraction  | || [SI_RM11]       ||
+|| | omni_scan_path_def_mode_hex         |    0x0F | 0x08..0x0F | path.h 4-lane mode (0x08 WX_LOCK mandatory)           | || [PT_MODE]       ||
+|| | omni_scan_path_max_bytes            |     512 | [32, 4096] | path.h maximum semantic path/URI byte length          | || [PT_BYTS]       ||
+|| | omni_scan_path_max_depth            |      32 | [2, 64]    | path.h maximum '/' path segment depth ceiling         | || [PT_DPTH]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.5: <Triangle> ZERO-HEAP STACK BUDGETS (`[stack_budgets]`, 8 Valves) | Z=0 CHAMBER ]--------------------------+ || [B.5] STACK     ||
+|| | ROOM 3.5: SCHEMA IDENTITY (`B.5.1`) & GENERIC RECORD (`B.5.2`) STACK CAPACITIES                                    | || [B.5] HEADER    ||
+|| | VALVE KEY                | DEFAULT | CLAMP RAIL | BOUNDED STACK BUFFER PURPOSE                                     | || [HDR]           ||
+|| +--------------------------+---------+------------+------------------------------------------------------------------+ || [DIV]           ||
+|| | omni_schema_str_cap      |      96 | [32, 192]  | Max bytes for `id` / `name` / twin pointer strings               | || [SCH_STR]       ||
+|| | omni_schema_layer_cap    |      48 | [16, 96]   | Max bytes for `layer` directory label string                     | || [SCH_LYR]       ||
+|| | omni_schema_ver_cap      |      32 | [16, 64]   | Max bytes for semantic version string (`0.2.0-dev`)              | || [SCH_VER]       ||
+|| | omni_generic_sec_cap     |      64 | [16, 128]  | Max bytes for TOML `[section]` or tablet `ROOM` header           | || [GEN_SEC]       ||
+|| | omni_generic_key_cap     |      64 | [16, 128]  | Max bytes for generic record key identifier                      | || [GEN_KEY]       ||
+|| | omni_generic_val_cap     |     128 | [32, 255]  | Max bytes for generic record scalar or cell payload              | || [GEN_VAL]       ||
+|| | omni_generic_max_records |      64 | [8, 256]   | Max fixed-array rows per stack-allocated generic table           | || [GEN_REC]       ||
+|| | omni_generic_max_cols    |      24 | [4, 32]    | Max columns per pipe-delimited tablet row                        | || [GEN_COL]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.6: {Circle} FLOOR 2C BALANCED TRIT POLICY (`[trit_policy]`, 15 Valves) | Z=0 CHAMBER ]-----------------------+ || [B.6] TRIT_POL  ||
+|| | ROOM 3.6: FLOOR 2C HUB (`B.6.1`), TYPES (`B.6.2`) & CODEC/ARITH/CUBE (`B.6.3`) POLICY VALVES                       | || [B.6] HEADER    ||
 || | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2C TRIT CONSUMER                      | || [HDR]           ||
 || +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
 || | omni_trit_def_mask_hex                 |    0x0F | 0x00..0x0F | trit.h coherent auto-load Floor 2C DAG mask        | || [T_MASK]        ||
@@ -263,30 +298,123 @@
 || | omni_trit_cube_def_mode_hex            |    0x0F | 0x08..0x0F | cube.h 4-lane mode (0x08 NULL_LOCK mandatory)      | || [CU_MOD]        ||
 || | omni_trit_cube_max_ordinal             |   31102 | [1, 31102] | cube.h VX02 243-stride hypercube max verse ordinal | || [CU_ORD]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.8: {Circle} FLOOR 3 REGISTERS POLICY (`[registers_policy]`) | Z=0 CHAMBER ]----------------------------------+ || [B.8] REG_POL   ||
-|| | ROOM 3.8: FLOOR 3 HUB, LEAF MODES, CSR READ-ONLY, CAP48 ZERO, ZERO-UPPER & OPTION 4 SLOT VALVES                    | || [B.8] HEADER    ||
-|| | VALVE KEY                           | DEFAULT | CLAMP RAIL | TARGET FLOOR 3 REGISTERS CONSUMER                     | || [HDR]           ||
+|| +---[ B.7: {Circle} FLOOR 2D INTEGRITY POLICY (`[integrity_policy]`, 9 Valves) | Z=0 CHAMBER ]-----------------------+ || [B.7] INT_POL   ||
+|| | ROOM 3.7: FLOOR 2D HUB (`B.7.1`) & FNV-1A / CRC-32 / ALGO-02 V2.1 SEAL (`B.7.2`) POLICY VALVES                     | || [B.7] HEADER    ||
+|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2D INTEGRITY CONSUMER                 | || [HDR]           ||
+|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
+|| | omni_integrity_def_mask_hex            |    0x07 | 0x00..0x07 | integrity.h coherent 3-leaf Floor 2D DAG mask      | || [IN_MASK]       ||
+|| | omni_integrity_stage_explicit          |       0 | [0, 1]     | integrity.h explicit-staging default latch         | || [IN_EXPL]       ||
+|| | omni_integrity_require_all_default     |       1 | [0, 1]     | integrity.h 0x07 full-closure default policy latch | || [IN_REQA]       ||
+|| | omni_fnv_def_mode_hex                  |    0x0F | 0x08..0x0F | integrity/fnv.h 4-lane mode (0x08 NULL_LOCK)       | || [FN_MOD]        ||
+|| | omni_fnv_max_span_bytes                |67108864 | [64, 1GiB] | integrity/fnv.h max single-shot byte span cap      | || [FN_SPN]        ||
+|| | omni_crc_def_mode_hex                  |    0x0F | 0x08..0x0F | integrity/crc.h 4-lane mode (0x08 NULL_LOCK)       | || [CR_MOD]        ||
+|| | omni_crc_max_span_bytes                |67108864 | [64, 1GiB] | integrity/crc.h max single-shot byte span cap      | || [CR_SPN]        ||
+|| | omni_seal_def_mode_hex                 |    0x0F | 0x08..0x0F | integrity/seal.h 4-lane mode (0x08 NULL_LOCK)      | || [SL_MOD]        ||
+|| | omni_seal_reject_zero_digest           |       1 | [0, 1]     | integrity/seal.h reject all-zero digest/cipher     | || [SL_ZRO]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.8: {Circle} FLOOR 2E TIME POLICY (`[time_policy]`, 15 Valves) | Z=0 CHAMBER ]--------------------------------+ || [B.8] TIM_POL   ||
+|| | ROOM 3.8: FLOOR 2E HUB/TICKS (`B.8.1`), CIVIL+BIBLICAL CALENDAR (`B.8.2`) & KAIROS PACER (`B.8.3`) VALVES          | || [B.8] HEADER    ||
+|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2E TIME CONSUMER                      | || [HDR]           ||
+|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
+|| | omni_time_def_mask_hex                 |    0x07 | 0x00..0x07 | time.h coherent 3-leaf Floor 2E DAG mask           | || [TM_MASK]       ||
+|| | omni_time_stage_explicit               |       0 | [0, 1]     | time.h explicit-staging default latch              | || [TM_EXPL]       ||
+|| | omni_time_require_all_default          |       1 | [0, 1]     | time.h 0x07 full-closure default policy latch      | || [TM_REQA]       ||
+|| | omni_ticks_def_mode_hex                |    0x0F | 0x08..0x0F | time/ticks.h 4-lane mode (0x08 MONO_LOCK)          | || [TK_MOD]        ||
+|| | omni_ticks_nominal_khz                 | 1000000 | [1, 10M]   | time/ticks.h nominal clock rate (1 GHz ns ticks)   | || [TK_KHZ]        ||
+|| | omni_calendar_def_mode_hex             |    0x0F | 0x08..0x0F | time/calendar.h 4-lane mode (0x08 NULL_LOCK)       | || [CL_MOD]        ||
+|| | omni_calendar_min_year                 |    1970 | [1, 9999]  | time/calendar.h default minimum Gregorian year     | || [CL_MIN]        ||
+|| | omni_calendar_max_year                 |    9999 | [1, 9999]  | time/calendar.h default maximum Gregorian year     | || [CL_MAX]        ||
+|| | omni_calendar_sunset_hour              |      18 | [14, 22]   | time/calendar.h Gen 1:5 evening day-rollover hour  | || [CL_SUN]        ||
+|| | omni_pacer_def_mode_hex                |    0x0F | 0x08..0x0F | time/pacer.h 4-lane mode (0x08 WATCHDOG_LOCK)      | || [PC_MOD]        ||
+|| | omni_pacer_step_us                     |   16667 | [250, 1M]  | time/pacer.h fixed-step target microseconds (60Hz) | || [PC_STP]        ||
+|| | omni_pacer_max_delta_ms                |     100 | [16, 1000] | time/pacer.h spiral-of-death delta clamp (bus.h)   | || [PC_DLT]        ||
+|| | omni_pacer_max_substeps                |       3 | [1, 16]    | time/pacer.h max fixed substeps per frame (bus.h)  | || [PC_SUB]        ||
+|| | omni_pacer_kairos_deadband_pct         |      50 | [10, 90]   | time/pacer.h +/-pct steady Kairos cadence window   | || [PC_KDB]        ||
+|| | omni_pacer_watchdog_frames             |     120 | [1, 3600]  | time/pacer.h consecutive spiral clamps -> 0xFC     | || [PC_WDG]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.9: {Circle} FLOOR 2F STD POLICY (`[std_policy]`, 14 Valves) | Z=0 CHAMBER ]----------------------------------+ || [B.9] STD_POL   ||
+|| | ROOM 3.9: FLOOR 2F HUB (`B.9.1`), ARENA/SLAB (`B.9.2`) & RING/BITSET/ALGO/FMT (`B.9.3`) POLICY VALVES              | || [B.9] HEADER    ||
+|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2F STD CONSUMER                       | || [HDR]           ||
+|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
+|| | omni_std_def_mask_hex                  |    0x07 | 0x00..0x07 | std.h coherent 3-leaf Floor 2F DAG mask            | || [SD_MASK]       ||
+|| | omni_std_stage_explicit                |       0 | [0, 1]     | std.h explicit-staging default latch               | || [SD_EXPL]       ||
+|| | omni_std_require_all_default           |       1 | [0, 1]     | std.h 0x07 full-closure default policy latch       | || [SD_REQA]       ||
+|| | omni_arena_def_mode_hex                |    0x0F | 0x08..0x0F | std/arena.h 4-lane mode (0x08 ZERO_HEAP_LOCK)      | || [AR_MOD]        ||
+|| | omni_arena_max_bytes                   |67108864 | [64, 1GiB] | std/arena.h max bump arena byte ceiling            | || [AR_BYT]        ||
+|| | omni_arena_default_align               |       8 | [1, 4096]  | std/arena.h default pow2 alignment stride          | || [AR_ALN]        ||
+|| | omni_arena_max_slots                   |    8192 | [1, 65534] | std/arena.h max u16-indexed slab pool slots        | || [AR_SLT]        ||
+|| | omni_ring_bitset_def_mode_hex          |    0x0F | 0x08..0x0F | std/ring_bitset.h 4-lane mode (0x08 ORDER_LOCK)    | || [RB_MOD]        ||
+|| | omni_ring_max_cap_pow2                 |    4096 | [2, 32768] | std/ring_bitset.h max pow2 SPSC ring capacity      | || [RN_CAP]        ||
+|| | omni_seqlatch_max_retries              |     128 | [1, 4096]  | std/ring_bitset.h bounded SeqLatch snapshot retry  | || [SQ_RTR]        ||
+|| | omni_bitset_max_words                  |      64 | [1, 128]   | std/ring_bitset.h max 64-bit words per bitset      | || [BS_WRD]        ||
+|| | omni_algo_fmt_def_mode_hex             |    0x0F | 0x08..0x0F | std/algo_fmt.h 4-lane mode (0x08 BOUND_LOCK)       | || [AF_MOD]        ||
+|| | omni_algo_max_sort_elems               |   32768 | [1, 65535] | std/algo_fmt.h max slice sort element bound        | || [AL_SRT]        ||
+|| | omni_fmt_max_buf_bytes                 |   16384 | [16,65535] | std/algo_fmt.h max atomic ASCII fmt buffer bytes   | || [FM_BUF]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.10: {Circle} FLOOR 2G VAULT POLICY (`[vault_policy]`, 15 Valves) | Z=0 CHAMBER ]-----------------------------+ || [B.10] VLT_POL  ||
+|| | ROOM 3.10: FLOOR 2G HUB (`B.10.1`), TYPES/BLOCK/SIGNET (`B.10.2`) & COVENANT/SCRIPTURE/WIRE (`B.10.3`) VALVES      | || [B.10] HEADER   ||
+|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2G VAULT CONSUMER                     | || [HDR]           ||
+|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
+|| | omni_vault_def_mask_hex                |    0x3F | 0x00..0x3F | vault.h coherent 6-leaf Floor 2G DAG mask          | || [VL_MASK]       ||
+|| | omni_vault_stage_explicit              |       0 | [0, 1]     | vault.h explicit-staging default latch             | || [VL_EXPL]       ||
+|| | omni_vault_require_all_default         |       1 | [0, 1]     | vault.h 0x3F full-closure default policy latch     | || [VL_REQA]       ||
+|| | omni_vault_types_def_mode_hex          |    0x0F | 0x08..0x0F | vault/types.h 4-lane mode (0x08 GEOM_LOCK)         | || [VT_MOD]        ||
+|| | omni_vault_types_record_bytes          |     144 | [144, 144] | vault/types.h Option A fixed 144B record stride    | || [VT_REC]        ||
+|| | omni_vault_block_def_mode_hex          |    0x0F | 0x08..0x0F | vault/block.h 4-lane mode (0x08 ORDER_LOCK)        | || [VB_MOD]        ||
+|| | omni_vault_block_req_count             |       5 | [5, 5]     | vault/block.h immutable 5-Block lifecycle count    | || [VB_CNT]        ||
+|| | omni_vault_signet_def_mode_hex         |    0x0F | 0x08..0x0F | vault/signet.h 4-lane mode (0x08 SIGNET_LOCK)      | || [VS_MOD]        ||
+|| | omni_vault_signet_min_tags             |       8 | [8, 24]    | vault/signet.h Block 1 minimum core signet tags    | || [VS_TAG]        ||
+|| | omni_vault_covenant_def_mode_hex       |    0x0F | 0x08..0x0F | vault/covenant.h 4-lane mode (0x08 COVENANT_LOCK)  | || [VC_MOD]        ||
+|| | omni_vault_covenant_rights_bits        |      48 | [48, 48]   | vault/covenant.h @-8 48-bit rights mask ceiling    | || [VC_RIG]        ||
+|| | omni_vault_scripture_def_mode_hex      |    0x0F | 0x08..0x0F | vault/scripture.h 4-lane mode (0x08 SCR_LOCK)      | || [VR_MOD]        ||
+|| | omni_vault_scripture_canon_verses      |   31102 | 31102 exact| vault/scripture.h canonical VX02/V2.1 ceiling      | || [VR_VRS]        ||
+|| | omni_vault_wire_def_mode_hex           |    0x0F | 0x08..0x0F | vault/tablet_wire.h 4-lane mode (0x08 WIRE_LOCK)   | || [VW_MOD]        ||
+|| | omni_vault_wire_cols                   |     143 | [143, 143] | vault/tablet_wire.h Option A printable line cols   | || [VW_COL]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.11: {Circle} FLOOR 3A REGISTERS POLICY (`[registers_policy]`, 17 Valves) | Z=0 CHAMBER ]---------------------+ || [B.11] REG_POL  ||
+|| | ROOM 3.11: FLOOR 3A HUB (`B.11.1`), TYPES/OPTION 4 (`B.11.2`) & REGBANK/TABLE (`B.11.3`) VALVES                    | || [B.11] HEADER   ||
+|| | VALVE KEY                           | DEFAULT | CLAMP RAIL | TARGET FLOOR 3A REGISTERS CONSUMER                    | || [HDR]           ||
 || +-------------------------------------+---------+------------+-------------------------------------------------------+ || [DIV]           ||
-|| | omni_registers_def_mask_hex         |    0x07 | 0x00..0x07 | registers.h coherent 3-leaf Floor 3 DAG mask          | || [RG_MASK]       ||
+|| | omni_registers_def_mask_hex         |    0x07 | 0x00..0x07 | registers.h coherent 3-leaf Floor 3A DAG mask         | || [RG_MASK]       ||
 || | omni_registers_stage_explicit       |       0 | [0, 1]     | registers.h explicit-staging default latch            | || [RG_EXPL]       ||
 || | omni_registers_require_all          |       1 | [0, 1]     | registers.h 0x07 full-closure policy latch            | || [RG_REQ]        ||
 || | omni_reg_types_def_mode_hex         |    0x0F | 0x08..0x0F | registers/types.h 4-lane mode (0x08 Z0_LOCK mandatory)| || [RGT_MOD]       ||
 || | omni_reg_types_enable_subword_lanes |       1 | [0, 1]     | registers/types.h 4..32b sub-word lane policy switch  | || [RGT_SUB]       ||
-|| | omni_reg_bank_def_mode_hex          |    0x0F | 0x08..0x0F | registers/bank.h 4-lane mode (0x08 Z0_LOCK mandatory) | || [RGB_MOD]       ||
-|| | omni_reg_table_def_mode_hex         |    0x0F | 0x08..0x0F | registers/table.h 4-lane mode (0x08 Z0_LOCK mandatory)| || [RGL_MOD]       ||
-|| | omni_reg_guest_csr_readonly         |       1 | [0, 1]     | registers/bank.h guest -1..-13 write traps 0xF3/0xF9  | || [RG_CSRO]       ||
 || | omni_reg_enforce_cap48_zero         |       1 | [0, 1]     | registers/types.h Option 4 @-8 cap48 bits 48..63==0   | || [RG_CP48]       ||
-|| | omni_reg_subword_zero_upper         |       1 | [0, 1]     | registers/bank.h sub-word 4..32b write zeroes upper   | || [RG_ZUP]        ||
 || | omni_reg_hal_bus_ptr_slot           |      -7 | [-13, -1]  | registers/types.h Option 4 @-7 them/bus HAL pointer   | || [RG_BUS7]       ||
 || | omni_reg_cap_rights_slot            |      -8 | [-13, -1]  | registers/types.h Option 4 @-8 whose/rights 48b mask  | || [RG_CAP8]       ||
-|| | omni_reg_require_alias_parity       |       1 | [0, 1]     | registers/table.h enforce 54-token pronoun+alias map  | || [RG_ALIS]       ||
+|| | omni_reg_bank_def_mode_hex          |    0x0F | 0x08..0x0F | registers/bank.h 4-lane mode (0x08 Z0_LOCK mandatory) | || [RGB_MOD]       ||
+|| | omni_reg_guest_csr_readonly         |       1 | [0, 1]     | registers/bank.h guest -1..-13 write traps 0xF3/0xF9  | || [RG_CSRO]       ||
+|| | omni_reg_subword_zero_upper         |       1 | [0, 1]     | registers/bank.h sub-word 4..32b write zeroes upper   | || [RG_ZUP]        ||
 || | omni_reg_bank_enforce_bus_align     |       1 | [0, 1]     | registers/bank.h Option 4 @-7 8B bus ptr align guard  | || [RGB_BUS]       ||
 || | omni_reg_bank_scrub_on_reset        |       1 | [0, 1]     | registers/bank.h volatile omni_memzero_fixed scrub    | || [RGB_SCR]       ||
+|| | omni_reg_table_def_mode_hex         |    0x0F | 0x08..0x0F | registers/table.h 4-lane mode (0x08 Z0_LOCK mandatory)| || [RGL_MOD]       ||
+|| | omni_reg_require_alias_parity       |       1 | [0, 1]     | registers/table.h enforce 54-token pronoun+alias map  | || [RG_ALIS]       ||
 || | omni_reg_table_strict_seed_parity   |       1 | [0, 1]     | registers/table.h enforce exact plane/Z0 seed parity  | || [RGL_SED]       ||
 || | omni_reg_table_scrub_on_zero        |       1 | [0, 1]     | registers/table.h volatile omni_memzero_fixed zero    | || [RGL_SCR]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.9: {Circle} FLOOR 4A CAPABILITIES POLICY (`[capabilities_policy]`) | Z=0 CHAMBER ]---------------------------+ || [B.9] CAP_POL   ||
-|| | ROOM 3.9: FLOOR 4A SUB-HUB (0x0F), TYPES, ENVELOPE, @-7 BUS & PROBE POLICY VALVES                                  | || [B.9] HEADER    ||
+|| +---[ B.12: {Circle} FLOOR 3B ISA POLICY (`[isa_policy]`, 15 Valves) | Z=0 CHAMBER ]---------------------------------+ || [B.12] ISA_POL  ||
+|| | ROOM 3.12: FLOOR 3B HUB/OPCODES (`B.12.1`) & @-4 SYNDROME / DAR / @-9 TRAP FRAME (`B.12.2`) VALVES                 | || [B.12] HEADER   ||
+|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 3B ISA CONSUMER                       | || [HDR]           ||
+|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
+|| | omni_isa_def_mask_hex                  |    0x0F | 0x00..0x0F | isa.h coherent 4-leaf Floor 3B DAG mask            | || [IS_MASK]       ||
+|| | omni_isa_stage_explicit                |       0 | [0, 1]     | isa.h explicit-staging default latch               | || [IS_EXPL]       ||
+|| | omni_isa_require_all_default           |       1 | [0, 1]     | isa.h 0x0F full-closure default policy latch       | || [IS_REQA]       ||
+|| | omni_isa_opcodes_def_mode_hex          |    0x0F | 0x08..0x0F | isa/opcodes.h 4-lane mode (0x08 SENTINEL_LOCK)     | || [IO_MOD]        ||
+|| | omni_isa_opcodes_seed_count            |      29 | 29 exact   | isa/opcodes.h Page 0x00 canonical seed op count    | || [IO_SED]        ||
+|| | omni_isa_opcodes_max_inst_bytes        |      15 | [1, 15]    | isa/opcodes.h native machine byte cap (x86 15B)    | || [IO_MAX]        ||
+|| | omni_isa_syndrome_def_mode_hex         |    0x0F | 0x08..0x0F | isa/syndrome.h 4-lane mode (0x08 SENTINEL_LOCK)    | || [IY_MOD]        ||
+|| | omni_isa_syndrome_csr_slot             |      -4 | [-13, -1]  | isa/syndrome.h CSR @-4 itself/truth syndrome slot  | || [IY_CSR]        ||
+|| | omni_isa_syndrome_enforce_sentinel     |       1 | [0, 1]     | isa/syndrome.h enforce 0xF3..0xFF sentinel MSB     | || [IY_SNT]        ||
+|| | omni_isa_dar_def_mode_hex              |    0x0F | 0x08..0x0F | isa/dar.h 4-lane mode (0x08 DOUBLE_LOCK)           | || [ID_MOD]        ||
+|| | omni_isa_dar_grace_limit               |       3 | [1, 16]    | isa/dar.h 3-attempt grace before Double Lock       | || [ID_GRC]        ||
+|| | omni_isa_dar_academy_trial             |       0 | [0, 1]     | isa/dar.h OMNI_MODE_ACADEMY_TRIAL default switch   | || [ID_ACD]        ||
+|| | omni_isa_frame_def_mode_hex            |    0x0F | 0x08..0x0F | isa/frame.h 4-lane mode (0x08 WX_FRAME_LOCK)       | || [IF_MOD]        ||
+|| | omni_isa_frame_csr_slot                |      -9 | [-13, -1]  | isa/frame.h CSR @-9 any/irq symbolic tag slot      | || [IF_CSR]        ||
+|| | omni_isa_frame_scrub_on_clear          |       1 | [0, 1]     | isa/frame.h volatile omni_memzero_fixed 256B scrub | || [IF_SCR]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.13: {Circle} FLOOR 4A CAPABILITIES POLICY (`[capabilities_policy]`, 30 Valves) | Z=0 CHAMBER ]---------------+ || [B.13] CAP_POL  ||
+|| | ROOM 3.13: FLOOR 4A HUB/TYPES (`B.13.1`), ENVELOPE (`B.13.2`), @-7 BUS (`B.13.3`) & PROBE (`B.13.4`) VALVES        | || [B.13] HEADER   ||
 || | VALVE KEY                             | DEFAULT | CLAMP RAIL | TARGET FLOOR 4A CAPABILITIES CONSUMER               | || [HDR]           ||
 || +---------------------------------------+---------+------------+-----------------------------------------------------+ || [DIV]           ||
 || | omni_capabilities_def_mask_hex        |    0x0F | 0x00..0x0F | capabilities.h coherent 4-leaf Floor 4A DAG mask    | || [CP_MASK]       ||
@@ -320,8 +448,28 @@
 || | omni_cap_probe_fallback_ram_mib       |    4096 | [64,65534] | capabilities/probe.h fallback RAM budget (MiB)      | || [CP_RAM]        ||
 || | omni_cap_probe_fallback_vram_mib      |     512 | [0, 65534] | capabilities/probe.h fallback VRAM budget (MiB)     | || [CP_VRM]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.10: {Circle} FLOOR 4C LANDMARKS & FLIGHT-RECORDER POLICY (`[landmarks_policy]`) | Z=0 CHAMBER ]--------------+ || [B.10] LMK_POL  ||
-|| | ROOM 3.10: FLOOR 4C SUB-HUB (0x7F), TYPES, ADDRESSES, FIRMWARE, TOPOLOGY, MODULES, RECORDER & HANDOFF VALVES       | || [B.10] HEADER   ||
+|| +---[ B.14: {Circle} FLOOR 4B VAULTFS POLICY (`[fs_policy]`, 15 Valves) | Z=0 CHAMBER ]------------------------------+ || [B.14] FS_POL   ||
+|| | ROOM 3.14: FLOOR 4B HUB/TYPES (`B.14.1`) & 512B SECTOR / OFD1 / T4 ZONE AIRLOCK (`B.14.2`) VALVES                  | || [B.14] HEADER   ||
+|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 4B VAULTFS CONSUMER                   | || [HDR]           ||
+|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
+|| | omni_fs_def_mask_hex                   |    0x0F | 0x00..0x0F | fs.h coherent 4-leaf Floor 4B DAG mask             | || [FS_MASK]       ||
+|| | omni_fs_stage_explicit                 |       0 | [0, 1]     | fs.h explicit-staging default latch                | || [FS_EXPL]       ||
+|| | omni_fs_require_all_default            |       1 | [0, 1]     | fs.h 0x0F full-closure default policy latch        | || [FS_REQA]       ||
+|| | omni_fs_types_def_mode_hex             |    0x0F | 0x08..0x0F | fs/types.h 4-lane mode (0x08 WX_LOCK)              | || [FT_MOD]        ||
+|| | omni_fs_types_max_open_fds             |     243 | [9, 243]   | fs/types.h Tryte5 3^5 open file descriptor cap     | || [FT_FDS]        ||
+|| | omni_fs_types_max_mounts               |      27 | [3, 27]    | fs/types.h 3^3 active mount table ceiling          | || [FT_MNT]        ||
+|| | omni_fs_sector_def_mode_hex            |    0x0F | 0x08..0x0F | fs/sector.h 4-lane mode (0x08 SEAL_LOCK)           | || [FS_MOD]        ||
+|| | omni_fs_sector_bytes                   |     512 | [512, 4096]| fs/sector.h floppy-invariant sector byte stride    | || [FS_BYT]        ||
+|| | omni_fs_slab_sectors                   |       8 | [1, 64]    | fs/sector.h sectors per 4096B CoW slab             | || [FS_SLB]        ||
+|| | omni_fs_ofd_def_mode_hex               |    0x0F | 0x08..0x0F | fs/ofd.h 4-lane mode (0x08 DAG_CYCLE_LOCK)         | || [FO_MOD]        ||
+|| | omni_fs_ofd_max_children               |      64 | [4, 256]   | fs/ofd.h max child entries per OFD1 room           | || [FO_CHD]        ||
+|| | omni_fs_ofd_require_xattr_seal         |       1 | [0, 1]     | fs/ofd.h require Flip-the-Stone xattr signet seal  | || [FO_XAT]        ||
+|| | omni_fs_zone_def_mode_hex              |    0x0F | 0x08..0x0F | fs/zone.h 4-lane mode (0x08 AIRLOCK_LOCK)          | || [FZ_MOD]        ||
+|| | omni_fs_zone_enforce_cap48             |       1 | [0, 1]     | fs/zone.h enforce @-8 Cap48 mount attenuation      | || [FZ_C48]        ||
+|| | omni_fs_zone_academy_cow               |       1 | [0, 1]     | fs/zone.h redirect ACADEMY_TRIAL writes to CoW     | || [FZ_ACD]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.15: {Circle} FLOOR 4C LANDMARKS POLICY (`[landmarks_policy]`, 25 Valves) | Z=0 CHAMBER ]---------------------+ || [B.15] LMK_POL  ||
+|| | ROOM 3.15: FLOOR 4C HUB/TYPES/ADDR (`B.15.1`), FIRMWARE/TOPO/MOD (`B.15.2`) & RECORDER/HANDOFF (`B.15.3`)          | || [B.15] HEADER   ||
 || | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 4C LANDMARKS CONSUMER                 | || [HDR]           ||
 || +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
 || | omni_landmarks_def_mask_hex            |    0x7F | 0x00..0x7F | landmarks.h coherent 7-leaf Floor 4C DAG mask      | || [LM_MASK]       ||
@@ -350,121 +498,8 @@
 || | omni_lmk_handoff_scrub_on_abort        |       1 | [0, 1]     | landmarks/handoff.h zero-scrub 64B baton on abort  | || [LH_SCRB]       ||
 || | omni_lmk_handoff_strict_csr_bind       |       1 | [0, 1]     | landmarks/handoff.h enforce 4-CSR supervisor bind  | || [LH_CSR]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.11: {Circle} FLOOR 2D INTEGRITY HUB & LEAF POLICY (`[integrity_policy]`) | Z=0 CHAMBER ]---------------------+ || [B.11] INT_POL  ||
-|| | ROOM 3.11: FLOOR 2D SUB-HUB (0x07), FNV-1A, CRC-32/32C & SHA-256 / OMNI-SEAL-V2 POLICY VALVES                      | || [B.11] HEADER   ||
-|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2D INTEGRITY CONSUMER                 | || [HDR]           ||
-|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
-|| | omni_integrity_def_mask_hex            |    0x07 | 0x00..0x07 | integrity.h coherent 3-leaf Floor 2D DAG mask      | || [IN_MASK]       ||
-|| | omni_integrity_stage_explicit          |       0 | [0, 1]     | integrity.h explicit-staging default latch         | || [IN_EXPL]       ||
-|| | omni_integrity_require_all_default     |       1 | [0, 1]     | integrity.h 0x07 full-closure default policy latch | || [IN_REQA]       ||
-|| | omni_fnv_def_mode_hex                  |    0x0F | 0x08..0x0F | integrity/fnv.h 4-lane mode (0x08 NULL_LOCK)       | || [FN_MOD]        ||
-|| | omni_fnv_max_span_bytes                |67108864 | [64, 1GiB] | integrity/fnv.h max single-shot byte span cap      | || [FN_SPN]        ||
-|| | omni_crc_def_mode_hex                  |    0x0F | 0x08..0x0F | integrity/crc.h 4-lane mode (0x08 NULL_LOCK)       | || [CR_MOD]        ||
-|| | omni_crc_max_span_bytes                |67108864 | [64, 1GiB] | integrity/crc.h max single-shot byte span cap      | || [CR_SPN]        ||
-|| | omni_seal_def_mode_hex                 |    0x0F | 0x08..0x0F | integrity/seal.h 4-lane mode (0x08 NULL_LOCK)      | || [SL_MOD]        ||
-|| | omni_seal_reject_zero_digest           |       1 | [0, 1]     | integrity/seal.h reject all-zero digest/cipher     | || [SL_ZRO]        ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.12: {Circle} FLOOR 2E TIME HUB & LEAF POLICY (`[time_policy]`) | Z=0 CHAMBER ]-------------------------------+ || [B.12] TIM_POL  ||
-|| | ROOM 3.12: FLOOR 2E SUB-HUB (0x07), TICKS, CIVIL+BIBLICAL CALENDAR (SUNSET=18H) & KAIROS PACER VALVES              | || [B.12] HEADER   ||
-|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2E TIME CONSUMER                      | || [HDR]           ||
-|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
-|| | omni_time_def_mask_hex                 |    0x07 | 0x00..0x07 | time.h coherent 3-leaf Floor 2E DAG mask           | || [TM_MASK]       ||
-|| | omni_time_stage_explicit               |       0 | [0, 1]     | time.h explicit-staging default latch              | || [TM_EXPL]       ||
-|| | omni_time_require_all_default          |       1 | [0, 1]     | time.h 0x07 full-closure default policy latch      | || [TM_REQA]       ||
-|| | omni_ticks_def_mode_hex                |    0x0F | 0x08..0x0F | time/ticks.h 4-lane mode (0x08 MONO_LOCK)          | || [TK_MOD]        ||
-|| | omni_ticks_nominal_khz                 | 1000000 | [1, 10M]   | time/ticks.h nominal clock rate (1 GHz ns ticks)   | || [TK_KHZ]        ||
-|| | omni_calendar_def_mode_hex             |    0x0F | 0x08..0x0F | time/calendar.h 4-lane mode (0x08 NULL_LOCK)       | || [CL_MOD]        ||
-|| | omni_calendar_min_year                 |    1970 | [1, 9999]  | time/calendar.h default minimum Gregorian year     | || [CL_MIN]        ||
-|| | omni_calendar_max_year                 |    9999 | [1, 9999]  | time/calendar.h default maximum Gregorian year     | || [CL_MAX]        ||
-|| | omni_calendar_sunset_hour              |      18 | [14, 22]   | time/calendar.h Gen 1:5 evening day-rollover hour  | || [CL_SUN]        ||
-|| | omni_pacer_def_mode_hex                |    0x0F | 0x08..0x0F | time/pacer.h 4-lane mode (0x08 WATCHDOG_LOCK)      | || [PC_MOD]        ||
-|| | omni_pacer_step_us                     |   16667 | [250, 1M]  | time/pacer.h fixed-step target microseconds (60Hz) | || [PC_STP]        ||
-|| | omni_pacer_max_delta_ms                |     100 | [16, 1000] | time/pacer.h spiral-of-death delta clamp (bus.h)   | || [PC_DLT]        ||
-|| | omni_pacer_max_substeps                |       3 | [1, 16]    | time/pacer.h max fixed substeps per frame (bus.h)  | || [PC_SUB]        ||
-|| | omni_pacer_kairos_deadband_pct         |      50 | [10, 90]   | time/pacer.h +/-pct steady Kairos cadence window   | || [PC_KDB]        ||
-|| | omni_pacer_watchdog_frames             |     120 | [1, 3600]  | time/pacer.h consecutive spiral clamps -> 0xFC     | || [PC_WDG]        ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.13: {Circle} FLOOR 2F STD HUB & LEAF POLICY (`[std_policy]`) | Z=0 CHAMBER ]---------------------------------+ || [B.13] STD_POL  ||
-|| | ROOM 3.13: FLOOR 2F SUB-HUB (0x07), ARENA/SLAB, RING/SEQLATCH/BITSET & ALGO/FMT POLICY VALVES                      | || [B.13] HEADER   ||
-|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2F STD CONSUMER                       | || [HDR]           ||
-|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
-|| | omni_std_def_mask_hex                  |    0x07 | 0x00..0x07 | std.h coherent 3-leaf Floor 2F DAG mask            | || [SD_MASK]       ||
-|| | omni_std_stage_explicit                |       0 | [0, 1]     | std.h explicit-staging default latch               | || [SD_EXPL]       ||
-|| | omni_std_require_all_default           |       1 | [0, 1]     | std.h 0x07 full-closure default policy latch       | || [SD_REQA]       ||
-|| | omni_arena_def_mode_hex                |    0x0F | 0x08..0x0F | std/arena.h 4-lane mode (0x08 ZERO_HEAP_LOCK)      | || [AR_MOD]        ||
-|| | omni_arena_max_bytes                   |67108864 | [64, 1GiB] | std/arena.h max bump arena byte ceiling            | || [AR_BYT]        ||
-|| | omni_arena_default_align               |       8 | [1, 4096]  | std/arena.h default pow2 alignment stride          | || [AR_ALN]        ||
-|| | omni_arena_max_slots                   |    8192 | [1, 65534] | std/arena.h max u16-indexed slab pool slots        | || [AR_SLT]        ||
-|| | omni_ring_bitset_def_mode_hex          |    0x0F | 0x08..0x0F | std/ring_bitset.h 4-lane mode (0x08 ORDER_LOCK)    | || [RB_MOD]        ||
-|| | omni_ring_max_cap_pow2                 |    4096 | [2, 32768] | std/ring_bitset.h max pow2 SPSC ring capacity      | || [RN_CAP]        ||
-|| | omni_seqlatch_max_retries              |     128 | [1, 4096]  | std/ring_bitset.h bounded SeqLatch snapshot retry  | || [SQ_RTR]        ||
-|| | omni_bitset_max_words                  |      64 | [1, 128]   | std/ring_bitset.h max 64-bit words per bitset      | || [BS_WRD]        ||
-|| | omni_algo_fmt_def_mode_hex             |    0x0F | 0x08..0x0F | std/algo_fmt.h 4-lane mode (0x08 BOUND_LOCK)       | || [AF_MOD]        ||
-|| | omni_algo_max_sort_elems               |   32768 | [1, 65535] | std/algo_fmt.h max slice sort element bound        | || [AL_SRT]        ||
-|| | omni_fmt_max_buf_bytes                 |   16384 | [16,65535] | std/algo_fmt.h max atomic ASCII fmt buffer bytes   | || [FM_BUF]        ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.14: {Circle} FLOOR 2G VAULT HUB & LEAF POLICY (`[vault_policy]`) | Z=0 CHAMBER ]-----------------------------+ || [B.14] VLT_POL  ||
-|| | ROOM 3.14: FLOOR 2G SUB-HUB (0x3F), TYPES, BLOCK, SIGNET, COVENANT, SCRIPTURE & WIRE POLICY VALVES                 | || [B.14] HEADER   ||
-|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 2G VAULT CONSUMER                     | || [HDR]           ||
-|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
-|| | omni_vault_def_mask_hex                |    0x3F | 0x00..0x3F | vault.h coherent 6-leaf Floor 2G DAG mask          | || [VL_MASK]       ||
-|| | omni_vault_stage_explicit              |       0 | [0, 1]     | vault.h explicit-staging default latch             | || [VL_EXPL]       ||
-|| | omni_vault_require_all_default         |       1 | [0, 1]     | vault.h 0x3F full-closure default policy latch     | || [VL_REQA]       ||
-|| | omni_vault_types_def_mode_hex          |    0x0F | 0x08..0x0F | vault/types.h 4-lane mode (0x08 GEOM_LOCK)         | || [VT_MOD]        ||
-|| | omni_vault_types_record_bytes          |     144 | [144, 144] | vault/types.h Option A fixed 144B record stride    | || [VT_REC]        ||
-|| | omni_vault_block_def_mode_hex          |    0x0F | 0x08..0x0F | vault/block.h 4-lane mode (0x08 ORDER_LOCK)        | || [VB_MOD]        ||
-|| | omni_vault_block_req_count             |       5 | [5, 5]     | vault/block.h immutable 5-Block lifecycle count    | || [VB_CNT]        ||
-|| | omni_vault_signet_def_mode_hex         |    0x0F | 0x08..0x0F | vault/signet.h 4-lane mode (0x08 SIGNET_LOCK)      | || [VS_MOD]        ||
-|| | omni_vault_signet_min_tags             |       8 | [8, 24]    | vault/signet.h Block 1 minimum core signet tags    | || [VS_TAG]        ||
-|| | omni_vault_covenant_def_mode_hex       |    0x0F | 0x08..0x0F | vault/covenant.h 4-lane mode (0x08 COVENANT_LOCK)  | || [VC_MOD]        ||
-|| | omni_vault_covenant_rights_bits        |      48 | [48, 48]   | vault/covenant.h @-8 48-bit rights mask ceiling    | || [VC_RIG]        ||
-|| | omni_vault_scripture_def_mode_hex      |    0x0F | 0x08..0x0F | vault/scripture.h 4-lane mode (0x08 SCR_LOCK)      | || [VR_MOD]        ||
-|| | omni_vault_scripture_canon_verses      |   31102 | 31102 exact| vault/scripture.h canonical VX02 verse ceiling     | || [VR_VRS]        ||
-|| | omni_vault_wire_def_mode_hex           |    0x0F | 0x08..0x0F | vault/tablet_wire.h 4-lane mode (0x08 WIRE_LOCK)   | || [VW_MOD]        ||
-|| | omni_vault_wire_cols                   |     143 | [143, 143] | vault/tablet_wire.h Option A printable line cols   | || [VW_COL]        ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.15: {Circle} FLOOR 3B ISA HUB & LEAF POLICY (`[isa_policy]`) | Z=0 CHAMBER ]---------------------------------+ || [B.15] ISA_POL  ||
-|| | ROOM 3.15: FLOOR 3B SUB-HUB (0x0F), PAGED OPCODES, @-4 SYNDROME, PASSIVE DAR & 256B TRAP FRAME VALVES              | || [B.15] HEADER   ||
-|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 3B ISA CONSUMER                       | || [HDR]           ||
-|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
-|| | omni_isa_def_mask_hex                  |    0x0F | 0x00..0x0F | isa.h coherent 4-leaf Floor 3B DAG mask            | || [IS_MASK]       ||
-|| | omni_isa_stage_explicit                |       0 | [0, 1]     | isa.h explicit-staging default latch               | || [IS_EXPL]       ||
-|| | omni_isa_require_all_default           |       1 | [0, 1]     | isa.h 0x0F full-closure default policy latch       | || [IS_REQA]       ||
-|| | omni_isa_opcodes_def_mode_hex          |    0x0F | 0x08..0x0F | isa/opcodes.h 4-lane mode (0x08 SENTINEL_LOCK)     | || [IO_MOD]        ||
-|| | omni_isa_opcodes_seed_count            |      29 | 29 exact   | isa/opcodes.h Page 0x00 canonical seed op count    | || [IO_SED]        ||
-|| | omni_isa_opcodes_max_inst_bytes        |      15 | [1, 15]    | isa/opcodes.h native machine byte cap (x86 15B)    | || [IO_MAX]        ||
-|| | omni_isa_syndrome_def_mode_hex         |    0x0F | 0x08..0x0F | isa/syndrome.h 4-lane mode (0x08 SENTINEL_LOCK)    | || [IY_MOD]        ||
-|| | omni_isa_syndrome_csr_slot             |      -4 | [-13, -1]  | isa/syndrome.h CSR @-4 itself/truth syndrome slot  | || [IY_CSR]        ||
-|| | omni_isa_syndrome_enforce_sentinel     |       1 | [0, 1]     | isa/syndrome.h enforce 0xF3..0xFF sentinel MSB     | || [IY_SNT]        ||
-|| | omni_isa_dar_def_mode_hex              |    0x0F | 0x08..0x0F | isa/dar.h 4-lane mode (0x08 DOUBLE_LOCK)           | || [ID_MOD]        ||
-|| | omni_isa_dar_grace_limit               |       3 | [1, 16]    | isa/dar.h 3-attempt grace before Double Lock       | || [ID_GRC]        ||
-|| | omni_isa_dar_academy_trial             |       0 | [0, 1]     | isa/dar.h OMNI_MODE_ACADEMY_TRIAL default switch   | || [ID_ACD]        ||
-|| | omni_isa_frame_def_mode_hex            |    0x0F | 0x08..0x0F | isa/frame.h 4-lane mode (0x08 WX_FRAME_LOCK)       | || [IF_MOD]        ||
-|| | omni_isa_frame_csr_slot                |      -9 | [-13, -1]  | isa/frame.h CSR @-9 any/irq symbolic tag slot      | || [IF_CSR]        ||
-|| | omni_isa_frame_scrub_on_clear          |       1 | [0, 1]     | isa/frame.h volatile omni_memzero_fixed 256B scrub | || [IF_SCR]        ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.16: {Circle} FLOOR 4B VAULTFS HUB & LEAF POLICY (`[fs_policy]`) | Z=0 CHAMBER ]------------------------------+ || [B.16] FS_POL   ||
-|| | ROOM 3.16: FLOOR 4B SUB-HUB (0x0F), TYPES (243 FDs/27 MNT), 512B SECTOR, OFD/XATTR & T4 ZONE AIRLOCK VALVES        | || [B.16] HEADER   ||
-|| | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 4B VAULTFS CONSUMER                   | || [HDR]           ||
-|| +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
-|| | omni_fs_def_mask_hex                   |    0x0F | 0x00..0x0F | fs.h coherent 4-leaf Floor 4B DAG mask             | || [FS_MASK]       ||
-|| | omni_fs_stage_explicit                 |       0 | [0, 1]     | fs.h explicit-staging default latch                | || [FS_EXPL]       ||
-|| | omni_fs_require_all_default            |       1 | [0, 1]     | fs.h 0x0F full-closure default policy latch        | || [FS_REQA]       ||
-|| | omni_fs_types_def_mode_hex             |    0x0F | 0x08..0x0F | fs/types.h 4-lane mode (0x08 WX_LOCK)              | || [FT_MOD]        ||
-|| | omni_fs_types_max_open_fds             |     243 | [9, 243]   | fs/types.h Tryte5 3^5 open file descriptor cap     | || [FT_FDS]        ||
-|| | omni_fs_types_max_mounts               |      27 | [3, 27]    | fs/types.h 3^3 active mount table ceiling          | || [FT_MNT]        ||
-|| | omni_fs_sector_def_mode_hex            |    0x0F | 0x08..0x0F | fs/sector.h 4-lane mode (0x08 SEAL_LOCK)           | || [FS_MOD]        ||
-|| | omni_fs_sector_bytes                   |     512 | [512, 4096]| fs/sector.h floppy-invariant sector byte stride    | || [FS_BYT]        ||
-|| | omni_fs_slab_sectors                   |       8 | [1, 64]    | fs/sector.h sectors per 4096B CoW slab             | || [FS_SLB]        ||
-|| | omni_fs_ofd_def_mode_hex               |    0x0F | 0x08..0x0F | fs/ofd.h 4-lane mode (0x08 DAG_CYCLE_LOCK)         | || [FO_MOD]        ||
-|| | omni_fs_ofd_max_children               |      64 | [4, 256]   | fs/ofd.h max child entries per OFD1 room           | || [FO_CHD]        ||
-|| | omni_fs_ofd_require_xattr_seal         |       1 | [0, 1]     | fs/ofd.h require Flip-the-Stone xattr signet seal  | || [FO_XAT]        ||
-|| | omni_fs_zone_def_mode_hex              |    0x0F | 0x08..0x0F | fs/zone.h 4-lane mode (0x08 AIRLOCK_LOCK)          | || [FZ_MOD]        ||
-|| | omni_fs_zone_enforce_cap48             |       1 | [0, 1]     | fs/zone.h enforce @-8 Cap48 mount attenuation      | || [FZ_C48]        ||
-|| | omni_fs_zone_academy_cow               |       1 | [0, 1]     | fs/zone.h redirect ACADEMY_TRIAL writes to CoW     | || [FZ_ACD]        ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.17: {Circle} FLOOR 4D EMBODIMENT HUB & LEAF POLICY (`[embodiment_policy]`) | Z=0 CHAMBER ]-------------------+ || [B.17] EMB_POL  ||
-|| | ROOM 3.17: FLOOR 4D SUB-HUB (0x03), 8-CH SENSORIUM BRIDGE & 3-LAYER HUD PRESENCE POLICY VALVES                     | || [B.17] HEADER   ||
+|| +---[ B.16: {Circle} FLOOR 4D EMBODIMENT POLICY (`[embodiment_policy]`, 11 Valves) | Z=0 CHAMBER ]-------------------+ || [B.16] EMB_POL  ||
+|| | ROOM 3.16: FLOOR 4D HUB/SENSORIUM (`B.16.1`) & 3-LAYER HUD5 PRESENCE (`B.16.2`) VALVES                             | || [B.16] HEADER   ||
 || | VALVE KEY                                 | DEFAULT | CLAMP RAIL | TARGET FLOOR 4D EMBODIMENT CONSUMER             | || [HDR]           ||
 || +-------------------------------------------+---------+------------+-------------------------------------------------+ || [DIV]           ||
 || | omni_embodiment_def_mask_hex              |    0x03 | 0x00..0x03 | embodiment.h coherent 2-leaf Floor 4D DAG mask  | || [EM_MSK]        ||
@@ -479,8 +514,8 @@
 || | omni_presence_max_stale_ms                |     250 | [16,10000] | embodiment/presence.h max heartbeat staleness   | || [PR_STL]        ||
 || | omni_presence_require_parity              |       1 | [0, 1]     | embodiment/presence.h enforce 3-layer parity    | || [PR_PAR]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.18: {Circle} FLOOR 4E SABBATH HUB & LEAF POLICY (`[sabbath_policy]`) | Z=0 CHAMBER ]-------------------------+ || [B.18] SAB_POL  ||
-|| | ROOM 3.18: FLOOR 4E SUB-HUB (0x03), 11-STATE LIVING LIFECYCLE FSM, SELAH & 0x5342 QUIESCE FENCE VALVES             | || [B.18] HEADER   ||
+|| +---[ B.17: {Circle} FLOOR 4E SABBATH POLICY (`[sabbath_policy]`, 11 Valves) | Z=0 CHAMBER ]-------------------------+ || [B.17] SAB_POL  ||
+|| | ROOM 3.17: FLOOR 4E HUB/LIFECYCLE (`B.17.1`) & 0x5342 QUIESCE FENCE (`B.17.2`) POLICY VALVES                       | || [B.17] HEADER   ||
 || | VALVE KEY                                    | DEFAULT | CLAMP RAIL | TARGET FLOOR 4E SABBATH CONSUMER             | || [HDR]           ||
 || +----------------------------------------------+---------+------------+----------------------------------------------+ || [DIV]           ||
 || | omni_sabbath_def_mask_hex                    |    0x03 | 0x00..0x03 | sabbath.h coherent 2-leaf Floor 4E DAG mask  | || [SA_MSK]        ||
@@ -495,8 +530,8 @@
 || | omni_sabbath_quiesce_flush_timeout_ms        |     500 | [16,10000] | sabbath/quiesce.h CoW/NVMe drain timeout ms  | || [SQ_FLS]        ||
 || | omni_sabbath_quiesce_require_watchdog_park   |       1 | [0, 1]     | sabbath/quiesce.h require watchdog park gate | || [SQ_WDG]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.19: {Circle} FLOOR 4F QUARANTINE HUB & LEAF POLICY (`[quarantine_policy]`) | Z=0 CHAMBER ]-------------------+ || [B.19] QRN_POL  ||
-|| | ROOM 3.19: FLOOR 4F MSB SUB-HUB (0x03), 96B W^X AIRLOCK/SANDBOX & 64B LIVING COVENANT CHOICE VALVES                | || [B.19] HEADER   ||
+|| +---[ B.18: {Circle} FLOOR 4F QUARANTINE POLICY (`[quarantine_policy]`, 11 Valves) | Z=0 CHAMBER ]-------------------+ || [B.18] QRN_POL  ||
+|| | ROOM 3.18: FLOOR 4F MSB HUB/AIRLOCK (`B.18.1`) & 64B COVENANT CHOICE (`B.18.2`) POLICY VALVES                      | || [B.18] HEADER   ||
 || | VALVE KEY                              | DEFAULT | CLAMP RAIL | TARGET FLOOR 4F QUARANTINE CONSUMER                | || [HDR]           ||
 || +----------------------------------------+---------+------------+----------------------------------------------------+ || [DIV]           ||
 || | omni_quarantine_def_mask_hex           |    0x03 | 0x00..0x03 | quarantine.h coherent 2-leaf Floor 4F MSB DAG mask | || [QR_MSK]        ||
@@ -511,72 +546,195 @@
 || | omni_choice_guarantee_export           |       1 | [1, 1]     | quarantine/choice.h forbid holding data hostage    | || [CH_EXP]        ||
 || | omni_choice_allow_redemption           |       1 | [0, 1]     | quarantine/choice.h allow reconcile_seed return    | || [CH_RDM]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.20: {Circle} FLOOR 5 READERS HUB POLICY (`[readers_policy]`) | Z=0 CHAMBER ]---------------------------------+ || [B.20] RDR_POL  ||
-|| | ROOM 3.20: FLOOR 5 SUB-HUB (0x1FFFF | 17 ACTIVE LEAVES | 0 STUBS | LIMB 0x4000) POLICY VALVES                      | || [B.20] HEADER   ||
+|| +---[ B.19: {Circle} FLOOR 5 DUAL READERS HUB & 17-LEAF POLICY (`[readers_policy]`, 22 Valves) | Z=0 CHAMBER ]-------+ || [B.19] RDR_POL  ||
+|| | ROOM 3.19: FLOOR 5 HUB/GUARDS (`B.19.1`), PASS-1 (`B.19.2`), DOMAIN 2C..4F (`B.19.3`) & CFG/PROF (`B.19.4`)        | || [B.19] HEADER   ||
+|| | ---[ B.19.1: Floor 5 Readers Hub & 17-Leaf Policy Table (22 Valves) ]--------------------------------------------- | || [B.19.1] SUB    ||
+|| | - - [ Group B.19.1.a: Hub Guards, Pass-1, Domain 2C..4F & Config/Profile Modes ] - - - - - - - - - - - - - - - - - | || [B.19.1.a] GRP  ||
 || | VALVE KEY                              | DEFAULT | CLAMP RAIL   | TARGET FLOOR 5 READERS CONSUMER                  | || [HDR]           ||
 || +----------------------------------------+---------+--------------+--------------------------------------------------+ || [DIV]           ||
 || | omni_readers_def_mask_hex              | 0x1FFFF | 0..0x1FFFF   | readers.h coherent 17-leaf Floor 5 mask          | || [RD_MSK]        ||
 || | omni_readers_stage_explicit_cfg        |       0 | [0, 1]       | readers.h explicit-staging default latch         | || [RD_EXP]        ||
 || | omni_readers_require_all               |       1 | [0, 1]       | readers.h 0x1FFFF full-closure policy latch      | || [RD_REQ]        ||
+|| | omni_readers_enforce_wx_halt           |       1 | [0, 1]       | readers/* mandatory #! shebang W^X HALT lock     | || [RD_WX]         ||
+|| | omni_readers_strict_twin_parity        |       1 | [0, 1]       | readers/* byte-exact TOML <-> .tablet twin gate  | || [RD_PAR]        ||
+|| | omni_reader_sentinels_def_mode_hex     |    0x0F | 0x08..0x0F   | readers/sentinels.h 4-lane mode (0x08 W^X lock)  | || [R00_SN]        ||
+|| | omni_reader_registers_def_mode_hex     |    0x0F | 0x08..0x0F   | readers/registers.h 4-lane mode (0x08 W^X lock)  | || [R01_RG]        ||
+|| | omni_reader_tablet_def_mode_hex        |    0x0F | 0x08..0x0F   | readers/tablet.h Stage-0 generic parser lock     | || [R02_TB]        ||
+|| | omni_reader_trit_def_mode_hex          |    0x0F | 0x08..0x0F   | readers/trit.h 128B TRT5 hydrator lock           | || [R03_TR]        ||
+|| | omni_reader_integrity_def_mode_hex     |    0x0F | 0x08..0x0F   | readers/integrity.h 128B INT5 hydrator lock      | || [R04_IN]        ||
+|| | omni_reader_time_def_mode_hex          |    0x0F | 0x08..0x0F   | readers/time.h 128B TIM5 hydrator lock           | || [R05_TM]        ||
+|| | omni_reader_std_def_mode_hex           |    0x0F | 0x08..0x0F   | readers/std.h 128B STD5 hydrator lock            | || [R06_SD]        ||
+|| | omni_reader_vault_def_mode_hex         |    0x0F | 0x08..0x0F   | readers/vault.h 128B VLT5 hydrator lock          | || [R07_VL]        ||
+|| | omni_reader_isa_def_mode_hex           |    0x0F | 0x08..0x0F   | readers/isa.h 128B ISA5 hydrator lock            | || [R08_IS]        ||
+|| | omni_reader_capabilities_def_mode_hex  |    0x0F | 0x08..0x0F   | readers/capabilities.h 128B CAP5 hydrator lock   | || [R09_CP]        ||
+|| | omni_reader_fs_def_mode_hex            |    0x0F | 0x08..0x0F   | readers/fs.h 128B VFS5 hydrator lock             | || [R10_FS]        ||
+|| | omni_reader_landmarks_def_mode_hex     |    0x0F | 0x08..0x0F   | readers/landmarks.h 128B LMK5 hydrator lock      | || [R11_LM]        ||
+|| | omni_reader_embodiment_def_mode_hex    |    0x0F | 0x08..0x0F   | readers/embodiment.h 128B EMB5 hydrator lock     | || [R12_EM]        ||
+|| | omni_reader_sabbath_def_mode_hex       |    0x0F | 0x08..0x0F   | readers/sabbath.h 128B SAB5 hydrator lock        | || [R13_SB]        ||
+|| | omni_reader_quarantine_def_mode_hex    |    0x0F | 0x08..0x0F   | readers/quarantine.h 128B QRN5 hydrator lock     | || [R14_QR]        ||
+|| | omni_reader_config_def_mode_hex        |    0x0F | 0x08..0x0F   | readers/config.h PRE5/SCN5/CFG5 hydrator lock    | || [R15_CF]        ||
+|| | omni_reader_profiles_def_mode_hex      |    0x0F | 0x08..0x0F   | readers/profiles.h CHS5/PRF5 hydrator lock       | || [R16_PR]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.21: {Circle} FLOOR 6 BEDROCK ORCHESTRATOR POLICY (`[bedrock_policy]`) | Z=0 CHAMBER ]------------------------+ || [B.21] BDK_POL  ||
+|| +---[ B.20: <Triangle> FLOOR 6 BEDROCK LIMB ROUTING (`[limb_routing]`, 23 Valves) | Z=0 CHAMBER ]--------------------+ || [B.20] ROUTING  ||
+|| | ROOM 3.20: `bedrock.h` DIRECT-INCLUDE & 16-LIMB FEATURE SWITCHBOARD (`B.20.1..B.20.4`)                             | || [B.20] HEADER   ||
+|| | ---[ B.20.1: Bedrock Umbrella Direct-Include & 16-Limb Switchboard (23 Valves) ]---------------------------------- | || [B.20.1] SUB    ||
+|| | - - [ Group B.20.1.a: Floor 2..5 Limb Switches & Legacy Reader Aliases ] - - - - - - - - - - - - - - - - - - - - - | || [B.20.1.a] GRP  ||
+|| | default_direct_include : ALL | default_bedrock_mask_hex : 0xFFFF | pass1_compat_mask_hex : 0x003F | explicit : 0   | || [B.20] MODE     ||
+|| | floor2_limbs (0..6)    : sentinels, scan, trit, integrity, time, std, vault (`0x0001..0x0040`, all 1)              | || [B.20] FL2_ON   ||
+|| | floor3_limbs (7..8)    : registers, isa (`0x0080..0x0100`, all 1)                                                  | || [B.20] FL3_ON   ||
+|| | floor4_5_limbs (9..15) : capabilities, fs, landmarks, embodiment, sabbath, readers (+3 legacy aliases), quarantine | || [B.20] FL45_ON  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.21: {Circle} FLOOR 6 BEDROCK CAPSTONE POLICY (`[bedrock_policy]`, 5 Valves) | Z=0 CHAMBER ]------------------+ || [B.21] BDK_POL  ||
 || | ROOM 3.21: FLOOR 6 CAPSTONE (0xFFFF | 16 MONOTONIC LIMBS | DUALRAIL16 | 128B BDK5) POLICY VALVES                   | || [B.21] HEADER   ||
+|| | ---[ B.21.1: Floor 6 Bedrock Capstone Policy Table (5 Valves) ]--------------------------------------------------- | || [B.21.1] SUB    ||
+|| | - - [ Group B.21.1.a: Capstone Mask, DualRail16 & Pass-1 Compatibility Switches ] - - - - - - - - - - - - - - - -  | || [B.21.1.a] GRP  ||
 || | VALVE KEY                              | DEFAULT | CLAMP RAIL   | TARGET FLOOR 6 BEDROCK CONSUMER                  | || [HDR]           ||
 || +----------------------------------------+---------+--------------+--------------------------------------------------+ || [DIV]           ||
 || | omni_bedrock_def_mask_hex              |  0xFFFF | 0..0xFFFF    | bedrock.h full 16-limb Floor 6 DAG mask          | || [BK_MSK]        ||
 || | omni_bedrock_require_all               |       1 | [0, 1]       | bedrock.h 0xFFFF full-closure policy latch       | || [BK_REQ]        ||
 || | omni_bedrock_strict_dual_rail          |       1 | [0, 1]       | bedrock.h enforce DualRail16 0x05E4 trap         | || [BK_DRL]        ||
+|| | omni_bedrock_def_mode_hex              |    0x0F | 0x08..0x0F   | bedrock.h 4-lane capstone mode (0x08 DAG lock)   | || [BK_MOD]        ||
+|| | omni_bedrock_allow_pass1_compat        |       1 | [0, 1]       | bedrock.h retain OMNI_BEDROCK_MASK_PASS1 (0x3F)  | || [BK_P1C]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.22: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
-||   : For Everyday Builders: Displays all 307 adjustable dials in twenty-one groups right beside their clamp ranges.   : || [B.22] HUMAN    ||
-||   : For Systems Architects: Rank-0 `< configs ]` catalog (`tables=21`, `valves=307`) aligned 1:1 with .toml twin.    : || [B.22] ENGINE   ||
-||   : @body_contract archetype=data_contract.config | policy_tables=21 | valves=307 | no_leak=true                     : || [BODY CONTRACT] ||
+||   + - [ B.22: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Arranges all 328 adjustable switches monotonically Floor 0..6 right beside safe rails.    : || [B.22] HUMAN    ||
+||   : For Intermediate Developers: Maps all 21 Floor-ordered tables (incl. 17 Floor 5 reader leaves) to CMake 1:1.     : || [B.22] INTERMED ||
+||   : For Senior Engineers & CPI-SI Agents: Rank-0 `< configs ]` Kconfig stone (`tables=21`, `valves=328`, `220` clmp).: || [B.22] ENGINE   ||
+||   : @body_contract class=tablet_body.config | archetype=data_contract.config | policy_tables=21 | valves=328         : || [BODY CONTRACT] ||
+||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                    : || [BODY CONTR+]   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 BEDROCK CONFIG CLAMP VERIFICATION & VALIDATION BENCH                                            | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms every adjustable build dial sits cleanly inside safe stops before compilation reads it.     | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verification (21 tables, 307 valves, 196 clamps, strict/legacy) + Validation (`.toml` <-> `.tablet`). | || [A.0] SYS WHY   ||
-|| | Index : [A.1] [VERIFY] Calipers | [A.2] [VALIDATE] [ASSERT] [EMERGE] Parity & T4 | [A.3] [PROOF] Audit Contract    | || [A.0] MAP       ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.config | A.0 -> A.1..A.6) | Z=0 INDEX ]---------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1] [VERIFY]   Always Pass     : ROOM 4.1 pins 21 tables, 328 valves, 220 clamps, strict_143=1 & allow_leg=0.  | || [A.0] ITEM_1    ||
+|| | - [A.2] [VALIDATE] Never Fail      : ROOM 4.2 rejects out-of-clamp knobs, strict conflicts & ABI mutation cleanly. | || [A.0] ITEM_2    ||
+|| | - [A.3] [ASSERT]   Live Assertions : ROOM 4.3 binds `omnicheck` TOML/tablet/seal/track & CMake `config_seam` 1:1.  | || [A.0] ITEM_3    ||
+|| | - [A.4] [EMERGE]   1-Layer-Up+DAR  : ROOM 4.4 models `bedrock_config.gen.h` consumer DAG & `<STELE>` `DAR_MAP`.    | || [A.0] ITEM_4    ||
+|| | - [A.5..6] [PROOF] Proof Sheet+WHY : ROOM 4.5 Valid/Sound verdict + Z=-1 Tri-Audience WHY & `@audit_contract`.     | || [A.0] ITEM_5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : policy_tables=21 | total_valves=307 | axiom_clamps=196 | strict_143=1 | allow_legacy=0  | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | reject_out_of_clamp=true        | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : pass2_limbs_off=false | no_abi_mutation=true | zero_external_deps=true                  | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- CONFIG CLAMP CALIPERS (S.1) | Z=0 CHAMBER ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & CLAMP CALIPERS                                                     | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 21 Floor-ordered tables, 328 valves, 220 clamps, strict_143=1, allow_legacy=0 & 0xFFFF roof.     | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any Section 1 caliper drift halts immediately before out-of-clamp knobs reach Track 0 C headers.       | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `bedrock_config.toml` `[audit.invariants]` and `config_seam.cmake`.         | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Section 1 Structural & Clamp Calipers (ROOM 4.1) ]---------------------------------------------------- | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Table, Valve, Clamp & Strict-143 Default Pins ] - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : policy_tables=21 | total_valves=328 | axiom_clamps=220 | strict_143=1 | allow_legacy=0   | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | rank0_config_layer=active | T4 Catch/Throw/Trip=active  | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck tablet -v config/bedrock_config/bedrock_config.tablet | seal --verify | track --no-tools    | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 307 valves ok | await : 0:AWAIT -> Wave D sealed  | rollback : -1:ROLLBACK | halt : NULL   | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=config_contract | verify=calipers | validate=full_matrix                               : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `-1:ROLLBACK` / `NULL:HALT` on out-of-clamp knobs, strict conflicts, `#!` or ABI mutation.      | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves configuration steers dials cleanly inside rails without rewriting immutable silicon truth.      | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive adversarial checks verify zero-exec passivity, 143-col walls & 220 clamp guardrails.   | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Section 2 Adversarial Negative Tripwires (ROOM 4.2) ]------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: W^X Passivity & Out-of-Clamp Rejection Gates ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | reject_out_of_clamp=true         | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & RELATIONAL TWIN PARITY                                                    | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `bedrock_config.{toml,tablet}`, V2 seal & `config_seam.cmake` generation.   | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Catches any knob, clamp, or ROOM 2.1 identity skew before generated C headers diverge from stone.      | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -L config_seam` + `track0_playtest` read-only.        | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Section 3 Live Twin Parity Assertions (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Read-Only Verification Commands & Twin Parity ] - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : pass2_limbs_off=false | no_abi_mutation=true | zero_external_deps=true | twin_1to1=true  | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v config/bedrock_config/bedrock_config.tablet | seal --verify | track --no-tools    | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 config -> `bedrock_config.gen.h` -> 103 headers, T4 Catch/Throw/Tripwire & `DAR_MAP`.    | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG (`config -> include`) eliminates circular config traps and pinpoints drift fast.      | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Maps every fault class cleanly onto recovery rung (`R20..R5`) without mutating upstream `data/abi/`.   | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | rank0_config_layer=active | T4 Clear/Catch/Throw/Trip=on | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: R20..R5 Fault-Localization Routing Rows ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 21 tables, 328 valves & 220 clamp counts cleanly        | || [DAR] A.1       ||
+|| | A.2 VALID   | [axiom_clamps] / ROOM 2.2 | R10  | Clamp drifted valve back inside immutable silicon rails           | || [DAR] A.2       ||
+|| | A.3 ASSERT  | bedrock_config.toml twin  | R15  | Align ROOM 2.1 identity & 21 policy table rows 1:1                | || [DAR] A.3       ||
+|| | A.4 EMERGE  | bedrock_config.gen.h seam | R5   | Sync O.4 seam & config_seam.cmake | halt=NULL on ABI mutation     | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Checks every build dial against its safety stops before any header reads this stone.      : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & Systems Architects: Non-destructive `tablet_audit.config` locking 328 bounded valves.     : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.config | archetype=config_contract | verify=true | validate=true              : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [AUDIT+++ CTR]  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
-|| | C.1: proceed  : +1:PROCEED -> 307 valves within clamps 1:1 clean | await : 0:AWAIT -> standby pending polish pass  | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> out-of-clamp or strict conflict  | halt  : NULL:HALT -> bad seal or ABI breach      | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : bedrock_config.toml | status : TRACK_0_CONFIG_BEDROCK_SEALED   | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:include, track_0:bedrock_rs, track_0:cmake, track_7:omnicheck]     | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CLOSING  ||
-||   : For Everyday Builders: Shipping sign-off confirming all 307 build dials sit inside safe rails and match TOML.    : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers & Consumers: Releases verified Rank 0 `< configs ]` contract across 4 consumers & T4.    : || [C.2] SYS WHY   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=config_contract_closing | baton_consumers=4                                          : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.config | role=config_contract | AUDIT --> CLOSING) | Z=0 INDEX ]------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive `config_contract` role, `stateless_exempt` delegation & 4 downstream Track consumers. | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup code: passive stone vaults pass bounded policy switches read-only to named layers. | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before ingesting Block 3 valve tables via ROOM 5.1.      | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Role, Orchestrator & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
+|| | role : config_contract | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/bedrock.h           | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:include, track_0:bedrock_rs, track_0:cmake, track_7:omnicheck]                     | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail recovery semantics.     | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits walk `Closing <-- Audit` backward up to Block 2/1 rulers before locking gate.     | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First Four Exit Positions (ROOM 5.2) ]------------------------------------------------------ | || [C.2.1] EXITS   ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 328 valves within 220 clamps 1:1 clean | await : 0:AWAIT -> standby pending polish pass   | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches clamp drift | halt  : NULL:HALT -> bad seal or ABI breach      | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Formalizes Block 3 valve tables + Block 4 A.5 Proof Sheet into one authoritative Stone Proof Card.     | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over any non-PROCEED Proof Sheet.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict`, Block 1 coordinate & `extract_tablet_data_identity()`.       | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Reconciliation & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.21 (21 tables | 328 valves | 220) | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : bedrock_config.toml | status : TRACK_0_CONFIG_SEALED | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.config | archetype=config_contract_closing | role=config_contract         : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming all 328 build dials sit inside safe rails and match TOML.    : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Connects ROOM 5.3 Stone Proof Card straight to Block 4 A.5 (`proof_bound=true`).    : || [C.5] INTERMED  ||
+||   : For Senior Engineers & Systems Consumers: Releases verified Rank 0 `< configs ]` stone across 4 consumers & T4.  : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Rank 0 `< configs ]` stone baton cleanly.: || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending Post-Wave-D polish & Stage 3 Rust wiring.     : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints out-of-clamp valve or strict/legacy flag conflict.     : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, ABI mutation attempt, or Double HALT locks promotion.    : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Ezra 2:47 (open:WEB) [C49.169[+--+0]]                                                       : || [Z:-1] 3RD KEY  ||
 ||   :   "the children of Giddel, the children of Gahar, the children of Reaiah,"                                       : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||

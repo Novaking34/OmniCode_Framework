@@ -2,50 +2,61 @@
 # || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 ASM Codes to OmniCode Seed ABI  | [Z:+1] METADATA || [Z:+1] METADATA ||
 # || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [M.0] OPEN      ||
-# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
-# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
-# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
-# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
-# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect ISA seed contract.       | || [M.0] ITEM_4    ||
-# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional ASM seed drawer.             | || [M.0] TIER_KEY  ||
+# || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
+# || | - [class]  toml_<blk>.data : Passive 29-op ASM seed twin paired 1:1 with `asm_codes.tablet` (non-prelude).       | || [M.0] CLASS     ||
+# || | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+# || | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+# || | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+# || | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI ISA seed contract.        | || [M.0] ITEM_4    ||
+# || | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-# ||                                                                                                                      || [M.1] OPEN      ||
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & ABI Seed File Lineage ]------------------------------------------------------------------- | || [M.1.1] LINEAGE ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/asm_codes/asm_codes.toml                   | || [M.1] FILE      ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | ---[ M.2.1: Identity, Strata & Passive ASM Seed Ontology ]------------------------------------------------------ | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 # || | @id            omnicode.track0.data.abi.asm_codes                                                                | || [M.2] ID        ||
 # || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 0 - Bedrock ASM-to-OmniCode Seed Mapping Schema                                     | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 # || | @archetype     data | bedrock_asm_to_omnicode_seed                                                               | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | ASM Seed Twin (Non-Prelude)         | || [M.2] ONTOLOGY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates, Origin & Seed Status ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || | @status        seed_passive_not_prelude                                                                          | || [M.3] STATUS    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# ||                                                                                                                      || [M.4] OPEN      ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Track 0 Assembly-to-OmniCode Rosette Seed (`x86_64`, `arm64`, `riscv64`)                 | || [M.4] SYSTEM    ||
 # || | @role          Passive Seed Dataset Mapping 29 Core Silicon ASM Ops to OmniCode Symbols & Keywords               | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Passive Seed, NOT Consumed by `prelude.h`)       | || [M.4] MATURITY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
 # || | @scale         29 primitives across 5 families (Arith 7, Connectives 7, Bind/Mem 6, Flow 4, Sanctuary/Trap 5)    | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
-# || | @seams         pairs: ./asm_codes.tablet | feeds: Track 1/2 Compiler Backend & ISA Lowering (never prelude.h)    | || [M.6] WIRING    ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        toml_data_contract                                                                                | || [OPT/EXT] FMT   ||
+# || | @schema_kind   schema_tablet_pair                                                                                | || [OPT/EXT] KIND  ||
+# || | @envelope      NULL:HALT | MIN=29 ops/5 families | IDEAL=3 ISAs/6 dual-rail rungs | MAX=142 .S / ISA5 0x0100     | || [OPT/EXT] ENV   ||
+# || | @tags          domain:asm_codes seed:passive isa:x86_64_arm64_riscv64 wx_safe:true                               | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
+# || | @seams         pairs: ./asm_codes.tablet | bridges: data/abi/isa (0x0100, ISA5), cmake/track_0/asm_probes (142)  | || [M.6] WIRING    ||
 # || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
 # || |                2. Passive data seed: `include/bedrock/prelude.h` MUST remain 100% independent of `asm_codes`.    | || [M.6] INVAR 2   ||
 # || |                3. Aligns `!`-connectives (`|!`, `&!`, `!&`, `!|`) and full-word math keywords with silicon ISAs. | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 # ||   : @scripture_kjv Psalms 147:15                                                                                   : || [Z:-1] KJV (0)  ||
 # ||   :   "He sendeth forth his commandment upon earth: his word runneth very swiftly." [C67.85]                       : || [Z:-1] ANCHOR   ||
@@ -53,17 +64,18 @@
 # ||   :   "So also you, unless you uttered by the tongue words easy to understand, how would it be known what is       : || [Z:-1] LIGHT    ||
 # ||   :    spoken? For you would be speaking into the air." [C118.13]                                                  : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Clear intelligible keywords translate swiftly down to silicon machine commands                  : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:dd8755d58f74c770894b2952:07584aba3985435995b22a920d27ed9dfd1349b0ba8fbd51       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:e14a894b0215ac9ba509d8d3:4f1fae9e79624b3deb00b050b4679d4c42fbe1773f6a0fe6       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||                                                                                                                      || [M.8] OPEN      ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
-# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
-# ||   :   For Everyday Builders: Plain dictionary linking OmniCode human words to CPU assembly instructions.           : || [Z:-1] HUMAN    ||
-# ||   :   For Systems Programmers & Architects: 29-op seed pairing dual-rail semantics to x86_64/arm64/riscv64 ISA.    : || [Z:-1] ENGINE   ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Plain dictionary linking OmniCode human words to CPU assembly instructions.           : || [M.8] HUMAN     ||
+# ||   :   For Intermediate Developers: Bridges 29 core opcodes onto Floor 3B `data/abi/isa/` (`ISA5`, `0x0100`) and    : || [M.8] INTERMED  ||
+# ||   :     `cmake/track_0/asm_probes.cmake` (`142` `.S` ABI constants) while leaving `prelude.h` cleanly decoupled.   : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & Systems Architects: 29-op seed pairing dual-rail semantics to x86_64/arm64/riscv64.   : || [M.8] ENGINE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||                                                                                                                      || [M.9] OPEN      ||
-# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 # ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -72,25 +84,29 @@
 # || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A ASM Seed Axioms    | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
 # || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Seed Bounds | O.4 Families | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ O.0: Opening Index & Class A ASM Seed Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
-# || | - [class]  toml_opening : OmniCode passive ISA seed (`[schema]`, `[opening.policy]`, `[asm_*]`).                 | || [O.0] HOST_CLS  ||
+# || +---[ O.0: Opening Index & Class A ASM Seed Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [MIN/REQ] O.0   ||
+# || | - [class]  toml_opening.data : OmniCode passive ISA seed (`[schema]`, `[opening.policy]`, `[asm_*]`).            | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
 # || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `asm_codes.tablet` ROOM 2.1 (zero-orphan).      | || [O.0] ITEM_1    ||
 # || | - [O.2]    Passivity & Rank-0 Wall   : `[opening.policy]` locking W^X passivity and `consumed_by_prelude=false`. | || [O.0] ITEM_2    ||
 # || | - [O.3]    [REQ] Seed Count & ISAs   : Immutable `[asm_seed_bounds]` (`29` ops, `5` families, `3` target ISAs).  | || [O.0] ITEM_3    ||
 # || | - [O.4]    Instruction Families Map  : Partition roster `[asm_families]` gating all 29 primitives cleanly.       | || [O.0] ITEM_4    ||
-# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || | - [O.5..6] Tri-Audience Model & Gate : Plain + Intermediate + Senior model & `@intake_posture` seal.             | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Declares `bedrock_asm_to_omnicode_seed` identity & pairs 1:1 with `asm_codes.tablet` at Track 0 L0.  | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before any lowering table runs. | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and twin `asm_codes.tablet` `ROOM 2.1`.        | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Schema Table & Twin Pairing ([schema]) ]------------------------------------------------------------ | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Schema Identity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 [schema]                                                                                                              # | || [O.1] TABLE     ||
 id = "omnicode.track0.data.abi.asm_codes"                                                                             # | || [O.1] ID        ||
 name = "bedrock_asm_to_omnicode_seed"                                                                                 # | || [O.1] NAME      ||
 layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
 rank = 0                                                                                                              # | || [O.1] RANK=0    ||
-version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+# || | - - [ Group O.1.1.b: Lifecycle, Passivity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
 status = "seed_passive_not_prelude"                                                                                   # | || [O.1] STATUS    ||
 tablet_pair = "asm_codes.tablet"                                                                                      # | || [O.1] PAIR REF  ||
@@ -100,6 +116,8 @@ passivity = "pure_data_wx_safe"                                                 
 # || | DOC: WHAT - Locks Python prohibition, zero egress, read-only probes, and non-consumption by `prelude.h`.         | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps lowering seeds cleanly decoupled from Floor 0 `prelude.h` and verifiable at t = 0.             | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`python=false | prelude=false`).          | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Passive W^X & Prelude Independence Policy ([opening.policy]) ]-------------------------------------- | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: Zero-Exec, Offline & Non-Prelude Guardrails ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 [opening.policy]                                                                                                      # | || [O.2] POLICY    ||
 python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
 allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
@@ -109,11 +127,15 @@ consumed_by_prelude = false                                                     
 # || +---[ O.3: ASM SEED BOUNDS, RUNG & WALL AXIOMS ([asm_seed_bounds]) | Z=0 CHAMBER ]---------------------------------+ || [REQ] O.3 BOUNDS||
 # || | DOC: WHAT - Fixes 29 ops, 5 families, 3 ISAs, 6 dual-rail rungs, Option 4 CSRs, 4 walls & 5 trap sentinels.      | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero magic numbers reach Block 3: rungs, walls, zero-upper writes & Option 4 slots are O.3 axioms.   | || [O.3] DOC_WHY   ||
-# || | DOC: HOW  - `[asm_seed_bounds]` governs the 29 `[op.*]` entries evaluated in Block 3 `B.1..B.5`.                 | || [O.3] DOC_HOW   ||
+# || | DOC: HOW  - Groups seed count (`O.3.1`), RegBank anchors (`O.3.2`) & rungs/walls/ISA5 seam (`O.3.3`) cleanly.    | || [O.3] DOC_HOW   ||
 [asm_seed_bounds]                                                                                                     # | || [O.3] BOUNDS    ||
+# || | ---[ O.3.1: Seed Primitive Count & Target Hardware ISAs ]------------------------------------------------------- | || [O.3.1] SEED_CT ||
+# || | - - [ Group O.3.1.a: Primitive Quotas & Target CPU ISAs ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 primitive_count = 29                                                                                                  # | || [O.3] 29 OPS    ||
 family_count = 5                                                                                                      # | || [O.3] 5 FAMILIES||
 target_isas = ["x86_64", "arm64", "riscv64"]                                                                          # | || [O.3] 3 ISAS    ||
+# || | ---[ O.3.2: RegBank Accumulator, Link, Sink, T4 Latch & Option 4 CSR Anchors ]---------------------------------- | || [O.3.2] REG_ANC ||
+# || | - - [ Group O.3.2.a: RegBank Pronoun Anchors & Zero-Upper Write Policy ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.2.a   ||
 primary_accumulator = "@+4 it (value)"                                                                                # | || [O.3] @IT ACCUM ||
 link_register = "@+13 we (link)"                                                                                      # | || [O.3] @WE LINK  ||
 zero_sink = "@0 none (sink)"                                                                                          # | || [O.3] @NONE SNK ||
@@ -121,15 +143,23 @@ t4_latch = "@+8 myself (state)"                                                 
 cap_rights_csr = "@-8 whose (rights)"                                                                                 # | || [O.3] @WHOSE C8 ||
 hal_bus_csr = "@-7 them (bus)"                                                                                        # | || [O.3] @THEM B7  ||
 subword_write_policy = "zero_upper_4_to_64b_and_128b_pair"                                                            # | || [O.3] ZUP_128   ||
+# || | ---[ O.3.3: Dual-Rail Rungs, Wall Policies, Trap Sentinels & Floor 3B ISA5 / 142 .S Seam ]---------------------- | || [O.3.3] ISA_SM  ||
+# || | - - [ Group O.3.3.a: Dual-Rail Widths, Overflow Walls, Traps & ISA5 Bridge ] - - - - - - - - - - - - - - - - -   | || [GRP] O.3.3.a   ||
 dual_rail_rungs_bits = [4, 8, 16, 32, 64, 128]                                                                        # | || [O.3] RUNG_BITS ||
 dual_rail_rungs_trits = [2, 4, 8, 16, 32, 64]                                                                         # | || [O.3] RUNG_TRIT ||
 wall_policies = ["trap", "hold", "wrap", "carry"]                                                                     # | || [O.3] WALL_POL  ||
 trap_sentinels_hex = ["0xF3", "0xF8", "0xF9", "0xFB", "0xFF"]                                                         # | || [O.3] TRAP_SNT  ||
+isa_companion_seam = "data/abi/isa/isa.toml"                                                                          # | || [O.3] ISA_SEAM  ||
+isa_companion_limb_hex = "0x0100"                                                                                     # | || [O.3] ISA_LIMB  ||
+isa_companion_magic = "ISA5"                                                                                          # | || [O.3] ISA_MAG   ||
+asm_probes_cmake_consts = 142                                                                                         # | || [O.3] ASM_142   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: FIVE PRIMITIVE INSTRUCTION FAMILIES ([asm_families]) | Z=0 CHAMBER ]------------------------------------+ || [O.4] FAMILY    ||
 # || | DOC: WHAT - Partitions the 29 primitive verbs across Arithmetic, Connectives, Memory/Bind, Control & Sanctuary.  | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: grouping families here lets Block 3 expand ISA encodings cleanly.       | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Five ordered string lists in `[asm_families]` map 1:1 to Block 3 chambers `B.1..B.5`.                | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Five Core Instruction Family Partitions ([asm_families]) ]------------------------------------------ | || [O.4.1] FAMILY  ||
+# || | - - [ Group O.4.1.a: Arith, Connectives, Memory, Control Flow & Sanctuary Lists ] - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [asm_families]                                                                                                        # | || [O.4] FAMILIES  ||
 arithmetic = ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "NEGATE", "ROT", "BITSCAN"]                                    # | || [O.4] 7 ARITH   ||
 connectives = ["WITH", "OR", "EITHER", "WITHOUT", "NOT_BOTH", "NEITHER", "CONSENSUS"]                                 # | || [O.4] 7 LOGIC   ||
@@ -137,15 +167,17 @@ memory_bind = ["BIND", "LOAD", "STORE", "SWAP", "BALANCE", "SCRUB"]             
 control_flow = ["ACT", "REPEAT", "PLAY", "RETURN"]                                                                    # | || [O.4] 4 FLOW    ||
 sanctuary_trap = ["AWAIT", "REST", "FENCE", "GUARD", "HALT"]                                                          # | || [O.4] 5 SANCT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [STD] O.5 MODEL ||
 # ||   : For Everyday Builders: Bridges human-readable words (`EITHER`, `SUBTRACT`, `GUARD`) directly to CPU opcodes.   : || [O.5] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Establishes ISA lowering anchors early while leaving `prelude.h` free    : || [O.5] ENGINE    ||
-# ||   :   of lowering clutter, with co-located `DOC:` rows keeping `Data <-> Code <-> Docs` projections in lockstep.   : || [O.5] ENGINE+   ||
+# ||   : For Intermediate Developers: Pairs 29 seed verbs with Floor 3B `isa` (`0x0100`/`ISA5`) & `asm_probes` (142).   : || [O.5] INTERMED  ||
+# ||   : For Senior Engineers & Systems Architects: Establishes ISA lowering anchors early while leaving `prelude.h`    : || [O.5] ENGINE    ||
+# ||   :   free of lowering clutter, keeping `Data <-> Code <-> Docs` projections in strict 1:1 lockstep.               : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
-# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=toml_opening.data | wx_safe=true | zero_deps=true | zero_heap=true | python=false        : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ prelude=false | egress=false | read_only=true | width_ceiling=143 | record_bytes=144          : || [O.6] PROMISE+  ||
-# ||   : @intake_posture+ no_leak=true                                                                                  : || [O.6] PROMISE++ ||
+# ||   : @intake_posture+ no_leak=true | audience=tri | schema_tier=standard                                            : || [O.6] PROMISE++ ||
+# ||   : @intake_posture+ subsections=6 | groups=7                                                                      : || [O.6] SUBS_GRP  ||
 # ||   : 29 seed primitives partitioned across 5 families; entering Body lowering tables across x86_64/arm64/riscv64.   : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -154,20 +186,21 @@ sanctuary_trap = ["AWAIT", "REST", "FENCE", "GUARD", "HALT"]                    
 # || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 29 Core ASM Primitives Across 5 Families                    || [Z:+1] BODY     ||
 # || Level 2 Rooms: [B.0] Rosette | [B.1] Arith | [B.2] Logic | [B.3] Mem/Bind | [B.4] Flow | [B.5] Traps | [B.6] WHY     || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: OMNICODE TO SILICON ISA ROSETTE & ORG CHART (class=toml_body) | Z=0 NAVIGATION MAP ]--------------------+ || [B.0] ROSETTE   ||
+# || +---[ B.0: OMNICODE TO SILICON ISA ROSETTE & ORG CHART (class=toml_body.data) | Z=0 NAVIGATION MAP ]---------------+ || [B.0] ROSETTE   ||
 # || |  OMNICODE SYNTAX (Prose/Operator) ===> DUAL-RAIL / T4 SEMANTIC ===> ISA MNEMONICS (x86_64 | arm64 | riscv64)     | || [B.0] PIPELINE  ||
 # || | - [B.1] [Square]   Arithmetic & Bit (7): ADD, SUBTRACT, MULTIPLY, DIVIDE, NEGATE, ROT, BITSCAN.                  | || [B.0] COG_1     ||
 # || | - [B.2] [Square]   Connectives (7): WITH, OR, EITHER, WITHOUT, NOT_BOTH, NEITHER, CONSENSUS.                     | || [B.0] COG_2     ||
 # || | - [B.3] <Triangle> Memory & Bind (6): BIND, LOAD, STORE, SWAP, BALANCE, SCRUB.                                   | || [B.0] COG_3     ||
 # || | - [B.4] <Triangle> Control Flow (4): ACT, REPEAT, PLAY, RETURN.                                                  | || [B.0] COG_4     ||
 # || | - [B.5] {Circle}   Sanctuary & Trap (5): AWAIT, REST, FENCE, GUARD, HALT.                                        | || [B.0] COG_5     ||
-# || | - [B.6] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `subsystems=5`).           | || [B.0] COG_6     ||
+# || | - [B.6] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`class=toml_body.data`, `subsystems=5`).       | || [B.0] COG_6     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Family 1 - Arithmetic & Bit-Ops (7 Ops: ADD..BITSCAN) | Z=0 CHAMBER ]--------------------------+ || [B.1] ARITH 7   ||
 # || | DOC: WHAT - Pins 7 arithmetic & bit primitives (`ADD..NEGATE`, `ROT`, `BITSCAN`) across 3 ISAs (4..128b).        | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps balanced ternary & dual-rail lowering free of architecture-specific `prelude.h` leakage.       | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Splits binary ops (`B.1.1`) from trap-on-zero divide & rail-swap negate (`B.1.2`) across `[op.*]`.   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Core Binary Arithmetic Ops (ADD, SUBTRACT, MULTIPLY) ]---------------------------------------------- | || [B.1.1] ARITH_A ||
+# || | - - [ Group B.1.1.a: Core Binary Arithmetic Ops (ADD, SUBTRACT, MULTIPLY) ] - - - - - - - - - - - - - - - - - -  | || [B.1.1.a] GRP   ||
 [op.ADD]                                                                                                              # | || Z=+1 | ADD      ||
 family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
 symbol = "+"                                                                                                          # | || Z=0 | SYM +     ||
@@ -191,7 +224,8 @@ x86_64 = "IMUL r64, r/m64"                                                      
 arm64 = "MUL Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM MUL   ||
 riscv64 = "MUL rd, rs1, rs2"                                                                                          # | || Z=0 | RV MUL    ||
 encoding_note = "REX.W 0F AF / A64 MADD / RV M-ext; signed mul, 4 walls & strict 0*NULL -> NULL"                      # | || Z=0 | NOTE      ||
-# || | ---[ B.1.2: Division & Zero-Borrow Sign Flip (DIVIDE, NEGATE) ]------------------------------------------------- | || [B.1.2] ARITH_B ||
+# || | ---[ B.1.2: Division, Rail-Swap Negate & Bit-Ops (DIVIDE, NEGATE, ROT, BITSCAN) ]------------------------------- | || [B.1.2] ARITH_B ||
+# || | - - [ Group B.1.2.a: Division, Zero-Borrow Sign Flip, Rotate & Bit-Scan ] - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
 [op.DIVIDE]                                                                                                           # | || Z=+1 | DIVIDE   ||
 family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
 symbol = "/"                                                                                                          # | || Z=0 | SYM /     ||
@@ -229,6 +263,7 @@ encoding_note = "Matches prelude/bits.h omni_{clz,ctz,popcount,parity}{32,64} (0
 # || | DOC: WHY  - Unifies T4 truth-gate semantics and bitwise lane lowers across x86_64, arm64, and riscv64.           | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Groups primary ops (`B.2.1`) and compound/negated ops (`B.2.2`) across `[op.*]` entries.             | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Primary Bitwise & T4 Connectives (WITH, OR, EITHER) ]----------------------------------------------- | || [B.2.1] LOGIC_A ||
+# || | - - [ Group B.2.1.a: Primary Bitwise & T4 Connectives (WITH, OR, EITHER) ] - - - - - - - - - - - - - - - - - - - | || [B.2.1.a] GRP   ||
 [op.WITH]                                                                                                             # | || Z=+1 | WITH     ||
 family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
 symbol = "& / [&]"                                                                                                    # | || Z=0 | SYM &     ||
@@ -252,7 +287,8 @@ x86_64 = "XOR r64, r/m64"                                                       
 arm64 = "EOR Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM EOR   ||
 riscv64 = "XOR rd, rs1, rs2"                                                                                          # | || Z=0 | RV XOR    ||
 encoding_note = "ModRM 0x31 / A64 0xCA / RV f3=4; speech 'or-but-not' XOR / sign-oppose (11=NULL)"                    # | || Z=0 | NOTE      ||
-# || | ---[ B.2.2: Compound & Negated Connectives (WITHOUT, NOT_BOTH, NEITHER) ]--------------------------------------- | || [B.2.2] LOGIC_B ||
+# || | ---[ B.2.2: Compound, Negated & SWAR Connectives (WITHOUT, NOT_BOTH, NEITHER, CONSENSUS) ]---------------------- | || [B.2.2] LOGIC_B ||
+# || | - - [ Group B.2.2.a: Negated Bit-Lane & Dual-Rail SWAR Consensus Ops ] - - - - - - - - - - - - - - - - - - - - - | || [GRP] B.2.2.a   ||
 [op.WITHOUT]                                                                                                          # | || Z=+1 | WITHOUT  ||
 family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
 symbol = "&! / [&!]"                                                                                                  # | || Z=0 | SYM &!    ||
@@ -290,6 +326,7 @@ encoding_note = "O(1) T4 consensus/accept across DualRail{8,32,64} (trit/arith.h
 # || | DOC: WHY  - Protects CSR read-only semantics and avoids hardware `LOCK` hazards on memory-operand `XCHG`.        | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Separates bind/load/store (`B.3.1`) from swap/balance clear (`B.3.2`) cleanly.                       | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Register Binding & 208B RegBank Transfers (BIND, LOAD, STORE) ]------------------------------------- | || [B.3.1] MEM_A   ||
+# || | - - [ Group B.3.1.a: Register Binding & 208B RegBank Load/Store Ops ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 [op.BIND]                                                                                                             # | || Z=+1 | BIND     ||
 family = "memory_bind"                                                                                                # | || Z=0 | FAM BIND  ||
 symbol = ":= / @"                                                                                                     # | || Z=0 | SYM := @  ||
@@ -314,6 +351,7 @@ arm64 = "STR Xt, [Xn, #off8]"                                                   
 riscv64 = "SD rs2, off8(rs1)"                                                                                         # | || Z=0 | RV SD     ||
 encoding_note = "4..64b zero-upper/128b pair to +1..+13 (@0 none/sink drops; -1..-13 CSR RO)"                         # | || Z=0 | NOTE      ||
 # || | ---[ B.3.2: Register-Only Exchange, Zero-Clear & Volatile Scrub (SWAP, BALANCE, SCRUB) ]------------------------ | || [B.3.2] MEM_B   ||
+# || | - - [ Group B.3.2.a: Register Exchange, Zero-Clear & Volatile Memory Scrub ] - - - - - - - - - - - - - - - - - - | || [GRP] B.3.2.a   ||
 [op.SWAP]                                                                                                             # | || Z=+1 | SWAP     ||
 family = "memory_bind"                                                                                                # | || Z=0 | FAM MEM   ||
 symbol = "><"                                                                                                         # | || Z=0 | SYM ><    ||
@@ -343,6 +381,7 @@ encoding_note = "Matches prelude/bytes.h volatile omni_memzero_fixed (never dead
 # || | DOC: WHY  - Enforces bounded loops (`@each/@turn <= @all/@limit`) & ABI link (`@+13 we/link`).                   | || [B.4] DOC_WHY   ||
 # || | DOC: HOW  - Splits conditional/loop dispatch (`B.4.1`) from call/return ABI (`B.4.2`).                           | || [B.4] DOC_HOW   ||
 # || | ---[ B.4.1: Quad-State Branch & Bounded Loop Control (ACT, REPEAT) ]-------------------------------------------- | || [B.4.1] FLOW_A  ||
+# || | - - [ Group B.4.1.a: Quad-State Branch & Bounded Loop Control (ACT, REPEAT) ] - - - - - - - - - - - - - - - - -  | || [B.4.1.a] GRP   ||
 [op.ACT]                                                                                                              # | || Z=+1 | ACT      ||
 family = "control_flow"                                                                                               # | || Z=0 | FAM FLOW  ||
 symbol = "-> / ?:"                                                                                                    # | || Z=0 | SYM ->    ||
@@ -359,6 +398,7 @@ arm64 = "SUBS Xn, Xn, #1; B.NE loop"                                            
 riscv64 = "ADDI t, t, -1; BNEZ t, loop"                                                                               # | || Z=0 | RV LOOP   ||
 encoding_note = "Bounded loop over @+9 each (turn) <= @+10 all (limit); unbounded jumps banned"                       # | || Z=0 | NOTE      ||
 # || | ---[ B.4.2: Sub-Routine Call & Caller Return (PLAY, RETURN) ]--------------------------------------------------- | || [B.4.2] FLOW_B  ||
+# || | - - [ Group B.4.2.a: Sub-Routine Call & Caller Return (PLAY, RETURN) ] - - - - - - - - - - - - - - - - - - - - - | || [B.4.2.a] GRP   ||
 [op.PLAY]                                                                                                             # | || Z=+1 | PLAY     ||
 family = "control_flow"                                                                                               # | || Z=0 | FAM FLOW  ||
 symbol = "PLAY / CALL"                                                                                                # | || Z=0 | SYM PLAY  ||
@@ -379,7 +419,8 @@ encoding_note = "Returns to caller via @+13 we (link); preserves callee-saved AB
 # || | DOC: WHAT - Defines spin-pause, kernel sleep, HW fence, shield guard & fail-closed trap (`AWAIT..HALT`).         | || [B.5] DOC_WHAT  ||
 # || | DOC: WHY  - Serializes DMA/MMIO transitions cleanly and guarantees fail-closed trapping on `11 NULL`.            | || [B.5] DOC_WHY   ||
 # || | DOC: HOW  - Consolidates wait, idle, fence, nospec shield & trap lowering inside `[op.AWAIT..op.HALT]`.          | || [B.5] DOC_HOW   ||
-# || | ---[ B.5.1: Spin Pause, Sleep, Fence, Shield Guard & Fail-Closed Traps (AWAIT..HALT) ]-------------------------- | || [B.5.1] SANCT_A ||
+# || | ---[ B.5.1: Spin Pause, Quiescent Sleep & Memory Barrier (AWAIT, REST, FENCE) ]--------------------------------- | || [B.5.1] SANCT_A ||
+# || | - - [ Group B.5.1.a: Spin Pause, Quiescent Sleep & Hardware Memory Fence ] - - - - - - - - - - - - - - - - - - - | || [GRP] B.5.1.a   ||
 [op.AWAIT]                                                                                                            # | || Z=+1 | AWAIT    ||
 family = "sanctuary_trap"                                                                                             # | || Z=0 | FAM SANCT ||
 symbol = "0:AWAIT"                                                                                                    # | || Z=0 | SYM 0:WAIT||
@@ -403,7 +444,8 @@ x86_64 = "MFENCE (0F AE F0)"                                                    
 arm64 = "DMB SY / DSB SY"                                                                                             # | || Z=0 | ARM DMB   ||
 riscv64 = "FENCE rw, rw"                                                                                              # | || Z=0 | RV FENCE  ||
 encoding_note = "Matches prelude/order.h omni_hw_fence; serializes DMA/MMIO across @-7 them/bus"                      # | || Z=0 | NOTE      ||
-                                                                                                                      # | || Z=0 | NEXT OP   ||
+# || | ---[ B.5.2: Speculation/W^X Shield & Fail-Closed Hardware Trap (GUARD, HALT) ]---------------------------------- | || [B.5.2] SANCT_B ||
+# || | - - [ Group B.5.2.a: Speculation/W^X Shield & Fail-Closed Hardware Trap ] - - - - - - - - - - - - - - - - - - -  | || [GRP] B.5.2.a   ||
 [op.GUARD]                                                                                                            # | || Z=+1 | GUARD    ||
 family = "sanctuary_trap"                                                                                             # | || Z=0 | FAM SANCT ||
 symbol = "GUARD / <nospec>"                                                                                           # | || Z=0 | SYM GUARD ||
@@ -420,10 +462,13 @@ arm64 = "BRK #0"                                                                
 riscv64 = "EBREAK"                                                                                                    # | || Z=0 | RV EBREAK ||
 encoding_note = "Fail-closed hardware trap on 0xF3/0xFF (11=NULL) & Flight-Recorder ring freeze"                      # | || Z=0 | NOTE      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
-# ||   + - [ B.6: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
+# ||   + - [ B.6: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.6] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Groups 29 core verbs into 5 families bridging human speech and silicon CPU instructions.: || [B.6] HUMAN     ||
-# ||   : For Systems Programmers: Pins `x86_64`/`arm64`/`riscv64` lowering seeds keeping `prelude.h` independent.       : || [B.6] SYSTEMS   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | subsystems=5 | no_leak=true                         : || [B.6] CONTRACT  ||
+# ||   : For Intermediate Developers: Bridges 29 ops directly into Floor 3B `isa` (`ISA5`, `0x0100`) & 142 `.S` consts. : || [B.6] INTERMED  ||
+# ||   : For Senior Engineers & Systems Programmers: Pins `x86_64`/`arm64`/`riscv64` lowering seeds (`prelude`-free).   : || [B.6] SYSTEMS   ||
+# ||   : @body_contract class=toml_body.data | archetype=data_contract | subsystems=5 | no_leak=true                    : || [B.6] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard                                                            : || [B.6] CONTRACT+ ||
+# ||   : @body_contract+ subsections=10 | groups=10                                                                     : || [B.C] SUBS_GRP  ||
 # ||   : 29 seed primitives across 5 families locked for `x86_64`, `arm64` & `riscv64`; yielding to Block 4 Gate.       : || [B.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -432,20 +477,21 @@ encoding_note = "Fail-closed hardware trap on 0xF3/0xFF (11=NULL) & Flight-Recor
 # || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | ASM 4x4 Proofs & DAR       | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ A.0: ASM Seeds 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------------------+ || [A.0] QA_INDEX  ||
-# || | - [class]   toml_audit : Track 0 ASM seed data contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).        | || [A.0] HOST_CLS  ||
+# || +---[ A.0: ASM Seeds 4x4 Bench (class=toml_audit.data | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]---------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit.data : Track 0 ASM seed data contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).   | || [A.0] HOST_CLS  ||
 # || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 29-op arithmetic, 3 ISAs & prelude independence.     | || [A.0] STEP_1    ||
 # || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` count drift, shorthand & executable shebang exits.   | || [A.0] STEP_2    ||
 # || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity (`asm_codes.toml <-> tablet <-> Reg`).   | || [A.0] STEP_3    ||
 # || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
 # || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
-# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 Tri-Audience WHY & `@audit_contract` (`AUDIT --> CLOSING`).          | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (ASM Seed Arithmetic) | Z=0 ALWAYS_PASS ]------------------------------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Proves 7 + 7 + 6 + 4 + 5 == 29 primitives across 3 ISAs with strict prelude independence & 0 deps.   | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken primitive sums or shorthand drift.  | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.invariants]` locks arithmetic bounds paired 1:1 against `asm_codes.tablet`.                  | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+# || | - - [ Group A.1.1.a: 29-Op Sum, 3-ISA Column & Prelude Independence Pins ] - - - - - - - - - - - - - - - - - - - | || [GRP] A.1.1.a   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
 expected_primitive_count = 29                                                                                         # | || [A.1.1] EXP_29  ||
 primitive_sum_check = "7 + 7 + 6 + 4 + 5 == 29"                                                                       # | || [A.1.1] 29_OPS  ||
@@ -460,6 +506,7 @@ require_zero_external_deps = true                                               
 # || | DOC: WHY  - Proves lowerer seeds & `omnicheck` reject mutated op counts, `prelude.h` leaks & broken seals fast.  | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without touching active lowering tables.       | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Op-Count Drift, Prelude Coupling & W^X Shebang Traps ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
 reject_op_count_drift = "returns -1:ROLLBACK when primitive count != 29 or ISA col != 3"                              # | || [A.2.1] CNT_DRF ||
 reject_prelude_coupling = "returns -1:ROLLBACK if prelude.h leaks ASM keyword coupling cleanly"                       # | || [A.2.1] NO_PRLD ||
@@ -470,6 +517,7 @@ reject_active_shebang = "triggers NULL:HALT on executable #! or forged V2 witnes
 # || | DOC: WHY  - Live catches keep seed lowering tables aligned; `< +1:CLEAR` flags Data Load / Axiom / Theorem drift.| || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.assertions]` runs `omnicheck` validators across active and planned Track 1/2 parity targets. | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Omnicheck, CTest, Playtest & Active/Planned Parity Targets ] - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 omnicheck_toml = "omnicheck toml data/abi/asm_codes/asm_codes.toml"                                                   # | || [A.3.1] TOMLCHK ||
 omnicheck_tablet = "omnicheck tablet data/abi/asm_codes/asm_codes.tablet"                                             # | || [A.3.1] TAB_CHK ||
@@ -481,8 +529,10 @@ relational_invariant = "asm_codes.toml (29 ops, 5 families, 3 ISAs) == tablet & 
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
 active_parity_targets = [                                                                                             # | || [A.3.1] ACTIVE  ||
     "data/abi/asm_codes/asm_codes.tablet",                                                                            # | || [A.3.1] PAIRTAB ||
+    "data/abi/isa/isa.toml",                                                                                          # | || [A.3.1] ISA_ABI ||
     "data/abi/registers/registers.toml",                                                                              # | || [A.3.1] REGSABI ||
     "data/abi/trit/trit.toml",                                                                                        # | || [A.3.1] TRITABI ||
+    "../cmake/track_0/asm_probes.cmake",                                                                              # | || [A.3.1] ASM_CMK ||
 ]                                                                                                                     # | || [A.3.1] END_ACT ||
 planned_parity_targets = [                                                                                            # | || [A.3.1] PLANNED ||
     "track_1:lowering/asm",                                                                                           # | || [A.3.1] T1_ASM  ||
@@ -494,17 +544,20 @@ planned_parity_targets = [                                                      
 # || | DOC: WHY  - Wrong lowering mnemonics poison generated machine ops upward; forward DAG + Halting Gate lock order. | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` point straight to drifted ISA or seed rows.   | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Forward-Only Rank-0 Seed -> Track 1/2 Lowering Rung ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 0 Rank 0 Seed -> Track 1/2 lowering & RegBank consumers 1 layer up"                               # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if 29-op table couples prelude.h or fails V2 seal"                                      # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: T4 Clear, Catch, Throw & Tripwire Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.4.2.a   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> 29 primitives x 5 families x 3 ISAs match tablet & RegBank 1:1"                             # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> Passive Rank 0 seed held idle away from prelude.h as VALID/UNSOUND"                             # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> primitive count != 29 or shorthand drift routed via [audit.dar]"                            # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> executable #! injection or corrupt V2 seal -> Operator"                             # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: R20..R5 ASM Seed Recovery Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.4.3.a   ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
 check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 7+7+6+4+5==29"                           # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=asm_codes.toml | res=R10 | restore=restore full words"                             # | || [A.4.3] DAR_VAL ||
@@ -515,6 +568,8 @@ check_emergence = "sec=A.4 | target=Track 1/2 lowering | res=R5 | restore=sync |
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps passive Rank 0 seed readiness honest prior to Block 5 consumer handoff.                        | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Pre-Closing Valid/Sound Proof Sheet ([audit.proof_sheet]) ]----------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts, Soundness & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.5.1.a   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
 sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
@@ -525,12 +580,15 @@ soundness = "SOUND"                                                             
 escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [STD] A.6 WHY   ||
 # ||   : For Everyday Builders: Confirms all 29 words map cleanly across 3 CPU ISAs without disturbing boot prelude.    : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Locks 7+7+6+4+5 == 29 arithmetic, 1:1 tablet parity & zero prelude link.   : || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
-# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   : For Intermediate Developers: Cross-checks 29 ops with `isa.toml` (`ISA5`, `0x0100`) & 142 `.S` probe constants.: || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & Systems Architects: Locks 7+7+6+4+5 == 29 arithmetic, 1:1 tablet parity & zero prelude. : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.data | archetype=data_contract | verify=true | validate=true                  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard                                                           : || [A.6] CONTR_3   ||
+# ||   : @audit_contract+ subsections=7 | groups=7                                                                      : || [A.6] SUBS_GRP  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -538,19 +596,20 @@ t4_verdict = "+1:PROCEED"                                                       
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
-# || | - [class]   toml_closing : Rank 0 ASM seed closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).                   | || [C.0] CLASS     ||
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.data | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]----------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing.data : Rank 0 ASM seed closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).              | || [C.0] CLASS     ||
 # || | - [C.1]     [PLAY]       : `[closing.handoff]` `asm_codes.tablet` pair, 4 consumers & `stateless_exempt`.        | || [C.0] ITEM_1    ||
 # || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
 # || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.5` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
 # || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `data_contract_closing` contract.  | || [C.0] ITEM_4    ||
-# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || | - [C.5]     [WITNESS]    : Tri-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.              | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
 # || | DOC: WHAT - Pairs 1:1 with `asm_codes.tablet` as passive Rank 0 seed with zero `prelude.h` coupling.             | || [C.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero hidden runtime init: `playtest_abi.rs` & lowering gates verify seed ISA rows before lowering.   | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before ingesting 29-primitive ISA seed rows.               | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Dataset Role, Twin Pair & Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
@@ -570,12 +629,14 @@ downstream_consumers = [                                                        
 # || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exit Positions ] - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> 29 ops x 3 ISAs & prelude-free match asm_codes.tablet 1:1"                              # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> standby pending Track 1/2 compiler ISA lowering ingestion"                                      # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches ISA mnemonic or keyword drift"                              # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks seed ABI"                               # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Forward/Reverse Recovery Mechanics ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 ASM proof bench)"                                     # | || [C.2.2] R_FWD   ||
@@ -588,24 +649,27 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks ASM seed release for
 # || | DOC: WHY  - Single `t4_state` avoids split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.        | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + `asm_codes.tablet` parity before `[COMMIT]` evaluates.               | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof-Bound Coordinate, T4 State & Seal Status ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.5 (29 ops x 3 ISAs | prelude-free)"                                                        # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK_0_DATA_ASM_CODES_TOML_SEALED"                                                                         # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=abi_dataset | baton_consumers=4  : || [C.4] CONTRACT  ||
-# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
-# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract class=toml_closing.data | archetype=data_contract_closing | role=abi_dataset                 : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4      : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard                         : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ subsections=4 | groups=4                                                                    : || [C.4] SUBS_GRP  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms OmniCode core words and CPU instructions stand paired for higher compilers.    : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `asm_codes.tablet`, locking 4 consumers & Double Rails.    : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Links 29 ops across `isa` (`ISA5`) & `asm_probes.cmake` (142) to Block 4 Proof.   : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & Systems Consumers: Pairs 1:1 with `asm_codes.tablet`, locking 4 consumers & Rails.      : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : 29 ops x 3 ISAs & prelude-free match `asm_codes.tablet`; passing baton on.  : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Rests ready at standby pending Track 1/2 compiler ISA lowering ingestion.   : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags ISA mnemonic drift, keyword skew, or pair mismatch.      : || [C.5] WIT_N1    ||

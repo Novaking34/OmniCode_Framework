@@ -8,11 +8,11 @@
 // || | @group         track0.tests.unit                                                                                | || [M.2] GROUP     ||
 // || | @layer         Track 0 Layer 5 - Tier 2 Bedrock Unit Umbrella                                                   | || [M.2] LAYER     ||
 // || | @archetype     verification | unit_test_umbrella                                                                | || [M.2] KIND      ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -21,11 +21,11 @@
 // || | @role          Mount Four 1:1 Benches (`lib_unit`, `scan_unit`, `sentinels/`, `registers/`) & 6 Omni Pairs      | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 100% Standalone 1:1 Unit Mesh Umbrella)                       | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only (100% movable unit mesh)                                          | || [M.5] CHASSIS   ||
-// || | @scale         O(6) Option A omni envelopes + O(9) separated header root checks + 4 child test benches          | || [M.5] SCALE     ||
-// || | @seams         tests_unit_of: bedrock/{lib.rs, scan.rs, sentinels/, registers/}                                 | || [M.6] SEAMS     ||
+// || | @scale         O(6) Option A omni envelopes + O(103) include/registry.toml checks + 6 child test benches        | || [M.5] SCALE     ||
+// || | @seams         tests_unit_of: bedrock/{lib.rs, scan.rs, sentinels/, registers/} | ssot: include/registry.toml   | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Zero cross-repo dependencies inside Tier-2 unit tests.                                        | || [M.6] INVAR 2   ||
-// || |                3. Proves all 6 Option A 143-col .omni/.tape files & all 9 include/bedrock/*.h separations.      | || [M.6] INVAR 3   ||
+// || |                3. Proves all 6 Option A 143-col .omni/.tape files & 103 registry-driven include/bedrock/*.h.    | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Proverbs 3:19                                                                                  : || [Z:-1] KJV (0)  ||
@@ -33,7 +33,7 @@
 // ||   : @scripture_web Proverbs 24:5                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "A wise man has great power; and a knowledgeable man increases strength;"                                   : || [Z:-1] LIGHT    ||
 // ||   : @principle     Bedrock unit umbrella mounts four isolated benches and verifies six Option A omni pairs        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:ddef5adefe8630d4b88ec032:9d75a03ef7d209823b72b8b1d107b11719c6193b58f6e2dc      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:d509ec365d97a0178be6a3ad:2312fa0d63c048c32eb3831026f1c7a8357ec3e62092a97e      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -71,43 +71,8 @@ use omnicode_track0::{                                                          
 };                                                                                                                   // | || [O.2] USE_HBE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Canonical 103 Separated Track 0 Header Relpaths | Z=0 BOUNDS ]-----------------------------------------+ || [O.3] Z=0 BOX   ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 103] = [                                                                      // | || [O.3] HDR_DEF   ||
-    "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.3] HDR_0A    ||
-    "prelude/width.h", "prelude/order.h", "prelude/bits.h",                                                          // | || [O.3] HDR_0B    ||
-    "prelude/bytes.h", "prelude/trit_lift.h", "prelude.h",                                                           // | || [O.3] HDR_0C    ||
-    "chassis/target.h", "chassis/view.h", "chassis/cells.h", "chassis/probe.h",                                      // | || [O.3] HDR_1A    ||
-    "chassis/chassis.h",                                                                                             // | || [O.3] HDR_1B    ||
-    "bedrock.h",                                                                                                     // | || [O.3] HDR_1     ||
-    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan/identity.h",                                               // | || [O.3] HDR_2B    ||
-    "scan/path.h", "scan/scan.h",                                                                                    // | || [O.3] HDR_2B2   ||
-    "trit/types.h", "trit/codec.h", "trit/arith.h", "trit/cube.h", "trit/trit.h",                                    // | || [O.3] HDR_2C    ||
-    "integrity/fnv.h", "integrity/crc.h", "integrity/seal.h", "integrity/integrity.h",                               // | || [O.3] HDR_2D    ||
-    "time/ticks.h", "time/calendar.h", "time/pacer.h", "time/time.h",                                                // | || [O.3] HDR_2E    ||
-    "std/arena.h", "std/ring_bitset.h", "std/algo_fmt.h", "std/std.h",                                               // | || [O.3] HDR_2F    ||
-    "vault/types.h", "vault/block.h", "vault/signet.h", "vault/covenant.h",                                          // | || [O.3] HDR_2G1   ||
-    "vault/scripture.h", "vault/tablet_wire.h", "vault/vault.h",                                                     // | || [O.3] HDR_2G2   ||
-    "sentinels/codes.h", "sentinels/dispatch.h", "sentinels/table.h",                                                // | || [O.3] HDR_2A    ||
-    "sentinels/sentinels.h",                                                                                         // | || [O.3] HDR_2     ||
-    "registers/types.h", "registers/bank.h", "registers/table.h",                                                    // | || [O.3] HDR_3L    ||
-    "registers/registers.h",                                                                                         // | || [O.3] HDR_3     ||
-    "isa/opcodes.h", "isa/syndrome.h", "isa/dar.h", "isa/frame.h", "isa/isa.h",                                      // | || [O.3] HDR_3B    ||
-    "capabilities/types.h", "capabilities/envelope.h", "capabilities/bus.h",                                         // | || [O.3] HDR_4A1   ||
-    "capabilities/probe.h", "capabilities/capabilities.h",                                                           // | || [O.3] HDR_4A2   ||
-    "fs/types.h", "fs/sector.h", "fs/ofd.h", "fs/zone.h", "fs/fs.h",                                                 // | || [O.3] HDR_4B    ||
-    "landmarks/types.h", "landmarks/addresses.h", "landmarks/firmware.h",                                            // | || [O.3] HDR_4C1   ||
-    "landmarks/topology.h", "landmarks/modules.h", "landmarks/flight_recorder.h",                                    // | || [O.3] HDR_4C2   ||
-    "landmarks/handoff.h", "landmarks/landmarks.h",                                                                  // | || [O.3] HDR_4C3   ||
-    "embodiment/presence.h", "embodiment/sense_bridge.h", "embodiment/embodiment.h",                                 // | || [O.3] HDR_4D    ||
-    "sabbath/lifecycle.h", "sabbath/quiesce.h", "sabbath/sabbath.h",                                                 // | || [O.3] HDR_4E    ||
-    "quarantine/catch_all.h", "quarantine/choice.h", "quarantine/quarantine.h",                                      // | || [O.3] HDR_4F    ||
-    "readers/tablet.h", "readers/sentinels.h", "readers/registers.h",                                                // | || [O.3] HDR_5A    ||
-    "readers/trit.h", "readers/integrity.h", "readers/time.h", "readers/std.h",                                      // | || [O.3] HDR_5B    ||
-    "readers/vault.h", "readers/isa.h", "readers/capabilities.h", "readers/fs.h",                                    // | || [O.3] HDR_5C    ||
-    "readers/landmarks.h", "readers/embodiment.h", "readers/sabbath.h",                                              // | || [O.3] HDR_5D    ||
-    "readers/quarantine.h", "readers/config.h", "readers/profiles.h",                                                // | || [O.3] HDR_5E    ||
-    "readers/readers.h",                                                                                             // | || [O.3] HDR_5     ||
-];                                                                                                                   // | || [O.3] HDR_END   ||
+// || +---[ O.3: Single-Source Track 0 Header Count Anchor (include/registry.toml) | Z=0 BOUNDS ]-----------------------+ || [O.3] Z=0 BOX   ||
+const EXPECTED_HEADER_COUNT: usize = common::EXPECTED_TRACK0_HEADER_COUNT;                                           // | || [O.3] HDR_DEF   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Unit Umbrella Module Identity Constant | Z=0 SURFACE ]-------------------------------------------------+ || [O.4] Z=0 BOX   ||
@@ -136,7 +101,7 @@ const BEDROCK_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock";      
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Pure Child Bench & Header Inventory Helper | Z=0 COGS ]---------------------------------------+ || [B.1] Z=0 BOX   ||
 const UNIT_SUBBENCH_COUNT: usize = 6;                                                                                // | || [B.1] SUB_CNT   ||
-const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }                                         // | || [B.1] FN_HCNT   ||
+const fn expected_header_count() -> usize { EXPECTED_HEADER_COUNT }                                                  // | || [B.1] FN_HCNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test inventory counts clean and pure here while Block 4 inspects files on disk.  : || [Z:-1] HUMAN    ||
@@ -181,8 +146,8 @@ fn bedrock_unit_self_audit() -> Result<(), &'static str> {                      
 // Section 1: Always Pass (Version Lock & Strict 143-Col Option A Across 6 Omni/Tape Files)                          // | || [A.3] SEC1      ||
 #[test]                                                                                                              // | || [A.3] T1_ATT    ||
 fn test_bedrock_unit_sec1_always_pass_version_and_omni_tape_envelopes() {                                            // | || [A.3] T1_FN     ||
-    assert_eq!(TRACK0_CRATE_VERSION, "0.1.3");                                                                       // | || [A.3] T1_VER    ||
-    assert!(TRACK0_COORDINATE.contains("v0.1.3-dev"));                                                               // | || [A.3] T1_CRD    ||
+    assert_eq!(TRACK0_CRATE_VERSION, "0.2.0");                                                                       // | || [A.3] T1_VER    ||
+    assert!(TRACK0_COORDINATE.contains("v0.2.0-dev"));                                                               // | || [A.3] T1_CRD    ||
     for rel in common::TRACK0_BEDROCK_OMNI_FILES {                                                                   // | || [A.3] T1_LP     ||
         let raw = common::track0_file(rel);                                                                          // | || [A.3] T1_RAW    ||
         common::verify_five_block_code_envelope(&raw, rel);                                                          // | || [A.3] T1_V5B    ||
@@ -205,9 +170,9 @@ fn test_bedrock_unit_sec2_never_fail_envelope_check_requires_five_blocks() {    
 fn test_bedrock_unit_sec3_invariants_headers_moved_cleanly_out_of_bedrock() {                                        // | || [A.3] T3_FN     ||
     let bedrock_dir = common::track0_root().join("bedrock");                                                         // | || [A.3] T3_BDR    ||
     let inc_dir = common::track0_include_dir().join("bedrock");                                                      // | || [A.3] T3_INC    ||
-    for rel in EXPECTED_BEDROCK_HEADERS {                                                                            // | || [A.3] T3_HLP    ||
-        assert!(!bedrock_dir.join(rel).exists(), "stale {rel}");                                                     // | || [A.3] T3_HSTL   ||
-        assert!(inc_dir.join(rel).is_file(), "missing include/bedrock/{rel}");                                       // | || [A.3] T3_HISF   ||
+    for rel in common::load_registry_bedrock_headers() {                                                             // | || [A.3] T3_HLP    ||
+        assert!(!bedrock_dir.join(&rel).exists(), "stale {rel}");                                                    // | || [A.3] T3_HSTL   ||
+        assert!(inc_dir.join(&rel).is_file(), "missing include/bedrock/{rel}");                                      // | || [A.3] T3_HISF   ||
     }                                                                                                                // | || [A.3] T3_HLPE   ||
     for rel in common::TRACK0_BEDROCK_OMNI_FILES {                                                                   // | || [A.3] T3_OLP    ||
         let name = rel.rsplit('/').next().unwrap();                                                                  // | || [A.3] T3_ONM    ||
@@ -250,7 +215,7 @@ fn bedrock_unit_status() -> &'static str {                                      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 umbrella tests green; 6 omni 143-col pairs & 9 separated headers verified.     | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 umbrella tests green; 6 omni 143-col pairs & 103 registry headers verified.    | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Four isolated child unit benches mounted at equilibrium awaiting downstream test runs.           | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Stale file in bedrock/, non-143 omni line, or missing header panics umbrella test cleanly.       | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Subbench/header count pin drift or bedrock_self_audit failure halts Tier-2 umbrella preflight.   | || [C.2] NULL HALT ||

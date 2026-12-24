@@ -46,7 +46,7 @@
 // ||   :   "Then he cried to Yahweh. Yahweh showed him a tree, and he threw it into the waters, and the waters         : || [Z:-1] LIGHT    ||
 // ||   :    were made sweet. There he made a statute and an ordinance for them, and there he tested them;"             : || [Z:-1] LIGHT2   ||
 // ||   : @principle     Live playtest witness verifies chassis DAG, 4 schemas, 8 traps, and 6 omni files               : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:c435a62674ba166cabf25e07:b0ee32338c092214fce4912dabbdc219e8752f03dcfdaa32      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:c280376dec49ee40aa390bbc:5251342f64ae2ff78fb3f8d1188622df5591143504f24e0e      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -149,9 +149,10 @@ use omnicode_track0::{                                                          
 // || | DOC: HOW  - Binds static arrays checked by Block 4 A.1 pins & stack-only StackBuf<N> formatting helper.         | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Canonical 32-Schema, 6-Omni, 67-Floor-0..4B-Header & 14-Shard Error Register Tables ]-------------- | || [O.3.1] TABLES  ||
 const PLAYTEST_CARD_WIDTH: usize = 62;                                                                               // | || [O.3] CARD_W    ||
-const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 40] = [                                                                  // | || [O.3] TBL_SCH1  ||
+const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 43] = [                                                                  // | || [O.3] TBL_SCH1  ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] TBL_SCH2  ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] TBL_SCH3  ||
+    ("data/registry.toml", "data/registry.tablet"),                                                                  // | || [O.3] TBL_SCH3R ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] TBL_SCH3B ||
     ("data/abi/integrity/integrity.toml", "data/abi/integrity/integrity.tablet"),                                    // | || [O.3] TBL_SCH3I ||
     ("data/abi/time/time.toml", "data/abi/time/time.tablet"),                                                        // | || [O.3] TBL_SCH3T ||
@@ -185,6 +186,8 @@ const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 40] = [                             
         "data/abi/quarantine/quarantine.tablet",                                                                     // | || [O.3] TBL_SCH7I3||
     ),                                                                                                               // | || [O.3] TBL_SCH7I4||
     ("data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet"),                                    // | || [O.3] TBL_SCH7E ||
+    ("data/abi/readers/readers.toml", "data/abi/readers/readers.tablet"),                                            // | || [O.3] TBL_SCH7R ||
+    ("data/abi/bedrock/bedrock.toml", "data/abi/bedrock/bedrock.tablet"),                                            // | || [O.3] TBL_SCH7B2||
     (                                                                                                                // | || [O.3] TBL_SCH8A ||
         "config/bedrock_config/bedrock_config.toml",                                                                 // | || [O.3] TBL_SCH8B ||
         "config/bedrock_config/bedrock_config.tablet",                                                               // | || [O.3] TBL_SCH8C ||
@@ -794,6 +797,9 @@ fn verify_generic_fallback(base: &Path) -> Result<bool, String> {               
             || toml_rel == "data/abi/sabbath/sabbath.toml"                                                           // | || [B.2] GFB_SPC3D ||
             || toml_rel == "data/abi/quarantine/quarantine.toml"                                                     // | || [B.2] GFB_SPC3E ||
             || toml_rel == "data/abi/landmarks/landmarks.toml"                                                       // | || [B.2] GFB_SPC4  ||
+            || toml_rel == "data/abi/readers/readers.toml"                                                           // | || [B.2] GFB_SPC5  ||
+            || toml_rel == "data/abi/bedrock/bedrock.toml"                                                           // | || [B.2] GFB_SPC6  ||
+            || toml_rel == "data/registry.toml"                                                                      // | || [B.2] GFB_SPC7  ||
         {                                                                                                            // | || [B.2] GFB_SPC   ||
             let declined = parse_sentinels_toml_with_trace(&raw_toml).is_err()                                       // | || [B.2] GFB_D1    ||
                 && parse_registers_toml_with_trace(&raw_toml).is_err()                                               // | || [B.2] GFB_D2    ||
@@ -1445,7 +1451,7 @@ fn run_fault_probes(                                                            
 // || | DOC: HOW  - Emits 10 compile-time const assertions over O.2/O.3 constants and omnicode_track0 ABI types.        | || [A.1] DOC_HOW   ||
 // || | T4_COND A.1: +1=PROCEED (all 10 const pins hold) | 0=AWAIT (N/A) | -1=ROLLBACK/NULL=HALT (compile failure)      | || [A.1] T4_COND   ||
 // || | ---[ A.1.1: Ten Compile-Time Table, Geometry, Silicon & Sentinel Calipers ]------------------------------------ | || [A.1.1] CALIPER ||
-const _: () = assert!(PLAYTEST_SCHEMA_PAIRS.len() == 40);                                                            // | || [A.1] PIN_SCH40 ||
+const _: () = assert!(PLAYTEST_SCHEMA_PAIRS.len() == 43);                                                            // | || [A.1] PIN_SCH43 ||
 const _: () = assert!(PLAYTEST_C_UNIT_SUITES.len() == 19);                                                           // | || [A.1] PIN_CU19  ||
 const _: () = assert!(PLAYTEST_FLOOR0_HEADERS.len() == 9);                                                           // | || [A.1] PIN_HDR9  ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_H15A  ||

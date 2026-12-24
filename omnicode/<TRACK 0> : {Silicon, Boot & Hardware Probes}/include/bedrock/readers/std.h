@@ -52,7 +52,7 @@
 // ||   : @scripture_web 2 Kings 22:9                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "Shaphan the scribe came to the king, and brought the king word again, and said, Your servants have..."     : || [Z:-1] LIGHT    ||
 // ||   : @principle     Ordered arenas, rings, and formatting rails mirror one measured stewardship table              : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:605dd1bda4d8fe682122c074:f59dc6e8eecf99a554b8abc305d98744b0623490d4741389      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:263a5eea97458e0ba7ffe9d6:360f1680932edce477b51ad4912a2c3867b8c14a588a0409      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -231,7 +231,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_std_toml(     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Geometric Option A std.tablet Hydrator Into 128B STD5 POD | Z=0 COGS ]----------------------+ || [B.2] Z=0 BOX   ||
 // || | DOC: WHAT - Verifies 5-Block W^X vault & ROOM 2.1/2.2 of std.tablet into omnicode_std_spec_table_t.             | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Enforces full Option A wall geometry and exact ROOM 2.2 limb_bit/req_limb/leaves agreement.         | || [B.2] DOC_WHY   ||
+// || | DOC: WHY  - Enforces full Option A wall geometry and exact ROOM 2.2 limb/req/leaves agreement (v0.2.0+v0.1.3).  | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - Streams via omni_rdr_verify_tablet_vault() & omni_rdr_find_tablet_u64() with zero heap.             | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Zero-Heap std.tablet Vault Verification & STD5 Hydration ]----------------------------------------- | || [B.2.1] TABLET  ||
 /** @brief Hydrates and validates 128B STD5 spec table from data/abi/std/std.tablet cleanly. */                      // | || [B.2] DOC_PTB   ||
@@ -254,9 +254,11 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_std_tablet(   
   sl.ptr = id.id;                                                                                                    // | || [B.2] PTB_SP    ||
   sl.len = n;                                                                                                        // | || [B.2] PTB_SLN   ||
   if (!omni_slice_eq(sl, OMNI_STD_DATA_SCHEMA_ID)) { return OMNI_SCAN_ERR_PARITY; }                                  // | || [B.2] PTB_EQ    ||
-  st = omni_rdr_find_tablet_u64(buf, len, "limb_bit", &limb);                                                        // | || [B.2] PTB_FL    ||
+  st = omni_rdr_find_tablet_u64(buf, len, "limb", &limb);                                                            // | || [B.2] PTB_FL    ||
+  if (st != OMNI_SCAN_OK) { st = omni_rdr_find_tablet_u64(buf, len, "limb_bit", &limb); }                            // | || [B.2] PTB_FL2   ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] PTB_EL    ||
-  st = omni_rdr_find_tablet_u64(buf, len, "req_limb", &req);                                                         // | || [B.2] PTB_FR    ||
+  st = omni_rdr_find_tablet_u64(buf, len, "req", &req);                                                              // | || [B.2] PTB_FR    ||
+  if (st != OMNI_SCAN_OK) { st = omni_rdr_find_tablet_u64(buf, len, "req_limb", &req); }                             // | || [B.2] PTB_FR2   ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] PTB_ER    ||
   st = omni_rdr_find_tablet_u64(buf, len, "leaves", &leaves);                                                        // | || [B.2] PTB_FV    ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] PTB_EV    ||

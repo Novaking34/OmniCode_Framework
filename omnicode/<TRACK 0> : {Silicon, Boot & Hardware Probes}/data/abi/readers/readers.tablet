@@ -1,0 +1,358 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 5 Dual Readers Hub [Option A]   | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 5 stone drawer.         | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 5 twin of `readers.toml` (17 leaves 0x1FFFF, RDR5 128B).     | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & STONE ONTOLOGY LOCK                                                               | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/readers/readers.tablet                      | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 5 Monolith Ontology ]-------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+|| | @id             omnicode.track0.data.abi.readers.tablet                                                            | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric Stone Vault (Floor 5 Readers Hub Twin)                       | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | 17-Leaf 0x1FFFF Hub         | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+|| | @created        2026-12-23                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
+|| | ROOM 1.2: FLOOR 5 READERS HUB ROLE, CHASSIS, SEAMS & INVARIANTS                                                    | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
+|| | @system         OmniCode Track 0 Silicon ABI Dual-Reader Surface (Floor 5 Hub, Limb 0x4000, REQ 0x0003)            | || [M.4] SYSTEM    ||
+|| | @role           Carved Stone Twin Pinning 17-Leaf Bitmask (0x1FFFF), RDR5/CFG5/PRF5 PODs & 12 Golden Vectors       | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 18 Active Headers, 0 Stubs, 1:1 TOML Twin)        | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 5 Readers Scale ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.a   ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
+|| | @scale          17 active leaves (0x00001..0x10000) + 1 hub = 18 headers | 74 error codes | 43 schema pairs        | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=3 Pass-1 0x00007 | IDEAL=17 leaves 0x1FFFF/RDR5 128B | MAX=43 pairs/74 codes       | || [OPT/EXT] ENV   ||
+|| | @tags           domain:readers tablet:abi floor:5 limb:0x4000 wx_safe:true                                         | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
+|| | @seams          pairs: ./readers.toml | reg: ../../registry.tablet | out: include/bedrock/readers/readers.h        | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
+|| |                 2. Every domain reader (`0x1FFF8`) closes Stage-0 `tablet.h` (`0x00004`); zero heap allocation.    | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Exodus 23:1                                                                                       : || [Z:-1] KJV (0)  ||
+||   :   "Thou shalt not raise a false report: put not thine hand with the wicked to be an unrighteous witness."        : || [Z:-1] ANCHOR   ||
+||   :    [C8.201[+000-]]                                                                                               : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Jeremiah 36:20                                                                                    : || [Z:-1] WEB (+1) ||
+||   :   "They went in to the king into the court; but they had laid up the scroll in the chamber of Elishama the       : || [Z:-1] LIGHT    ||
+||   :    scribe; and they told all the words in the ears of the king." [C81.179[+-0++]]                                : || [Z:-1] LIGHT+   ||
+||   : @principle     Carved stone mirror keeps seventeen zero-heap readers aligned with every Track 0 twin table       : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:f069cb8f7f572c6229f57a65:ef6fba28caf9b7839890ffc29bc18de48d8388ebae42a3bf         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Engraved chart of all 17 inspection readers guarding Track 0 data & stone twin parity.  : || [Z:-1] HUMAN    ||
+||   :   For Intermediate Developers: Maps 17 leaf bits (`0x1FFFF`), `RDR5`/`CFG5`/`PRF5` PODs & 12 golden vectors 1:1. : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin of `readers.toml` SSOT.     : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 17-leaf 0x1FFFF Floor 5 ABI, RDR5/CFG5/PRF5 PODs & V2 witness locked; yielding X-Space -> Block 2.     : || [M.9] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Floor 5 Hub Axioms         | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Clamp Pins | O.4 Leaf Bands | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & FLOOR 5 READERS AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `readers.toml`.            | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 unified `<CLAMP>` strip (`0x4000`, `0x1FFFF`, `RDR5` 128B, `43` pairs) & ROOM 2.3 4 bands.   | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) gate before Block 3 tables.      | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 5 Readers schema identity, Rev 5 coordinate & W^X passivity paired 1:1 with `readers.toml`.| || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves identity & zero-heap guardrails before 17-leaf bitmasks load.       | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/readers.h` (`RDR5`) & `c_dual_reader_parity.c`.        | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+|| | id : omnicode.track0.data.abi.readers | name : floor5_readers_hub_abi | toml_pair : readers.toml                   | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_d_complete| || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Zero-Heap Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
+|| | python_allowed : false | allow_global_egress : false | zero_libc : true | zero_heap : true | O.2 Firewall Verified | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: <CLAMP> FLOOR 5 READERS HUB AXIOM STRIP | Z=0 SILICON RULER ]---------------------------------------------+ || [O.3] AXIOMS    ||
+|| | ROOM 2.2: CANONICAL FLOOR 5 AXIOM PINS, POD MAGICS & QUOTAS                                                        | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Limb `0x4000`, 17 leaves (`0x1FFFF`), `RDR5`/`CFG5`/`PRF5` PODs, `74` errors & `43` pairs.        | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps every bitmask, POD byte width & error band explicit in stone before Block 3 tables load.         | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits hub mask/quota pins (`O.3.1.a`) from POD magic & error-band bounds (`O.3.1.b`).                 | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Floor 5 Bitmasks, POD Magics & Track 0 Pair Quotas (ROOM 2.2) ]--------------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: Limb Routing, 17-Leaf Masks & 43-Pair Quotas ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+|| | rev : 5 | limb : 0x4000 | req : 0x0003 | leaves : 17 | spec_magic : RDR5 | spec_bytes : 128 | heap : 0             | || [O.3] AXIOM_PIN ||
+|| | mask_all : 0x1FFFF | mask_pass1 : 0x00007 | mask_domain_all : 0x1FFF8 | headers : 18 | stubs : 0 | pairs : 43      | || [O.3] MASKS_43  ||
+|| | - - [ Group O.3.1.b: CFG5, PRF5, Control PODs & 74-Code Error Band ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
+|| | cfg_magic : CFG5 (32B, sec>=19) | prf_magic : PRF5 (128B) | cfg_pod : 8B | fc_pod : 20B | errs : 74 (0x0501..054A) | || [O.3] PODS_ERR  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: <STELE> FOUR FLOOR 5 READER LEAF BANDS | Z=0 PARTITION ]--------------------------------------------------+ || [O.4] BANDS     ||
+|| | ROOM 2.3: FOUR FUNCTIONAL READER LEAF BANDS (`3 + 5 + 7 + 2 = 17` ACTIVE LEAVES)                                   | || [O.4] HEADER    ||
+|| | DOC: WHAT - Partitions bits `0..16` across Pass-1 core, Floor 2, Floor 3-4 & Config/Profile reader bands.          | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Makes orchestrator subset mounting and Stage-0 `tablet.h` closure clear upfront in stone.              | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `readers.toml` `[reader_bands]` (`3 + 5 + 7 + 2 == 17`) with zero bit overlap.                 | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Four Functional Reader Leaf Bands Stele (ROOM 2.3) ]-------------------------------------------------- | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: Pass-1, Floor 2, Floor 3-4 & Config/Profile Bands ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
+|| | BAND | BITS   | MASK RANGE         | COUNT | COVERED READER LEAVES                                                 | || [HDR] BANDS     ||
+|| +------+--------+--------------------+-------+-----------------------------------------------------------------------+ || [DIV] TABLE     ||
+|| | B1   | 0..2   | 0x00001..0x00004   |     3 | Pass-1 Core: sentinels, registers, tablet (Stage-0 foundation)        | || [BAND 1] PASS1  ||
+|| | B2   | 3..7   | 0x00008..0x00080   |     5 | Floor 2 Domain: trit, integrity, time, std, vault                     | || [BAND 2] FL2    ||
+|| | B3   | 8..14  | 0x00100..0x04000   |     7 | Floor 3-4 Domain: isa, capabilities, fs, landmarks, emb, sab, qrn     | || [BAND 3] FL34   ||
+|| | B4   | 15..16 | 0x08000..0x10000   |     2 | Floor 0-1 Config & Profiles: config (PRE5/SCN5/CFG5), profiles (PRF5) | || [BAND 4] CFGPRF ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Sets the stone nameplate, safety locks & 17-reader index before inspecting details.       : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Pins Limb `0x4000`, `0x1FFFF`, `RDR5`/`CFG5`/`PRF5` & `43` pairs 1:1.               : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin verifying Floor 5 zero-heap rules.    : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.3 identity, 17-leaf bitmasks & POD magic pins locked before Block 3.          : || [O.6] READY     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 17-Leaf Relief, Stele, POD Clamps & Vectors | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief Map | [B.1] 17-Leaf Stele | [B.2] POD Clamp Table | [B.3] 12 Golden Vectors | [B.4] WHY     || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & <RELIEF> 17-BIT DUAL-READER PIPELINE | Z=0 CHAMBER ]---------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> FLOOR 5 17-LEAF BITMASK (`0x1FFFF`) & DUAL-SURFACE HYDRATION PIPELINE                    | || [B.0] MAP       ||
+|| |  17-BIT MASK (`0x1FFFF` | Limb `0x4000` | REQ `0x0003` = sentinels|scan):                                          | || [VIS] MASK_17   ||
+|| |  +-----------+-----------------------+-----------------------+-----------------------+-----------------------+     | || [VIS] BAR_TOP   ||
+|| |  | 16   15   | 14   13    12    11   | 10    9     8     7   |  6    5     4     3   |  2     1     0        |     | || [VIS] BITS      ||
+|| |  | PRF  CFG  | QRN  SAB   EMB   LMK  | FS   CAP   ISA   VLT  | STD  TIM   INT   TRT  | TAB   REG   SNT (P1)  |     | || [VIS] NAMES     ||
+|| |  +-----------+-----------------------+-----------------------+-----------------------+-----------------------+     | || [VIS] BAR_BOT   ||
+|| |  HYDRATION: [43 .toml/.tablet Twins] ==> [Bit 2 tablet.h Stage-0] ==> [16 Specialized Readers] ==> [128B RDR5]     | || [VIS] PIPE      ||
+|| |  - [B.1] [Square]   ROOM 3.1 17-Leaf Dual-Reader `<STELE>` (bits `0..16`, `0x00001..0x10000`).                     | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.2 5 Stack-Only POD `<CLAMP>` Layouts (`RDR5`, `CFG5`, `PRF5`, `cfg`, `fc`).             | || [B.0] COG_2     ||
+|| |  - [B.3] {Circle}   ROOM 3.3 12 Golden Verification Vectors & [B.4] {Circle} Tri-Audience WHY + `@body_contract`.  | || [B.0] COG_3     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: [Square] <STELE> SEVENTEEN FLOOR 5 DUAL-READER LEAVES (0x00001..0x10000) | Z=0 CHAMBER ]------------------+ || [B.1] 17 LEAVES ||
+|| | ROOM 3.1: FLOOR 5 SEVENTEEN-LEAF DUAL-READER BITMASK & TARGET POD STELE                                            | || [B.1] HEADER    ||
+|| | DOC: WHAT - Enumerates all 17 active Floor 5 reader leaves, bit masks, target POD magics & error bands in stone.   | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps `readers.h` split-guard routing & `error_codes/readers` locked 1:1 across C, Rust & stone.       | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `readers.toml` `[[reader_leaves]]` bits `0..16` across Pass-1, Floor 2, Floor 3-4 & Config.    | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Seventeen Active Floor 5 Dual-Reader Leaves Stele (ROOM 3.1, Bits 0..16) ]---------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Pass-1 Core, Domain Hydrators & Config/Profile Leaves ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
+|| | BIT | MASK    | LEAF ID      | MAGIC | BYTES | ERR BAND      | TAB | TARGET SURFACE SUMMARY                        | || [HDR]           ||
+|| +-----+---------+--------------+-------+-------+---------------+-----+-----------------------------------------------+ || [DIV]           ||
+|| |   0 | 0x00001 | sentinels    | SNT5  |   128 | 0x0506..0x050A|  no | Tryte5 13 codes & 4 bands parser (Pass-1)     | || [RDR 00] SNT    ||
+|| |   1 | 0x00002 | registers    | REG5  |   208 | 0x050B..0x050F|  no | 27-slot signed tribble RegBank (Pass-1)       | || [RDR 01] REG    ||
+|| |   2 | 0x00004 | tablet       | TAB5  |   144 | 0x0501..0x0505|  no | Stage-0 143+1 collider & fallback (Pass-1)    | || [RDR 02] TAB    ||
+|| |   3 | 0x00008 | trit         | TRT5  |   128 | 0x0513..0x0516| yes | Floor 2C balanced ternary & cube hydrator     | || [RDR 03] TRT    ||
+|| |   4 | 0x00010 | integrity    | INT5  |   128 | 0x0517..0x051A| yes | Floor 2D FNV/CRC/SHA-256/ALGO-02 V2 hydrator  | || [RDR 04] INT    ||
+|| |   5 | 0x00020 | time         | TIM5  |   128 | 0x051B..0x051E| yes | Floor 2E ticks, calendar & pacer hydrator     | || [RDR 05] TIM    ||
+|| |   6 | 0x00040 | std          | STD5  |   128 | 0x051F..0x0522| yes | Floor 2F arena, ring/bitset & algo/fmt        | || [RDR 06] STD    ||
+|| |   7 | 0x00080 | vault        | VLT5  |   128 | 0x0523..0x0526| yes | Floor 2G 5-Block Vault, Signet & Covenant     | || [RDR 07] VLT    ||
+|| |   8 | 0x00100 | isa          | ISA5  |   128 | 0x0527..0x052A| yes | Floor 3B paged ISA, syndrome, DAR & frame     | || [RDR 08] ISA    ||
+|| |   9 | 0x00200 | capabilities | CAP5  |   128 | 0x052B..0x052E| yes | Floor 4A hardware caps, envelope & @-7 bus    | || [RDR 09] CAP    ||
+|| |  10 | 0x00400 | fs           | VFS5  |   128 | 0x052F..0x0532| yes | Floor 4B VaultFS 512B sector, OFD1 & zones    | || [RDR 10] FS     ||
+|| |  11 | 0x00800 | landmarks    | LMK5  |   128 | 0x0533..0x0536| yes | Floor 4C landmarks, arenas, ring & handoff    | || [RDR 11] LMK    ||
+|| |  12 | 0x01000 | embodiment   | EMB5  |   128 | 0x0537..0x053A| yes | Floor 4D 8-ch sensorium & HUD presence        | || [RDR 12] EMB    ||
+|| |  13 | 0x02000 | sabbath      | SAB5  |   128 | 0x053B..0x053E| yes | Floor 4E 11-state FSM & quiesce fence         | || [RDR 13] SAB    ||
+|| |  14 | 0x04000 | quarantine   | QRN5  |   128 | 0x053F..0x0542| yes | Floor 4F airlock & choice card hydrator       | || [RDR 14] QRN    ||
+|| |  15 | 0x08000 | config       | CFG5  |    32 | 0x0543..0x0546| yes | PRE5/SCN5 (128B) & bedrock_config (CFG5 32B)  | || [RDR 15] CFG    ||
+|| |  16 | 0x10000 | profiles     | PRF5  |   128 | 0x0547..0x054A| yes | CHS5/PRF5 chassis, tiers & Inspiron host      | || [RDR 16] PRF    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: <Triangle> <CLAMP> STACK-ONLY FLOOR 5 POD LAYOUT MATRIX (5 PODS) | Z=0 CHAMBER ]--------------------------+ || [B.2] PODS      ||
+|| | ROOM 3.2: FLOOR 5 ZERO-PAD POD FOOTPRINT & BYTE-OFFSET CLAMP TABLE                                                 | || [B.2] HEADER    ||
+|| | DOC: WHAT - Locks byte sizes, alignments, magic tags & offsets for `RDR5`, `CFG5`, `PRF5`, `cfg` & `flight_card`.  | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Guarantees ABI-identical C99..C23, C++20..23 & Rust `#[repr(C)]` zero-heap footprints.                 | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `readers.toml` `[[pod_layouts]]` & `include/bedrock/readers/readers.h` struct offsets 1:1.     | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Stack-Only Floor 5 POD Footprint Matrix (ROOM 3.2, 5 Structs) ]--------------------------------------- | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Spec Tables (RDR5, CFG5, PRF5) & Hub Control PODs (cfg, fc) ] - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+|| | C STRUCT                          | MAG  | SIZE | ALN | BYTE-OFFSET LAYOUT CONTRACT                                | || [HDR]           ||
+|| +-----------------------------------+------+------+-----+------------------------------------------------------------+ || [DIV]           ||
+|| | omnicode_readers_spec_table_t     | RDR5 | 128B |  4B | 0..3 mag|4..15 msk|16..31 u16(prs=43)|32..39 u8|40..127 pad| || [POD 1] RDR5    ||
+|| | omnicode_bedrock_config_summary_t | CFG5 |  32B |  4B | 0..3 mag|4..7 rev/sec>=19|8..15 twin_flags|16..31 zero_pad | || [POD 2] CFG5    ||
+|| | omnicode_profile_spec_table_t     | PRF5 | 128B |  4B | 0..3 mag|4..39 RAM/VRAM/sector/surf pins|40..127 zero_pad  | || [POD 3] PRF5    ||
+|| | omnicode_readers_cfg_t            | NONE |   8B |  4B | 0..3 def_mask|4..5 rev(5)|6 stage_explicit|7 require_all   | || [POD 4] CFG8    ||
+|| | omnicode_readers_flight_card_t    | NONE |  20B |  4B | 0..3 rev|4..7 msk|8..11 meta|12..18 s1..fin|19 baton_flags | || [POD 5] FC20    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: {Circle} <STELE> TWELVE GOLDEN FLOOR 5 VERIFICATION VECTORS | Z=0 CHAMBER ]-------------------------------+ || [B.3] VECTORS   ||
+|| | ROOM 3.3: CANONICAL FLOOR 5 GOLDEN WITNESS VECTORS (V01..V12)                                                      | || [B.3] HEADER    ||
+|| | DOC: WHAT - Pins 12 shared test vectors verifying coherence, POD hydration, W^X halt & 43-pair twin parity.        | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps C CTest probes and Rust `track0_playtest` anchored to one indisputable behavioral truth.         | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `readers.toml` `[[golden_vectors]]` `V01..V12` across positive, partial, rollback & halt.      | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Canonical Floor 5 Golden Verification Vectors Stele (ROOM 3.3, V01..V12) ]---------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Coherence, Fault-Injection & Dual-Parity Witness Rows ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+|| | VECTOR ID                     | INPUT CONDITION                             | EXPECTED WITNESS                     | || [HDR]           ||
+|| +-------------------------------+---------------------------------------------+--------------------------------------+ || [DIV]           ||
+|| | V01_FULL_17_LEAF_MASK         | mask=0x1FFFF | rev=5 | require_all=1        | +1:PROCEED | baton=0x03 | RDR5 ok    | || [VEC 01]        ||
+|| | V02_PASS1_COMPAT_SUBSET       | mask=0x00007 | require_all=1                | 0:AWAIT (0x0512) | baton=0x01        | || [VEC 02]        ||
+|| | V03_INCOHERENT_NO_TABLET      | mask=0x00008 (trit without tablet 0x00004)  | -1:ROLLBACK (0x0511) | coh==false    | || [VEC 03]        ||
+|| | V04_OUT_OF_CEILING_18BIT      | mask=0x20000 (> 0x1FFFF 17-bit ceiling)     | -1:ROLLBACK (0x0511) | coh==false    | || [VEC 04]        ||
+|| | V05_WX_SHEBANG_HALT           | stream starts with '#!' executable shebang  | NULL:HALT (0x0501/0xF3) | fail-close | || [VEC 05]        ||
+|| | V06_NULL_SINK_ROLLBACK        | out == OMNI_NULL on fallback or validate    | -1:ROLLBACK | zero null deref        | || [VEC 06]        ||
+|| | V07_CORRUPT_RDR5_MAGIC        | spec_magic != 0x35524452 or rev != 5        | NULL:HALT (0x0510) | validate fails  | || [VEC 07]        ||
+|| | V08_CFG5_DUAL_CONFIG_PARITY   | bedrock_config.{toml,tablet} (21 tables)    | +1:PROCEED | CFG5 32B | sec>=19      | || [VEC 08]        ||
+|| | V09_PRF5_DUAL_PROFILE_PARITY  | elasticity_tiers + host_inspiron twins      | +1:PROCEED | PRF5 128B | 350/3072M   | || [VEC 09]        ||
+|| | V10_SCHEMA_PAIR_COUNT_43      | data/registry.toml [[schema_pairs]] vs disk | +1:PROCEED | pairs == 43 (1:1 exact) | || [VEC 10]        ||
+|| | V11_FLOOR5_ERROR_QUOTA_74     | data/abi/error_codes/readers.{toml,tablet}  | +1:PROCEED | 18 rooms | 74 codes     | || [VEC 11]        ||
+|| | V12_ORCHESTRATOR_AUTO_ROUTING | OMNI_BEDROCK_ORCHESTRATOR_ACTIVE partial    | 0:AWAIT | mounts active hubs + tab   | || [VEC 12]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.4: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Carves all 17 inspection readers & 12 safety proofs into one clean visual reference.      : || [B.4] HUMAN     ||
+||   : For Intermediate Developers: Pairs 17 leaves, 5 POD layouts (`RDR5`/`CFG5`/`PRF5`) & 12 vectors 1:1 with TOML.   : || [B.4] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`leaves=17`, `pods=5`, `vectors=12`).        : || [B.4] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | leaves=17 | pods=5 | vectors=12 | no_leak=true  : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard                                                              : || [BODY CONTR+]   ||
+||   : @body_contract+ subsections=3 | groups=3                                                                         : || [B.C] SUBS_GRP  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 17/18/74/43 pins | ROOM 4.2 W^X/closure traps | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.   | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 5 QUOTA & POD CALIPERS (S.1) | Z=0 CHAMBER ]--------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & POD CALIPERS                                                       | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 17 leaves, 18 headers, 0 stubs, 74 errors, 43 pairs, 5 PODs & 12 golden vectors.                 | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any leaf-mask or POD-size skew halts immediately before `readers.h` hydrates Track 0 data.             | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `readers.toml` `[audit.invariants]` & `include/bedrock/readers/readers.h`.  | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Section 1 Structural & POD Calipers (ROOM 4.1) ]------------------------------------------------------ | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: 17-Leaf Mask, 74-Code, 43-Pair & POD Pins ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : leaves=17 | headers=18 | stubs=0 | errors=74 | pairs=43 | pods=5 | vectors=12 | 0x1FFFF  | || [S.1] VERIFY    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `-1:ROLLBACK` / `NULL:HALT` on missing `tablet.h`, 18-bit OOB, `#!` shebangs & bad RDR5 magic.  | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves Floor 5 fails closed on malformed twins without allocating or dereferencing null pointers.      | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, W^X passivity & `0x1FFFF` closure invariants.       | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Section 2 Adversarial Negative Tripwires (ROOM 4.2) ]------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: W^X Passivity & Stage-0 Tablet Closure Rejection Gates ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | require_tablet_closure=true      | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `readers.{toml,tablet}`, `readers/readers.h` & `c_dual_reader_parity.c`.    | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps all 17 leaf bits, 74 error codes & 43 schema pairs locked across C, Rust & stone twins.          | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -L floor5_readers` + `track0_playtest` read-only.     | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Section 3 Live Twin Parity Assertions (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Read-Only Verification Commands & POD Size Checks ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : rdr5_bytes=128 | cfg5_bytes=32 | prf5_bytes=128 | zero_heap=true | twin_1to1=true        | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/readers/readers.tablet | ctest -L floor5_readers | track0_playtest       | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Readers ABI -> Floor 5 headers & Floor 6 `bedrock.h` Limb `0x4000` + `<STELE>` `DAR_MAP`.| || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG keeps Floor 5 decoupled from Floor 6 while supplying Track 7/2/1 verification.        | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every bitmask, POD, or twin parity skew straight to its recovery rung (`R20..R5`).              | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : limb_0x4000_wired=true | toml_pair_match=true | T4 Clear/Catch/Throw/Tripwire=active     | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: R20..R5 Fault-Localization Routing Rows ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 17 leaves, 18 headers, 74 errors & 43 pair pins         | || [DAR] A.1       ||
+|| | A.2 VALID   | readers/readers.h         | R10  | Enforce Stage-0 tablet.h closure & W^X `#!` fail-closed halt      | || [DAR] A.2       ||
+|| | A.3 ASSERT  | readers.toml twin         | R15  | Align ROOM 2.1..3.3 & 17-leaf / 5-POD / 12-vector grids 1:1       | || [DAR] A.3       ||
+|| | A.4 EMERGE  | bedrock.h Limb 0x4000     | R5   | Sync RDR5 128B & 43-pair count | halt=NULL on magic/seal breach   | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms all 17 inspection readers & 12 checks agree across TOML, C headers & stone.      : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 5 Limb `0x4000` ABI.      : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive `abi_dataset` role, `stateless_exempt` delegation & 4 downstream Track consumers.     | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup code: Floor 5 readers & Floor 6 bedrock ingest verified stone truth read-only.     | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the Floor 5 baton via ROOM 5.1.         | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Role, Orchestrator & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/readers/readers.h       | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:include/bedrock/readers, track_0:bedrock.h, track_0:tripwires, track_7:omnicheck]  | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail recovery semantics.     | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits walk `Closing <-- Audit` backward up to Block 2/1 rulers before locking gate.     | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First Four Exit Positions (ROOM 5.2) ]------------------------------------------------------ | || [C.2.1] EXITS   ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 17 leaves, 5 PODs & 12 vecs clean | await : 0:AWAIT -> standby pending Stage 3 Rust       | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew   | halt  : NULL:HALT -> bad seal or W^X breach locks     | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Formalizes Block 3 17-leaf/5-POD/12-vector tables + Block 4 A.5 Proof Sheet into one Stone Proof Card. | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over any non-PROCEED Proof Sheet.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict`, Block 1 coordinate & `readers.toml` `[closing.seal]`.        | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Reconciliation & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.3 (17 leaves | 5 PODs | 12 vecs)  | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : readers.toml | status : TRACK_0_DATA_READERS_SEALED  | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming all 17 Floor 5 readers & 12 checks are carved in stone.      : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card straight to Block 4 A.5 (`proof_bound=true`).       : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 5 Limb `0x4000` stone across 4 consumers & T4.     : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 17 leaves, 5 PODs & 12 vectors match `readers.toml`; passing baton forward.   : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending Stage 3 Rust `readers/mod.rs` lowering.       : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints leaf-bit, POD-offset, or stone twin parity drift.      : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X shebang, or Double HALT locks Floor 5 ABI gate.      : || [C.5] WIT_NULL  ||
+||   : @scripture_third_key Revelation 17:12 (open:WEB) [C127.139[0+-00]]                                               : || [Z:-1] 3RD KEY  ||
+||   :   "The ten horns that you saw are ten kings who have received no kingdom as yet, but they receive authority      : || [Z:-1] VERSE    ||
+||   :    as kings, with the beast, for one hour."                                                                      : || [Z:-1] VERSE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

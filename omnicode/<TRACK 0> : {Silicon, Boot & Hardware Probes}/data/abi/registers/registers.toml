@@ -3,42 +3,57 @@
 # || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # ||                                                                                                                      || [M.0] OPEN      ||
-# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
-# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
-# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
-# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
-# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 208B RegBank ABI.        | || [M.0] ITEM_4    ||
-# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 3A ABI drawer.         | || [M.0] TIER_KEY  ||
+# || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
+# || | - [class]  toml_<blk>.data : Rank-0 Floor 3A RegBank ABI (`-13..0..+13`) paired 1:1 with `registers.tablet`.     | || [M.0] CLASS     ||
+# || | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+# || | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+# || | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+# || | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI 208B RegBank ABI.         | || [M.0] ITEM_4    ||
+# || | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 # ||                                                                                                                      || [M.1] OPEN      ||
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & ABI File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/registers/registers.toml                   | || [M.1] FILE      ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | ---[ M.2.1: Identity, Strata & Floor 3A RegBank Ontology ]------------------------------------------------------ | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 # || | @id            omnicode.track0.data.abi.registers                                                                | || [M.2] ID        ||
 # || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 0 - Declarative Data & ABI Schemas                                                  | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 # || | @archetype     data | declarative_abi_contract                                                                   | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | -13..0..+13      | || [M.2] ONTOLOGY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-17                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.4] OPEN      ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Track 0 Silicon ABI (`RegBank` / `omnicode_regbank_t`)                                   | || [M.4] SYSTEM    ||
 # || | @role          Authoritative 27-Slot Register Table (54-Token Pronoun + Alias) & Multi-ISA Mapping               | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Dual Rust/C99 Parity)                            | || [M.4] MATURITY  ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
 # || | @scale         O(1) 27 signed slots (-13..0..+13) x 54 tokens (pronoun+alias); 26x8B = 208B (half 512B sector)   | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
-# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        toml_data_contract                                                                                | || [OPT/EXT] FMT   ||
+# || | @schema_kind   schema_tablet_pair                                                                                | || [OPT/EXT] KIND  ||
+# || | @envelope      NULL:HALT | 27 SLOTS (-13..+13) | 208B REGBANK | 256B ALIGNED | LIMB=0x0080 (REQ=0x000D)          | || [OPT/EXT] ENV   ||
+# || | @tags          domain:registers floor:3a limb:0x0080 wx_safe:true                                                | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
 # || | @seams         pairs: ./registers.tablet | in: bedrock/integrity/ | out: bedrock/registers/, Track 1             | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).   | || [M.6] INVAR 1   ||
 # || |                2. 100% pure 7-bit printable ASCII; zero executable code (`W^X` pure data).                       | || [M.6] INVAR 2   ||
@@ -52,19 +67,22 @@
 # ||   :   "Don't let kindness and truth forsake you. Bind them around your neck. Write them on the tablet of           : || [Z:-1] LIGHT    ||
 # ||   :    your heart." [C67.177]                                                                                      : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Balanced signed tribble weights anchor honest silicon register slots                            : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:c795bec861ae89169ed97c0e:eff040441a958f76adaa413dee7079fc6c45f39b6cc05d46       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:753884a1db6116e1a4ccd1ac:5ddc9fe2b12b788f3a13ec2a15461d32de74e5e9cf487d5a       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Defines the 27 named storage pockets inside every CPU core (-13 to +13) using 27      : || [M.8] HUMAN     ||
 # ||   :     primary pronouns (`none`, `it`, `i`, `you`, `they`...) paired 1:1 with 27 functional aliases (`sink`..).   : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Pins the 208B packed `RegBank` ABI, Option 4 `@-8`/`@-7` split,        : || [M.8] ENGINE    ||
-# ||   :     Zero-Upper `4..32b` sub-register write default & 1:1 parity against 9-column `registers.tablet`.           : || [M.8] ENGINE+   ||
+# ||   :   For Intermediate Developers: Pins the 208B packed `RegBank` ABI, Option 4 `@-8` CPU rights / `@-7` HAL bus,  : || [M.8] INTERMED  ||
+# ||   :     Zero-Upper `4..32b` sub-register write default & 1:1 parity against 9-column `registers.tablet`.           : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Rank-0 Floor 3A SSOT (`REG5`, Limb `0x0080`, `req 0x000D`) bridging    : || [M.8] ENGINE    ||
+# ||   :     C99..C23 `include/bedrock/registers/`, Rust `RegisterTable`, Floor 5 `readers/registers.h` & Track 1 VM.   : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
-# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 # ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -73,25 +91,29 @@
 # || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A RegBank Axioms     | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
 # || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Layout Bounds | O.4 Planes | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ O.0: Opening Index & Class A RegBank Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
-# || | - [class]  toml_opening : Track 0 RegBank ABI (`[schema]`, `[opening.policy]`, `[layout]`, `[[planes]]`).        | || [O.0] HOST_CLS  ||
+# || +---[ O.0: Opening Index & Class A RegBank Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [MIN/REQ] O.0   ||
+# || | - [class]  toml_opening.data : Track 0 RegBank ABI (`[schema]`, `[opening.policy]`, `[layout]`, `[[planes]]`).   | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
 # || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `registers.tablet` ROOM 2.1 (zero-orphan).      | || [O.0] ITEM_1    ||
 # || | - [O.2]    Passivity & Read Firewall : `[opening.policy]` locking W^X passivity, no Python & read-only probes.   | || [O.0] ITEM_2    ||
 # || | - [O.3]    [REQ] 208B Layout Bounds  : Immutable `[layout]` (`27` slots, `208B` struct, `0` heap, C/Rust ABI).   | || [O.0] ITEM_3    ||
 # || | - [O.4]    Four Polarity Planes      : `[[planes]]` splits `0` sink, `+1..+13` exec, `-1..-8` CSR & `-9..-13`.   | || [O.0] ITEM_4    ||
-# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || | - [O.5..6] Tri-Audience Model & Gate : Plain + Intermediate + Senior model + verified `toml_opening.data` seal.  | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Identifies `signed_tribble_register_bank` and pairs 1:1 with `registers.tablet` at Track 0 Layer 0.  | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding ensures RegBank schema identity powers on before any register entry.     | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and `registers.tablet` `ROOM 2.1` cleanly.     | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Schema Table & Twin Pairing ([schema]) ]------------------------------------------------------------ | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Schema Identity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 [schema]                                                                                                              # | || [O.1] TABLE     ||
 id = "omnicode.track0.data.abi.registers"                                                                             # | || [O.1] ID        ||
 name = "signed_tribble_register_bank"                                                                                 # | || [O.1] NAME      ||
 layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
 rank = 0                                                                                                              # | || [O.1] RANK=0    ||
-version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+# || | - - [ Group O.1.1.b: Lifecycle, Dual-Reader & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
 status = "active_leg_0_pass_1"                                                                                        # | || [O.1] STATUS    ||
 dual_reader_verified = true                                                                                           # | || [O.1] DUAL READ ||
@@ -102,6 +124,8 @@ passivity = "pure_data_wx_safe"                                                 
 # || | DOC: WHAT - Locks Python prohibition, egress closure, and read-only zero-brick policy ahead of RegBank parsing.  | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - ABI register specifications stay pure passive facts without triggering execution or dynamic alloc.   | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | read_only=true`).         | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Passive W^X & Zero-Brick Firewall ([opening.policy]) ]---------------------------------------------- | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: No-Python, Offline & Read-Only Probe Guards ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 [opening.policy]                                                                                                      # | || [O.2] POLICY    ||
 python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
 allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
@@ -112,6 +136,8 @@ zero_brick_probes = true                                                        
 # || | DOC: WHY  - Zero magic offsets reach Block 3: all slot counts, byte planes, and ABI names stay pinned at t = 0.  | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - `[layout]` binds exact offsets for `omnicode_regbank_t` & `RegBank` ahead of `[[registers]]`.        | || [O.3] DOC_HOW   ||
 [layout]                                                                                                              # | || [O.3] TABLE     ||
+# || | ---[ O.3.1: RegBank 208B Footprint, Limb 0x0080 & Floor 3A Baton Pins ]----------------------------------------- | || [O.3.1] FOOTPRNT||
+# || | - - [ Group O.3.1.a: 27-Slot Tribble Symmetry, 208B Planes & Address Prefix ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 register_address_min = -13                                                                                            # | || [O.3] ADDR MIN  ||
 register_address_max = 13                                                                                             # | || [O.3] ADDR MAX  ||
 register_slots_total = 27                                                                                             # | || [O.3] SLOTS=27  ||
@@ -130,6 +156,7 @@ address_prefix = "@"                                                            
 retired_prefix = "%"                                                                                                  # | || [O.3] RATIO %   ||
 subword_write_default = "zero_upper"                                                                                  # | || [O.3] ZUP_DEF   ||
 cap_rights_bits = 48                                                                                                  # | || [O.3] CAP_48B   ||
+# || | - - [ Group O.3.1.b: Floor 3A Limb 0x0080, 3-Leaf DAG & Upstream Masks ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
 registers_interface_rev = 5                                                                                           # | || [O.3] REV=5     ||
 bedrock_limb_bit_hex = "0x0080"                                                                                       # | || [O.3] LIMB=0080 ||
 req_limb_mask_hex = "0x000D"                                                                                          # | || [O.3] REQ=000D  ||
@@ -148,6 +175,7 @@ types_baton_bit_hex = "0x01"                                                    
 bank_baton_bit_hex = "0x02"                                                                                           # | || [O.3] BIT_BNK   ||
 table_baton_bit_hex = "0x04"                                                                                          # | || [O.3] BIT_TBL   ||
 stage_mask_all_hex = "0x07"                                                                                           # | || [O.3] MSK_ALL   ||
+# || | - - [ Group O.3.1.c: Option 4 -8/-7 CSR Split, 256B Alignment & C/Rust Struct Tags ] - - - - - - - - - - - - -   | || [GRP] O.3.1.c   ||
 privilege_mode_count = 2                                                                                              # | || [O.3] PRIV=2    ||
 subword_mode_count = 2                                                                                                # | || [O.3] SUBW=2    ||
 hal_bus_ptr_slot = -7                                                                                                 # | || [O.3] BUS=-7    ||
@@ -179,6 +207,8 @@ reg_mask_space = 8                                                              
 reg_tip_table_bit_hex = "0x04"                                                                                        # | || [O.3] TIP_TBL   ||
 c_hub_cfg_struct = "omnicode_registers_cfg_t"                                                                         # | || [O.3] HUB_CFG   ||
 c_hub_card_struct = "omnicode_registers_flight_card_t"                                                                # | || [O.3] HUB_CARD  ||
+# || | ---[ O.3.2: Floor 3A Leaf Axioms ([registers_leaf_axioms]) ]---------------------------------------------------- | || [O.3.2] LEAF_HDR||
+# || | - - [ Group O.3.2.a: Negative Plane Split, Pair128, Radix Weights & Z0 Lock ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.2.a   ||
 [registers_leaf_axioms]                                                                                               # | || [O.3] LEAF_AX   ||
 neg_plane_total_bytes = 104                                                                                           # | || [O.3] NEG_104B  ||
 csr_plane_bytes = 64                                                                                                  # | || [O.3] CSR_64B   ||
@@ -191,6 +221,8 @@ offset_unbacked_code = -1                                                       
 offset_invalid_code = -2                                                                                              # | || [O.3] OFF_INV   ||
 leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
 z0_lock_hex = "0x08"                                                                                                  # | || [O.3] LOCK_08   ||
+# || | ---[ O.3.3: Calling Preservation & 512B Zero-Page Sector ([calling_preservation]) ]----------------------------- | || [O.3.3] CALL_HDR||
+# || | - - [ Group O.3.3.a: Callee/Caller Save Masks & 512B Zero-Page Sector ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.3.a   ||
 [calling_preservation]                                                                                                # | || [O.3] CALL_PRES ||
 exec_slot_mask_all_hex = "0x1FFF"                                                                                     # | || [O.3] EX_1FFF   ||
 callee_saved_mask_hex = "0x1007"                                                                                      # | || [O.3] CL_1007   ||
@@ -203,6 +235,8 @@ zero_page_sector_bytes = 512                                                    
 # || | DOC: WHAT - Partitions all 27 register slots across `center_equilibrium`, `exec_positive`, `csr_negative` & ext. | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: plane ranges isolate positive scratch/pronouns from silicon CSRs.       | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Four `[[planes]]` entries map cleanly 1:1 onto Block 3 sub-assemblies `B.1..B.4` (`0`, `+13`, `-8`). | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Four Symmetric Polarity Planes ([[planes]], -13..0..+13) ]------------------------------------------ | || [O.4.1] PLANES  ||
+# || | - - [ Group O.4.1.a: Zero Sink (0) & Positive Execution Plane (+1..+13) ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [[planes]]                                                                                                            # | || Z=+1 | PLANE 0  ||
 id = "center_equilibrium"                                                                                             # | || Z=0 | CENTER    ||
 polarity = 0                                                                                                          # | || Z=0 | POL=0     ||
@@ -222,7 +256,7 @@ slot_count = 13                                                                 
 storage_offset_min = 0                                                                                                # | || Z=0 | OFF=0     ||
 storage_offset_max = 96                                                                                               # | || Z=0 | OFF=96    ||
 role = "Positive runtime plane holding cursor, value, pronouns, and loop bounds."                                     # | || Z=0 | ROLE      ||
-# ||                                                                                                                      || [O.4] PLANE -1  ||
+# || | - - [ Group O.4.1.b: Negative Silicon CSR (-1..-8) & Extension Planes (-9..-13) ] - - - - - - - - - - - - - - -  | || [GRP] O.4.1.b   ||
 [[planes]]                                                                                                            # | || Z=+1 | PLANE -1 ||
 id = "csr_negative"                                                                                                   # | || Z=0 | CSR NEG   ||
 polarity = -1                                                                                                         # | || Z=0 | POL=-1    ||
@@ -243,15 +277,18 @@ storage_offset_min = 168                                                        
 storage_offset_max = 200                                                                                              # | || Z=0 | OFF=200   ||
 role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."                                            # | || Z=0 | ROLE      ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Every CPU keeps tiny fast pockets called registers; balancing 27 slots from -13 to +13  : || [O.5] HUMAN     ||
 # ||   :   lets human pronouns (`self`, `caller`, `other`, `it`) live cleanly beside hardware gauges.                   : || [O.5] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Maps x86_64/ARM64/RISC-V GPRs cleanly without touching RSP/SP while      : || [O.5] ENGINE    ||
-# ||   :   26 Word64 slots pack as `exec[13]` + `csr_ext[13]` inside 208B `ALLOC_ZERO_HEAP` with full `DOC:` parity.    : || [O.5] ENGINE+   ||
+# ||   : For Intermediate Developers: Maps x86_64/ARM64/RISC-V GPRs cleanly without touching RSP/SP while 26 Word64     : || [O.5] INTERMED  ||
+# ||   :   slots pack as `exec[13]` + `csr_ext[13]` inside 208B `ALLOC_ZERO_HEAP` with Option 4 `-8`/`-7` separation.   : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Locks Floor 3A `REG5` (Limb `0x0080`, `req 0x000D`, 3 leaves) as Rank-0  : || [O.5] ENGINE    ||
+# ||   :   `toml_opening.data` SSOT consumed 1:1 by C99..C23 headers, Rust `RegisterTable` & Floor 5 dual readers.      : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture class=toml_opening.data | wx_safe=true | zero_deps=true | zero_heap=true | python=false        : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true           : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=6 | groups=10                               : || [O.6] PROMISE++ ||
 # ||   : All schema bounds and four planes anchored cleanly; yielding custody to Block 3 27-register table.             : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -260,7 +297,7 @@ role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."      
 # || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual 208B RegBank & 27 Signed Slots                       || [Z:+1] BODY     ||
 # || Level 2 Rooms: [B.0] Sector Map | [B.1] Sink 0 | [B.2] +1..+13 | [B.3] -1..-8 | [B.4] -9..-13 | [B.5] WHY & Contract || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: VISUAL 512B SECTOR FLOORPLAN, POLARITY MIRROR & ORG CHART (class=toml_body) | Z=0 DIAGRAM ]-------------+ || [B.0] VISUAL    ||
+# || +---[ B.0: VISUAL 512B SECTOR FLOORPLAN, POLARITY MIRROR & ORG CHART (class=toml_body.data) | Z=0 DIAGRAM ]--------+ || [B.0] VISUAL    ||
 # || |  +--- 512B SECTOR ---+-------------------------- 208B RegBank --------------------------++------- FREE -------+  | || [B.0] SECTOR    ||
 # || |  | Sector = 512 B    | [EXEC +1..+13: 104B] | [CSR -1..-8: 64B] | [EXT -9..-13: 40B]    || 304B Headroom      |  | || [B.0] FLOORPLAN ||
 # || |  | Offset Map        | 0x000..0x067 (13x8B) | 0x068..0x0A7 (8x8)| 0x0A8..0x0CF (5x8B)   || (Zero Stack Spill) |  | || [B.0] OFFSETS   ||
@@ -270,13 +307,14 @@ role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."      
 # || | - [B.2] [Square]   Positive Exec & Pronouns (+1..+13, 13 slots): Tape head, accumulator, pronouns, bounds, link. | || [B.0] COG_2     ||
 # || | - [B.3] <Triangle> Negative Silicon CSRs (-1..-8, 8 slots): Root map, descriptor base, transducer, truth, cap.   | || [B.0] COG_3     ||
 # || | - [B.4] <Triangle> Reserved Extension Lanes (-9..-13, 5 slots): IRQ, DMA, SIMD, display VRAM cap, power lane.    | || [B.0] COG_4     ||
-# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `records=27`).             | || [B.0] COG_5     ||
+# || | - [B.5] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`class=toml_body.data`, `records=27`).         | || [B.0] COG_5     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Center Equilibrium Sink (Index 0, Z0 none / sink) | Z=0 CHAMBER ]------------------------------+ || [B.1] CENTER 0  ||
 # || | DOC: WHAT - Pins Register `0` (`Z0` `@none` / `@sink`) as the non-aliasing zero read / silent write sink.        | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps balanced zero neutral at `storage_offset_bytes = -1` with zero RAM backup or write hazard.     | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Defines the unbacked `zero_sink` slot matching `ARM64 XZR` and `RISC-V x0` cleanly.                  | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Unbacked Center Equilibrium Sink (`Z0 none / sink`, Offset `-1`) ]---------------------------------- | || [B.1.1] SINK_0  ||
+# || | - - [ Group B.1.1.a: Unbacked Hardware Zero Sink (Z0 none / sink) ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 [[registers]]                                                                                                         # | || [Z0 zero_sink]  ||
 index = 0                                                                                                             # | || Z=0 | IDX=0     ||
 tribble = "000"                                                                                                       # | || Z=0 | TRI=000   ||
@@ -297,6 +335,7 @@ aside = "Neutral center equilibrium; maps natively onto ARM64 XZR and RISC-V x0.
 # || | DOC: WHY  - Separates read/write runtime cursor & pronoun registers cleanly from immutable CSR slots `-1..-8`.   | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Splits nav/pronouns (`+1..+7` in `B.2.1`) from control/flow/link (`+8..+13` in `B.2.2`).             | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Navigation, Value & Pronoun Lanes (`X+1..X+7`, Offsets `0..48`) ]----------------------------------- | || [B.2.1] EXEC_A  ||
+# || | - - [ Group B.2.1.a: Navigation, Accumulator & Actor Pronoun Lanes (X+1..X+7) ] - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 [[registers]]                                                                                                         # | || [X+1 nav]       ||
 index = 1                                                                                                             # | || Z=0 | IDX=+1    ||
 tribble = "00+"                                                                                                       # | || Z=0 | TRI=00+   ||
@@ -396,6 +435,7 @@ riscv64 = "s6"                                                                  
 storage_offset_bytes = 48                                                                                             # | || Z=0 | OFF=48    ||
 aside = "Holds the destination peer or partner object in subject-verb-object flows."                                  # | || Z=-1 | ASIDE    ||
 # || | ---[ B.2.2: Quad-State, Bounds, Flow & Return Link Lanes (`X+8..X+13`, Offsets `56..96`) ]---------------------- | || [B.2.2] EXEC_B  ||
+# || | - - [ Group B.2.2.a: Quad-State Latch, Bounds, Stream Flow & Return Link (X+8..X+13) ] - - - - - - - - - - - -   | || [GRP] B.2.2.a   ||
 [[registers]]                                                                                                         # | || [X+8 state]     ||
 index = 8                                                                                                             # | || Z=0 | IDX=+8    ||
 tribble = "+0-"                                                                                                       # | || Z=0 | TRI=+0-   ||
@@ -486,6 +526,7 @@ aside = "Holds return flow while ABI rules reserve host scratch free of stack sp
 # || | DOC: WHY  - Mirrors `{ ]` read-only machine status & Option 4 `@-8` CPU rights vs `@-7` SRAM HAL bus cleanly.    | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Orders negative indices `-1..-8` monotonically across `[[registers]]` at contiguous 8-byte strides.  | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Read-Only Silicon CSR Slots (`S-1..S-8`, Offsets `104..160`) ]-------------------------------------- | || [B.3.1] CSR_8   ||
+# || | - - [ Group B.3.1.a: Memory Anchor, TLS, Syndrome, Shield & Clock CSRs (S-1..S-6) ] - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 [[registers]]                                                                                                         # | || [S-1 csr]       ||
 index = -1                                                                                                            # | || Z=0 | IDX=-1    ||
 tribble = "00-"                                                                                                       # | || Z=0 | TRI=00-   ||
@@ -570,6 +611,7 @@ arm64 = "CNTVCT_EL0"                                                            
 riscv64 = "rdcycle"                                                                                                   # | || Z=0 | RISCV     ||
 storage_offset_bytes = 144                                                                                            # | || Z=0 | OFF=144   ||
 aside = "Guarantees strictly non-decreasing hardware ticks across rollback recovery."                                 # | || Z=-1 | ASIDE    ||
+# || | - - [ Group B.3.1.b: Option 4 HAL Bus Pointer (S-7) & Cap48 Rights Mask (S-8) ] - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.b   ||
 [[registers]]                                                                                                         # | || [S-7 csr]       ||
 index = -7                                                                                                            # | || Z=0 | IDX=-7    ||
 tribble = "-+-"                                                                                                       # | || Z=0 | TRI=-+-   ||
@@ -604,6 +646,7 @@ aside = "Option 4: 6x8b CPU rights (0..47, 48..63==0); HAL bus flags live via @-
 # || | DOC: WHY  - Prevents struct-size ABI churn when adding peripheral vector, VRAM & power headroom descriptors.     | || [B.4] DOC_WHY   ||
 # || | DOC: HOW  - Separates core IRQ/DMA/SIMD lanes (`B.4.1`) from GPU VRAM & thermal power lanes (`B.4.2`).           | || [B.4] DOC_HOW   ||
 # || | ---[ B.4.1: Interrupt, DMA & Vector Extension Lanes (`E-9..E-11`, Offsets `168..184`) ]------------------------- | || [B.4.1] EXT_A   ||
+# || | - - [ Group B.4.1.a: Interrupt Trap Frame, DMA Ring & SIMD Vector Lanes (E-9..E-11) ] - - - - - - - - - - - - -  | || [GRP] B.4.1.a   ||
 [[registers]]                                                                                                         # | || [E-9 ext]       ||
 index = -9                                                                                                            # | || Z=0 | IDX=-9    ||
 tribble = "-00"                                                                                                       # | || Z=0 | TRI=-00   ||
@@ -647,6 +690,7 @@ riscv64 = "RVV/fcsr"                                                            
 storage_offset_bytes = 184                                                                                            # | || Z=0 | OFF=184   ||
 aside = "Tracks CPU vector width and FP status so batch codecs scale safely."                                         # | || Z=-1 | ASIDE    ||
 # || | ---[ B.4.2: GPU Display VRAM Cap & Thermal Power Lanes (`E-12..E-13`, Offsets `192..200`) ]--------------------- | || [B.4.2] EXT_B   ||
+# || | - - [ Group B.4.2.a: GPU Display VRAM Cap & Thermal Power Lanes (E-12..E-13) ] - - - - - - - - - - - - - - - -   | || [GRP] B.4.2.a   ||
 [[registers]]                                                                                                         # | || [E-12 ext]      ||
 index = -12                                                                                                           # | || Z=0 | IDX=-12   ||
 tribble = "--0"                                                                                                       # | || Z=0 | TRI=--0   ||
@@ -676,10 +720,12 @@ riscv64 = "pwr_therm"                                                           
 storage_offset_bytes = 200                                                                                            # | || Z=0 | OFF=200   ||
 aside = "Reports thermal or battery throttling early so schedulers ease load."                                        # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
-# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   + - [ B.5: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Groups hardware lanes cleanly so reading & writing never mixes control and scratch.     : || [B.5] HUMAN     ||
-# ||   : For Systems Architects: Static `[[registers]]` sequence binds `@-13..@+13` directly to C/Rust struct fields.   : || [B.5] SYSTEMS   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | records=27 | no_leak=true                           : || [B.5] CONTRACT  ||
+# ||   : For Intermediate Developers: Static `[[registers]]` sequence binds `@-13..@+13` directly to C/Rust POD offsets.: || [B.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Zero-heap 208B RegBank (`toml_body.data`, `records=27`, 54 tokens).      : || [B.5] ENGINE    ||
+# ||   : @body_contract class=toml_body.data | archetype=data_contract | records=27 | no_leak=true                      : || [B.5] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=7                                 : || [B.5] CONTRACT+ ||
 # ||   : All 27 tribble registers locked into contiguous 208B ABI frame; handing over cleanly to Block 4 QA.            : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -688,8 +734,8 @@ aside = "Reports thermal or battery throttling early so schedulers ease load."  
 # || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Registers 4x4 Proofs & DAR | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ A.0: RegBank ABI 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]------------------+ || [A.0] QA_INDEX  ||
-# || | - [class]   toml_audit : Track 0 RegBank data contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).         | || [A.0] HOST_CLS  ||
+# || +---[ A.0: RegBank ABI 4x4 Bench (class=toml_audit.data | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit.data : Track 0 RegBank data contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).    | || [A.0] HOST_CLS  ||
 # || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 4 planes, 27 regs, 26 stored & 208B contiguous ABI.  | || [A.0] STEP_1    ||
 # || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` offset gap, tribble asymmetry & W^X fault exits.     | || [A.0] STEP_2    ||
 # || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity (`registers.toml <-> C99/Rust/Omni`).    | || [A.0] STEP_3    ||
@@ -702,6 +748,7 @@ aside = "Reports thermal or battery throttling early so schedulers ease load."  
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on fractured 208B RegBank offset symmetry.    | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.invariants]` locks ABI bounds verified by C99/Rust dual readers & `track0_playtest`.         | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+# || | - - [ Group A.1.1.a: 4-Plane, 27-Slot, 208B Contiguous & Zero-Heap Pins ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
 expected_planes = 4                                                                                                   # | || [A.1.1] PLANES  ||
 expected_registers = 27                                                                                               # | || [A.1.1] REGS27  ||
@@ -717,6 +764,7 @@ forbid_heap_strings = true                                                      
 # || | DOC: WHY  - Proves C headers, Rust readers & `omnicheck` reject ABI drift or `%`-prefix regressions cleanly.     | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without mutating dual-reader fixtures.         | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Negative Offset-Gap, Asymmetry & W^X Tripwires ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
 reject_byte_offset_gap = "returns -1:ROLLBACK when 26 stored slots deviate from 208-byte stride"                      # | || [A.2.1] GAP_CHK ||
 reject_tribble_asymmetry = "returns -1:ROLLBACK when @-13..@+13 negation symmetry breaks"                             # | || [A.2.1] SYM_CHK ||
@@ -727,6 +775,7 @@ reject_active_shebang = "triggers NULL:HALT on #! injection, non-ASCII, or corru
 # || | DOC: WHY  - Live catches keep dual readers aligned; `< +1:CLEAR` flags Data Load, Axiom Config, or Theorem drift.| || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.assertions]` runs `omnicheck`, CTest & `track0_playtest` across all 7 register artifacts.    | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Read-Only Verification Commands & 10-Target Parity List ] - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 omnicheck_toml = "omnicheck toml data/abi/registers/registers.toml"                                                   # | || [A.3.1] TOMLCHK ||
 omnicheck_tablet = "omnicheck tablet data/abi/registers/registers.tablet"                                             # | || [A.3.1] TAB_CHK ||
@@ -754,17 +803,20 @@ parity_targets = [                                                              
 # || | DOC: WHY  - Wrong register stride corrupts Track 1 VM execution; forward DAG + Halting Gate keep ABI sound.      | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[A.4.3]` `[audit.dar]` localize every reader drift fast.   | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung, Forward DAG & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 0 RegBank ABI -> dual C/Rust readers & Track 1 VM 1 layer up"                                     # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if 208B layout, `%` prefix ban, or V2 seal breaks"                                      # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Four-Pole Quad Outcomes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> all 27 slots, 208B offsets, C/Rust parity & 143-col vault pass"                             # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> clean RegBank standby awaiting dual-reader call as VALID/UNSOUND (0:AWAIT)"                     # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> offset gap, tribble asymmetry, or .tablet drift via [audit.dar]"                            # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> shebang injection, corrupt V2 seal, or non-ASCII -> Operator"                       # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: R20..R5 Fault-Localization Routing ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.3.a   ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
 check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 27 regs / 208B"                          # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=bedrock/registers/ | res=R10 | restore=fix stride/symmetry"                        # | || [A.4.3] DAR_VAL ||
@@ -775,6 +827,8 @@ check_emergence = "sec=A.4 | target=Track 1 VM dispatch | res=R5 | restore=sync 
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
 # || | DOC: WHY  - Ensures all 27 tribble registers and 208B offsets are Sound before Block 5 emits baton consumers.    | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([audit.proof_sheet]) ]------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
 sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
@@ -785,12 +839,14 @@ soundness = "SOUND"                                                             
 escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms every register slot adds up cleanly to 208 bytes without gaps before closing.  : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Locks 27 slots, 208B stride, negation symmetry & dual C99/Rust parity.     : || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
-# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   : For Intermediate Developers: Locks 27 slots, 208B stride, negation symmetry & dual C99/Rust reader parity.     : || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `toml_audit.data` locking Floor 3A `REG5` 208B ABI.      : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.data | archetype=data_contract | verify=true | validate=true                  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -798,8 +854,8 @@ t4_verdict = "+1:PROCEED"                                                       
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
-# || | - [class]   toml_closing : Register bank ABI closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).                 | || [C.0] CLASS     ||
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.data | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]----------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing.data : Register bank ABI closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).            | || [C.0] CLASS     ||
 # || | - [C.1]     [PLAY]       : `[closing.handoff]` `registers.tablet` pair, 4 consumers & `stateless_exempt`.        | || [C.0] ITEM_1    ||
 # || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
 # || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.4` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
@@ -811,6 +867,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || | DOC: WHY  - Zero hidden startup: C/Rust/VM readers ingest verified `RegBank` 208B offsets post-Block 4 QA.       | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before emitting Layer 0 register offsets cleanly.          | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Role, Twin Binding & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
@@ -830,12 +887,14 @@ downstream_consumers = [                                                        
 # || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Four Safe-Stop Switch Positions ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> RegBank 208B struct verified 1:1 with registers.tablet"                                 # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> standby while downstream Track 1 VM initializes"                                                # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches offset or ISA drift"                                        # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT locks RegBank"                                          # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Top-Down & Bottom-Up Rail Semantics ] - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.2.2.a   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 proof bench)"                                         # | || [C.2.2] R_FWD   ||
@@ -848,24 +907,27 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks RegBank ABI"        
 # || | DOC: WHY  - Single `t4_state` avoids split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.        | || [C.3] DOC_WHY   ||
 # || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + `registers.tablet` parity before `[COMMIT]` evaluates.               | || [C.3] DOC_HOW   ||
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof-Bound Closing Status Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.4 (Z0 | Exec +1..+13 | CSR -1..-8 | Ext -9..-13)"                                          # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK_0_DATA_REGISTERS_TOML_SEALED"                                                                         # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=abi_dataset | baton_consumers=4  : || [C.4] CONTRACT  ||
-# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
-# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract class=toml_closing.data | archetype=data_contract_closing | role=abi_dataset                 : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4      : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard                         : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ subsections=4 | groups=4                                                                    : || [C.4] SUBS_GRP  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Locks register sizes and layout rules in plain data before silicon code runs.           : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `registers.tablet`, locking 4 consumers & Double Rails.    : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Pairs 1:1 with `registers.tablet`, locking 4 consumers & Double-Rail recovery.    : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 3A `REG5` 208B RegBank ABI across Tracks 0/1/7.  : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : RegBank 208B, offsets & ISA lanes match `registers.tablet`; baton released. : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending downstream Track 1 VM initialization.       : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags register offset or ISA mismatch cleanly pre-halt.        : || [C.5] WIT_N1    ||

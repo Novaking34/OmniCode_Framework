@@ -33,7 +33,7 @@
 // ||   : @scripture_web Psalms 119:151                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "You are near, Yahweh. All your commandments are truth."                                                    : || [Z:-1] LIGHT    ||
 // ||   : @principle     Integrated bedrock pipeline proves four data pairs, six omni files, and FaithNet 0xFF          : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:c34aec63ef0e9f3990f531d9:360025574ac03c39947cf34310a6ca69543a85c969c1f13b      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:4afb72b93c7e210c723982d0:f75e0d5d3fc39cba2bf3bad303730a6632d20dbecdb4ca66      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -95,7 +95,7 @@ const INT_BEDROCK_ID: &str = "omnicode.track0.tests.integrated.bedrock";        
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Pure Pipeline Count Helper | Z=0 COGS ]-------------------------------------------------------+ || [B.1] Z=0 BOX   ||
-const EXPECTED_SCHEMA_PAIRS: usize = 40;                                                                             // | || [B.1] CNT_SCH40 ||
+const EXPECTED_SCHEMA_PAIRS: usize = 43;                                                                             // | || [B.1] CNT_SCH43 ||
 const EXPECTED_OMNI_SPECS: usize = 6;                                                                                // | || [B.1] CNT_OMN6  ||
 const fn pipeline_counts_ok() -> bool {                                                                              // | || [B.1] FN_CNT    ||
     EXPECTED_SCHEMA_PAIRS == common::TRACK0_DATA_SCHEMA_PAIRS.len()                                                  // | || [B.1] CNT_B1    ||

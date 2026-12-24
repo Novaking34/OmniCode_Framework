@@ -52,7 +52,7 @@
 // ||   : @scripture_web Luke 4:36                                                                                      : || [Z:-1] WEB (+1) ||
 // ||   :   "Amazement came on all, and they spoke together, one with another, saying, \"What is this word?...\""       : || [Z:-1] LIGHT    ||
 // ||   : @principle     Route sentinel, register, and fallback tablet readers across Floor 4 limbs cleanly             : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:a4a7f6febe38f5ad33c2df2f:83be9d74a205552af922ceecead916f736246604a5febefb      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:7dde95ed6923fe338c20fca4:6bdc186238736c5ae7b093edce372721fc26d6f9a51ae229      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -173,7 +173,7 @@
 #define OMNI_READERS_ROOM_COUNT OMNI_U_CONST(18)                                                                     // | || [PIN] ROOMS=18  ||
 #define OMNI_READERS_ERR_CODE_COUNT OMNI_U_CONST(74)                                                                 // | || [PIN] ERRS=74   ||
 #define OMNI_READERS_TABLET_COLS OMNI_U_CONST(143)                                                                   // | || [PIN] COLS=143  ||
-#define OMNI_READERS_SCHEMA_PAIR_COUNT OMNI_U_CONST(40)                                                              // | || [PIN] PAIRS=40  ||
+#define OMNI_READERS_SCHEMA_PAIR_COUNT OMNI_U_CONST(43)                                                              // | || [PIN] PAIRS=43  ||
 #define OMNI_READERS_POD_CFG_BYTES OMNI_U_CONST(8)                                                                   // | || [PIN] CFG=8B    ||
 #define OMNI_READERS_POD_FC_BYTES OMNI_U_CONST(20)                                                                   // | || [PIN] FC=20B    ||
 #define OMNI_READERS_ERR_BAND_LO OMNI_U_CONST(0x0501)                                                                // | || [PIN] ELO=0501  ||

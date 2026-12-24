@@ -1,36 +1,58 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 4B VaultFS Error Codes [Option A]                   || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7..M.9] Triadic V2 Seal, Dual-Audience Purpose & `@metadata_contract` handoff lock.                           | || [M.0] ITEM_3    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional stone drawer.                  | || [M.0] TIER_KEY  ||
+|| | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]  tablet_<blk>.error_codes : Carved Floor 4B VaultFS stone twin (5 .h rooms, 30 codes, 1:1 with TOML).    | || [M.0] CLASS     ||
+|| | - [shapes] <MONOLITH> stone | <CLAMP> bounds | <RELIEF> Tryte5 map | <STELE> per-header error tables.              | || [M.0] SHAPES    ||
+|| | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.     | || [M.0] ITEM_1    ||
+|| | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.        | || [M.0] ITEM_2    ||
+|| | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.             | || [M.0] ITEM_3    ||
+|| | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Floor 4B stone brief.       | || [M.0] ITEM_4    ||
+|| | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).          | || [M.0] ITEM_5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Floor 4B Stone Twin File Lineage ]---------------------------------------------------------- | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/error_codes/fs.tablet                       | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Stone Twin Ontology ]-------------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.error_codes.fs.tablet                                                     | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi.error_codes                                                                        | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Floor 4B VaultFS Rank-0 File-Derived Error Codes Stone Twin                      | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
 || | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | 5 .h Rooms -> 30 Codes                             | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-20                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-20                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: FLOOR 4B ERROR ABI ROLE, CHASSIS, SEAMS & FILE-DERIVED INVARIANTS                                        | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: System Ownership & Maturity Posture ]----------------------------------------------------------------- | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                             | || [M.4] SYSTEM    ||
 || | @role           Stone Twin for Floor 4B VaultFS (5 per-.h rooms -> 30 atomic codes 0x0381..0x039E)                 | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of fs.toml)                              | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]---------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Chassis & Scale Envelope ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
 || | @scale          5 per-.h rooms (0 staged) -> 30 file-derived codes (0 on 0xF6 PROCEED)                             | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         tablet_error_codes                                                                                 | || [OPT/EXT] FMT   ||
+|| | @schema_kind    error_codes_stone                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=5 Rooms / 30 Codes | IDEAL=1:1 TOML Twin + T4 Exact | MAX=Stage 3 Rust + TIA       | || [OPT/EXT] ENV   ||
+|| | @tags           domain:error_codes floor:4b_fs rank:0 rooms:5 codes:30 wx_safe:true                                | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Invariants ]----------------------------------------------------------------- | || [M.6.1] SEAMS   ||
 || | @seams          pairs: ./fs.toml | trunks: ../sentinels/sentinels.tablet | reg: err_codes                          | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121`, `X=72`).                          | || [M.6] INVAR 1   ||
 || |                 2. Strict 1:1 per-.h ROOM 3.1..3.5 + exact T4 weight bijection (c_branch_exact).                   | || [M.6] INVAR 2   ||
@@ -43,54 +65,99 @@
 ||   :    thousand cubits, and for the west side two thousand cubits, and for the north side two thousand cubits, the   : || [Z:-1] LIGHT+   ||
 ||   :    city being in the midst. This shall be to them the suburbs of the cities."                                    : || [Z:-1] LIGHT2   ||
 ||   : @principle     Stone VaultFS alarms guard all 5 Floor 4B headers with strict 0x0381..0x039E T4 weight bijection  : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:8d3d2479921df53c30be90ae:fba07c37e6d236d42cead8658a5497067b35fa02c938604e         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:4580b8720bba6d771adf16ca:0d5b5a583681d564daad1f9d4a9ee24862085974a6a7a1c2         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - --+ || [Z:-1] M.8 BRIEF||
-||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 4B types, sector, OFD, zone & fs hub files.     : || [Z:-1] HUMAN    ||
-||   : For Systems Architects: Rank-0 Floor 4B shard with 5 per-header sections paired 1:1 with stone twin.             : || [Z:-1] ENGINE   ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Exact alarms for all 5 Floor 4B VaultFS headers (types, sector, OFD, zone, hub).        : || [Z:-1] HUMAN    ||
+||   :   For Intermediate Developers: Maps 30 fault codes (0x0381..0x039E) to Tryte5 trunks, zones & 576B slabs.        : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: <MONOLITH> tablet_<blk>.error_codes twin enforcing T4 bijection.         : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 4B VaultFS Error Shard Bounds                   || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Bounds | O.4 Counts | O.5..O.6 Gate                    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & FLOOR 4B ERROR SHARD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [O.0] INDEX     ||
-|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi/error_codes`) & W^X Passivity Lock paired 1:1 with `fs.toml`.     | || [O.0] ITEM_1    ||
-|| | - [O.3..O.4] ROOM 2.2 Floor 4B error band (`0x0381..0x039E`, 5 rooms, 30 codes, 0 on +1) & per-header counts.      | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 error rooms.           | || [O.0] ITEM_3    ||
+|| +---[ O.0: OPENING INDEX & FLOOR 4B ERROR SHARD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [MIN/REQ] O.0   ||
+|| | - [class]  tablet_opening.error_codes : Carved stone error shard paired 1:1 with fs.toml.                          | || [O.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).          | || [O.0] HIERARCHY ||
+|| | - [O.1..2] ROOM 2.1 Schema Identity (data/abi/error_codes) & W^X Passivity Lock paired with fs.toml.               | || [O.0] ITEM_1    ||
+|| | - [O.3..4] ROOM 2.2 <CLAMP> bounds (0x0381..0x039E, 5 rooms, 30 codes) & ROOM 2.3 per-header counts.               | || [O.0] ITEM_2    ||
+|| | - [O.5..6] Tri-audience mental model & @intake_posture (tablet_opening.error_codes) before Block 3.                | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 4B stone twin identity, Rank-0 layer, fs.toml pairing & W^X passivity.                     | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Anchors carved stone identity 1:1 against TOML before any Block 3 error table loads.                   | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited read-only by c_dual_reader_parity, omnicheck tablet & track0_playtest.                         | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & Passive W^X Firewall ]-------------------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Schema Identity & Stone Pairing ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.error_codes.fs | name : bedrock_fs_error_codes_abi                                   | || [O.1] SCHEMA    ||
-|| | layer : data/abi/error_codes | version : 0.1.3-dev | rank : 0 | toml_pair : fs.toml | rev : Rev 5                  | || [O.1] LAYER/VER ||
+|| | layer : data/abi/error_codes | version : 0.2.0-dev | rank : 0 | toml_pair : fs.toml | rev : Rev 5                  | || [O.1] LAYER/VER ||
 || | status : active_standard | passivity : pure_data_wx_safe | reg : include/error_codes.toml                          | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Exact Derivation Guardrails ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
 || | python_allowed : false | allow_global_egress : false | derivation : c_branch_exact | t4_bijection : true           | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: FLOOR 4B SHARD BOUNDS & O.4: PER-HEADER DERIVED COUNTS | Z=0 BOUNDS ]-------------------------------------+ || [O.3/O.4] Z=0   ||
-|| | ROOM 2.2: FLOOR 4B VAULTFS ERROR SHARD BOUNDS & PER-HEADER FILE-DERIVED COUNTS                                     | || [O.3] HEADER    ||
-|| | floor : Floor 4B VaultFS | rev : 5 | band : 0x0381..0x039E | rooms : 5 | staged : 0 | codes : 30 | prd : 0         | || [O.3] COUNTS    ||
-|| | trunks : [0xF3, 0xF4, 0xF5, 0xF8, 0xF9, 0xFB, 0xFF]                                                                | || [O.4] TRUNKS    ||
+|| +---[ O.3: <CLAMP> FLOOR 4B ERROR SHARD BOUNDS & TRYTE5 TRUNKS | Z=0 BOUNDS ]----------------------------------------+ || [O.3] BOUNDS    ||
+|| | ROOM 2.2: FLOOR 4B VAULTFS ERROR SHARD BOUNDS (0x0381..0x039E | 5 ROOMS -> 30 CODES)                               | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Floor 4B subcode band (0x0381..0x039E), 5 rooms, 30 codes, 0 on +1:PROCEED & 7 trunks.            | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps stone shard bounds synchronized 1:1 with fs.toml and include/error_codes.toml.                   | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Static <CLAMP> scalars govern Block 3 ROOM 3.1..3.5 and Block 4 ROOM 4.1 calipers.                     | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Floor 4B Subcode Span, Zero-PROCEED Rule & Active Tryte5 Trunks ]------------------------------------- | || [O.3.1] BOUNDS  ||
+|| | - - [ Group O.3.1.a: Floor 4B Subcode Span, Quotas & Tryte5 Trunks ] - - - - - - - - - - - - - - - - - - - - - -   | || [O.3.1.a] GRP   ||
+|| | floor : Floor 4B VaultFS | rev : 5 | band : 0x0381..0x039E | rooms : 5 | staged : 0 | codes : 30                   | || [O.3] COUNTS    ||
+|| | trunks : [0xF3, 0xF4, 0xF5, 0xF8, 0xF9, 0xFB, 0xFF] | trunk_count : 7 | proceed_error_codes : 0                    | || [O.3] TRUNKS    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: PER-HEADER FILE-DERIVED COUNTS | Z=0 PARTITION ]----------------------------------------------------------+ || [O.4] COUNTS    ||
+|| | ROOM 2.3: FLOOR 4B VAULTFS PER-HEADER C-BRANCH DERIVED CODE COUNTS                                                 | || [O.4] HEADER    ||
+|| | DOC: WHAT - Records exact file-derived error code count per Floor 4B header across all 5 rooms (30 total).         | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Zero broad-swept quotas: every room carries only the exact error count derived from its C header.      | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Reconciled 1:1 against fs.toml [header_code_counts] and Block 3 ROOM 3.1..3.5 tables.                  | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Exact Per-Header Code Quota Map (5 Active Headers -> 30 Codes) ]-------------------------------------- | || [O.4.1] QUOTA   ||
+|| | - - [ Group O.4.1.a: Per-Header C-Branch Error Counts (5 Rooms, 30 Codes) ] - - - - - - - - - - - - - - - - - - -  | || [O.4.1.a] GRP   ||
 || | counts : types=6, sector=6, ofd=6, zone=6, fs=6                                                                    | || [O.4] COUNTS    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 4B types, sector, OFD, zone & fs hub files.     : || [O.5] HUMAN     ||
-||   : For Systems Architects: Rank-0 Floor 4B shard with 5 per-header sections paired 1:1 with stone twin.             : || [O.5] ENGINE    ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|derivation=c_branch_exact|read_only=true : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Exact alarms for all 5 Floor 4B VaultFS headers (types, sector, OFD, zone, hub).          : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Maps 30 fault codes (0x0381..0x039E) to Tryte5 trunks, zones & 576B slabs.          : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Rank-0 Floor 4B ABI locking 1:1 twin parity, T4 weights & 0 on 0xF6.       : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.error_codes | wx_safe=true | zero_deps=true | zero_heap=true | python=false : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | derivation=c_branch_exact | width_ceiling=143                   : || [O.6] POSTURE+  ||
+||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                           : || [O.6] POSTURE++ ||
+||   : @intake_posture+ subsections=3 | groups=4                                                                        : || [O.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 4B 5 Rooms (30 Atomic Codes)                            || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 4B 5 Rooms (30 Fault Codes)                             || [Z:+1] BODY     ||
 || Level 2 Rooms: [B.0] Org | [B.1..B.5] ROOM 3.1..ROOM 3.5 (1 Per .h File) | [B.6] WHY & Contract                        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: INTERNAL ORG CHART & FLOOR 4B PER-HEADER ROOM MAP (ROOM 3.1..3.5) | Z=0 MAP ]-----------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 4B VAULTFS PER-HEADER ERROR ROOM INDEX (0x0381..0x039E | 5 ROOMS -> 30 CODES)                      | || [B.0] MAP       ||
-|| | - [B.1] [Square] ROOM 3.1 : bedrock/fs/types.h              ( 6 codes | 0x0381..0x0386)                            | || [B.0] R3.1      ||
-|| | - [B.2] [Square] ROOM 3.2 : bedrock/fs/sector.h             ( 6 codes | 0x0387..0x038C)                            | || [B.0] R3.2      ||
-|| | - [B.3] [Square] ROOM 3.3 : bedrock/fs/ofd.h                ( 6 codes | 0x038D..0x0392)                            | || [B.0] R3.3      ||
-|| | - [B.4] [Square] ROOM 3.4 : bedrock/fs/zone.h               ( 6 codes | 0x0393..0x0398)                            | || [B.0] R3.4      ||
-|| | - [B.5] [Square] ROOM 3.5 : bedrock/fs/fs.h                 ( 6 codes | 0x0399..0x039E)                            | || [B.0] R3.5      ||
+|| +---[ B.0: INTERNAL ORG CHART & FLOOR 4B TWO-TIER TRYTE5 RELIEF (B.0 -> B.1..B.6) | Z=0 MAP ]------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 4B VAULTFS TRYTE5 RELIEF & ROOM INDEX (0x0381..0x039E | 5 ROOMS -> 30 CODES)                       | || [B.0] MAP       ||
+|| |   +----------------------------------+     +----------------------------------+     +---------------------------+  | || [RELIEF] TOP    ||
+|| |   | Tier-1 Tryte5 Trunk (0xF3..0xFF) |---->| Tier-2 Subcode (0x0381..0x039E)  |---->| T4 Weight Bijection Law   |  | || [RELIEF] MID_1  ||
+|| |   | 13 Sentinels (0xF6 = 0 faults)   |     |  5 .h Rooms -> 30 Fault Codes    |     | -2 TRIP | -1 THRW | 0 CTCH|  | || [RELIEF] MID_2  ||
+|| |   +----------------------------------+     +----------------------------------+     +---------------------------+  | || [RELIEF] BOT    ||
+|| | - [class]  tablet_body.error_codes : Carved per-header <STELE> rooms paired 1:1 with fs.toml.                      | || [B.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (B.x) -> Subsection (B.x.y) -> Group (- - [ Group B.x.y.a ]).          | || [B.0] HIERARCHY ||
+|| | - [B.1] [Square]   ROOM 3.1  : bedrock/fs/types.h                   ( 6 codes | 0x0381..0x0386)                    | || [B.0] R3.1      ||
+|| | - [B.2] [Square]   ROOM 3.2  : bedrock/fs/sector.h                  ( 6 codes | 0x0387..0x038C)                    | || [B.0] R3.2      ||
+|| | - [B.3] [Square]   ROOM 3.3  : bedrock/fs/ofd.h                     ( 6 codes | 0x038D..0x0392)                    | || [B.0] R3.3      ||
+|| | - [B.4] [Square]   ROOM 3.4  : bedrock/fs/zone.h                    ( 6 codes | 0x0393..0x0398)                    | || [B.0] R3.4      ||
+|| | - [B.5] [Square]   ROOM 3.5  : bedrock/fs/fs.h                      ( 6 codes | 0x0399..0x039E)                    | || [B.0] R3.5      ||
+|| | - [B.6] {Circle}   Tri-Audience WHY & @body_contract Sanctuary (tablet_body.error_codes | BODY --> AUDIT).         | || [B.0] WHY       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.1: [Square] bedrock/fs/types.h (6 CODES | 0x0381..0x0386) | Z=0 CHAMBER ]------------------------------------+ || [B.1] HEADER    ||
 || | ROOM 3.1: bedrock/fs/types.h ATOMIC ERROR CODES (0x0381..0x0386)                                                   | || [ROOM 3.1]      ||
+|| | DOC: WHAT - Exact 6 non-PROCEED fault codes derived from C branches in bedrock/fs/types.h.                         | || [B.1] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.1] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with fs.toml B.1 across HEX, TRK, WGT, T4, REC & CODE_ID.                                    | || [B.1] DOC_H     ||
+|| | ---[ B.1.1: Band 0x0381..0x0386 | 6 Codes (2 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.1.1] BAND    ||
+|| | - - [ Group B.1.1.a: types.h Error Codes (0x0381..0x0386, 6 Codes) ] - - - - - - - - - - - - - - - - - - - - - - - | || [B.1.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                          | MODULE                       | || [HDR]           ||
 || +--------+------+-----+------+-----+--------------------------------------------------+------------------------------+ || [DIV]           ||
 || | 0x0381 | 0xFF | -2  | TRIP | no  | T0.F4B.TYPES.VOID_REV                            | bedrock/fs/types.h           | || [EC 0381]       ||
@@ -102,6 +169,11 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: [Square] bedrock/fs/sector.h (6 CODES | 0x0387..0x038C) | Z=0 CHAMBER ]-----------------------------------+ || [B.2] HEADER    ||
 || | ROOM 3.2: bedrock/fs/sector.h ATOMIC ERROR CODES (0x0387..0x038C)                                                  | || [ROOM 3.2]      ||
+|| | DOC: WHAT - Exact 6 non-PROCEED fault codes derived from C branches in bedrock/fs/sector.h.                        | || [B.2] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.2] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with fs.toml B.2 across HEX, TRK, WGT, T4, REC & CODE_ID.                                    | || [B.2] DOC_H     ||
+|| | ---[ B.2.1: Band 0x0387..0x038C | 6 Codes (2 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.2.1] BAND    ||
+|| | - - [ Group B.2.1.a: sector.h Error Codes (0x0387..0x038C, 6 Codes) ] - - - - - - - - - - - - - - - - - - - - - -  | || [B.2.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                          | MODULE                       | || [HDR]           ||
 || +--------+------+-----+------+-----+--------------------------------------------------+------------------------------+ || [DIV]           ||
 || | 0x0387 | 0xFF | -2  | TRIP | no  | T0.F4B.SECTOR.VOID_REV                           | bedrock/fs/sector.h          | || [EC 0387]       ||
@@ -113,6 +185,11 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.3: [Square] bedrock/fs/ofd.h (6 CODES | 0x038D..0x0392) | Z=0 CHAMBER ]--------------------------------------+ || [B.3] HEADER    ||
 || | ROOM 3.3: bedrock/fs/ofd.h ATOMIC ERROR CODES (0x038D..0x0392)                                                     | || [ROOM 3.3]      ||
+|| | DOC: WHAT - Exact 6 non-PROCEED fault codes derived from C branches in bedrock/fs/ofd.h.                           | || [B.3] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.3] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with fs.toml B.3 across HEX, TRK, WGT, T4, REC & CODE_ID.                                    | || [B.3] DOC_H     ||
+|| | ---[ B.3.1: Band 0x038D..0x0392 | 6 Codes (2 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.3.1] BAND    ||
+|| | - - [ Group B.3.1.a: ofd.h Error Codes (0x038D..0x0392, 6 Codes) ] - - - - - - - - - - - - - - - - - - - - - - -   | || [B.3.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                          | MODULE                       | || [HDR]           ||
 || +--------+------+-----+------+-----+--------------------------------------------------+------------------------------+ || [DIV]           ||
 || | 0x038D | 0xFF | -2  | TRIP | no  | T0.F4B.OFD.VOID_REV                              | bedrock/fs/ofd.h             | || [EC 038D]       ||
@@ -124,6 +201,11 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.4: [Square] bedrock/fs/zone.h (6 CODES | 0x0393..0x0398) | Z=0 CHAMBER ]-------------------------------------+ || [B.4] HEADER    ||
 || | ROOM 3.4: bedrock/fs/zone.h ATOMIC ERROR CODES (0x0393..0x0398)                                                    | || [ROOM 3.4]      ||
+|| | DOC: WHAT - Exact 6 non-PROCEED fault codes derived from C branches in bedrock/fs/zone.h.                          | || [B.4] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.4] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with fs.toml B.4 across HEX, TRK, WGT, T4, REC & CODE_ID.                                    | || [B.4] DOC_H     ||
+|| | ---[ B.4.1: Band 0x0393..0x0398 | 6 Codes (2 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.4.1] BAND    ||
+|| | - - [ Group B.4.1.a: zone.h Error Codes (0x0393..0x0398, 6 Codes) ] - - - - - - - - - - - - - - - - - - - - - - -  | || [B.4.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                          | MODULE                       | || [HDR]           ||
 || +--------+------+-----+------+-----+--------------------------------------------------+------------------------------+ || [DIV]           ||
 || | 0x0393 | 0xFF | -2  | TRIP | no  | T0.F4B.ZONE.VOID_REV                             | bedrock/fs/zone.h            | || [EC 0393]       ||
@@ -135,6 +217,11 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.5: [Square] bedrock/fs/fs.h (6 CODES | 0x0399..0x039E) | Z=0 CHAMBER ]---------------------------------------+ || [B.5] HEADER    ||
 || | ROOM 3.5: bedrock/fs/fs.h ATOMIC ERROR CODES (0x0399..0x039E)                                                      | || [ROOM 3.5]      ||
+|| | DOC: WHAT - Exact 6 non-PROCEED fault codes derived from C branches in bedrock/fs/fs.h.                            | || [B.5] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.5] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with fs.toml B.5 across HEX, TRK, WGT, T4, REC & CODE_ID.                                    | || [B.5] DOC_H     ||
+|| | ---[ B.5.1: Band 0x0399..0x039E | 6 Codes (2 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.5.1] BAND    ||
+|| | - - [ Group B.5.1.a: fs.h Error Codes (0x0399..0x039E, 6 Codes) ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [B.5.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                          | MODULE                       | || [HDR]           ||
 || +--------+------+-----+------+-----+--------------------------------------------------+------------------------------+ || [DIV]           ||
 || | 0x0399 | 0xFF | -2  | TRIP | no  | T0.F4B.FS.VOID_REV                               | bedrock/fs/fs.h              | || [EC 0399]       ||
@@ -144,55 +231,157 @@
 || | 0x039D | 0xF4 | -1  | THRW | yes | T0.F4B.FS.CFG_CORRIDOR                           | bedrock/fs/fs.h              | || [EC 039D]       ||
 || | 0x039E | 0xF5 |  0  | CTCH | yes | T0.F4B.FS.PARTIAL_AWAIT                          | bedrock/fs/fs.h              | || [EC 039E]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.6: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
-||   : For Everyday Builders: Exact file-derived alarms for all 5 Floor 4B types, sector, OFD, zone & fs hub files.     : || [B.END] HUMAN   ||
-||   : For Systems Architects: Rank-0 Floor 4B shard with 5 per-header sections paired 1:1 with stone twin.             : || [B.END] ENGINE  ||
-||   : @body_contract archetype=data_contract | rooms=5 | modules=5 | codes=30 | no_leak=true                           : || [BODY CONTRACT] ||
+||   + - [ B.6: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Exact alarms for all 5 Floor 4B VaultFS headers (types, sector, OFD, zone, hub).          : || [B.END] HUMAN   ||
+||   : For Intermediate Developers: Maps 30 fault codes (0x0381..0x039E) to Tryte5 trunks, zones & 576B slabs.          : || [B.END] INTERMED||
+||   : For Senior Engineers & CPI-SI Agents: Rank-0 Floor 4B ABI locking 1:1 twin parity, T4 weights & 0 on 0xF6.       : || [B.END] ENGINE  ||
+||   : @body_contract class=tablet_body.error_codes | archetype=data_contract | rooms=5 | modules=5 | codes=30          : || [BODY CONTRACT] ||
+||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard                                               : || [BODY CONTR+]   ||
+||   : @body_contract+ subsections=5 | groups=5                                                                         : || [B.C] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation                        || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Floor 4B 4x4 Proofs & DAR                        || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 4B ERROR SHARD VERIFICATION & VALIDATION BENCH                                            | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms all 30 Floor 4B alarms agree across fs.toml and stone.                                      | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (5 .h rooms, 30 codes, 0x0381..0x039E, T4) + Validate (fs.toml <-> stone)                      | || [A.0] SYS WHY   ||
-|| | Index : [A.1] [VERIFY] Static Calipers | [A.2] [VALIDATE] [ASSERT] [EMERGE] Parity & T4 | [A.3] [PROOF] Contract   | || [A.0] MAP       ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.error_codes | A.0 -> A.1..A.6) | Z=0 INDEX ]----------+ || [A.0] QA_INDEX  ||
+|| | - [class]  tablet_audit.error_codes : Passive stone 4x4 calipers, DAR_MAP & Proof Sheet (5 rooms).                 | || [A.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (A.x) -> Subsection (A.x.y) -> Group (- - [ Group A.x.y.a ]).          | || [A.0] HIERARCHY ||
+|| | - [A.1] [VERIFY]   Always Pass     : ROOM 4.1 pins 5 rooms, 30 codes (0x0381..0x039E), 7 trunks & prd=0.           | || [A.0] ITEM_1    ||
+|| | - [A.2] [VALIDATE] Never Fail      : ROOM 4.2 rejects dup hex, T4 weight skew, 0xF6 fault & #! exec.               | || [A.0] ITEM_2    ||
+|| | - [A.3] [ASSERT]   Live Assertions : ROOM 4.3 binds fs.toml <-> stone 1:1 & omnicheck verification.                | || [A.0] ITEM_3    ||
+|| | - [A.4] [EMERGE]   1-Layer-Up+DAR  : ROOM 4.4 models Rank-0 -> Rank-1 DAG, 4-Signal Quad & DAR_MAP.                | || [A.0] ITEM_4    ||
+|| | - [A.5..6] [PROOF] Proof Sheet+WHY : ROOM 4.5 Valid/Sound verdict + Z=-1 Tri-Audience WHY & Contract.              | || [A.0] ITEM_5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- SHARD ARITHMETIC CALIPERS (S.1) | Z=0 CHAMBER ]-----------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS FLOOR 4B ERROR SHARD CALIPERS                                                   | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 5 rooms, 30 codes, band 0x0381..0x039E, 7 Tryte5 trunks & 0 PROCEED codes.                       | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any room/code count drift halts before Rank-1 register or C headers bind this shard.                   | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited against fs.toml [audit.invariants] & verify/tripwires/playtest_abi.rs.                         | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Static Shard Cardinality & Band Invariants (S.1) ]---------------------------------------------------- | || [A.1.1] INVAR   ||
+|| | - - [ Group A.1.1.a: Static Shard Cardinality & Band Invariants (S.1) ] - - - - - - - - - - - - - - - - - - - - -  | || [A.1.1.a] GRP   ||
 || | [S.1] Always Pass (S.1) : rooms=5 | staged=0 | codes=30 | band=0x0381..0x039E | trunks=7 | prd=0                   | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | t4_weight_bijection=true         | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.5 | rank=0          | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | register_indexed=true | T4 Catch/Throw/Trip=active       | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck tablet -v data/abi/error_codes/fs.tablet | seal --verify | track --no-tools                 | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 30 codes ok | await : 0:AWAIT -> 0 staged | rollback : -1 | halt : NULL                    | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix | t4_tripwires=true             : || [AUDIT CONTRACT]||
-||   : @audit_contract+ non_destructive=true | no_leak=true | per_header_rooms=true                                     : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces -1:ROLLBACK / NULL:HALT on dup hex, T4 weight inversion, 0xF6 fault or #! exec.                 | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Preserves W^X stone purity and exact Tryte5 trunk-to-subcode weight bijection.                         | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, 143-col walls & zero exec lines.                    | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Negative Rejection Matrix & W^X Guardrails (S.2) ]---------------------------------------------------- | || [A.2.1] FAULTS  ||
+|| | - - [ Group A.2.1.a: Negative Rejection Matrix & W^X Guardrails (S.2) ] - - - - - - - - - - - - - - - - - - - - -  | || [A.2.1.a] GRP   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | t4_weight_bijection=true         | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & 1:1 TOML TWIN PARITY                                                      | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 row & identity parity across fs.tablet, fs.toml & error_codes.toml.                       | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps C dual-reader parity, Rust playtest_abi & Track 7 omnicheck locked in step.                      | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs omnicheck {tablet,toml,fmt,seal}, c_dual_reader_parity & track0_playtest.                         | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Verification Commands & Twin Identity Invariant (S.3) ]------------------------------------------ | || [A.3.1] LIVE    ||
+|| | - - [ Group A.3.1.a: Live Verification Commands & Twin Identity Invariant (S.3) ] - - - - - - - - - - - - - - - -  | || [A.3.1.a] GRP   ||
+|| | [S.3] Assertions  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.5 | rank=0          | || [S.3] CALIPER   ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/error_codes/fs.{tablet,toml} | track0_playtest                       | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Floor 4B shard -> include/error_codes.toml & C headers, Quad & DAR_MAP.                  | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only Rank-0 -> Rank-1 DAG blocks cycles & localizes skew in one DAR hop.                       | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every cardinality, weight, parity, or register fault straight to R20..R5.                       | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Composition & Forward DAG Check (S.4) ]-------------------------------------------------- | || [A.4.1] EMERGE  ||
+|| | - - [ Group A.4.1.a: One-Layer-Up Composition & Forward DAG Check (S.4) ] - - - - - - - - - - - - - - - - - - - -  | || [A.4.1.a] GRP   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | register_indexed=true | dag=rank0_to_rank1               | || [S.4] PARITY    ||
+|| | ---[ A.4.2: Four-Signal Quad Semantics (+1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE) ]-------------------------- | || [A.4.2] SIGNALS ||
+|| | - - [ Group A.4.2.a: Four-Signal Quad Semantics (+1 / 0 / -1 / NULL) ] - - - - - - - - - - - - - - - - - - - - -   | || [A.4.2.a] GRP   ||
+|| | +1:CLEAR (30 codes ok) | 0:CATCH (0 stubs) | -1:THROW (weight/hex skew) | NULL:TRIPWIRE (seal/W^X)                 | || [A.4.2] QUAD    ||
+|| | ---[ A.4.3: DAR Fault-Localization Stele (DAR_MAP) ]-------------------------------------------------------------- | || [A.4.3] DAR_MAP ||
+|| | - - [ Group A.4.3.a: DAR Fault-Localization Stele (DAR_MAP) ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.4.3.a] GRP   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| | ------------+---------------------------+------+----------------------------------------------------------------   | || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 5 rooms, 30 codes & 0x0381..0x039E band                 | || [DAR] A.1       ||
+|| | A.2 VALID   | fs.toml / R2.1            | R10  | Enforce Tryte5 T4 weight bijection & 0 codes on 0xF6              | || [DAR] A.2       ||
+|| | A.3 ASSERT  | fs.tablet                 | R15  | Align ROOM_3.1..3.5 1:1 with fs.toml [[error_codes]]              | || [DAR] A.3       ||
+|| | A.4 EMERGE  | include/error_codes.toml  | R5   | Sync Rank-1 register wiring | halt=NULL on W^X/seal leak          | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Summarizes A.1..A.4 section signals, validity, soundness & +1:PROCEED verdict.                         | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Certifies Rank-0 stone shard readiness before Block 5 Closing emits 4 batons.                          | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound directly by Block 5 C.3 ROOM 5.3 Stone Proof Card (proof_bound=true).                            | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid vs Sound Synthesis Verdict ]-------------------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Valid vs Sound Synthesis Verdict ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.5.1.a] GRP   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms all 30 Floor 4B alarms agree across fs.toml and this stone.                      : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (A.1..A.4), DAR_MAP & A.5 Proof Sheet (0x0381..0x039E).            : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Verification (5 rooms/30 codes) + tablet_audit.error_codes.                : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.error_codes | archetype=data_contract | verify=true | validate=true           : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ audience=tri | schema_tier=standard                                                             : || [AUDIT_3 CTR]   ||
+||   : @audit_contract+ subsections=7 | groups=7                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton                      || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] Echo        || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING                             || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.1: proceed : +1:PROCEED -> 5 Floor 4B rooms (30 codes) exact | await : 0:AWAIT -> 0 staged                       | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> subcode, room, or T4 weight skew | halt : NULL:HALT -> bad seal or W^X breach       | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : fs.toml | status : TRACK_0_DATA_ERROR_FS_SEALED                | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:fs, track_0:error_register, track_0:playtest, track_7]             | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming all 30 Floor 4B file-derived error codes match TOML 1:1.     : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers: Releases verified Floor 4B stone shard across 4 consumers and 4 T4 switches.            : || [C.2] SYS WHY   ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
-||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.error_codes | role=data_contract | AUDIT --> CLOSING) | Z=0 ]---------+ || [C.0] INDEX     ||
+|| | - [class]  tablet_closing.error_codes : Passive stone error shard closing (PLAY..WITNESS).                         | || [C.0] CLASS     ||
+|| | - [ladder] 4-Level Schema: Block -> Section (C.x) -> Subsection (C.x.y) -> Group (- - [ Group C.x.y.a ]).          | || [C.0] HIERARCHY ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Proof Card.            | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (@closing_contract) & WITNESS (Tri-Audience WHY, 4 witnesses & 3rd key).              | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive data_contract role, fs.toml pairing & 4 downstream baton consumers.                   | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden runtime state: readers consume verified Rank-0 stone tables read-only.                     | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 A.5 Proof Sheet before ingesting Block 3 error rooms.                         | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Role, Stateless Lifecycle & Downstream Baton Roster ]------------------------------------------------- | || [C.1.1] HANDOFF ||
+|| | - - [ Group C.1.1.a: Role, Stateless Lifecycle & Downstream Baton Roster ] - - - - - - - - - - - - - - - - - - - - | || [C.1.1.a] GRP   ||
+|| | role : data_contract | lifecycle : stateless_exempt | orchestrator : track_0:include/error_codes.toml              | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:fs, track_0:error_register, track_0:playtest, track_7:omnicheck]                   | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 switches & Double-Rail diagnostics.                         | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Safe-stop-first design isolates drift via Single HALT -> 0:AWAIT & locks Double HALT.                  | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits reverse-walk Closing <-- Audit bounded cleanly at Block 2/1.                      | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Quad-State Safe-Stop T4 Switch Positions (+1 / 0 / -1 / NULL) ]--------------------------------------- | || [C.2.1] POS     ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop T4 Switch Positions (+1 / 0 / -1 / NULL) ] - - - - - - - - - - - - - -   | || [C.2.1.a] GRP   ||
+|| | proceed  : +1:PROCEED -> 5 Floor 4B rooms (30 codes) exact | await : 0:AWAIT -> 0 stubs remaining                  | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew  | halt  : NULL:HALT -> bad seal or W^X breach            | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ]-------------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Top-Down / Bottom-Up Double-Rail Diagnostics ] - - - - - - - - - - - - - - - - - - - - - - -  | || [C.2.2.a] GRP   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1 | Double HALT locks              | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Records Block 4 A.5 proof reference, v0.2.0-dev coordinate, t4_state & sealed status.                  | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Prevents split truth between Block 4 Proof Sheet and Block 5 downstream handoff.                       | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Binds Block 3 ROOM_3.1..3.5 (30 codes) to A.5 (VALID+SOUND) before [COMMIT].                           | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Closing Proof Card Record & Five-Block Reconciliation ]----------------------------------------------- | || [C.3.1] CARD    ||
+|| | - - [ Group C.3.1.a: Closing Proof Card Record & Five-Block Reconciliation ] - - - - - - - - - - - - - - - - - - - | || [C.3.1.a] GRP   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 ROOM_3.1..3.5 (30 codes)                 | || [C.3] PROOF_CD  ||
+|| | t4_state : +1:PROCEED | toml_pair : fs.toml | status : TRACK_0_DATA_ERROR_FS_SEALED                                | || [C.3] STATE     ||
+|| | coordinate : v0.2.0-dev | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                     | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.error_codes | archetype=data_contract_closing | role=data_contract        : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                   : || [C.4] CONTRACT+ ||
+||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4        : || [C.4] CONTRACT++||
+||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard                           : || [C.4] CONTR_3   ||
+||   : @closing_contract+ subsections=4 | groups=4                                                                      : || [C.4] SUBS_GRP  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming all 30 Floor 4B fault codes match TOML 1:1.                  : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Proof Card straight to Block 4 A.5 & fs.toml.                        : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 4B stone shard across 4 baton consumers.           : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 5 Floor 4B rooms (30 codes) match fs.toml; passing baton on.                  : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Floor 4B shard ready at Rank 0 while Stage 3 Rust wiring rests.               : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags subcode gap, T4 weight skew, or room drift.                : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal or W^X violation locks stone shard plane.                 : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Luke 9:52 (open:WEB) [C104.89[0--++]]                                                       : || [Z:-1] 3RD KEY  ||
 ||   :   "and sent messengers before his face. They went, and entered into a village of the Samaritans, so as to        : || [Z:-1] VERSE    ||
 ||   :    prepare for him."                                                                                             : || [Z:-1] VERSE+   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 +=============================================================================================================================================+

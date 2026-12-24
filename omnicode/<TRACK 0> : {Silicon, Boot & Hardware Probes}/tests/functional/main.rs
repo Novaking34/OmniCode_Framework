@@ -165,7 +165,7 @@ fn test_func_harness_sec2_never_fail_tier_bounds() {                            
 // Section 3: Invariants (Crate Version, Active 0x3F Mask & 12B ChassisProbe Public ABI)                             // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_func_harness_sec3_invariants_crate_version() {                                                               // | || [A.3] T3_FN     ||
-    assert_eq!(omnicode_track0::TRACK0_CRATE_VERSION, "0.1.3");                                                      // | || [A.3] T3_VER    ||
+    assert_eq!(omnicode_track0::TRACK0_CRATE_VERSION, "0.2.0");                                                      // | || [A.3] T3_VER    ||
     assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_MSK    ||
     assert_eq!(core::mem::size_of::<ChassisProbe>(), 12);                                                            // | || [A.3] T3_CP12   ||
 }                                                                                                                    // | || [A.3] T3_END    ||

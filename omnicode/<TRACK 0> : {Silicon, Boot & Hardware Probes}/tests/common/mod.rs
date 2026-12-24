@@ -8,32 +8,33 @@
 // || | @group         track0.tests.common                                                                              | || [M.2] GROUP     ||
 // || | @layer         Track 0 Layer 5 - Shared 4-Tier Verification Common Harness                                      | || [M.2] LAYER     ||
 // || | @archetype     verification | shared_test_harness                                                               | || [M.2] KIND      ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Verification Floor                                                              | || [M.4] SYSTEM    ||
-// || | @role          Centralize 4 Schema Pairs, 6 Omni Envelopes, Playtest Lookup & Temp-Safe C/C++ Probes            | || [M.4] ROLE      ||
+// || | @role          Centralize 40 Schema Pairs, 6 Omni Envelopes, 103-Header Registry Loader & C/C++ Probes          | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; Shared 4-Tier Verification Support)                           | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only (temp-exe cleanup on return)                                      | || [M.5] CHASSIS   ||
-// || | @scale         4 data schema pairs, 6 Option A omni envelopes, 1 playtest finder, PID+seq C/C++ probe cleanup   | || [M.5] SCALE     ||
+// || | @scale         40 data schema pairs, 6 omni envelopes, 103 registry headers & PID+seq C/C++ probe cleanup       | || [M.5] SCALE     ||
 // || | @seams         used_by: tests/{functional,unit,integrated,system}/main.rs                                       | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Zero external test crates; strict -I include/ -Wall -Wextra -Wpedantic -Werror C/C++ builds.  | || [M.6] INVAR 2   ||
 // || |                3. Enforces Option A 143-col geometry, 4 schema twins, 6 omni files & atomic probe cleanup.      | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
-// ||   : @scripture_kjv Proverbs 20:10                                                                                 : || [Z:-1] KJV (0)  ||
-// ||   :   "Divers weights, and divers measures, both of them are alike abomination to the LORD."                      : || [Z:-1] ANCHOR   ||
+// ||   : @scripture_kjv John 19:35                                                                                     : || [Z:-1] KJV (0)  ||
+// ||   :   "And he that saw it bare record, and his record is true: and he knoweth that he saith true, that ye might   : || [Z:-1] ANCHOR   ||
+// ||   :    believe." [C110.130[00+00]]                                                                                : || [Z:-1] ANCHOR+  ||
 // ||   : @scripture_web Proverbs 16:13                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "Righteous lips are the delight of kings. They value one who speaks the truth."                             : || [Z:-1] LIGHT    ||
 // ||   : @principle     Shared test harness enforces uniform weights, 143-col envelopes, and clean C/C++ probes        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:83657271c24d56b21cb8863d:6e9d726cd227838db568e0f3d2276ae858b379ac8b524dcd      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:5eda884749db89f3abebf692:dd0528351a1df377b2a688880e1e154e4f32a5dbbb8eb7f1      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -72,8 +73,9 @@ const C_PROBE_BATON_MAX_REUSES: u32 = 12;                                       
 const FNV64_OFF_A: u64 = 0xcbf2_9ce4_8422_2325;                                                                      // | || [O.3] FNV_OA    ||
 const FNV64_OFF_B: u64 = 0x8422_2325_cbf2_9ce4;                                                                      // | || [O.3] FNV_OB    ||
 const FNV64_PRIME: u64 = 0x0000_0100_0000_01b3;                                                                      // | || [O.3] FNV_PR    ||
-/** All forty Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                                 // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 40] = [                                                           // | || [O.3] PAIRS_1   ||
+/** All forty-three Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                           // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 43] = [                                                           // | || [O.3] PAIRS_1   ||
+    ("data/registry.toml", "data/registry.tablet"),                                                                  // | || [O.3] PAIRS_0   ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
@@ -101,6 +103,8 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 40] = [                      
         "data/abi/quarantine/quarantine.tablet",                                                                     // | || [O.3] PAIRS_3Q3 ||
     ),                                                                                                               // | || [O.3] PAIRS_3Q4 ||
     ("data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet"),                                    // | || [O.3] PAIRS_3H  ||
+    ("data/abi/readers/readers.toml", "data/abi/readers/readers.tablet"),                                            // | || [O.3] PAIRS_3I  ||
+    ("data/abi/bedrock/bedrock.toml", "data/abi/bedrock/bedrock.tablet"),                                            // | || [O.3] PAIRS_3J  ||
     (                                                                                                                // | || [O.3] PAIRS_4A  ||
         "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                      // | || [O.3] PAIRS_4B  ||
         "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                    // | || [O.3] PAIRS_4C  ||
@@ -151,6 +155,10 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 40] = [                      
     ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet"),                                    // | || [O.3] PAIRS_7H  ||
     ("data/abi/error_codes/bedrock.toml", "data/abi/error_codes/bedrock.tablet"),                                    // | || [O.3] PAIRS_7I  ||
 ];                                                                                                                   // | || [O.3] PAIRS_END ||
+/** Canonical Wave-D active Track 0 header count pinned in `include/registry.toml`. */                               // | || [O.3] DOC_H103  ||
+pub const EXPECTED_TRACK0_HEADER_COUNT: usize = 103;                                                                 // | || [O.3] HDR_103   ||
+/** Canonical Rank-0 schema pair count pinned in `data/registry.toml`. */                                            // | || [O.3] DOC_P43   ||
+pub const EXPECTED_TRACK0_SCHEMA_PAIR_COUNT: usize = 43;                                                             // | || [O.3] PAIR_43   ||
 /** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
 pub const TRACK0_BEDROCK_OMNI_FILES: [&str; 6] = [                                                                   // | || [O.3] OMNI_1    ||
     "bedrock/omni/tablet_reader/tablet_reader.tape",                                                                 // | || [O.3] OMNI_2    ||
@@ -203,6 +211,74 @@ pub fn track0_file(rel: &str) -> Vec<u8> {                                      
     let path = track0_root().join(rel);                                                                              // | || [B.1] FL_P      ||
     fs::read(&path).unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()))                             // | || [B.1] FL_RD     ||
 }                                                                                                                    // | || [B.1] FN_FLE    ||
+/** Parses `include/registry.toml` `[[headers]]` into `include/bedrock/`-relative paths cleanly. */                  // | || [B.1] DOC_REGH  ||
+pub fn load_registry_bedrock_headers() -> BTreeSet<String> {                                                         // | || [B.1] FN_REGH   ||
+    let raw = track0_file("include/registry.toml");                                                                  // | || [B.1] RGH_RD    ||
+    let text = validate_ascii(&raw)                                                                                  // | || [B.1] RGH_ASC1  ||
+        .unwrap_or_else(|e| panic!("include/registry.toml non-ASCII: {e:?}"));                                       // | || [B.1] RGH_ASC2  ||
+    let mut in_headers = false;                                                                                      // | || [B.1] RGH_INH   ||
+    let mut headers = BTreeSet::new();                                                                               // | || [B.1] RGH_SEEN  ||
+    for raw_line in text.split('\n') {                                                                               // | || [B.1] RGH_LP    ||
+        let code = raw_line.split('#').next().unwrap_or("").trim();                                                  // | || [B.1] RGH_COD   ||
+        if code.is_empty() { continue; }                                                                             // | || [B.1] RGH_EMP   ||
+        if code.starts_with('[') {                                                                                   // | || [B.1] RGH_SEC1  ||
+            in_headers = code == "[[headers]]";                                                                      // | || [B.1] RGH_SEC2  ||
+            continue;                                                                                                // | || [B.1] RGH_SEC3  ||
+        }                                                                                                            // | || [B.1] RGH_SECE  ||
+        if !in_headers { continue; }                                                                                 // | || [B.1] RGH_SKIP  ||
+        if let Some(rest) = code.strip_prefix("path")                                                                // | || [B.1] RGH_P1    ||
+            && let Some(val) = rest.trim_start().strip_prefix('=')                                                   // | || [B.1] RGH_P2    ||
+        {                                                                                                            // | || [B.1] RGH_P3    ||
+            let q = val.trim();                                                                                      // | || [B.1] RGH_Q     ||
+            assert!(q.starts_with('"') && q.ends_with('"') && q.len() >= 2, "bad path: {q}");                        // | || [B.1] RGH_QA    ||
+            let full = &q[1..q.len() - 1];                                                                           // | || [B.1] RGH_FUL   ||
+            let rel = full.strip_prefix("bedrock/")                                                                  // | || [B.1] RGH_REL1  ||
+                .unwrap_or_else(|| panic!("expected bedrock/ prefix in registry: {full}"));                          // | || [B.1] RGH_REL2  ||
+            assert!(rel.ends_with(".h"), "expected .h header path in registry: {full}");                             // | || [B.1] RGH_EXT   ||
+            assert!(headers.insert(rel.to_owned()), "duplicate header in registry: {full}");                         // | || [B.1] RGH_DUP   ||
+        }                                                                                                            // | || [B.1] RGH_PE    ||
+    }                                                                                                                // | || [B.1] RGH_LPE   ||
+    assert_eq!(headers.len(), EXPECTED_TRACK0_HEADER_COUNT, "include/registry.toml header drift");                   // | || [B.1] RGH_LEN   ||
+    headers                                                                                                          // | || [B.1] RGH_RET   ||
+}                                                                                                                    // | || [B.1] FN_REGHE  ||
+/** Parses `data/registry.toml` `[[schema_pairs]]` into `(toml, tablet)` path pairs cleanly. */                      // | || [B.1] DOC_REGP  ||
+pub fn load_registry_schema_pairs() -> BTreeSet<(String, String)> {                                                  // | || [B.1] FN_REGP   ||
+    let raw = track0_file("data/registry.toml");                                                                     // | || [B.1] RGP_RD    ||
+    let text = validate_ascii(&raw)                                                                                  // | || [B.1] RGP_ASC1  ||
+        .unwrap_or_else(|e| panic!("data/registry.toml non-ASCII: {e:?}"));                                          // | || [B.1] RGP_ASC2  ||
+    let mut in_pairs = false;                                                                                        // | || [B.1] RGP_INP   ||
+    let mut cur_toml: Option<String> = None;                                                                         // | || [B.1] RGP_CTM   ||
+    let mut cur_tab: Option<String> = None;                                                                          // | || [B.1] RGP_CTB   ||
+    let mut pairs = BTreeSet::new();                                                                                 // | || [B.1] RGP_SET   ||
+    let mut flush = |tm: &mut Option<String>, tb: &mut Option<String>| {                                             // | || [B.1] RGP_FLS   ||
+        if let (Some(t), Some(b)) = (tm.take(), tb.take()) {                                                         // | || [B.1] RGP_FL1   ||
+            assert!(t.ends_with(".toml") && b.ends_with(".tablet"), "bad pair: {t} / {b}");                          // | || [B.1] RGP_FL2   ||
+            assert!(pairs.insert((t.clone(), b.clone())), "duplicate pair in registry: {t}");                        // | || [B.1] RGP_FL3   ||
+        }                                                                                                            // | || [B.1] RGP_FLE   ||
+    };                                                                                                               // | || [B.1] RGP_FLC   ||
+    for raw_line in text.split('\n') {                                                                               // | || [B.1] RGP_LP    ||
+        let code = raw_line.split('#').next().unwrap_or("").trim();                                                  // | || [B.1] RGP_COD   ||
+        if code.is_empty() { continue; }                                                                             // | || [B.1] RGP_EMP   ||
+        if code.starts_with('[') {                                                                                   // | || [B.1] RGP_SEC1  ||
+            if in_pairs { flush(&mut cur_toml, &mut cur_tab); }                                                      // | || [B.1] RGP_SEC2  ||
+            in_pairs = code == "[[schema_pairs]]";                                                                   // | || [B.1] RGP_SEC3  ||
+            continue;                                                                                                // | || [B.1] RGP_SEC4  ||
+        }                                                                                                            // | || [B.1] RGP_SECE  ||
+        if !in_pairs { continue; }                                                                                   // | || [B.1] RGP_SKIP  ||
+        for (key, slot) in [("toml", &mut cur_toml), ("tablet", &mut cur_tab)] {                                     // | || [B.1] RGP_KV    ||
+            if let Some(rest) = code.strip_prefix(key)                                                               // | || [B.1] RGP_K1    ||
+                && let Some(val) = rest.trim_start().strip_prefix('=')                                               // | || [B.1] RGP_K2    ||
+            {                                                                                                        // | || [B.1] RGP_K3    ||
+                let q = val.trim();                                                                                  // | || [B.1] RGP_Q     ||
+                assert!(q.starts_with('"') && q.ends_with('"') && q.len() >= 2, "bad val: {q}");                     // | || [B.1] RGP_QA    ||
+                *slot = Some(q[1..q.len() - 1].to_owned());                                                          // | || [B.1] RGP_SETV  ||
+            }                                                                                                        // | || [B.1] RGP_KE    ||
+        }                                                                                                            // | || [B.1] RGP_KVE   ||
+    }                                                                                                                // | || [B.1] RGP_LPE   ||
+    if in_pairs { flush(&mut cur_toml, &mut cur_tab); }                                                              // | || [B.1] RGP_FLX   ||
+    assert_eq!(pairs.len(), EXPECTED_TRACK0_SCHEMA_PAIR_COUNT, "data/registry.toml pair drift");                     // | || [B.1] RGP_LEN   ||
+    pairs                                                                                                            // | || [B.1] RGP_RET   ||
+}                                                                                                                    // | || [B.1] FN_REGPE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
 // || +---[ B.2: <Triangle> Shared 5-Block & Option A 143-Col Envelope Calipers | Z=0 COGS ]----------------------------+ || [B.2] Z=0 BOX   ||
@@ -686,15 +762,16 @@ pub fn compile_and_run_c_landmarks(compiler: &str, std_flag: &str) -> (i32, Stri
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Verifies Track 0 header, data, and omni folders are intact before test runners use this harness.  | || [A.0] HUMAN     ||
-// || | WHY Systems: Pins 4 schema pairs + 6 omni files statically and executes common_self_audit() cleanly.            | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=temp exe sweep | Throw=Result/panic on missing root | Tripwire=pin!=4/6 (+1/0/-1/NULL T4)   | || [A.0] TRIAD     ||
+// || | WHY Systems: Pins 43 schema pairs + 6 omni files + 103 headers statically and runs common_self_audit().         | || [A.0] ENGINE    ||
+// || | Signal Triad: Catch=temp exe sweep | Throw=Result/panic on missing root | Tripwire=pin!=43/6/103 (+1/0/-1/NULL) | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=self_audit                                  | || [A.0] CONTRACT  ||
-// || | @audit_contract+ static_asserts=2|self_audit=true|signal_triad=true|t4_tripwires=true|no_leak=true              | || [A.0] CONTRACT+ ||
+// || | @audit_contract+ static_asserts=3|self_audit=true|signal_triad=true|t4_tripwires=true|no_leak=true              | || [A.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 40);                                                         // | || [A.1] PIN_SCH40 ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == EXPECTED_TRACK0_SCHEMA_PAIR_COUNT);                          // | || [A.1] PIN_SCH43 ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
+const _: () = assert!(EXPECTED_TRACK0_HEADER_COUNT == 103);                                                          // | || [A.1] PIN_HD103 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Shared Harness Disk Root Self-Audit Probe | Z=0 AUDIT ]------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -723,7 +800,8 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
     {                                                                                                                // | || [A.2] SA_HB     ||
         return Err("include/bedrock/{bedrock,tablet_reader}.h missing");                                             // | || [A.2] SA_HE     ||
     }                                                                                                                // | || [A.2] SA_HBE    ||
-    if !track0_root().join("data/abi/sentinels/sentinels.tablet").is_file()                                          // | || [A.2] SA_D1     ||
+    if !track0_root().join("data/registry.tablet").is_file()                                                         // | || [A.2] SA_D0     ||
+        || !track0_root().join("data/abi/sentinels/sentinels.tablet").is_file()                                      // | || [A.2] SA_D1     ||
         || !track0_root().join("data/abi/registers/registers.tablet").is_file()                                      // | || [A.2] SA_D2     ||
         || !track0_root().join("bedrock/omni/bedrock/bedrock.omni").is_file()                                        // | || [A.2] SA_O1     ||
     {                                                                                                                // | || [A.2] SA_DB     ||
@@ -776,9 +854,10 @@ pub const TRACK0_COMMON_MODULE_ID: &str = "omnicode.track0.tests.common";       
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 16:13) | Z=-1 SANCTUARY ]------------------------------------+ || [C.4] Z=0 BOX   ||
 // ||   + - [ SCRIPTURE:THIRD:KEY | VALUE ONE WHO SPEAKS THE TRUTH ] ---------------------------------------------------+ || [Z:-1] 3RD KEY  ||
-// ||   : @scripture_third_key Genesis 39:19 (open:WEB) [C4.196[+0-+0]]                                                 : || [Z:-1] 3RD KEY  ||
-// ||   :   "It happened, when his master heard the words of his wife, which she spoke to him, saying, "This is what    : || [Z:-1] VERSE    ||
-// ||   :    your servant did to me," that his wrath was kindled."                                                      : || [Z:-1] VERSE+   ||
+// ||   : @scripture_third_key Jeremiah 49:2 (open:WEB) [C82.207[+0+--]]                                                : || [Z:-1] 3RD KEY  ||
+// ||   :   "Therefore, behold, the days come, says Yahweh, that I will cause an alarm of war to be heard against       : || [Z:-1] VERSE    ||
+// ||   :    Rabbah of the children of Ammon; and it shall become a desolate heap, and her daughters shall be burned    : || [Z:-1] VERSE+   ||
+// ||   :    with fire: then shall Israel possess those who did possess him, says Yahweh."                              : || [Z:-1] VERSE++  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

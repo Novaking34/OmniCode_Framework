@@ -35,7 +35,7 @@
 // ||   : @scripture_web Psalms 119:90                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "Your faithfulness is to all generations. You have established the earth, and it remains."                  : || [Z:-1] LIGHT    ||
 // ||   : @principle     Integrated test runner joins data triangles, omni pairs, and cross-repo seams cleanly          : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:9d4f05737fa77c4483ebb25d:308e179d0e95fa5cb8a6deddbb0334bbed8f2e5fe04de026      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:3bb1f1baf7566a64c5b111dc:46374756ddeb2b871cafb8b79e959acedb6db87d2b4fdd92      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -156,7 +156,11 @@ fn int_harness_self_audit() -> Result<(), &'static str> {                       
 fn test_int_harness_sec1_always_pass_tier() {                                                                        // | || [A.3] T1_FN     ||
     assert_eq!(INT_TIER, 3);                                                                                         // | || [A.3] T1_TIER   ||
     assert_eq!(INT_HARNESS_ID, "omnicode.track0.tests.integrated");                                                  // | || [A.3] T1_ID     ||
-    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 40);                                                          // | || [A.3] T1_SCH40  ||
+    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 43);                                                          // | || [A.3] T1_SCH43  ||
+    let reg_pairs = common::load_registry_schema_pairs();                                                            // | || [A.3] T1_REG1   ||
+    let const_pairs: std::collections::BTreeSet<(String, String)> = common::TRACK0_DATA_SCHEMA_PAIRS                 // | || [A.3] T1_REG2   ||
+        .iter().map(|(t, b)| ((*t).to_owned(), (*b).to_owned())).collect();                                          // | || [A.3] T1_REG3   ||
+    assert_eq!(const_pairs, reg_pairs, "TRACK0_DATA_SCHEMA_PAIRS != data/registry.toml");                            // | || [A.3] T1_REG4   ||
     assert_eq!(common::TRACK0_BEDROCK_OMNI_FILES.len(), 6);                                                          // | || [A.3] T1_OMN6   ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (Integrated Tier Distinction Boundaries)                                                    // | || [A.3] SEC2      ||

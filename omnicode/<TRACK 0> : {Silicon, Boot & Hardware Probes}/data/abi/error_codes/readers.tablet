@@ -1,36 +1,58 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 5 Readers Error Codes [Option A]                    || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7..M.9] Triadic V2 Seal, Dual-Audience Purpose & `@metadata_contract` handoff lock.                           | || [M.0] ITEM_3    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional stone drawer.                  | || [M.0] TIER_KEY  ||
+|| | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]  tablet_<blk>.error_codes : Carved Floor 5 Readers stone (18 .h rooms, 74 codes, 1:1 with TOML).         | || [M.0] CLASS     ||
+|| | - [shapes] <MONOLITH> stone | <CLAMP> bounds | <RELIEF> Tryte5 map | <STELE> per-header error tables.              | || [M.0] SHAPES    ||
+|| | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.     | || [M.0] ITEM_1    ||
+|| | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.        | || [M.0] ITEM_2    ||
+|| | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.             | || [M.0] ITEM_3    ||
+|| | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Floor 5 stone brief.        | || [M.0] ITEM_4    ||
+|| | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).          | || [M.0] ITEM_5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Floor 5 Stone Twin File Lineage ]----------------------------------------------------------- | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/error_codes/readers.tablet                  | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Stone Twin Ontology ]-------------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.error_codes.readers.tablet                                                | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi.error_codes                                                                        | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Floor 5 Readers Rank-0 File-Derived Error Codes Stone Twin                       | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
 || | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | 18 .h Rooms -> 74 Codes                            | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-13                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-22                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: FLOOR 5 ERROR ABI ROLE, CHASSIS, SEAMS & FILE-DERIVED INVARIANTS                                         | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: System Ownership & Maturity Posture ]----------------------------------------------------------------- | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Silicon ABI & Cross-Track DAR Error-Coding Foundation                             | || [M.4] SYSTEM    ||
 || | @role           Stone Twin for Floor 5 Readers (18 per-.h rooms -> 74 atomic codes 0x0501..0x054A)                 | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of readers.toml)                         | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]---------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Chassis & Scale Envelope ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
 || | @scale          18 per-.h rooms (0 staged Pass-2 stubs) -> 74 file-derived codes (0 on 0xF6 PROCEED)               | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         tablet_error_codes                                                                                 | || [OPT/EXT] FMT   ||
+|| | @schema_kind    error_codes_stone                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=18 Rooms / 74 Codes | IDEAL=1:1 TOML Twin + T4 Exact | MAX=Stage 3 Rust + TIA      | || [OPT/EXT] ENV   ||
+|| | @tags           domain:error_codes floor:5_readers rank:0 rooms:18 codes:74 wx_safe:true                           | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Invariants ]----------------------------------------------------------------- | || [M.6.1] SEAMS   ||
 || | @seams          pairs: ./readers.toml | trunks: ../sentinels/sentinels.tablet | reg: err_codes                     | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121`, `X=72`).                          | || [M.6] INVAR 1   ||
 || |                 2. Strict 1:1 per-.h ROOM 3.1..3.N + exact T4 weight bijection (c_branch_exact).                   | || [M.6] INVAR 2   ||
@@ -43,48 +65,112 @@
 ||   :   "When Judah looked back, behold, the battle was before and behind them; and they cried to Yahweh, and the      : || [Z:-1] LIGHT    ||
 ||   :    priests sounded with the trumpets."                                                                           : || [Z:-1] LIGHT+   ||
 ||   : @principle     Floor 5 reader stone tables sound exact parity alarms whenever parsed disk tables drift           : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:029752a38368d8668aa9c44d:63cca9440f4a5e22b682130659e05be8cfcfb631da573162         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:012dc68d9634130e4b00ef46:4ce17535865617e10403a223032673522a06cf5ab341349a         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - --+ || [Z:-1] M.8 BRIEF||
-||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs remaining).          : || [Z:-1] HUMAN    ||
-||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).       : || [Z:-1] ENGINE   ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Exact alarms for all 18 active Floor 5 data-reader headers (0 stubs remaining).         : || [Z:-1] HUMAN    ||
+||   :   For Intermediate Developers: Maps 74 fault codes (0x0501..0x054A) to Tryte5 trunks, W^X & C readers.           : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: <MONOLITH> `tablet_<blk>.error_codes` twin enforcing T4 bijection.       : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 5 Error Shard Bounds                            || [Z:+1] OPENING  ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 5 Readers Error Shard Bounds                    || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Bounds | O.4 Counts | O.5..O.6 Gate                    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & FLOOR 5 ERROR SHARD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [MIN/REQ] O.0   ||
+|| | - [class]  tablet_opening.error_codes : Carved stone error shard paired 1:1 with `readers.toml`.                   | || [O.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).          | || [O.0] HIERARCHY ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (data/abi/error_codes) & W^X Passivity Lock paired with readers.toml.        | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 `<CLAMP>` Bounds (0x0501..0x054A, 18 rooms, 74 codes, 0 on +1) & ROOM 2.3 header counts.     | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & @intake_posture (tablet_opening.error_codes) before Block 3.              | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 5 stone twin identity, Rank-0 layer, `readers.toml` pairing & W^X passivity.               | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Anchors carved stone identity 1:1 against TOML before any Block 3 error table loads.                   | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited read-only by `c_dual_reader_parity`, `omnicheck tablet` & `track0_playtest`.                   | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & Passive W^X Firewall ]-------------------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Schema Identity & Stone Pairing ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.error_codes.readers | name : bedrock_readers_error_codes_abi                         | || [O.1] SCHEMA    ||
-|| | layer : data/abi/error_codes | version : 0.1.3-dev | rank : 0 | toml_pair : readers.toml | rev : Rev 5             | || [O.1] LAYER/VER ||
+|| | layer : data/abi/error_codes | version : 0.2.0-dev | rank : 0 | toml_pair : readers.toml | rev : Rev 5             | || [O.1] LAYER/VER ||
 || | status : wave_d1_active_18_mods_0_stubs | passivity : pure_data_wx_safe | reg : include/error_codes.toml           | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Exact Derivation Guardrails ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
 || | python_allowed : false | allow_global_egress : false | derivation : c_branch_exact | t4_bijection : true           | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: FLOOR 5 SHARD BOUNDS & O.4: PER-HEADER DERIVED COUNTS | Z=0 BOUNDS ]--------------------------------------+ || [O.3/O.4] Z=0   ||
-|| | ROOM 2.2: FLOOR 5 READERS ERROR SHARD BOUNDS & PER-HEADER FILE-DERIVED COUNTS                                      | || [O.3] HEADER    ||
-|| | floor : Floor 5 Readers | rev : 5 | band : 0x0501..0x054A | rooms : 18 | staged : 0 | codes : 74 | prd : 0         | || [O.3] COUNTS    ||
-|| | trunks : [0xF3, 0xF4, 0xF5, 0xF9, 0xFB]                                                                            | || [O.4] TRUNKS    ||
+|| +---[ O.3: <CLAMP> FLOOR 5 ERROR SHARD BOUNDS & TRYTE5 TRUNKS | Z=0 BOUNDS ]-----------------------------------------+ || [O.3] BOUNDS    ||
+|| | ROOM 2.2: FLOOR 5 READERS ERROR SHARD BOUNDS (0x0501..0x054A | 18 ROOMS -> 74 CODES)                               | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Floor 5 subcode band (`0x0501..0x054A`), 18 rooms, 74 codes, 0 on `+1:PROCEED` & 5 trunks.        | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps stone shard bounds synchronized 1:1 with `readers.toml` and `include/error_codes.toml`.          | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Static `<CLAMP>` scalars govern Block 3 ROOM `3.1..3.18` and Block 4 ROOM `4.1` calipers.              | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Floor 5 Subcode Span, Zero-PROCEED Rule & Active Tryte5 Trunks ]-------------------------------------- | || [O.3.1] BOUNDS  ||
+|| | - - [ Group O.3.1.a: Subcode Span, Quotas & Active Tryte5 Trunks ] - - - - - - - - - - - - - - - - - - - - - - -   | || [O.3.1.a] GRP   ||
+|| | floor : Floor 5 Readers | rev : 5 | band : 0x0501..0x054A | rooms : 18 | staged : 0 | codes : 74                   | || [O.3] COUNTS    ||
+|| | trunks : [0xF3, 0xF4, 0xF5, 0xF9, 0xFB] | trunk_count : 5 | proceed_error_codes : 0                                | || [O.3] TRUNKS    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: PER-HEADER FILE-DERIVED COUNTS | Z=0 PARTITION ]----------------------------------------------------------+ || [O.4] COUNTS    ||
+|| | ROOM 2.3: FLOOR 5 READERS PER-HEADER C-BRANCH DERIVED CODE COUNTS                                                  | || [O.4] HEADER    ||
+|| | DOC: WHAT - Records exact file-derived error code count per Floor 5 reader across all 18 rooms (`74` total).       | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Zero broad-swept quotas: every room carries only the exact error count derived from its C header.      | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Reconciled 1:1 against `readers.toml` `[header_code_counts]` and Block 3 ROOM `3.1..3.18` tables.      | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Exact Per-Header Code Quota Map (18 Active Headers -> 74 Codes) ]------------------------------------- | || [O.4.1] QUOTA   ||
+|| | - - [ Group O.4.1.a: Per-Header C-Branch Error Counts (18 Rooms, 74 Codes) ] - - - - - - - - - - - - - - - - - -   | || [O.4.1.a] GRP   ||
 || | counts : tablet=5, sent=5, reg=5, rdrs=3, 14x_domain_rdrs=4_each (trit..profiles=56 -> 74 total)                   | || [O.4] COUNTS    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
-||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs).                    : || [O.5] HUMAN     ||
-||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).       : || [O.5] ENGINE    ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|derivation=c_branch_exact|read_only=true : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Exact alarms for all 18 active Floor 5 data-reader headers (0 stubs remaining).           : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Maps 74 fault codes (0x0501..0x054A) to Tryte5 trunks, W^X & C readers.             : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Passive `tablet_opening.error_codes` stone paired 1:1 with readers.toml.   : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.error_codes | wx_safe=true | zero_deps=true | zero_heap=true | python=false : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | derivation=c_branch_exact | width_ceiling=143                   : || [O.6] POSTURE+  ||
+||   : @intake_posture+ record_bytes=144 | no_leak=true | audience=tri | schema_tier=standard                           : || [O.6] POSTURE++ ||
+||   : @intake_posture+ subsections=3 | groups=4                                                                        : || [O.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 5 18 Rooms (74 Atomic Codes)                            || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 5 18 Rooms (74 Fault Codes)                             || [Z:+1] BODY     ||
 || Level 2 Rooms: [B.0] Org | [B.1..B.18] ROOM 3.1..ROOM 3.18 (1 Per .h File) | [B.19] WHY & Contract                     || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: INTERNAL ORG CHART & FLOOR 5 PER-HEADER ROOM MAP (ROOM 3.1..3.18) | Z=0 MAP ]-----------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 5 READERS PER-HEADER ERROR ROOM INDEX (0x0501..0x054A | 18 ROOMS -> 74 CODES)                      | || [B.0] MAP       ||
-|| | - [B.1..B.4]   ROOM 3.1..3.4   : tablet(5), sentinels(5), registers(5), readers(3)             (0x0501..0x0512)    | || [B.0] R3.1_4    ||
-|| | - [B.5..B.9]   ROOM 3.5..3.9   : trit(4), integrity(4), time(4), std(4), vault(4)              (0x0513..0x0526)    | || [B.0] R3.5_9    ||
-|| | - [B.10..B.14] ROOM 3.10..3.14 : isa(4), capabilities(4), fs(4), landmarks(4), embodiment(4)   (0x0527..0x053A)    | || [B.0] R3.10_14  ||
-|| | - [B.15..B.18] ROOM 3.15..3.18 : sabbath(4), quarantine(4), config(4), profiles(4)             (0x053B..0x054A)    | || [B.0] R3.15_18  ||
+|| +---[ B.0: INTERNAL ORG CHART & FLOOR 5 TWO-TIER TRYTE5 RELIEF (B.0 -> B.1..B.19) | Z=0 MAP ]------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 5 READERS TRYTE5 RELIEF & ROOM INDEX (0x0501..0x054A | 18 ROOMS -> 74 CODES)                       | || [B.0] MAP       ||
+|| |   +----------------------------------+     +----------------------------------+     +---------------------------+  | || [RELIEF] TOP    ||
+|| |   | Tier-1 Tryte5 Trunk (0xF3..0xFF) |---->| Tier-2 Subcode (0x0501..0x054A)  |---->| T4 Weight Bijection Law   |  | || [RELIEF] MID_1  ||
+|| |   | 13 Sentinels (0xF6 = 0 faults)   |     | 18 .h Rooms -> 74 Fault Codes    |     | -2 TRIP | -1 THRW | 0 CTCH|  | || [RELIEF] MID_2  ||
+|| |   +----------------------------------+     +----------------------------------+     +---------------------------+  | || [RELIEF] BOT    ||
+|| | - [class]  tablet_body.error_codes : Carved per-header `<STELE>` rooms paired 1:1 with `readers.toml`.             | || [B.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (B.x) -> Subsection (B.x.y) -> Group (- - [ Group B.x.y.a ]).          | || [B.0] HIERARCHY ||
+|| | - [B.1] [Square]   ROOM 3.1  : bedrock/readers/tablet.h             ( 5 codes | 0x0501..0x0505)                    | || [B.0] R3.1      ||
+|| | - [B.2] [Square]   ROOM 3.2  : bedrock/readers/sentinels.h          ( 5 codes | 0x0506..0x050A)                    | || [B.0] R3.2      ||
+|| | - [B.3] [Square]   ROOM 3.3  : bedrock/readers/registers.h          ( 5 codes | 0x050B..0x050F)                    | || [B.0] R3.3      ||
+|| | - [B.4] [Square]   ROOM 3.4  : bedrock/readers/readers.h            ( 3 codes | 0x0510..0x0512)                    | || [B.0] R3.4      ||
+|| | - [B.5] [Square]   ROOM 3.5  : bedrock/readers/trit.h               ( 4 codes | 0x0513..0x0516)                    | || [B.0] R3.5      ||
+|| | - [B.6] [Square]   ROOM 3.6  : bedrock/readers/integrity.h          ( 4 codes | 0x0517..0x051A)                    | || [B.0] R3.6      ||
+|| | - [B.7] [Square]   ROOM 3.7  : bedrock/readers/time.h               ( 4 codes | 0x051B..0x051E)                    | || [B.0] R3.7      ||
+|| | - [B.8] [Square]   ROOM 3.8  : bedrock/readers/std.h                ( 4 codes | 0x051F..0x0522)                    | || [B.0] R3.8      ||
+|| | - [B.9] [Square]   ROOM 3.9  : bedrock/readers/vault.h              ( 4 codes | 0x0523..0x0526)                    | || [B.0] R3.9      ||
+|| | - [B.10] [Square]   ROOM 3.10 : bedrock/readers/isa.h                ( 4 codes | 0x0527..0x052A)                   | || [B.0] R3.10     ||
+|| | - [B.11] [Square]   ROOM 3.11 : bedrock/readers/capabilities.h       ( 4 codes | 0x052B..0x052E)                   | || [B.0] R3.11     ||
+|| | - [B.12] [Square]   ROOM 3.12 : bedrock/readers/fs.h                 ( 4 codes | 0x052F..0x0532)                   | || [B.0] R3.12     ||
+|| | - [B.13] [Square]   ROOM 3.13 : bedrock/readers/landmarks.h          ( 4 codes | 0x0533..0x0536)                   | || [B.0] R3.13     ||
+|| | - [B.14] [Square]   ROOM 3.14 : bedrock/readers/embodiment.h         ( 4 codes | 0x0537..0x053A)                   | || [B.0] R3.14     ||
+|| | - [B.15] [Square]   ROOM 3.15 : bedrock/readers/sabbath.h            ( 4 codes | 0x053B..0x053E)                   | || [B.0] R3.15     ||
+|| | - [B.16] [Square]   ROOM 3.16 : bedrock/readers/quarantine.h         ( 4 codes | 0x053F..0x0542)                   | || [B.0] R3.16     ||
+|| | - [B.17] [Square]   ROOM 3.17 : bedrock/readers/config.h             ( 4 codes | 0x0543..0x0546)                   | || [B.0] R3.17     ||
+|| | - [B.18] [Square]   ROOM 3.18 : bedrock/readers/profiles.h           ( 4 codes | 0x0547..0x054A)                   | || [B.0] R3.18     ||
+|| | - [B.19] {Circle}   Tri-Audience WHY & @body_contract Sanctuary (tablet_body.error_codes | BODY --> AUDIT).        | || [B.0] WHY       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.1: [Square] bedrock/readers/tablet.h (5 CODES | 0x0501..0x0505) | Z=0 CHAMBER ]------------------------------+ || [B.1] HEADER    ||
 || | ROOM 3.1: bedrock/readers/tablet.h ATOMIC ERROR CODES (0x0501..0x0505)                                             | || [ROOM 3.1]      ||
+|| | DOC: WHAT - Exact 5 non-PROCEED fault codes derived from C branches in bedrock/readers/tablet.h.                   | || [B.1] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.1] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.1 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.1] DOC_H     ||
+|| | ---[ B.1.1: Band 0x0501..0x0505 | 5 Codes (1 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.1.1] BAND    ||
+|| | - - [ Group B.1.1.a: tablet.h Error Codes (0x0501..0x0505, 5 Codes) ] - - - - - - - - - - - - - - - - - - - - - -  | || [B.1.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
 || +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0501 | 0xF3 | -2  | TRIP | no  | T0.F5.TABLET.ERR_WX_SHEBANG_HALT              | bedrock/readers/tablet.h        | || [EC 0501]       ||
@@ -95,6 +181,11 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: [Square] bedrock/readers/sentinels.h (5 CODES | 0x0506..0x050A) | Z=0 CHAMBER ]---------------------------+ || [B.2] HEADER    ||
 || | ROOM 3.2: bedrock/readers/sentinels.h ATOMIC ERROR CODES (0x0506..0x050A)                                          | || [ROOM 3.2]      ||
+|| | DOC: WHAT - Exact 5 non-PROCEED fault codes derived from C branches in bedrock/readers/sentinels.h.                | || [B.2] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.2] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.2 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.2] DOC_H     ||
+|| | ---[ B.2.1: Band 0x0506..0x050A | 5 Codes (1 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.2.1] BAND    ||
+|| | - - [ Group B.2.1.a: sentinels.h Error Codes (0x0506..0x050A, 5 Codes) ] - - - - - - - - - - - - - - - - - - - - - | || [B.2.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
 || +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0506 | 0xF3 | -2  | TRIP | no  | T0.F5.SENT_RDR.ERR_WX_SHEBANG_HALT            | bedrock/readers/sentinels.h     | || [EC 0506]       ||
@@ -105,6 +196,11 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.3: [Square] bedrock/readers/registers.h (5 CODES | 0x050B..0x050F) | Z=0 CHAMBER ]---------------------------+ || [B.3] HEADER    ||
 || | ROOM 3.3: bedrock/readers/registers.h ATOMIC ERROR CODES (0x050B..0x050F)                                          | || [ROOM 3.3]      ||
+|| | DOC: WHAT - Exact 5 non-PROCEED fault codes derived from C branches in bedrock/readers/registers.h.                | || [B.3] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.3] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.3 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.3] DOC_H     ||
+|| | ---[ B.3.1: Band 0x050B..0x050F | 5 Codes (1 TRIP -2, 3 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.3.1] BAND    ||
+|| | - - [ Group B.3.1.a: registers.h Error Codes (0x050B..0x050F, 5 Codes) ] - - - - - - - - - - - - - - - - - - - - - | || [B.3.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
 || +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x050B | 0xF3 | -2  | TRIP | no  | T0.F5.REG_RDR.ERR_WX_SHEBANG_HALT             | bedrock/readers/registers.h     | || [EC 050B]       ||
@@ -115,131 +211,363 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.4: [Square] bedrock/readers/readers.h (3 CODES | 0x0510..0x0512) | Z=0 CHAMBER ]-----------------------------+ || [B.4] HEADER    ||
 || | ROOM 3.4: bedrock/readers/readers.h ATOMIC ERROR CODES (0x0510..0x0512)                                            | || [ROOM 3.4]      ||
+|| | DOC: WHAT - Exact 3 non-PROCEED fault codes derived from C branches in bedrock/readers/readers.h.                  | || [B.4] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.4] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.4 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.4] DOC_H     ||
+|| | ---[ B.4.1: Band 0x0510..0x0512 | 3 Codes (1 TRIP -2, 1 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.4.1] BAND    ||
+|| | - - [ Group B.4.1.a: readers.h Error Codes (0x0510..0x0512, 3 Codes) ] - - - - - - - - - - - - - - - - - - - - - - | || [B.4.1.a] GRP   ||
 || | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
 || +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0510 | 0xF3 | -2  | TRIP | no  | T0.F5.READERS.ERR_REV_OR_AUDIT_BREACH         | bedrock/readers/readers.h       | || [EC 0510]       ||
 || | 0x0511 | 0xF9 | -1  | THRW | yes | T0.F5.READERS.ERR_INCOHERENT_MASK             | bedrock/readers/readers.h       | || [EC 0511]       ||
 || | 0x0512 | 0xF5 |  0  | CTCH | yes | T0.F5.READERS.HOLD_PARTIAL_OR_STUBS           | bedrock/readers/readers.h       | || [EC 0512]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.5..B.18: [Square] 14 SPECIALIZED DOMAIN READERS (56 CODES | 0x0513..0x054A | ROOM 3.5..3.18) | Z=0 ]---------+ || [B.5_18] HDR    ||
+|| +---[ B.5: [Square] bedrock/readers/trit.h (4 CODES | 0x0513..0x0516) | Z=0 CHAMBER ]--------------------------------+ || [B.5] HEADER    ||
 || | ROOM 3.5: bedrock/readers/trit.h ATOMIC ERROR CODES (0x0513..0x0516)                                               | || [ROOM 3.5]      ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/trit.h.                     | || [B.5] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.5] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.5 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.5] DOC_H     ||
+|| | ---[ B.5.1: Band 0x0513..0x0516 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.5.1] BAND    ||
+|| | - - [ Group B.5.1.a: trit.h Error Codes (0x0513..0x0516, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - - -  | || [B.5.1.a] GRP   ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0513 | 0xF3 | -2  | TRIP | no  | T0.F5.TRIT_RDR.ERR_WX_OR_MAGIC_HALT           | bedrock/readers/trit.h          | || [EC 0513]       ||
 || | 0x0514 | 0xF4 | -1  | THRW | yes | T0.F5.TRIT_RDR.ERR_NULL_OR_CFG                | bedrock/readers/trit.h          | || [EC 0514]       ||
 || | 0x0515 | 0xFB | -1  | THRW | yes | T0.F5.TRIT_RDR.ERR_SPEC_PARITY                | bedrock/readers/trit.h          | || [EC 0515]       ||
 || | 0x0516 | 0xF5 |  0  | CTCH | yes | T0.F5.TRIT_RDR.HOLD_FALLBACK_AWAIT            | bedrock/readers/trit.h          | || [EC 0516]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.6: [Square] bedrock/readers/integrity.h (4 CODES | 0x0517..0x051A) | Z=0 CHAMBER ]---------------------------+ || [B.6] HEADER    ||
 || | ROOM 3.6: bedrock/readers/integrity.h ATOMIC ERROR CODES (0x0517..0x051A)                                          | || [ROOM 3.6]      ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/integrity.h.                | || [B.6] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.6] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.6 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.6] DOC_H     ||
+|| | ---[ B.6.1: Band 0x0517..0x051A | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.6.1] BAND    ||
+|| | - - [ Group B.6.1.a: integrity.h Error Codes (0x0517..0x051A, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - | || [B.6.1.a] GRP   ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0517 | 0xF3 | -2  | TRIP | no  | T0.F5.INTG_RDR.ERR_WX_OR_MAGIC_HALT           | bedrock/readers/integrity.h     | || [EC 0517]       ||
 || | 0x0518 | 0xF4 | -1  | THRW | yes | T0.F5.INTG_RDR.ERR_NULL_OR_CFG                | bedrock/readers/integrity.h     | || [EC 0518]       ||
 || | 0x0519 | 0xFB | -1  | THRW | yes | T0.F5.INTG_RDR.ERR_SPEC_PARITY                | bedrock/readers/integrity.h     | || [EC 0519]       ||
 || | 0x051A | 0xF5 |  0  | CTCH | yes | T0.F5.INTG_RDR.HOLD_FALLBACK_AWAIT            | bedrock/readers/integrity.h     | || [EC 051A]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.7: [Square] bedrock/readers/time.h (4 CODES | 0x051B..0x051E) | Z=0 CHAMBER ]--------------------------------+ || [B.7] HEADER    ||
 || | ROOM 3.7: bedrock/readers/time.h ATOMIC ERROR CODES (0x051B..0x051E)                                               | || [ROOM 3.7]      ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/time.h.                     | || [B.7] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.7] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.7 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.7] DOC_H     ||
+|| | ---[ B.7.1: Band 0x051B..0x051E | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.7.1] BAND    ||
+|| | - - [ Group B.7.1.a: time.h Error Codes (0x051B..0x051E, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - - -  | || [B.7.1.a] GRP   ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x051B | 0xF3 | -2  | TRIP | no  | T0.F5.TIME_RDR.ERR_WX_OR_MAGIC_HALT           | bedrock/readers/time.h          | || [EC 051B]       ||
 || | 0x051C | 0xF4 | -1  | THRW | yes | T0.F5.TIME_RDR.ERR_NULL_OR_CFG                | bedrock/readers/time.h          | || [EC 051C]       ||
 || | 0x051D | 0xFB | -1  | THRW | yes | T0.F5.TIME_RDR.ERR_SPEC_PARITY                | bedrock/readers/time.h          | || [EC 051D]       ||
 || | 0x051E | 0xF5 |  0  | CTCH | yes | T0.F5.TIME_RDR.HOLD_FALLBACK_AWAIT            | bedrock/readers/time.h          | || [EC 051E]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.8: [Square] bedrock/readers/std.h (4 CODES | 0x051F..0x0522) | Z=0 CHAMBER ]---------------------------------+ || [B.8] HEADER    ||
 || | ROOM 3.8: bedrock/readers/std.h ATOMIC ERROR CODES (0x051F..0x0522)                                                | || [ROOM 3.8]      ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/std.h.                      | || [B.8] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.8] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.8 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.8] DOC_H     ||
+|| | ---[ B.8.1: Band 0x051F..0x0522 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.8.1] BAND    ||
+|| | - - [ Group B.8.1.a: std.h Error Codes (0x051F..0x0522, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - - -   | || [B.8.1.a] GRP   ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x051F | 0xF3 | -2  | TRIP | no  | T0.F5.STD_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/std.h           | || [EC 051F]       ||
 || | 0x0520 | 0xF4 | -1  | THRW | yes | T0.F5.STD_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/std.h           | || [EC 0520]       ||
 || | 0x0521 | 0xFB | -1  | THRW | yes | T0.F5.STD_RDR.ERR_SPEC_PARITY                 | bedrock/readers/std.h           | || [EC 0521]       ||
 || | 0x0522 | 0xF5 |  0  | CTCH | yes | T0.F5.STD_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/std.h           | || [EC 0522]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.9: [Square] bedrock/readers/vault.h (4 CODES | 0x0523..0x0526) | Z=0 CHAMBER ]-------------------------------+ || [B.9] HEADER    ||
 || | ROOM 3.9: bedrock/readers/vault.h ATOMIC ERROR CODES (0x0523..0x0526)                                              | || [ROOM 3.9]      ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/vault.h.                    | || [B.9] DOC_W     ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.9] DOC_Y     ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.9 across HEX, TRK, WGT, T4, REC & CODE_ID.                               | || [B.9] DOC_H     ||
+|| | ---[ B.9.1: Band 0x0523..0x0526 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]---------------------------- | || [B.9.1] BAND    ||
+|| | - - [ Group B.9.1.a: vault.h Error Codes (0x0523..0x0526, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - -   | || [B.9.1.a] GRP   ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0523 | 0xF3 | -2  | TRIP | no  | T0.F5.VAULT_RDR.ERR_WX_OR_MAGIC_HALT          | bedrock/readers/vault.h         | || [EC 0523]       ||
 || | 0x0524 | 0xF4 | -1  | THRW | yes | T0.F5.VAULT_RDR.ERR_NULL_OR_CFG               | bedrock/readers/vault.h         | || [EC 0524]       ||
 || | 0x0525 | 0xFB | -1  | THRW | yes | T0.F5.VAULT_RDR.ERR_SPEC_PARITY               | bedrock/readers/vault.h         | || [EC 0525]       ||
 || | 0x0526 | 0xF5 |  0  | CTCH | yes | T0.F5.VAULT_RDR.HOLD_FALLBACK_AWAIT           | bedrock/readers/vault.h         | || [EC 0526]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.10: [Square] bedrock/readers/isa.h (4 CODES | 0x0527..0x052A) | Z=0 CHAMBER ]--------------------------------+ || [B.10] HEADER   ||
 || | ROOM 3.10: bedrock/readers/isa.h ATOMIC ERROR CODES (0x0527..0x052A)                                               | || [ROOM 3.10]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/isa.h.                      | || [B.10] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.10] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.10 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.10] DOC_H    ||
+|| | ---[ B.10.1: Band 0x0527..0x052A | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.10.1] BAND   ||
+|| | - - [ Group B.10.1.a: isa.h Error Codes (0x0527..0x052A, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - - -  | || [B.10.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0527 | 0xF3 | -2  | TRIP | no  | T0.F5.ISA_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/isa.h           | || [EC 0527]       ||
 || | 0x0528 | 0xF4 | -1  | THRW | yes | T0.F5.ISA_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/isa.h           | || [EC 0528]       ||
 || | 0x0529 | 0xFB | -1  | THRW | yes | T0.F5.ISA_RDR.ERR_SPEC_PARITY                 | bedrock/readers/isa.h           | || [EC 0529]       ||
 || | 0x052A | 0xF5 |  0  | CTCH | yes | T0.F5.ISA_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/isa.h           | || [EC 052A]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.11: [Square] bedrock/readers/capabilities.h (4 CODES | 0x052B..0x052E) | Z=0 CHAMBER ]-----------------------+ || [B.11] HEADER   ||
 || | ROOM 3.11: bedrock/readers/capabilities.h ATOMIC ERROR CODES (0x052B..0x052E)                                      | || [ROOM 3.11]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/capabilities.h.             | || [B.11] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.11] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.11 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.11] DOC_H    ||
+|| | ---[ B.11.1: Band 0x052B..0x052E | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.11.1] BAND   ||
+|| | - - [ Group B.11.1.a: capabilities.h Error Codes (0x052B..0x052E, 4 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.11.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x052B | 0xF3 | -2  | TRIP | no  | T0.F5.CAP_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/capabilities.h  | || [EC 052B]       ||
 || | 0x052C | 0xF4 | -1  | THRW | yes | T0.F5.CAP_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/capabilities.h  | || [EC 052C]       ||
 || | 0x052D | 0xFB | -1  | THRW | yes | T0.F5.CAP_RDR.ERR_SPEC_PARITY                 | bedrock/readers/capabilities.h  | || [EC 052D]       ||
 || | 0x052E | 0xF5 |  0  | CTCH | yes | T0.F5.CAP_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/capabilities.h  | || [EC 052E]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.12: [Square] bedrock/readers/fs.h (4 CODES | 0x052F..0x0532) | Z=0 CHAMBER ]---------------------------------+ || [B.12] HEADER   ||
 || | ROOM 3.12: bedrock/readers/fs.h ATOMIC ERROR CODES (0x052F..0x0532)                                                | || [ROOM 3.12]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/fs.h.                       | || [B.12] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.12] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.12 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.12] DOC_H    ||
+|| | ---[ B.12.1: Band 0x052F..0x0532 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.12.1] BAND   ||
+|| | - - [ Group B.12.1.a: fs.h Error Codes (0x052F..0x0532, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - - - - | || [B.12.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x052F | 0xF3 | -2  | TRIP | no  | T0.F5.FS_RDR.ERR_WX_OR_MAGIC_HALT             | bedrock/readers/fs.h            | || [EC 052F]       ||
 || | 0x0530 | 0xF4 | -1  | THRW | yes | T0.F5.FS_RDR.ERR_NULL_OR_CFG                  | bedrock/readers/fs.h            | || [EC 0530]       ||
 || | 0x0531 | 0xFB | -1  | THRW | yes | T0.F5.FS_RDR.ERR_SPEC_PARITY                  | bedrock/readers/fs.h            | || [EC 0531]       ||
 || | 0x0532 | 0xF5 |  0  | CTCH | yes | T0.F5.FS_RDR.HOLD_FALLBACK_AWAIT              | bedrock/readers/fs.h            | || [EC 0532]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.13: [Square] bedrock/readers/landmarks.h (4 CODES | 0x0533..0x0536) | Z=0 CHAMBER ]--------------------------+ || [B.13] HEADER   ||
 || | ROOM 3.13: bedrock/readers/landmarks.h ATOMIC ERROR CODES (0x0533..0x0536)                                         | || [ROOM 3.13]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/landmarks.h.                | || [B.13] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.13] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.13 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.13] DOC_H    ||
+|| | ---[ B.13.1: Band 0x0533..0x0536 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.13.1] BAND   ||
+|| | - - [ Group B.13.1.a: landmarks.h Error Codes (0x0533..0x0536, 4 Codes) ] - - - - - - - - - - - - - - - - - - - -  | || [B.13.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0533 | 0xF3 | -2  | TRIP | no  | T0.F5.LMK_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/landmarks.h     | || [EC 0533]       ||
 || | 0x0534 | 0xF4 | -1  | THRW | yes | T0.F5.LMK_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/landmarks.h     | || [EC 0534]       ||
 || | 0x0535 | 0xFB | -1  | THRW | yes | T0.F5.LMK_RDR.ERR_SPEC_PARITY                 | bedrock/readers/landmarks.h     | || [EC 0535]       ||
 || | 0x0536 | 0xF5 |  0  | CTCH | yes | T0.F5.LMK_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/landmarks.h     | || [EC 0536]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.14: [Square] bedrock/readers/embodiment.h (4 CODES | 0x0537..0x053A) | Z=0 CHAMBER ]-------------------------+ || [B.14] HEADER   ||
 || | ROOM 3.14: bedrock/readers/embodiment.h ATOMIC ERROR CODES (0x0537..0x053A)                                        | || [ROOM 3.14]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/embodiment.h.               | || [B.14] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.14] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.14 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.14] DOC_H    ||
+|| | ---[ B.14.1: Band 0x0537..0x053A | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.14.1] BAND   ||
+|| | - - [ Group B.14.1.a: embodiment.h Error Codes (0x0537..0x053A, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - | || [B.14.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0537 | 0xF3 | -2  | TRIP | no  | T0.F5.EMB_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/embodiment.h    | || [EC 0537]       ||
 || | 0x0538 | 0xF4 | -1  | THRW | yes | T0.F5.EMB_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/embodiment.h    | || [EC 0538]       ||
 || | 0x0539 | 0xFB | -1  | THRW | yes | T0.F5.EMB_RDR.ERR_SPEC_PARITY                 | bedrock/readers/embodiment.h    | || [EC 0539]       ||
 || | 0x053A | 0xF5 |  0  | CTCH | yes | T0.F5.EMB_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/embodiment.h    | || [EC 053A]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.15: [Square] bedrock/readers/sabbath.h (4 CODES | 0x053B..0x053E) | Z=0 CHAMBER ]----------------------------+ || [B.15] HEADER   ||
 || | ROOM 3.15: bedrock/readers/sabbath.h ATOMIC ERROR CODES (0x053B..0x053E)                                           | || [ROOM 3.15]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/sabbath.h.                  | || [B.15] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.15] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.15 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.15] DOC_H    ||
+|| | ---[ B.15.1: Band 0x053B..0x053E | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.15.1] BAND   ||
+|| | - - [ Group B.15.1.a: sabbath.h Error Codes (0x053B..0x053E, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - -  | || [B.15.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x053B | 0xF3 | -2  | TRIP | no  | T0.F5.SAB_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/sabbath.h       | || [EC 053B]       ||
 || | 0x053C | 0xF4 | -1  | THRW | yes | T0.F5.SAB_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/sabbath.h       | || [EC 053C]       ||
 || | 0x053D | 0xFB | -1  | THRW | yes | T0.F5.SAB_RDR.ERR_SPEC_PARITY                 | bedrock/readers/sabbath.h       | || [EC 053D]       ||
 || | 0x053E | 0xF5 |  0  | CTCH | yes | T0.F5.SAB_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/sabbath.h       | || [EC 053E]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.16: [Square] bedrock/readers/quarantine.h (4 CODES | 0x053F..0x0542) | Z=0 CHAMBER ]-------------------------+ || [B.16] HEADER   ||
 || | ROOM 3.16: bedrock/readers/quarantine.h ATOMIC ERROR CODES (0x053F..0x0542)                                        | || [ROOM 3.16]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/quarantine.h.               | || [B.16] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.16] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.16 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.16] DOC_H    ||
+|| | ---[ B.16.1: Band 0x053F..0x0542 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.16.1] BAND   ||
+|| | - - [ Group B.16.1.a: quarantine.h Error Codes (0x053F..0x0542, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - | || [B.16.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x053F | 0xF3 | -2  | TRIP | no  | T0.F5.QRN_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/quarantine.h    | || [EC 053F]       ||
 || | 0x0540 | 0xF4 | -1  | THRW | yes | T0.F5.QRN_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/quarantine.h    | || [EC 0540]       ||
 || | 0x0541 | 0xFB | -1  | THRW | yes | T0.F5.QRN_RDR.ERR_SPEC_PARITY                 | bedrock/readers/quarantine.h    | || [EC 0541]       ||
 || | 0x0542 | 0xF5 |  0  | CTCH | yes | T0.F5.QRN_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/quarantine.h    | || [EC 0542]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.17: [Square] bedrock/readers/config.h (4 CODES | 0x0543..0x0546) | Z=0 CHAMBER ]-----------------------------+ || [B.17] HEADER   ||
 || | ROOM 3.17: bedrock/readers/config.h ATOMIC ERROR CODES (0x0543..0x0546)                                            | || [ROOM 3.17]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/config.h.                   | || [B.17] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.17] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.17 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.17] DOC_H    ||
+|| | ---[ B.17.1: Band 0x0543..0x0546 | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.17.1] BAND   ||
+|| | - - [ Group B.17.1.a: config.h Error Codes (0x0543..0x0546, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - - | || [B.17.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0543 | 0xF3 | -2  | TRIP | no  | T0.F5.CFG_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/config.h        | || [EC 0543]       ||
 || | 0x0544 | 0xF4 | -1  | THRW | yes | T0.F5.CFG_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/config.h        | || [EC 0544]       ||
 || | 0x0545 | 0xFB | -1  | THRW | yes | T0.F5.CFG_RDR.ERR_SPEC_PARITY                 | bedrock/readers/config.h        | || [EC 0545]       ||
 || | 0x0546 | 0xF5 |  0  | CTCH | yes | T0.F5.CFG_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/config.h        | || [EC 0546]       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.18: [Square] bedrock/readers/profiles.h (4 CODES | 0x0547..0x054A) | Z=0 CHAMBER ]---------------------------+ || [B.18] HEADER   ||
 || | ROOM 3.18: bedrock/readers/profiles.h ATOMIC ERROR CODES (0x0547..0x054A)                                          | || [ROOM 3.18]     ||
+|| | DOC: WHAT - Exact 4 non-PROCEED fault codes derived from C branches in bedrock/readers/profiles.h.                 | || [B.18] DOC_W    ||
+|| | DOC: WHY  - Isolates each header's C-branch faults under strict Tryte5 T4 weight bijection.                        | || [B.18] DOC_Y    ||
+|| | DOC: HOW  - Pairs 1:1 with readers.toml B.18 across HEX, TRK, WGT, T4, REC & CODE_ID.                              | || [B.18] DOC_H    ||
+|| | ---[ B.18.1: Band 0x0547..0x054A | 4 Codes (1 TRIP -2, 2 THRW -1, 1 CTCH 0 | 0 on +1) ]--------------------------- | || [B.18.1] BAND   ||
+|| | - - [ Group B.18.1.a: profiles.h Error Codes (0x0547..0x054A, 4 Codes) ] - - - - - - - - - - - - - - - - - - - - - | || [B.18.1.a] GRP  ||
+|| | HEX    | TRK  | WGT | T4   | REC | CODE_ID                                       | MODULE                          | || [HDR]           ||
+|| +--------+------+-----+------+-----+-----------------------------------------------+---------------------------------+ || [DIV]           ||
 || | 0x0547 | 0xF3 | -2  | TRIP | no  | T0.F5.PRF_RDR.ERR_WX_OR_MAGIC_HALT            | bedrock/readers/profiles.h      | || [EC 0547]       ||
 || | 0x0548 | 0xF4 | -1  | THRW | yes | T0.F5.PRF_RDR.ERR_NULL_OR_CFG                 | bedrock/readers/profiles.h      | || [EC 0548]       ||
 || | 0x0549 | 0xFB | -1  | THRW | yes | T0.F5.PRF_RDR.ERR_SPEC_PARITY                 | bedrock/readers/profiles.h      | || [EC 0549]       ||
 || | 0x054A | 0xF5 |  0  | CTCH | yes | T0.F5.PRF_RDR.HOLD_FALLBACK_AWAIT             | bedrock/readers/profiles.h      | || [EC 054A]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.19: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
-||   : For Everyday Builders: Exact file-derived alarms for all 18 active Floor 5 readers (0 stubs).                    : || [B.END] HUMAN   ||
-||   : For Systems Architects: Rank-0 Floor 5 shard with 18 active per-header sections (74 codes 0x0501..0x054A).       : || [B.END] ENGINE  ||
-||   : @body_contract archetype=data_contract | rooms=18 | modules=18 | codes=74 | no_leak=true                         : || [BODY CONTRACT] ||
+||   + - [ B.19: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Exact alarms for all 18 active Floor 5 data-reader headers (0 stubs remaining).           : || [B.END] HUMAN   ||
+||   : For Intermediate Developers: Maps 74 fault codes (0x0501..0x054A) to Tryte5 trunks, W^X & C readers.             : || [B.END] INTERMED||
+||   : For Senior Engineers & CPI-SI Agents: Rank-0 Floor 5 ABI locking 1:1 twin parity, T4 weights & 0 on 0xF6.        : || [B.END] ENGINE  ||
+||   : @body_contract class=tablet_body.error_codes | archetype=data_contract | rooms=18 | modules=18 | codes=74        : || [BODY CONTRACT] ||
+||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard                                               : || [BODY CONTR+]   ||
+||   : @body_contract+ subsections=18 | groups=18                                                                       : || [B.C] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation                        || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Floor 5 4x4 Proofs & DAR                         || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 5 ERROR SHARD VERIFICATION & VALIDATION BENCH                                             | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms all 74 Floor 5 alarms agree across readers.toml and stone.                                  | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (18 .h rooms, 74 codes, 0x0501..0x054A, T4) + Validate (readers.toml <-> stone)                | || [A.0] SYS WHY   ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.error_codes | A.0 -> A.1..A.6) | Z=0 INDEX ]----------+ || [A.0] QA_INDEX  ||
+|| | - [class]  tablet_audit.error_codes : Passive stone 4x4 calipers, DAR_MAP & Proof Sheet (18 rooms).                | || [A.0] HOST_CLS  ||
+|| | - [ladder] 4-Level Schema: Block -> Section (A.x) -> Subsection (A.x.y) -> Group (- - [ Group A.x.y.a ]).          | || [A.0] HIERARCHY ||
+|| | - [A.1] [VERIFY]   Always Pass     : ROOM 4.1 pins 18 rooms, 74 codes (0x0501..0x054A), 5 trunks & prd=0.          | || [A.0] ITEM_1    ||
+|| | - [A.2] [VALIDATE] Never Fail      : ROOM 4.2 rejects dup hex, T4 weight skew, 0xF6 fault & #! exec.               | || [A.0] ITEM_2    ||
+|| | - [A.3] [ASSERT]   Live Assertions : ROOM 4.3 binds readers.toml <-> stone 1:1 & omnicheck verification.           | || [A.0] ITEM_3    ||
+|| | - [A.4] [EMERGE]   1-Layer-Up+DAR  : ROOM 4.4 models Rank-0 -> Rank-1 DAG, 4-Signal Quad & DAR_MAP.                | || [A.0] ITEM_4    ||
+|| | - [A.5..6] [PROOF] Proof Sheet+WHY : ROOM 4.5 Valid/Sound verdict + Z=-1 Tri-Audience WHY & Contract.              | || [A.0] ITEM_5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- SHARD ARITHMETIC CALIPERS (S.1) | Z=0 CHAMBER ]-----------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS FLOOR 5 ERROR SHARD CALIPERS                                                    | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 18 rooms, 74 codes, band 0x0501..0x054A, 5 Tryte5 trunks & 0 PROCEED codes.                      | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any room/code count drift halts before Rank-1 register or C headers bind this shard.                   | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited against readers.toml [audit.invariants] & verify/tripwires/playtest_abi.rs.                    | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Static Shard Cardinality & Band Invariants (S.1) ]---------------------------------------------------- | || [A.1.1] INVAR   ||
+|| | - - [ Group A.1.1.a: Static Shard Cardinality & Band Invariants (S.1) ] - - - - - - - - - - - - - - - - - - - - -  | || [A.1.1.a] GRP   ||
 || | [S.1] Always Pass (S.1) : rooms=18 | staged=0 | codes=74 | band=0x0501..0x054A | trunks=5 | prd=0                  | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | t4_weight_bijection=true         | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.18 | rank=0         | || [S.3] CALIPER   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | register_indexed=true | T4 Catch/Throw/Trip=active       | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck tablet -v data/abi/error_codes/readers.tablet | seal --verify | track --no-tools            | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 74 codes ok | await : 0:AWAIT -> 0 stubs remaining | rollback : -1 | halt : NULL           | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - --+ || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix | t4_tripwires=true             : || [AUDIT CONTRACT]||
-||   : @audit_contract+ non_destructive=true | no_leak=true | per_header_rooms=true                                     : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces -1:ROLLBACK / NULL:HALT on dup hex, T4 weight inversion, 0xF6 fault or #! exec.                 | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Preserves W^X stone purity and exact Tryte5 trunk-to-subcode weight bijection.                         | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, 143-col walls & zero exec lines.                    | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Negative Rejection Matrix & W^X Guardrails (S.2) ]---------------------------------------------------- | || [A.2.1] FAULTS  ||
+|| | - - [ Group A.2.1.a: Negative Rejection Matrix & W^X Guardrails (S.2) ] - - - - - - - - - - - - - - - - - - - - -  | || [A.2.1.a] GRP   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | t4_weight_bijection=true         | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & 1:1 TOML TWIN PARITY                                                      | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 row & identity parity across readers.tablet, readers.toml & error_codes.toml.             | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps C dual-reader parity, Rust playtest_abi & Track 7 omnicheck locked in step.                      | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs omnicheck {tablet,toml,fmt,seal}, c_dual_reader_parity & track0_playtest.                         | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Verification Commands & Twin Identity Invariant (S.3) ]------------------------------------------ | || [A.3.1] LIVE    ||
+|| | - - [ Group A.3.1.a: Live Verification Commands & Twin Identity Invariant (S.3) ] - - - - - - - - - - - - - - - -  | || [A.3.1.a] GRP   ||
+|| | [S.3] Assertions  (S.3) : no_dup_hex=true | derivation=c_branch_exact | rooms_1to1=ROOM_3.1..3.18 | rank=0         | || [S.3] CALIPER   ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/error_codes/readers.{tablet,toml} | track0_playtest                  | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Floor 5 shard -> include/error_codes.toml & C headers, Quad & DAR_MAP.                   | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only Rank-0 -> Rank-1 DAG blocks cycles & localizes skew in one DAR hop.                       | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every cardinality, weight, parity, or register fault straight to R20..R5.                       | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Composition & Forward DAG Check (S.4) ]-------------------------------------------------- | || [A.4.1] EMERGE  ||
+|| | - - [ Group A.4.1.a: One-Layer-Up Composition & Forward DAG Check (S.4) ] - - - - - - - - - - - - - - - - - - - -  | || [A.4.1.a] GRP   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | register_indexed=true | dag=rank0_to_rank1               | || [S.4] PARITY    ||
+|| | ---[ A.4.2: Four-Signal Quad Semantics (+1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE) ]-------------------------- | || [A.4.2] SIGNALS ||
+|| | - - [ Group A.4.2.a: Four-Signal Quad Semantics (+1 / 0 / -1 / NULL) ] - - - - - - - - - - - - - - - - - - - - - - | || [A.4.2.a] GRP   ||
+|| | +1:CLEAR (74 codes ok) | 0:CATCH (0 stubs) | -1:THROW (weight/hex skew) | NULL:TRIPWIRE (seal/W^X)                 | || [A.4.2] QUAD    ||
+|| | ---[ A.4.3: DAR Fault-Localization Stele (DAR_MAP) ]-------------------------------------------------------------- | || [A.4.3] DAR_MAP ||
+|| | - - [ Group A.4.3.a: DAR Fault-Localization Stele (DAR_MAP) ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.4.3.a] GRP   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| | ------------+---------------------------+------+----------------------------------------------------------------   | || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 18 rooms, 74 codes & 0x0501..0x054A band                | || [DAR] A.1       ||
+|| | A.2 VALID   | readers.toml / R2.1       | R10  | Enforce Tryte5 T4 weight bijection & 0 codes on 0xF6              | || [DAR] A.2       ||
+|| | A.3 ASSERT  | readers.tablet            | R15  | Align ROOM_3.1..3.18 1:1 with readers.toml [[error_codes]]        | || [DAR] A.3       ||
+|| | A.4 EMERGE  | include/error_codes.toml  | R5   | Sync Rank-1 register wiring | halt=NULL on W^X/seal leak          | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Summarizes A.1..A.4 section signals, validity, soundness & +1:PROCEED verdict.                         | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Certifies Rank-0 stone shard readiness before Block 5 Closing emits 4 batons.                          | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound directly by Block 5 C.3 ROOM 5.3 Stone Proof Card (proof_bound=true).                            | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid vs Sound Synthesis Verdict ]-------------------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Valid vs Sound Synthesis Verdict ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.5.1.a] GRP   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms all 74 Floor 5 alarms agree across readers.toml and this stone.                  : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (A.1..A.4), DAR_MAP & A.5 Proof Sheet (0x0501..0x054A).            : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Verification (18 rooms/74 codes) + tablet_audit.error_codes.               : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.error_codes | archetype=data_contract | verify=true | validate=true           : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ audience=tri | schema_tier=standard                                                             : || [AUDIT_3 CTR]   ||
+||   : @audit_contract+ subsections=7 | groups=7                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton                      || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] Echo        || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING                             || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.1: proceed : +1:PROCEED -> 18 Floor 5 rooms (74 codes) exact | await : 0:AWAIT -> 0 stubs remaining              | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> subcode, room, or T4 weight skew | halt : NULL:HALT -> bad seal or W^X breach       | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : readers.toml | status : TRACK_0_DATA_ERROR_READERS_SEALED      | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:readers, track_0:error_register, track_0:playtest, track_7]        | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming all 74 Floor 5 file-derived error codes match TOML 1:1.      : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers: Releases verified Floor 5 stone shard across 4 consumers and 4 T4 switches.             : || [C.2] SYS WHY   ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
-||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.error_codes | role=data_contract | AUDIT --> CLOSING) | Z=0 ]---------+ || [C.0] INDEX     ||
+|| | - [class]  tablet_closing.error_codes : Passive stone error shard closing (`PLAY..WITNESS`).                       | || [C.0] CLASS     ||
+|| | - [ladder] 4-Level Schema: Block -> Section (C.x) -> Subsection (C.x.y) -> Group (- - [ Group C.x.y.a ]).          | || [C.0] HIERARCHY ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Proof Card.            | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (@closing_contract) & WITNESS (Tri-Audience WHY, 4 witnesses & 3rd key).              | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive data_contract role, readers.toml pairing & 4 downstream baton consumers.              | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden runtime state: readers consume verified Rank-0 stone tables read-only.                     | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 A.5 Proof Sheet before ingesting Block 3 error rooms.                         | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Role, Stateless Lifecycle & Downstream Baton Roster ]------------------------------------------------- | || [C.1.1] HANDOFF ||
+|| | - - [ Group C.1.1.a: Role, Stateless Lifecycle & Downstream Baton Roster ] - - - - - - - - - - - - - - - - - - - - | || [C.1.1.a] GRP   ||
+|| | role : data_contract | lifecycle : stateless_exempt | orchestrator : track_0:include/error_codes.toml              | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:readers, track_0:error_register, track_0:playtest, track_7:omnicheck]              | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 switches & Double-Rail diagnostics.                         | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Safe-stop-first design isolates drift via Single HALT -> 0:AWAIT & locks Double HALT.                  | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits reverse-walk Closing <-- Audit bounded cleanly at Block 2/1.                      | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Quad-State Safe-Stop T4 Switch Positions (+1 / 0 / -1 / NULL) ]--------------------------------------- | || [C.2.1] POS     ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop T4 Switch Positions (+1 / 0 / -1 / NULL) ] - - - - - - - - - - - - - - - | || [C.2.1.a] GRP   ||
+|| | proceed  : +1:PROCEED -> 18 Floor 5 rooms (74 codes) exact | await : 0:AWAIT -> 0 stubs remaining                  | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew  | halt  : NULL:HALT -> bad seal or W^X breach            | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ]-------------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Top-Down / Bottom-Up Double-Rail Diagnostics ] - - - - - - - - - - - - - - - - - - - - - - -  | || [C.2.2.a] GRP   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1 | Double HALT locks              | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Records Block 4 A.5 proof reference, v0.2.0-dev coordinate, t4_state & sealed status.                  | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Prevents split truth between Block 4 Proof Sheet and Block 5 downstream handoff.                       | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Binds Block 3 ROOM_3.1..3.18 (74 codes) to A.5 (VALID+SOUND) before [COMMIT].                          | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Closing Proof Card Record & Five-Block Reconciliation ]----------------------------------------------- | || [C.3.1] CARD    ||
+|| | - - [ Group C.3.1.a: Closing Proof Card Record & Five-Block Reconciliation ] - - - - - - - - - - - - - - - - - - - | || [C.3.1.a] GRP   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 ROOM_3.1..3.18 (74 codes)                | || [C.3] PROOF_CD  ||
+|| | t4_state : +1:PROCEED | toml_pair : readers.toml | status : TRACK_0_DATA_ERROR_READERS_SEALED                      | || [C.3] STATE     ||
+|| | coordinate : v0.2.0-dev | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                     | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.error_codes | archetype=data_contract_closing | role=data_contract        : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                   : || [C.4] CONTRACT+ ||
+||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4        : || [C.4] CONTRACT++||
+||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard                           : || [C.4] CONTR_3   ||
+||   : @closing_contract+ subsections=4 | groups=4                                                                      : || [C.4] SUBS_GRP  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming all 74 Floor 5 fault codes match TOML 1:1.                   : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Proof Card straight to Block 4 A.5 & readers.toml.                   : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 5 stone shard across 4 baton consumers.            : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 18 Floor 5 rooms (74 codes) match readers.toml; passing baton on.             : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Floor 5 shard ready at Rank 0 while Stage 3 Rust wiring rests.                : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags subcode gap, T4 weight skew, or room drift.                : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal or W^X violation locks stone shard plane.                 : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Ezekiel 40:18 (open:WEB) [C88.116[00-++]]                                                   : || [Z:-1] 3RD KEY  ||
 ||   :   "The pavement was by the side of the gates, answerable to the length of the gates, even the lower pavement."   : || [Z:-1] VERSE    ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 +=============================================================================================================================================+

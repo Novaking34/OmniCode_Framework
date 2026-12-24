@@ -1,0 +1,359 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 6 Bedrock Capstone [Option A]   | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 6 stone drawer.         | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 6 twin of `bedrock.toml` (16 limbs 0xFFFF, BDK5 128B).       | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & STONE ONTOLOGY LOCK                                                               | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/bedrock/bedrock.tablet                      | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 6 Monolith Ontology ]-------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+|| | @id             omnicode.track0.data.abi.bedrock.tablet                                                            | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric Stone Vault (Floor 6 Bedrock Capstone Twin)                  | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | 16-Limb 0xFFFF Capstone     | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+|| | @created        2026-12-23                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
+|| | ROOM 1.2: FLOOR 6 BEDROCK CAPSTONE ROLE, CHASSIS, SEAMS & INVARIANTS                                               | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
+|| | @system         OmniCode Track 0 Silicon & Hardware Foundation (Floor 6 Master Orchestrator Capstone)              | || [M.4] SYSTEM    ||
+|| | @role           Carved Stone Twin Pinning 16-Limb DualRail16 DAG (0xFFFF), 221/65536 States, BDK5 128B & Vectors   | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 103 Headers, 43 Pairs, 328 Valves, 0 Stubs)       | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 6 Capstone Scale ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
+|| | @scale          16 monotonic limbs (0x0001..0x8000) | 7 floors | 103 headers | 43 pairs | 328 config valves        | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=0x0000 Trunk | IDEAL=0x003F/0x408F Pass-1 | MAX=0xFFFF 16 Limbs/221 DAG/BDK5 128B  | || [OPT/EXT] ENV   ||
+|| | @tags           domain:bedrock tablet:abi floor:6 mask:0xFFFF wx_safe:true                                         | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
+|| | @seams          pairs: ./bedrock.toml | reg: ../../registry.tablet | out: include/bedrock/bedrock.h, Tracks 1..7   | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
+|| |                 2. Strict downward DAG (`REQ[i] < 1<<i`), DualRail16 `0x05E4` trap & Pass-1 `0x003F` preserved.    | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Acts 4:11                                                                                         : || [Z:-1] KJV (0)  ||
+||   :   "This is the stone which was set at nought of you builders, which is become the head of the corner."           : || [Z:-1] ANCHOR   ||
+||   :    [C111.60[-+-+-]]                                                                                              : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Ezekiel 27:4                                                                                      : || [Z:-1] WEB (+1) ||
+||   :   "Your borders are in the heart of the seas; your builders have perfected your beauty." [C86.227[++0-+]]        : || [Z:-1] LIGHT    ||
+||   : @principle     Engraved capstone stone locks sixteen monotonic limbs into one acyclic foundation trainyard       : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:a8dba49934b361111fcf1f76:cb95b360b6fca0a1cc6a645b4db445f259961662ca059e66         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Engraved blueprint of Track 0's 16-circuit master breaker box (`bedrock.h`).            : || [Z:-1] HUMAN    ||
+||   :   For Intermediate Developers: Maps 16 limbs (`REQ[0..15]`), `221/65536` states, `BDK5` 128B & 12 golden vecs.   : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin of `bedrock.toml` SSOT.     : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, 16-limb 0xFFFF DAG, BDK5 128B PODs & V2 witness locked; yielding X-Space cleanly to Block 2.           : || [M.9] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Floor 6 Capstone Axioms    | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Clamp Pins | O.4 7-Floor Map | O.5 Model | O.6 Gate    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & FLOOR 6 CAPSTONE AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Acyclic DAG Lock paired 1:1 with `bedrock.toml`.          | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 unified `<CLAMP>` strip (`0xFFFF`, `BDK5` 128B, `103/43/328`) & ROOM 2.3 7-Floor summary.    | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) gate before Block 3 tables.      | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X ACYCLIC DAG PASSIVITY LOCK                                                         | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 6 Capstone schema identity, Rev 5 coordinate & acyclic DAG policy paired 1:1 with TOML.    | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves identity & zero-heap guardrails before 16-limb DAG axioms load.     | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `include/bedrock/bedrock.h` & `c_dual_reader_parity.c`.         | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Acyclic DAG Lock (ROOM 2.1) ]--------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+|| | id : omnicode.track0.data.abi.bedrock | name : floor6_bedrock_orchestrator_abi | toml_pair : bedrock.toml          | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_d_complete| || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Monotonic DAG Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
+|| | python_allowed : false | allow_global_egress : false | strict_monotonic_req_dag : true | O.2 Firewall Verified     | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: <CLAMP> FLOOR 6 CAPSTONE AXIOM STRIP | Z=0 SILICON RULER ]------------------------------------------------+ || [O.3] AXIOMS    ||
+|| | ROOM 2.2: CANONICAL FLOOR 6 AXIOM PINS, DAG SPACE, POD MAGICS & QUOTAS                                             | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins `0xFFFF` limbs, `221/65536` coherent states, `BDK5` 128B & Track 0 (`103/43/328`) quotas.         | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps every DAG mask, POD magic & error band explicit in stone before Block 3 limb steles load.        | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits capstone mask/DAG state pins (`O.3.1.a`) from Track 0 quotas & error bounds (`O.3.1.b`).        | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Floor 6 Capstone Axiom Strip & Track 0 Quotas (ROOM 2.2) ]-------------------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: 16-Limb Masks, BDK5 Magic & 221-State DAG Space ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+|| | rev : 5 | limb : 0xFFFF | req : 0x0000 | leaves : 16 | spec_magic : BDK5 | spec_bytes : 128 | heap : 0             | || [O.3] AXIOM_PIN ||
+|| | pass1 : 0x003F | pass1_closure : 0x408F | readers : 0x4000 | coherent_dag : 221/65536 | floors : 7 | headers : 103 | || [O.3] DAG_SPACE ||
+|| | - - [ Group O.3.1.b: Track 0 Pairs, Config Valves & 6-Code Error Band ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
+|| | pairs : 43 | config_tables : 21 | config_valves : 328 | stubs : 0 | errs : 6 (0x05E1..05E6, 0x05E4 DualRail16)     | || [O.3] QUOTAS    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: <STELE> SEVEN-FLOOR INCLUDE HOUSE SUMMARY (103 ACTIVE HEADERS, 0 STUBS) | Z=0 PARTITION ]-----------------+ || [O.4] FLOORS    ||
+|| | ROOM 2.3: SEVEN-FLOOR TRACK 0 INCLUDE HOUSE HEADER DISTRIBUTION (`9+5+34+9+27+18+1 = 103`)                         | || [O.4] HEADER    ||
+|| | DOC: WHAT - Partitions all 103 active Track 0 headers and 0 stubs across Floors `F0..F6` in stone.                 | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Anchors Floor 6 awareness of every floor stratum without duplicating `include/registry.toml`.          | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles 1:1 with `bedrock.toml` `[floor_summary]` and `include/registry.toml` floor counts.         | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Seven-Floor Include House Header Distribution Stele (ROOM 2.3) ]-------------------------------------- | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: Floors F0..F6 Active Headers & Trainyard Roles ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+|| | FLR | STRATUM NAME              | HDRS | LIMB BITS          | ROLE IN FOUNDATION TRAINYARD                         | || [HDR] FLOORS    ||
+|| +-----+---------------------------+------+--------------------+------------------------------------------------------+ || [DIV] TABLE     ||
+|| | F0  | Prelude (`prelude/`)      |    9 | trunk (0x0000)     | Dialect, attrs, triad, width, order, bits, bytes     | || [FLR 0] PRELUDE ||
+|| | F1  | Chassis (`chassis/`)      |    5 | trunk (0x0000)     | Target, view, cells, probe & PRF5 128B profile spec  | || [FLR 1] CHASSIS ||
+|| | F2  | Primitives (`2A..2G`)     |   34 | bits 0..6 (0x007F) | Sentinels, scan, trit, integrity, time, std, vault   | || [FLR 2] PRIMS   ||
+|| | F3  | RegBank & ISA (`3A..3B`)  |    9 | bits 7..8 (0x0180) | 27-slot 208B RegBank, paged ISA, DAR & TrapFrame     | || [FLR 3] REG_ISA ||
+|| | F4  | System & Covenant (`4A..F`)|  27 | bits 9..13,15      | Caps, VaultFS, Landmarks, Embodiment, Sabbath, Qrn   | || [FLR 4] SYS_COV ||
+|| | F5  | Dual Readers (`readers/`) |   18 | bit 14 (0x4000)    | 17-leaf 0x1FFFF TOML/.tablet readers + RDR5 hub      | || [FLR 5] READERS ||
+|| | F6  | Capstone (`bedrock.h`)    |    1 | roof (0xFFFF)      | Re-entrant 16-limb DualRail16 orchestrator + BDK5    | || [FLR 6] BEDROCK ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Sets the stone nameplate, acyclic DAG locks & 7-floor header summary up front.            : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Pins `0xFFFF`, `221/65536`, `BDK5` 128B & `103/43/328` quotas 1:1 with TOML.        : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin anchoring Floor 6 capstone ABI.       : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
+||   : Floor 6 capstone axioms, 221-state DAG & 7-floor summary locked in stone; yielding cleanly -> Block 3.           : || [O.6] HANDOFF   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 16-Limb Relief, Stele, POD Clamps & Vectors | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief Map | [B.1] 16-Limb Stele | [B.2] POD Clamp Table | [B.3] 12 Golden Vectors | [B.4] WHY     || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & <RELIEF> 16-LIMB DUALRAIL16 FOUNDATION TRAINYARD | Z=0 CHAMBER ]---------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> FLOOR 6 16-LIMB MONOTONIC DAG (`0xFFFF`, `REQ[i] < 1<<i`, `221/65536` COHERENT)          | || [B.0] MAP       ||
+|| |  DUALRAIL16 (pos_mask, neg_mask) -> pos & neg != 0 TRAPS 0x05E4 | 15->0 SINGLE-PASS CLOSURE -> 0 CYCLES:           | || [VIS] DUALRAIL  ||
+|| |  +-----------------------+-----------------------+-----------------------+-----------------------+                 | || [VIS] BAR_TOP   ||
+|| |  | 15   14    13    12   | 11   10    9     8    |  7    6     5     4   |  3     2     1     0  |                 | || [VIS] BITS      ||
+|| |  | QRN  RDR   SAB   EMB  | LMK  FS   CAP   ISA   | REG  VLT   STD   TIM  | INT   TRT   SCN   SNT |                 | || [VIS] NAMES     ||
+|| |  +-----------------------+-----------------------+-----------------------+-----------------------+                 | || [VIS] BAR_BOT   ||
+|| |  STAGE-0 TRUNK (0x0000: prelude+chassis) => PASS-1 (0x003F / 0x408F) => FULL HOUSE (0xFFFF: 103 hdrs, 43 pairs)    | || [VIS] STAGES    ||
+|| |  - [B.1] [Square]   ROOM 3.1 16-Limb Monotonic DAG `<STELE>` (`0x0001..0x8000`, `REQ[i] < 1<<i`).                  | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.2 4 Stack-Only Capstone POD `<CLAMP>` Layouts (`BDK5`, `cfg`, `fc`, `probe`).           | || [B.0] COG_2     ||
+|| |  - [B.3] {Circle}   ROOM 3.3 12 Golden Capstone Vectors & [B.4] {Circle} Tri-Audience WHY + `@body_contract`.      | || [B.0] COG_3     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: [Square] <STELE> SIXTEEN MONOTONIC BEDROCK LIMBS (0x0001..0x8000) | Z=0 CHAMBER ]-------------------------+ || [B.1] 16 LIMBS  ||
+|| | ROOM 3.1: FLOOR 6 SIXTEEN-LIMB MONOTONIC DAG (`REQ[i] < 1 << i`) & SPEC MAGIC STELE                                | || [B.1] HEADER    ||
+|| | DOC: WHAT - Carves all 16 demand-routed Track 0 limbs (`0x0001..0x8000`), `REQ[i]` masks & hub magics in stone.    | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Strict `REQ[i] < (1 << i)` makes downward closure terminate in one `15->0` sweep with zero cycles.     | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `bedrock.toml` `[[limbs]]` row-for-row for `bedrock.h` & `c_dual_reader_parity.c`.             | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Sixteen Monotonic Bedrock Limbs Stele (0x0001..0x8000) ]---------------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Bits 0..15 Limb Masks, REQ Prerequisites & Hub Headers ] - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+|| | BIT | MASK   | REQ    | FLR | LIMB ID      | MAG  | HUB HEADER & ARCHITECTURAL ROLE                                | || [HDR]           ||
+|| +-----+--------+--------+-----+--------------+------+----------------------------------------------------------------+ || [DIV]           ||
+|| |   0 | 0x0001 | 0x0000 | F2A | sentinels    | SNT5 | sentinels/sentinels.h (Tryte5 0xF3..0xFF 4 bands)              | || [LMB 00] SNT    ||
+|| |   1 | 0x0002 | 0x0001 | F2B | scan         | SCN5 | scan/scan.h (143+1 Option A scanner & vault collider)          | || [LMB 01] SCN    ||
+|| |   2 | 0x0004 | 0x0001 | F2C | trit         | TRT5 | trit/trit.h (DualRail cells, codec, arith & Tryte5 cube)       | || [LMB 02] TRT    ||
+|| |   3 | 0x0008 | 0x0001 | F2D | integrity    | INT5 | integrity/integrity.h (FNV-1a, CRC-32C, SHA-256, ALGO-02 V2.1) | || [LMB 03] INT    ||
+|| |   4 | 0x0010 | 0x0001 | F2E | time         | TIM5 | time/time.h (Monotonic ticks, calendar & Kairos pacer)         | || [LMB 04] TIM    ||
+|| |   5 | 0x0020 | 0x0001 | F2F | std          | STD5 | std/std.h (Zero-heap arena, ring/bitset & algo/fmt stdlib)     | || [LMB 05] STD    ||
+|| |   6 | 0x0040 | 0x000F | F2G | vault        | VLT5 | vault/vault.h (5-Block Vault, Signet, Covenant & 144B Wire)    | || [LMB 06] VLT    ||
+|| |   7 | 0x0080 | 0x000D | F3A | registers    | REG5 | registers/registers.h (27-slot 208B RegBank & Option 4 CSRs)   | || [LMB 07] REG    ||
+|| |   8 | 0x0100 | 0x008D | F3B | isa          | ISA5 | isa/isa.h (Paged ISA opcodes, syndrome, DAR & 256B TrapFrame)  | || [LMB 08] ISA    ||
+|| |   9 | 0x0200 | 0x008D | F4A | capabilities | CAP5 | capabilities/capabilities.h (48b rights, thermal & @-7 bus)    | || [LMB 09] CAP    ||
+|| |  10 | 0x0400 | 0x03CF | F4B | fs           | VFS5 | fs/fs.h (VaultFS 512B sector, 64B OFD1, 13 ext & T4 zones)     | || [LMB 10] FS     ||
+|| |  11 | 0x0800 | 0x07DF | F4C | landmarks    | LMK5 | landmarks/landmarks.h (Arenas, W^X, ring & 256B boot handoff)  | || [LMB 11] LMK    ||
+|| |  12 | 0x1000 | 0x009D | F4D | embodiment   | EMB5 | embodiment/embodiment.h (8-ch sensorium & HUD presence)        | || [LMB 12] EMB    ||
+|| |  13 | 0x2000 | 0x0FDF | F4E | sabbath      | SAB5 | sabbath/sabbath.h (11-state FSM, quiesce & Selah idle)         | || [LMB 13] SAB    ||
+|| |  14 | 0x4000 | 0x0003 | F5  | readers      | RDR5 | readers/readers.h (17-leaf 0x1FFFF dual readers, mounted last) | || [LMB 14] RDR    ||
+|| |  15 | 0x8000 | 0x0FDF | F4F | quarantine   | QRN5 | quarantine/quarantine.h (MSB airlock, 96B capsule & 48B card)  | || [LMB 15] QRN    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: <Triangle> <CLAMP> STACK-ONLY FLOOR 6 POD LAYOUT MATRIX (4 PODS) | Z=0 CHAMBER ]--------------------------+ || [B.2] PODS      ||
+|| | ROOM 3.2: FLOOR 6 ZERO-PAD POD FOOTPRINT & BYTE-OFFSET CLAMP TABLE                                                 | || [B.2] HEADER    ||
+|| | DOC: WHAT - Locks exact byte sizes, alignments & field maps for `BDK5` (128B), `cfg` (8B), `fc` (20B) & `probe`.   | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Ensures C99..C23, C++20..23, Go CGO & Rust `#[repr(C)]` share zero-pad Floor 6 binary contracts.       | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `bedrock.toml` `[[pod_layouts]]` 1:1 across every byte offset of `bedrock.h` O.4.3 structs.    | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Stack-Only Floor 6 POD Layout Clamp Table (4 PODs) ]-------------------------------------------------- | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: BDK5 Spec, Cfg, Flight-Card & Stage-0 Probe Byte Layouts ] - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+|| | C STRUCT                       | MAG  | SIZE | ALN | BYTE-OFFSET LAYOUT CONTRACT                                   | || [HDR]           ||
+|| +--------------------------------+------+------+-----+---------------------------------------------------------------+ || [DIV]           ||
+|| | omnicode_bedrock_spec_table_t  | BDK5 | 128B |  4B | 0..3 mag|4..19 u16(43)|20..51 req[16]|52..59 u8|60..127 pad   | || [POD 1] BDK5    ||
+|| | omnicode_bedrock_cfg_t         | NONE |   8B |  2B | 0..1 rev(5)|2..3 def_mask|4 req|5 drl|6 explicit|7 pad(0)     | || [POD 2] CFG8    ||
+|| | omnicode_bedrock_flight_card_t | NONE |  20B |  4B | 0..3 rev|4..5 act|6..7 btn|8..11 meta|12..18 s1..fin|19 err_lo| || [POD 3] FC20    ||
+|| | omnicode_chassis_probe_t       | NONE |  12B |  4B | 0..3 arch/end|4..7 cl/simd|8..11 tier/rev (Stage-0 trunk)     | || [POD 4] PRB12   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: {Circle} TWELVE GOLDEN FLOOR 6 VERIFICATION VECTORS | Z=0 CHAMBER ]---------------------------------------+ || [B.3] VECTORS   ||
+|| | ROOM 3.3: CANONICAL FLOOR 6 GOLDEN WITNESS VECTORS (V01..V12)                                                      | || [B.3] HEADER    ||
+|| | DOC: WHAT - Carves 12 shared Floor 6 vectors proving trunk, Pass-1, 0xFFFF, 221 DAG states & all 6 error traps.    | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Anchors C CTest, Rust witnesses & Track 7 pull-up to one verified Floor 6 golden contract.             | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `bedrock.toml` `[[golden_vectors]]` V01..V12 row-for-row with zero drift.                      | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Twelve Golden Floor 6 Verification Vectors (V01..V12) ]----------------------------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Nominal Stages, DualRail16 Traps & Trainyard Quota Vectors ] - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+|| | VECTOR ID                         | INPUT CONDITION                         | EXPECTED WITNESS                     | || [HDR]           ||
+|| +-----------------------------------+-----------------------------------------+--------------------------------------+ || [DIV]           ||
+|| | V01_BARE_TRUNK_0x0000             | bare #include bedrock.h (0x0000)        | 0:AWAIT (0x05E6) | prelude+chassis   | || [VEC 01]        ||
+|| | V02_PASS1_COMPAT_0x003F           | OMNI_BEDROCK_MASK_PASS1 == 0x003F       | 0:AWAIT (0x05E6) | 6 bits coherent   | || [VEC 02]        ||
+|| | V03_PASS1_16BIT_CLOSURE_0x408F    | omni_bedrock_close_mask(0x408F)         | 0:AWAIT (0x05E6) | fixed-point 408F  | || [VEC 03]        ||
+|| | V04_FULL_16_LIMB_0xFFFF           | pos=0xFFFF | neg=0x0000 | rev=5 | BDK5  | +1:PROCEED | err=0 | baton=0xFFFF    | || [VEC 04]        ||
+|| | V05_EXHAUSTIVE_221_COHERENT_STATE | sweep 0x0000..0xFFFF coherence          | exact 221/65536 | REQ[i] < (1<<i)    | || [VEC 05]        ||
+|| | V06_DUAL_RAIL16_CONFLICT_0x05E4   | pos=0x0001 | neg=0x0001 (pos&neg!=0)    | -1:ROLLBACK | out_err=0x05E4         | || [VEC 06]        ||
+|| | V07_INCOHERENT_DAG_0x05E3         | pos=0x8000 missing REQ 0x0FDF           | -1:ROLLBACK | out_err=0x05E3         | || [VEC 07]        ||
+|| | V08_VOID_OR_POISON_REV_0x05E1     | interface_rev == 0 or 0xFFFF            | NULL:HALT (-2) | err=0x05E1          | || [VEC 08]        ||
+|| | V09_CORRUPT_BDK5_MAGIC_0x05E2     | spec_magic != 0x354B4442                | NULL:HALT (-2) | err=0x05E2          | || [VEC 09]        ||
+|| | V10_CFG_NULL_SINK_0x05E5          | out == OMNI_NULL on fallback/flight_crd | -1:ROLLBACK | err=0x05E5 | 0 deref   | || [VEC 10]        ||
+|| | V11_ONE_PASS_CLOSURE_QUARANTINE   | omni_bedrock_close_mask(0x8000)         | 0x8FDF | coherent==true | idempotent | || [VEC 11]        ||
+|| | V12_FOUNDATION_TRAINYARD_QUOTAS   | BDK5 vs registry, config & error_codes  | 103 hdrs|43 pairs|21/328|599 codes   | || [VEC 12]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.4: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Carves Track 0's 16-circuit master schematic & 12 safety proofs cleanly into stone.       : || [B.4] HUMAN     ||
+||   : For Intermediate Developers: Pairs 16 limbs (`REQ[0..15]`), 4 POD layouts (`BDK5` 128B) & 12 golden vectors.     : || [B.4] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`limbs=16`, `pods=4`, `vectors=12`).         : || [B.4] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | limbs=16 | pods=4 | vectors=12 | no_leak=true   : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard | subsections=3 | groups=3                                   : || [BODY CONTR+]   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [MIN/REQ] A.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (A.x.y) -> Group (- - [ Group A.x.y.a ]).         | || [A.0] HIERARCHY ||
+|| | - [A.1..A.4] ROOM 4.1 16/7/103/43/328 | ROOM 4.2 DualRail16/DAG | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.       | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 6 QUOTA & DAG CALIPERS (S.1) | Z=0 CHAMBER ]--------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & DAG CALIPERS                                                       | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 16 limbs, 7 floors, 103 headers, 43 pairs, 328 valves, 221 DAG states & 12 golden vectors.       | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any limb-DAG or quota skew halts immediately before higher Tracks link against `bedrock.h`.            | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `bedrock.toml` `[audit.invariants]` & `include/bedrock/bedrock.h`.          | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Always Pass Structural & DAG Calipers (S.1) ]--------------------------------------------------------- | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Floor 6 Limb, Header, Pair, Valve & BDK5 Quotas ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : limbs=16 | floors=7 | hdrs=103 | pairs=43 | valves=328 | coh=221 | vecs=12 | BDK5=128B   | || [S.1] VERIFY    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `-1:ROLLBACK` / `NULL:HALT` on DualRail16 `0x05E4`, DAG `0x05E3`, poison rev & bad BDK5 magic.  | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves Track 0's master breaker box fails closed on contradictions or cycles with zero UB.             | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, W^X passivity & `REQ[i] < (1 << i)` invariants.     | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Never Fail Negative Tripwires (S.2) ]----------------------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: ASCII, Immutability & DualRail16 Fail-Closed Guards ] - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | strict_dual_rail16_trap=true     | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `bedrock.{toml,tablet}`, `bedrock.h`, `registry.toml` & Floor 6 CTest.      | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps 16 limbs, `REQ[0..15]`, 43 pairs & 328 valves synchronized across C, Rust, CMake & stone.        | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -L floor6_orchestrator` + `track0_playtest`.          | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Live Assertions & C/Rust Twin Parity (S.3) ]---------------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: BDK5 Layout, Pass-1 Mask & Live Verify Commands ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : bdk5_bytes=128 | pass1_0x003f=true | pass1_clos=0x408F | zero_heap=true | twin_1to1=true | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/bedrock/bedrock.tablet | ctest -L floor6_orchestrator | track0_playtest  | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Bedrock ABI -> `bedrock.h` -> Tracks 1..7, FaithNet & Cornerstone + `<STELE>` `DAR_MAP`. | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only Trainyard DAG prevents upward Tracks from feeding circular deps back into Track 0.        | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every DAG, DualRail16, or BDK5 skew straight to its recovery rung (`R20..R5`).                  | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: One-Layer-Up Emergence & 4-Signal Quad (S.4) ]-------------------------------------------------------- | || [A.4.1] SUB     ||
+|| | - - [ Group A.4.1.a: Foundation Trainyard Root & T4 Signal Readiness ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : trainyard_root=true | toml_pair_match=true | T4 Clear/Catch/Throw/Tripwire=active        | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR Fault-Localization Matrix (<STELE> DAR_MAP) ]----------------------------------------------------- | || [A.4.2] DAR     ||
+|| | - - [ Group A.4.2.a: R20..R5 Floor 6 Recovery Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 16 limbs, 103 hdrs, 43 pairs, 328 valves & 221 states   | || [DAR] A.1       ||
+|| | A.2 VALID   | include/bedrock/bedrock.h | R10  | Enforce REQ[i] < (1<<i) monotonic DAG & DualRail16 0x05E4 trap    | || [DAR] A.2       ||
+|| | A.3 ASSERT  | bedrock.toml twin         | R15  | Align ROOM 2.1..3.3 & 16-limb / 4-POD / 12-vector grids 1:1       | || [DAR] A.3       ||
+|| | A.4 EMERGE  | Tracks 1..7 / FaithNet    | R5   | Sync BDK5 128B & 0x003F/0xFFFF masks | halt=NULL on magic breach  | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 stone verdicts into one authoritative Valid/Sound Proof Sheet.                      | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Refuses Block 5 release unless every Floor 6 DAG & quota check is both Valid and Sound.                | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound directly by Block 5 ROOM 5.3 (`proof_bound=true`) before baton handoff.                          | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid vs Sound Stone Proof Sheet (ROOM 4.5) ]--------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Pre-Closing Section Signals & T4 Verdict ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Verifies Track 0's 16-circuit map has zero loops before higher Tracks rely on it.         : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 6 `BDK5` capstone ABI.    : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [MIN/REQ] C.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (C.x.y) -> Group (- - [ Group C.x.y.a ]).         | || [C.0] HIERARCHY ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Pairs 1:1 with `bedrock.toml` and binds Floor 6 orchestrator + 4 ecosystem Track baton consumers.      | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup: downstream Tracks read Block 4 ROOM 4.5 Proof Sheet before linking `bedrock.h`.   | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `bedrock.toml` `[closing.handoff]` consumer list and `stateless_exempt` lifecycle verbatim.    | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Orchestrator Binding & Four Ecosystem Track Consumers ] - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/bedrock.h               | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:bedrock.h, track_1:kernel, track_2:transpiler, track_7:omnicheck]                  | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Maps Block 4 proof onto 4 safe-stop T4 exits and bounded Double-Rail reverse-walk diagnostics.         | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Safe stopping comes first: Single HALT steps to `0:AWAIT`; Double HALT locks the Floor 6 ABI gate.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Splits 4 safe-stop switch exits (`C.2.1`) from Double-Rail reverse-walk laws (`C.2.2`).                | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Four Safe-Stop Switch Positions (ROOM 5.2) ]---------------------------------------------------------- | || [C.2.1] SUB     ||
+|| | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 16 limbs, 221 DAG & BDK5 clean    | await : 0:AWAIT -> standby pending Post-Wave-D polish | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew   | halt  : NULL:HALT -> poison rev or bad BDK5 locks     | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ]-------------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent, Reverse Walk & Double-HALT Gate ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Binds Body + Block 4 ROOM 4.5 Proof Sheet into the authoritative Floor 6 Stone Proof Card.             | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` prevents split status and refuses promotion over non-PROCEED verdicts.               | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Reconciles `METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING` prior to `[COMMIT]` evaluation.       | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound State & 5-Block Reconciliation Seal ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.3 (16 limbs | 221 DAG | BDK5)     | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : bedrock.toml | status : TRACK_0_DATA_BEDROCK_SEALED  | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming Track 0's 16-circuit master schematic is locked in stone.    : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card straight to Block 4 A.5 (`proof_bound=true`).       : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 6 `BDK5` capstone stone across 4 Track consumers.  : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 16 limbs, 221 DAG states & BDK5 128B match `bedrock.toml`; baton released.    : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending Post-Wave-D polish & Stage 3 Rust wiring.     : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints DualRail16 0x05E4, DAG 0x05E3, or stone twin drift.    : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Poison rev 0xFFFF, corrupt BDK5 magic, or broken seal locks Floor 6 ABI.      : || [C.5] WIT_NULL  ||
+||   : @scripture_third_key Ezekiel 18:22 (open:WEB) [C85.221[++-0+]]                                                   : || [Z:-1] 3RD KEY  ||
+||   :   "None of his transgressions that he has committed shall be remembered against him: in his righteousness        : || [Z:-1] VERSE    ||
+||   :    that he has done he shall live."                                                                              : || [Z:-1] VERSE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

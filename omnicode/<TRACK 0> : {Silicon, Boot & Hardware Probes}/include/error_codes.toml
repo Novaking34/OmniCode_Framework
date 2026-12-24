@@ -2,34 +2,55 @@
 # || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Rank-1 Error-Code Register                        || [Z:+1] METADATA ||
 # || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
-# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
-# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
-# || | - [M.7..M.9] Triadic V2 Seal, Dual-Audience Purpose & `@metadata_contract` handoff lock.                         | || [M.0] ITEM_3    ||
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Error Register drawer.       | || [M.0] TIER_KEY  ||
+# || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
+# || | - [class]  toml_<blk>.registry : Rank-1 Error-Code Register (13 trunks, 19 shards, 103 headers, 599 codes).      | || [M.0] CLASS     ||
+# || | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+# || | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+# || | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+# || | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Error Register map.       | || [M.0] ITEM_4    ||
+# || | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & Error Register File Lineage ]------------------------------------------------------------- | || [M.1.1] LINEAGE ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/error_codes.toml                            | || [M.1] FILE      ||
+# || | ---[ M.2.1: Identity, Strata & Rank-1 Register Ontology ]------------------------------------------------------- | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 # || | @id            omnicode.track0.include.error_codes                                                               | || [M.2] ID        ||
 # || | @group         track0.bedrock.headers                                                                            | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 1 - Pure Rank-1 Error-Code Register & Header Wiring Index                           | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 # || | @archetype     data | running_error_code_ledger | wx_safe                                                        | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_registry ] | Option A 143+1 LF = 144 B | Rank-1 Register                 | || [M.2] ONTOLOGY  ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-12-06                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-22                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Track 0 Silicon ABI & Cross-Track DAR Immune Verification System                         | || [M.4] SYSTEM    ||
 # || | @role          Index 13 Tryte5 Trunks, 19 Per-Header Shards (599 codes) & 103 Active Header Bindings             | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Pure Rank-1 Register -> 19 Rank-0 Shards)        | || [M.4] MATURITY  ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
 # || | @scale         13 Trunks -> 19 Floor Shards (599 file-derived codes) -> 103 active .h (+0 0B stubs)              | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        toml_registry                                                                                     | || [OPT/EXT] FMT   ||
+# || | @schema_kind   error_code_register                                                                               | || [OPT/EXT] KIND  ||
+# || | @envelope      NULL:HALT | MIN=13 Trunks | IDEAL=19 Shards / 599 Codes / 103 Hdrs | MAX=Stage 3 Rust + TIA       | || [OPT/EXT] ENV   ||
+# || | @tags          domain:error_codes rank:1 trunks:13 shards:19 headers:103 codes:599 wx_safe:true                  | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
 # || | @seams         sibling: include/registry.toml | shards: data/abi/error_codes/ | policy: verify/registry.toml     | || [M.6] WIRING    ||
 # || | @invariants    1. Zero legacy Watchman policy shim: [watchman_policy] lives cleanly in verify/registry.toml.     | || [M.6] INVAR 1   ||
 # || |                2. Zero monolith duplication: all 599 atomic codes live in 19 Rank-0 per-.h shards.               | || [M.6] INVAR 2   ||
@@ -43,12 +64,18 @@
 # ||   : @scripture_web Ezekiel 33:3                                                                                    : || [Z:-1] WEB (+1) ||
 # ||   :   "if, when he sees the sword come on the land, he blow the trumpet, and warn the people;" [C87.147]           : || [Z:-1] LIGHT    ||
 # ||   : @principle     A faithful watchman ledger sounds distinct error codes and warnings before faults cascade       : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:bdafc354c86ede8db0dd5b3a:69c2c11cdb572e82a76d88df5c64582ece8cb9b47ccec3c3       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:03f8ba7da315d8179a991bc0:c6a6c3cafa706982b742db7674de20d17121610234d6ddee       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - --+ || [REQ] M.8 BRIEF ||
-# ||   : For Everyday Builders: Pure breaker-panel directory next to include/registry.toml mapping all 19 error charts. : || [M.8] HUMAN     ||
-# ||   : For Systems Architects: Pure Rank-1 register linking 13 trunks, 19 Rank-0 shards (599 codes) & 103 headers.    : || [M.8] ENGINE    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -  + || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Pure breaker-panel directory next to include/registry.toml mapping all 19 charts.     : || [M.8] HUMAN     ||
+# ||   :   For Intermediate Developers: Links 13 Tryte5 trunks, 19 Rank-0 shards (599 codes) & 103 C/Rust wiring rows.  : || [M.8] INTERMED  ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Pure Rank-1 `toml_<blk>.registry` feeding `watchman` & `playtest`.     : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 # ||   : @metadata_contract archetype=toml_registry | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 
@@ -56,21 +83,27 @@
 # || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Pure Rank-1 Error Register Intake                   || [Z:+1] OPENING  ||
 # || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Ledger Bounds | O.4 Register Bounds | O.5..O.6         || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ O.0: Opening Index & Pure Rank-1 Error Register Map (O.0 -> O.1..O.6) | Z=0 INDEX ]--------------------------+ || [REQ] O.0 INDEX ||
-# || | - [O.1..O.2] [schema] + [opening.policy] (pure Rank-1 register; Watchman policy lives in verify/registry.toml).  | || [O.0] ITEM_1    ||
-# || | - [O.3..O.4] [ledger_bounds] + [error_register_bounds] (103 active .h, 0 stubs, 599 codes, 0 on +1).             | || [O.0] ITEM_2    ||
+# || +---[ O.0: Opening Index & Pure Rank-1 Error Register Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------+ || [MIN/REQ] O.0   ||
+# || | - [class]  toml_opening.registry : Rank-1 Error-Code Register SSOT (`[schema]`, `[ledger_bounds]`, bounds).      | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1..2] [schema] + [opening.policy] (pure Rank-1 register; Watchman policy lives in verify/registry.toml).    | || [O.0] ITEM_1    ||
+# || | - [O.3..4] [ledger_bounds] + [error_register_bounds] (103 active .h, 0 stubs, 599 codes, 0 on +1).               | || [O.0] ITEM_2    ||
+# || | - [O.5..6] Tri-Audience mental model & `@intake_posture` (`toml_opening.registry`) gate before Block 3.          | || [O.0] ITEM_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Identifies this pure Rank-1 error-code register alongside include/registry.toml.                     | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Rank-0 atomic codes in data/abi/error_codes/ and policy in verify/registry.toml.               | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumed read-only by watchman.rs, playtest_abi.rs & omnicheck.                                      | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Schema Table & Register Identity ([schema]) ]------------------------------------------------------- | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Schema Identity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 [schema]                                                                                                              # | || Z=+1 | TABLE    ||
 id = "omnicode.track0.include.error_codes"                                                                            # | || Z=0 | ID        ||
 name = "bedrock_error_code_register"                                                                                  # | || Z=0 | NAME      ||
 layer = "include"                                                                                                     # | || Z=0 | LAYER     ||
 rank = 1                                                                                                              # | || Z=0 | RANK=1    ||
-version = "0.1.3-dev"                                                                                                 # | || Z=0 | VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || Z=0 | COORD     ||
+# || | - - [ Group O.1.1.b: Lifecycle, Shards & Passivity Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+version = "0.2.0-dev"                                                                                                 # | || Z=0 | VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || Z=0 | COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || Z=0 | REV5      ||
 status = "rank1_register_c_aligned_rust_pending"                                                                      # | || Z=0 | STATUS    ||
 canonical_shards_dir = "data/abi/error_codes"                                                                         # | || Z=0 | SHARDS    ||
@@ -82,6 +115,8 @@ passivity = "pure_data_wx_safe"                                                 
 # || | DOC: WHAT - Locks zero Python, zero egress/heap, Rank-0 shard delegation & retired legacy shim.                  | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps this Rank-1 directory lean and clean of Rank-4 Watchman policy shims.                          | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - Verified against @intake_posture and verify/registry.toml [watchman_policy].                         | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Passive W^X & Rank-0 Delegation Firewall ([opening.policy]) ]--------------------------------------- | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: Zero-Exec, Sharding & Legacy-Shim Guardrails ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 [opening.policy]                                                                                                      # | || Z=+1 | POLICY   ||
 python_allowed = false                                                                                                # | || Z=0 | NO PYTHON ||
 allow_global_egress = false                                                                                           # | || Z=0 | EGRESS=NO ||
@@ -95,6 +130,8 @@ wired_to_parsers = false                                                        
 # || | DOC: WHAT - Pins 13 Tryte5 trunks, 19 per-header shards, 103 active headers & 599 atomic codes.                  | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Stage 3 Rust wiring debt explicit without inflating Rank-1 counts.                             | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Cross-checked against Block 3 tables and Block 4 [audit.invariants].                                 | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Register Capacity & Stage 3 Tracking ([ledger_bounds]) ]-------------------------------------------- | || [O.3.1] CAP     ||
+# || | - - [ Group O.3.1.a: Trunks, Shards, Headers & Wiring Counts ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 [ledger_bounds]                                                                                                       # | || Z=+1 | TABLE    ||
 macro_sentinel_count = 13                                                                                             # | || Z=0 | TRUNKS=13 ||
 floor_error_shards = 19                                                                                               # | || [O.3] SHARDS=19 ||
@@ -108,6 +145,8 @@ cargo_tier_binaries = 4                                                         
 # || | DOC: WHAT - Locks c_branch_exact derivation, active T4 weights [-2,-1,0] & 0 on +1:PROCEED.                      | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Replaces legacy [stale_policy] shim cleanly; Watchman policy lives in verify/.                       | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Enforced live by playtest_abi.rs and watchman.rs across all 19 shards.                               | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: File-Derived Error Register Bounds ([error_register_bounds]) ]-------------------------------------- | || [O.4.1] BOUNDS  ||
+# || | - - [ Group O.4.1.a: Module Quotas, T4 Weights & Zero-PROCEED Clamp ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [error_register_bounds]                                                                                               # | || [O.4] TABLE     ||
 registered_modules = 103                                                                                              # | || [O.4] MODS=103  ||
 staged_pass2_stubs = 0                                                                                                # | || [O.4] STUBS=0   ||
@@ -117,11 +156,15 @@ derivation = "c_branch_exact"                                                   
 weights_active = [-2, -1, 0]                                                                                          # | || [O.4] WGTS      ||
 proceed_error_codes = 0                                                                                               # | || [O.4] PRD=0     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: DUAL MODEL & O.6: INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [O.5/O.6] Z=-1  ||
+# ||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [STD] O.5 MODEL ||
 # ||   : For Everyday Builders: Clean directory linking 13 root tones to 19 floor charts & 103 header bindings.         : || [O.5] HUMAN     ||
-# ||   : For Systems Architects: Pure Rank-1 register delegating 599 atomic codes to Rank-0 shards; policy in verify/.  : || [O.5] ENGINE    ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : For Intermediate Developers: Delegates 599 atomic codes to Rank-0 shards and Watchman rules to `verify/`.      : || [O.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Pure Rank-1 register (`toml_opening.registry`, zero legacy shims).       : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=toml_opening.registry | wx_safe=true | zero_deps=true | zero_heap=true | python=false    : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ egress=false | legacy_shims=0 | headers=103 | codes=599 | no_leak=true                        : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=4 | groups=5                                : || [O.6] PROMISE++ ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -130,16 +173,19 @@ proceed_error_codes = 0                                                         
 # || Level 2 Rooms: [B.0] Org | [B.1] 13 Trunks (t4_weight) | [B.2] 19 Shards | [B.3] 103 Header Wiring | [B.4]           || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: INTERNAL ORG CHART (13 TRUNKS -> 19 SHARDS -> 103 HEADERS) | Z=0 NAVIGATION ]---------------------------+ || [B.0] VISUAL    ||
+# || | - [class]  toml_body.registry : 13 Tryte5 trunks, 19 Rank-0 error shards & 103 active header wiring bindings.    | || [B.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (B.x) -> Subsection (B.x.y) -> Group (- - [ Group B.x.y.a ]).        | || [B.0] HIERARCHY ||
 # || | - [B.1] [Square]   Thirteen Tryte5 Sentinel Trunks (0xF3..0xFF) with explicit t4_weight.                         | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> Nineteen Per-Floor Rank-0 Error Shard Pointers (599 file-derived codes).                      | || [B.0] COG_2     ||
 # || | - [B.3] [Square]   103 Active Header Wiring Bindings (O.x, B.x, Rust target, pinpoints & caps).                  | || [B.0] COG_3     ||
-# || | - [B.4] {Circle}   Dual-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                | || [B.0] COG_4     ||
+# || | - [B.4] {Circle}   Tri-Audience WHY & @body_contract Sanctuary (BODY --> AUDIT).                                 | || [B.0] COG_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Thirteen Tryte5 Sentinel Trunks With Explicit T4 Weights (0xF3..0xFF) | Z=0 CHAMBER ]----------+ || [B.1] TRUNKS    ||
 # || | DOC: WHAT - Anchors all 13 Tryte5 sentinels (0xF3..0xFF), their T4 weights & recoverability.                     | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Every shard error code inherits its exact T4 weight from these 13 root trunks.                       | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Mirrors data/abi/sentinels/sentinels.toml 1:1; 0xF6 (+1) carries 0 error codes.                      | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Thirteen Tryte5 Sentinel Trunks (0xF3..0xFF) ]------------------------------------------------------ | || [B.1.1] TRUNKS  ||
+# || | - - [ Group B.1.1.a: Thirteen Tryte5 Sentinel Trunks (0xF3..0xFF) ] - - - - - - - - - - - - - - - - - - - - - -  | || [B.1.1.a] GRP   ||
 [[macro_trunks]]                                                                                                      # | || [B.1] T_F3      ||
 byte_hex = "0xF3"                                                                                                     # | || [B.1] F3_HEX    ||
 symbol = "HALT"                                                                                                       # | || [B.1] F3_SYM    ||
@@ -249,7 +295,8 @@ csr_slot = "@0 none (sink)"                                                     
 # || | DOC: WHAT - Points cleanly to all 19 Rank-0 per-floor .toml/.tablet error shard pairs.                           | || [B.2] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps atomic error payloads modular without duplicating 599 cards into Rank 1.                       | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Verified 1:1 against shard module counts, code totals & disjoint hex bands.                          | || [B.2] DOC_HOW   ||
-# || | ---[ B.2.1: Nineteen Rank-0 Error Shard Pointers ]-------------------------------------------------------------- | || [B.2.1] SHARDS  ||
+# || | ---[ B.2.1: Stratum 0..1 Shards -- Floor 0 Prelude & Floor 1 Chassis (2 Shards | 14 Modules | 86 Codes) ]------- | || [B.2.1] STR_01  ||
+# || | - - [ Group B.2.1.a: Floor 0 Prelude & Floor 1 Chassis Shards (86 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.2.1.a] GRP   ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S1     ||
 floor = "Floor 0 Prelude"                                                                                             # | || [B.2] S1_FLR    ||
 data_toml = "data/abi/error_codes/prelude.toml"                                                                       # | || [B.2] S1_TML    ||
@@ -266,6 +313,8 @@ subcode_band = "0x0101..0x011E"                                                 
 module_count = 5                                                                                                      # | || [B.2] S2_MOD    ||
 code_count = 30                                                                                                       # | || [B.2] S2_COD    ||
 status = "active_standard"                                                                                            # | || [B.2] S2_ST     ||
+# || | ---[ B.2.2: Stratum 2 Shards -- Floor 2A..2G Primitives (7 Shards | 34 Modules | 207 Codes) ]------------------- | || [B.2.2] STR_2   ||
+# || | - - [ Group B.2.2.a: Floor 2A..2G Primitive Shards (7 Shards, 207 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.2.2.a] GRP   ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S3     ||
 floor = "Floor 2A Sentinels"                                                                                          # | || [B.2] S3_FLR    ||
 data_toml = "data/abi/error_codes/sentinels.toml"                                                                     # | || [B.2] S3_TML    ||
@@ -322,6 +371,8 @@ subcode_band = "0x0641..0x066A"                                                 
 module_count = 7                                                                                                      # | || [B.2] S5E_MOD   ||
 code_count = 42                                                                                                       # | || [B.2] S5E_COD   ||
 status = "active_standard"                                                                                            # | || [B.2] S5E_ST    ||
+# || | ---[ B.2.3: Stratum 3 Shards -- Floor 3A Registers & Floor 3B ISA (2 Shards | 9 Modules | 57 Codes) ]----------- | || [B.2.3] STR_3   ||
+# || | - - [ Group B.2.3.a: Floor 3A Registers & Floor 3B ISA Shards (57 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.2.3.a] GRP   ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S6     ||
 floor = "Floor 3 Registers"                                                                                           # | || [B.2] S6_FLR    ||
 data_toml = "data/abi/error_codes/registers.toml"                                                                     # | || [B.2] S6_TML    ||
@@ -338,6 +389,8 @@ subcode_band = "0x0341..0x035E"                                                 
 module_count = 5                                                                                                      # | || [B.2] S6B_MOD   ||
 code_count = 30                                                                                                       # | || [B.2] S6B_COD   ||
 status = "active_standard"                                                                                            # | || [B.2] S6B_ST    ||
+# || | ---[ B.2.4: Stratum 4 Shards -- Floor 4A..4F System & Covenant Surfaces (6 Shards | 27 Modules | 168 Codes) ]--- | || [B.2.4] STR_4   ||
+# || | - - [ Group B.2.4.a: Floor 4A..4F System & Covenant Shards (168 Codes) ] - - - - - - - - - - - - - - - - - - -   | || [B.2.4.a] GRP   ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S7     ||
 floor = "Floor 4A Capabilities"                                                                                       # | || [B.2] S7_FLR    ||
 data_toml = "data/abi/error_codes/capabilities.toml"                                                                  # | || [B.2] S7_TML    ||
@@ -386,6 +439,8 @@ subcode_band = "0x04D1..0x04E2"                                                 
 module_count = 3                                                                                                      # | || [B.2] S7F_MOD   ||
 code_count = 18                                                                                                       # | || [B.2] S7F_COD   ||
 status = "active_standard"                                                                                            # | || [B.2] S7F_ST    ||
+# || | ---[ B.2.5: Stratum 5..6 Shards -- Floor 5 Readers & Floor 6 Bedrock (2 Shards | 19 Modules | 80 Codes) ]------- | || [B.2.5] STR_56  ||
+# || | - - [ Group B.2.5.a: Floor 5 Readers & Floor 6 Bedrock Shards (80 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.2.5.a] GRP   ||
 [[error_shards]]                                                                                                      # | || [B.2] SH_S8     ||
 floor = "Floor 5 Readers"                                                                                             # | || [B.2] S8_FLR    ||
 data_toml = "data/abi/error_codes/readers.toml"                                                                       # | || [B.2] S8_TML    ||
@@ -406,8 +461,9 @@ status = "active_standard"                                                      
 # || +---[ B.3: [Square] 103 Active Header Wiring Bindings ([[header_wiring]]) | Z=0 WIRING REGISTER ]------------------+ || [B.3] WIRING    ||
 # || | DOC: WHAT - Maps all 103 active Track 0 headers to shards, O.x/B.x coords, tests & skip caps.                    | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Enables deterministic DAR fault tracing, TIA pinpointing & Stage 3 Rust parity.                      | || [B.3] DOC_WHY   ||
-# || | DOC: HOW  - Grouped by floor (B.3.1..B.3.8); every band, count & trunk list matches shard 1:1.                   | || [B.3] DOC_HOW   ||
+# || | DOC: HOW  - Grouped by floor (B.3.1..B.3.9); every band, count & trunk list matches shard 1:1.                   | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Floor 0 Prelude Header Wiring (9 Modules -> 56 Codes in prelude.toml) ]----------------------------- | || [B.3.1] FLOOR   ||
+# || | - - [ Group B.3.1.a: Floor 0 Prelude Header Wiring (9 Modules, 56 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.3.1.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.1] M01     ||
 module_prefix = "T0.F0.DIALECT"                                                                                       # | || [B.3.1] M01_PX  ||
 c_header = "bedrock/prelude/dialect.h"                                                                                # | || [B.3.1] M01_HD  ||
@@ -544,6 +600,7 @@ ring = "minor"                                                                  
 stale_max_skips = 5                                                                                                   # | || [B.3.1] M09_SK  ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.1] M09_ST  ||
 # || | ---[ B.3.2: Floor 1 Chassis Header Wiring (5 Modules -> 30 Codes in chassis.toml) ]----------------------------- | || [B.3.2] FLOOR   ||
+# || | - - [ Group B.3.2.a: Floor 1 Chassis Header Wiring (5 Modules, 30 Codes) ] - - - - - - - - - - - - - - - - - - - | || [B.3.2.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.2] M10     ||
 module_prefix = "T0.F1.TARGET"                                                                                        # | || [B.3.2] M10_PX  ||
 c_header = "bedrock/chassis/target.h"                                                                                 # | || [B.3.2] M10_HD  ||
@@ -620,6 +677,7 @@ ring = "minor"                                                                  
 stale_max_skips = 5                                                                                                   # | || [B.3.2] M14_SK  ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.2] M14_ST  ||
 # || | ---[ B.3.3: Floor 2A Sentinels Header Wiring (4 Modules -> 24 Codes in sentinels.toml) ]------------------------ | || [B.3.3] FLOOR   ||
+# || | - - [ Group B.3.3.a: Floor 2A Sentinels Header Wiring (4 Modules, 24 Codes) ] - - - - - - - - - - - - - - - - -  | || [B.3.3.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.3] M15     ||
 module_prefix = "T0.F2A.CODES"                                                                                        # | || [B.3.3] M15_PX  ||
 c_header = "bedrock/sentinels/codes.h"                                                                                # | || [B.3.3] M15_HD  ||
@@ -681,6 +739,7 @@ ring = "minor"                                                                  
 stale_max_skips = 5                                                                                                   # | || [B.3.3] M18_SK  ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.3] M18_ST  ||
 # || | ---[ B.3.4: Floor 2B Scan Header Wiring (6 Modules -> 36 Codes in scan.toml) ]---------------------------------- | || [B.3.4] FLOOR   ||
+# || | - - [ Group B.3.4.a: Floor 2B Scan Header Wiring (6 Modules, 36 Codes) ] - - - - - - - - - - - - - - - - - - -   | || [B.3.4.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.4] M19     ||
 module_prefix = "T0.F2B.TYPES"                                                                                        # | || [B.3.4] M19_PX  ||
 c_header = "bedrock/scan/types.h"                                                                                     # | || [B.3.4] M19_HD  ||
@@ -778,6 +837,7 @@ ring = "micro"                                                                  
 stale_max_skips = 12                                                                                                  # | || [B.3.4] M23B_SK ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.4] M23B_ST ||
 # || | ---[ B.3.5: Floor 2C Trit Header Wiring (5 Modules -> 31 Codes in trit.toml) ]---------------------------------- | || [B.3.5] FLOOR   ||
+# || | - - [ Group B.3.5.a: Floor 2C Trit Header Wiring (5 Modules, 31 Codes) ] - - - - - - - - - - - - - - - - - - -   | || [B.3.5.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.5] M24     ||
 module_prefix = "T0.F2C.TYPES"                                                                                        # | || [B.3.5] M24_PX  ||
 c_header = "bedrock/trit/types.h"                                                                                     # | || [B.3.5] M24_HD  ||
@@ -853,7 +913,8 @@ cargo_pinpoint = "cargo test --test unit_tests bedrock::trit_unit"              
 ring = "micro"                                                                                                        # | || [B.3.5] M27B_RG ||
 stale_max_skips = 12                                                                                                  # | || [B.3.5] M27B_SK ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.5] M27B_ST ||
-# || | ---[ B.3.5B: Floor 2D Integrity Header Wiring (4 Modules -> 25 Codes in integrity.toml) ]----------------------- | || [B.3.5B] FLOOR  ||
+# || | ---[ B.3.6: Floor 2D Integrity Header Wiring (4 Modules -> 25 Codes in integrity.toml) ]------------------------ | || [B.3.6] FLOOR   ||
+# || | - - [ Group B.3.6.a: Floor 2D Integrity Header Wiring (4 Modules, 25 Codes) ] - - - - - - - - - - - - - - - - -  | || [B.3.6.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.5B] M27C   ||
 module_prefix = "T0.F2D.FNV"                                                                                          # | || [B.3.5B] M27C_PX||
 c_header = "bedrock/integrity/fnv.h"                                                                                  # | || [B.3.5B] M27C_HD||
@@ -914,7 +975,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock"                       
 ring = "minor"                                                                                                        # | || [B.3.5B] M27F_RG||
 stale_max_skips = 5                                                                                                   # | || [B.3.5B] M27F_SK||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.5B] M27F_ST||
-# || | ---[ B.3.5C: Floor 2E Time Header Wiring (4 Modules -> 25 Codes in time.toml) ]--------------------------------- | || [B.3.5C] FLOOR  ||
+# || | ---[ B.3.7: Floor 2E Time Header Wiring (4 Modules -> 25 Codes in time.toml) ]---------------------------------- | || [B.3.7] FLOOR   ||
+# || | - - [ Group B.3.7.a: Floor 2E Time Header Wiring (4 Modules, 25 Codes) ] - - - - - - - - - - - - - - - - - - - - | || [B.3.7.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.5C] M27G   ||
 module_prefix = "T0.F2E.TICKS"                                                                                        # | || [B.3.5C] M27G_PX||
 c_header = "bedrock/time/ticks.h"                                                                                     # | || [B.3.5C] M27G_HD||
@@ -975,7 +1037,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock"                       
 ring = "minor"                                                                                                        # | || [B.3.5C] M27J_RG||
 stale_max_skips = 5                                                                                                   # | || [B.3.5C] M27J_SK||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.5C] M27J_ST||
-# || | ---[ B.3.5D: Floor 2F Std Header Wiring (4 Modules -> 25 Codes in std.toml) ]----------------------------------- | || [B.3.5D] FLOOR  ||
+# || | ---[ B.3.8: Floor 2F Std Header Wiring (4 Modules -> 25 Codes in std.toml) ]------------------------------------ | || [B.3.8] FLOOR   ||
+# || | - - [ Group B.3.8.a: Floor 2F Std Header Wiring (4 Modules, 25 Codes) ] - - - - - - - - - - - - - - - - - - - -  | || [B.3.8.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.5D] M27K   ||
 module_prefix = "T0.F2F.ARENA"                                                                                        # | || [B.3.5D] M27K_PX||
 c_header = "bedrock/std/arena.h"                                                                                      # | || [B.3.5D] M27K_HD||
@@ -1036,7 +1099,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock"                       
 ring = "minor"                                                                                                        # | || [B.3.5D] M27N_RG||
 stale_max_skips = 5                                                                                                   # | || [B.3.5D] M27N_SK||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.5D] M27N_ST||
-# || | ---[ B.3.5E: Floor 2G Vault Header Wiring (7 Modules -> 42 Codes in vault.toml) ]------------------------------- | || [B.3.5E] FLOOR  ||
+# || | ---[ B.3.9: Floor 2G Vault Header Wiring (7 Modules -> 42 Codes in vault.toml) ]-------------------------------- | || [B.3.9] FLOOR   ||
+# || | - - [ Group B.3.9.a: Floor 2G Vault Header Wiring (7 Modules, 42 Codes) ] - - - - - - - - - - - - - - - - - - -  | || [B.3.9.a] GRP   ||
 [[header_wiring]]                                                                                                     # | || [B.3.5E] M27O   ||
 module_prefix = "T0.F2G.TYP"                                                                                          # | || [B.3.5E] M27O_PX||
 c_header = "bedrock/vault/types.h"                                                                                    # | || [B.3.5E] M27O_HD||
@@ -1142,7 +1206,8 @@ cargo_pinpoint = "cargo test --test system_tests vault"                         
 ring = "minor"                                                                                                        # | || [B.3.5E] M27U_RG||
 stale_max_skips = 5                                                                                                   # | || [B.3.5E] M27U_SK||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.5E] M27U_ST||
-# || | ---[ B.3.6: Floor 3 Registers Header Wiring (4 Modules -> 27 Codes in registers.toml) ]------------------------- | || [B.3.6] FLOOR   ||
+# || | ---[ B.3.10: Floor 3A Registers Header Wiring (4 Modules -> 27 Codes in registers.toml) ]----------------------- | || [B.3.10] FLOOR  ||
+# || | - - [ Group B.3.10.a: Floor 3A Registers Header Wiring (4 Modules, 27 Codes) ] - - - - - - - - - - - - - - - -   | || [B.3.10.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.6] M28     ||
 module_prefix = "T0.F3.TYPES"                                                                                         # | || [B.3.6] M28_PX  ||
 c_header = "bedrock/registers/types.h"                                                                                # | || [B.3.6] M28_HD  ||
@@ -1203,7 +1268,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::registers"            
 ring = "minor"                                                                                                        # | || [B.3.6] M31_RG  ||
 stale_max_skips = 5                                                                                                   # | || [B.3.6] M31_SK  ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.6] M31_ST  ||
-# || | ---[ B.3.6B: Floor 3B ISA Header Wiring (5 Modules -> 30 Codes in isa.toml) ]----------------------------------- | || [B.3.6B] FLOOR  ||
+# || | ---[ B.3.11: Floor 3B ISA Header Wiring (5 Modules -> 30 Codes in isa.toml) ]----------------------------------- | || [B.3.11] FLOOR  ||
+# || | - - [ Group B.3.11.a: Floor 3B ISA Header Wiring (5 Modules, 30 Codes) ] - - - - - - - - - - - - - - - - - - -   | || [B.3.11.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.6B] M31A   ||
 module_prefix = "T0.F3B.OPC"                                                                                          # | || [B.3.6B] M31A_PX||
 c_header = "bedrock/isa/opcodes.h"                                                                                    # | || [B.3.6B] M31A_HD||
@@ -1279,7 +1345,8 @@ cargo_pinpoint = "cargo test --test system_tests isa"                           
 ring = "minor"                                                                                                        # | || [B.3.6B] M31E_RG||
 stale_max_skips = 5                                                                                                   # | || [B.3.6B] M31E_SK||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.6B] M31E_ST||
-# || | ---[ B.3.7: Floor 4A Capabilities Header Wiring (5 Modules -> 36 Codes in capabilities.toml) ]------------------ | || [B.3.7] FLOOR   ||
+# || | ---[ B.3.12: Floor 4A Capabilities Header Wiring (5 Modules -> 36 Codes in capabilities.toml) ]----------------- | || [B.3.12] FLOOR  ||
+# || | - - [ Group B.3.12.a: Floor 4A Capabilities Header Wiring (5 Modules, 36 Codes) ] - - - - - - - - - - - - - - -  | || [B.3.12.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7] M32     ||
 module_prefix = "T0.F4A.TYPES"                                                                                        # | || [B.3.7] M32_PX  ||
 c_header = "bedrock/capabilities/types.h"                                                                             # | || [B.3.7] M32_HD  ||
@@ -1380,7 +1447,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock"                       
 ring = "minor"                                                                                                        # | || [B.3.7] M33D_RG ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7] M33D_SK ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7] M33D_ST ||
-# || | ---[ B.3.7B: Floor 4B VaultFS Header Wiring (5 Modules -> 30 Codes in fs.toml) ]-------------------------------- | || [B.3.7B] FLOOR  ||
+# || | ---[ B.3.13: Floor 4B VaultFS Header Wiring (5 Modules -> 30 Codes in fs.toml) ]-------------------------------- | || [B.3.13] FLOOR  ||
+# || | - - [ Group B.3.13.a: Floor 4B VaultFS Header Wiring (5 Modules, 30 Codes) ] - - - - - - - - - - - - - - - - -   | || [B.3.13.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7B] M33E   ||
 module_prefix = "T0.F4B.TYPES"                                                                                        # | || [B.3.7B] M33E_P ||
 c_header = "bedrock/fs/types.h"                                                                                       # | || [B.3.7B] M33E_H ||
@@ -1456,7 +1524,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::fs"                   
 ring = "minor"                                                                                                        # | || [B.3.7B] M33I_I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7B] M33I_K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7B] M33I_W ||
-# || | ---[ B.3.7C: Floor 4C Landmarks Header Wiring (8 Modules -> 48 Codes in landmarks.toml) ]------------------------| || [B.3.7C] FLOOR  ||
+# || | ---[ B.3.14: Floor 4C Landmarks Header Wiring (8 Modules -> 48 Codes in landmarks.toml) ]----------------------- | || [B.3.14] FLOOR  ||
+# || | - - [ Group B.3.14.a: Floor 4C Landmarks Header Wiring (8 Modules, 48 Codes) ] - - - - - - - - - - - - - - - -   | || [B.3.14.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7C] M33C1  ||
 module_prefix = "T0.F4C.TYPES"                                                                                        # | || [B.3.7C] M33C1P ||
 c_header = "bedrock/landmarks/types.h"                                                                                # | || [B.3.7C] M33C1H ||
@@ -1577,7 +1646,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::landmarks"            
 ring = "minor"                                                                                                        # | || [B.3.7C] M33C8I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7C] M33C8K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7C] M33C8W ||
-# || | ---[ B.3.7D: Floor 4D Embodiment Header Wiring (3 Modules -> 18 Codes in embodiment.toml) ]--------------------- | || [B.3.7D] FLOOR  ||
+# || | ---[ B.3.15: Floor 4D Embodiment Header Wiring (3 Modules -> 18 Codes in embodiment.toml) ]--------------------- | || [B.3.15] FLOOR  ||
+# || | - - [ Group B.3.15.a: Floor 4D Embodiment Header Wiring (3 Modules, 18 Codes) ] - - - - - - - - - - - - - - - -  | || [B.3.15.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7D] M33J   ||
 module_prefix = "T0.F4D.SENSE_BRIDGE"                                                                                 # | || [B.3.7D] M33J_P ||
 c_header = "bedrock/embodiment/sense_bridge.h"                                                                        # | || [B.3.7D] M33J_H ||
@@ -1623,7 +1693,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::embodiment"           
 ring = "minor"                                                                                                        # | || [B.3.7D] M33L_I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7D] M33L_K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7D] M33L_W ||
-# || | ---[ B.3.7E: Floor 4E Sabbath Header Wiring (3 Modules -> 18 Codes in sabbath.toml) ]--------------------------- | || [B.3.7E] FLOOR  ||
+# || | ---[ B.3.16: Floor 4E Sabbath Header Wiring (3 Modules -> 18 Codes in sabbath.toml) ]--------------------------- | || [B.3.16] FLOOR  ||
+# || | - - [ Group B.3.16.a: Floor 4E Sabbath Header Wiring (3 Modules, 18 Codes) ] - - - - - - - - - - - - - - - - -   | || [B.3.16.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7E] M33M   ||
 module_prefix = "T0.F4E.LIFECYCLE"                                                                                    # | || [B.3.7E] M33M_P ||
 c_header = "bedrock/sabbath/lifecycle.h"                                                                              # | || [B.3.7E] M33M_H ||
@@ -1673,7 +1744,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::sabbath"              
 ring = "minor"                                                                                                        # | || [B.3.7E] M33O_I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7E] M33O_K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7E] M33O_W ||
-# || | ---[ B.3.7F: Floor 4F Quarantine Header Wiring (3 Modules -> 18 Codes in quarantine.toml) ]--------------------- | || [B.3.7F] FLOOR  ||
+# || | ---[ B.3.17: Floor 4F Quarantine Header Wiring (3 Modules -> 18 Codes in quarantine.toml) ]--------------------- | || [B.3.17] FLOOR  ||
+# || | - - [ Group B.3.17.a: Floor 4F Quarantine Header Wiring (3 Modules, 18 Codes) ] - - - - - - - - - - - - - - - -  | || [B.3.17.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.7F] M33P   ||
 module_prefix = "T0.F4F.CATCH_ALL"                                                                                    # | || [B.3.7F] M33P_P ||
 c_header = "bedrock/quarantine/catch_all.h"                                                                           # | || [B.3.7F] M33P_H ||
@@ -1719,7 +1791,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock::quarantine"           
 ring = "minor"                                                                                                        # | || [B.3.7F] M33R_I ||
 stale_max_skips = 5                                                                                                   # | || [B.3.7F] M33R_K ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.7F] M33R_W ||
-# || | ---[ B.3.8: Floor 5 Readers Header Wiring (18 Modules -> 74 Codes in readers.toml) ]---------------------------- | || [B.3.8] FLOOR   ||
+# || | ---[ B.3.18: Floor 5 Readers Header Wiring (18 Modules -> 74 Codes in readers.toml) ]--------------------------- | || [B.3.18] FLOOR  ||
+# || | - - [ Group B.3.18.a: Floor 5 Readers Header Wiring (18 Modules, 74 Codes) ] - - - - - - - - - - - - - - - - -   | || [B.3.18.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.8] M34     ||
 module_prefix = "T0.F5.TABLET"                                                                                        # | || [B.3.8] M34_PX  ||
 c_header = "bedrock/readers/tablet.h"                                                                                 # | || [B.3.8] M34_HD  ||
@@ -1999,7 +2072,8 @@ cargo_pinpoint = "cargo test --test system_tests bedrock"                       
 ring = "micro"                                                                                                        # | || [B.3.8] M51_RG  ||
 stale_max_skips = 12                                                                                                  # | || [B.3.8] M51_SK  ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.8] M51_ST  ||
-# || | ---[ B.3.9: Floor 6 Bedrock Orchestrator Header Wiring (1 Module -> 6 Codes in bedrock.toml) ]------------------ | || [B.3.9] FLOOR   ||
+# || | ---[ B.3.19: Floor 6 Bedrock Orchestrator Header Wiring (1 Module -> 6 Codes in bedrock.toml) ]----------------- | || [B.3.19] FLOOR  ||
+# || | - - [ Group B.3.19.a: Floor 6 Bedrock Orchestrator Wiring (1 Module, 6 Codes) ] - - - - - - - - - - - - - - - -  | || [B.3.19.a] GRP  ||
 [[header_wiring]]                                                                                                     # | || [B.3.9] M52     ||
 module_prefix = "T0.F6.BEDROCK"                                                                                       # | || [B.3.9] M52_PX  ||
 c_header = "bedrock/bedrock.h"                                                                                        # | || [B.3.9] M52_HD  ||
@@ -2016,10 +2090,13 @@ ring = "major"                                                                  
 stale_max_skips = 2                                                                                                   # | || [B.3.9] M52_SK  ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.3.9] M52_ST  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Pure directory of 19 per-header floor error charts and 103 active header bindings.      : || [B.4] HUMAN     ||
-# ||   : For Systems Architects: Rank-1 register linking 13 trunks, 19 Rank-0 shards (599 codes) & 103 headers.         : || [B.4] ENGINE    ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | trunks=13 | shards=19 | headers=103 | no_leak=true  : || [B.4] CONTRACT  ||
+# ||   : For Intermediate Developers: Connects 13 Tryte5 trunks, 19 Rank-0 shards & 103 pinpoint test budgets cleanly.  : || [B.4] INTERMED  ||
+# ||   : For Senior Engineers & Systems Architects: Rank-1 `toml_body.registry` (`13` trunks, `19` shards, `103` hdrs). : || [B.4] ENGINE    ||
+# ||   : @body_contract class=toml_body.registry | archetype=data_contract | trunks=13 | shards=19 | headers=103        : || [B.4] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard                                             : || [B.4] CONTRACT+ ||
+# ||   : @body_contract+ subsections=25 | groups=25                                                                     : || [B.C] SUBS_GRP  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -2027,14 +2104,17 @@ wiring_status = "c_aligned_rust_pending"                                        
 # || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Rank-1 Register 4x4 Bench                 || [Z:+1] AUDIT    ||
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | A.6        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ A.0: Rank-1 Error Register 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6) | Z=0 BENCH ]----------------------+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY] | [A.2] [VALIDATE] | [A.3] [ASSERT] | [A.4] [EMERGE] | [A.5] [PROOF] | [A.6] WHY (103 mods).    | || [A.0] MAP       ||
+# || +---[ A.0: Rank-1 Error Register 4x4 Bench (class=toml_audit.registry | A.0 -> A.1..A.6) | Z=0 BENCH ]-------------+ || [MIN/REQ] A.0   ||
+# || | - [class]  toml_audit.registry : Non-destructive 4x4 bench verifying 13 trunks, 19 shards & 103 wiring rows.     | || [A.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (A.x) -> Subsection (A.x.y) -> Group (- - [ Group A.x.y.a ]).        | || [A.0] HIERARCHY ||
+# || | - [A.1..6] [VERIFY] | [VALIDATE] | [ASSERT] | [EMERGE+DAR] | [PROOF] (0:AWAIT) | [WHY] (103 modules).            | || [A.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------------------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Pins 13 trunks, 19 shards, 103 headers, 599 codes & retired [stale_policy] flag.                     | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Stops register count drift or legacy shim re-entry immediately at Ring 0.                            | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Mirrors Block 2 [ledger_bounds] & [error_register_bounds] 1:1.                                       | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Checked Register Bounds ([audit.invariants]) ]---------------------------------------------- | || [A.1.1] INVAR   ||
+# || | - - [ Group A.1.1.a: Machine-Checked Register Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [A.1.1.a] GRP   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
 macro_sentinel_count = 13                                                                                             # | || [A.1.1] TRUNKS  ||
 floor_error_shards = 19                                                                                               # | || [A.1.1] SHARDS  ||
@@ -2053,6 +2133,7 @@ canonical_data_in_shards = true                                                 
 # || | DOC: WHY  - Protects Rank-1/Rank-4 organ separation and exact per-header error tracing.                          | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - Audited live by watchman.rs and playtest_abi.rs on every run.                                        | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Adversarial Fault Matrix ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.2.1.a] GRP   ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
 reject_legacy_stale_policy = "returns -1:ROLLBACK if [stale_policy] reappears in error_codes.toml"                    # | || [A.2.1] NO_SHM  ||
 reject_orphan_shard = "returns -1:ROLLBACK if [[error_shards]] misses a data/abi/error_codes twin"                    # | || [A.2.1] NO_SHD  ||
@@ -2060,10 +2141,11 @@ reject_unlabeled_wiring = "returns -1:ROLLBACK when O.x axioms, B.x fns, or pinp
 reject_weight_inversion = "triggers NULL:HALT if any shard code violates trunk T4 weight bijection"                   # | || [A.2.1] NO_INV  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 # || +---[ A.3: [ASSERT] Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------------------+ || [A.3] ASSERT    ||
-# || | DOC: WHAT - Verifies omnicheck fmt/toml/seal, watchman policy & playtest 13-shard parity.                        | || [A.3] DOC_WHAT  ||
-# || | DOC: WHY  - Ensures Rank-1 directory stays bit-accurate against all 13 Rank-0 shards.                            | || [A.3] DOC_WHY   ||
+# || | DOC: WHAT - Verifies omnicheck fmt/toml/seal, watchman policy & playtest 19-shard parity.                        | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures Rank-1 directory stays bit-accurate against all 19 Rank-0 shards.                            | || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Run non-destructively via omnicheck, watchman & track0_playtest.                                     | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Live Relational Catches ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [A.3.1.a] GRP   ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 omnicheck_fmt = "omnicheck fmt -v --check include/error_codes.toml"                                                   # | || [A.3.1] FMTCHK  ||
 omnicheck_toml = "omnicheck toml include/error_codes.toml -v"                                                         # | || [A.3.1] TOMLCHK ||
@@ -2078,15 +2160,20 @@ below_clear_action = "hold 0:AWAIT (VALID/UNSOUND) until Stage 3 wires bedrock/*
 # || | DOC: WHY  - Honest 0:CATCH tracks Rust mirror wiring cleanly ahead of Stage 3 promotion.                         | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - Binds [audit.emergence], [audit.signals] and [audit.dar] cleanly.                                    | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: One-Layer-Up Composition & Spiral Gate ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.4.1.a] GRP   ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 0 Rank-1 Register -> bedrock/*.rs wiring, watchman.rs & Track 7 TIA"                              # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_rank0_shards_to_rank1_register_to_rust_and_tia"                                         # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if shard sum != 599, weight inverts, or seal breaks"                                    # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Four-Signal Quad Verdicts ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [A.4.2.a] GRP   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> 13 trunks, 19 shards (599 codes), 103 C/Rust targets & Cargo gates"                         # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> 19 Rank-0 shards & 103 C headers aligned while Stage 3 Rust waits"                              # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> missing O.x/B.x coordinate, shard count skew, or trunk drift"                               # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> broken V2 seal, W^X breach, or legacy shim regression"                              # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: DAR Coordinate Recovery Map ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [A.4.3.a] GRP   ||
 [audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
 check_verify = "sec=A.1 | target=[ledger_bounds] | res=R20 | restore=sync 13/19/103/599"                              # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=[[header_wiring]] | res=R10 | restore=sync shard+O.x+B.x"                          # | || [A.4.3] DAR_VAL ||
@@ -2098,6 +2185,7 @@ check_emergence = "sec=A.4 | target=bedrock/*.rs | res=R5 | restore=wire Stage 3
 # || | DOC: WHY  - Holds calm 0:AWAIT while Stage 3 Rust wiring waits cleanly downstream.                               | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Bound directly by Block 5 [closing.seal] proof_sheet_ref.                                            | || [A.5] DOC_HOW   ||
 # || | ---[ A.5.1: Valid vs Sound Summary ([audit.proof_sheet]) ]------------------------------------------------------ | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Valid vs Sound Summary ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [A.5.1.a] GRP   ||
 [audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
 sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
 sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
@@ -2108,11 +2196,14 @@ soundness = "UNSOUND"                                                           
 escalations = "STAGE_3_RUST_WIRING_QUEUED"                                                                            # | || [A.5] ESCAL     ||
 t4_verdict = "0:AWAIT"                                                                                                # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms all 19 per-header shards & 103 modules match cleanly ahead of Stage 3.         : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Holds VALID/UNSOUND (0:AWAIT) cleanly until Stage 3 wires bedrock/*.rs.    : || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true | no_leak=true  : || [A.6] CONTRACT+ ||
+# ||   : For Intermediate Developers: Cross-checks 13 trunks, 599 codes & Watchman policy ownership via `playtest`.     : || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Holds VALID/UNSOUND (`0:AWAIT`) cleanly under `toml_audit.registry`.     : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.registry | archetype=data_contract | verify=true | validate=true              : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | no_leak=true | audience=tri | schema_tier=standard                           : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ subsections=7 | groups=7                                                                      : || [A.6] SUBS_GRP  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -2120,10 +2211,17 @@ t4_verdict = "0:AWAIT"                                                          
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING                           || [Z:+1] CLOSING  ||
 # || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=error_ledger | AUDIT --> CLOSING) | Z=0 T4 PORT ]--------------+ || [C.0] INDEX     ||
-# || | - [C.1..C.5] [PLAY] handoff, [PROJECT] 4 exits/rails, [RECORD] seal, [COMMIT] contract & [WITNESS] 3rd key.      | || [C.0] MAP       ||
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.registry | role=error_ledger | AUDIT --> CLOSING) | Z=0 T4 PORT ]-----+ || [MIN/REQ] C.0   ||
+# || | - [class]  toml_closing.registry : Passive Rank-1 Error Register closing (`PLAY..WITNESS`, `0:AWAIT`).           | || [C.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (C.x) -> Subsection (C.x.y) -> Group (- - [ Group C.x.y.a ]).        | || [C.0] HIERARCHY ||
+# || | - [C.1..5] [PLAY] handoff, [PROJECT] 4 exits/rails, [RECORD] seal, [COMMIT] contract & [WITNESS] 3rd key.        | || [C.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] Error Register Handoff & Stage 2/3 Growth Seam ([closing.handoff]) | Z=0 PLAY ]------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares Rank-1 error-ledger role, sibling registry, shards dir & 4 downstream consumers.            | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Rank-0 data, Rank-1 directory & Rank-4 Watchman policy cleanly decoupled on handoff.           | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers read `[closing.handoff]` and verify Block 4 `A.5` Proof Sheet (`0:AWAIT`) first.           | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Error Register Handoff & Routing ([closing.handoff]) ]---------------------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Rank-1 Role, Shards & Downstream Consumers ] - - - - - - - - - - - - - - - - - - - - - - -  | || [C.1.1.a] GRP   ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "error_ledger"                                                                                                 # | || [C.1.1] ROLE    ||
 lifecycle = "rank1_register_active"                                                                                   # | || [C.1.1] LIFE    ||
@@ -2137,11 +2235,18 @@ downstream_consumers = [                                                        
 ]                                                                                                                     # | || [C.1.1] BAT_E   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 exits and top-down/bottom-up Double-Rail recovery.        | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Safe-stop-first closing preserves honest `0:AWAIT` hold until Stage 3 Rust wiring completes.         | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Reverse walk `Closing <-- Audit` bounds inspection back to Block 2/1 rulers before locking.          | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop Four T4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Four T4 Exit Positions ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [C.2.1.a] GRP   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> 19 shards, 103 C/Rust targets & 4x4 Cargo pinpoints green"                              # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> 13 trunks, 19 shards (599 codes) & 103 C headers aligned ahead of Stage 3"                      # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches shard drift, weight skew, or missing O.x"                   # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Error Register"                         # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Forward, Reverse & HALT Recovery Rails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [C.2.2.a] GRP   ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 Error Register proof bench)"                          # | || [C.2.2] R_FWD   ||
@@ -2150,23 +2255,30 @@ single_halt_recovery = "Single HALT isolates register/shard count drift; steps t
 double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Error Register for Operator"                              # | || [C.2.2] R_2HALT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # || +---[ C.3: [RECORD] Proof Card & Authoritative Register Seal ([closing.seal]) | Z=0 RECORD ]-----------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Formalizes Block 3 wiring + Block 4 `A.5` (`VALID+UNSOUND`) into `[closing.seal]` (`0:AWAIT`).       | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single authoritative `t4_state` prevents premature `+1:PROCEED` before Stage 3 Rust wiring lands.    | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Authoritative Register Seal Record ([closing.seal]) ]----------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Closing Proof Card & State Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [C.3.1.a] GRP   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+UNSOUND)"                                                   # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.3 (13 trunks | 19 Rank-0 shards | 103 headers | 599 codes)"                                # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "0:AWAIT"                                                                                                  # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK0_ERROR_REGISTER_RANK1_ACTIVE"                                                                         # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=error_ledger | baton_consumers=4 : || [C.4] CONTRACT  ||
-# ||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | double_rail=true | proof_bound=true                     : || [C.4] CONTRACT+ ||
+# ||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to B1 ruler.          : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing.registry | archetype=data_contract_closing | role=error_ledger            : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=0:AWAIT | t4_positions=4 | double_rail=true | proof_bound=true : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ lifecycle=rank1_register_active | commit_mode=rest | witness_states=4 | third_key=true      : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4               : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - --+ || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Pure Rank-1 register pointing cleanly at all 19 floor charts & 103 header bindings.     : || [C.5] HUMAN     ||
-# ||   : For Systems Consumers: Holds 0:AWAIT across 4 consumers, 13 trunks, 19 shards (599 codes) & 103 headers.       : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Links `A.5` (`VALID/UNSOUND` `0:AWAIT`) cleanly to 4 downstream consumers.        : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & Systems Consumers: Holds `0:AWAIT` across 13 trunks, 19 shards (599) & 103 headers.     : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : All 19 shards, 103 C/Rust modules & 4x4 Cargo gates green.                  : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : 13 trunks, 19 shards (599 codes) & 103 C headers aligned cleanly.           : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags shard drift, weight skew, or missing O.x/B.x.            : || [C.5] WIT_N1    ||

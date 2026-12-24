@@ -1,37 +1,55 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Floor 2F CS Stdlib & Lock-Free Sync [Option A]            || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
-|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 2F stone drawer.        | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 2F twin of `std.toml` (arena/slab, ring/bitset, algo/fmt).   | || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/std/std.tablet                              | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 2F Monolith Ontology ]------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.std.tablet                                                                | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric CS Stdlib, Arena & Lock-Free Sync ABI Vault (Truth Source)   | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Limb 0x0020 (0x00..0x07)        | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | Limb 0x0020 (0x00..0x07)    | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-18                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-18                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: STD ABI ROLE, CHASSIS, SEAMS & INVARIANTS                                                                | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Floor 2F CS Stdlib Substrate (Arena/Slab, SPSC/SeqLatch/Bitset, Algo/Fmt)         | || [M.4] SYSTEM    ||
 || | @role           Stone Reference Table for Zero-Heap Bump/Slab, SPSC Ring, SeqLatch, Bitset, Sort, PRNG & Fmt       | || [M.4] ROLE      ||
-|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Wave B.3 Twin)                             | || [M.4] MATURITY  ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of std.toml)                             | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 2F Stdlib Scale ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_float | zero_exec | 143+1 LF = 144 B Sovereign Stone          | || [M.5] CHASSIS   ||
 || | @scale          3 leaves + hub (0x07), Limb 0x0020, 16B mark/ring, 8B seqlatch/doorbell/prng, 128B spec table      | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | Limb 0x0020 | 3 Leaves (0x07) | STD5 128B | 0 Heap/Float/Libc | 16 Vectors             | || [OPT/EXT] ENV   ||
+|| | @tags           domain:std tablet:abi floor:2f limb:0x0020 wx_safe:true                                            | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
 || | @seams          pairs: ./std.toml | out: std/, vault/, fs/, sabbath/, cornerstone, faithnet & track_7              | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Zero-heap bump/slab, acq/rel SPSC/SeqLatch, O(1) iterative heapsort, SplitMix64 & atomic fmt.   | || [M.6] INVAR 2   ||
@@ -42,39 +60,62 @@
 ||   : @scripture_web Proverbs 16:11                                                                                    : || [Z:-1] WEB (+1) ||
 ||   :   "Honest balances and scales are Yahweh's; all the weights in the bag are his work."                            : || [Z:-1] LIGHT    ||
 ||   : @principle     Honest weights, bounded scratch chambers, and ordered rings engraved on stone anchor Floor 2F std : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:7bf19a9b4435e99324e286b3:9a9625169d16d608fd45e890a09ed93f48864542221a2fc4         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:c301bb2fd6bc46fb7dafb832:c1db4b431b4fe847c346d8032121c0bffc336b8aba1be455         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> blueprint showing zero-heap memory, lock-free queues, sort & safe fmt. : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `std.toml`.                 : || [Z:-1] ENGINE   ||
+||   :   For Intermediate Developers: Maps bump/slab, SPSC/SeqLatch/bitset, O(1) heapsort, SplitMix64 & `STD5` 128B.    : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin for Floor 2F Limb `0x0020`. : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, Floor 2F zero-heap stdlib PODs, STD5 128B & V2 witness locked; yielding Static Hemisphere X to Blk 2.  : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Floor 2F Std Ladder  | [Z:+1] OPN   || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Std Bounds | O.4 DAG Ladder | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & FLOOR 2F STD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------------------+ || [O.0] INDEX     ||
+|| +---[ O.0: OPENING INDEX & FLOOR 2F STD MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
 || | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `std.toml`.                | || [O.0] ITEM_1    ||
 || | - [O.3..O.4] ROOM 2.2..2.3 Floor 2F POD geometry (`8/8/8/8/20/16/16/8/8/8/128 B`) & 3-leaf DAG (`0x00..0x07`).     | || [O.0] ITEM_2    ||
-|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tables.                | || [O.0] ITEM_3    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) gate before Block 3 tables.      | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 2F stdlib schema identity, Rev 5 coordinate & passive W^X firewall paired 1:1 w/ std.toml. | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-heap/float/libc stops before tables load.     | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/std.h` & Track 7 `auditors/tablet.rs`.                 | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.std | name : floor2f_std_arena_ring_bitset_algo_fmt_abi | toml_pair : std.toml       | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_b3        | || [O.1] MODE      ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_b3        | || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Zero-Heap/Float/Libc Guardrails ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
 || | python_allowed : false | allow_global_egress : false | zero_heap : true | zero_float : true | zero_libc : true     | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: FLOOR 2F STD BOUNDS & POD GEOMETRY | Z=0 RULER ]----------------------------------------------------------+ || [O.3] BOUNDS    ||
+|| +---[ O.3: <CLAMP> FLOOR 2F STD BOUNDS & POD GEOMETRY | Z=0 RULER ]--------------------------------------------------+ || [O.3] BOUNDS    ||
 || | ROOM 2.2: FLOOR 2F STD POD GEOMETRY, STD5 MAGIC & SUB-HUB CORRIDOR                                                 | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Limb `0x0020`, `STD5` 128B spec magic, arena/ring/bitset/algo corridors & fixed POD widths.       | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Zero magic struct sizes leak past Block 2 across C headers, Floor 5 readers & Rust parity witnesses.   | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits Limb/hub base pins (`O.3.1.a`) from arena, ring/bitset, algo/fmt & 128B POD sizes (`O.3.1.b`).  | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Limb 0x0020 Corridor, STD5 Magic & Fixed-Width Std PODs (ROOM 2.2) ]---------------------------------- | || [O.3.1] BOUNDS  ||
+|| | - - [ Group O.3.1.a: Limb 0x0020 Hub Masks & Coherent DAG Ceiling ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 || | rev : 5 | limb_bit : 0x0020 | req_limb : 0x0001 | leaves : 3 | hdrs : 4 | mask : 0x07/8 | coherent_dag : 4         | || [O.3] BASE      ||
+|| | - - [ Group O.3.1.b: Arena, Ring/Bitset, Algo/Fmt & 128B STD5 Hub POD Corridors ] - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
 || | arena : cfg=8 B | mark=16 B | bytes=[64..1073741824] def=64M | align=[1..4096] def=8 | slots=[1..65534] def=8192   | || [O.3] ARENA     ||
 || | ring_bitset : cfg=8 B | ring=16 B (pow2 [2..32768]) | seqlatch=8 B ([1..4096]) | doorbell=8 B | bitset=[1..128]x64b| || [O.3] RING_BS   ||
 || | algo_fmt : cfg=8 B | splitmix64=8 B | sort=[1..65535] def=32768 | fmt=[16..65535] def=16384 | atomic rollback      | || [O.3] ALGO_FMT  ||
 || | hub : cfg=8 B | fc=20 B | spec_tbl=128 B (STD5=0x53544435) | heap : 0 | float : 0 | libc_stdlib : 0                | || [O.3] HUB_POD   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.4: THREE-LEAF FLOOR 2F STD DAG LADDER (0x00 -> 0x07) | Z=0 PARTITION ]---------------------------------------+ || [O.4] LADDER    ||
+|| +---[ O.4: <STELE> THREE-LEAF FLOOR 2F STD DAG LADDER (0x00 -> 0x07) | Z=0 PARTITION ]-------------------------------+ || [O.4] LADDER    ||
 || | ROOM 2.3: FLOOR 2F STD LINEAR LEAF PROGRESSION                                                                     | || [O.4] HEADER    ||
+|| | DOC: WHAT - Orders Floor 2F headers linearly (`arena.h -> ring_bitset.h -> algo_fmt.h -> std.h`, `0x01..0x07`).    | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps sync queues & algorithms cleanly layered above bump/slab arenas with zero circularity.           | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `std.toml` `[std_ladder]` leaf bits, cumulative masks & realm roles 1:1.                       | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Linear Three-Leaf Floor 2F Std DAG Stele (ROOM 2.3) ]------------------------------------------------- | || [O.4.1] LADDER  ||
+|| | - - [ Group O.4.1.a: Arena/Slab, Ring/Bitset, Algo/Fmt & Sub-Hub Progression ] - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 || | LEAF | BIT  | CUMUL | HEADER                          | REALM & PRIMARY ROLE                                       | || [HDR] LADDER    ||
 || +------+------+-------+---------------------------------+------------------------------------------------------------+ || [DIV] LADDER    ||
 || |   L0 | 0x01 |  0x01 | bedrock/std/arena.h             | Zero-heap bump arena, gen checkpoints & u16 slab pool      | || [LEAF 0] ARENA  ||
@@ -82,42 +123,73 @@
 || |   L2 | 0x04 |  0x07 | bedrock/std/algo_fmt.h          | bsearch, insertion/O(1) heapsort, SplitMix64 & fmt_buf     | || [LEAF 2] ALGO   ||
 || |  HUB | 0x07 |  0x07 | bedrock/std/std.h               | Re-entrant Split-Guard Floor 2F Sub-Hub (Limb 0x0020)      | || [HUB] STD       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: Everyday: Zero-heap arenas, queues, bitsets, sort, RNG & text; Systems: 100% freestanding portable C/C++.   : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Zero-heap toolkit for scratch memory, queues, flags, sorting, RNG & safe text.            : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Pins bump/slab, SPSC/SeqLatch/bitset, O(1) heapsort, SplitMix64 & `STD5` 128B.      : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin parsed by `readers/std.h`.            : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=5                                  : || [O.6] POSTURE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.3 Limb 0x0020 bounds, STD5 magic & 3-leaf DAG locked before Block 3 tables.   : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Arena/Slab, Ring/Bitset, Algo/Fmt & Vectors    | [Z:+1] BODY  || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Diagram | [B.1] Arena/Slab | [B.2] Ring/Bitset | [B.3] Algo/Fmt | [B.4] Vectors | [B.5] WHY        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: STD PIPELINE SCHEMATIC & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]------------------------------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 2F STD STACK (PRELUDE/CODES -> ARENA -> RING_BITSET -> ALGO_FMT -> STD HUB)                        | || [B.0] MAP       ||
+|| +---[ B.0: <RELIEF> STD PIPELINE SCHEMATIC & BODY ORG CHART | Z=0 CHAMBER ]------------------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> FLOOR 2F STD STACK (PRELUDE/CODES -> ARENA -> RING_BITSET -> ALGO_FMT -> STD HUB)        | || [B.0] MAP       ||
 || |  [prelude + codes] => [0x01 arena.h] => [0x03 ring_bitset.h] => [0x07 algo_fmt.h] => [std.h Limb 0x0020]           | || [VIS] LADDER    ||
-|| |  For Everyday Builders: Safe scratch, queues, sort & text. For Systems Architects: 0 heap, 0 float, 0 libc.        | || [B.0] WHY       ||
+|| |  - [B.1] [Square]   ROOM 3.1 Zero-Heap Bump Arena, Generation Marks & u16-Indexed Slab Pool (`arena.h`).           | || [B.0] COG_1     ||
+|| |  - [B.2] [Square]   ROOM 3.2 Pow2 SPSC Ring, SeqLatch, 64-Bit Doorbell & Fixed u64 Bitset (`ring_bitset.h`).       | || [B.0] COG_2     ||
+|| |  - [B.3] <Triangle> ROOM 3.3 Bounded Search, O(1)-Stack Heapsort, SplitMix64 & Atomic Fmt Buf (`algo_fmt.h`).      | || [B.0] COG_3     ||
+|| |  - [B.4] {Circle}   ROOM 3.4 Sixteen Canonical Arena, Ring, Bitset, SplitMix64 & Fmt Witnesses `<STELE>`.          | || [B.0] COG_4     ||
+|| |  - [B.5] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`tablet_body.abi`, `subsystems=4`).             | || [B.0] COG_5     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: ZERO-HEAP BUMP ARENA & FIXED-STRIDE INDEX SLAB POOL | Z=0 CHAMBER ]---------------------------------------+ || [B.1] ARENA     ||
+|| +---[ B.1: [Square] ZERO-HEAP BUMP ARENA & FIXED-STRIDE INDEX SLAB POOL | Z=0 CHAMBER ]------------------------------+ || [B.1] ARENA     ||
 || | ROOM 3.1: CALLER-OWNED BUMP ARENA, GENERATION CHECKPOINTS & DOUBLE-FREE-GUARDED SLAB POOL                          | || [B.1] HEADER    ||
+|| | DOC: WHAT - Locks caller-owned bump arena, 16B generation marks, u16-indexed slab pool & `0x08` zero-heap lock.    | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Eliminates malloc/free fragmentation while trapping stale checkpoint rewinds and double frees cleanly. | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `std.toml` `[arena_spec]` corridors & double-free guards across `arena.h` & `c_std_test.c`.    | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Bump Arena, Generation Checkpoints & Fixed Slab Pool (ROOM 3.1) ]------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Caller Buffer, 16B Mark, u16 Slab & Zero-Heap Lock Contracts ] - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 || | - Bump Arena       : Caller-owned buffer [64..1GiB] (def 64MiB); pow2 align [1..4096] (def 8); checked add/align   | || [BUMP_ARN]      ||
 || | - Gen Checkpoints  : 16 B omnicode_arena_mark_t (offset+generation); reset bumps generation to trap stale rewinds  | || [MARK_16B]      ||
 || | - Fixed Slab Pool  : [1..65534] slots (def 8192), u16 free-list head (0xFFFF sentinel), caller bitmap double-free  | || [SLAB_U16]      ||
 || | - Zero-Heap Lock   : Mandatory mode bit 3 (0x08 ZERO_HEAP_LOCK); disarmed lock triggers 0x06A2 NULL:TRIPWIRE       | || [LOCK_08]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: POW2 SPSC RING, SEQLATCH, 64B DOORBELL & U64 BITSET | Z=0 CHAMBER ]---------------------------------------+ || [B.2] RING_BS   ||
+|| +---[ B.2: [Square] POW2 SPSC RING, SEQLATCH, 64B DOORBELL & U64 BITSET | Z=0 CHAMBER ]------------------------------+ || [B.2] RING_BS   ||
 || | ROOM 3.2: LOCK-FREE FLOOR-0-ORDERED SPSC RING, TORN-READ SEQLATCH, ATOMIC DOORBELL & FIXED BITSET                  | || [B.2] HEADER    ||
+|| | DOC: WHAT - Locks 16B pow2 SPSC ring, 8B SeqLatch, 8B 64-bit doorbell & `[1..128]`-word u64 bitset corridors.      | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Gives bare-metal producers/consumers lock-free cursors & torn-read guards over Floor 0 `order.h`.      | || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `std.toml` `[ring_bitset_spec]` capacities & acq/rel contracts across `ring_bitset.h`.         | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Lock-Free SPSC Ring, SeqLatch, Doorbell & u64 Bitset (ROOM 3.2) ]------------------------------------- | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: SPSC Ring, SeqLatch, Atomic Doorbell & Fixed Bitset Bounds ] - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 || | - Pow2 SPSC Ring   : 16 B omnicode_spsc_ring_t (head/tail/cap/mask); u32 wrap-safe delta; cap pow2 [2..32768]      | || [SPSC_16B]      ||
 || | - SeqLatch         : 8 B omnicode_seqlatch_t; odd=writer active, even=stable; bounded retry [1..4096] (def 128)    | || [SEQL_8B]       ||
 || | - 64b Doorbell     : 8 B omnicode_doorbell_t; atomic fetch_or raise, acquire poll, acq_rel exchange drain          | || [DOOR_8B]       ||
 || | - Fixed Bitset     : [1..128] u64 words (def 64 = 4096 bits); set/clear/test/popcount/ffs/ffz/run/range via bits.h | || [BITSET_64]     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: BOUNDED BSEARCH, ITERATIVE HEAPSORT, SPLITMIX64 & ATOMIC FMT BUF | Z=0 CHAMBER ]--------------------------+ || [B.3] ALGO_FMT  ||
+|| +---[ B.3: <Triangle> BOUNDED BSEARCH, ITERATIVE HEAPSORT, SPLITMIX64 & ATOMIC FMT BUF | Z=0 CHAMBER ]---------------+ || [B.3] ALGO_FMT  ||
 || | ROOM 3.3: O(1)-STACK SORTING, DETERMINISTIC PRNG & ZERO-TRUNCATION-CORRUPTION ASCII FORMATTER                      | || [B.3] HEADER    ||
+|| | DOC: WHAT - Locks bounded search/sort (`[1..65535]`), 8B SplitMix64 PRNG & `[16..65535]` atomic ASCII fmt_buf.     | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Eliminates libc `qsort`/`snprintf` stack recursion and prevents partial-write corruption on overflow.  | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `std.toml` `[algo_fmt_spec]` constants, O(1)-stack heapsort & rollback rule across `algo_fmt`. | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Bounded Sorting, SplitMix64 PRNG & Atomic ASCII Formatter (ROOM 3.3) ]-------------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Search/Heapsort, SplitMix64 Constants & Atomic Fmt Rollback ] - - - - - - - - - - - - - - - - | || [GRP] B.3.1.a   ||
 || | - Search & Sort    : bsearch/lower/upper_bound/is_sorted; insertion & iterative O(1)-stack heapsort [1..65535]     | || [SORT_O1]       ||
 || | - SplitMix64 PRNG  : 8 B omnicode_splitmix64_t (gamma 0x9E3779B97F4A7C15); next_u64 & unbiased next_range          | || [PRNG_8B]       ||
 || | - Atomic Fmt Buf   : Caller-owned buffer [16..65535] (def 16384); char/slice/cstr/u64/i64/hex8..64/hex_bytes/pad   | || [FMT_BUF]       ||
 || | - Rollback Rule    : Overflow restores prior len & trailing NUL cleanly and returns -1:ROLLBACK (0x06B0)           | || [FMT_RLB]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.4: CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]-------------------------------------------------+ || [B.4] VECTORS   ||
+|| +---[ B.4: {Circle} <STELE> CANONICAL INTEROPERABILITY GOLDEN VECTORS | Z=0 CHAMBER ]--------------------------------+ || [B.4] VECTORS   ||
 || | ROOM 3.4: PUBLISHED GROUND-TRUTH ARENA, SLAB, RING, BITSET, SPLITMIX64 & FORMATTER WITNESSES                       | || [B.4] HEADER    ||
+|| | DOC: WHAT - Locks 16 deterministic witnesses across arena align, slab, SPSC wrap, doorbell, SplitMix64 & fmt.      | || [B.4] DOC_WHAT  ||
+|| | DOC: WHY  - Anchors every Floor 2F leaf to published SplitMix64, alignment, wrap & `INT64_MIN` ground truth.       | || [B.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `std.toml` `[golden_vectors]` verified live by `sec2_never_fail()` & `c_std_test.c`.           | || [B.4] DOC_HOW   ||
+|| | ---[ B.4.1: Published Ground-Truth Stdlib & Sync Witnesses Stele (ROOM 3.4) ]------------------------------------- | || [B.4.1] SUB     ||
+|| | - - [ Group B.4.1.a: Arena, Slab, SPSC Ring, SeqLatch, Bitset, PRNG & Fmt Rows ] - - - - - - - - - - - - - - - -   | || [GRP] B.4.1.a   ||
 || | DOMAIN      | INPUT / SPEC                                             | EXPECTED INTEGER / HEX / ASCII WITNESS    | || [HDR]           ||
 || +-------------+----------------------------------------------------------+-------------------------------------------+ || [DIV]           ||
 || | Bump Arena  | 256B buf, alloc 1B@1, 8B@8, 16B@64 + gen reset rewind    | offsets 0, 8, 64; stale rewind -> 0x06A4  | || [VEC_ARN]       ||
@@ -130,53 +202,143 @@
 || | Sort/Search | unsorted u32 slice -> heapsort -> bsearch hit & miss     | sorted asc; hit=idx, miss -> 0:AWAIT      | || [VEC_SRT]       ||
 || | Fmt Buffer  | put_i64(INT64_MIN), hex64, overflow rollback check       | "-9223372036854775808"; ovf restores len  | || [VEC_FMT]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=4|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   + - [ B.5: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Keeps scratch arenas, lock-free queues, bitsets, sort, RNG & safe text in one stone.      : || [B.5] HUMAN     ||
+||   : For Intermediate Developers: Mirrors bump/slab, SPSC/SeqLatch, O(1) heapsort, SplitMix64 & 16 check vectors.     : || [B.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`subsystems=4`, `no_leak=true`) for Flr 2F.  : || [B.5] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | subsystems=4 | no_leak=true                     : || [BODY CONTRACT] ||
+||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4 | groups=4                                   : || [B.C] SUBS_GRP  ||
 ||   : Arena/slab, SPSC/SeqLatch/doorbell/bitset, O(1) heapsort, SplitMix64, atomic fmt & 16 witnesses locked.          : || [Z:-1] HANDOFF  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 2F STD ABI VERIFICATION & VALIDATION BENCH                                                | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms scratch memory, queues, bitsets, sorting, RNG & text rules match std.toml 1:1.              | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verify (3 leaves, 0x07, Limb 0x0020, 8/16/20/128 B PODs) + Validate (C99..C23/C++20..23 Floor 2F).    | || [A.0] SYS WHY   ||
-|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 3-leaf/STD5 pins | ROOM 4.2 0-heap/0x06A4 traps | ROOM 4.3 twin parity | ROOM 4.4 DAR_MAP.   | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : leaves=3 | hdrs=4 | coherent=4 | limb=0x0020 | mark=16B | ring=16B | tbl=128B (STD5)    | || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true| || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : slab_u16_end=0xFFFF | ring_pow2=true | heapsort_o1=true | fmt_atomic=true | vectors=16  | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 2F STD CALIPERS (S.1) | Z=0 CHAMBER ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & POD CALIPERS                                                       | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 3 leaves, 4 headers, 4 coherent states, Limb `0x0020`, mark/ring 16B & `STD5` 128B table.        | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any POD footprint, SplitMix64 constant, or corridor skew halts before Floor 2F feeds Vault & FS.       | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `std.toml` `[audit.invariants]` & `include/bedrock/std/std.h`.              | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Section 1 Structural & POD Calipers (ROOM 4.1) ]------------------------------------------------------ | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Leaf/Header Quotas, Limb 0x0020 & STD5 POD Sizes ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : leaves=3 | hdrs=4 | coherent=4 | limb=0x0020 | mark=16B | ring=16B | tbl=128B (STD5)     | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | c_std_test=active | T4 triad Catch/Throw/Trip=ready     | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck {tablet,toml} data/abi/std/std.{tablet,toml} | track0_playtest                              | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 16 vectors ok | await : 0:AWAIT -> Flr 2F live | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `-1:ROLLBACK` / `NULL:HALT` on lock disarm, slab double-free, ring full & fmt truncation.       | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves stdlib primitives fail closed without heap calls, stack recursion, or partial-write corruption. | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, `exec_lines=0`, `zero_heap=true` & `zero_float`.    | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Section 2 Adversarial Negative Tripwires (ROOM 4.2) ]------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: W^X Passivity, Zero-Heap & Fail-Closed Rejection Gates ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap=true | zero_float=true | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `std.{toml,tablet}`, `include/bedrock/std/` & `prelude/order.h`.            | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps `0xFFFF` slab sentinel, pow2 ring math, O(1) heapsort, atomic fmt & 16 vectors synchronized.     | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -L floor2_std` + `track0_playtest` read-only.         | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Section 3 Live Twin Parity Assertions (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Read-Only Verification Commands & Live Stdlib Checks ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : slab_u16_end=0xFFFF | ring_pow2=true | heapsort_o1=true | fmt_atomic=true | vectors=16   | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/std/std.{tablet,toml} | ctest -L floor2_std | track0_playtest        | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Std ABI -> Floor 2F headers, Vault, FS, Cornerstone & `<STELE>` `DAR_MAP`.               | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG anchors Limb `0x0020` consumers without circular allocator or sync dependencies.      | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every arena, ring, bitset, fmt, or twin parity drift straight to its recovery rung (`R20..R5`). | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | c_std_test=active | T4 Quad=active                       | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: R20..R5 Fault-Localization Routing Rows ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 3 leaves, 0x07 mask, POD sizes (8..128B) & 16 vectors   | || [DAR] A.1       ||
+|| | A.2 VALID   | std/{arena,ring,algo}.h   | R10  | Enforce 0x08 lock, 0x06A4 double-free & atomic fmt rollback       | || [DAR] A.2       ||
+|| | A.3 ASSERT  | std.toml twin             | R15  | Align ROOM 2.1..3.4, SplitMix64 constants & 16 vector rows 1:1    | || [DAR] A.3       ||
+|| | A.4 EMERGE  | vault/fs/bedrock          | R5   | Sync Limb 0x0020 & STD5 128B table | halt=NULL on lock/seal trip  | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms scratch memory, queues, bitsets, sort, RNG & text rules match `std.toml` 1:1.    : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 2F Limb `0x0020`.         : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
-|| | C.1: proceed  : +1:PROCEED -> zero-heap stdlib & sync exact | await : 0:AWAIT -> Flr 2F live; Wave B.4/B.6/D next  | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> arena/slab/ring/sort/fmt/POD skew | halt : NULL:HALT -> disarmed lock or bad seal   | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : std.toml | status : TRACK_0_DATA_STD_SEALED                    | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:std, track_0:vault, track_0:fs, track_6:engine, track_7]           | || [C.1] BATON=5   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3: @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - --+ || [C.2/C.3] SEAL  ||
-||   : For Everyday Builders: Shipping sign-off confirming zero-heap stdlib & sync rules are ready for Track 0.         : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers & Consumers: Delivers checked Floor 2F Std ABI across 5 consumers & T4 gates.            : || [C.2] SYS WHY   ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=5 | t4_state=+1:PROCEED | t4_positions=4     : || [CONTRACT]      ||
-||   : @closing_contract+ third_key=true | no_leak=true                                                                 : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=abi_dataset | AUDIT --> CLOSING) | Z=0 INDEX ]-------------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive `abi_dataset` role, `stateless_exempt` delegation & 5 downstream Track consumers.     | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup code: Floor 2F headers, Vault, FS & Cornerstone ingest stdlib bounds read-only.    | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the Floor 2F baton via ROOM 5.1.        | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Role, Orchestrator & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
+|| | role : abi_dataset | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/std/std.h               | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:std, track_0:vault, track_0:fs, track_6:engine, track_7]                           | || [C.1] BATON=5   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail recovery semantics.     | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits walk `Closing <-- Audit` backward up to Block 2/1 rulers before locking gate.     | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First Four Exit Positions (ROOM 5.2) ]------------------------------------------------------ | || [C.2.1] EXITS   ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> zero-heap stdlib & sync exact | await : 0:AWAIT -> Flr 2F live; Wave B.4/B.6/D next       | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> arena/slab/ring/sort/fmt skew | halt : NULL:HALT -> disarmed lock or bad seal locks      | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Formalizes Block 3 arena/ring/algo/vector tables + Block 4 A.5 Proof Sheet into one Stone Proof Card.  | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over any non-PROCEED Proof Sheet.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict`, Block 1 coordinate & `std.toml` `[closing.seal]`.            | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Reconciliation & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.4 (Arena|Ring/BS|Algo/Fmt|16 v)   | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : std.toml | status : TRACK_0_DATA_STD_SEALED          | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=abi_dataset                  : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=5 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming zero-heap stdlib & sync rules are ready for Track 0.         : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card & `STD5` 128B table straight to Block 4 A.5.        : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Delivers checked Floor 2F Std ABI across 5 consumers & Double Rails.       : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : Arena/slab, ring/bitset & algo/fmt match `std.toml`; baton released cleanly.  : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Floor 2F live; rests calmly ahead of Wave B.4 vault/, fs/ & Wave D.           : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags arena, ring, bitset, sort, fmt, or POD geometry drift.     : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Disarmed lock, broken seal, or W^X violation locks Floor 2F Std ABI.          : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Deuteronomy 15:23 (open:WEB) [C21.240[++++-]]                                               : || [Z:-1] 3RD KEY  ||
 ||   :   "Only you shall not eat its blood; you shall pour it out on the ground as water."                              : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||

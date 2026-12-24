@@ -7,7 +7,7 @@
 # || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
 # || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
 # || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
-# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Rank-4 verify map.       | || [M.0] ITEM_4    ||
+# || | - [M.8]      Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Rank-4 verify map.      | || [M.0] ITEM_4    ||
 # || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 # ||                                                                                                                      || [M.1] OPEN      ||
@@ -21,11 +21,11 @@
 # || | @archetype     data | verify_organ_registry | wx_safe                                                            | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_registry ] | Option A 143+1 LF = 144 B | Rank 4 Verify Map               | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-06                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -53,19 +53,22 @@
 # ||   :   "Thus says Yahweh of Armies, the God of Israel: Take these deeds, this deed of the purchase which is sealed, : || [Z:-1] LIGHT    ||
 # ||   :    and this deed which is open, and put them in an earthen vessel; that they may continue many days." [C81.62] : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Sealed evidence and weighed witnesses preserve the OS hardware bridge across every tier         : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:2d437573f30961d65ba1e8d3:e711d9c4b1d2c2de25f7be8e7a3f832434f65e799adc7a38       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:93708b3ee86fb4fcc01408fb:b5756cddcd647e20524d75d29fbaae7b35c2097a06bd62ba       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -  + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Lists every immune-system checker and virtual machine blueprint in one readable map   : || [M.8] HUMAN     ||
 # ||   :     so you can watch MillenniumOS scale from a 1.44 MB floppy terminal screen up to a modern graphical HUD.    : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Coordinates Rank-4 tripwire binaries, colon-free QEMU bit->trit->bit   : || [M.8] ENGINE    ||
+# ||   :   For Intermediate Developers: Binds `[[cells]]` tripwires, `[[rungs]]` QEMU bridges (`Min`/`Ideal`), and      : || [M.8] INTERMED  ||
+# ||   :     `[watchman_policy]` stale-skip rules directly to `Cargo.toml` binaries (`track0_watchman`, `verify_vm`).   : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Coordinates Rank-4 tripwire binaries, colon-free QEMU bit->trit->bit   : || [M.8] ENGINE    ||
 # ||   :     bridges, dynamic headless/headed fallback rules, and persistent qemu:///session libvirt growth domains.    : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
 # ||   : @metadata_contract archetype=toml_registry | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard                                                        : || [M.9] CONTRACT+ ||
 # ||   : Identity, Rank-4 verify posture, Zero-Brick safety & ALGO-02 V2 witness locked; yielding Static Hemisphere X.  : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
@@ -75,7 +78,7 @@
 # || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Elasticity Bounds | O.4 VM Policy | O.5..6 Gate        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Class A Verify Organ Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
-# || | - [class]  toml_opening : Rank-4 verify ledger ([schema], [opening.policy], [elasticity_bounds], [vm_policy]).   | || [O.0] HOST_CLS  ||
+# || | - [class]  toml_opening.registry : Rank-4 verify ledger ([schema], [opening.policy], [elasticity_bounds]).       | || [O.0] HOST_CLS  ||
 # || | - [O.1]    [REQ] Schema Identity       : Folded `[schema]` pinning `verify_organ_registry` at Rank 4.            | || [O.0] ITEM_1    ||
 # || | - [O.2]    Zero-Brick Safety Firewall  : `[opening.policy]` locking colon-free staging, RAM/VRAM & no-NIC guard. | || [O.0] ITEM_2    ||
 # || | - [O.3]    [REQ] Elasticity Bounds     : `[elasticity_bounds]` (64 MiB floppy <-> 256 MiB UEFI, 243+13, 27 reg). | || [O.0] ITEM_3    ||
@@ -85,14 +88,14 @@
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
 # || | DOC: WHAT - Identifies the Rank-4 verify organ registry (`verify_organ_registry`) above bedrock/hal/boot.        | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding guarantees clean parsing by `track0_watchman` & `track0_verify_vm`.      | || [O.1] DOC_WHY   ||
-# || | DOC: HOW  - Keeps identity locked to `v0.1.3-dev` outside `data_dirs` with strictly `<PASSIVE> <inert>` posture. | || [O.1] DOC_HOW   ||
+# || | DOC: HOW  - Keeps identity locked to `v0.2.0-dev` outside `data_dirs` with strictly `<PASSIVE> <inert>` posture. | || [O.1] DOC_HOW   ||
 [schema]                                                                                                              # | || Z=+1 | TABLE    ||
 id = "omnicode.track0.verify.registry"                                                                                # | || Z=0 | ID        ||
 name = "verify_organ_registry"                                                                                        # | || Z=0 | NAME      ||
 layer = "verify"                                                                                                      # | || Z=0 | LAYER     ||
 rank = 4                                                                                                              # | || Z=0 | RANK=4    ||
-version = "0.1.3-dev"                                                                                                 # | || Z=0 | VERSION   ||
-coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || Z=0 | COORD     ||
+version = "0.2.0-dev"                                                                                                 # | || Z=0 | VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || Z=0 | COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || Z=0 | REV5      ||
 tablet_pair = "none_verify_organ_registry"                                                                            # | || Z=0 | PAIR REF  ||
 passivity = "pure_data_wx_safe"                                                                                       # | || Z=0 | PASSIVE   ||
@@ -155,15 +158,18 @@ axiom_touch_prefixes = [                                                        
     "include/error_codes.toml", "verify/registry.toml",                                                               # | || [O.4.2] PFX_2   ||
 ]                                                                                                                     # | || [O.4.2] PFX_E   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Think of QEMU as our silicon translator (turning 0/1 chips into -/0/+ trit math) and    : || [O.5] HUMAN     ||
 # ||   :   virt-manager as our glass workbench where we watch MillenniumOS grow from a floppy terminal up to a desktop. : || [O.5] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Binds Rank-4 tripwire cells, NASM 512B floppy & no_std UEFI GOP bridges, : || [O.5] ENGINE    ||
+# ||   : For Intermediate Developers: Reads `[opening.policy]` RAM/VRAM cushions, `[elasticity_bounds]` (64/256 MiB,    : || [O.5] INTERMED  ||
+# ||   :   243+13 Tryte5), and `[watchman_policy]` ring caps cleanly before Block 3 registers live cells and rungs.     : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Binds Rank-4 tripwire cells, NASM 512B floppy & no_std UEFI GOP bridges, : || [O.5] ENGINE    ||
 # ||   :   and unprivileged qemu:///session libvirt domains under strict Zero-Brick RAM/VRAM/radio constraints.         : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
-# ||   : @intake_posture+ egress=false | width_ceiling=143 | record_bytes=144 | no_leak=true                            : || [O.6] PROMISE+  ||
+# ||   : @intake_posture class=toml_opening.registry | wx_safe=true | zero_deps=true | zero_heap=true | python=false    : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | width_ceiling=143 | record_bytes=144 | no_leak=true | audience=tri             : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ schema_tier=standard                                                                          : || [O.6] PROMISE++ ||
 # ||   : Schema, Zero-Brick firewall, 1.44 MB/UEFI elasticity bounds & VM policy locked; yielding cleanly to Block 3.   : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -172,7 +178,7 @@ axiom_touch_prefixes = [                                                        
 # || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Tripwire Cells, Elastic Rungs & Orchestrator                || [Z:+1] BODY     ||
 # || Level 2 Rooms: [B.0] Org | [B.1] Tripwire Cells | [B.2] Elastic Hardware Rungs | [B.3] Orchestrator | [B.4] WHY      || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: VISUAL VERIFY ORGAN MAP & INTERNAL ORG CHART (class=toml_body) | Z=0 DIAGRAM ]--------------------------+ || [B.0] VISUAL    ||
+# || +---[ B.0: VISUAL VERIFY ORGAN MAP & INTERNAL ORG CHART (class=toml_body.registry) | Z=0 DIAGRAM ]-----------------+ || [B.0] VISUAL    ||
 # || |  [ verify/tripwires/ ] -> playtest_abi (bedrock) | watchman (CPI-SI observer) | hal/boot (0:AWAIT)               | || [B.0] TREE_1    ||
 # || |  [ verify/qemu/      ] -> Min (1.44MB Floppy / 80x25 Term) <== Elastic ==> Ideal (OVMF UEFI GOP / KVM)           | || [B.0] TREE_2    ||
 # || |  [ libvirt / VM Pair ] -> virsh --connect qemu:///session -> virt-manager visual OS growth tracking              | || [B.0] TREE_3    ||
@@ -249,12 +255,15 @@ path = "verify/qemu/runner.rs"                                                  
 growth_ledger = "../target/qemu_track0/os_growth_ledger.toml"                                                         # | || [B.3.1] LEDGER  ||
 subcommands = ["build", "headless", "headed", "sync-vm"]                                                              # | || [B.3.1] CMDS    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Organizes all safety watchers and virtual test machines cleanly so you can boot         : || [B.4] HUMAN     ||
 # ||   :   MillenniumOS silently in tests or open it in a real desktop window whenever you want to see it grow.         : || [B.4] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Locks 4 tripwire cell slots, 2 hardware elasticity rungs, and the        : || [B.4] ENGINE    ||
+# ||   : For Intermediate Developers: Pairs `[[cells]]` immune binaries, `[[rungs]]` SeaBIOS/OVMF hardware tiers, and   : || [B.4] INTERMED  ||
+# ||   :   `[orchestrator]` CLI subcommands (`build`/`headless`/`headed`/`sync-vm`) cleanly with `Cargo.toml`.          : || [B.4] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Locks 4 tripwire cell slots, 2 hardware elasticity rungs, and the        : || [B.4] ENGINE    ||
 # ||   :   zero-dep `track0_verify_vm` orchestrator inside Option A 143-col beams before Block 4 audits live proofs.    : || [B.4] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | no_leak=true                                        : || [B.4] CONTRACT  ||
+# ||   : @body_contract class=toml_body.registry | archetype=data_contract | no_leak=true | audience=tri                : || [B.4] CONTRACT  ||
+# ||   : @body_contract+ schema_tier=standard                                                                           : || [B.4] CONTRACT+ ||
 # ||   : Verify organ cells, Min/Ideal elasticity rungs & orchestrator seam sealed cleanly; yielding to Block 4.        : || [B.4] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -263,8 +272,8 @@ subcommands = ["build", "headless", "headed", "sync-vm"]                        
 # || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Verify Organ 4x4 Proofs & DAR             || [Z:+1] AUDIT    ||
 # || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ A.0: Verify Organ 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----------------+ || [A.0] QA_INDEX  ||
-# || | - [class]   toml_audit : Verify organ manifest (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).          | || [A.0] HOST_CLS  ||
+# || +---[ A.0: Verify Organ 4x4 Bench (class=toml_audit.registry | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit.registry : Verify organ manifest (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet). | || [A.0] HOST_CLS  ||
 # || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` cell/rung counts, RAM caps, 143-col & no-NIC locks.  | || [A.0] STEP_1    ||
 # || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` colon path, RAM floor breach & NIC leak halts.       | || [A.0] STEP_2    ||
 # || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` omnicheck, watchman, headless/headed & virsh probes. | || [A.0] STEP_3    ||
@@ -355,12 +364,15 @@ soundness = "UNSOUND"                                                           
 escalations = "HAL_AND_BOOT_PLAYTESTERS_STAGED_FOR_PASS_2"                                                            # | || [A.5] ESCAL     ||
 t4_verdict = "0:AWAIT"                                                                                                # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms active watchers and VMs work cleanly while future HAL/Boot testers stay noted. : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Holds VALID/UNSOUND (`0:AWAIT`) honestly until Pass 2 fills HAL/Boot cells.: || [A.6] ENGINE    ||
-# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
-# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
-# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   : For Intermediate Developers: Cross-checks `[audit.invariants]` cell/rung/RAM calipers, `[audit.assertions]`    : || [A.6] INTERMED  ||
+# ||   :   CLI commands, and `[audit.dar]` repair routes against live `track0_watchman` and `track0_verify_vm` runs.    : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Holds VALID/UNSOUND (`0:AWAIT`) honestly until Pass 2 fills HAL/Boot.    : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.registry | archetype=data_contract | verify=true | validate=true              : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard                                                           : || [A.6] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -368,8 +380,8 @@ t4_verdict = "0:AWAIT"                                                          
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=verify_organ | AUDIT --> CLOSING) | Z=0 T4 PORT ]--------------+ || [C.0] INDEX     ||
-# || | - [class]   toml_closing : Verify organ registry closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).             | || [C.0] CLASS     ||
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.registry | role=verify_organ | AUDIT --> CLOSING) | Z=0 T4 PORT ]-----+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing.registry : Verify organ registry closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).    | || [C.0] CLASS     ||
 # || | - [C.1]     [PLAY]       : `[closing.handoff]` verify organ role & 4 downstream Track 0/1/5/7 consumers.         | || [C.0] ITEM_1    ||
 # || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
 # || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet at `0:AWAIT`.      | || [C.0] ITEM_3    ||
@@ -419,21 +431,23 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Verify Organ release
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+UNSOUND)"                                                   # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.3 (4 cells | 2 elastic rungs Min<->Ideal | track0_verify_vm)"                              # | || [C.3.1] BODY    ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "0:AWAIT"                                                                                                  # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 status = "TRACK0_VERIFY_ORGAN_DUAL_MODE_ACTIVE"                                                                       # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
 # ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; settles cleanly at `rest` ahead of Pass 2.    : || [C.4] CMT_LAW   ||
-# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=verify_organ | baton_consumers=4 : || [C.4] CONTRACT  ||
-# ||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | double_rail=true | proof_bound=true                     : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract class=toml_closing.registry | archetype=data_contract_closing | role=verify_organ            : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=0:AWAIT | t4_positions=4 | double_rail=true | proof_bound=true : || [C.4] CONTRACT+ ||
 # ||   : @closing_contract+ lifecycle=rank4_dual_mode_active | commit_mode=rest | witness_states=4 | third_key=true     : || [C.4] CONTRACT++||
-# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard                                          : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
-# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - -  + || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Keeps our live test tools and virtual machines clearly cataloged as MillenniumOS grows. : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Holds calm `0:AWAIT` equilibrium across 4 cells, 2 rungs & libvirt VMs.   : || [C.5] ENGINE    ||
+# ||   : For Intermediate Developers: Links `[closing.handoff]` consumers (`tests/system`, Track 1/5/7) and Double-Rail : || [C.5] INTERMED  ||
+# ||   :   recovery rules cleanly to Block 4's `VALID/UNSOUND` Proof Sheet until Pass 2 HAL/Boot cells come online.     : || [C.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Holds calm `0:AWAIT` equilibrium across 4 cells, 2 rungs & libvirt VMs.  : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : All 4 tripwire cells, Min/Ideal QEMU bridges & paired libvirt VMs green.    : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Active bedrock playtest, watchman & Min/Ideal VMs green; HAL/Boot staged.   : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags RAM guard trip, ring skew, or QEMU receipt mismatch.     : || [C.5] WIT_N1    ||

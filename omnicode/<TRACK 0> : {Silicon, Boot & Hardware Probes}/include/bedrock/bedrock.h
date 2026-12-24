@@ -52,7 +52,7 @@
 // ||   : @scripture_web Exodus 25:40                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "See that you make them after their pattern, which has been shown to you on the mountain."                  : || [Z:-1] LIGHT    ||
 // ||   : @principle     Modular body limbs join strictly on demand after the host pattern                              : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:66aeb8863071728aac4d9b1b:e365b4e87a03602c1ac16d79a86b703884aa9852338abce9      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:4e353d3c8dffdfe2e8068e05:51591736600dde0cf075c2120e5a2f099bd71745b93b01e3      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -212,7 +212,7 @@
 #define OMNI_BEDROCK_SUBMODULE_COUNT OMNI_U_CONST(16)                                                                // | || [PIN] SUBMOD=16 ||
 #define OMNI_BEDROCK_FLOOR_COUNT OMNI_U_CONST(7)                                                                     // | || [PIN] FLOORS=7  ||
 #define OMNI_BEDROCK_HEADER_COUNT_TOTAL OMNI_U_CONST(103)                                                            // | || [PIN] HDRS=103  ||
-#define OMNI_BEDROCK_SCHEMA_PAIR_COUNT OMNI_U_CONST(40)                                                              // | || [PIN] PAIRS=40  ||
+#define OMNI_BEDROCK_SCHEMA_PAIR_COUNT OMNI_U_CONST(43)                                                              // | || [PIN] PAIRS=43  ||
 #define OMNI_BEDROCK_CONFIG_TABLE_COUNT OMNI_U_CONST(21)                                                             // | || [PIN] CFGT=21   ||
 #define OMNI_BEDROCK_STUB_COUNT OMNI_U_CONST(0)                                                                      // | || [PIN] STUBS=0   ||
 #define OMNI_BEDROCK_POD_CFG_BYTES OMNI_U_CONST(8)                                                                   // | || [PIN] CFG=8B    ||

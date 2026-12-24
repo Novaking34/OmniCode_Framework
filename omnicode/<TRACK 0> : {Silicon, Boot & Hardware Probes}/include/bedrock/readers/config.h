@@ -52,7 +52,7 @@
 // ||   : @scripture_web Nehemiah 8:5                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "Ezra opened the book in the sight of all the people; for he was above all the people..."                   : || [Z:-1] LIGHT    ||
 // ||   : @principle     Prelude, scanner, and bedrock policy clamps open in plain sight with zero drift                : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:a414ab83ea0bf6cfa5c598d0:05274f8ea4e9d88c62cce1ae57f9c7746feb4bad48f14e02      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:faffc08b5e021db74218abaa:acb6ee292b8d507e291aaf2f6811f3877136242cd995121f      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -261,7 +261,8 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_prelude_tablet
   sl.ptr = id.id;                                                                                                    // | || [B.1] PTB_SP    ||
   sl.len = n;                                                                                                        // | || [B.1] PTB_SLN   ||
   if (!omni_slice_eq(sl, OMNI_PRELUDE_DATA_SCHEMA_ID)) { return OMNI_SCAN_ERR_PARITY; }                              // | || [B.1] PTB_EQ    ||
-  st = omni_rdr_find_tablet_u64(buf, len, "leaf_count", &leaves);                                                    // | || [B.1] PTB_FV    ||
+  st = omni_rdr_find_tablet_u64(buf, len, "leaves", &leaves);                                                        // | || [B.1] PTB_FV    ||
+  if (st != OMNI_SCAN_OK) { st = omni_rdr_find_tablet_u64(buf, len, "leaf_count", &leaves); }                        // | || [B.1] PTB_FV2   ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.1] PTB_EV    ||
   st = omni_rdr_find_tablet_u64(buf, len, "limb", &limb);                                                            // | || [B.1] PTB_FL    ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.1] PTB_EL    ||

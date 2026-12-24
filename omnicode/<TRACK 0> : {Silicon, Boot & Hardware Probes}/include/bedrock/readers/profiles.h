@@ -52,7 +52,7 @@
 // ||   : @scripture_web Numbers 34:13                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "Moses commanded the children of Israel, saying, This is the land which you shall inherit by lot..."        : || [Z:-1] LIGHT    ||
 // ||   : @principle     Physical chassis bounds and MIN/IDEAL/MAX host allotments verify identically across twins      : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:011d145c0c8cd358d88e6a21:ee90be8b685edd92dac5cc56a857eeb234ae8d9d246a528b      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:184ff775bb6108d8ad3d2098:f78046af86c4434f511aa90a1709dac4ba61e819725782d9      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -321,7 +321,10 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_verify_elasticity_ti
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] TDL_EVL   ||
   st = omni_rdr_find_toml_u64(toml_buf, toml_len, OMNI_NULL, "vram_display_floor_mib", &vram_tm);                    // | || [B.2] TDL_FTV   ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] TDL_ETV   ||
-  st = omni_rdr_find_tablet_u64(tab_buf, tab_len, "vram_floor", &vram_tb);                                           // | || [B.2] TDL_FBV   ||
+  st = omni_rdr_find_tablet_u64(tab_buf, tab_len, "vram_display_floor_mib", &vram_tb);                               // | || [B.2] TDL_FBV   ||
+  if (st != OMNI_SCAN_OK) {                                                                                          // | || [B.2] TDL_FBV2  ||
+    st = omni_rdr_find_tablet_u64(tab_buf, tab_len, "vram_floor", &vram_tb);                                         // | || [B.2] TDL_FBV3  ||
+  }                                                                                                                  // | || [B.2] TDL_FBV4  ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] TDL_EBV   ||
   st = omni_rdr_find_tablet_u64(tab_buf, tab_len, "sector_bytes", &sect_tb);                                         // | || [B.2] TDL_FBS   ||
   if (st != OMNI_SCAN_OK) { return st; }                                                                             // | || [B.2] TDL_EBS   ||

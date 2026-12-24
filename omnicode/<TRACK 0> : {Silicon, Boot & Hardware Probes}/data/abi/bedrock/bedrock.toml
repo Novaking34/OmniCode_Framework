@@ -1,0 +1,647 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Floor 6 Bedrock Capstone ABI            | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 6 ABI drawer.          | || [M.0] TIER_KEY  ||
+# || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
+# || | - [class]  toml_<blk>.data : Rank-0 Floor 6 Bedrock Capstone ABI paired 1:1 with `bedrock.tablet` (16 limbs).    | || [M.0] CLASS     ||
+# || | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+# || | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 16-limb 0xFFFF DualRail16 DAG, BDK5 128B.   | || [M.0] ITEM_2    ||
+# || | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+# || | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Floor 6 capstone ABI.     | || [M.0] ITEM_4    ||
+# || | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & ABI File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/bedrock/bedrock.toml                       | || [M.1] FILE      ||
+# || | ---[ M.2.1: Identity, Strata & Floor 6 Capstone Ontology ]------------------------------------------------------ | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+# || | @id            omnicode.track0.data.abi.bedrock                                                                  | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 6 Bedrock Capstone 16-Limb Orchestrator ABI (Truth Source)                | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data ] | Option A 143+1 LF = 144 B | Floor 6 16-Limb 0xFFFF Capstone     | || [M.2] ONTOLOGY  ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+# || | @created       2026-12-23                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
+# || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 6 Master Orchestrator Capstone)             | || [M.4] SYSTEM    ||
+# || | @role          Pin 16-Limb DualRail16 DAG (0xFFFF, REQ[0..15]), 221/65536 Coherent States, BDK5 128B & Vectors   | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 103/103 Headers, 43 Pairs, 328 Valves, 0 Stubs)  | || [M.4] MATURITY  ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
+# || | @scale         16 monotonic limbs (0x0001..0x8000) | 7 floors | 103 headers | 43 schema pairs | 328 config valves| || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        toml_data_contract                                                                                | || [OPT/EXT] FMT   ||
+# || | @schema_kind   schema_tablet_pair                                                                                | || [OPT/EXT] KIND  ||
+# || | @envelope      NULL:HALT | MIN=0x0000 Trunk | IDEAL=0x003F/0x408F Pass-1 | MAX=0xFFFF 16 Limbs/221 DAG/BDK5 128B | || [OPT/EXT] ENV   ||
+# || | @tags          domain:bedrock floor:6 mask:0xFFFF wx_safe:true                                                   | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
+# || | @seams         pairs: ./bedrock.tablet | reg: ../../registry.toml | out: include/bedrock/bedrock.h, Tracks 1..7  | || [M.6] WIRING    ||
+# || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
+# || |                2. Strict downward DAG: `REQ[i] < (1 << i)` for all 16 limbs -> 1-pass 15->0 closure, 0 cycles.   | || [M.6] INVAR 2   ||
+# || |                3. DualRail16 (`pos & neg != 0`) traps `0x05E4`; `OMNI_BEDROCK_MASK_PASS1 == 0x003F` preserved.   | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Psalms 87:1                                                                                     : || [Z:-1] KJV (0)  ||
+# ||   :   "His foundation is in the holy mountains." [C62.236[+++-+]]                                                  : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web 2 Kings 22:6                                                                                    : || [Z:-1] WEB (+1) ||
+# ||   :   "to the carpenters, and to the builders, and to the masons, and for buying timber and hewn stone to repair   : || [Z:-1] LIGHT    ||
+# ||   :    the house." [C41.188[+-+++]]                                                                                : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Sixteen monotonic limbs close downward in one clean sweep with zero circular dependency         : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:b0c76470f6c3c8f9a748b69e:a170050face5741b348d194057ae228685d7fbd1cf253203       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Master wiring schematic of Track 0's 16-circuit breaker box (`bedrock.h`) so any      : || [M.8] HUMAN     ||
+# ||   :     higher Track can turn on only the bedrock limbs it needs without dragging unused silicon pieces along.     : || [M.8] HUMAN+    ||
+# ||   :   For Intermediate Developers: Pins all 16 limb bits (`0x0001..0x8000`), monotonic `REQ[0..15]`, `221/65536`   : || [M.8] INTERMED  ||
+# ||   :     coherent states, `BDK5` 128B POD layout, `0x05E1..0x05E6` error band & 12 golden interop vectors.          : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Rank-0 Devicetree capstone SSOT (`toml_<blk>.data`) anchoring the      : || [M.8] ENGINE    ||
+# ||   :     Foundation Trainyard (`103` headers, `43` pairs, `328` valves) for Track 7 pull-up, Track 1 & Track 2.     : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
+# ||   : Identity, 16-limb monotonic DAG, DualRail16 trap & 128B BDK5 capstone ABI locked; yielding -> Block 2.         : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 6 Capstone Axioms          | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Capstone Axioms | O.4 Floor Map | O.5..O.6 Gate        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 6 Bedrock Capstone Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---+ || [MIN/REQ] O.0   ||
+# || | - [class]  toml_opening.data : Floor 6 Bedrock Capstone SSOT (`[schema]`, `[opening.policy]`, axioms).           | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [REQ] Schema Identity Anchor  : Folded `[schema]` paired 1:1 with `bedrock.tablet` ROOM 2.1.          | || [O.0] ITEM_1    ||
+# || | - [O.2]    Passivity & Acyclic DAG Wall  : `[opening.policy]` locking zero heap, W^X & `REQ[i] < (1 << i)`.      | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Floor 6 Capstone Axioms : `[bedrock_axioms]` (`0xFFFF`, `221/65536`, `BDK5` 128B, `103/43/328`).| || [O.0] ITEM_3    ||
+# || | - [O.4]    Seven-Floor House Summary     : `[floor_summary]` partitioning Floors 0..6 across all 103 headers.    | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Tri-Audience Model & Gate     : Plain + Intermediate + Senior model & `@intake_posture` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks schema id, name, layer `data/abi`, rank 0, version `0.2.0-dev`, Rev 5 & stone twin pointer.    | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures identity powers on cleanly before 16-limb DAG axioms load.       | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against `bedrock.tablet` ROOM 2.1 by `omnicheck` and `c_dual_reader_parity.c`.           | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Schema Table & Twin Pairing ([schema]) ]------------------------------------------------------------ | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Schema Identity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.bedrock"                                                                               # | || [O.1] ID        ||
+name = "floor6_bedrock_orchestrator_abi"                                                                              # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+# || | - - [ Group O.1.1.b: Lifecycle, Passivity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_wave_d_complete"                                                                                     # | || [O.1] STATUS    ||
+tablet_pair = "bedrock.tablet"                                                                                        # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & ACYCLIC DAG FIREWALL ([opening.policy]) | Z=0 CHAMBER ]-----------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks W^X passivity, zero Python/libc/heap, monotonic `REQ[i] < (1<<i)` & DualRail16 contradiction.  | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Railway interlocking guarantees circular dependencies and infinite loops cannot move at all.         | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans mirror `include/bedrock/bedrock.h` DAG and clamp invariants.             | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Passive W^X & Acyclic DAG Firewall ([opening.policy]) ]--------------------------------------------- | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: Zero-Exec, Monotonic DAG & DualRail16 Guardrails ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_libc = true                                                                                                      # | || [O.2] ZERO LIBC ||
+zero_heap = true                                                                                                      # | || [O.2] ZERO HEAP ||
+strict_monotonic_req_dag = true                                                                                       # | || [O.2] MONO_DAG  ||
+strict_dual_rail16_trap = true                                                                                        # | || [O.2] DRL16_TRP ||
+preserve_pass1_0x003f = true                                                                                          # | || [O.2] PASS1_3F  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: FLOOR 6 BEDROCK CAPSTONE AXIOMS ([bedrock_axioms]) | Z=0 CHAMBER ]--------------------------------------+ || [REQ] O.3 AXIOMS||
+# || | DOC: WHAT - Fixes 16 limbs, 0xFFFF/0x003F/0x408F masks, 221/65536 DAG states, BDK5 128B & Track 0 totals.        | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic constants leak into Block 3 16-limb DAG rows or POD byte layouts across C, Rust & ASM.    | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Splits masks & DAG math (`O.3.1`), POD magic/sizes (`O.3.2`) & ecosystem quotas/errors (`O.3.3`).    | || [O.3] DOC_HOW   ||
+[bedrock_axioms]                                                                                                      # | || [O.3] TABLE     ||
+# || | ---[ O.3.1: 16-Limb Masks, Monotonic DAG State Space & Closure Bounds ]----------------------------------------- | || [O.3.1] DAG_PINS||
+# || | - - [ Group O.3.1.a: 16-Limb Masks, Coherent DAG Count & Closure Bounds ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+interface_rev = 5                                                                                                     # | || [O.3.1] REV=5   ||
+abi_major = 0                                                                                                         # | || [O.3.1] MAJ=0   ||
+abi_minor = 1                                                                                                         # | || [O.3.1] MIN=1   ||
+limb_count = 16                                                                                                       # | || [O.3.1] LMB=16  ||
+floor_count = 7                                                                                                       # | || [O.3.1] FLR=7   ||
+mask_none_hex = "0x0000"                                                                                              # | || [O.3.1] MSK_0   ||
+mask_pass1_hex = "0x003F"                                                                                             # | || [O.3.1] MSK_3F  ||
+mask_pass1_closure_hex = "0x408F"                                                                                     # | || [O.3.1] MSK_408 ||
+mask_readers_hex = "0x4000"                                                                                           # | || [O.3.1] MSK_RDR ||
+mask_all_hex = "0xFFFF"                                                                                               # | || [O.3.1] MSK_ALL ||
+coherent_dag_states = 221                                                                                             # | || [O.3.1] COH_221 ||
+total_u16_states = 65536                                                                                              # | || [O.3.1] U16_64K ||
+# || | ---[ O.3.2: Floor 6 Capstone POD Magic Tags & Stack-Only Byte Footprints ]-------------------------------------- | || [O.3.2] POD_PINS||
+# || | - - [ Group O.3.2.a: BDK5 Spec, Control, Flight-Card & Probe Byte Sizes ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.2.a   ||
+spec_magic = "BDK5"                                                                                                   # | || [O.3.2] MAG_BDK ||
+spec_magic_hex = "0x354B4442"                                                                                         # | || [O.3.2] HEX_BDK ||
+spec_bytes = 128                                                                                                      # | || [O.3.2] BDK_128 ||
+spec_pad_bytes = 68                                                                                                   # | || [O.3.2] PAD_68  ||
+cfg_pod_bytes = 8                                                                                                     # | || [O.3.2] CFG_8B  ||
+flight_card_bytes = 20                                                                                                # | || [O.3.2] FC_20B  ||
+chassis_probe_bytes = 12                                                                                              # | || [O.3.2] PRB_12B ||
+poison_rev_hex = "0xFFFF"                                                                                             # | || [O.3.2] POIS_RV ||
+# || | ---[ O.3.3: Track 0 Foundation Trainyard Quotas & Floor 6 Error Band (0x05E1..0x05E6) ]------------------------- | || [O.3.3] ERR_PINS||
+# || | - - [ Group O.3.3.a: Trainyard Totals (103/43/328/599) & 6 Floor 6 Errors ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.3.a   ||
+header_count_total = 103                                                                                              # | || [O.3.3] HDR_103 ||
+stub_count = 0                                                                                                        # | || [O.3.3] STUB_0  ||
+schema_pair_count = 43                                                                                                # | || [O.3.3] PRS_43  ||
+config_table_count = 21                                                                                               # | || [O.3.3] CFGT_21 ||
+config_valve_count = 328                                                                                              # | || [O.3.3] VLV_328 ||
+error_shard_count = 19                                                                                                # | || [O.3.3] SHD_19  ||
+total_track0_error_codes = 599                                                                                        # | || [O.3.3] EC_599  ||
+floor6_error_code_count = 6                                                                                           # | || [O.3.3] F6_EC6  ||
+err_band_lo_hex = "0x05E1"                                                                                            # | || [O.3.3] ELO     ||
+err_band_hi_hex = "0x05E6"                                                                                            # | || [O.3.3] EHI     ||
+err_dual_rail16_hex = "0x05E4"                                                                                        # | || [O.3.3] E_DRL16 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: SEVEN-FLOOR INCLUDE HOUSE SUMMARY ([floor_summary]) | Z=0 CHAMBER ]-------------------------------------+ || [O.4] FLOORS    ||
+# || | DOC: WHAT - Summarizes header counts across all 7 Track 0 floors (`9+5+34+9+27+18+1 == 103` active, `0` stubs).  | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors Floor 6 capstone awareness of the complete Include House without duplicating `registry.toml`.| || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Seven floor counters in `[floor_summary]` reconcile 1:1 with `include/registry.toml`.                | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Seven-Floor Header Counts ([floor_summary]) ]------------------------------------------------------- | || [O.4.1] FLOORS  ||
+# || | - - [ Group O.4.1.a: Floors 0..6 Active Header Distribution (103 Total) ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+[floor_summary]                                                                                                       # | || [O.4] TABLE     ||
+floor0_prelude_headers = 9                                                                                            # | || [O.4] F0_9      ||
+floor1_chassis_headers = 5                                                                                            # | || [O.4] F1_5      ||
+floor2_primitives_headers = 34                                                                                        # | || [O.4] F2_34     ||
+floor3_reg_isa_headers = 9                                                                                            # | || [O.4] F3_9      ||
+floor4_system_covenant_headers = 27                                                                                   # | || [O.4] F4_27     ||
+floor5_readers_headers = 18                                                                                           # | || [O.4] F5_18     ||
+floor6_bedrock_headers = 1                                                                                            # | || [O.4] F6_1      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 SANCTUARY ] - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: The master schematic showing how Track 0's 16 circuits connect without ever looping.    : || [O.5] HUMAN     ||
+# ||   : For Intermediate Developers: Pins `REQ[0..15]`, `221/65536` DAG states, `BDK5` 128B & Track 0 (`103/43/328`).  : || [O.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Anchors Floor 6 capstone (`bedrock.h`) as the Foundation Trainyard hub.  : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening.data | wx_safe=true | zero_deps=true | zero_heap=true | python=false        : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true           : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=6 | groups=7                                : || [O.6] PROMISE++ ||
+# ||   : Floor 6 16-limb DAG axioms, 221-state space & BDK5 128B pins locked; yielding to Block 3 limb tables.          : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 16-Limb Monotonic DAG, PODs & 12 Golden Vectors             || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Trainyard DAG | [B.1] 16 Limbs | [B.2] POD Layouts | [B.3] 12 Golden Vectors | [B.4] WHY        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: FOUNDATION TRAINYARD DAG & ORG CHART (class=toml_body.data | BODY --> AUDIT) | Z=0 DIAGRAM ]------------+ || [B.0] VISUAL    ||
+# || |  [Trunk 0x0000: prelude+chassis] -> [Fl 2: 0..6] -> [Fl 3: 7..8] -> [Fl 4: 9..13,15] + [Fl 5: 14] -> [0xFFFF]    | || [B.0] PIPELINE  ||
+# || | - [B.1] [Square]   16 Demand-Routed Limbs (`[[limbs]]`, bits 0..15, `REQ[i] < (1 << i)`, 1-pass 15->0 closure).  | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> 4 Stack-Only Capstone PODs (`[[pod_layouts]]`: BDK5 128B, Cfg 8B, FC 20B, ChassisProbe 12B).  | || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   12 Golden Capstone Vectors (`[[golden_vectors]]`) verifying DAG, DualRail16 & BDK5 traps.     | || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`limbs=16`, `pods=4`, `vectors=12`).           | || [B.0] COG_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Sixteen Demand-Routed Bedrock Limbs (`[[limbs]]`, 0x0001..0x8000) | Z=0 CHAMBER ]--------------+ || [B.1] 16 LIMBS  ||
+# || | DOC: WHAT - Enumerates all 16 demand-routed Track 0 limbs with exact `bit`, `mask_hex`, `req_hex` & hub headers. | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Enforces `REQ[i] < (1 << i)` so downward closure finishes in 1 descending loop with zero cycles.     | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Groups Floor 2 (`B.1.1`), Floor 3 (`B.1.2`), Floor 4A..4E (`B.1.3`) & Floor 5 + 4F MSB (`B.1.4`).    | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Floor 2A..2G Primitives Limbs (Bits 0..6, 0x0001..0x0040) ]----------------------------------------- | || [B.1.1] FL2_LMB ||
+# || | - - [ Group B.1.1.a: Seven Floor 2 Primitives Limbs (sentinels..vault) ] - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
+[[limbs]]                                                                                                             # | || [B.1.1] L00     ||
+bit = 0                                                                                                               # | || [B.1.1] BIT_00  ||
+mask_hex = "0x0001"                                                                                                   # | || [B.1.1] MSK_00  ||
+req_hex = "0x0000"                                                                                                    # | || [B.1.1] REQ_00  ||
+id = "sentinels"                                                                                                      # | || [B.1.1] ID_00   ||
+floor = "Floor 2A"                                                                                                    # | || [B.1.1] FLR_00  ||
+hub_header = "include/bedrock/sentinels/sentinels.h"                                                                  # | || [B.1.1] HDR_00  ||
+spec_magic = "SNT5"                                                                                                   # | || [B.1.1] MAG_00  ||
+summary = "Tryte5 control & trap sentinels (0xF3..0xFF, 4 bands)"                                                     # | || [B.1.1] SUM_00  ||
+[[limbs]]                                                                                                             # | || [B.1.1] L01     ||
+bit = 1                                                                                                               # | || [B.1.1] BIT_01  ||
+mask_hex = "0x0002"                                                                                                   # | || [B.1.1] MSK_01  ||
+req_hex = "0x0001"                                                                                                    # | || [B.1.1] REQ_01  ||
+id = "scan"                                                                                                           # | || [B.1.1] ID_01   ||
+floor = "Floor 2B"                                                                                                    # | || [B.1.1] FLR_01  ||
+hub_header = "include/bedrock/scan/scan.h"                                                                            # | || [B.1.1] HDR_01  ||
+spec_magic = "SCN5"                                                                                                   # | || [B.1.1] MAG_01  ||
+summary = "Zero-heap 143+1 Option A scanner, vault collider & path engine"                                            # | || [B.1.1] SUM_01  ||
+[[limbs]]                                                                                                             # | || [B.1.1] L02     ||
+bit = 2                                                                                                               # | || [B.1.1] BIT_02  ||
+mask_hex = "0x0004"                                                                                                   # | || [B.1.1] MSK_02  ||
+req_hex = "0x0001"                                                                                                    # | || [B.1.1] REQ_02  ||
+id = "trit"                                                                                                           # | || [B.1.1] ID_02   ||
+floor = "Floor 2C"                                                                                                    # | || [B.1.1] FLR_02  ||
+hub_header = "include/bedrock/trit/trit.h"                                                                            # | || [B.1.1] HDR_02  ||
+spec_magic = "TRT5"                                                                                                   # | || [B.1.1] MAG_02  ||
+summary = "Balanced ternary DualRail cells, codec, arithmetic & Tryte5 cube"                                          # | || [B.1.1] SUM_02  ||
+[[limbs]]                                                                                                             # | || [B.1.1] L03     ||
+bit = 3                                                                                                               # | || [B.1.1] BIT_03  ||
+mask_hex = "0x0008"                                                                                                   # | || [B.1.1] MSK_03  ||
+req_hex = "0x0001"                                                                                                    # | || [B.1.1] REQ_03  ||
+id = "integrity"                                                                                                      # | || [B.1.1] ID_03   ||
+floor = "Floor 2D"                                                                                                    # | || [B.1.1] FLR_03  ||
+hub_header = "include/bedrock/integrity/integrity.h"                                                                  # | || [B.1.1] HDR_03  ||
+spec_magic = "INT5"                                                                                                   # | || [B.1.1] MAG_03  ||
+summary = "FNV-1a, CRC-32/32C, SHA-256 & ALGO-02 V2.1 triadic seal primitives"                                        # | || [B.1.1] SUM_03  ||
+[[limbs]]                                                                                                             # | || [B.1.1] L04     ||
+bit = 4                                                                                                               # | || [B.1.1] BIT_04  ||
+mask_hex = "0x0010"                                                                                                   # | || [B.1.1] MSK_04  ||
+req_hex = "0x0001"                                                                                                    # | || [B.1.1] REQ_04  ||
+id = "time"                                                                                                           # | || [B.1.1] ID_04   ||
+floor = "Floor 2E"                                                                                                    # | || [B.1.1] FLR_04  ||
+hub_header = "include/bedrock/time/time.h"                                                                            # | || [B.1.1] HDR_04  ||
+spec_magic = "TIM5"                                                                                                   # | || [B.1.1] MAG_04  ||
+summary = "Monotonic ticks, sunset calendar & Kairos fixed-step pacer"                                                # | || [B.1.1] SUM_04  ||
+[[limbs]]                                                                                                             # | || [B.1.1] L05     ||
+bit = 5                                                                                                               # | || [B.1.1] BIT_05  ||
+mask_hex = "0x0020"                                                                                                   # | || [B.1.1] MSK_05  ||
+req_hex = "0x0001"                                                                                                    # | || [B.1.1] REQ_05  ||
+id = "std"                                                                                                            # | || [B.1.1] ID_05   ||
+floor = "Floor 2F"                                                                                                    # | || [B.1.1] FLR_05  ||
+hub_header = "include/bedrock/std/std.h"                                                                              # | || [B.1.1] HDR_05  ||
+spec_magic = "STD5"                                                                                                   # | || [B.1.1] MAG_05  ||
+summary = "Freestanding zero-heap arena, ring/bitset & algo/fmt stdlib"                                               # | || [B.1.1] SUM_05  ||
+[[limbs]]                                                                                                             # | || [B.1.1] L06     ||
+bit = 6                                                                                                               # | || [B.1.1] BIT_06  ||
+mask_hex = "0x0040"                                                                                                   # | || [B.1.1] MSK_06  ||
+req_hex = "0x000F"                                                                                                    # | || [B.1.1] REQ_06  ||
+id = "vault"                                                                                                          # | || [B.1.1] ID_06   ||
+floor = "Floor 2G"                                                                                                    # | || [B.1.1] FLR_06  ||
+hub_header = "include/bedrock/vault/vault.h"                                                                          # | || [B.1.1] HDR_06  ||
+spec_magic = "VLT5"                                                                                                   # | || [B.1.1] MAG_06  ||
+summary = "5-Block Vault, Signet, Covenant, Scripture V2.1 & 144B Wire ABI"                                           # | || [B.1.1] SUM_06  ||
+# || | ---[ B.1.2: Floor 3A Registers & Floor 3B ISA Limbs (Bits 7..8, 0x0080..0x0100) ]------------------------------- | || [B.1.2] FL3_LMB ||
+# || | - - [ Group B.1.2.a: Two Floor 3 Execution Limbs (registers & isa) ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
+[[limbs]]                                                                                                             # | || [B.1.2] L07     ||
+bit = 7                                                                                                               # | || [B.1.2] BIT_07  ||
+mask_hex = "0x0080"                                                                                                   # | || [B.1.2] MSK_07  ||
+req_hex = "0x000D"                                                                                                    # | || [B.1.2] REQ_07  ||
+id = "registers"                                                                                                      # | || [B.1.2] ID_07   ||
+floor = "Floor 3A"                                                                                                    # | || [B.1.2] FLR_07  ||
+hub_header = "include/bedrock/registers/registers.h"                                                                  # | || [B.1.2] HDR_07  ||
+spec_magic = "REG5"                                                                                                   # | || [B.1.2] MAG_07  ||
+summary = "27 signed tribble RegBank (208B), pronouns, aliases & Option 4 CSRs"                                       # | || [B.1.2] SUM_07  ||
+[[limbs]]                                                                                                             # | || [B.1.2] L08     ||
+bit = 8                                                                                                               # | || [B.1.2] BIT_08  ||
+mask_hex = "0x0100"                                                                                                   # | || [B.1.2] MSK_08  ||
+req_hex = "0x008D"                                                                                                    # | || [B.1.2] REQ_08  ||
+id = "isa"                                                                                                            # | || [B.1.2] ID_08   ||
+floor = "Floor 3B"                                                                                                    # | || [B.1.2] FLR_08  ||
+hub_header = "include/bedrock/isa/isa.h"                                                                              # | || [B.1.2] HDR_08  ||
+spec_magic = "ISA5"                                                                                                   # | || [B.1.2] MAG_08  ||
+summary = "Paged ISA opcodes, fault syndrome, DAR grace & 256B TrapFrame"                                             # | || [B.1.2] SUM_08  ||
+# || | ---[ B.1.3: Floor 4A..4E System, Memory & Covenant Limbs (Bits 9..13, 0x0200..0x2000) ]------------------------- | || [B.1.3] FL4_LMB ||
+# || | - - [ Group B.1.3.a: Five Floor 4 System & Covenant Limbs (capabilities..sabbath) ] - - - - - - - - - - - - - -  | || [GRP] B.1.3.a   ||
+[[limbs]]                                                                                                             # | || [B.1.3] L09     ||
+bit = 9                                                                                                               # | || [B.1.3] BIT_09  ||
+mask_hex = "0x0200"                                                                                                   # | || [B.1.3] MSK_09  ||
+req_hex = "0x008D"                                                                                                    # | || [B.1.3] REQ_09  ||
+id = "capabilities"                                                                                                   # | || [B.1.3] ID_09   ||
+floor = "Floor 4A"                                                                                                    # | || [B.1.3] FLR_09  ||
+hub_header = "include/bedrock/capabilities/capabilities.h"                                                            # | || [B.1.3] HDR_09  ||
+spec_magic = "CAP5"                                                                                                   # | || [B.1.3] MAG_09  ||
+summary = "48-bit CPU capability rights, thermal shedding & @-7 HAL bus"                                              # | || [B.1.3] SUM_09  ||
+[[limbs]]                                                                                                             # | || [B.1.3] L10     ||
+bit = 10                                                                                                              # | || [B.1.3] BIT_10  ||
+mask_hex = "0x0400"                                                                                                   # | || [B.1.3] MSK_10  ||
+req_hex = "0x03CF"                                                                                                    # | || [B.1.3] REQ_10  ||
+id = "fs"                                                                                                             # | || [B.1.3] ID_10   ||
+floor = "Floor 4B"                                                                                                    # | || [B.1.3] FLR_10  ||
+hub_header = "include/bedrock/fs/fs.h"                                                                                # | || [B.1.3] HDR_10  ||
+spec_magic = "VFS5"                                                                                                   # | || [B.1.3] MAG_10  ||
+summary = "VaultFS 512B sector, 64B OFD1 descriptor, 13 extensions & T4 zones"                                        # | || [B.1.3] SUM_10  ||
+[[limbs]]                                                                                                             # | || [B.1.3] L11     ||
+bit = 11                                                                                                              # | || [B.1.3] BIT_11  ||
+mask_hex = "0x0800"                                                                                                   # | || [B.1.3] MSK_11  ||
+req_hex = "0x07DF"                                                                                                    # | || [B.1.3] REQ_11  ||
+id = "landmarks"                                                                                                      # | || [B.1.3] ID_11   ||
+floor = "Floor 4C"                                                                                                    # | || [B.1.3] FLR_11  ||
+hub_header = "include/bedrock/landmarks/landmarks.h"                                                                  # | || [B.1.3] HDR_11  ||
+spec_magic = "LMK5"                                                                                                   # | || [B.1.3] MAG_11  ||
+summary = "Physical arenas, W^X perms, Flight-Recorder ring & 256B boot handoff"                                      # | || [B.1.3] SUM_11  ||
+[[limbs]]                                                                                                             # | || [B.1.3] L12     ||
+bit = 12                                                                                                              # | || [B.1.3] BIT_12  ||
+mask_hex = "0x1000"                                                                                                   # | || [B.1.3] MSK_12  ||
+req_hex = "0x009D"                                                                                                    # | || [B.1.3] REQ_12  ||
+id = "embodiment"                                                                                                     # | || [B.1.3] ID_12   ||
+floor = "Floor 4D"                                                                                                    # | || [B.1.3] FLR_12  ||
+hub_header = "include/bedrock/embodiment/embodiment.h"                                                                # | || [B.1.3] HDR_12  ||
+spec_magic = "EMB5"                                                                                                   # | || [B.1.3] MAG_12  ||
+summary = "8-channel sensorium, concrete/bridge/mental senses & HUD presence"                                         # | || [B.1.3] SUM_12  ||
+[[limbs]]                                                                                                             # | || [B.1.3] L13     ||
+bit = 13                                                                                                              # | || [B.1.3] BIT_13  ||
+mask_hex = "0x2000"                                                                                                   # | || [B.1.3] MSK_13  ||
+req_hex = "0x0FDF"                                                                                                    # | || [B.1.3] REQ_13  ||
+id = "sabbath"                                                                                                        # | || [B.1.3] ID_13   ||
+floor = "Floor 4E"                                                                                                    # | || [B.1.3] FLR_13  ||
+hub_header = "include/bedrock/sabbath/sabbath.h"                                                                      # | || [B.1.3] HDR_13  ||
+spec_magic = "SAB5"                                                                                                   # | || [B.1.3] MAG_13  ||
+summary = "11-state Sabbath lifecycle FSM, quiesce fence & Selah idle display"                                        # | || [B.1.3] SUM_13  ||
+# || | ---[ B.1.4: Floor 5 Readers (Bit 14, 0x4000) & Floor 4F MSB Quarantine (Bit 15, 0x8000) ]----------------------- | || [B.1.4] FL5_QRN ||
+# || | - - [ Group B.1.4.a: Top-Floor Dual Readers (0x4000) & MSB Quarantine (0x8000) ] - - - - - - - - - - - - - - -   | || [GRP] B.1.4.a   ||
+[[limbs]]                                                                                                             # | || [B.1.4] L14     ||
+bit = 14                                                                                                              # | || [B.1.4] BIT_14  ||
+mask_hex = "0x4000"                                                                                                   # | || [B.1.4] MSK_14  ||
+req_hex = "0x0003"                                                                                                    # | || [B.1.4] REQ_14  ||
+id = "readers"                                                                                                        # | || [B.1.4] ID_14   ||
+floor = "Floor 5"                                                                                                     # | || [B.1.4] FLR_14  ||
+hub_header = "include/bedrock/readers/readers.h"                                                                      # | || [B.1.4] HDR_14  ||
+spec_magic = "RDR5"                                                                                                   # | || [B.1.4] MAG_14  ||
+summary = "17-leaf dual TOML/.tablet readers hub (0x1FFFF, mounted last)"                                             # | || [B.1.4] SUM_14  ||
+[[limbs]]                                                                                                             # | || [B.1.4] L15     ||
+bit = 15                                                                                                              # | || [B.1.4] BIT_15  ||
+mask_hex = "0x8000"                                                                                                   # | || [B.1.4] MSK_15  ||
+req_hex = "0x0FDF"                                                                                                    # | || [B.1.4] REQ_15  ||
+id = "quarantine"                                                                                                     # | || [B.1.4] ID_15   ||
+floor = "Floor 4F"                                                                                                    # | || [B.1.4] FLR_15  ||
+hub_header = "include/bedrock/quarantine/quarantine.h"                                                                # | || [B.1.4] HDR_15  ||
+spec_magic = "QRN5"                                                                                                   # | || [B.1.4] MAG_15  ||
+summary = "MSB Quarantine airlock, 96B capsule & 48B human choice card"                                               # | || [B.1.4] SUM_15  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Stack-Only Floor 6 Capstone POD Layouts (`[[pod_layouts]]`, Zero Pad) | Z=0 CHAMBER ]--------+ || [B.2] PODS      ||
+# || | DOC: WHAT - Locks exact sizes, alignments & byte offsets for `BDK5`, `cfg`, `flight_card` & `chassis_probe`.     | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures C99..C23, C++20..23, Go CGO & Rust `#[repr(C)]` share zero-pad Floor 6 binary contracts.     | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Four `[[pod_layouts]]` entries map every byte of `bedrock.h` O.4.3 structs explicitly.               | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Floor 6 Capstone Spec Table (`BDK5` 128B) & Control/Probe PODs ]------------------------------------ | || [B.2.1] POD_LST ||
+# || | - - [ Group B.2.1.a: Four Zero-Pad Capstone POD Layouts (BDK5, Cfg, FC, Probe) ] - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+[[pod_layouts]]                                                                                                       # | || [B.2.1] POD_1   ||
+c_struct = "omnicode_bedrock_spec_table_t"                                                                            # | || [B.2.1] ST_1    ||
+magic = "BDK5"                                                                                                        # | || [B.2.1] MG_1    ||
+bytes = 128                                                                                                           # | || [B.2.1] SZ_1    ||
+align_bytes = 4                                                                                                       # | || [B.2.1] AL_1    ||
+field_map = "0..3 mag|4..19 u16(prs=43)|20..51 req[16]|52..59 u8|60..127 pad[68]"                                     # | || [B.2.1] FM_1    ||
+[[pod_layouts]]                                                                                                       # | || [B.2.1] POD_2   ||
+c_struct = "omnicode_bedrock_cfg_t"                                                                                   # | || [B.2.1] ST_2    ||
+magic = "NONE"                                                                                                        # | || [B.2.1] MG_2    ||
+bytes = 8                                                                                                             # | || [B.2.1] SZ_2    ||
+align_bytes = 2                                                                                                       # | || [B.2.1] AL_2    ||
+field_map = "0..1 rev(5)|2..3 def_mask|4 req_all|5 strict_drl|6 explicit|7 pad(0)"                                    # | || [B.2.1] FM_2    ||
+[[pod_layouts]]                                                                                                       # | || [B.2.1] POD_3   ||
+c_struct = "omnicode_bedrock_flight_card_t"                                                                           # | || [B.2.1] ST_3    ||
+magic = "NONE"                                                                                                        # | || [B.2.1] MG_3    ||
+bytes = 20                                                                                                            # | || [B.2.1] SZ_3    ||
+align_bytes = 4                                                                                                       # | || [B.2.1] AL_3    ||
+field_map = "0..3 rev|4..5 active|6..7 baton|8..11 lmb/req/src/cmt|12..18 s1..fin|19 err_subcode_lo"                  # | || [B.2.1] FM_3    ||
+[[pod_layouts]]                                                                                                       # | || [B.2.1] POD_4   ||
+c_struct = "omnicode_chassis_probe_t"                                                                                 # | || [B.2.1] ST_4    ||
+magic = "NONE"                                                                                                        # | || [B.2.1] MG_4    ||
+bytes = 12                                                                                                            # | || [B.2.1] SZ_4    ||
+align_bytes = 4                                                                                                       # | || [B.2.1] AL_4    ||
+field_map = "0..3 arch/end|4..7 cacheline/simd|8..11 tier_id/rev (Stage-0 trunk probe)"                               # | || [B.2.1] FM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: {Circle} Twelve Deterministic Floor 6 Golden Vectors (`[[golden_vectors]]`) | Z=0 CHAMBER ]-------------+ || [B.3] VECTORS   ||
+# || | DOC: WHAT - Pins 12 shared capstone vectors verifying DAG closure, DualRail16 traps, BDK5 & 43/328 quotas.       | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors C CTest probes, Rust system witnesses & Track 7 pull-up to one verified Floor 6 contract.    | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Twelve `[[golden_vectors]]` records span bare trunk, Pass-1, Full 0xFFFF & all 6 error subcodes.     | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: DAG Closure, DualRail16 Contradiction & Capstone Fault Vectors (V01..V12) ]------------------------- | || [B.3.1] VECS    ||
+# || | - - [ Group B.3.1.a: Nominal Stage Masks & 221-State Coherence Vectors (V01..V05) ] - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V01     ||
+id = "V01_BARE_TRUNK_0x0000"                                                                                          # | || [B.3.1] V01_ID  ||
+input = "bare #include bedrock.h -> active_mask=0x0000 | neg=0x0000"                                                  # | || [B.3.1] V01_IN  ||
+expected = "0:AWAIT (0x05E6) | prelude+chassis only | zero leaf bloat"                                                # | || [B.3.1] V01_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V02     ||
+id = "V02_PASS1_COMPAT_0x003F"                                                                                        # | || [B.3.1] V02_ID  ||
+input = "OMNI_BEDROCK_MASK_PASS1 == 0x003F (ASM/config compat pin)"                                                   # | || [B.3.1] V02_IN  ||
+expected = "0:AWAIT (0x05E6) | coherent=true | 6 lower bits closed"                                                   # | || [B.3.1] V02_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V03     ||
+id = "V03_PASS1_16BIT_CLOSURE_0x408F"                                                                                 # | || [B.3.1] V03_ID  ||
+input = "omni_bedrock_close_mask(0x408F) -> sentinels..registers|readers"                                             # | || [B.3.1] V03_IN  ||
+expected = "0:AWAIT (0x05E6) | exact fixed-point 0x408F | coherent=true"                                              # | || [B.3.1] V03_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V04     ||
+id = "V04_FULL_16_LIMB_0xFFFF"                                                                                        # | || [B.3.1] V04_ID  ||
+input = "pos_mask=0xFFFF | neg_mask=0x0000 | rev=5 | BDK5 valid"                                                      # | || [B.3.1] V04_IN  ||
+expected = "+1:PROCEED | err=0 | baton_mask=0xFFFF | 16/16 limbs active"                                              # | || [B.3.1] V04_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V05     ||
+id = "V05_EXHAUSTIVE_221_COHERENT_STATES"                                                                             # | || [B.3.1] V05_ID  ||
+input = "sweep mask 0x0000..0xFFFF through omni_bedrock_mask_is_coherent"                                             # | || [B.3.1] V05_IN  ||
+expected = "exactly 221/65536 coherent masks | REQ[i] < (1<<i) for all i"                                             # | || [B.3.1] V05_EX  ||
+# || | - - [ Group B.3.1.b: Adversarial Fault, Closure & Trainyard Quota Vectors (V06..V12) ] - - - - - - - - - - - -   | || [GRP] B.3.1.b   ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V06     ||
+id = "V06_DUAL_RAIL16_CONFLICT_0x05E4"                                                                                # | || [B.3.1] V06_ID  ||
+input = "pos_mask=0x0001 | neg_mask=0x0001 (pos & neg != 0)"                                                          # | || [B.3.1] V06_IN  ||
+expected = "-1:ROLLBACK | out_err=0x05E4 (OMNI_BEDROCK_ERR_DUAL_RAIL16)"                                              # | || [B.3.1] V06_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V07     ||
+id = "V07_INCOHERENT_DAG_0x05E3"                                                                                      # | || [B.3.1] V07_ID  ||
+input = "pos_mask=0x8000 (quarantine without REQ 0x0FDF) | neg=0x0000"                                                # | || [B.3.1] V07_IN  ||
+expected = "-1:ROLLBACK | out_err=0x05E3 (OMNI_BEDROCK_ERR_INCOHERENT_DAG)"                                           # | || [B.3.1] V07_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V08     ||
+id = "V08_VOID_OR_POISON_REV_0x05E1"                                                                                  # | || [B.3.1] V08_ID  ||
+input = "interface_rev == 0 or interface_rev == 0xFFFF (poison)"                                                      # | || [B.3.1] V08_IN  ||
+expected = "NULL:HALT (-2) | err=0x05E1 (OMNI_BEDROCK_ERR_VOID_REV)"                                                  # | || [B.3.1] V08_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V09     ||
+id = "V09_CORRUPT_BDK5_MAGIC_0x05E2"                                                                                  # | || [B.3.1] V09_ID  ||
+input = "spec_magic != 0x354B4442 on omni_bedrock_table_validate"                                                     # | || [B.3.1] V09_IN  ||
+expected = "NULL:HALT (-2) | err=0x05E2 (OMNI_BEDROCK_ERR_SPEC_SEAL)"                                                 # | || [B.3.1] V09_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V10     ||
+id = "V10_CFG_NULL_SINK_0x05E5"                                                                                       # | || [B.3.1] V10_ID  ||
+input = "out == OMNI_NULL on table_fallback or flight_card"                                                           # | || [B.3.1] V10_IN  ||
+expected = "-1:ROLLBACK | err=0x05E5 | zero null dereference"                                                         # | || [B.3.1] V10_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V11     ||
+id = "V11_ONE_PASS_CLOSURE_QUARANTINE"                                                                                # | || [B.3.1] V11_ID  ||
+input = "omni_bedrock_close_mask(0x8000) single descending 15->0 sweep"                                               # | || [B.3.1] V11_IN  ||
+expected = "0x8FDF | coherent==true | idempotent on second pass"                                                      # | || [B.3.1] V11_EX  ||
+[[golden_vectors]]                                                                                                    # | || [B.3.1] V12     ||
+id = "V12_FOUNDATION_TRAINYARD_QUOTAS"                                                                                # | || [B.3.1] V12_ID  ||
+input = "BDK5 table vs registry.toml, bedrock_config.toml & error_codes.toml"                                         # | || [B.3.1] V12_IN  ||
+expected = "103 headers | 43 schema pairs | 21 tables | 328 valves | 599 codes"                                       # | || [B.3.1] V12_EX  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Complete 16-circuit map showing how every Track 0 floor stacks with zero circular loops.: || [B.4] HUMAN     ||
+# ||   : For Intermediate Developers: Pairs 16 limbs (`REQ[0..15]`), 4 POD layouts (`BDK5` 128B) & 12 golden vectors.   : || [B.4] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Rank-0 Floor 6 SSOT (`limbs=16`, `pods=4`, `vectors=12`, `221/65536`).   : || [B.4] ENGINE    ||
+# ||   : @body_contract class=toml_body.data | archetype=data_contract | limbs=16 | pods=4 | vectors=12 | no_leak=true  : || [B.4] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=7                                 : || [B.4] CONTRACT+ ||
+# ||   : All 16 monotonic limbs, 4 PODs & 12 golden vectors locked; handing over cleanly to Block 4 Audit Gate.         : || [B.4] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 6 4x4 Proofs & DAR   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Floor 6 Capstone 4x4 Bench (class=toml_audit.data | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit.data : Floor 6 Bedrock Capstone ABI (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).     | || [A.0] HOST_CLS  ||
+# || | - [A.1..A.6] [VERIFY] 16/7/103/43/328 | [VALIDATE] DualRail16/DAG | [ASSERT] C/Rust parity | [EMERGE]+[PROOF].   | || [A.0] STEPS     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floor 6 Quotas & DAG Calipers) | Z=0 ALWAYS_PASS ]--------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks 16 limbs, 7 floors, 103 headers, 43 pairs, 328 valves, 221 DAG states & 128B BDK5 magic.       | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any limb-DAG or quota skew halts immediately before higher Tracks link against `bedrock.h`.          | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` mirrors `include/bedrock/bedrock.h` O.3.1 & `data/registry.toml` 1:1.           | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+# || | - - [ Group A.1.1.a: Floor 6 Limb, Header, Pair, Valve & DAG State Quotas ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+expected_limbs = 16                                                                                                   # | || [A.1.1] LMB16   ||
+expected_floors = 7                                                                                                   # | || [A.1.1] FLR7    ||
+expected_headers = 103                                                                                                # | || [A.1.1] HDR103  ||
+expected_stubs = 0                                                                                                    # | || [A.1.1] STUB0   ||
+expected_schema_pairs = 43                                                                                            # | || [A.1.1] PRS43   ||
+expected_config_valves = 328                                                                                          # | || [A.1.1] VLV328  ||
+expected_coherent_states = 221                                                                                        # | || [A.1.1] COH221  ||
+expected_golden_vectors = 12                                                                                          # | || [A.1.1] VEC12   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Rejects DualRail16 `pos&neg!=0` (`0x05E4`), incoherent DAG (`0x05E3`), poison rev & bad BDK5 magic.  | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Track 0's master breaker box fails closed on contradictions or cycles with zero undefined UB. | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares negative exits verified by Floor 6 CTest & Rust `bedrock.rs`.          | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: DualRail16, Incoherent DAG & Poison/BDK5 Negative Exits ] - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_dual_rail16_conflict = "returns -1:ROLLBACK (0x05E4) when pos_mask & neg_mask != 0"                            # | || [A.2.1] DRL_FLT ||
+reject_incoherent_dag = "returns -1:ROLLBACK (0x05E3) when any bit lacks its downward REQ[i]"                         # | || [A.2.1] DAG_FLT ||
+reject_poison_or_bad_bdk5 = "triggers NULL:HALT (0x05E1/0x05E2) on rev 0/0xFFFF or corrupt BDK5"                      # | || [A.2.1] HLT_FLT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Verifies 1:1 parity across `bedrock.{toml,tablet}`, `bedrock.h`, `registry.toml` & Floor 6 CTest.    | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps 16 limbs, `REQ[0..15]`, 43 pairs & 328 valves synchronized across C, Rust, CMake & stone.      | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `omnicheck`, `ctest -L floor6_orchestrator` & `track0_playtest` read-only.                      | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Twin Parity, Seal & Floor 6 CTest Live Verification ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml -v data/abi/bedrock/bedrock.toml"                                                    # | || [A.3.1] TOMLCHK ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/bedrock/bedrock.tablet"                                              # | || [A.3.1] TAB_CHK ||
+omnicheck_seal = "omnicheck seal --verify data/abi/bedrock/bedrock.*"                                                 # | || [A.3.1] SEALCHK ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 -L floor6_orchestrator --output-on-failure"                      # | || [A.3.1] CTEST   ||
+relational_invariant = "bedrock.{toml,tablet} (16 limbs, REQ[0..15], 43 pairs) == bedrock.h"                          # | || [A.3.1] REL_INV ||
+below_clear_action = "flag 16-Limb DAG / BDK5 Layout / Twin Parity drift (< +1:CLEAR)"                                # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models Rank-0 Bedrock ABI -> Floor 6 `bedrock.h` -> Tracks 1..7, FaithNet & Cornerstone + DAR map.   | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Track 0 is the Foundation Trainyard: upward Tracks pull cleanly from here with zero reverse cycles.  | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every capstone drift cleanly.        | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Forward Trainyard DAG & Capstone Halting Gate ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Rank-0 Bedrock Capstone -> bedrock.h -> Tracks 1..7, FaithNet, RPG"                             # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_track0_foundation_trainyard_to_higher_tracks"                                           # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if REQ[i] >= (1<<i), BDK5 magic corrupts, or V2 seal breaks"                            # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: T4 Clear, Catch, Throw & Tripwire Signal Mapping ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> 16 limbs, 221 DAG states, BDK5 128B & 43/328 quotas match bedrock.tablet"                   # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Coherent partial stage (0x0000/0x003F/0x408F) resting cleanly at 0:AWAIT"                       # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> DualRail16 0x05E4 conflict or incoherent DAG 0x05E3 via [audit.dar]"                        # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> Poison rev 0xFFFF, corrupt BDK5 magic, or broken V2 seal"                           # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Matrix ([audit.dar]) ]------------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: R20..R5 Floor 6 Recovery Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.3.a   ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 16/103/43/328 pins"                      # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=include/bedrock/bedrock.h | res=R10 | restore=enforce DualRail16"                  # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=bedrock.tablet | res=R15 | restore=align ROOM 2.1..3.3 1:1"                      # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=Tracks 1..7 | res=R5 | restore=sync BDK5 128B | halt=NULL"                        # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Collapses A.1..A.4 verdicts into one Valid/Sound Proof Sheet before Block 5 consumer handoff.        | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures Floor 6 capstone ABI truth is Sound before Tracks 1..7 bind against `bedrock.h`.             | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` bound directly by Block 5 `[closing.seal]`.                   | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid vs Sound Proof Sheet ([audit.proof_sheet]) ]-------------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Pre-Closing Verdict & Escalation Seal ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.5.1.a   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Verifies the 16-circuit wiring map has zero loops before any higher Track builds on it. : || [A.6] HUMAN     ||
+# ||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet to `bedrock.h` 1:1.  : || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `toml_audit.data` locking Floor 6 `BDK5` capstone ABI.   : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.data | archetype=data_contract | verify=true | validate=true                  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.data | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]----------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing.data : Floor 6 Bedrock Capstone closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).     | || [C.0] CLASS     ||
+# || | - [C.1..5]  [PLAY] handoff, [PROJECT] 4 exits+rails, [RECORD] Proof Card, [COMMIT] contract & [WITNESS] 3rd key. | || [C.0] ITEMS     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Pairs 1:1 with `bedrock.tablet`, routing Floor 6 capstone ABI truth to Tracks 1..7 & FaithNet/RPG.   | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: downstream Tracks check Block 4 A.5 Proof Sheet before linking `bedrock.h`.     | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Lists exact orchestrator, stone twin & 4 ecosystem baton consumers in `[closing.handoff]`.           | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Twin Binding & Four Ecosystem Track Consumers ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:include/bedrock/bedrock.h"                                                                    # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/bedrock/bedrock.tablet"                                                              # | || [C.1.1] PAIR    ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:include/bedrock/bedrock.h",                                                                              # | || [C.1.1] BDK_0   ||
+    "track_1:millennium_os_kernel",                                                                                   # | || [C.1.1] TRACK_1 ||
+    "track_2:omnicode_transpiler",                                                                                    # | || [C.1.1] TRACK_2 ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1.1] TRACK_7 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 exits and bounded Double-Rail reverse-walk recovery.      | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.   | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits walk `Closing <-- Audit` up to Block 2/1 rulers before locking the gate.      | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 16 limbs, 221 DAG states & BDK5 128B match bedrock.tablet 1:1"                          # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Healthy standby held cleanly for Post-Wave-D polish & Stage 3 Rust wiring"                      # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches DualRail16 0x05E4 or DAG 0x05E3 skew"                       # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Floor 6 ABI"                            # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Forward Path, Reverse Walk & Single/Double HALT Rules ] - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Floor 6 capstone proof bench)"                        # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Floor 6 capstone drift; shifts to 0:AWAIT cleanly"                       # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Floor 6 Capstone ABI for Operator"                        # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Floor 6 Seal ([closing.seal]) | Z=0 RECORD ]------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Closing Proof Card (`[closing.seal]`).         | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over non-PROCEED Proof Sheets.       | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles A.5 `t4_verdict` + `bedrock.tablet` parity prior to `[COMMIT]` evaluation.                | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof-Bound State & 5-Block Reconciliation Seal ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.3 (16 limbs 0xFFFF | 221 DAG | BDK5 128B | 12 vectors)"                                    # | || [C.3.1] BODY    ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_BEDROCK_TOML_SEALED"                                                                           # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing.data | archetype=data_contract_closing | role=abi_dataset                 : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4      : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard                         : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ subsections=4 | groups=4                                                                    : || [C.4] SUBS_GRP  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms Track 0's 16-circuit master breaker box is wired with zero loops.              : || [C.5] HUMAN     ||
+# ||   : For Intermediate Developers: Links 16 limbs, `BDK5` 128B & `103/43/328` quotas cleanly to Block 4 A.5 Proof.   : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Pairs 1:1 with `bedrock.tablet`, locking 4 ecosystem Track batons.       : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : 16 limbs, 221 DAG states & BDK5 128B match `bedrock.tablet`; baton clear.   : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending Post-Wave-D polish & Stage 3 Rust wiring.   : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints DualRail16 0x05E4, DAG 0x05E3, or twin drift.        : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Poison rev 0xFFFF, corrupt BDK5 magic, or broken seal locks Floor 6 ABI.    : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Ecclesiastes 11:2 (open:WEB) [C72.23[--+0+]]                                              : || [C.5] 3RD_KEY   ||
+# ||   :   "Give a portion to seven, yes, even to eight; for you don't know what evil will be on the earth."            : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

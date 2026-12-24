@@ -155,7 +155,7 @@ fn test_harness_sec2_never_fail_rejects_blank_inputs() {                        
 // Section 3: Invariants (Crate Version & 12B/208B/256B Core Struct ABI Bounds)                                      // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_harness_sec3_invariants_size_and_version() {                                                                 // | || [A.3] T3_FN     ||
-    assert_eq!(omnicode_track0::TRACK0_CRATE_VERSION, "0.1.3");                                                      // | || [A.3] T3_VR     ||
+    assert_eq!(omnicode_track0::TRACK0_CRATE_VERSION, "0.2.0");                                                      // | || [A.3] T3_VR     ||
     assert_eq!(core::mem::size_of::<omnicode_track0::ChassisProbe>(), EXPECTED_CHASSIS_BYTES);                       // | || [A.3] T3_CP     ||
     assert_eq!(core::mem::size_of::<omnicode_track0::RegBank>(), 208);                                               // | || [A.3] T3_RB     ||
     assert_eq!(                                                                                                      // | || [A.3] T3_AB1    ||

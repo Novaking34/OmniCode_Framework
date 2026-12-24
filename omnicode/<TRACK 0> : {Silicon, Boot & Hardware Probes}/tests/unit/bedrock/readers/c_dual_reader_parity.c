@@ -4,7 +4,7 @@
 // +======================================================================================================================+===================+
 // || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
 // || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
-// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 18 dual readers, 40 pairs & 1 MiB bufs.  | || [M.0] ITEM_2    ||
+// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 18 dual readers, 43 pairs & 1 MiB bufs.  | || [M.0] ITEM_2    ||
 // || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
 // || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect live parity summary.    | || [M.0] ITEM_4    ||
 // || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
@@ -29,21 +29,21 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Polyglot C/C++ Live Dual-Reader Verifier                                        | || [M.4] SYSTEM    ||
-// || | @role          Verify 18 Specialized Dual Readers, 40 Schema Pairs, RDR5/BDK5, 64B OFD1 & 208B/256B RegBank     | || [M.4] ROLE      ||
+// || | @role          Verify 18 Specialized Dual Readers, 43 Schema Pairs, RDR5/BDK5, 64B OFD1 & 208B/256B RegBank     | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1 MiB Zero-Heap Static Buffers; OMNI_NULL)      | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-heap | C99/C11/C17/C23/C++20/C++23 hosted stdio live disk verifier (-Werror -Wpedantic)     | || [M.5] PROFILE   ||
-// || | @scale         1 MiB static buffers | 18 specialized dual readers | 40 schema pairs | 19 error shards | OFD1    | || [M.5] SCALE     ||
+// || | @scale         1 MiB static buffers | 18 specialized dual readers | 43 schema pairs | 19 error shards | OFD1    | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
 // || | @format        c_probe | live_disk_dual_reader_parity | 4x4_dar_audit                                           | || [EXT] FORMAT    ||
-// || | @width_ladder  BEDROCK_NEED_ALL(0xFFFF) -> READERS(0x1FFFF) -> 18 Dual Readers -> 40 Pairs -> 19 Shards         | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT=0xF3/FF | RBK=0xF4/F9/FB | AWAIT=0xF5 | 0xFFFF/0x1FFFF | 40 Pairs | 1 MiB Static Bufs  | || [EXT] ENVELOPE  ||
-// || | @tags          domain:tests subsystem:c_parity subsystems:3 class:c_probe floor:5 limb:0x4000 pairs:40          | || [EXT] CUSTOM    ||
+// || | @width_ladder  BEDROCK_NEED_ALL(0xFFFF) -> READERS(0x1FFFF) -> 18 Dual Readers -> 43 Pairs -> 19 Shards         | || [EXT] LADDER    ||
+// || | @envelope      NULL:HALT=0xF3/FF | RBK=0xF4/F9/FB | AWAIT=0xF5 | 0xFFFF/0x1FFFF | 43 Pairs | 1 MiB Static Bufs  | || [EXT] ENVELOPE  ||
+// || | @tags          domain:tests subsystem:c_parity subsystems:3 class:c_probe floor:5 limb:0x4000 pairs:43          | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/bedrock.h (NEED_ALL=1 ONLY) | reads: data/abi/*, data/profiles/*, config/*           | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body; pure 7-bit ASCII).   | || [M.6] INVAR 1   ||
 // || |                2. Single-entry #define OMNI_BEDROCK_NEED_ALL 1 + #include "bedrock/bedrock.h" proves 0xFFFF.    | || [M.6] INVAR 2   ||
-// || |                3. Zero heap allocations; 1 MiB static buffers; OMNI_NULL everywhere; 18 dual readers + 40 pairs.| || [M.6] INVAR 3   ||
+// || |                3. Zero heap allocations; 1 MiB static buffers; OMNI_NULL everywhere; 18 dual readers + 43 pairs.| || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
 // ||   : @scripture_kjv Genesis 31:49                                                                                  : || [Z:-1] KJV (0)  ||
@@ -53,13 +53,13 @@
 // ||   :    and his truth toward my master. As for me, Yahweh has led me in the way to the house of my                 : || [Z:-1] LIGHT2   ||
 // ||   :    master's relatives.\""                                                                                     : || [Z:-1] LIGHT3   ||
 // ||   : @principle Polyglot C99..C23 and C++20..C++23 harness proves dual-reader parity, 64B alignment, and traps     : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:a1e146d3af52f453e90d21fe:940ff7ac9a2af2b6b1b416a4f25a7049050eac9356431c82      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:78b0fa7d5ebb27693bee8250:3855a66bd2b4129bdf9ed971e055197b8f469fba95cd7e0a      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: Compiles across 6 C/C++ dialects to test every Track 0 data & config pair on disk.   : || [M.8] HUMAN     ||
 // ||   :   For Systems Programmers & Architects: Proves single-entry bedrock.h NEED_ALL (0xFFFF / 0x1FFFF), all 18     : || [M.8] ENGINE    ||
-// ||   :     specialized dual readers, all 40 schema pairs, 19 error shards, 64B OFD1, RDR5/BDK5 & 208B/256B RegBank.  : || [M.8] ENGINE+   ||
+// ||   :     specialized dual readers, all 43 schema pairs, 19 error shards, 64B OFD1, RDR5/BDK5 & 208B/256B RegBank.  : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
 // ||   : @metadata_contract archetype=c_probe | modules=10 | tags=24 | seal=V2 | wx_safe=false | no_leak=true          : || [M.9] CONTRACT  ||
@@ -75,7 +75,7 @@
 // || | - [class]  c_probe : Hosted C99..C++23 Floor 5 live parity driver (single-entry bedrock.h NEED_ALL + <stdio.h>).| || [O.0] HOST_CLS  ||
 // || | - [O.1]    Hosted Std Headers      : Mounts <stdint.h> and <stdio.h> for bounded read-only disk fixture loading.| || [O.0] ITEM_1    ||
 // || | - [O.2]    Single-Entry Bedrock    : #define OMNI_BEDROCK_NEED_ALL 1 + #include "bedrock/bedrock.h" ONLY.       | || [O.0] ITEM_2    ||
-// || | - [O.3]    Caps & T4 Verdict Enum  : 1 MiB static buffer cap, 40 schema pairs, 19 shards & T4 verdict ontology. | || [O.0] ITEM_3    ||
+// || | - [O.3]    Caps & T4 Verdict Enum  : 1 MiB static buffer cap, 43 schema pairs, 19 shards & T4 verdict ontology. | || [O.0] ITEM_3    ||
 // || | - [O.4]    Bounded Disk I/O Helpers: Fixed path joiner, 1 MiB zero-heap file loader & pure C string equality.   | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate: Everyday/Systems lens & @intake_posture contract yielding to Block 3.      | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -96,15 +96,15 @@
 #include "bedrock/bedrock.h"                                                                                         // | || [O.2] INC_BDRK  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Zero-Heap 1 MiB Buffer Caps, Schema Quotas & T4 Verdict Ontology | Z=0 BOUNDS ]------------------------+ || [O.3] BOUNDS    ||
-// || | DOC: WHAT - Hoists 1 MiB static file cap, 4096B path cap, 40 pairs, 19 shards, 18 readers & T4 verdict enum.    | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Hoists 1 MiB static file cap, 4096B path cap, 43 pairs, 19 shards, 18 readers & T4 verdict enum.    | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Eliminates magic literals in Block 3 and gives large expanded data twins ample 1 MiB static space.  | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Defines immutable unsigned caps and omnicode_c_parity_verdict (+1/0/-1/-2) in O.3.1.                | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Static Caps, Table Quotas & Quad-State Verdict Ontology ]------------------------------------------ | || [O.3.1] CAPS    ||
 #define OMNI_TEST_BUF_CAP OMNI_U_CONST(1048576)                                                                      // | || [O.3] DEF_BUF   ||
 #define OMNI_TEST_PATH_CAP OMNI_U_CONST(4096)                                                                        // | || [O.3] DEF_PATH  ||
-#define OMNI_PARITY_SCHEMA_PAIR_COUNT OMNI_U_CONST(40)                                                               // | || [O.3] DEF_PAIR  ||
+#define OMNI_PARITY_SCHEMA_PAIR_COUNT OMNI_U_CONST(43)                                                               // | || [O.3] DEF_PAIR  ||
 #define OMNI_PARITY_ERROR_SHARD_COUNT OMNI_U_CONST(19)                                                               // | || [O.3] DEF_ERR   ||
-#define OMNI_PARITY_EXTRA_PAIR_COUNT OMNI_U_CONST(14)                                                                // | || [O.3] DEF_XTRA  ||
+#define OMNI_PARITY_EXTRA_PAIR_COUNT OMNI_U_CONST(17)                                                                // | || [O.3] DEF_XTRA  ||
 #define OMNI_PARITY_MIN_CFG_TABLES OMNI_U_CONST(21)                                                                  // | || [O.3] DEF_CFGT  ||
 #define OMNI_PARITY_TOKEN_LEN_WHOSE OMNI_U_CONST(5)                                                                  // | || [O.3] DEF_WH    ||
 #define OMNI_PARITY_TOKEN_LEN_RIGHTS OMNI_U_CONST(6)                                                                 // | || [O.3] DEF_RG    ||
@@ -139,7 +139,7 @@ enum omnicode_c_parity_verdict {                                                
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Bounded Path Join, 1 MiB Static File Reader & String Equality | Z=0 SURFACE ]--------------------------+ || [O.4] SURFACE   ||
 // || | DOC: WHAT - Provides zero-heap path joining, 1 MiB static file reading, and exact byte-wise C string equality.  | || [O.4] DOC_WHAT  ||
-// || | DOC: WHY  - Loads all 40 TOML/.tablet schema pairs from disk without malloc or unbounded path concatenation.    | || [O.4] DOC_WHY   ||
+// || | DOC: WHY  - Loads all 43 TOML/.tablet schema pairs from disk without malloc or unbounded path concatenation.    | || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - Uses fixed stack path arrays, OMNI_NULL checks, and shared static 1 MiB toml/tablet read buffers.   | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Shared 1 MiB Static Fixture Buffers & Pure Bounded I/O Helpers ]----------------------------------- | || [O.4.1] IO_HELP ||
 static char g_parity_toml_buf[OMNI_TEST_BUF_CAP];                                                                    // | || [O.4] G_TBUF    ||
@@ -203,7 +203,7 @@ static bool str_eq_c(const char *a, const char *b) {                            
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Loads every real Track 0 file into fixed 1 MiB buffers without malloc or heap growth.  : || [Z:-1] HUMAN    ||
 // ||   : For Systems Programmers & Architects: Hosted test harness proving single-entry bedrock.h NEED_ALL (0xFFFF)    : || [Z:-1] ENGINE   ||
-// ||   :   exposes all 18 Floor 5 readers, RDR5/BDK5 PODs, 64B OFD1 wire & 40 disk schema twins cleanly.               : || [Z:-1] ENGINE+  ||
+// ||   :   exposes all 18 Floor 5 readers, RDR5/BDK5 PODs, 64B OFD1 wire & 43 disk schema twins cleanly.               : || [Z:-1] ENGINE+  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture class=c_probe | hosted_io=true | zero_heap=true | omni_null=true | buf_cap=1048576            : || [O.6] PROMISE   ||
@@ -212,14 +212,14 @@ static bool str_eq_c(const char *a, const char *b) {                            
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Live Triangles, 18 Specialized Readers & 40 Pairs          || [Z:+1] BODY     ||
-// || Level 2 Cogs: [B.0] Org | [B.1] Sentinels/Regs | [B.2] 18 Specialized Dual Readers | [B.3] 40 Pairs & Traps | B.4   || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Live Triangles, 18 Specialized Readers & 43 Pairs          || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Org | [B.1] Sentinels/Regs | [B.2] 18 Specialized Dual Readers | [B.3] 43 Pairs & Traps | B.4   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Org Chart & Floor 5 Live Parity Cogs (B.1..B.3 -> B.4) | Z=0 NAVIGATION MAP ]-----------------+ || [B.0] Z=0 BOX   ||
-// || | B.0 Internal Flow (Y-Space): [O.6] -> [B.1] Sent/Reg Triangles -> [B.2] 18 Dual Readers -> [B.3] 40 Pairs -> B4 | || [B.0] FLOW      ||
+// || | B.0 Internal Flow (Y-Space): [O.6] -> [B.1] Sent/Reg Triangles -> [B.2] 18 Dual Readers -> [B.3] 43 Pairs -> B4 | || [B.0] FLOW      ||
 // || | - [B.1] [Square]   Core Triangles       : 13-Sentinel & 27-Register TOML/tablet/compiled parity + trace checks. | || [B.0] COG_1     ||
 // || | - [B.2] <Triangle> 18 Specialized Duals : Live disk dual verification across all 18 domain/config/profile twins.| || [B.0] COG_2     ||
-// || | - [B.3] {Circle}   40 Pairs, Traps & RB : 40/40 schema V2 seals, 19 error shards, 64B OFD1, RegBank & W^X traps.| || [B.0] COG_3     ||
+// || | - [B.3] {Circle}   43 Pairs, Traps & RB : 43/43 schema V2 seals, 19 error shards, 64B OFD1, RegBank & W^X traps.| || [B.0] COG_3     ||
 // || | - [B.4]            Dual WHY & Contract  : Locks zero-heap 3-subsystem c_probe body contract before Block 4.     | || [B.0] COG_4     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Sentinels & Registers Disk Triangle Verifiers | Z=0 COGS ]------------------------------------+ || [B.1] Z=0 BOX   ||
@@ -641,9 +641,10 @@ typedef struct c_parity_pair {                                                  
   const char *tm;                                                                                                    // | || [B.3] PP_TM     ||
   const char *tb;                                                                                                    // | || [B.3] PP_TB     ||
 } c_parity_pair_t;                                                                                                   // | || [B.3] ST_PPE    ||
-/** @brief Verifies all 40/40 Track 0 schema identity twins (including Floor 6 bedrock shard). */                    // | || [B.3] DOC_SIP   ||
+/** @brief Verifies all 43/43 Track 0 schema twins (incl. registry, readers & bedrock). */                           // | || [B.3] DOC_SIP   ||
 static int verify_schema_identity_pairs(const char *base, bool verbose) {                                            // | || [B.3] FN_SIP    ||
   static const c_parity_pair_t k_pairs[OMNI_PARITY_SCHEMA_PAIR_COUNT] = {                                            // | || [B.3] SI_TBL    ||
+      { "data/registry.toml", "data/registry.tablet" },                                                              // | || [B.3] SI_0      ||
       { "data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet" },                                // | || [B.3] SI_1      ||
       { "data/abi/registers/registers.toml", "data/abi/registers/registers.tablet" },                                // | || [B.3] SI_2      ||
       { "data/abi/trit/trit.toml", "data/abi/trit/trit.tablet" },                                                    // | || [B.3] SI_3      ||
@@ -662,6 +663,8 @@ static int verify_schema_identity_pairs(const char *base, bool verbose) {       
       { "data/abi/sabbath/sabbath.toml", "data/abi/sabbath/sabbath.tablet" },                                        // | || [B.3] SI_8E     ||
       { "data/abi/quarantine/quarantine.toml", "data/abi/quarantine/quarantine.tablet" },                            // | || [B.3] SI_8F1    ||
       { "data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet" },                                // | || [B.3] SI_9      ||
+      { "data/abi/readers/readers.toml", "data/abi/readers/readers.tablet" },                                        // | || [B.3] SI_9B     ||
+      { "data/abi/bedrock/bedrock.toml", "data/abi/bedrock/bedrock.tablet" },                                        // | || [B.3] SI_9C     ||
       { "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                      // | || [B.3] SI_10A    ||
         "data/profiles/elasticity_tiers/elasticity_tiers.tablet" },                                                  // | || [B.3] SI_10B    ||
       { "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                            // | || [B.3] SI_11A    ||
@@ -945,7 +948,13 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
         "omnicode.track0.data.profiles.elasticity_tiers" },                                                          // | || [B.3] GFR_X3C   ||
       { "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                            // | || [B.3] GFR_X4A   ||
         "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                          // | || [B.3] GFR_X4B   ||
-        "omnicode.track0.data.profiles.host_inspiron_16_5640" }                                                      // | || [B.3] GFR_X4C   ||
+        "omnicode.track0.data.profiles.host_inspiron_16_5640" },                                                     // | || [B.3] GFR_X4C   ||
+      { "data/abi/readers/readers.toml", "data/abi/readers/readers.tablet",                                          // | || [B.3] GFR_X5A   ||
+        "omnicode.track0.data.abi.readers" },                                                                        // | || [B.3] GFR_X5B   ||
+      { "data/abi/bedrock/bedrock.toml", "data/abi/bedrock/bedrock.tablet",                                          // | || [B.3] GFR_X6A   ||
+        "omnicode.track0.data.abi.bedrock" },                                                                        // | || [B.3] GFR_X6B   ||
+      { "data/registry.toml", "data/registry.tablet",                                                                // | || [B.3] GFR_X7A   ||
+        "omnicode.track0.data.registry" }                                                                            // | || [B.3] GFR_X7B   ||
   };                                                                                                                 // | || [B.3] GFR_XTE   ||
   omnicode_generic_doc_t trap_doc;                                                                                   // | || [B.3] GFR_TD    ||
   size_t ei = 0U;                                                                                                    // | || [B.3] GFR_EI    ||
@@ -987,7 +996,7 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
 }                                                                                                                    // | || [B.3] FN_GFRE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: Dual-Audience Operational Rationale & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - -+ || [B.4] WHY       ||
-// ||   : For Everyday Builders: Verifies all 40 live TOML/.tablet twins, 18 specialized readers & traps from pure C.   : || [Z:-1] HUMAN    ||
+// ||   : For Everyday Builders: Verifies all 43 live TOML/.tablet twins, 18 specialized readers & traps from pure C.   : || [Z:-1] HUMAN    ||
 // ||   : For Systems Programmers & Architects: Zero heap allocations across 1 MiB static buffers & OMNI_NULL guards.   : || [Z:-1] ENGINE   ||
 // ||   : @body_contract class=c_probe | domain=tests | archetype=operational | subsystems=3 | zero_heap=true           : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ omni_null=true | no_leak=true                                                                 : || [B.4] CONTRACT+ ||

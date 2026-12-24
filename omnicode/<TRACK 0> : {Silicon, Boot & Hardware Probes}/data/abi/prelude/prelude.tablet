@@ -1,38 +1,56 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Track 0 Floor 0 Prelude ABI [Option A]| [Z:+1] OUTER HULL || [Z:+1] METADATA ||
-|| Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
-|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
-|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
-|| | - [M.7..M.9] Seal, Purpose & Gate  : Track 3 V2 witness pair, dual-audience brief & `@metadata_contract`.          | || [M.0] ITEM_3    ||
+|| +---[ M.0: METADATA INDEX, 3-TIER LEGEND, SUBCLASS & SHAPE KEY (M.0 -> M.1..M.9 | Z=0 INDEX) ]-----------------------+ || [MIN/REQ] M.0   ||
+|| | - [tiers]   [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional Floor 0 stone drawer.         | || [M.0] TIER_KEY  ||
+|| | - [ladder]  4-Level Schema: Block (Z=+1) -> Section/ROOM -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]).   | || [M.0] HIERARCHY ||
+|| | - [class]   tablet_<blk>.abi : Engraved <STONE> Floor 0 twin of `prelude.toml` (8 leaves, 4 triad, 4 rungs, 3 POD).| || [M.0] TAB_CLS   ||
+|| | - [shapes]  <MONOLITH> 143+1 hull + <CHAMBER> ROOM X.Y + <SANCTUARY> Z=-1 + <RELIEF> [VIS] + <STELE> + <CLAMP>.    | || [M.0] SHAPE_KEY ||
+|| | - [M.1..6]  Identity/Seams: ROOM 1.1..1.2 @project..@wx_safe [MIN/REQ] + @format/@schema_kind/@envelope [OPT/EXT]. | || [M.0] ITEM_1    ||
+|| | - [M.7..9]  Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Tri-Audience stewardship brief & `@metadata_contract`.        | || [M.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M1..3 ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | ---[ M.1.1: Project & Stone File Lineage ]------------------------------------------------------------------------ | || [M.1.1] LINEAGE ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
 || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/prelude/prelude.tablet                      | || [M.1] FILE      ||
+|| | ---[ M.2.1: Identity, Strata & Floor 0 Monolith Ontology ]-------------------------------------------------------- | || [M.2.1] IDENT   ||
+|| | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
 || | @id             omnicode.track0.data.abi.prelude.tablet                                                            | || [M.2] IDENTITY  ||
 || | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric ABI Vault (Floor 0 Prelude Catalog)                          | || [M.2] LAYER     ||
+|| | - - [ Group M.2.1.b: Archetype & Structural Stone Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | 8-Leaf Floor 0 Foundation              | || [M.2] ONTOLOGY  ||
-|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
-|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @ontology       <PASSIVE> <stone> <MONOLITH> | Option A 143+1 LF = 144 B | L(10)=121 | 8-Leaf Floor 0 Foundation   | || [M.2] ONTOLOGY  ||
+|| | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]---------------------------------------------------------- | || [M.3.1] LIFE    ||
+|| | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+|| | @version        0.2.0-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     20% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | - - [ Group M.3.1.b: Authorship, Dates, Origin & Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 || | @created        2026-12-05                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-17                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-23                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [MIN/REQ] M4..6 ||
 || | ROOM 1.2: FLOOR 0 PRELUDE FOUNDATION, CHASSIS, SEAMS & INVARIANTS                                                  | || [ROOM 1.2] INVAR||
+|| | ---[ M.4.1: Stone Ownership & Maturity Posture ]------------------------------------------------------------------ | || [M.4.1] ROLE    ||
 || | @system         OmniCode Track 0 Floor 0 Prelude Foundation (`prelude.h` & 8 Atomic Leaves)                        | || [M.4] SYSTEM    ||
-|| | @role           Stone Reference Table for Dialect Tiers, Signal Triad Truth Map & 2:1 Bit-to-Trit Width Ladder     | || [M.4] ROLE      ||
+|| | @role           Stone Reference Table for Dialect Tiers, Signal Triad, 2:1 Width Ladder & PRE5 128B POD Layouts    | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of prelude.toml)                         | || [M.4] MATURITY  ||
+|| | ---[ M.5.1: Chassis Profile, Scale & Optional Stone Drawers ]----------------------------------------------------- | || [M.5.1] CHASSIS ||
+|| | - - [ Group M.5.1.a: Core Stone Chassis & Floor 0 Leaf Scale ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
-|| | @scale          O(1) 8 leaves (`0x01..0x80`, mask `0xFF`), 4 triad exits & 4 elastic bit/trit/pointer rungs        | || [M.5] SCALE     ||
-|| | @seams          pairs: ./prelude.toml | out: include/bedrock/prelude/, prelude.h | check: track_7                  | || [M.6] SEAMS     ||
+|| | @scale          O(1) 8 leaves (`0x01..0x80`, mask `0xFF`), 4 triad exits, 4 width rungs & 3 PRE5/cfg/FC PODs       | || [M.5] SCALE     ||
+|| | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+|| | @format         omni_tablet_monolith                                                                               | || [OPT/EXT] FMT   ||
+|| | @schema_kind    stone_tablet_pair                                                                                  | || [OPT/EXT] KIND  ||
+|| | @envelope       NULL:HALT | MIN=16b/8t | IDEAL=64b/32t | MAX=64b/32t (ptr 2..16B, 8 leaves, PRE5 128B)             | || [OPT/EXT] ENV   ||
+|| | @tags           domain:prelude tablet:abi floor:0 wx_safe:true                                                     | || [OPT/EXT] TAGS  ||
+|| | ---[ M.6.1: Directional Seams & Hard Monolith Invariants ]-------------------------------------------------------- | || [M.6.1] SEAMS   ||
+|| | @seams          pairs: ./prelude.toml | out: include/bedrock/prelude/, prelude.h, readers/config.h | check: T7     | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Exact 1:1 parity with `prelude.toml` (`consumed_by_prelude=true`, 2:1 dual-rail width math).    | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -43,72 +61,108 @@
 ||   : @scripture_web 1 Kings 6:25                                                                                      : || [Z:-1] WEB (+1) ||
 ||   :   "The other cherub was ten cubits: both the cherubim were of one measure and one form." [C36.174[+-00-]]        : || [Z:-1] LIGHT    ||
 ||   : @principle     Three-state triad rules and 2:1 bit-to-trit ladders rest on one stone measure                     : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:47c3d3f6160ab807efe089cd:63b977ea0d42a1710cb577b1de0d7737d224e551a277f2a2         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:4438ce12ca63b69c1dffb591:3b2ee2d6b5772930115a9e1505aa88745fed9354e727a9ed         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE & M.9: METADATA CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [Z:-1] M.8/M.9  ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Stone reference chart holding Floor 0's eight leaves, four safety exits & width rungs.  : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A W^X truth paired 1:1 with `prelude.toml` at Rank 0.   : || [Z:-1] ENGINE   ||
+||   :   For Intermediate Developers: Maps 8 leaf masks (`0xFF`), 15/256 DAG & `PRE5` 128B / `8B` / `20B` POD offsets.  : || [Z:-1] INTERMED ||
+||   :   For Senior Engineers & CPI-SI Agents: Monolithic `<STONE>` `tablet_<blk>.abi` twin of `prelude.toml` SSOT.     : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
 ||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                               : || [M.9] CONTRACT+ ||
+||   : Identity, Floor 0 8-leaf ABI, PRE5 128B POD pins & V2 witness locked; yielding Static Hemisphere X to Block 2.   : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Floor 0 Prelude Axioms     | [Z:+1] OPENING  || [Z:+1] OPENING  ||
 || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Core Axioms | O.4 Dialects | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.0: OPENING INDEX & FLOOR 0 PRELUDE AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [REQ] O.0 INDEX ||
-|| | - [O.1] Schema Identity : ROOM 2.1 binding `omnicode.track0.data.abi.prelude` 1:1 with `prelude.toml`.             | || [O.0] ITEM_1    ||
-|| | - [O.2] W^X Firewall    : Pure passive stone vault (`consumed_by_prelude=true`, zero deps, zero Python).           | || [O.0] ITEM_2    ||
-|| | - [O.3] Core Axioms     : ROOM 2.2 pinning 8 leaves (`0xFF`), `16..64b`/`8..32t`, `2..16B` ptrs & `243+13=256`.    | || [O.0] ITEM_3    ||
-|| | - [O.4] Dialect Corridor: ROOM 2.3 fixing C99..C23, C++11..23 tier numbers & `OMNI_U_CONST` ASM bridge.            | || [O.0] ITEM_4    ||
-|| | - [O.5..6] Model & Gate : Dual-audience mental model + verified `@intake_posture` (`OPENING --> BODY`).            | || [O.0] ITEM_5    ||
+|| +---[ O.0: OPENING INDEX & FLOOR 0 PRELUDE AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [MIN/REQ] O.0   ||
+|| | - [ladder]   4-Level Schema: Block -> Section/ROOM -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).         | || [O.0] HIERARCHY ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `prelude.toml`.            | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 `<CLAMP>` strip (`0xFF`, `PRE5` 128B, `243+13`) & ROOM 2.3..2.4 Dialect & Leaf axioms.       | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Tri-audience mental model & `@intake_posture` (`tablet_opening.abi`) gate before Block 3 tables.      | || [O.0] ITEM_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | DOC: WHAT - Locks Floor 0 schema identity, Rev 5 coordinate & passive W^X firewall paired 1:1 with `prelude.toml`. | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero-orphan Block 2 folding proves stone identity & zero-exec stops before any Floor 0 table loads.    | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Byte-exact ROOM 2.1 fields verified by `readers/config.h` (`PRE5`) & `auditors/tablet.rs`.             | || [O.1] DOC_HOW   ||
+|| | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
+|| | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.track0.data.abi.prelude | name : bedrock_prelude_foundation | toml_pair : prelude.toml               | || [O.1] SCHEMA    ||
-|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_leg_0_pass_1   | || [O.1] MODE      ||
+|| | layer : data/abi | version : 0.2.0-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_wave_d_complete| || [O.1] MODE      ||
+|| | - - [ Group O.1.1.b: W^X Passivity & Prelude Intake Guardrails ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.b   ||
 || | wx_safe : true | zero_deps : true | python_allowed : false | consumed_by_prelude : true | O.2 Firewall Verified    | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: IMMUTABLE FLOOR 0 PRELUDE AXIOMS | Z=0 SILICON RULER ]----------------------------------------------------+ || [O.3] AXIOMS    ||
-|| | ROOM 2.2: FLOOR 0 PRELUDE CONSTANTS & 2:1 DUAL-RAIL BOUNDS                                                         | || [O.3] HEADER    ||
-|| | interface_rev : 5 | leaf_count : 8 | coherent_dag_states : 15/256 | leaf_mask_all_hex : 0xFF | byte_bits : 8       | || [O.3] REV/MASK  ||
+|| +---[ O.3: <CLAMP> IMMUTABLE FLOOR 0 PRELUDE AXIOMS | Z=0 SILICON RULER ]--------------------------------------------+ || [O.3] AXIOMS    ||
+|| | ROOM 2.2: FLOOR 0 PRELUDE CONSTANTS, PRE5 MAGIC & 2:1 DUAL-RAIL BOUNDS                                             | || [O.3] HEADER    ||
+|| | DOC: WHAT - Pins Floor 0 8-leaf mask `0xFF`, 15/256 DAG, `PRE5` 128B POD, 2:1 width ladder & `243 + 13 == 256`.    | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps all Floor 0 magic constants explicit in stone before Block 3 leaf tables and POD clamps start.   | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - Splits Hub/DAG/POD pins (`O.3.1.a`) from width/pointer/Tryte5 numeric bounds (`O.3.1.b`).              | || [O.3] DOC_HOW   ||
+|| | ---[ O.3.1: Floor 0 DAG Masks, PRE5 Hub Pins & 2:1 Dual-Rail Bounds (ROOM 2.2) ]---------------------------------- | || [O.3.1] SUB     ||
+|| | - - [ Group O.3.1.a: Hub Header, Coherent DAG Masks & PRE5 POD Footprints ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+|| | limb : 0x0000 | req : 0x0000 | leaves : 8 | leaf_count : 8 | interface_rev : 5 | spec_magic : PRE5 | bytes : 128   | || [O.3] HUB_PINS  ||
+|| | coherent_dag_states : 15/256 | leaf_mask_all_hex : 0xFF | byte_bits : 8 | trit_bits : 2 | magic_hex : 0x35455250   | || [O.3] REV/MASK  ||
 || | diamond_tips : bytes=0x57 | lift=0xAF (0x57|0xAF=0xFF) | hub : include/bedrock/prelude.h | seal:OMNI_PRELUDE_SEALED| || [O.3] HUB/TIPS  ||
-|| | c_hub_cfg_struct : omnicode_prelude_cfg_t | c_hub_card_struct : omnicode_prelude_flight_card_t                     | || [HUB: CFG/CARD] ||
-|| | coherent_masks_hex : [0x00,0x01,0x03,0x07,0x0F,0x17,0x1F,0x2F,0x3F,0x57,0x5F,0x7F,0xAF,0xBF,0xFF] | trit_bits : 2  | || [O.3] COH_MSK   ||
+|| | c_hub_cfg_struct : omnicode_prelude_cfg_t (8B) | c_hub_card_struct : omnicode_prelude_flight_card_t (20B)          | || [HUB: CFG/CARD] ||
+|| | coherent_masks_hex : [0x00,0x01,0x03,0x07,0x0F,0x17,0x1F,0x2F,0x3F,0x57,0x5F,0x7F,0xAF,0xBF,0xFF]                  | || [O.3] COH_MSK   ||
+|| | - - [ Group O.3.1.b: 2:1 Word-to-Trit Ladder, Pointer Corridors & Tryte5 Partition ] - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
 || | word_bits : min=16 | mid=32 | ideal=64 | max=64 | trit_lanes : min=8 | mid=16 | ideal=32 | max=32                  | || [O.3] WORD/TRIT ||
 || | lane_bits : min=4 | sub_byte=8 | max=128 | trit_lane : min=2 | sub_byte=4 | max=64 (6-rung DualRail2..DualRail64)  | || [O.3] LANE_RNG  ||
-|| | ptr_bytes : min=2  | ideal=8  | max=16 | bytes_copy_max : 255 | bytes_span_max : 65536 | pod_cfg : 8 | pod_fc : 20 | || [O.3] PTR/POD   ||
+|| | ptr_bytes : min=2 | ideal=8 | max=16 | bytes_copy_max : 255 | bytes_span_max : 65536 | pod_cfg : 8 | pod_fc : 20   | || [O.3] PTR/POD   ||
 || | bytes_bulk : default=64MiB (67108864) | abs_max=1GiB (1073741824) | endian_owner : prelude/dialect.h (LE/BE)       | || [O.3] BULK/END  ||
-|| | tryte5 : trits=5 | tail=3 | low5_max=31 | max_payload=242 | states=243 | spare=13                                  | || [O.3] TRYTE5    ||
-|| | sentinels : floor=243 (0xF3) | ceil=255 (0xFF) | byte_states=256 | rail_states=4 | t3_states=8                     | || [O.3] T3_RAILS  ||
-|| | spec_pod : omnicode_prelude_spec_table_t | magic=PRE5 (0x35455250) | bytes=128 | limb=0x0000 | req=0x0000          | || [O.3] PRE5_POD  ||
+|| | tryte5 : trits=5 | tail=3 | low5_max=31 | max_payload=242 | states=243 | spare=13 | rail_states=4 | t3_states=8    | || [O.3] TRYTE5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.4: POLYGLOT DIALECT TIER CORRIDOR | Z=0 DIALECTS ]-----------------------------------------------------------+ || [O.4] DIALECTS  ||
+|| +---[ O.4: <CLAMP> POLYGLOT DIALECT TIER & LEAF CORRIDOR | Z=0 DIALECTS ]--------------------------------------------+ || [O.4] DIALECTS  ||
 || | ROOM 2.3: ISO C, ISO C++ & ASSEMBLER DIALECT CORRIDOR                                                              | || [O.4] HEADER    ||
+|| | DOC: WHAT - Locks ISO C/C++ standard tiers, `OMNI_U_CONST` ASM bridge & Floor 0 leaf corridor bounds.              | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Ensures C99..C23, C++20..23 & GNU ASM targets share identical alignment, shift, whitespace & lift pins.| || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Separates language dialect tiers (`O.4.1.a`) from atomic leaf boundary masks (`O.4.1.b`).              | || [O.4] DOC_HOW   ||
+|| | ---[ O.4.1: Polyglot Dialect Tiers & Floor 0 Leaf Boundary Corridor (ROOM 2.3..2.4) ]----------------------------- | || [O.4.1] SUB     ||
+|| | - - [ Group O.4.1.a: ISO C, ISO C++ & Assembler Literal Bridge ] - - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] O.4.1.a   ||
 || | c_std_tiers : [9, 11, 17, 23] | cpp_std_tiers : [11, 14, 17, 20, 23] | asm_literal_bridge : OMNI_U_CONST           | || [O.4] TIERS     ||
+|| | - - [ Group O.4.1.b: Atomic Leaf Alignment, Shift, Whitespace & Lift Masks ] - - - - - - - - - - - - - - - - - - - | || [GRP] O.4.1.b   ||
 || | ROOM 2.4: FLOOR 0 LEAF AXIOMS (`attrs`, `triad`, `order`, `bits`, `bytes`, `trit_lift`)                            | || [O.4] LEAF_HDR  ||
 || | attrs_align : [1,16,4096] | triad_catch : [1..64] | order_mo : [0,2,3,4,5] (no 1=CONSUME) | leaf_mode : 0x0F/0x08  | || [O.4] LEAF_1    ||
 || | bits_pow2 : [1..4096] | shifts : [8,16,32,64] | endian : LE=1234 BE=4321 | ws : [0x09,0x0A,0x0D,0x20]              | || [O.4] LEAF_2    ||
 || | trit_lift_masks : rail=0x03 | lo5=0x1F | dom=0x20 | pad67=0xC0 | span_abs_max : 65536 | 6-rung={4,8,16,32,64,128}b | || [O.4] LEAF_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: For Everyday Builders: Floor 0 rules in plain stone; For Systems Engineers: 8-leaf ABI paired 1:1 to TOML.  : || [O.5] WHY       ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true|no_leak=true : || [O.6] POSTURE   ||
+||   + - [ O.5: TRI-AUDIENCE MENTAL MODEL (DATA == CODE == DOCS) | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] O.5 MODEL ||
+||   : For Everyday Builders: Sets Floor 0's nameplate, language rules & 2:1 measuring ladder in plain stone.           : || [O.5] HUMAN     ||
+||   : For Intermediate Developers: Pins 8 leaf masks (`0xFF`), 15/256 DAG & `PRE5` 128B / `8B` / `20B` footprints.     : || [O.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_opening.abi` twin parsed by `readers/config.h`.         : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [MIN/REQ] O.6   ||
+||   : @intake_posture class=tablet_opening.abi | wx_safe=true | zero_deps=true | zero_heap=true | python=false         : || [O.6] POSTURE   ||
+||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true             : || [O.6] POSTURE+  ||
+||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=3 | groups=6                                  : || [O.6] POSTURE++ ||
+||   : Equilibrium Confirmed: ROOM 2.1..2.4 identity, 8-leaf pins, PRE5 magic & dialect tiers locked before Block 3.    : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 8 Prelude Leaves, Triad & Width Ladder      | [Z:+1] BODY     || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Org Map | [B.1] 8 Leaves | [B.2] Triad States | [B.3] Width Rungs | [B.4] WHY & Contract           || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 8 Leaves, Triad, Widths & PRE5 PODs         | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Relief Map | [B.1] 8 Leaves | [B.2] Triad | [B.3] Widths | [B.4] PRE5 PODs | [B.5] WHY             || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: INTERNAL ORG CHART, VISUAL FLOOR 0 STACK & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]------------------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: FLOOR 0 ATOMIC LEAF DAG (`0x01..0x80 -> 0xFF`) & NAVIGATION MAP                                          | || [B.0] MAP       ||
-|| |  [0x01 dialect] -> [0x02 attrs] -> [0x04 triad] -> [0x08 width] -> [0x20 bits]  -> [0x80 trit_lift] (tip 0xAF)     | || [VIS] DAG_TOP   ||
-|| |                                       `----------> [0x10 order] -> [0x40 bytes] (tip 0x57) ===> [prelude.h (0xFF)] | || [VIS] DAG_BOT   ||
-|| | - [B.1] [Square]   ROOM 3.1: Eight Atomic Floor 0 Leaves (`0x01..0x80`, `dialect..trit_lift`).                     | || [B.0] COG_1     ||
-|| | - [B.2] <Triangle> ROOM 3.2: Quad-State Signal Triad Exit Map (`+1`, `0`, `-1`, `-2` / `NULL:HALT`).               | || [B.0] COG_2     ||
-|| | - [B.3] {Circle}   ROOM 3.3: Elastic `16b..64b <=> 8t..32t` & `2B..16B` Pointer Ladder Rungs.                      | || [B.0] COG_3     ||
-|| | - [B.4] {Circle}   Z=-1 WHY & `@body_contract`: Pure stone Floor 0 truth paired 1:1 with `prelude.toml`.           | || [B.0] COG_4     ||
+|| +---[ B.0: INTERNAL ORG CHART & <RELIEF> FLOOR 0 TWIN-WING DIAMOND DAG | Z=0 CHAMBER ]-------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL <RELIEF> FLOOR 0 ATOMIC LEAF DAG (`0x01..0x80 -> 0xFF`) & PRE5 128B CONVERGENCE                   | || [B.0] MAP       ||
+|| |  +-------------------------------------------------------------------------------------------------------------+   | || [VIS] BAR_TOP   ||
+|| |  | [0x01 dialect]->[0x02 attrs]->[0x04 triad]+->[0x08 width]->[0x20 bits] ->[0x80 trit_lift] (tip 0xAF)        |   | || [VIS] DAG_TOP   ||
+|| |  |                                           `->[0x10 order]->[0x40 bytes] (tip 0x57) ===> [prelude.h (0xFF)]  |   | || [VIS] DAG_BOT   ||
+|| |  +-------------------------------------------------------------------------------------------------------------+   | || [VIS] BAR_BOT   ||
+|| |  - [B.1] [Square]   ROOM 3.1 Eight Atomic Floor 0 Leaves `<STELE>` (`0x01..0x80`, `dialect..trit_lift`).           | || [B.0] COG_1     ||
+|| |  - [B.2] <Triangle> ROOM 3.2 Quad-State Signal Triad Exit `<STELE>` (`+1`, `0`, `-1`, `-2` / `NULL:HALT`).         | || [B.0] COG_2     ||
+|| |  - [B.3] {Circle}   ROOM 3.3 Elastic `16b..64b <=> 8t..32t` & `2B..16B` Pointer Ladder `<STELE>`.                  | || [B.0] COG_3     ||
+|| |  - [B.4] <Triangle> ROOM 3.4 Stack-Only `PRE5` 128B, `8B` cfg & `20B` Flight Card `<CLAMP>` Byte Map.              | || [B.0] COG_4     ||
+|| |  - [B.5] {Circle}   Tri-Audience WHY & `@body_contract` Sanctuary (`leaves=8`, `triad=4`, `pods=3`).               | || [B.0] COG_5     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.1: [Square] EIGHT ATOMIC FLOOR 0 PRELUDE LEAVES (`0x01..0x80` = `0xFF`) | Z=0 CHAMBER ]----------------------+ || [B.1] LEAVES    ||
+|| +---[ B.1: [Square] <STELE> EIGHT ATOMIC FLOOR 0 PRELUDE LEAVES (`0x01..0x80` = `0xFF`) | Z=0 CHAMBER ]--------------+ || [B.1] LEAVES    ||
 || | ROOM 3.1: EIGHT ATOMIC FLOOR 0 PRELUDE LEAVES                                                                      | || [B.1] HEADER    ||
+|| | DOC: WHAT - Lists all 8 atomic Floor 0 leaves (`0x01..0x80`), header paths & owned symbol surfaces in stone.       | || [B.1] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps Floor 0's Twin-Wing diamond DAG explicit so upper floors include `prelude.h` with zero copies.   | || [B.1] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `prelude.toml` `[[leaves]]` rows `0..7` (`dialect..trit_lift`) 1:1 across trunk & twin wings.  | || [B.1] DOC_HOW   ||
+|| | ---[ B.1.1: Eight Atomic Floor 0 Leaves Stele (ROOM 3.1, Mask 0x01..0x80) ]--------------------------------------- | || [B.1.1] SUB     ||
+|| | - - [ Group B.1.1.a: Core Trunk (0x01..0x07) & Twin-Wing Scalar/Lift Leaves (0x08..0x80) ] - - - - - - - - - - - - | || [GRP] B.1.1.a   ||
 || | IDX | MASK | LEAF      | HEADER PATH                         | OWNED CORE SYMBOLS                                  | || [HDR]           ||
 || +-----+------+-----------+-------------------------------------+-----------------------------------------------------+ || [DIV]           ||
 || |   0 | 0x01 | dialect   | include/bedrock/prelude/dialect.h   | OMNI_U_CONST, STD_TIER, NOEXCEPT, NULL, ENDIAN_LE/BE| || [LEAF 0]        ||
@@ -120,8 +174,13 @@
 || |   6 | 0x40 | bytes     | include/bedrock/prelude/bytes.h     | copy, ct_eq, magic4/8_matches, is_all_zero, dec_u64 | || [LEAF 6]        ||
 || |   7 | 0x80 | trit_lift | include/bedrock/prelude/trit_lift.h | OMNI_RAIL_*, T3_MAKE/FLIP, PACK_5_3, eval_t3, pack53| || [LEAF 7]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.2: <Triangle> QUAD-STATE SIGNAL TRIAD TRUTH MAP (`+1 / 0 / -1 / -2`) | Z=0 CHAMBER ]-------------------------+ || [B.2] TRIAD     ||
+|| +---[ B.2: <Triangle> <STELE> QUAD-STATE SIGNAL TRIAD TRUTH MAP (`+1 / 0 / -1 / -2`) | Z=0 CHAMBER ]-----------------+ || [B.2] TRIAD     ||
 || | ROOM 3.2: FREESTANDING SIGNAL TRIAD EXIT TABLE                                                                     | || [B.2] HEADER    ||
+|| | DOC: WHAT - Maps stackless exit codes (`+1`, `0`, `-1`, `-2`) onto T4 tokens & `triad.h` freestanding primitives.  | || [B.2] DOC_WHAT  ||
+|| | DOC: WHY  - Unifies bare-metal error signaling across Floors `0..6` with zero exceptions, `setjmp`, or heap unwind.| || [B.2] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `prelude.toml` `[[triad_states]]` across forward clear/catch and brake rollback/halt exits.    | || [B.2] DOC_HOW   ||
+|| | ---[ B.2.1: Quad-State Signal Triad Exit Stele (ROOM 3.2) ]------------------------------------------------------- | || [B.2.1] SUB     ||
+|| | - - [ Group B.2.1.a: Nominal Proceed/Await & Brake Rollback/Halt Semantics ] - - - - - - - - - - - - - - - - - - - | || [GRP] B.2.1.a   ||
 || | CODE | T4_TOKEN    | PRIMITIVE          | FREESTANDING RUNTIME SEMANTIC                                            | || [HDR]           ||
 || +------+-------------+--------------------+--------------------------------------------------------------------------+ || [DIV]           ||
 || |   +1 | +1:PROCEED  | OMNI_CLEAR_IF      | All Floor 0 preconditions clear via fast-path OMNI_CLEAR_IF              | || [TRIAD +1]      ||
@@ -129,8 +188,13 @@
 || |   -1 | -1:ROLLBACK | OMNI_THROW_IF      | Recoverable bound or argument rejection via stackless early return       | || [TRIAD -1]      ||
 || |   -2 | NULL:HALT   | OMNI_TRIPWIRE_GATE | Fail-closed structural or runtime tripwire lock preventing UB            | || [TRIAD NULL]    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ B.3: {Circle} ELASTIC WORD-TO-TRIT WIDTH & POINTER LADDER | Z=0 CHAMBER ]--------------------------------------+ || [B.3] LADDER    ||
+|| +---[ B.3: {Circle} <STELE> ELASTIC WORD-TO-TRIT WIDTH & POINTER LADDER | Z=0 CHAMBER ]------------------------------+ || [B.3] LADDER    ||
 || | ROOM 3.3: ELASTIC 16B..64B <=> 8T..32T & 2B..16B POINTER RUNGS                                                     | || [B.3] HEADER    ||
+|| | DOC: WHAT - Pins exact 2:1 binary-to-dual-rail-trit rungs (`16b..64b`) and pointer sizes (`2B..16B` CHERI).        | || [B.3] DOC_WHAT  ||
+|| | DOC: WHY  - Grounds `width.h` conversions across 16-bit real mode, 32/64-bit hosts & capability pointer targets.   | || [B.3] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `prelude.toml` `[[width_rungs]]` from survival floor (`min_16b`) to CHERI ceiling (`16B`).     | || [B.3] DOC_HOW   ||
+|| | ---[ B.3.1: Elastic Word-to-Trit & Pointer Width Ladder (ROOM 3.3) ]---------------------------------------------- | || [B.3.1] SUB     ||
+|| | - - [ Group B.3.1.a: Real-Mode 16-Bit to 64-Bit & CHERI Capability Rungs ] - - - - - - - - - - - - - - - - - - - - | || [GRP] B.3.1.a   ||
 || | TIER             | WORD_B | TRIT_T | PTR_B | HARDWARE TARGET ROLE                                                  | || [HDR]           ||
 || +------------------+--------+--------+-------+-----------------------------------------------------------------------+ || [DIV]           ||
 || | min_16b          |     16 |      8 |     2 | 16-bit MCU or real-mode boot survival floor (2:1 dual-rail)           | || [RUNG 16B]      ||
@@ -138,56 +202,156 @@
 || | ideal_64b        |     64 |     32 |     8 | Balanced 64-bit x86_64/ARM64/RISC-V host workstation rung             | || [RUNG 64B]      ||
 || | max_cheri_128ptr |     64 |     32 |    16 | 64-bit scalar word paired with 128-bit CHERI pointer ceiling          | || [RUNG CHERI]    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ B.4: DUAL-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : For Everyday Builders: Eight foundational blocks, four safety exits & width rungs visible together in stone.     : || [B.4] HUMAN     ||
-||   : For Systems Architects: Floor 0 catalog (`leaves=8`, `triad=4`, `rungs=4`) aligned 1:1 with `prelude.toml`.      : || [B.4] ENGINE    ||
-||   : @body_contract archetype=data_contract | leaves=8 | triad_states=4 | no_leak=true                                : || [BODY CONTRACT] ||
+|| +---[ B.4: <Triangle> <CLAMP> STACK-ONLY PRE5 POD BYTE-OFFSET MATRIX (3 PODS) | Z=0 CHAMBER ]------------------------+ || [B.4] PODS      ||
+|| | ROOM 3.4: FLOOR 0 ZERO-PAD POD FOOTPRINT & BYTE-OFFSET CLAMP TABLE                                                 | || [B.4] HEADER    ||
+|| | DOC: WHAT - Locks byte sizes, alignments & field offsets for `PRE5` (128B), `cfg` (8B) & `FlightCard` (20B) PODs.  | || [B.4] DOC_WHAT  ||
+|| | DOC: WHY  - Guarantees ABI-identical C99..C23, C++20..23 & Rust `#[repr(C)]` zero-heap stack footprints.           | || [B.4] DOC_WHY   ||
+|| | DOC: HOW  - Mirrors `prelude.toml` `[[pod_layouts]]` & `include/bedrock/prelude.h` struct offsets byte-for-byte.   | || [B.4] DOC_HOW   ||
+|| | ---[ B.4.1: Floor 0 Stack-Only PRE5, Cfg & Flight Card POD Matrix (ROOM 3.4) ]------------------------------------ | || [B.4.1] SUB     ||
+|| | - - [ Group B.4.1.a: 128B Spec Table, 8B Config Card & 20B Flight Card Layouts ] - - - - - - - - - - - - - - - - - | || [GRP] B.4.1.a   ||
+|| | C STRUCT                       | MAG  | SIZE | ALN | BYTE-OFFSET LAYOUT CONTRACT                                   | || [HDR]           ||
+|| +--------------------------------+------+------+-----+---------------------------------------------------------------+ || [DIV]           ||
+|| | omnicode_prelude_spec_table_t  | PRE5 | 128B |  8B | 0..15 bulk|16..23 mag/span|24..47 u16|48..71 u8|72..127 pad56 | || [POD 1] PRE5    ||
+|| | omnicode_prelude_cfg_t         | NONE |   8B |  4B | 0..3 version_tag(5) | 4..5 target_mask(0..0xFF) | 6..7 flags  | || [POD 2] CFG8    ||
+|| | omnicode_prelude_flight_card_t | NONE |  20B |  4B | 0..3 rev|4..7 mask/flg|8..11 act/inj/src/cmt|12..18|19 btn FF | || [POD 3] FC20    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.5: TRI-AUDIENCE WHY & BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Eight foundational blocks, four safety exits & width rungs visible together in stone.     : || [B.5] HUMAN     ||
+||   : For Intermediate Developers: Pairs 8 leaves, 4 triad exits, 4 width rungs & 3 `PRE5`/cfg/FC PODs 1:1 with TOML.  : || [B.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Monolithic `tablet_body.abi` (`leaves=8`, `triad_states=4`, `pods=3`).     : || [B.5] ENGINE    ||
+||   : @body_contract class=tablet_body.abi | archetype=data_contract | leaves=8 | triad_states=4 | pods=3              : || [BODY CONTRACT] ||
+||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard                                               : || [BODY CONTR+]   ||
+||   : @body_contract+ subsections=4 | groups=4                                                                         : || [B.C] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | 4x4 Proofs, DAR & Proof Sheet     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | ROOM 4.1: S.1..S.4 FLOOR 0 PRELUDE VERIFICATION & VALIDATION BENCH                                                 | || [A.0] HEADER    ||
-|| | WHY Everyday: Confirms all 8 Floor 0 leaves, 4 safety exits & 2:1 width rungs match before headers compile.        | || [A.0] HUMAN WHY ||
-|| | WHY Systems: Verification (8 leaves=0xFF, 15/256 DAG, 243+13=256) + Validation (`prelude.toml` <-> `.tablet` 1:1). | || [A.0] SYS WHY   ||
-|| | Index : [A.1] [VERIFY] Calipers | [A.2] [VALIDATE] [ASSERT] [EMERGE] Parity & T4 | [A.3] [PROOF] Audit Contract    | || [A.0] MAP       ||
+|| +---[ A.0: QA INDEX & 4x4 VERIFICATION MAP (class=tablet_audit.abi | A.0 -> A.1..A.6) | Z=0 INDEX ]------------------+ || [A.0] QA_INDEX  ||
+|| | - [A.1..A.4] ROOM 4.1 8-leaf/PRE5 pins | ROOM 4.2 W^X/dup traps | ROOM 4.3 C/Rust parity | ROOM 4.4 DAR_MAP.       | || [A.0] ITEM_1    ||
+|| | - [A.5..A.6] ROOM 4.5 Valid/Sound Proof Sheet + Z=-1 Tri-Audience WHY & `@audit_contract`.                         | || [A.0] ITEM_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
-|| +---[ A.1: [VERIFY] STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]------------------------------+ || [A.1] VERIFY    ||
-|| | [S.1] Always Pass (S.1)  : expected_leaves=8 | mask=0xFF | dag=15/256 | triad_states=4 | width_rungs=4 | 243+13=256| || [S.1] VERIFY    ||
-|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | reject_duplicate_prelude=true   | || [S.2] GUARD     ||
-|| | [S.3] Invariants  (S.3)  : word_bits==trit_lanes*2 | consumed_by_prelude=true | zero_external_deps=true            | || [S.3] CALIPER   ||
+|| +---[ A.1: [VERIFY] ALWAYS PASS -- FLOOR 0 QUOTA & PRE5 POD CALIPERS (S.1) | Z=0 CHAMBER ]---------------------------+ || [A.1] VERIFY    ||
+|| | ROOM 4.1: SECTION 1 -- ALWAYS PASS STRUCTURAL & POD CALIPERS                                                       | || [A.1] HEADER    ||
+|| | DOC: WHAT - Locks 8 leaves (`0xFF`), 15/256 DAG, 4 triad exits, 4 width rungs, 3 PODs & `243 + 13 == 256`.         | || [A.1] DOC_WHAT  ||
+|| | DOC: WHY  - Any leaf-mask or `PRE5` offset skew halts before Floor 0 headers propagate into Floors `1..6`.         | || [A.1] DOC_WHY   ||
+|| | DOC: HOW  - Audited statically against `prelude.toml` `[audit.invariants]` & `include/bedrock/prelude.h`.          | || [A.1] DOC_HOW   ||
+|| | ---[ A.1.1: Section 1 Structural & POD Calipers (ROOM 4.1) ]------------------------------------------------------ | || [A.1.1] SUB     ||
+|| | - - [ Group A.1.1.a: Leaf Mask, DAG, Triad, Width & PRE5 Pins ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+|| | [S.1] Always Pass (S.1) : leaves=8 | mask=0xFF | dag=15/256 | triad=4 | rungs=4 | pods=3 | 243+13=256              | || [S.1] VERIFY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-|| +---[ A.2: [VALIDATE] LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]-----------------------------------+ || [A.2] VALIDATE  ||
-|| | [S.4] Emergence   (S.4)  : toml_pair_identity_match=true | floor0_headers_backed=true | T4 Catch/Throw/Trip=active | || [S.4] PARITY    ||
-|| | Verify Cmd : omnicheck tablet -v data/abi/prelude/prelude.tablet | omnicheck seal --verify ... | track --no-tools  | || [A.2] COMMANDS  ||
-|| | proceed : +1:PROCEED -> 8 leaves ok | await : 0:AWAIT -> standby | rollback : -1:ROLLBACK -> skew | halt : NULL    | || [A.2] TRIPWIRES ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ A.3: [PROOF] AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+|| +---[ A.2: [VALIDATE] NEVER FAIL -- ADVERSARIAL FAULT MATRIX (S.2) | Z=0 CHAMBER ]-----------------------------------+ || [A.2] VALIDATE  ||
+|| | ROOM 4.2: SECTION 2 -- NEVER FAIL NEGATIVE TRIPWIRES                                                               | || [A.2] HEADER    ||
+|| | DOC: WHAT - Forces `-1:ROLLBACK` / `NULL:HALT` on mask skew, duplicate prelude macros, CRLF & `#!` shebangs.       | || [A.2] DOC_WHAT  ||
+|| | DOC: WHY  - Proves Floor 0 rejects malformed twins or local macro copies fail-closed without heap allocation.      | || [A.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-destructive negative checks verify ASCII-only, W^X passivity & `consumed_by_prelude=true`.         | || [A.2] DOC_HOW   ||
+|| | ---[ A.2.1: Section 2 Adversarial Negative Tripwires (ROOM 4.2) ]------------------------------------------------- | || [A.2.1] SUB     ||
+|| | - - [ Group A.2.1.a: W^X Passivity & Duplicate-Prelude Rejection Gates ] - - - - - - - - - - - - - - - - - - - - - | || [GRP] A.2.1.a   ||
+|| | [S.2] Never Fail  (S.2) : ascii_only=true | immutable_stone=true | exec_lines=0 | reject_duplicate_prelude=true    | || [S.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+|| +---[ A.3: [ASSERT] LIVE ASSERTIONS -- RELATIONAL TWIN PARITY (S.3) | Z=0 CHAMBER ]----------------------------------+ || [A.3] ASSERT    ||
+|| | ROOM 4.3: SECTION 3 -- LIVE ASSERTIONS & C/RUST TWIN PARITY                                                        | || [A.3] HEADER    ||
+|| | DOC: WHAT - Verifies 1:1 parity across `prelude.{toml,tablet}`, `include/bedrock/prelude.h` & `readers/config.h`.  | || [A.3] DOC_WHAT  ||
+|| | DOC: WHY  - Keeps all 8 leaves, 2:1 width math & `PRE5` 128B offsets locked across C, Rust & stone twins.          | || [A.3] DOC_WHY   ||
+|| | DOC: HOW  - Runs `omnicheck {tablet,toml,fmt,seal}` + `ctest -L floor0_prelude` + `floor5_readers` read-only.      | || [A.3] DOC_HOW   ||
+|| | ---[ A.3.1: Section 3 Live Twin Parity Assertions (ROOM 4.3) ]---------------------------------------------------- | || [A.3.1] SUB     ||
+|| | - - [ Group A.3.1.a: Read-Only Verification Commands & Live Ratio Checks ] - - - - - - - - - - - - - - - - - - - - | || [GRP] A.3.1.a   ||
+|| | [S.3] Assertions  (S.3) : word_bits==trit_lanes*2 | pre5_bytes=128 | cfg_bytes=8 | fc_bytes=20 | twin_1to1=true    | || [S.3] ASSERT    ||
+|| | Verify Cmd : omnicheck tablet -v data/abi/prelude/prelude.tablet | ctest -L floor0_prelude | floor5_readers        | || [A.3] COMMANDS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+|| +---[ A.4: [EMERGE] 1-LAYER-UP EMERGENCE, 4-SIGNAL QUAD & DAR_MAP (S.4) | Z=0 CHAMBER ]------------------------------+ || [A.4] EMERGE    ||
+|| | ROOM 4.4: SECTION 4 -- 1-LAYER-UP EMERGENCE & DAR FAULT-LOCALIZATION MATRIX                                        | || [A.4] HEADER    ||
+|| | DOC: WHAT - Models Rank-0 Prelude ABI -> Floor 0 headers & `readers/config.h` + `<STELE>` `DAR_MAP`.               | || [A.4] DOC_WHAT  ||
+|| | DOC: WHY  - Forward-only DAG anchors Floors `1..6` without reverse dependencies or hidden libc leakage.            | || [A.4] DOC_WHY   ||
+|| | DOC: HOW  - Routes every mask, width, POD, or twin parity skew straight to its recovery rung (`R20..R5`).          | || [A.4] DOC_HOW   ||
+|| | ---[ A.4.1: Forward Ladder Rung & Four-Signal Quad (ROOM 4.4) ]--------------------------------------------------- | || [A.4.1] QUAD    ||
+|| | - - [ Group A.4.1.a: Emergence Rung & T4 Signal Poles ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+|| | [S.4] Emergence   (S.4) : toml_pair_identity_match=true | floor0_headers_backed=true | T4 Quad=active              | || [S.4] PARITY    ||
+|| | ---[ A.4.2: DAR_MAP Fault-Localization Stele (ROOM 4.4) ]--------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+|| | - - [ Group A.4.2.a: R20..R5 Fault-Localization Routing Rows ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+|| | DAR_MAP SEC | TARGET                    | RUNG | RECOVERY ACTION                                                   | || [HDR] DAR_MAP   ||
+|| +-------------+---------------------------+------+-------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
+|| | A.1 VERIFY  | [audit.invariants]        | R20  | Reconcile 8 leaves, 15/256 DAG, 4 triad, 4 rungs & 3 POD pins     | || [DAR] A.1       ||
+|| | A.2 VALID   | include/bedrock/prelude/  | R10  | Strip duplicate prelude macros & enforce W^X fail-closed halt     | || [DAR] A.2       ||
+|| | A.3 ASSERT  | prelude.toml twin         | R15  | Align ROOM 2.1..3.4 & 8-leaf / 3-POD / 2:1 ladder grids 1:1       | || [DAR] A.3       ||
+|| | A.4 EMERGE  | prelude.h & config.h      | R5   | Sync 0xFF & PRE5 128B offsets | halt=NULL on magic/seal breach    | || [DAR] A.4       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.4]    ||
+|| +---[ A.5: [PROOF] STONE PROOF SHEET (VALID VS SOUND SUMMARY) | Z=0 CHAMBER ]----------------------------------------+ || [A.5] PROOF     ||
+|| | ROOM 4.5: AUTHORITATIVE PROOF SHEET (PRE-CLOSING VERDICT)                                                          | || [A.5] HEADER    ||
+|| | DOC: WHAT - Collapses A.1..A.4 verdicts into one machine-readable Valid/Sound Proof Sheet gating Block 5 entry.    | || [A.5] DOC_WHAT  ||
+|| | DOC: WHY  - Distinguishes Valid-but-Unsound 0:AWAIT holds cleanly from Sound +1:PROCEED shipping clearance.        | || [A.5] DOC_WHY   ||
+|| | DOC: HOW  - Bound 1:1 by Block 5 C.3 ROOM 5.3 Stone Proof Card (`proof_bound=true`).                               | || [A.5] DOC_HOW   ||
+|| | ---[ A.5.1: Valid & Sound Proof Sheet Pinch (ROOM 4.5) ]---------------------------------------------------------- | || [A.5.1] PROOF   ||
+|| | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+|| | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4_emergence : +1:CLEAR  | || [A.5] SIGNALS   ||
+|| | validity : VALID | soundness : SOUND | escalations : NONE | t4_verdict : +1:PROCEED                                | || [A.5] VERDICT   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.5]    ||
+||   + - [ A.6: [WHY] TRI-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+||   : For Everyday Builders: Confirms all 8 Floor 0 leaves, 4 safety exits & 2:1 width rungs match before compile.     : || [A.6] HUMAN     ||
+||   : For Intermediate Developers: Binds 4x4 proofs (`A.1..A.4`), `DAR_MAP` & `A.5` Proof Sheet (`VALID+SOUND`).       : || [A.6] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Non-destructive `tablet_audit.abi` locking Floor 0 Stage-0 Limb `0x0000`.  : || [A.6] ENGINE    ||
+||   : @audit_contract class=tablet_audit.abi | archetype=data_contract | verify=true | validate=true                   : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true                : || [AUDIT+ CTR]    ||
+||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | audience=tri | schema_tier=standard      : || [AUDIT++ CTR]   ||
+||   : @audit_contract+ subsections=6 | groups=6                                                                        : || [A.6] SUBS_GRP  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
-|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
-|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
-|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
-|| | C.1: proceed  : +1:PROCEED -> 8 leaves & 2:1 ladder 1:1 clean | await : 0:AWAIT -> Floor 0 live, standby clean     | || [POS +1/0]      ||
-|| | C.1: rollback : -1:ROLLBACK -> leaf mask or width skew        | halt  : NULL:HALT -> bad seal or W^X breach locks  | || [POS -1/NULL]   ||
-|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : prelude.toml | status : TRACK_0_DATA_PRELUDE_SEALED            | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:prelude, track_0:chassis, track_0:readers, track_7:omnicheck]      | || [C.1] BATON=4   ||
-|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CLOSING  ||
-||   : For Everyday Builders: Shipping sign-off confirming Floor 0's eight foundational leaves match stone & TOML.      : || [C.2] HUMAN WHY ||
-||   : For Systems Programmers & Consumers: Releases verified Floor 0 ABI across 4 consumers and 4 T4 switches.         : || [C.2] SYS WHY   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                            : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+|| +---[ C.0: CLOSING INDEX (class=tablet_closing.abi | role=data_contract | AUDIT --> CLOSING) | Z=0 INDEX ]-----------+ || [C.0] INDEX     ||
+|| | - [C.1..C.3] ROOM 5.1 PLAY handoff, ROOM 5.2 PROJECT 4 exits + Double Rail, ROOM 5.3 RECORD Stone Proof Card.      | || [C.0] ITEM_1    ||
+|| | - [C.4..C.5] Z=-1 COMMIT law (`@closing_contract`) & WITNESS (Tri-Audience WHY, 4 state witnesses & 3rd key).      | || [C.0] ITEM_2    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: [PLAY] CONSUMER HANDOFF & LIFECYCLE DELEGATION | Z=0 CHAMBER ]--------------------------------------------+ || [C.1] PLAY      ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE & DOWNSTREAM BATON CONSUMERS                                                            | || [C.1] HEADER    ||
+|| | DOC: WHAT - Declares passive `data_contract` role, `stateless_exempt` delegation & 4 downstream Track consumers.   | || [C.1] DOC_WHAT  ||
+|| | DOC: WHY  - Zero hidden startup code: Floor 0 C headers & validator ingest verified stone constants read-only.     | || [C.1] DOC_WHY   ||
+|| | DOC: HOW  - Consumers verify Block 4 ROOM 4.5 Proof Sheet before accepting the Floor 0 baton via ROOM 5.1.         | || [C.1] DOC_HOW   ||
+|| | ---[ C.1.1: Consumer Handoff & Lifecycle Delegation (ROOM 5.1) ]-------------------------------------------------- | || [C.1.1] SUB     ||
+|| | - - [ Group C.1.1.a: Role, Orchestrator & Downstream Baton Consumers ] - - - - - - - - - - - - - - - - - - - - - - | || [GRP] C.1.1.a   ||
+|| | role : data_contract | lifecycle : stateless_exempt | orchestrator : track_0:include/bedrock/prelude.h             | || [C.1] ROLE      ||
+|| | downstream_consumers : [track_0:prelude, track_0:chassis, track_0:readers, track_7:omnicheck]                      | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+|| +---[ C.2: [PROJECT] SAFE-STOP 4 EXITS & DOUBLE-RAIL DIAGNOSTICS | Z=0 CHAMBER ]-------------------------------------+ || [C.2] PROJECT   ||
+|| | ROOM 5.2: FOUR SAFE-STOP SWITCH POSITIONS & REVERSE-WALK RAILS                                                     | || [C.2] HEADER    ||
+|| | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail recovery semantics.     | || [C.2] DOC_WHAT  ||
+|| | DOC: WHY  - Designs around safe stopping first; Single HALT shifts to 0:AWAIT, Double HALT locks autonomously.     | || [C.2] DOC_WHY   ||
+|| | DOC: HOW  - Non-+1:PROCEED exits walk `Closing <-- Audit` backward up to Block 2/1 rulers before locking gate.     | || [C.2] DOC_HOW   ||
+|| | ---[ C.2.1: Safe-Stop-First Four Exit Positions (ROOM 5.2) ]------------------------------------------------------ | || [C.2.1] EXITS   ||
+|| | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+|| | proceed  : +1:PROCEED -> 8 leaves, 2:1 ladder & PRE5 clean | await : 0:AWAIT -> Floor 0 live, standby clean        | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> Closing <-- Audit catches skew   | halt  : NULL:HALT -> bad seal or W^X breach locks     | || [POS -1/NULL]   ||
+|| | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
+|| | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
+|| | double_rail : Audit --> Closing forward | Closing <-- Audit reverse walk on != +1:PROCEED | Double HALT locks gate | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] STONE PROOF CARD & AUTHORITATIVE STATE SEAL | Z=0 CHAMBER ]--------------------------------------+ || [C.3] RECORD    ||
+|| | ROOM 5.3: AUTHORITATIVE CLOSING PROOF CARD                                                                         | || [C.3] HEADER    ||
+|| | DOC: WHAT - Formalizes Block 3 leaf/triad/width/POD tables + Block 4 A.5 Proof Sheet into one Stone Proof Card.    | || [C.3] DOC_WHAT  ||
+|| | DOC: WHY  - Single `t4_state` eliminates split status and refuses promotion over any non-PROCEED Proof Sheet.      | || [C.3] DOC_WHY   ||
+|| | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict`, Block 1 coordinate & `prelude.toml` `[closing.seal]`.        | || [C.3] DOC_HOW   ||
+|| | ---[ C.3.1: Stone Proof Card & Authoritative State Seal (ROOM 5.3) ]---------------------------------------------- | || [C.3.1] SUB     ||
+|| | - - [ Group C.3.1.a: Proof-Bound Reconciliation & Seal Status ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+|| | proof_sheet_ref : Block 4 A.5 ROOM 4.5 (VALID+SOUND) | body_ref : Block 3 B.1..B.4 (8 leaves|4 triad|4 rng|3 PODs) | || [C.3] PROOF_CD  ||
+|| | coordinate : v0.2.0-dev | t4_state : +1:PROCEED | toml_pair : prelude.toml | status : TRACK_0_DATA_PRELUDE_SEALED  | || [C.3] STATE     ||
+|| | reconciliation : METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING                                               | || [C.3] RECON     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] FINAL COMMIT LAW & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.       : || [C.4] CMT_LAW   ||
+||   : @closing_contract class=tablet_closing.abi | archetype=data_contract_closing | role=data_contract                : || [C.4] CONTRACT  ||
+||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true: || [C.4] CONTRACT+ ||
+||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true          : || [C.4] CONTRACT++||
+||   : @closing_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=4                 : || [C.4] CONTR_3   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] TRI-AUDIENCE WHY, 4 WITNESSES & 3RD KEY (OPEN:WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Shipping sign-off confirming Floor 0's eight foundational leaves match stone & TOML.      : || [C.5] HUMAN     ||
+||   : For Intermediate Developers: Links ROOM 5.3 Stone Proof Card & `PRE5` 128B PODs straight to Block 4 A.5.         : || [C.5] INTERMED  ||
+||   : For Senior Engineers & CPI-SI Agents: Releases verified Floor 0 ABI across 4 consumers, Double Rails & T4.       : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : 8 leaves, 4 triad, 4 rungs & 3 PODs match `prelude.toml`; passing baton on.   : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Rests calmly at standby with all Floor 0 leaves + `config.h` aligned cleanly. : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints leaf mask, PRE5 offset, or width ladder skew.          : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X shebang, or Double HALT locks Floor 0 ABI gate.      : || [C.5] WIT_NULL  ||
 ||   : @scripture_third_key Ezekiel 45:23 (open:WEB) [C89.31[-0-00]]                                                    : || [Z:-1] 3RD KEY  ||
 ||   :   "The seven days of the feast he shall prepare a burnt offering to Yahweh, seven bulls and seven rams without   : || [Z:-1] VERSE    ||
 ||   :    blemish daily the seven days; and a male goat daily for a sin offering."                                      : || [Z:-1] VERSE+   ||
