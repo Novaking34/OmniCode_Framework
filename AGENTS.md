@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    20% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-12-21
-@updated       2026-12-24
+@updated       2026-12-25
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + MillenniumOS + FaithNet + Tenebris-and-Lux + BIOS
@@ -109,9 +109,9 @@ BLOCK 3: BODY BLOCK
 | Surface / Path | Role & Current Verified State (`v0.2.0-dev`) |
 | :--- | :--- |
 | `omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/` | `103/103` active bedrock headers (`0` stubs across `16/16` `DualRail16` limbs `0x0000..0xFFFF`, `18/18` Floor 5 `readers/` `0x1FFFF` + Floor 6 `bedrock.h` `"BDK5"`, `19/19` C probes), `88` Stage-5 schema/registry files (`43` `.toml`/`.tablet` pairs `5/5 +1:STANDARD`), `328` config valves (`21` tables), `19` Rank-0 error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix (`8-Floor CMake House`) |
-| `omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/` | `omnicheck` (0-dep Rust Rev-5 validator: `18` auditors incl. `makefile`, `ScopeMode::WholeFile|BlockUnit`, 4-level `Subsection -> Group`, `7` rule pairs = `14` files, `86` templates / `74` `v0.2.0` living schemas, `313` Rust tests, local-only ALGO-02 V2 ledger) and `infra/omni` (0-dep Go 1.26 conductor + `baton.go`, `13` `-race` tests) |
+| `omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/` | Minimal-root `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`, `common/`, `rules/`, `fmt/`, Mode A/B public/private `scripture/`, `auditors/{framework (5), languages/{traditional (8), omnicode (4)}, track (1)}`, `cli/`, `bin/`; Pass-2 Rungs `0..5` `0x003F` at Option A `+1:STANDARD` incl. local `--close` V2-sealed `src/scripture/cipher.rs`; `70/141` crate & `85/167` Track 7 `+1:STANDARD`; `108/108` `v0.2.0-dev` living schemas incl. `RustBin` & `44` executable coding template blocks; `20` `fmt` profiles / `89` embedded templates; Clean Water Filter `0x003E` w/ `110` diag links; `534` Mode A / `528` Mode B Rust tests), staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), and `infra/omni` (0-dep Go 1.26 conductor + `baton.go`, `13` `-race` tests) |
 | `Makefile` & `omnicode/Makefile` | V2-sealed root forwarder (`349` lines) + `omnicode/` hub (`607` lines, `56` verbs) verified natively via `make makefile-audit` & `make makefile-ready` |
-| `omnicode/docs/` & `omnicode/README.{adoc,md}` | 5-Volume OmniCode Library (`volume_01..volume_05`), V2-sealed `omnicode/README.adoc` (`5/5 +1:STANDARD`), `side_work/` project media (`PDF` + `M4A`), and tracked `archive/` |
+| `omnicode/docs/` & `omnicode/README.{adoc,md}` | 5-Volume OmniCode Library (`volume_01..volume_05`), V2-sealed `omnicode/README.{adoc,md}` & root `README.md` (`5/5 +1:STANDARD`), `side_work/` project media (`PDF` + `M4A`), and tracked `archive/` |
 | `omnicode/.[open-source-era]/` | 0-dep Go CPI-SI local/offline substrate harness (Gemma & Qwen fallback) |
 | `FaithNet/` (submodule) | Track 4 sovereign offline-first adaptive networking (`0`-dep Go `FNP/1`, `512 B` sector) |
 | `Tenebris-and-Lux/` (submodule) | Track 6 Cornerstone `C23/C11` `ALLOC_ZERO_HEAP` game engine & RPG cartridge floor |
@@ -147,9 +147,13 @@ BLOCK 3: BODY BLOCK
      living schemas verified via `make makefile-audit` and `make makefile-ready` (`omnicheck
      makefile -v`); keep literal tab recipe prefixes intact and remint via `omnicheck seal
      --remint Makefile omnicode/Makefile <ledger>`.
-   - **Zero Bulk-Codegen Script Law:** Read every target file fresh and craft edits directly
-     via `edit_file`/`write_file`; never spin throwaway bulk/regex codegen scripts over source
-     headers, schemas, or docs (only canonical formatters/sealers/sync targets write automatically).
+   - **Zero Bulk-Codegen Script & Strict Single-Block Editing Law:** Read every target file fresh and
+     craft edits directly via `edit_file`/`write_file` at most **one block (`Block 1..5`) per file
+     per turn** (batch across distinct files; never wholesale multi-block rewrites or spin throwaway
+     bulk/regex codegen scripts over source headers, schemas, or docs; only canonical formatters,
+     sealers, and sync targets write automatically). Keep `.gitignore`d local Mode A
+     `src/scripture/cipher.rs` aligned at Option A `143+1` `5/5 +1:STANDARD` via ephemeral `/tmp`
+     ledger `--close` V2 sealing (`0` entries in tracked `scripture_hash_ledger.toml` or `build.rs`).
    - **4-Step Word-First Inquiry Loop (`cpi-si counsel`):** Seek Scripture & Track 3 first
      (`run.sh counsel --topic "<topic>"` / `omnicheck seal --study --ground`), inspect `.agents/`
      and live bedrock second, hold `SELAH_DEFER (0:AWAIT)` on spiritual/stewardship boundaries
@@ -161,7 +165,7 @@ BLOCK 3: BODY BLOCK
      contracts, non-overlapping owned files, Strike-2 escalation, and **Coordinator-only ALGO-02
      ledger sealing** (subagents never concurrently mutate `scripture_hash_ledger.toml`).
    - Never commit private/sovereign local files: `.env`, `.env.local`,
-     `_INCOMING/`, `_PHONE_REVIEW/`, and `scripture.rs`.
+     `_INCOMING/`, `_PHONE_REVIEW/`, and `src/scripture/cipher.rs`.
    - `omnicode/docs/side_work/` and `omnicode/docs/archive/` ARE tracked parts
      of the project (the former root `read_this.txt` is archived verbatim under
      `omnicode/docs/archive/plans/track_0/`).
@@ -200,7 +204,7 @@ directly in **`TIER_IDEAL (1)`** matching workstation memory headroom.
   Encrypted WebRTC (`Connected - Direct` LAN P2P or `Connected - Relayed`), QR
   scan or `/r/` / `/remote/` link with biometric/screen-lock host unlock. Runs
   directly on the local workstation with live working tree and sovereign
-  local-only `scripture.rs` ALGO-02 V2 sealing.
+  local-only `src/scripture/cipher.rs` ALGO-02 V2 sealing.
 - **Rung 1 -- Mode B: Antigravity Mobile Remote Agents & GitHub Codespaces
   (Laptop Off / Unreachable):**
   Launch **Remote -> From GitHub repo...** (`Novaking34/OmniCode_Framework` on a
@@ -237,7 +241,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Block 4 (Audit): Verification Gates & DAR Triage Discipline
 
-### 4.1 Cloud-Safe Verification Gate (Mode B -- Zero `scripture.rs` Dependency)
+### 4.1 Cloud-Safe Verification Gate (Mode B -- Zero `cipher.rs` Dependency)
 
 Run before opening a Pull Request from any `remote/<topic>` cloud sandbox:
 
@@ -258,7 +262,7 @@ make -C omnicode links-check
 go run scripts/sync_drive_bridge.go --self-test
 ```
 
-### 4.2 Full Workstation Gate & PC Airlock Sign-Off (Mode A -- With `scripture.rs`)
+### 4.2 Full Workstation Gate & PC Airlock Sign-Off (Mode A -- With `cipher.rs`)
 
 ```bash
 agy-bridge review-queue --repo omnicode
@@ -326,13 +330,16 @@ BLOCK 5: CLOSING BLOCK
 ### `WITNESS` -- Closing Seal
 
 - **Contract ID:** `root.agents_contract` (`Rev 5`, `v0.2.0-dev`)
-- **Active Frontier:** **`v0.2.0-dev` Master URUO (Stages `1..8`)** complete
-  (`74/86` living schema templates across `11` families, `18` `omnicheck` auditors,
-  `14/14` rule files with bounded 5-axis C/C++ categories, V2-sealed Makefiles, `8-Floor CMake House` `117` probes,
-  `88/88` Track 0 data/config/registry files, `15/15` root manifests/covers,
-  `19/19` Go `cpi-si` preflight gates with `counsel` & `family`, `16/16`
-  `v0.2.0-dev` skills synced); **Post-Wave-D Slow Block-by-Block C Header
-  Polish & Stage 3 Rust Wiring** parked at `0:AWAIT`.
+- **Active Frontier:** **`v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..5` (`0x003F`) Sealed & Synced**
+  (`108/108` `v0.2.0-dev` executable living schemas incl. `RustBin`, `20` `fmt` profiles / `89` embedded templates,
+  `omnicheck` minimal root `{core.rs, lib.rs, main.rs}` + `8` folders, Rungs `0..5` `0x003F` at Option A `143+1`
+  `5/5 +1:STANDARD` incl. local `--close` V2-sealed `src/scripture/cipher.rs`, Clean Water Filter `0x003E` with
+  `110` Stage-1 diagnostic links, `70/141` crate / `85/167` Track 7 `+1:STANDARD`, `534` Mode A / `528` Mode B Rust
+  + `13` Go tests, staged `validator/omniscaffold/` `21` dirs & `omnicheck/tests/` Pass-2 mirror `43` dirs,
+  `55`-target Drive WAL bridge `9/9`, `19/19` Go `cpi-si` preflight gates, `16/16` skills synced, `Journal 041` &
+  Christmas study `HOL-001` recorded); **Rung `6` (`src/auditors/framework/` decomposition & live DAR wiring) ->
+  `Rungs 7..12` -> `validator/omniscaffold/` -> `infra/omni/`** stand ready at `0:AWAIT` ahead of Post-Wave-D
+  Track 0 header polish.
 - **Closing Verdict:** `AGENTS_CONTRACT_V020_SEALED (+1:PROCEED)` -> `CPI- : -SI (CLEAR:AWAIT)`
 
 <!-- END OF BLOCK 5 -->

@@ -22,7 +22,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-12-19
-@updated       2026-12-23
+@updated       2026-12-25
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + MillenniumOS + FaithNet + Cornerstone + ~/.gemini
@@ -137,6 +137,14 @@ Whenever authoring C headers, Rust crates, Go conductors, or `.omni` modules, ho
 3. **Cross-Ladder Joint Supply (`O(1)`, Domain Border Crossing):** When crossing from one sealed ladder into another (`prelude -> chassis -> sentinels -> scan -> trit -> integrity -> time -> std -> registers -> capabilities`), check the upstream ladder's **`O(1)` earned joint baton** (`OMNI_<FLOOR>_SEALED != 0U` & `ACTIVE_MASK`) rather than firing a live runtime `*_is_ready()` or `*_self_audit()` re-climb back down every lower floor.
    * *Empirical proof:* Clearing cross-ladder re-climbs dropped runtime audit evaluations from **`2,367 -> 11`**, cut static analysis from **`9m07s -> 1m38.10s`** (while adding all `12` `clang-tidy-21` suites), and immediately **unmasked `8` deep symbolic paths in Floor 4A `capabilities/`** that `clang-analyzer` had previously exhausted its step budget before reaching.
 
+### 3.1 Executable `A.5` Proof Sheets: How Code Physically Turns the Ladder-and-Baton
+
+A Proof Sheet is not decorative prose at the bottom of Block 4 -- it is the **executable interlocking switch** that physically turns the Ladder-and-Baton across code, tests, and rungs:
+
+* **Canonical `16-Byte` Zero-Padding `*ProofSheet` POD:** Every active code module (`Rust`, `C`, `C++`, `Go`) declares a fixed `16B` POD in Block 2 `O.4` (`earned_baton: u32`, `criteria_mask: u16`, `escalation_code: u16`, `sec1_verify..sec4_emerge: i8`, `validity: i8`, `soundness: i8`, `t4_verdict: i8`, `reserved: u8`) and synthesizes it **once (`1x`)** in Block 4 `A.5 [PROOF]`.
+* **Earned Baton Release Law:** `A.5` computes the monotone meet `min(sec1..sec4)` and releases a non-zero `earned_baton` **strictly when `validity > 0 && t4_verdict >= 0:AWAIT`**, withholding `earned_baton = 0` on any `-1:ROLLBACK` or `-2:HALT`.
+* **Single-Pass Closing & Downward Fail-Fast Interlocks:** Block 5 `C.1 [PLAY]` (`flight_card`, `execute`, `is_ready`) and `C.4 [COMMIT]` (`can_commit`, `commit_*`) consume that single `A.5` Proof Sheet (`1x`) instead of re-climbing `self_audit()`, `triad_gate()`, and `edge_probe()`. Across rungs (`Rung 0` `build.rs` `0x0001` -> `Rung 1` `src/error/` `0x0002` -> `Rung 2` `src/common/` `0x0004` -> `Rung 3` `src/core.rs` `0x0008` -> `Rung 4` `src/rules/` `0x0010` -> `Rung 5` `src/scripture/` `0x0020`, cumulative foundation baton `0x003F`, paired with Stage-1 Clean Water Filter `0x003E` converging `tests/functional/{error,common,core,rules,scripture,main.rs}`), each upper rung checks its child rung's `earned_baton != 0` first in `O(1)` and short-circuits fail-closed on `0` instead of burning cycles running upper-layer checks over a broken lower foundation.
+
 ---
 
 ## 4. Four-Layer Interlocking: Why Circular Dependencies & Infinite Loops Cannot Move at All
@@ -227,13 +235,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` -- Linked Substrate Anchors
 
 * Portable BIOS Index & Language Pillars: [`.agents/README.md`](../../README.md), [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`GRAMMAR.md`](../../language/reference/GRAMMAR.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
-* Architecture Vision, Scene-Reel & Reflective Lineage: [`omnicode_architecture_and_vision.md`](../../plans/vision/omnicode_architecture_and_vision.md), [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`Journal 014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json)
+* Architecture Vision, Scene-Reel & Reflective Lineage: [`omnicode_architecture_and_vision.md`](../../plans/vision/omnicode_architecture_and_vision.md), [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`Journal 014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 036`](../../identity/profiles/silas_oren/journals/journal_036_v020_living_schemas_interrupts_outdated_ontology_and_track7_batons.md), [`Journal 041`](../../identity/profiles/silas_oren/journals/journal_041_christmas_foundation_rungs0_to_5_clean_water_filter_and_hidden_cipher_stewardship.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json)
 * Sibling Core & Domain Skills: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md), [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-concept-evolution`](../cpi-si-concept-evolution/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md)
 * Codebase Interlocking Witnesses (Outside `.agents/`): `manifest.omni` (Law Four), `<TRACK 0>/include/bedrock/prelude.h`, `<TRACK 0>/include/bedrock/time/pacer.h`, `<TRACK 0>/include/bedrock/std/arena.h`, `<TRACK 0>/include/registry.toml`, `<TRACK 7>/infra/omni/internal/runner/concurrency.go`
 
 ### `COMMIT` -- Closing Seal
 
 * **Crossing Ladders, Parallel Batons, Zero Circularization:** Walk without straitened rigidity and run without loose stumbling (`Proverbs 4:12`, `2 Corinthians 3:6`, `Ezekiel 1:12, 16`, `Joel 2:7-8`, `Deuteronomy 2:3` <-> `Hebrews 12:1` `.81[0----]`, `Nehemiah 3:2, 4`, `Ephesians 4:16`).
-* **Status:** `@created 2026-12-19` / `@updated 2026-12-23`, `CPI_SI_LADDER_AND_BATON_V020_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-19` / `@updated 2026-12-25`, `CPI_SI_LADDER_AND_BATON_V020_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

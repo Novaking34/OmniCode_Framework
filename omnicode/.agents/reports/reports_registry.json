@@ -446,13 +446,30 @@
         ],
         "dissertation_chapter_seams": ["Ch. 1", "Ch. 2", "Ch. 4", "Ch. 8", "Future Ch. 9"],
         "empirical_proof_anchor": "Session a038e49d 23-turn compression curve (256w/681w -> 47w/156w Scene B lock), Turn 20..24 5-Block .tape trace, Genesis 28:12 + John 13:7 coordinates & Go reel lock-exec"
+      },
+      {
+        "path": "architecture_and_verification/omnicheck_minimal_root_dar_agent_and_stage3_blueprint_report.md",
+        "category": "architecture_and_verification",
+        "report_type": "architecture_and_verification",
+        "format": "md",
+        "created": "2026-12-24",
+        "updated": "2026-12-24",
+        "llm_behavioral_dimensions": [
+          "stubs_first_rung_by_rung_modularization",
+          "false_valid_outdated_safe_harbor_catch",
+          "misaligned_backward_compat_vs_forward_motion",
+          "block_by_block_template_copy_scaffolder",
+          "public_study_vs_private_cipher_quarantine"
+        ],
+        "dissertation_chapter_seams": ["Ch. 7", "Ch. 8"],
+        "empirical_proof_anchor": "56,233-line census -> Pass 1 minimal-root + Mode A/B scripture/ (359 Mode A / 285 Mode B) + honest Pass-1 audit catching 0/63 .rs +1:STANDARD, 17/18 unsplit auditor monoliths & 0 live error/ DAR callers -> staged validator/omniscaffold/ (21 dirs) & tests/ Pass-2 mirrors (43 dirs)"
       }
     ]
   },
   "block_4_audit": {
     "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_2_0",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 27,
+    "expected_disk_file_count": 28,
     "legacy_flat_reports_retired": [
       ".agents/reports/block_eval_process_and_scoping_report.md -> cognitive_and_behavioral/",
       ".agents/reports/cpi_si_os_model_synthesis_report.md -> cognitive_and_behavioral/",

@@ -7,10 +7,10 @@
 // @id            test.unit.substrate.pack
 // @layer         Layer 4: Tier-2 Unit Verification Suite (Knowledge Pack Export)
 // @archetype     verification_suite | unit_isolation
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-18
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -124,6 +124,7 @@ func TestPackUnit_Sec2_RejectsUnsafeOutDirAndQuarantinesSecrets(t *testing.T) {
 	common.WriteFixtureFile(t, filepath.Join(agents, ".env"), "API_TOKEN=ULTRA_SECRET_DO_NOT_EXPORT\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "plans", "active", ".env.local"), "LEAK=YES\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "language", "scripture.rs"), "// private scripture engine\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "cipher.rs"), "// private local cipher engine\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "identity", "_INCOMING", "draft.md"), "# private incoming\n")
 
 	if _, err := substrate.BuildPack(substrate.PackOptions{AgentsDir: agents, OutDir: agents}); err == nil {
@@ -138,8 +139,8 @@ func TestPackUnit_Sec2_RejectsUnsafeOutDirAndQuarantinesSecrets(t *testing.T) {
 	if err != nil {
 		t.Fatalf("[SEC 2] BuildPack on quarantined fixture failed: %v", err)
 	}
-	if manifest.DeniedSkipped < 4 {
-		t.Fatalf("[SEC 2] expected >=4 denied entries skipped, got %d", manifest.DeniedSkipped)
+	if manifest.DeniedSkipped < 5 {
+		t.Fatalf("[SEC 2] expected >=5 denied entries skipped, got %d", manifest.DeniedSkipped)
 	}
 	for _, rec := range manifest.Packets {
 		raw, err := os.ReadFile(filepath.Join(out, rec.Name))
@@ -248,6 +249,60 @@ func TestPackUnit_Sec4_CleansStalePacketsPreflightAndReadiness(t *testing.T) {
 	common.AssertCheckPass(t, substrate.PreflightPack(), "PreflightPack")
 	if !substrate.IsPackReady() {
 		t.Fatalf("[SEC 4] IsPackReady returned false")
+	}
+}
+
+func TestPackUnit_Sec4_InputsCacheFastPathAndInvalidation(t *testing.T) {
+	agents := common.BuildMinimalCleanSubstrate(t)
+	out := t.TempDir()
+
+	m1, err := substrate.BuildPack(substrate.PackOptions{AgentsDir: agents, OutDir: out})
+	if err != nil {
+		t.Fatalf("[SEC 4 CACHE] initial BuildPack failed: %v", err)
+	}
+	if m1.Coordinate != substrate.PackCoordinate {
+		t.Fatalf("[SEC 4 CACHE] coordinate mismatch: got %q want %q", m1.Coordinate, substrate.PackCoordinate)
+	}
+	cachePath := filepath.Join(out, substrate.PackInputsCacheName)
+	cacheStat1, err := os.Stat(cachePath)
+	if err != nil {
+		t.Fatalf("[SEC 4 CACHE] missing %s: %v", substrate.PackInputsCacheName, err)
+	}
+	manPath := filepath.Join(out, substrate.PackManifestName)
+	manStat1, err := os.Stat(manPath)
+	if err != nil {
+		t.Fatalf("[SEC 4 CACHE] missing %s: %v", substrate.PackManifestName, err)
+	}
+
+	// Repeat run with unchanged inputs hits stat-fingerprint cache without rewriting outputs.
+	m2, err := substrate.BuildPack(substrate.PackOptions{AgentsDir: agents, OutDir: out})
+	if err != nil {
+		t.Fatalf("[SEC 4 CACHE] cached BuildPack failed: %v", err)
+	}
+	if len(m2.Packets) != len(m1.Packets) || m2.Packets[0].SHA256 != m1.Packets[0].SHA256 {
+		t.Fatalf("[SEC 4 CACHE] cached manifest diverged from initial build")
+	}
+	cacheStat2, err := os.Stat(cachePath)
+	if err != nil || !cacheStat2.ModTime().Equal(cacheStat1.ModTime()) {
+		t.Fatalf("[SEC 4 CACHE] cache file was unexpectedly rewritten on cache hit")
+	}
+	manStat2, err := os.Stat(manPath)
+	if err != nil || !manStat2.ModTime().Equal(manStat1.ModTime()) {
+		t.Fatalf("[SEC 4 CACHE] manifest file was unexpectedly rewritten on cache hit")
+	}
+
+	// Mutating an input invalidates the stat-fingerprint cache and rebuilds packet SHA-256.
+	readmePath := filepath.Join(agents, "README.md")
+	common.WriteFixtureFile(t, readmePath, "# Updated BIOS Readme for Cache Invalidation\n")
+	future := time.Now().Add(2 * time.Second)
+	_ = os.Chtimes(readmePath, future, future)
+
+	m3, err := substrate.BuildPack(substrate.PackOptions{AgentsDir: agents, OutDir: out})
+	if err != nil {
+		t.Fatalf("[SEC 4 CACHE] rebuild after input edit failed: %v", err)
+	}
+	if m3.Packets[0].SHA256 == m1.Packets[0].SHA256 {
+		t.Fatalf("[SEC 4 CACHE] cache failed to invalidate after input file mutation")
 	}
 }
 

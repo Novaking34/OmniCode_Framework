@@ -7,10 +7,10 @@
 // @id            cog.agent.tools.cpi_si_cli.airlock
 // @layer         Layer 3: Bidirectional Light-IDE <-> Full-IDE T4 Airlock Core
 // @archetype     covenant_airlock | light_ide_overlay_and_non_regression_gate
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-12-17
-// @updated       2026-12-18
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Companion Control Plane
@@ -842,7 +842,7 @@ func resolveSafeTargetPath(repoRoot, rawTarget string) (string, string, error) {
 	if base == ".env" || strings.HasPrefix(base, ".env.") || base == "pairing_token.secret" {
 		return "", "", fmt.Errorf("target_path %q rejected: secret boundary off-limits", cleanedRel)
 	}
-	if base == "scripture.rs" || strings.HasPrefix(lower, "_incoming/") || lower == "_incoming" ||
+	if base == "scripture.rs" || base == "cipher.rs" || strings.HasPrefix(lower, "_incoming/") || lower == "_incoming" ||
 		strings.HasPrefix(lower, ".git/") || lower == ".git" || strings.Contains(lower, "/.git/") ||
 		strings.Contains(lower, "__do-not-touch__") {
 		return "", "", fmt.Errorf("target_path %q rejected: quarantined or sacred path off-limits", cleanedRel)
@@ -1838,7 +1838,7 @@ func verifyProposedContent(relPath, filePath string, data []byte) (bool, string,
 		return true, "json_valid", "JSON syntax valid"
 	case ".sh", ".bash":
 		if bashPath, err := exec.LookPath("bash"); err == nil && FileExists(filePath) {
-			out, err := exec.Command(bashPath, "-n", filePath).CombinedOutput()
+			out, err := runBoundedCombinedOutput(15*time.Second, bashPath, "-n", filePath)
 			if err != nil {
 				return false, "bash_n", strings.TrimSpace(string(out))
 			}
@@ -1847,7 +1847,7 @@ func verifyProposedContent(relPath, filePath string, data []byte) (bool, string,
 		return true, "static_text", "shell syntax check advisory (bash absent)"
 	case ".go":
 		if gofmtPath, err := exec.LookPath("gofmt"); err == nil && FileExists(filePath) {
-			out, err := exec.Command(gofmtPath, "-e", filePath).CombinedOutput()
+			out, err := runBoundedCombinedOutput(15*time.Second, gofmtPath, "-e", filePath)
 			if err != nil {
 				return false, "gofmt_e", truncateRunes(strings.TrimSpace(string(out)), 300)
 			}
@@ -1856,7 +1856,7 @@ func verifyProposedContent(relPath, filePath string, data []byte) (bool, string,
 		return true, "static_text", "gofmt check advisory (gofmt absent)"
 	case ".toml":
 		if taploPath, err := exec.LookPath("taplo"); err == nil && FileExists(filePath) {
-			out, err := exec.Command(taploPath, "check", filePath).CombinedOutput()
+			out, err := runBoundedCombinedOutput(15*time.Second, taploPath, "check", filePath)
 			if err != nil {
 				return false, "taplo_check", truncateRunes(strings.TrimSpace(string(out)), 300)
 			}
@@ -1866,6 +1866,16 @@ func verifyProposedContent(relPath, filePath string, data []byte) (bool, string,
 	default:
 		return true, "hygiene_and_conflict", "clean UTF-8 text with zero conflict markers"
 	}
+}
+
+func runBoundedCombinedOutput(timeout time.Duration, bin string, args ...string) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, bin, args...).CombinedOutput()
+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+		return out, fmt.Errorf("%s timed out after %s: %w", filepath.Base(bin), timeout, ctx.Err())
+	}
+	return out, err
 }
 
 // VerifyStagedChange runs deterministic syntax/conflict checks on a staged copy.
@@ -2723,7 +2733,7 @@ func RunPhonePing(cfg AirlockConfig, title, body string) (*PhonePingReport, erro
 
 	// Probe Rung 1 FaithNet-HomeRoom ap0 neighbor table passively.
 	if ipBin, err := exec.LookPath("ip"); err == nil {
-		if rawNeigh, nerr := exec.Command(ipBin, "neigh", "show", "dev", "ap0").CombinedOutput(); nerr == nil {
+		if rawNeigh, nerr := runBoundedCombinedOutput(3*time.Second, ipBin, "neigh", "show", "dev", "ap0"); nerr == nil {
 			for _, line := range strings.Split(string(rawNeigh), "\n") {
 				fields := strings.Fields(line)
 				if len(fields) >= 4 && strings.Contains(fields[0], ".") {

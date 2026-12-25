@@ -7,10 +7,10 @@
 // @id            cog.agent.tools.cpi_si_cli.pack
 // @layer         Layer 3: Deterministic Living Knowledge Packet Exporter
 // @archetype     knowledge_exporter | hash_addressed_packetizer
-// @version       0.1.3-dev
+// @version       0.2.0-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-18
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -22,8 +22,8 @@
 //                KNOWLEDGE_PACK_MANIFEST.json
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Refuses OutDir inside or equal to AgentsDir cleanly.
-//                3. Hard-skips secrets (.env*), scripture.rs, _INCOMING/,
-//                   .git/, target/, active drafts & non-UTF-8 binaries.
+//                3. Hard-skips secrets (.env*), scripture.rs/cipher.rs,
+//                   _INCOMING/, .git/, target/, active drafts & binaries.
 //                4. Zero wall-clock timestamps inside .md packets or manifest
 //                   sources so SHA-256 digests stay byte-identical across runs.
 //
@@ -95,6 +95,12 @@ const (
 
 	// PackManifestName is the deterministic JSON index filename in OutDir.
 	PackManifestName = "KNOWLEDGE_PACK_MANIFEST.json"
+
+	// PackInputsCacheName stores stat fingerprints for O(N_stat) no-op skip.
+	PackInputsCacheName = ".pack_inputs_cache.json"
+
+	// PackCoordinate stamps the current OmniCode cycle coordinate.
+	PackCoordinate = "0.2.0-dev"
 )
 
 // -----------------------------------------------------------------------------
@@ -116,6 +122,7 @@ type PackOptions struct {
 	RepoRoot       string
 	OutDir         string
 	MaxPacketBytes int
+	Force          bool
 }
 
 // SourceDigest records the SHA-256 digest and normalized UTF-8 byte length of
@@ -183,6 +190,21 @@ type packBucketSpec struct {
 type packSourceItem struct {
 	logicalPath string
 	absPath     string
+}
+
+type packFileFingerprint struct {
+	Path        string `json:"path"`
+	Size        int64  `json:"size"`
+	ModTimeNano int64  `json:"mod_time_nano"`
+}
+
+type packInputsCache struct {
+	SchemaVersion  string                `json:"schema_version"`
+	Coordinate     string                `json:"coordinate"`
+	MaxPacketBytes int                   `json:"max_packet_bytes"`
+	DeniedSkipped  int                   `json:"denied_skipped"`
+	Inputs         []packFileFingerprint `json:"inputs"`
+	Outputs        []packFileFingerprint `json:"outputs"`
 }
 
 // =============================================================================
@@ -257,7 +279,7 @@ func isDeniedPackPath(relSlash string) bool {
 		}
 		if seg == ".git" || seg == "target" || seg == "node_modules" ||
 			seg == "_incoming" || seg == "knowledge.lock" ||
-			seg == "scripture.rs" || seg == "__pycache__" {
+			seg == "scripture.rs" || seg == "cipher.rs" || seg == "__pycache__" {
 			return true
 		}
 		if seg == ".env" || strings.HasPrefix(seg, ".env.") {
@@ -374,9 +396,38 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		{prefix: "08_visual_repo_atlas", category: "visual_repo_atlas", title: "Big House Visual Repo Atlas & Static GitHub Links", repoWide: true},
 	}
 
+	itemsBySpec := make([][]packSourceItem, len(specs))
+	var inputStats []packFileFingerprint
+	statable := true
+	for i, spec := range specs {
+		if spec.repoWide && absRepo == "" {
+			continue
+		}
+		items := collectBucketSources(spec.prefix, absAgents, absRepo)
+		itemsBySpec[i] = items
+		for _, it := range items {
+			info, serr := os.Stat(it.absPath)
+			if serr != nil {
+				statable = false
+				continue
+			}
+			inputStats = append(inputStats, packFileFingerprint{
+				Path:        it.logicalPath,
+				Size:        info.Size(),
+				ModTimeNano: info.ModTime().UnixNano(),
+			})
+		}
+	}
+
+	if !opts.Force && statable {
+		if cached, ok := tryLoadPackInputsCache(absOut, maxBytes, deniedSkipped, inputStats); ok {
+			return cached, nil
+		}
+	}
+
 	manifest := &PackManifest{
 		SchemaVersion: "1.0.0",
-		Coordinate:    "0.1.3-dev",
+		Coordinate:    PackCoordinate,
 		GeneratedBy:   "cpi-si pack (go1.26.8 stdlib, zero external deps)",
 		DeniedSkipped: deniedSkipped,
 		Packets:       []PacketRecord{},
@@ -386,11 +437,8 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		PackManifestName: true,
 	}
 
-	for _, spec := range specs {
-		if spec.repoWide && absRepo == "" {
-			continue
-		}
-		items := collectBucketSources(spec.prefix, absAgents, absRepo)
+	for i, spec := range specs {
+		items := itemsBySpec[i]
 		if len(items) == 0 {
 			continue
 		}
@@ -416,7 +464,122 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		return nil, fmt.Errorf("write pack manifest: %w", err)
 	}
 	sweepOrphanPackOutputs(absOut, emittedNames)
+	if statable {
+		writePackInputsCache(absOut, maxBytes, deniedSkipped, inputStats, manifest)
+	}
 	return manifest, nil
+}
+
+func tryLoadPackInputsCache(
+	absOut string,
+	maxBytes int,
+	deniedSkipped int,
+	inputStats []packFileFingerprint,
+) (*PackManifest, bool) {
+	raw, err := os.ReadFile(filepath.Join(absOut, PackInputsCacheName))
+	if err != nil {
+		return nil, false
+	}
+	var cache packInputsCache
+	if err := json.Unmarshal(raw, &cache); err != nil {
+		return nil, false
+	}
+	if cache.SchemaVersion != "1.0.0" ||
+		cache.Coordinate != PackCoordinate ||
+		cache.MaxPacketBytes != maxBytes ||
+		cache.DeniedSkipped != deniedSkipped ||
+		len(cache.Inputs) != len(inputStats) ||
+		len(cache.Outputs) == 0 {
+		return nil, false
+	}
+	for i := range inputStats {
+		if cache.Inputs[i] != inputStats[i] {
+			return nil, false
+		}
+	}
+	expectedOut := make(map[string]bool, len(cache.Outputs))
+	for _, outFP := range cache.Outputs {
+		info, serr := os.Stat(filepath.Join(absOut, outFP.Path))
+		if serr != nil || info.IsDir() ||
+			info.Size() != outFP.Size ||
+			info.ModTime().UnixNano() != outFP.ModTimeNano {
+			return nil, false
+		}
+		expectedOut[outFP.Path] = true
+	}
+	if !expectedOut[PackManifestName] {
+		return nil, false
+	}
+	entries, err := os.ReadDir(absOut)
+	if err != nil {
+		return nil, false
+	}
+	for _, e := range entries {
+		if e.IsDir() {
+			continue
+		}
+		name := e.Name()
+		if strings.HasPrefix(name, "0") && strings.HasSuffix(name, ".md") && !expectedOut[name] {
+			return nil, false
+		}
+	}
+	rawMan, err := os.ReadFile(filepath.Join(absOut, PackManifestName))
+	if err != nil {
+		return nil, false
+	}
+	var manifest PackManifest
+	if err := json.Unmarshal(rawMan, &manifest); err != nil {
+		return nil, false
+	}
+	if manifest.Coordinate != PackCoordinate || len(manifest.Packets)+1 != len(cache.Outputs) {
+		return nil, false
+	}
+	for _, p := range manifest.Packets {
+		if !expectedOut[p.Name] {
+			return nil, false
+		}
+	}
+	return &manifest, true
+}
+
+func writePackInputsCache(
+	absOut string,
+	maxBytes int,
+	deniedSkipped int,
+	inputStats []packFileFingerprint,
+	manifest *PackManifest,
+) {
+	names := make([]string, 0, len(manifest.Packets)+1)
+	names = append(names, PackManifestName)
+	for _, p := range manifest.Packets {
+		names = append(names, p.Name)
+	}
+	outputs := make([]packFileFingerprint, 0, len(names))
+	for _, name := range names {
+		info, err := os.Stat(filepath.Join(absOut, name))
+		if err != nil {
+			return
+		}
+		outputs = append(outputs, packFileFingerprint{
+			Path:        name,
+			Size:        info.Size(),
+			ModTimeNano: info.ModTime().UnixNano(),
+		})
+	}
+	cache := packInputsCache{
+		SchemaVersion:  "1.0.0",
+		Coordinate:     PackCoordinate,
+		MaxPacketBytes: maxBytes,
+		DeniedSkipped:  deniedSkipped,
+		Inputs:         inputStats,
+		Outputs:        outputs,
+	}
+	data, err := json.MarshalIndent(cache, "", "  ")
+	if err != nil {
+		return
+	}
+	data = append(data, '\n')
+	_, _ = writeFileIfChangedAtomic(filepath.Join(absOut, PackInputsCacheName), data)
 }
 
 func countQuarantinedAgentsEntries(absAgents string) int {
@@ -649,7 +812,7 @@ func emitBucketPackets(spec packBucketSpec, items []packSourceItem, absOut strin
 		buf.WriteString("- **Category:** `")
 		buf.WriteString(spec.category)
 		buf.WriteString("`\n")
-		buf.WriteString("- **Coordinate:** `v0.1.3-dev`\n\n---\n\n")
+		buf.WriteString("- **Coordinate:** `v" + PackCoordinate + "`\n\n---\n\n")
 	}
 	startHeader(&curBuf)
 

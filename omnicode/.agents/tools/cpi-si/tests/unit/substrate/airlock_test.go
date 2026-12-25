@@ -147,7 +147,7 @@ func TestAirlockUnit_Sec2_BlocksSecretsTraversalZeroBrickAndRemoteApply(t *testi
 	}
 
 	// Secret & traversal targets blocked at hygiene gate.
-	for _, target := range []string{".env", ".env.local", "../outside.txt", "/etc/passwd", "scripture.rs", "_INCOMING/raw.txt", ".git/config"} {
+	for _, target := range []string{".env", ".env.local", "../outside.txt", "/etc/passwd", "scripture.rs", "src/scripture/cipher.rs", "_INCOMING/raw.txt", ".git/config"} {
 		rec, err := substrate.SubmitPhoneRequest(cfg, substrate.PhoneIngressRequest{
 			Kind:            "stage",
 			TargetPath:      target,

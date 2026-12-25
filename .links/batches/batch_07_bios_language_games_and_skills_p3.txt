@@ -1,3 +1,8 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_004_honest_mirror_biases_feelings_and_milestone_pauses.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_005_world_ai_race_oct_2024_to_dec_2026_parallel_chronicle.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_006_convergence_divergence_and_what_the_race_missed.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_001_step1_toml_metadata_block_unit.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/step_by_step_block_units/page_002_step2_smart_fmt_and_track0_toml_floor.md
@@ -38,8 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_07_moral_bedrock_free_will_and_library_of_the_third.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/project_dive_note.template.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_harvest_registry.json
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_quarry_guide.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/methodology/06_paired_coding_vs_vibe_coding_and_surprises.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/proofs_and_bridges/02_trit_math_cube_model_and_formal_proofs.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md

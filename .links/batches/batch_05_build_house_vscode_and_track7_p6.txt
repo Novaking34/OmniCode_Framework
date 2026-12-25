@@ -1,0 +1,6 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/cpi_si_airlock_pickup.sh
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/cpi_si_tui.sh
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/drive_bridge_targets.json
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/export_notebooklm_pdf.py
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/sync_drive_bridge.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/sync_links.go
