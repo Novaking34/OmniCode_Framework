@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit.auditors
 // @layer         Track 7: Verification Floor - Tier 2 Auditors Umbrella
 // @archetype     verification | unit_test_umbrella
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-28
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Format Auditors (`omnicheck::auditors`)
@@ -53,10 +53,16 @@ mod body_unit;
 mod c_src_unit;
 #[path = "closing/closing_unit.rs"]
 mod closing_unit;
+#[path = "cmake/cmake_unit.rs"]
+mod cmake_unit;
 #[path = "frame/frame_unit.rs"]
 mod frame_unit;
 #[path = "go_src/go_src_unit.rs"]
 mod go_src_unit;
+#[path = "makefile/makefile_unit.rs"]
+mod makefile_unit;
+#[path = "md/md_unit.rs"]
+mod md_unit;
 #[path = "metadata/metadata_unit.rs"]
 mod metadata_unit;
 #[path = "omni_tape/omni_tape_unit.rs"]

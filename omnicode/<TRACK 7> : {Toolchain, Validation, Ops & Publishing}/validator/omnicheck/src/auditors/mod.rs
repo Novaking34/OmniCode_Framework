@@ -7,34 +7,34 @@
 // @id            omnicode.track7.validator.omnicheck.auditors
 // @layer         Track 7: Automated Toolchain - Auditor Modules Portal
 // @archetype     operational | modular_directory_index
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
 // @role          Export Domain Auditors & Cascade Pre-Flight Across Suite
-// @maturity      Rev 5 5-Block Hardened | 9-Auditor Portal & Cascade Probe
+// @maturity      Rev 5 5-Block Hardened | 18-Auditor 3-Wing Portal & Cascade
 // @chassis       zero-deps | Rust 2024 std-only
-// @scale         O(M) O(1)-cost cascade over M=9 registered format auditors
-// @seams         in: adoc, toml, tablet, frame, slate, rust, c, omni, track | out: lib
+// @scale         O(M) O(1)-cost cascade over M=18 registered domain auditors
+// @seams         wings: framework (5), languages/{trad (8), omni (4)}, track (1)
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 //                2. Non-flat per-format isolation mirroring future Track crates.
 //                3. Unique non-empty module IDs registered inside ACTIVE_AUDITORS.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
-//   Single portal organizing `omnicheck`'s nine domain auditors (`adoc`,
-//   `toml`, `tablet`, `frame`, `slate`, `rust_src`, `c_src`, `omni_tape`, and
-//   `track`) and aggregating their O(1) self-audit probes into
-//   [`auditors_self_audit`] and [`is_auditors_suite_ready`].
+//   Single portal organizing `omnicheck`'s 18 domain auditors across three
+//   architectural wings (`framework/` for Block 1..5, `languages/traditional/`
+//   for 8 external/host formats, `languages/omnicode/` for 4 native OmniCode
+//   formats, and `track/` for whole-Track orchestration) and cascading their
+//   O(1) self-audits into [`auditors_self_audit`] and [`is_auditors_suite_ready`].
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   Acts like the supervisor's checklist at the start of every shift: makes
-//   sure all nine format inspectors (manuals, manifests, tablets, frames,
-//   slates, Rust, C/C++ headers, `.omni`/`.tape`, and Tracks) report `READY`
-//   before inspecting your files.
+//   sure all 18 inspectors (5-Block framework, traditional source/build/docs,
+//   OmniCode native formats, and whole Tracks) report `READY` before running.
 //
 //   ### For Systems Programmers & Crate Architects:
 //   Prevents future auditor additions from bloating `lib.rs` by enforcing 1:1
@@ -53,24 +53,16 @@
 // Sub-Assembly 2.1: Public Per-Format Auditor Submodules
 // -----------------------------------------------------------------------------
 
-pub mod adoc;
-pub mod audit;
-pub mod body;
-pub mod c_src;
-pub mod closing;
-pub mod cmake;
-pub mod frame;
-pub mod go_src;
-pub mod makefile;
-pub mod md;
-pub mod metadata;
-pub mod omni_tape;
-pub mod opening;
-pub mod rust_src;
-pub mod slate;
-pub mod tablet;
-pub mod toml;
+pub mod framework;
+pub mod languages;
 pub mod track;
+
+// Backward-compatible flat re-exports preserving `omnicheck::auditors::<name>::*` paths.
+pub use self::framework::{audit, body, closing, metadata, opening};
+pub use self::languages::omnicode::{frame, omni_tape, slate, tablet};
+pub use self::languages::traditional::{
+    adoc, c as c_src, cmake, go as go_src, makefile, md, rust as rust_src, toml,
+};
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK

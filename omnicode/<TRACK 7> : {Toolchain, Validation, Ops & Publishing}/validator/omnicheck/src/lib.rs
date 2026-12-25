@@ -11,26 +11,27 @@
 // @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-12-22
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Clean-Room Track 7 Validator (`omnicheck`)
-// @role          Expose Modular Core & Format Auditors Plus 4-Section Self-Audit
-// @maturity      Rev 5 5-Block Refactor + Native .tablet Support (Zero Deps)
+// @role          Expose Minimal-Root DAR Validator Library & Cascading Audit
+// @maturity      Rev 5 5-Block Minimal-Root Library (64 Tracked + Local Cipher)
 // @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0)
 // @scale         O(M + N) across crate modules and audited Track/file targets
-// @seams         in: core + auditors/* | out: omnicheck crate API | probe: self_audit
+// @seams         root: core, lib, main | dirs: error, common, rules, fmt, scripture,
+//                auditors, cli, bin
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 //                2. Zero external Rust crate dependencies (`std`-only).
-//                3. Audits pure ASCII, 5-Block walls, rulers, .tablet vaults,
-//                   .frame beams, .slate rosters, TOMLs, AsciiDoc, Rust & C.
+//                3. Minimal src/ root ({core.rs, lib.rs, main.rs} + 8 folders).
 //                4. All crate and std `use` imports dwell strictly in Opening.
-//                5. Self-audit cascades across core and all 9 format auditors.
+//                5. Self-audit cascades across error, common, rules, fmt,
+//                   scripture, cli, and all 18 domain auditors.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
-//   Central library facade uniting `core` shared ontology/rulers with per-format
-//   `auditors`, cascading preflight probes (`core` + 9 auditors) into
-//   deterministic 60-col telemetry cards.
+//   Central minimal-root library facade uniting `error` (Tryte5 DAR tickets),
+//   `core`, `common`, `rules`, `fmt`, `scripture` (Mode A/B public/private),
+//   `auditors` (18 auditors in 3 wings), and `cli` into one zero-dep crate.
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   `omnicheck` reads documents, manifests, data tablets, frames, slates, and
@@ -38,16 +39,16 @@
 //   ASCII, 5-Block boundaries, and working links with zero third-party deps.
 //
 //   ### For Systems Programmers & Engine Architects:
-//   Separates all nine format auditors along explicit module boundaries
-//   (`adoc`, `toml`, `tablet`, `frame`, `slate`, `rust_src`, `c_src`,
-//   `omni_tape`, `track`), keeping library execution pure and decoupled.
+//   Enforces strict downward orchestration from thin `src/` root files into
+//   focused folders (`error/`, `common/`, `rules/`, `fmt/`, `scripture/`,
+//   `auditors/{framework,languages,track}/`, `cli/`, `bin/`).
 // =============================================================================
 
-//! # `omnicheck`: Track 7 Zero-Dependency Structural Validator Library
+//! # `omnicheck`: Track 7 Zero-Dependency Structural Validator & DAR Agent Library
 //!
 //! Pure standard-library Rust library powering Track 7 validation across clean-room
-//! `omnicode/` tracks, AsciiDoc manuals, TOML manifests, `.frame`/`.slate`
-//! configuration files, and geometric `.tablet` passive data vaults.
+//! `omnicode/` tracks, AsciiDoc/Markdown manuals, TOML/CMake/Make manifests,
+//! `.frame`/`.slate` config files, and geometric `.tablet` passive data vaults.
 //!
 //! ## Dual-Audience Architecture
 //!
@@ -56,12 +57,15 @@
 //!   source files like a building inspector -- enforcing plain ASCII, clear
 //!   5-Block walls, and working file links with zero cryptic dependencies.
 //! * **For Systems Engineers & Future Track 7 Library Consumers:**
-//!   Cleanly split along natural architectural seams:
-//!   - [`core`]: Shared constants, `[80, 100]` & `[1, 3, 75, 77, 100]` geometry
-//!     rulers, [`T4Verdict`], [`CheckIssue`], [`CheckReport`], and hygiene pass.
-//!   - [`auditors`]: Focused submodules (`adoc`, `toml`, `tablet`, `frame`,
-//!     `slate`, `rust_src`, `c_src`, `omni_tape`, `track`) ready for future
-//!     Git hooks and `guide_builder` integration.
+//!   Orchestrates strictly downward from `{core.rs, lib.rs, main.rs}` into 8 folders:
+//!   - [`error`]: Tryte5 `243..=255` trunks, [`OmniDiagCode`], [`DarRepairTicket`],
+//!     and structured log emitters bridging into future Track 1 logging.
+//!   - [`core`] & [`common`]: Shared ontology, geometry rulers, [`CheckReport`],
+//!     and zero-dep path/lex/vault/contract primitives.
+//!   - [`rules`], [`fmt`], & [`scripture`]: Data-driven rules, 20 Option A
+//!     formatter profiles, and Mode A/B public Track 3 study + local cipher seam.
+//!   - [`auditors`] & [`cli`]: 18 domain auditors across `framework/`,
+//!     `languages/{traditional,omnicode}/`, and `track/`, plus dual-mode POSIX CLI.
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
@@ -74,7 +78,9 @@
 
 pub mod auditors;
 pub mod cli;
+pub mod common;
 pub mod core;
+pub mod error;
 pub mod fmt;
 pub mod rules;
 pub mod scripture;
@@ -82,6 +88,10 @@ pub mod scripture;
 pub use crate::core::{
     AuditTier, BodyTier, CheckIssue, CheckReport, ClosingTier, MetadataTier, OpeningTier, Severity,
     T4Verdict,
+};
+pub use crate::error::{
+    DarRepairTicket, DarRepairTier, DiagCoord, DiagDomain, DiagLevel, OmniDiagCode,
+    StructuredLogRecord, Tryte5Trunk,
 };
 pub use crate::rules::{RuleSet, RuleSource, TrackLayer, TrackPolicy};
 
@@ -100,10 +110,10 @@ use std::path::Path;
 
 use crate::auditors::auditors_self_audit;
 use crate::auditors::rust_src::audit_rust_content;
-use crate::auditors::tablet::audit_tablet_content;
-use crate::auditors::toml::audit_toml_content;
+use crate::auditors::tablet::{audit_tablet_content, audit_tablet_with_pair_with_rules};
+use crate::auditors::toml::{audit_toml_content, audit_toml_content_with_rules};
 use crate::core::{audit_common_hygiene, core_self_audit, url_decode_ascii};
-use crate::rules::{load_ruleset_from_dir, rules_self_audit};
+use crate::rules::{load_ruleset_from_dir_with, rules_self_audit};
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
@@ -114,35 +124,99 @@ use crate::rules::{load_ruleset_from_dir, rules_self_audit};
 // Sub-Assembly 3.1: Self-Audit File Manifest Registry
 // -----------------------------------------------------------------------------
 
-/// Exhaustive list of clean-room Rust source and manifest files inside `omnicheck`.
-pub const OMNICHECK_SELF_FILES: [&str; 26] = [
+/// Exhaustive list of tracked clean-room Rust source and manifest files inside `omnicheck`.
+pub const OMNICHECK_SELF_FILES: [&str; 43] = [
     "Cargo.toml",
+    "build.rs",
     "src/lib.rs",
     "src/main.rs",
-    "src/bin/omnitool.rs",
-    "src/cli.rs",
     "src/core.rs",
-    "src/fmt.rs",
-    "src/rules.rs",
-    "src/scripture.rs",
+    "src/bin/omnitool.rs",
+    "src/error/mod.rs",
+    "src/error/codes.rs",
+    "src/error/dar_ticket.rs",
+    "src/error/log_msg.rs",
+    "src/common/mod.rs",
+    "src/common/ascii.rs",
+    "src/common/paths.rs",
+    "src/common/lex.rs",
+    "src/common/vault.rs",
+    "src/common/contracts.rs",
+    "src/rules/mod.rs",
+    "src/fmt/mod.rs",
+    "src/scripture/mod.rs",
+    "src/scripture/store.rs",
+    "src/scripture/cube.rs",
+    "src/scripture/study.rs",
+    "src/scripture/ledger.rs",
+    "src/scripture/cipher_seam.rs",
+    "src/cli/mod.rs",
     "src/auditors/mod.rs",
-    "src/auditors/metadata.rs",
-    "src/auditors/opening.rs",
-    "src/auditors/body.rs",
-    "src/auditors/audit.rs",
-    "src/auditors/closing.rs",
-    "src/auditors/adoc.rs",
-    "src/auditors/toml.rs",
-    "src/auditors/tablet.rs",
-    "src/auditors/frame.rs",
-    "src/auditors/slate.rs",
-    "src/auditors/rust_src.rs",
-    "src/auditors/c_src.rs",
-    "src/auditors/go_src.rs",
-    "src/auditors/makefile.rs",
-    "src/auditors/omni_tape.rs",
-    "src/auditors/track.rs",
+    "src/auditors/framework/mod.rs",
+    "src/auditors/framework/metadata/mod.rs",
+    "src/auditors/framework/opening/mod.rs",
+    "src/auditors/framework/body/mod.rs",
+    "src/auditors/framework/audit/mod.rs",
+    "src/auditors/framework/closing/mod.rs",
+    "src/auditors/languages/mod.rs",
+    "src/auditors/languages/traditional/mod.rs",
+    "src/auditors/languages/traditional/c/mod.rs",
+    "src/auditors/languages/traditional/rust/mod.rs",
+    "src/auditors/languages/traditional/go/mod.rs",
+    "src/auditors/languages/traditional/toml/mod.rs",
+    "src/auditors/languages/traditional/cmake/mod.rs",
+    "src/auditors/languages/traditional/makefile/mod.rs",
+    "src/auditors/languages/traditional/adoc/mod.rs",
+    "src/auditors/languages/traditional/md/mod.rs",
+    "src/auditors/languages/omnicode/mod.rs",
 ];
+
+/// Additional native OmniCode, track & leaf sources audited alongside [`OMNICHECK_SELF_FILES`].
+pub const OMNICHECK_SELF_FILES_EXT: [&str; 25] = [
+    "src/auditors/languages/omnicode/omni_tape/mod.rs",
+    "src/auditors/languages/omnicode/tablet/mod.rs",
+    "src/auditors/languages/omnicode/frame/mod.rs",
+    "src/auditors/languages/omnicode/slate/mod.rs",
+    "src/auditors/track/mod.rs",
+    "src/auditors/track/discovery.rs",
+    "src/auditors/track/pairing.rs",
+    "src/auditors/track/polyglot.rs",
+    "src/rules/schema.rs",
+    "src/rules/track_policy.rs",
+    "src/rules/toml_loader.rs",
+    "src/rules/tablet_loader.rs",
+    "src/rules/builtin.rs",
+    "src/rules/parity.rs",
+    "src/scripture/crypto.rs",
+    "src/scripture/canon.rs",
+    "src/scripture/ledger_toml.rs",
+    "src/fmt/profiles.rs",
+    "src/fmt/zones.rs",
+    "src/fmt/engine.rs",
+    "src/cli/args.rs",
+    "src/cli/bundles.rs",
+    "src/cli/dispatch.rs",
+    "src/cli/seal_cmd.rs",
+    "src/cli/render.rs",
+];
+
+/// Crate-internal [`crate::rules::RuleFilePreAuditor`] wiring full `.toml`/`.tablet` pre-audits.
+pub(crate) fn full_auditor_rule_preaudit(
+    path: &Path,
+    bytes: &[u8],
+    is_tablet: bool,
+    bootstrap: &RuleSet,
+    report: &mut CheckReport,
+) {
+    if is_tablet {
+        audit_tablet_with_pair_with_rules(path, bytes, bootstrap, report);
+    } else {
+        audit_toml_content_with_rules(path, bytes, bootstrap, report);
+    }
+}
+
+/// Relative path of the optional local-only ALGO-02 private cipher file (audited in Mode A).
+pub const OMNICHECK_LOCAL_CIPHER_FILE: &str = "src/scripture/cipher.rs";
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.2: Crate Source Audit Orchestrator
@@ -153,12 +227,22 @@ pub const OMNICHECK_SELF_FILES: [&str; 26] = [
 /// Routes `.toml` files through [`audit_toml_content`] and `.rs` modules through
 /// [`audit_rust_content`], recording read errors cleanly on `report` with zero panics.
 pub fn audit_crate_sources(manifest_dir: &Path, report: &mut CheckReport) {
-    for rel in OMNICHECK_SELF_FILES {
+    for rel in OMNICHECK_SELF_FILES
+        .iter()
+        .chain(OMNICHECK_SELF_FILES_EXT.iter())
+    {
         let p = manifest_dir.join(rel);
         match fs::read(&p) {
             Ok(bytes) if rel.ends_with(".toml") => audit_toml_content(&p, &bytes, report),
             Ok(bytes) => audit_rust_content(&p, &bytes, report),
             Err(e) => report.push_error(&p, None, format!("Self-read failed: {e}")),
+        }
+    }
+    let cipher_path = manifest_dir.join(OMNICHECK_LOCAL_CIPHER_FILE);
+    if cipher_path.is_file() {
+        match fs::read(&cipher_path) {
+            Ok(bytes) => audit_rust_content(&cipher_path, &bytes, report),
+            Err(e) => report.push_error(&cipher_path, None, format!("Self-read failed: {e}")),
         }
     }
 }
@@ -189,11 +273,40 @@ pub fn audit_library_invariants() -> Result<(), &'static str> {
     if OMNICHECK_SELF_FILES.is_empty() {
         return Err("OMNICHECK_SELF_FILES invariant violated: empty manifest");
     }
+    crate::error::error_self_audit()?;
     core_self_audit()?;
+    crate::common::common_self_audit()?;
     crate::fmt::fmt_self_audit()?;
+    crate::fmt::profiles::profiles_self_audit()?;
+    crate::fmt::zones::zones_self_audit()?;
+    crate::fmt::engine::engine_self_audit()?;
     rules_self_audit()?;
+    crate::rules::schema::schema_self_audit()?;
+    crate::rules::track_policy::track_policy_self_audit()?;
+    crate::rules::toml_loader::toml_loader_self_audit()?;
+    crate::rules::tablet_loader::tablet_loader_self_audit()?;
+    crate::rules::builtin::builtin_self_audit()?;
+    crate::rules::parity::parity_self_audit()?;
+    crate::scripture::scripture_public_self_audit()?;
+    crate::scripture::crypto::crypto_self_audit()?;
+    crate::scripture::canon::canon_self_audit()?;
+    crate::scripture::cube::cube_self_audit()?;
+    crate::scripture::store::store_self_audit()?;
+    crate::scripture::ledger_toml::ledger_toml_self_audit()?;
+    crate::scripture::ledger::ledger_self_audit()?;
+    crate::scripture::study::study_self_audit()?;
+    crate::scripture::cipher_seam::cipher_seam_self_audit()?;
+    #[cfg(omni_has_local_cipher)]
     crate::scripture::scripture_self_audit()?;
     crate::cli::cli_self_audit()?;
+    crate::cli::args::args_self_audit()?;
+    crate::cli::bundles::bundles_self_audit()?;
+    crate::cli::dispatch::dispatch_self_audit()?;
+    crate::cli::seal_cmd::seal_cmd_self_audit()?;
+    crate::cli::render::render_self_audit()?;
+    crate::auditors::track::discovery::discovery_self_audit()?;
+    crate::auditors::track::pairing::pairing_self_audit()?;
+    crate::auditors::track::polyglot::polyglot_self_audit()?;
     auditors_self_audit()
 }
 
@@ -267,14 +380,15 @@ pub fn run_self_audit() -> CheckReport {
     }
     report.items_checked += 1;
 
-    // Section 4 probe (Emergence): Self-audit Cargo.toml + all 12 modular .rs files
-    // and verify validator/rules/*/*.{toml,tablet} parity when present.
+    // Section 4 probe (Emergence): Self-audit Cargo.toml + all 68 tracked crate
+    // files (+ local cipher in Mode A) and verify disk validator/rules/ parity.
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     audit_crate_sources(manifest_dir, &mut report);
 
     let rules_dir = manifest_dir.join("../rules");
     if crate::rules::resolve_rule_file(&rules_dir, "structural_rulers", "toml").is_file() {
-        let (loaded, _src) = load_ruleset_from_dir(&rules_dir, &mut report);
+        let (loaded, _src) =
+            load_ruleset_from_dir_with(&rules_dir, full_auditor_rule_preaudit, &mut report);
         if loaded != RuleSet::builtin_rev5() {
             report.push_error(
                 &rules_dir,
@@ -320,7 +434,7 @@ mod tests {
         assert!(audit_library_invariants().is_ok());
         assert_eq!(CRATE_VERSION, "0.2.0");
         assert!(CRATE_STANDARD.contains("Rev 5"));
-        assert_eq!(OMNICHECK_SELF_FILES.len(), 26);
+        assert_eq!(OMNICHECK_SELF_FILES.len() + OMNICHECK_SELF_FILES_EXT.len(), 68);
         assert_eq!(LIB_MODULE_ID, "omnicode.track7.validator.omnicheck.lib");
     }
 
@@ -332,7 +446,10 @@ mod tests {
     fn test_lib_sec2_never_fail_missing_manifest_dir_graceful() {
         let mut r = CheckReport::default();
         audit_crate_sources(Path::new("/nonexistent/omnicheck/manifest/root"), &mut r);
-        assert_eq!(r.error_count(), OMNICHECK_SELF_FILES.len());
+        assert_eq!(
+            r.error_count(),
+            OMNICHECK_SELF_FILES.len() + OMNICHECK_SELF_FILES_EXT.len()
+        );
         assert_eq!(r.verdict(), T4Verdict::Rollback);
     }
 
@@ -393,9 +510,18 @@ mod tests {
                 crate::rules::resolve_rule_file(&rules_dir, "closing_standard", "toml")
                     .is_file(),
             ) * 2;
+        let has_cipher = usize::from(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join(OMNICHECK_LOCAL_CIPHER_FILE)
+                .is_file(),
+        );
         assert_eq!(
             r.items_checked,
-            OMNICHECK_SELF_FILES.len() + 3 + extra_rule_files
+            OMNICHECK_SELF_FILES.len()
+                + OMNICHECK_SELF_FILES_EXT.len()
+                + has_cipher
+                + 3
+                + extra_rule_files
         );
         assert!(auditors::is_auditors_suite_ready());
         assert!(is_omnicheck_ready());

@@ -7,11 +7,11 @@
 // @id            omnicode.track7.validator.omnicheck.tests.unit
 // @layer         Track 7: Verification Floor - Tier 2 Isolated Unit Mesh
 // @archetype     verification | unit_test_runner
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Isolated 1:1 Unit Verification Mesh
@@ -48,8 +48,13 @@ mod common;
 
 mod auditors;
 mod cli;
+#[path = "common/mod.rs"]
+mod common_unit;
 mod core;
+mod error;
+mod fmt;
 mod rules;
+mod scripture;
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
@@ -63,7 +68,16 @@ const UNIT_SUITE_ID: &str = "omnicode.track7.validator.omnicheck.tests.unit";
 const UNIT_TIER: u8 = 2;
 
 /// Nested 1:1 unit domain directories mirroring `src/`.
-const UNIT_MODULES: [&str; 4] = ["cli", "core", "rules", "auditors"];
+const UNIT_MODULES: [&str; 8] = [
+    "auditors",
+    "cli",
+    "common",
+    "core",
+    "error",
+    "fmt",
+    "rules",
+    "scripture",
+];
 
 // =============================================================================
 // BLOCK 4: AUDIT PROCEDURES BLOCK
@@ -71,7 +85,7 @@ const UNIT_MODULES: [&str; 4] = ["cli", "core", "rules", "auditors"];
 // =============================================================================
 
 fn unit_runner_self_audit() -> Result<(), &'static str> {
-    if UNIT_TIER != 2 || UNIT_MODULES.len() != 4 || UNIT_SUITE_ID.is_empty() {
+    if UNIT_TIER != 2 || UNIT_MODULES.len() != 8 || UNIT_SUITE_ID.is_empty() {
         return Err("unit runner invariants drifted");
     }
     common::common_self_audit()
@@ -82,6 +96,10 @@ fn test_unit_runner_sec1_always_pass_tier_and_modules() {
     assert_eq!(UNIT_TIER, 2);
     assert!(UNIT_MODULES.contains(&"cli"));
     assert!(UNIT_MODULES.contains(&"auditors"));
+    assert!(UNIT_MODULES.contains(&"error"));
+    assert!(UNIT_MODULES.contains(&"common"));
+    assert!(UNIT_MODULES.contains(&"fmt"));
+    assert!(UNIT_MODULES.contains(&"scripture"));
 }
 
 #[test]
@@ -92,7 +110,7 @@ fn test_unit_runner_sec2_never_fail_tier_bounds() {
 
 #[test]
 fn test_unit_runner_sec3_invariants_module_count() {
-    assert_eq!(UNIT_MODULES.len(), 4);
+    assert_eq!(UNIT_MODULES.len(), 8);
     assert_eq!(UNIT_SUITE_ID, "omnicode.track7.validator.omnicheck.tests.unit");
 }
 

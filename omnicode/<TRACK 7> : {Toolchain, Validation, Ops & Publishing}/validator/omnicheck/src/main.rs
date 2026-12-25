@@ -11,7 +11,7 @@
 // @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-22
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Clean-Room Track 7 Validator CLI (`omnicheck`)
@@ -35,7 +35,7 @@
 //
 //   ### For Systems Programmers & Engine Architects:
 //   Mirrors thin-binary isolation cleanly: all POSIX option scanning and report
-//   rendering reside inside the library (`src/cli.rs`), keeping `src/main.rs`
+//   rendering reside inside the library (`src/cli/`), keeping `src/main.rs`
 //   trivial and hermetic under unit and subprocess tests.
 // =============================================================================
 
