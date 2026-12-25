@@ -25,12 +25,12 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-group:         track7.validator.templates
 @doc-layer:         Track 7 Documentation Governance - Markdown Wireframe
 @doc-archetype:     wireframe | documentation-template | markdown-sibling
-@doc-version:       0.1.3-dev
-@doc-coordinate:    16% of Cycle 0 toward 1.0.0
+@doc-version:       0.2.0-dev
+@doc-coordinate:    20% of Cycle 0 toward 1.0.0
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-29
-@doc-updated:       2026-11-30
+@doc-updated:       2026-12-24
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -47,19 +47,20 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 <!-- --------------------------------------------------------------------- end::meta-placement[] -->
 <!-- ---[ M.7: SCRIPTURE GROUNDING & SEAL ]------------------------------- tag::meta-grounding[] -->
 <!--
-@scripture-kjv:       Proverbs 25:11
-@scripture-kjv-text:  "A word fitly spoken is like apples of gold in pictures of silver."
-@scripture-web:       Habakkuk 2:2
-@scripture-web-text:  "Write the vision, and make it plain on tablets,
-                       that he may run who reads it."
+@scripture-kjv:       Proverbs 22:17
+@scripture-kjv-text:  "Bow down thine ear, and hear the words of the wise, and apply thine heart
+                       unto my knowledge."
+@scripture-web:       Proverbs 23:12
+@scripture-web-text:  "Apply your heart to instruction, and your ears to the words of knowledge."
 @scripture-principle: Open-sided tagged framing keeps .md clean on web, IDE & BIOS substrates.
-@scripture-seal:      PENDING_OMNICHECK_SEAL_MINT (Track 7 md_policy ledger row staged at 0:AWAIT)
+@scripture_seal OMNI-SEAL-V2:O:d6ca9f9580dcf0940dc3535c:2ca748ad581dca826099341b80218816a4c252d5e3dcfc84
 -->
 <!-- --------------------------------------------------------------------- end::meta-grounding[] -->
-<!-- ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------- tag::meta-purpose[] -->
+<!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
 <!--
-@purpose-layman: Shows every native Markdown tool cleanly and when to promote work into AsciiDoc.
-@purpose-expert: Pins 100-col tagged HTML borders, Pandoc GFM parity, and .adoc conversion seams.
+@purpose-layman:       Shows native Markdown tools & when to promote docs into AsciiDoc.
+@purpose-intermediate: Standardizes 100-col HTML borders, GFM alerts, tables & Mermaid blocks.
+@purpose-expert:       Pins 100-col tagged HTML borders, Pandoc GFM parity, V2 seals & .adoc seams.
 -->
 <!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
 <!-- ---[ M.9: MARKDOWN DIALECT, BRIDGE & CONTRACT ]----------------------- tag::meta-markdown[] -->
@@ -94,9 +95,10 @@ O.6 Bounds Checklists | O.7 Teacher/Architect Callout & :intake-posture:
 
 # OmniCode Markdown Documentation Wireframe: Living 5-Block Reference
 
-> "A word fitly spoken is like apples of gold in pictures of silver." -- Proverbs 25:11 (KJV)
-> "Write the vision, and make it plain on tablets, that he may run who reads it." -- Habakkuk 2:2
-> (WEB)
+> "Bow down thine ear, and hear the words of the wise, and apply thine heart unto my knowledge."
+> -- Proverbs 22:17 (KJV)
+> "Apply your heart to instruction, and your ears to the words of knowledge."
+> -- Proverbs 23:12 (WEB)
 
 <!-- ------------------------------------------------------------------ end::preamble-epigraph[] -->
 <!-- ---[ O.2: LEAD, SCAN CARD, PALETTE & TOC ]------------------- tag::preamble-lead-abstract[] -->
@@ -104,7 +106,7 @@ O.6 Bounds Checklists | O.7 Teacher/Architect Callout & :intake-posture:
 Every document in this library has to compile in a human mind before anything else. Even compact
 web pages and `.agents/` files put plain English first while keeping exact 5-Block bounds intact.
 
-* **Purpose (`0.1.3-dev`, `active-framing`):** Shows every native Markdown construct, where it
+* **Purpose (`0.2.0-dev`, `active-framing`):** Shows every native Markdown construct, where it
   belongs, and where Markdown hands off to `.adoc`.
 * **Systems Contract:** Pins `100`-col tagged HTML comment Ceilings/Floors, `80`-col BIOS
   compatibility, and the live `docbook5 -> gfm` bridge[^1].
@@ -113,6 +115,7 @@ web pages and `.agents/` files put plain English first while keeping exact 5-Blo
   2<sup>4</sup> * 3<sup>2</sup> (`T<sub>4</sub>` grounds every gate).
 
 <details>
+<!-- no toc -->
 <summary>Document Map (Manual Anchor TOC -- Markdown Has No Native toc::[] Macro)</summary>
 
 1. [1. Ground Rules, Scope, and GFM Alert Signals][s1]
@@ -195,12 +198,12 @@ shared definitions use crisp bold-term bullets directly inside Axioms:
 
 ### 1.2 Fixed Format Bounds and Native Markdown Toolchain
 
-- [x] Hard line ceiling locked at `100` ASCII columns (`80`-col BIOS comment headers compatible).
-- [x] Zero `||` side walls; pure 7-bit printable ASCII and Unix LF (`0x0A`) everywhere.
-- [x] Every `tag::[]` Ceiling and `end::[]` Floor sits at exact column `100` in `1:1` pairs.
-- [x] Offline `.adoc -> .md` bridge tested via `asciidoctor 2.0.26 -b docbook5` + `pandoc 3.7.0.2`.
-- [x] Track 7 `[md_policy]` rule twins and `auditors/md.rs` (`omnicheck md -v`) enforce this spec.
-- [ ] `OMNI-SEAL-V2` cipher minting for `.md` files remains at `0:AWAIT` until its dedicated pass.
+* [x] Hard line ceiling locked at `100` ASCII columns (`80`-col BIOS comment headers compatible).
+* [x] Zero `||` side walls; pure 7-bit printable ASCII and Unix LF (`0x0A`) everywhere.
+* [x] Every `tag::[]` Ceiling and `end::[]` Floor sits at exact column `100` in `1:1` pairs.
+* [x] Offline `.adoc -> .md` bridge tested via `asciidoctor 2.0.26 -b docbook5` + `pandoc 3.7.0.2`.
+* [x] Track 7 `[md_policy]` rule twins and `auditors/md.rs` (`omnicheck md -v`) enforce this spec.
+* [x] `OMNI-SEAL-V2` ledger cipher active for `.md` wireframes & storefronts (`+1:STANDARD`).
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TEACHER/ARCHITECT & POSTURE ]------------------------- tag::axioms-mental-model[] -->
 
@@ -462,6 +465,7 @@ comment delimiter paired and never place unverified fake paths inside live link 
 
 > [!WARNING]
 > **Four Silent Markdown Traps Caught by Tooling:**
+>
 > 1. **Unclosed Nested Code Fences:** Putting triple backticks inside triple backticks ends the
 >    outer block prematurely; always step outer wrapper fences up to four backticks.
 > 2. **Fake Link Examples & Dead Slug Anchors:** Any placeholder path in link syntax or mangled
@@ -502,13 +506,13 @@ Expected Passing Witness Output:
 
 ### 3.4 Falsification Criteria and Dual-Audience Accessibility
 
-- [x] **5-Second Scan Test:** Does Block 2 (`# Title`, epigraph, scan card, compact TOC drawer) tell
+* [x] **5-Second Scan Test:** Does Block 2 (`# Title`, epigraph, scan card, compact TOC drawer) tell
   a busy engineer *who* this document serves without scrolling blindly?
-- [x] **Accessibility & Plain Rendering:** Do GFM tables align columns cleanly, Mermaid labels use
+* [x] **Accessibility & Plain Rendering:** Do GFM tables align columns cleanly, Mermaid labels use
   plain readable 7-bit text, and `<kbd>`/`<details>` stay semantic?
-- [x] **Geometry & Delimiter Parity:** Are `0` lines `> 100` ASCII cols, all `tag::[]`/`end::[]`
+* [x] **Geometry & Delimiter Parity:** Are `0` lines `> 100` ASCII cols, all `tag::[]`/`end::[]`
   HTML borders exact `100` cols wide, and side gutters completely open (`0` vertical `||` walls)?
-- [ ] **Falsification Rule (Active Watch):** Any CR byte, non-ASCII glyph, `> 100`-col line, dead
+* [ ] **Falsification Rule (Active Watch):** Any CR byte, non-ASCII glyph, `> 100`-col line, dead
   anchor slug, unbalanced fence/comment, or forked divergence from `.adoc` falsifies `+1:CLEAR` at
   once into `0:AWAIT` or `-1:ROLLBACK`.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
@@ -588,8 +592,7 @@ machinery. Passing Blocks `1..4` proves four concrete conclusions:
 
 * **`+1:PROCEED`:** `<= 100`-col ASCII, tagged borders, fences, Pandoc, anchors, and
   `omnicheck md -v` all clear (`errors=0`), making this wireframe live for `.md` specs.
-* **`0:AWAIT` (Active Checkpoint):** Only `OMNI-SEAL-V2` ledger cipher minting for `.md` documents
-  stays held at `0:AWAIT` until its dedicated signing pass runs.
+* **`0:AWAIT`:** Staged `.md` draft holds cleanly at rest pending final link or twin `.adoc` sync.
 * **`-1:ROLLBACK`:** Any line `> 100` cols, unclosed fence/comment, broken link, or independent
   fork contradicting `.adoc` returns the file directly to Block 4 repair.
 * **`NULL:HALT`:** Any non-ASCII/CR corruption or fabricated seal hash locks publication at once.
@@ -604,26 +607,7 @@ machinery. Passing Blocks `1..4` proves four concrete conclusions:
 3. OmniCode Twin: `validator/templates/adoc/document_wireframe.adoc` and Chapter 0 PDF
    `omnicode/docs/document_wireframe.pdf`.
 
-[s1]: #1-ground-rules-scope-and-gfm-alert-signals
-[s11]: #11-shared-vocabulary-for-layman-and-expert
 [s12]: #12-fixed-format-bounds-and-native-markdown-toolchain
-[s2]: #2-building-the-theorem-full-native-markdown-craft
-[s21]: #21-heading-hierarchy-auto-anchors-reference-links-and-yaml-frontmatter
-[s22]: #22-structured-lists-indented-continuations-and-collapsible-qa
-[s23]: #23-aligned-gfm-tables-and-the-dual-format-rosetta-matrix
-[s24]: #24-fenced-code-blocks-nested-fences-schematics-and-safe-html5
-[s25]: #25-formal-mathematics-and-operator-keyboard-controls
-[s26]: #26-native-mermaid-diagrams
-[s27]: #27-the-live-asciidoc-to-markdown-conversion-bridge
-[s3]: #3-proving-the-bridge-from-ideas-to-reality
-[s31]: #31-structural-validity-semantic-soundness-and-worked-counterexample
-[s32]: #32-failure-traps-and-source-of-truth-safety-warning-and-caution
-[s33]: #33-reproducible-three-lens-markdown-verification-bench
-[s34]: #34-falsification-criteria-and-dual-audience-accessibility
-[s35]: #35-quad-state-t4-proof-signals-clear-vs-proceed
-[s4]: #4-closing-statement-what-stands-on-the-premise
-[s41]: #41-downstream-consumers-and-active-t4-closing-switch
-[s5]: #references-and-footnotes
 [commonmark]: https://spec.commonmark.org/
 [gfm]: https://github.github.com/gfm/
 [pandoc]: https://pandoc.org/MANUAL.html
@@ -631,11 +615,13 @@ machinery. Passing Blocks `1..4` proves four concrete conclusions:
 [^1]: Verified offline conversion uses `asciidoctor -b docbook5` piped to `pandoc -f docbook -t gfm
     --wrap=none` (`exit 0`, `50,386` B XML -> `536` lines / `30,871` B GFM prior to Stride 1).
 <!-- -------------------------------------------------------------- end::statement-back-matter[] -->
-<!-- ---[ C.4: RECONCILIATION & PENDING SEAL ]------------------ tag::statement-seal-third-key[] -->
+<!-- ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------ tag::statement-seal-third-key[] -->
 <!--
-Reconciles Block 5 directly with Block 1 (`Proverbs 25:11`, `Habakkuk 2:2`) in plain prose for
-everyday builders while giving systems architects a reproducible closing seal pending Stride 5.
+Reconciles Block 5 directly with Block 1 (`Proverbs 22:17`, `Proverbs 23:12`, `OMNI-SEAL-V2`) in
+plain prose for everyday builders while giving systems architects a verified closing seal.
+@scripture_third_key Luke 1:40 (open:WEB) [C102.155[0++-+]]
+@scripture-third-key-text: "and entered into the house of Zacharias and greeted Elizabeth."
 -->
-<!-- :closing-contract: archetype=md_statement|t4=4|third_key=pending|ceiling_cols=100 -->
+<!-- :closing-contract: archetype=md_statement|t4=4|third_key=true|ceiling_cols=100|no_leak=true -->
 <!-- ----------------------------------------------------------- end::statement-seal-third-key[] -->
 <!-- ================================================================== end::block-5-statement[] -->

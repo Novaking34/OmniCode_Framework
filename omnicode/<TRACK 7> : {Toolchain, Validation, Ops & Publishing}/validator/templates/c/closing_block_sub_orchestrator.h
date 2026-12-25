@@ -5,9 +5,9 @@
 // || +---[ C.0: CLOSING INDEX (class=c_closing.sub_orchestrator | 20B Card, Re-Entrant Seal & Pop) | Z=0 T4 PORT ]-----+ || [C.0] INDEX     ||
 // || | - [class]  c_closing.sub_orchestrator : Split-guard subfolder closing port (CLOSE_H + re-entrant SEALED macro). | || [C.0] CLASS     ||
 // || | - [C.1]    [PLAY]   [STD]     : [EXEC] Once-guarded CLOSE_H 20B Flight Card, is_ready & execute facade (C.1.1). | || [C.0] ITEM_1    ||
-// || | - [C.2]    [PROJECT][MIN/REQ] : Safe-Stop 4 T4 Exits (+1/0/-1/NULL) & Double/Triple-Rail reverse walk.          | || [C.0] ITEM_2    ||
+// || | - [C.2]    [PROJECT][MIN/REQ] : Safe-Stop 4 T4 Exits + once-guarded Double-Rail & Tryte5 projector functions.   | || [C.0] ITEM_2    ||
 // || | - [C.3]    [RECORD] [MIN/REQ] : Proof Card, re-entrant SEALED refresh (C.3.1) & balanced extern "C" pop (C.3.2).| || [C.0] ITEM_3    ||
-// || | - [C.4]    [COMMIT] [MIN/REQ] : Commit Law (pass_on | rest only) & honest c_closing.sub_orchestrator contract.  | || [C.0] ITEM_4    ||
+// || | - [C.4]    [COMMIT] [MIN/REQ] : Executable `can_commit` / `commit_cfg` gate & c_closing.sub_orchestrator rules. | || [C.0] ITEM_4    ||
 // || | - [C.5]    [WITNESS][MIN/REQ] : Tri-Audience WHY, 4 state witness voices & @scripture_third_key seal.           | || [C.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Once-Guarded 20B Flight Card, Readiness & Execution Facade | Z=0 PLAY ]------------------+ || [C.1] PLAY      ||
@@ -20,13 +20,17 @@
 #define OMNICODE_TRACKN_SUB_ORCH_CLOSE_H                                                                           // ==| || [PIN] CLOSE_GRD ||
 // || | ---[ C.1.1: Audited Inline 20B Flight Card, Readiness & Execution Facade ([STD]) ]----------------------------- | || [C.1.1] EXEC    ||
 // || | - - [ Group C.1.1.a: Atomic Stack POD Flight Card & Sandwich Execution ] - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
-/** @brief Return true when sub-orchestrator self-audit & edge probe pass. @return Ok. */                            // | || [C.1.1] DOC_RDY ||
+/**
+ * @brief Return true iff Block 4 A.5 `omni_sub_orch_proof_sheet` earns a non-zero baton (`1x`).
+ * @return True on coherent full-mask equilibrium; false on DAG or tripwire fault.
+ */                                                                                                                  // | || [C.1.1] DOC_RDY ||
 OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool omni_sub_orch_is_ready(void) OMNI_NOEXCEPT {                     // | || [C.1.1] FN_RDY  ||
-  return (omni_sub_orch_self_audit() == OMNI_SO_PROCEED)                                                             // | || [C.1.1] RDY_SA  ||
-      && (omni_sub_orch_edge_probe() == OMNI_SO_PROCEED);                                                          // ==| || [C.1.1] RDY_EDG ||
+  const omnicode_sub_orch_proof_sheet_t ps =                                                                         // | || [C.1.1] RDY_SA  ||
+      omni_sub_orch_proof_sheet((uint16_t)OMNI_SUB_ORCH_MASK_ALL, OMNI_NULL);                                        // | || [C.1.1] RDY_PS  ||
+  return ps.earned_baton != OMNI_U_CONST(0);                                                                       // ==| || [C.1.1] RDY_EDG ||
 }                                                                                                                    // | || [C.1.1] END_RDY ||
 /**
- * @brief Synthesize zero-padding 20B stack Flight Card with uint16_t earned leaf baton mask.
+ * @brief Synthesize zero-padding 20B stack Flight Card once (`1x`) from Block 4 A.5 Proof Sheet.
  * @param[in] mask Active or requested uint16_t leaf bitmask to witness for DAG coherence.
  * @param[in] cfg Optional borrowed configuration pointer (OMNI_NULL selects fallback ladder).
  * @param[out] out_card Non-null, non-aliasing stack destination receiving the 20B Flight Card.
@@ -41,40 +45,38 @@ omni_sub_orch_flight_card(                                                      
   omnicode_sub_orch_cfg_t norm = OMNI_SUB_ORCH_DEFAULT_CFG;                                                          // | || [C.1.1] FC_NORM ||
   omnicode_sub_orch_source_t src = OMNI_SO_SRC_FALLBACK;                                                             // | || [C.1.1] FC_SRC  ||
   omnicode_sub_orch_flight_card_t card;                                                                              // | || [C.1.1] FC_LOC  ||
-  enum omnicode_sub_orch_status triad_st;                                                                            // | || [C.1.1] FC_TST  ||
+  omnicode_sub_orch_proof_sheet_t ps;                                                                                // | || [C.1.1] FC_PS   ||
+  bool ready;                                                                                                        // | || [C.1.1] FC_RDY  ||
   if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] FC_NCK  ||
     return OMNI_SO_ROLLBACK;                                                                                         // | || [C.1.1] FC_NRT  ||
   }                                                                                                                  // | || [C.1.1] FC_NEN  ||
-  triad_st = omni_sub_orch_triad_gate(mask, cfg);                                                                  // ==| || [C.1.1] FC_GATE ||
-  if (triad_st >= OMNI_SO_AWAIT) {                                                                                   // | || [C.1.1] FC_RESI ||
-    (void)omni_sub_orch_resolve_cfg(cfg, &norm, &src);                                                               // | || [C.1.1] FC_RESC ||
+  ps = omni_sub_orch_proof_sheet(mask, cfg);                                                                       // ==| || [C.1.1] FC_GATE ||
+  ready = (ps.earned_baton != OMNI_U_CONST(0));                                                                      // | || [C.1.1] FC_RDYB ||
+  if (ready && (omni_sub_orch_resolve_cfg(cfg, &norm, &src) < OMNI_SO_AWAIT)) {                                      // | || [C.1.1] FC_RESI ||
+    ready = false;                                                                                                   // | || [C.1.1] FC_RESC ||
   }                                                                                                                  // | || [C.1.1] FC_RESE ||
   card.rev_tag = norm.version_tag;                                                                                   // | || [C.1.1] FC_REV  ||
   card.active_cap = norm.target_cap;                                                                                 // | || [C.1.1] FC_CAP  ||
-  card.baton_mask = (triad_st >= OMNI_SO_AWAIT) ? mask : (uint16_t)OMNI_U_CONST(0);                                  // | || [C.1.1] FC_BTN  ||
-  card.last_err = (triad_st >= OMNI_SO_AWAIT)                                                                        // | || [C.1.1] FC_ER1  ||
-      ? (uint16_t)OMNI_SUB_ORCH_ERR_OK                                                                               // | || [C.1.1] FC_ER2  ||
-      : ((triad_st == OMNI_SO_HALT) ? (uint16_t)OMNI_SUB_ORCH_ERR_TRIPWIRE                                           // | || [C.1.1] FC_ER3  ||
-          : (omni_sub_orch_mask_coherent(mask) ? (uint16_t)OMNI_SUB_ORCH_ERR_CORRIDOR                                // | || [C.1.1] FC_ER4  ||
-              : (uint16_t)OMNI_SUB_ORCH_ERR_DAG_MASK));                                                              // | || [C.1.1] FC_ER5  ||
-  card.cpi_rail = (triad_st == OMNI_SO_PROCEED)                                                                      // | || [C.1.1] FC_CP1  ||
+  card.baton_mask = ready ? mask : (uint16_t)OMNI_U_CONST(0);                                                        // | || [C.1.1] FC_BTN  ||
+  card.last_err = ps.escalation_code;                                                                                // | || [C.1.1] FC_ER1  ||
+  card.cpi_rail = (ps.t4_verdict == (int8_t)OMNI_SO_PROCEED)                                                         // | || [C.1.1] FC_CP1  ||
       ? (int8_t)OMNI_SO_CPI_CLEAR                                                                                    // | || [C.1.1] FC_CP2  ||
-      : ((triad_st == OMNI_SO_AWAIT) ? (int8_t)OMNI_SO_CPI_AWAIT                                                     // | || [C.1.1] FC_CP3  ||
-          : ((triad_st == OMNI_SO_HALT) ? (int8_t)OMNI_SO_CPI_TRIP : (int8_t)OMNI_SO_CPI_THROW));                    // | || [C.1.1] FC_CP4  ||
-  card.si_rail = (int8_t)triad_st;                                                                                   // | || [C.1.1] FC_SI   ||
-  card.final_t4 = (int8_t)triad_st;                                                                                  // | || [C.1.1] FC_T4   ||
+      : ((ps.t4_verdict == (int8_t)OMNI_SO_AWAIT) ? (int8_t)OMNI_SO_CPI_AWAIT                                        // | || [C.1.1] FC_CP3  ||
+          : ((ps.t4_verdict <= (int8_t)OMNI_SO_HALT)                                                                 // | || [C.1.1] FC_CP4A ||
+              ? (int8_t)OMNI_SO_CPI_TRIP : (int8_t)OMNI_SO_CPI_THROW));                                              // | || [C.1.1] FC_CP4  ||
+  card.si_rail = ps.t4_verdict;                                                                                      // | || [C.1.1] FC_SI   ||
+  card.final_t4 = ps.t4_verdict;                                                                                     // | || [C.1.1] FC_T4   ||
   card.provenance = (uint8_t)src;                                                                                    // | || [C.1.1] FC_PRV  ||
-  card.sec1_ok = (uint8_t)OMNI_U_CONST(1);                                                                           // | || [C.1.1] FC_S1   ||
-  card.sec2_ok = (omni_sub_orch_self_audit() == OMNI_SO_PROCEED)                                                     // | || [C.1.1] FC_S2A  ||
-      ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                                                         // | || [C.1.1] FC_S2B  ||
-  card.sec3_ok = (triad_st >= OMNI_SO_AWAIT) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                  // | || [C.1.1] FC_S3   ||
-  card.sec4_ok = (omni_sub_orch_edge_probe() == OMNI_SO_PROCEED)                                                     // | || [C.1.1] FC_S4A  ||
-      ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                                                         // | || [C.1.1] FC_S4B  ||
+  card.sec1_ok = (ps.sec1_verify > 0) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                         // | || [C.1.1] FC_S1   ||
+  card.sec2_ok = (ps.sec2_validate > 0) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                       // | || [C.1.1] FC_S2A  ||
+  card.sec3_ok = (ps.sec3_triad >= (int8_t)OMNI_SO_AWAIT)                                                            // | || [C.1.1] FC_S3A  ||
+      ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                                                         // | || [C.1.1] FC_S3   ||
+  card.sec4_ok = (ps.sec4_emerge > 0) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                         // | || [C.1.1] FC_S4A  ||
   *out_card = card;                                                                                                  // | || [C.1.1] FC_WRT  ||
-  return triad_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+  return (enum omnicode_sub_orch_status)ps.t4_verdict;                                                             // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /**
- * @brief Execute audited sub-orchestrator config resolution through Block 4 triad gate.
+ * @brief Execute audited sub-orchestrator config resolution via Block 4 A.5 Proof Sheet (`1x`).
  * @param[in] mask Active or requested uint16_t leaf bitmask to verify for DAG coherence.
  * @param[in] cfg Optional borrowed configuration pointer (OMNI_NULL selects fallback ladder).
  * @param[out] out_cfg Non-null, non-aliasing sink receiving normalized 8B configuration.
@@ -88,16 +90,18 @@ omni_sub_orch_execute(                                                          
     omnicode_sub_orch_cfg_t *OMNI_RESTRICT out_cfg,                                                                  // | || [C.1.1] P_OUT   ||
     omnicode_sub_orch_source_t *OMNI_RESTRICT out_src                                                                // | || [C.1.1] P_SRC   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] EX_OPEN ||
-  enum omnicode_sub_orch_status triad_st;                                                                            // | || [C.1.1] ST_VAR  ||
+  omnicode_sub_orch_proof_sheet_t ps;                                                                                // | || [C.1.1] ST_VAR  ||
   if ((out_cfg == OMNI_NULL) || (out_src == OMNI_NULL)) {                                                            // | || [C.1.1] SNK_CHK ||
     return OMNI_SO_ROLLBACK;                                                                                         // | || [C.1.1] SNK_BAD ||
   }                                                                                                                  // | || [C.1.1] SNK_END ||
-  triad_st = omni_sub_orch_triad_gate(mask, cfg);                                                                  // ==| || [C.1.1] GATE_IN ||
-  if (triad_st < OMNI_SO_AWAIT) {                                                                                    // | || [C.1.1] HLT_CHK ||
-    return triad_st;                                                                                                 // | || [C.1.1] HLT_RET ||
+  ps = omni_sub_orch_proof_sheet(mask, cfg);                                                                       // ==| || [C.1.1] GATE_IN ||
+  if (ps.earned_baton == OMNI_U_CONST(0)) {                                                                          // | || [C.1.1] HLT_CHK ||
+    return (enum omnicode_sub_orch_status)ps.t4_verdict;                                                             // | || [C.1.1] HLT_RET ||
   }                                                                                                                  // | || [C.1.1] HLT_END ||
-  (void)omni_sub_orch_resolve_cfg(cfg, out_cfg, out_src);                                                            // | || [C.1.1] EX_RUN  ||
-  return triad_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  if (omni_sub_orch_resolve_cfg(cfg, out_cfg, out_src) < OMNI_SO_AWAIT) {                                            // | || [C.1.1] EX_RUN  ||
+    return OMNI_SO_ROLLBACK;                                                                                         // | || [C.1.1] EX_RB   ||
+  }                                                                                                                  // | || [C.1.1] EX_REND ||
+  return (enum omnicode_sub_orch_status)ps.t4_verdict;                                                             // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 #endif /* OMNICODE_TRACKN_SUB_ORCH_CLOSE_H */                                                                      // ==| || [C.1] CLS_CL    ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
@@ -116,6 +120,50 @@ omni_sub_orch_execute(                                                          
 // || | - - [ Group C.2.2.a: Forward/Reverse Diagnostic Rails ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
 // || | - rail_mode     : double_rail + triple_rail -> Macro CPI- <-> Micro -SI & Closing <-- Audit <-- Body walk.      | || [C.2.2] R_MODE  ||
 // || | - stop_wall     : Reverse walk stops at Block 2/1 static X ruler; Single HALT -> 0:AWAIT, Double HALT locks.    | || [C.2.2] R_WALL  ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] C2_ASM_ON   ||
+#ifndef OMNICODE_TRACKN_SUB_ORCH_CLOSE_PROJ_H                                                                        // | || [C.2.2] PRJ_IF  ||
+/** @brief Once-guard locking sub-orchestrator C.2 Double-Rail & Tryte5 projector helpers. */                        // | || [C.2.2] DOC_PRJ ||
+#define OMNICODE_TRACKN_SUB_ORCH_CLOSE_PROJ_H                                                                      // ==| || [PIN] PROJ_GRD  ||
+/**
+ * @brief Project a 20B sub-orchestrator Flight Card onto its Double-Rail posture label string.
+ * @param[in] card Borrowed 20B Flight Card pointer (OMNI_NULL maps safely to `"TRIP:HALT"`).
+ * @return `"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIP:HALT"`.
+ */                                                                                                                  // | || [C.2.2] DOC_PRL ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline const char *                                                          // | || [C.2.2] RET_PRL ||
+omni_sub_orch_project_rail_label(const omnicode_sub_orch_flight_card_t *card) OMNI_NOEXCEPT {                        // | || [C.2.2] FN_PRL  ||
+  if ((card == OMNI_NULL) || (card->cpi_rail <= (int8_t)OMNI_SO_CPI_TRIP)                                            // | || [C.2.2] PRL_H1  ||
+      || (card->final_t4 <= (int8_t)OMNI_SO_HALT)) {                                                                 // | || [C.2.2] PRL_H2  ||
+    return "TRIP:HALT";                                                                                              // | || [C.2.2] PRL_HR  ||
+  }                                                                                                                  // | || [C.2.2] PRL_HE  ||
+  if (card->final_t4 == (int8_t)OMNI_SO_ROLLBACK) {                                                                  // | || [C.2.2] PRL_R   ||
+    return "THROW:ROLLBACK";                                                                                         // | || [C.2.2] PRL_RR  ||
+  }                                                                                                                  // | || [C.2.2] PRL_RE  ||
+  if (card->final_t4 == (int8_t)OMNI_SO_AWAIT) {                                                                     // | || [C.2.2] PRL_A   ||
+    return "CLEAR:AWAIT";                                                                                            // | || [C.2.2] PRL_AR  ||
+  }                                                                                                                  // | || [C.2.2] PRL_AE  ||
+  return "CLEAR:PROCEED";                                                                                          // ==| || [C.2.2] PRL_PR  ||
+}                                                                                                                    // | || [C.2.2] END_PRL ||
+/**
+ * @brief Project a 20B sub-orchestrator Flight Card onto its Tryte5 sentinel octet (`243..249`).
+ * @param[in] card Borrowed 20B Flight Card pointer (OMNI_NULL maps safely to `243` HALT).
+ * @return `246` (PROCEED), `245` (AWAIT), `249` (ROLLBACK), or `243` (HALT).
+ */                                                                                                                  // | || [C.2.2] DOC_PT5 ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline uint8_t                                                               // | || [C.2.2] RET_PT5 ||
+omni_sub_orch_project_tryte5(const omnicode_sub_orch_flight_card_t *card) OMNI_NOEXCEPT {                            // | || [C.2.2] FN_PT5  ||
+  if ((card == OMNI_NULL) || (card->cpi_rail <= (int8_t)OMNI_SO_CPI_TRIP)                                            // | || [C.2.2] PT5_H1  ||
+      || (card->final_t4 <= (int8_t)OMNI_SO_HALT)) {                                                                 // | || [C.2.2] PT5_H2  ||
+    return (uint8_t)OMNI_U_CONST(243);                                                                               // | || [C.2.2] PT5_HR  ||
+  }                                                                                                                  // | || [C.2.2] PT5_HE  ||
+  if (card->final_t4 == (int8_t)OMNI_SO_ROLLBACK) {                                                                  // | || [C.2.2] PT5_R   ||
+    return (uint8_t)OMNI_U_CONST(249);                                                                               // | || [C.2.2] PT5_RR  ||
+  }                                                                                                                  // | || [C.2.2] PT5_RE  ||
+  if (card->final_t4 == (int8_t)OMNI_SO_AWAIT) {                                                                     // | || [C.2.2] PT5_A   ||
+    return (uint8_t)OMNI_U_CONST(245);                                                                               // | || [C.2.2] PT5_AR  ||
+  }                                                                                                                  // | || [C.2.2] PT5_AE  ||
+  return (uint8_t)OMNI_U_CONST(246);                                                                               // ==| || [C.2.2] PT5_PR  ||
+}                                                                                                                    // | || [C.2.2] END_PT5 ||
+#endif /* OMNICODE_TRACKN_SUB_ORCH_CLOSE_PROJ_H */                                                                 // ==| || [C.2.2] PRJ_CL  ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] C2_ASM_OF   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Re-Entrant Seal Refresh & Extern-C Closure | Z=0 RECORD ]-------------------------+ || [C.3] RECORD    ||
 // || | DOC: WHAT - Binds A.5 Proof Sheet, refreshes re-entrant OMNI_SUB_ORCH_SEALED & pops per-entry extern "C".       | || [C.3] DOC_WHAT  ||
@@ -141,15 +189,72 @@ omni_sub_orch_execute(                                                          
 #endif /* __cplusplus */                                                                                             // | || [C.3.2] EX_END  ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_CLOSE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
-// ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [C.4] COMMIT    ||
-// ||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.    : || [C.4] CMT_LAW   ||
-// ||   : @closing_contract class=c_closing.sub_orchestrator | archetype=split_orchestrator | role=sub_orchestrator     : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ seal_macro=true | readiness_probe=true | flight_card=true | guard_close=true               : || [C.4] CONTRACT+ ||
-// ||   : @closing_contract+ extern_c_close=true | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true              : || [C.4] CONTR_3   ||
-// ||   : @closing_contract+ triple_rail=true | proof_bound=true | lifecycle=inline_exec | commit_mode=pass_on          : || [C.4] CONTR_4   ||
-// ||   : @closing_contract+ witness_states=4 | third_key=true | zero_heap=true | omni_null=true | no_leak=true         : || [C.4] CONTR_5   ||
-// ||   : @closing_contract+ audience=tri | schema_tier=template_schema | subsections=5 | groups=5                      : || [C.4] CONTR_6   ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
+// || +---[ C.4: [COMMIT] Atomic Commit Gate & @closing_contract | Z=0 COMMIT ]-----------------------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law via once-guarded `omni_sub_orch_can_commit` / `commit_cfg` + `@closing_contract`| || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures normalized subfolder configs commit ONLY on verified `+1:PROCEED` or `0:AWAIT` with baton.  | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - C.4.1 wraps commit predicates in CLOSE_COMMIT_H + extern "C" so repeated includes stay warning-0.   | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Once-Guarded Commit Law Predicate & Atomic Config Sink Gate ([STD]) ]------------------------------ | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Emitter ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] C4_ASM_ON   ||
+#ifndef OMNICODE_TRACKN_SUB_ORCH_CLOSE_COMMIT_H                                                                      // | || [C.4.1] CMT_IF  ||
+/** @brief Once-guard locking sub-orchestrator C.4 Commit Law predicate & sink emitter. */                           // | || [C.4.1] DOC_GRD ||
+#define OMNICODE_TRACKN_SUB_ORCH_CLOSE_COMMIT_H                                                                    // ==| || [PIN] CMT_GRD   ||
+#ifdef __cplusplus                                                                                                   // | || [C.4.1] EX_IF   ||
+extern "C" {                                                                                                         // | || [C.4.1] EX_OP   ||
+#endif /* __cplusplus */                                                                                             // | || [C.4.1] EX_EN1  ||
+/**
+ * @brief Pure Commit Law predicate verifying whether `card` may commit its resolved config.
+ * @param[in] card Borrowed 20B Flight Card pointer (OMNI_NULL returns false).
+ * @return True strictly when `OMNI_SUB_ORCH_SEALED == 1`, `last_err == 0`, `cpi_rail >= 0`,
+ *   `final_t4 >= OMNI_SO_AWAIT`, `omni_sub_orch_mask_coherent(baton_mask)` & `sec1..sec4` hold.
+ */                                                                                                                  // | || [C.4.1] DOC_CAN ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool                                                                  // | || [C.4.1] RET_CAN ||
+omni_sub_orch_can_commit(const omnicode_sub_orch_flight_card_t *card) OMNI_NOEXCEPT {                                // | || [C.4.1] FN_CAN  ||
+  if (card == OMNI_NULL) {                                                                                           // | || [C.4.1] CAN_NCK ||
+    return false;                                                                                                    // | || [C.4.1] CAN_NRT ||
+  }                                                                                                                  // | || [C.4.1] CAN_NEN ||
+  return (OMNI_SUB_ORCH_SEALED == 1) && omni_sub_orch_mask_coherent(card->baton_mask)                                // | || [C.4.1] CAN_B1  ||
+      && (card->last_err == (uint16_t)OMNI_SUB_ORCH_ERR_OK)                                                          // | || [C.4.1] CAN_B2  ||
+      && (card->cpi_rail >= (int8_t)OMNI_SO_CPI_AWAIT)                                                               // | || [C.4.1] CAN_B3  ||
+      && (card->final_t4 >= (int8_t)OMNI_SO_AWAIT)                                                                   // | || [C.4.1] CAN_B4  ||
+      && (card->sec1_ok != (uint8_t)OMNI_U_CONST(0)) && (card->sec2_ok != (uint8_t)OMNI_U_CONST(0))                  // | || [C.4.1] CAN_B5  ||
+      && (card->sec3_ok != (uint8_t)OMNI_U_CONST(0)) && (card->sec4_ok != (uint8_t)OMNI_U_CONST(0));               // ==| || [C.4.1] CAN_B6  ||
+}                                                                                                                    // | || [C.4.1] END_CAN ||
+/**
+ * @brief Atomically commit a verified sub-orchestrator Flight Card config into `out_cfg`.
+ * @param[in] card Borrowed 20B Flight Card produced by `omni_sub_orch_flight_card`.
+ * @param[out] out_cfg Non-null, non-aliasing destination receiving resolved 8B config.
+ * @return OMNI_SO_PROCEED (+1) or AWAIT (0) on commit; ROLLBACK (-1) or HALT (-2) on refusal
+ *   (`OMNI_SUB_ORCH_ERR_NULL_PTR` / `OMNI_SUB_ORCH_ERR_TRIPWIRE`).
+ */                                                                                                                  // | || [C.4.1] DOC_CMT ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline enum omnicode_sub_orch_status                                         // | || [C.4.1] RET_CMT ||
+omni_sub_orch_commit_cfg(                                                                                            // | || [C.4.1] FN_CMT  ||
+    const omnicode_sub_orch_flight_card_t *card,                                                                     // | || [C.4.1] P_CCRD  ||
+    omnicode_sub_orch_cfg_t *OMNI_RESTRICT out_cfg                                                                   // | || [C.4.1] P_COUT  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.4.1] CMT_OPN ||
+  if ((card == OMNI_NULL) || (out_cfg == OMNI_NULL)) {                                                               // | || [C.4.1] CMT_NCK ||
+    return OMNI_SO_ROLLBACK;                                                                                         // | || [C.4.1] CMT_NRT ||
+  }                                                                                                                  // | || [C.4.1] CMT_NEN ||
+  if (!omni_sub_orch_can_commit(card)) {                                                                             // | || [C.4.1] CMT_CHK ||
+    return (card->final_t4 <= (int8_t)OMNI_SO_HALT) ? OMNI_SO_HALT : OMNI_SO_ROLLBACK;                               // | || [C.4.1] CMT_REF ||
+  }                                                                                                                  // | || [C.4.1] CMT_END ||
+  out_cfg->version_tag = card->rev_tag;                                                                              // | || [C.4.1] CMT_REV ||
+  out_cfg->target_cap = card->active_cap;                                                                            // | || [C.4.1] CMT_CAP ||
+  return (enum omnicode_sub_orch_status)card->final_t4;                                                            // ==| || [C.4.1] CMT_OK  ||
+}                                                                                                                    // | || [C.4.1] END_CMT ||
+#ifdef __cplusplus                                                                                                   // | || [C.4.1] EX_IF2  ||
+}                                                                                                                    // | || [C.4.1] EX_CL2  ||
+#endif /* __cplusplus */                                                                                             // | || [C.4.1] EX_EN2  ||
+#endif /* OMNICODE_TRACKN_SUB_ORCH_CLOSE_COMMIT_H */                                                               // ==| || [C.4.1] CMT_CL  ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] C4_ASM_OF   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=c_closing.sub_orchestrator | archetype=split_orchestrator | role=sub_orchestrator       | || [C.4] CONTRACT  ||
+// || | @closing_contract+ seal_macro=true | readiness_probe=true | flight_card=true | guard_close=true                 | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ extern_c_close=true | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                | || [C.4] CONTR_3   ||
+// || | @closing_contract+ triple_rail=true | proof_bound=true | lifecycle=inline_exec | commit_mode=pass_on            | || [C.4] CONTR_4   ||
+// || | @closing_contract+ witness_states=4 | third_key=true | zero_heap=true | omni_null=true | no_leak=true           | || [C.4] CONTR_5   ||
+// || | @closing_contract+ audience=tri | schema_tier=template_schema | subsections=6 | groups=6                        | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 // ||   : For Everyday Builders: Routes subfolder calls through safety checks, records active leaves on a 20B Card,     : || [C.5] HUMAN     ||
 // ||   :   and lets repeated includes add more leaves cleanly without collisions or wasted compile work.               : || [C.5] HUMAN+    ||

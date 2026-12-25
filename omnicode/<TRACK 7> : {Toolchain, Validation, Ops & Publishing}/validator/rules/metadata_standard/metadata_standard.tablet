@@ -179,6 +179,15 @@
 || | meta_c_archetypes_cpp : cpp_base | cpp_header | cpp_sub_orchestrator | cpp_orchestrator | cpp_reader | cpp_abi     | || [B.2] MC_A4     ||
 || | meta_c_archetypes_cpp : cpp_unit | cpp_entry | cpp_probe                                                           | || [B.2] MC_A5     ||
 || | meta_c_qualifiers     : wx_safe | freestanding | hosted_probe | tier_0_bedrock | tier_1_working | tier_2_quarantine| || [B.2] MC_QUAL   ||
+|| | meta_rust_archetypes  : rust_metadata | bedrock_base | bedrock_lib | bedrock_module | bedrock_abi | rust_base      | || [B.2] MR_A1     ||
+|| | meta_rust_arch_ext    : rust_lib | rust_mod_hub | rust_module | rust_auditor | rust_abi | rust_bin                 | || [B.2] MR_A2     ||
+|| | meta_rust_arch_ext    : rust_unit_test | rust_probe                                                                | || [B.2] MR_A3     ||
+|| | meta_rust_qualifiers  : wx_safe | no_std | std_only | zero_deps | zero_unsafe | operational                        | || [B.2] MR_Q1     ||
+|| | meta_rust_qual_ext    : tier_0_bedrock | tier_1_working | tier_2_quarantine                                        | || [B.2] MR_Q2     ||
+|| | meta_go_archetypes    : go_metadata | go_mod_manifest | go_base | go_pkg | go_cmd | go_bridge | go_unit_test       | || [B.2] MG_A1     ||
+|| | meta_go_arch_ext      : go_probe                                                                                   | || [B.2] MG_A2     ||
+|| | meta_go_qualifiers    : wx_safe | std_only | zero_deps | cgo_disabled | operational                                | || [B.2] MG_Q1     ||
+|| | meta_go_qual_ext      : tier_0_bedrock | tier_1_working | tier_2_quarantine                                        | || [B.2] MG_Q2     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 ||   + - [ B.3: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [B.3] WHY       ||
 ||   : For Everyday Builders: Names every chamber card and field cleanly so no metadata header is ambiguous.            : || [B.3] HUMAN     ||

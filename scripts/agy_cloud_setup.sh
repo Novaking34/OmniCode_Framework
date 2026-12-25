@@ -64,7 +64,7 @@ for _d in "${_bins[@]}"; do                                                     
 done                                                                                                                  # | || [O.1] PATH_END  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Canonical Big House Repository, Environment & Target Output Paths | Z=0 PATHS ]-------------------------+ || [O.2] PATHS     ||
-# || | DOC: WHAT - Resolves REPO_ROOT, OMNICODE paths, .agents/environment.json, scripture.rs & target output cards.    | || [O.2] DOC_WHAT  ||
+# || | DOC: WHAT - Resolves REPO_ROOT, OMNICODE paths, .agents/environment.json, cipher.rs & target output cards.     | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps script relocatable across local checkouts, cloud sandboxes, Codespaces, and CI workspaces.     | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - Derives REPO_ROOT from BASH_SOURCE[0] once and binds all derived paths read-only.                    | || [O.2] DOC_HOW   ||
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                            # | || [O.2] SCR_DIR   ||
@@ -74,7 +74,7 @@ T7_DIR="$OMNI_DIR/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"        
 ENV_JSON="$REPO_ROOT/.agents/environment.json"                                                                        # | || [O.2] ENV_JS    ||
 AGENTS_MD="$REPO_ROOT/AGENTS.md"                                                                                      # | || [O.2] AGT_MD    ||
 DEVCONT_JSON="$REPO_ROOT/.devcontainer/devcontainer.json"                                                             # | || [O.2] DEVC_JS   ||
-SCRIPTURE_RS="$T7_DIR/validator/omnicheck/src/scripture.rs"                                                           # | || [O.2] SCR_RS    ||
+SCRIPTURE_RS="$T7_DIR/validator/omnicheck/src/scripture/cipher.rs"                                                    # | || [O.2] SCR_RS    ||
 BIOS_RUNNER="$OMNI_DIR/.agents/tools/cpi-si/runners/run.sh"                                                           # | || [O.2] BIOS_RN   ||
 TARGET_DIR="$OMNI_DIR/target"                                                                                         # | || [O.2] TGT_DIR   ||
 CHASSIS_ENV_OUT="$TARGET_DIR/cloud_chassis_env.sh"                                                                    # | || [O.2] ENV_OUT   ||
@@ -298,8 +298,8 @@ write_runtime_chassis_cards() {                                                 
   } > "$CHASSIS_CARD_OUT"                                                                                             # | || [B.2.3] CRD_WR  ||
 }                                                                                                                     # | || [B.2.3] END_WRC ||
 print_chassis_parity_card() {                                                                                         # | || [B.2.4] FN_PRT  ||
-  local seal_mode="MODE-B CLOUD-SANDBOX (scripture.rs PC-only; defer V2 seal to Airlock PR)"                          # | || [B.2.4] SM_B    ||
-  if [ -f "$SCRIPTURE_RS" ]; then seal_mode="MODE-A WORKSTATION (scripture.rs active)"; fi                            # | || [B.2.4] SM_A    ||
+  local seal_mode="MODE-B CLOUD-SANDBOX (cipher.rs PC-only; defer V2 seal to Airlock PR)"                             # | || [B.2.4] SM_B    ||
+  if [ -f "$SCRIPTURE_RS" ]; then seal_mode="MODE-A WORKSTATION (cipher.rs active)"; fi                               # | || [B.2.4] SM_A    ||
   printf '=== AGY CLOUD / HOST CHASSIS PARITY CARD (MIN / IDEAL / MAX) ===\n'                                         # | || [B.2.4] HDR_L   ||
   printf '  Reference : %s\n' "$REF_HOST_LABEL"                                                                       # | || [B.2.4] REF_L   ||
   printf '  Live Host : %s/%s | eff_cpu=%s' "$HOST_OS" "$HOST_ARCH" "$EFF_CPUS"                                       # | || [B.2.4] HST_L1  ||
@@ -470,7 +470,7 @@ audit_remote_contract() {                                                       
 }                                                                                                                     # | || [A.3.1] END_AUD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # ||   + - [ A.4..A.6: Signals, Proof Sheet & @audit_contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : SIGNALS: +1:CLEAR (calibrated) | 0:CATCH (Mode B no scripture.rs) | -1:THROW (audit err) | NULL:TRIPWIRE       : || [A.4] SIGNALS   ||
+# ||   : SIGNALS: +1:CLEAR (calibrated) | 0:CATCH (Mode B no cipher.rs) | -1:THROW (audit err) | NULL:TRIPWIRE          : || [A.4] SIGNALS   ||
 # ||   : PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | NON_DESTRUCTIVE_AUDIT=TRUE | T4_VERDICT=+1:PROCEED             : || [A.5] PROOF     ||
 # ||   : @audit_contract class=bash_script | non_destructive=true | cgroup_aware=true | zero_python=true | no_leak=true : || [A.6] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||

@@ -177,8 +177,11 @@
 || | body_c_classes        : c_body | c_header | c_sub_orchestrator | c_unit | c_probe                                  | || [B.2] C_CLS     ||
 || | body_cpp_classes      : cpp_body | cpp_header | cpp_sub_orchestrator | cpp_unit | cpp_probe                        | || [B.2] CPP_CLS   ||
 || | c_subclasses          : base | header | sub_orchestrator | orchestrator | reader | abi | unit | entry | probe      | || [B.2] C_SUBCL   ||
-|| | body_rust_classes     : rust_lib | rust_bin | rust_probe                                                           | || [B.2] RS_CLS    ||
-|| | body_go_classes       : go_pkg | go_cmd                                                                            | || [B.2] GO_CLS    ||
+|| | body_rust_classes     : rust_body | rust_lib | rust_mod_hub | rust_module | rust_bin | rust_unit_test              | || [B.2] RS_CLS    ||
+|| | body_rust_classes_ext : rust_probe                                                                                 | || [B.2] RS_CLSE   ||
+|| | rust_subclasses       : base | lib | mod_hub | module | auditor | abi | bin | unit_test | probe                    | || [B.2] RS_SUBCL  ||
+|| | body_go_classes       : go_body | go_mod | go_pkg | go_cmd | go_unit_test | go_probe                               | || [B.2] GO_CLS    ||
+|| | go_subclasses         : gomod | base | pkg | cmd | bridge | unit_test | probe                                      | || [B.2] GO_SUBCL  ||
 || | body_makefile_classes : makefile_body | gnu_makefile | gnu_makefile_forwarder                                      | || [B.2] MK_CLS    ||
 || | makefile_subclasses   : hub | forwarder                                                                            | || [B.2] MK_SUB    ||
 || | - - [ Group B.2.1.b: Canonical 30 Verified @body_contract Keys ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.b   ||

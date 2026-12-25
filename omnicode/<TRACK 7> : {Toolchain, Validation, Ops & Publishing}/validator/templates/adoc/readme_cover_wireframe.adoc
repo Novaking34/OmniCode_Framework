@@ -1,0 +1,397 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA FOR PUBLICATION COVERS & HUB READMES):
+//   WHAT : Live AsciiDoc header for workspace covers (`omnicode/README.adoc`) & Track hubs
+//          (`TRACK.adoc`, `.cargo/README.adoc`) using 100-col tagged open borders.
+//   HOW  : Keep zero blank lines inside Block 1; fuse exact 100-col beams with tag::[] / end::[].
+//   WHEN : Use whenever authoring a folder cover, Track README, or clean-room publication lobby.
+//   WHERE: Top of file before Block 2 Preamble; governs all rendered attributes below.
+//   WHY  : Separates high-orientation entry covers from long multi-page monographs while keeping
+//          1:1 5-Block rigor, Tri-Audience clarity, and ALGO-02 V2 cryptographic verification.
+= OmniCode AsciiDoc Publication Cover & Hub Wireframe: Living 5-Block Reference
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.2.0-dev, 2026-12-24
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity, Lineage & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: <TRACK 7> : \{Toolchain, Validation, Ops & Publishing}
+:doc-file: validator/templates/adoc/readme_cover_wireframe.adoc
+:doc-id: omnicode.track7.validator.templates.adoc.readme_cover
+:doc-group: track7.validator.templates
+:doc-layer: Track 7 Documentation Governance - AsciiDoc Cover & Hub Wireframe
+:doc-archetype: wireframe | documentation-template | publication-cover
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active-framing
+:doc-created: 2026-12-24
+:doc-updated: 2026-12-24
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: track-7-publishing-and-validation
+:doc-chapter: validator/templates/adoc
+:doc-role: Living 100-Col Open-Border AsciiDoc Publication Cover & Track Hub Wireframe
+:doc-audience: Everyday Builders, Intermediate Developers & Systems Architects / CPI-SI Agents
+:doc-maturity: Living Schema Active (100-Col Tagged Open Borders; Publication Cover Wireframe)
+:doc-seams: in: document_wireframe.adoc | out: omnicode/README.adoc, TRACK.adoc, .cargo/README.adoc
+:doc-invariants: +<= 100+ cols; zero side walls; exact 100-col beams; 7-bit ASCII; Unix LF; V2 seal
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Ezekiel 40:9
+:scripture-kjv-text: Then measured he the porch of the gate, eight cubits; and the posts thereof, \
+  two cubits; and the porch of the gate was inward.
+:scripture-web: 1 Kings 6:3
+:scripture-web-text: The porch before the temple of the house, twenty cubits was the length of \
+  it, according to the breadth of the house; [and] ten cubits was the breadth of it before the \
+  house.
+:scripture-principle: A measured porch orients every visitor honestly before they step into the \
+  working chambers of the house.
+:seal-head: OMNI-SEAL-V2:O:19e50baba61a9f24632980aa
+:seal-body: 886e2214ab26077e18cf8e148d13032830b4ff721cbf0c24
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Gives every Track, workspace root, or folder one clean front porch that answers \
+  what lives inside and how to start safely.
+:purpose-intermediate: Standardizes hub topology tables, quick-start commands, and cross-document \
+  xref links across README.adoc and TRACK.adoc covers.
+:purpose-expert: Pins 100-col tagged open borders, M.0..M.9 attributes, ALGO-02 V2 seals, and \
+  machine-checked Track 7 doc governance without bloated monograph ceremony.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// Everyday builders scan the front porch first; systems architects verify exact cover boundaries.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Backend Conditionals | O.4 Scope & Admonitions
+// O.5 Shared Vocabulary | O.6 Cover Bounds Checklist | O.7 Tri-Audience Model & :intake-posture:
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TOC ]----------------------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+A good cover page welcomes you at the front door in ten seconds and never hides a broken staircase
+behind pretty paint. Every Track cover and folder README inside OmniCode pairs plain orientation
+with live verified commands.
+
+[abstract]
+--
+*Purpose ({doc-version}, `{doc-coordinate}`):* {purpose-layman} +
+*Intermediate Craft:* {purpose-intermediate} +
+*Systems Contract:* {purpose-expert}
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: BACKEND CONDITIONALS ]------------------------------- tag::preamble-book-conditionals[]
+
+ifdef::backend-pdf[]
+_Print Edition:_ Compiled cover wireframe (`{doc-id}`, `{doc-version}`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Live AsciiDoc cover wireframe (`{doc-id}`, `{doc-interface-rev}`).
+endif::[]
+
+'''
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & SIGNALS ]-------------------------------------- tag::axioms-scope-admonitions[]
+
+[#cover-scope]
+== Front Porch Rules and Cover Scope
+
+Unlike a multi-chapter dissertation monograph, a publication cover (`README.adoc` or `TRACK.adoc`)
+is built for rapid orientation: what lives in this room, which files are authoritative, what build
+verbs work today, and where the active frontier stands.
+
+[NOTE]
+====
+*Cover-vs-Monograph Rule:* Keep heavy derivations, BibTeX appendices, and multi-page proofs inside
+`omnicode/docs/` chapters. Link outward from covers with `#anchor`-qualified `xref:` pointers.
+====
+
+[IMPORTANT]
+====
+*Honest Active Frontier:* Every count, status badge, and command printed on a cover MUST match
+verified workspace state on disk -- zero speculative future claims presented as shipped fact.
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: VOCABULARY ]-------------------------------------------------- tag::axioms-vocabulary[]
+
+[#cover-vocabulary]
+=== Shared Cover Vocabulary
+
+[horizontal,labelwidth=24,itemwidth=76]
+((Publication Cover)):: Canonical `.adoc` front door (`omnicode/README.adoc`, `TRACK.adoc`,
+`.cargo/README.adoc`) rendered into clean HTML/PDF and audited by `omnicheck doc`.(((Docs, Cover)))
+((Storefront Twin)):: Companion GitHub-native `.md` lobby (`README.md`) projected from the same
+verified facts so web visitors and local builders see one truth.(((Docs, Storefront)))
+((Active Frontier)):: The exact current verified milestone and parked `0:AWAIT` gate reported on
+every cover so cold-starting humans and agents orient immediately.(((Governance, Frontier)))
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[]
+
+[#cover-bounds]
+=== Fixed Cover Format Bounds
+
+* [*] Hard line ceiling locked at `+<= 100+` 7-bit ASCII columns with Unix LF line endings.
+* [*] Exact `100`-column `tag::[]` Ceilings and `end::[]` Floors (`0` vertical `||` walls).
+* [*] All sibling `.adoc` jumps use `xref:` (never `link:`), while non-`.adoc` assets use `link:`.
+* [*] Tri-Audience Block 1 (`:purpose-layman:`, `:purpose-intermediate:`, `:purpose-expert:`) plus
+  live `ALGO-02 V2` cryptographic seal verified via `omnicheck seal --verify`.
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------------ tag::axioms-mental-model[]
+
+.How Three Readers Use One Cover Page
+****
+[discrete]
+=== Walking Through the Front Door
+
+Everyday builders read the top summary and topology table to learn what the folder owns.
+Intermediate developers copy the verified quick-start commands and follow `xref:` links into the
+working guides. Senior engineers and CPI-SI agents audit the exact contract tags, active frontier,
+and `T4` closing switch before changing a single line.
+****
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// For everyday builders this body maps the house; for systems architects it locks exact seams.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Topology Table | T.2 Quick-Start Commands | T.3 Sibling Navigation | T.4 Body Contract
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: WORKSPACE OR TRACK TOPOLOGY TABLE ]------------------ tag::theorem-topology-inventory[]
+
+[#cover-topology]
+== Directory Map and Verified Surface Inventory
+
+Every cover anchors readers with one proportional table listing authoritative sub-surfaces,
+their role, and their verified health posture:
+
+.Example Hub Surface Inventory
+[cols="<2,<4,<3",options="header",stripes=even]
+|===
+| Surface / Path | Role | Verified State (`v0.2.0-dev`)
+
+| `rules/`
+| Dual `.toml`/`.tablet` governance rulers
+| `7` rule pairs (`14` files), `0` errors
+
+| `templates/`
+| Living schema blueprints across `11` families
+| `104/104` living schemas, `+1:STANDARD`
+
+| `omnicheck/`
+| Zero-dep Rust 2024 structural validator & formatter
+| `18` auditors, `19` `fmt` profiles, green
+|===
+// --------------------------------------------------------------- end::theorem-topology-inventory[]
+// ---[ T.2: VERIFIED QUICK-START COMMANDS ]-------------------------- tag::theorem-quickstart-cli[]
+
+[#cover-quickstart]
+=== Verified Quick-Start Commands
+
+Provide short, copy-pasteable native commands (C/Rust/Go/Make -- zero Python) so any builder can
+verify the room in seconds:
+
+.Read-Only Health Check Pattern
+[source,bash,linenums]
+----
+make -C omnicode gate-t7               # <1>
+./omnicode/target/release/omnicheck doc -v omnicode/README.adoc  # <2>
+----
+<1> Runs Track 7 validator tests, Go conductor `-race` checks, and full Track 7 audit.
+<2> Audits the publication cover against `100`-col tagged open-border rules and `asciidoctor`.
+// ------------------------------------------------------------------- end::theorem-quickstart-cli[]
+// ---[ T.3: SIBLING NAVIGATION & BEDFRAMING ]-------------------- tag::theorem-sibling-navigation[]
+
+[#cover-navigation]
+=== Sibling Navigation and Bedframing Links
+
+Use `xref:` when pointing to other `.adoc` manuals so cross-document anchors stay valid across
+HTML and PDF builds, and `link:` for code, TOML, or Markdown siblings:
+
+* Full AsciiDoc grammar & apparatus reference:
+  xref:document_wireframe.adoc#axioms-scope[OmniCode AsciiDoc Document Wireframe]
+* Markdown GitHub storefront twin wireframe:
+  link:../md/readme_storefront_wireframe.md[Markdown Storefront README Wireframe]
+// --------------------------------------------------------------- end::theorem-sibling-navigation[]
+// ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------------- tag::theorem-contract[]
+
+Plain orientation tables, live commands, and clean `xref:` seams settle the cover map for everyday
+builders while giving systems architects concrete claims to verify inside Block 4.
+
+// :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY: Proves Everyday cover claims stay honest and Systems governance gates exit zero cleanly.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs Soundness | P.2 Hazards | P.3 Proof Bench | P.4 Falsification | P.5 T4 | P.6 End
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+[#cover-proofs]
+== Proving Cover Accuracy and Link Honesty
+
+A publication cover looks deceptively simple, which makes stale counts and dead paths its greatest
+failure modes:
+
+* *Structural Validity:* Zero lines over `100` columns, exact `100`-col `tag::[]`/`end::[]` beams,
+  zero `adocweave` errors, and zero `asciidoctor --failure-level=WARN` warnings.
+* *Semantic Soundness:* Every file path, command, count, and sibling link resolves cleanly on disk.
+
+.Worked Counterexample: Stale Front-Door Drift
+====
+When a root README still prints an archived `v0.1.3-dev` count or points links at a relocated
+`.agents/` directory, every cold-starting human and remote agent starts the session with false
+bearings. Auditing covers alongside Track 7 gates eliminates front-door drift automatically.
+====
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: HAZARDS ]-------------------------------------- tag::proofs-hazards-warnings-cautions[]
+
+[#cover-hazards]
+=== Cover Drift Traps: WARNING
+
+[WARNING%unbreakable]
+====
+*Three Common Cover Defects Caught by Tooling:* +
+1. *Un-tracked Covers:* Quarantining `README.*` globally in `.gitignore` silently drops
+`omnicode/README.adoc` from Git unless explicitly re-opened (`!/omnicode/README.adoc`). +
+2. *Link vs. Xref Mismatch:* Using `link:` on `.adoc` files trips `adocweave(asciidoc-file-link)`. +
+3. *Stale Seal After Edits:* Always run `omnicheck seal --remint` after editing any sealed cover.
+====
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE VERIFICATION BENCH ]--------------------- tag::proofs-reproducible-bench[]
+
+[#cover-bench]
+=== Reproducible Cover Verification Bench
+
+[source,bash,linenums]
+----
+DOC="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/"
+DOC="${DOC}validator/templates/adoc/readme_cover_wireframe.adoc"
+adocweave check --summary "$DOC"
+asciidoctor --failure-level=WARN -o /tmp/readme_cover_wireframe.html "$DOC"
+./omnicode/target/release/omnicheck doc -v "$DOC"
+./omnicode/target/release/omnicheck seal --verify "$DOC"
+----
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#cover-falsification]
+=== Falsification Criteria
+
+* [*] Zero lines exceed `100` ASCII columns; all ceiling/floor beams measure exact `100` columns.
+* [*] Zero broken relative `xref:` / `link:` targets and zero stale commands or version counts.
+* [*] `omnicheck doc -v` and `omnicheck seal --verify` both return `errors=0` (`+1:PROCEED`).
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: T4 PROOF MATRIX ]-------------------------------------- tag::proofs-t4-verdict-matrix[]
+
+[#cover-t4-matrix]
+=== Quad-State T4 Cover Proof Matrix
+
+[cols="<2,<2,<3,<3",options="header"]
+|===
+| Signal | Closing | Observable Cover State | Required Action
+
+| `+1:CLEAR`
+| `+1:PROCEED`
+| Beams `100`, `adocweave`/`asciidoctor`/`seal` green
+| Ship cover live (`+1:STANDARD`)
+
+| `0:CATCH`
+| `0:AWAIT`
+| Structure green; waiting on final sibling count sync
+| Hold cleanly at `0:AWAIT`
+
+| `-1:THROW`
+| `-1:ROLLBACK`
+| Dead link, stale version, or beam width != `100`
+| Repair defect; re-run bench
+
+| `NULL:TRIPWIRE`
+| `NULL:HALT`
+| Broken V2 seal or non-ASCII/CR corruption
+| Lock out; remint or restore
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Everyday visitors get honest orientation; Systems tooling enforces verifiable cover seals.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Premise Verdicts | C.2 Active T4 Closing Switch | C.3 Appendix & Refs | C.4 3rd Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICTS ]------------------------------------ tag::statement-premise-verdict[]
+
+[#cover-statement]
+== Closing Statement: Honest Front Doors Scale the House
+
+A lean, verified `100`-column `.adoc` cover proves that orientation pages need neither bloated
+monograph ceremony nor sloppy unvalidated prose:
+
+. *Fast Orientation:* Everyday builders grasp the folder's purpose and live state in ten seconds.
+. *Machine-Checked Accuracy:* `adocweave`, `asciidoctor`, and `omnicheck doc` guard links & widths.
+. *Twin-Format Alignment:* Pairs 1:1 with `readme_storefront_wireframe.md` for GitHub web readers.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: T4 CLOSING SWITCH ]---------------------------------- tag::statement-switch-consumers[]
+
+[#cover-t4-switch]
+=== Active Quad-State T4 Closing Switch
+
+* *`+1:PROCEED`:* All `100`-col beams, `xref:` targets, counts, and V2 seal verify with `0` errors.
+* *`0:AWAIT`:* Cover draft awaits companion `.md` storefront alignment or wave closure sign-off.
+* *`-1:ROLLBACK`:* Any stale count, broken link, or column overflow returns the cover to repair.
+* *`NULL:HALT`:* Forged or mismatched `OMNI-SEAL-V2` ledger digest locks publication closed.
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: APPENDIX & REFERENCES ]----------------------------------- tag::statement-back-matter[]
+
+[appendix]
+[#cover-reader-verify]
+== Independent Reader Verification Protocol
+
+Clone the repository and run the Block 4 verification bench directly from workspace root to confirm
+every syntax, rendering, and `ALGO-02 V2` witness claim independently.
+
+[bibliography]
+[#cover-references]
+== References
+
+* [[[cover_wf_2026,1]]] OmniCode Track 7 Governance. _OmniCode AsciiDoc Document Wireframe
+  (`document_wireframe.adoc`)_, `v0.2.0-dev`, 2026.
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: 1 Peter 2:23 (open:WEB) [C125.58[-+-00]]
+// :scripture-third-key-text: "Who, when he was cursed, didn't curse back. When he suffered,
+//   didn't threaten, but committed himself to him who judges righteously;"
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

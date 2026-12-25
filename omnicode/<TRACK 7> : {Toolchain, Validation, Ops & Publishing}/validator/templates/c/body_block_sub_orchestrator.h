@@ -67,7 +67,11 @@
 // || | DOC: HOW  - B.2.1 checks mask subset + dependency edge; B.2.2 validates before writing non-aliasing stack sinks.| || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Coherent Downward-DAG Mask & ABI Revision Validators ([MIN/REQ]) ]--------------------------------- | || [B.2.1] GUARD   ||
 // || | - - [ Group B.2.1.a: uint16_t DAG Closure & Revision Predicates ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
-/** @brief Verify uint16_t leaf mask has no unknown bits and satisfies leaf1 -> leaf0 DAG edge. */                   // | || [B.2.1] DOC_DAG ||
+/**
+ * @brief Verify that a `uint16_t` leaf bitmask has no alien bits and honors `leaf1 -> leaf0` DAG.
+ * @param[in] mask Active or requested `uint16_t` subfolder leaf mask to validate.
+ * @return True iff coherent; false signals `OMNI_SUB_ORCH_ERR_DAG_MASK` (`0x0F12`).
+ */                                                                                                                  // | || [B.2.1] DOC_DAG ||
 OMNI_NODISCARD static inline bool omni_sub_orch_mask_coherent(uint16_t mask) OMNI_NOEXCEPT {                         // | || [B.2.1] FN_DAG  ||
   const uint16_t unknown = (uint16_t)(mask & (uint16_t)(~((uint16_t)OMNI_SUB_ORCH_MASK_ALL)));                       // | || [B.2.1] UNK_MSK ||
   const bool leaf1_on = ((mask & (uint16_t)OMNI_SUB_ORCH_BIT_LEAF1) != (uint16_t)OMNI_U_CONST(0));                   // | || [B.2.1] L1_ON   ||
@@ -80,7 +84,12 @@ OMNI_NODISCARD static inline bool omni_sub_orch_mask_coherent(uint16_t mask) OMN
   }                                                                                                                  // | || [B.2.1] DEP_EN  ||
   return true;                                                                                                     // ==| || [B.2.1] DAG_OK  ||
 }                                                                                                                    // | || [B.2.1] END_DAG ||
-/** @brief Validate sub-orchestrator POD config rev. @param[in] cfg Ptr. @return T4 status. */                       // | || [B.2.1] DOC_VAL ||
+/**
+ * @brief Validate sub-orchestrator POD config pointer and immutable Rev 5 ABI revision pin.
+ * @param[in] cfg Borrowed sub-orchestrator configuration record pointer (non-null required).
+ * @return OMNI_SO_PROCEED (+1) on match, or OMNI_SO_ROLLBACK (-1) on null
+ *   (`OMNI_SUB_ORCH_ERR_NULL_PTR`) or stale rev (`OMNI_SUB_ORCH_ERR_DAG_MASK`).
+ */                                                                                                                  // | || [B.2.1] DOC_VAL ||
 OMNI_NODISCARD static inline enum omnicode_sub_orch_status                                                           // | || [B.2.1] RET_VAL ||
 omni_sub_orch_validate_cfg(const omnicode_sub_orch_cfg_t *cfg) OMNI_NOEXCEPT {                                       // | || [B.2.1] FN_VAL  ||
   if (cfg == OMNI_NULL) {                                                                                            // | || [B.2.1] NULL_CK ||
@@ -93,7 +102,11 @@ omni_sub_orch_validate_cfg(const omnicode_sub_orch_cfg_t *cfg) OMNI_NOEXCEPT {  
 }                                                                                                                    // | || [B.2.1] END_VAL ||
 // || | ---[ B.2.2: Stack Normalizer & Four-State Provenance Out-Sink Resolver ([STD]) ]------------------------------- | || [B.2.2] RESOLVE ||
 // || | - - [ Group B.2.2.a: Atomic Validate-Before-Write Resolver & 2-Bit Provenance ] - - - - - - - - - - - - - - -   | || [GRP] B.2.2.a   ||
-/** @brief Normalize optional sub-orchestrator config to ideal fallback. @return Stack POD. */                       // | || [B.2.2] DOC_NRM ||
+/**
+ * @brief Normalize optional sub-orchestrator config against Block 2 ideal fallback defaults.
+ * @param[in] cfg Optional caller configuration override pointer (OMNI_NULL selects defaults).
+ * @return Zero-heap stack `omnicode_sub_orch_cfg_t` populated from caller values or O.4 rungs.
+ */                                                                                                                  // | || [B.2.2] DOC_NRM ||
 OMNI_NODISCARD static inline omnicode_sub_orch_cfg_t                                                                 // | || [B.2.2] RET_NRM ||
 omni_sub_orch_normalize_cfg(const omnicode_sub_orch_cfg_t *cfg) OMNI_NOEXCEPT {                                      // | || [B.2.2] FN_NRM  ||
   omnicode_sub_orch_cfg_t out;                                                                                       // | || [B.2.2] OUT_DCL ||
@@ -108,7 +121,8 @@ omni_sub_orch_normalize_cfg(const omnicode_sub_orch_cfg_t *cfg) OMNI_NOEXCEPT { 
  * @param[in] raw_cfg Optional caller config override pointer (OMNI_NULL selects fallback).
  * @param[out] out_cfg Non-null, non-aliasing destination receiving normalized 8B POD config.
  * @param[out] out_src Non-null, non-aliasing destination receiving 4-state provenance (0..3).
- * @return OMNI_SO_PROCEED (+1) explicit data, AWAIT (0) fallback, or ROLLBACK (-1) fault.
+ * @return OMNI_SO_PROCEED (+1) explicit data, AWAIT (0) fallback, or ROLLBACK (-1) on null sink
+ *   (`OMNI_SUB_ORCH_ERR_NULL_PTR`) or corridor breach (`OMNI_SUB_ORCH_ERR_CORRIDOR`).
  */                                                                                                                  // | || [B.2.2] DOC_RES ||
 OMNI_NODISCARD static inline enum omnicode_sub_orch_status                                                           // | || [B.2.2] RET_RES ||
 omni_sub_orch_resolve_cfg(                                                                                           // | || [B.2.2] FN_RES  ||
@@ -155,7 +169,13 @@ omni_sub_orch_resolve_cfg(                                                      
 // || | DOC: HOW  - B.3.1 validates mask coherence first, then delegates to B.2.2 cleanly inside BODY_H.                | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Quad-State Sub-Orchestrator Protocol Selector ([MIN/REQ]) ]---------------------------------------- | || [B.3.1] SELECT  ||
 // || | - - [ Group B.3.1.a: Coherent Mask + Config Composer ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
-/** @brief Evaluate T4 status over uint16_t leaf mask and optional config. @return T4 status. */                     // | || [B.3.1] DOC_PRO ||
+/**
+ * @brief Evaluate quad-state T4 status over a `uint16_t` leaf mask and optional caller config.
+ * @param[in] mask Active or requested `uint16_t` subfolder leaf mask.
+ * @param[in] cfg Optional borrowed configuration pointer (OMNI_NULL selects fallback rung).
+ * @return OMNI_SO_PROCEED (+1), AWAIT (0 fallback), or ROLLBACK (-1) on incoherent DAG
+ *   (`OMNI_SUB_ORCH_ERR_DAG_MASK`) or corridor breach (`OMNI_SUB_ORCH_ERR_CORRIDOR`).
+ */                                                                                                                  // | || [B.3.1] DOC_PRO ||
 OMNI_NODISCARD static inline enum omnicode_sub_orch_status                                                           // | || [B.3.1] RET_PRO ||
 omni_sub_orch_protocol_status(uint16_t mask, const omnicode_sub_orch_cfg_t *cfg) OMNI_NOEXCEPT {                     // | || [B.3.1] FN_PRO  ||
   omnicode_sub_orch_cfg_t resolved;                                                                                  // | || [B.3.1] CFG_LOC ||

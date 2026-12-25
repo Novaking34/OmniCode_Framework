@@ -1,30 +1,33 @@
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cell-Level DAR Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Static Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] Emergence Suite   || [Z:0] BLUEPRINT ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Rust 4x4 DAR Bench      | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.N) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Static ABI Calipers   : 7 const assertions locking O.3..O.6 ladder, POD & T4 enum.           | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Non-Destructive Audit : bounds_probe & template_self_audit validate nominal & fault paths.   | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Catch/Throw/Tripwire  : Live template_triad_gate & Signal Triad (+1/0/-1/-2 T4 status).      | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   4-Section Unit Suite  : Always Pass / Never Fail / Invariants / Emergence (#[cfg(test)]).    | || [A.0] ITEM_4    ||
+// || +---[ A.0: QA INDEX & Cell-Level 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]------------------+ || [A.0] QA_INDEX  ||
+// || | - [class] rust_audit.lib : Pure core:: Rust library 4x4 proof bench, Signal Triad, DAR map & Proof Sheet.       | || [A.0] HOST_CLS  ||
+// || | - [A.1]   [VERIFY]   Always Pass : 9 compile-time const assertions pinning Rev 5, ladder, bounds & POD sizes.   | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `bounds_probe` & `template_self_audit` exercising pass + fault vectors.      | || [A.0] ITEM_2    ||
+// || | - [A.3]   [TRIAD]    Assertions  : `template_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP` pointers.     | || [A.0] ITEM_3    ||
+// || | - [A.4]   [EMERGE]   Unit Suite  : 4-section `#[cfg(test)]` suite (Always Pass/Never Fail/Invariants/Emergence).| || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `template_proof_sheet` (16B POD, 1x eval, earned baton relay).    | || [A.0] ITEM_5    ||
+// || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`AUDIT --> CLOSING`).                  | || [A.0] ITEM_6    ||
 // || | T4 Tripwires: +1:PROCEED | 0:AWAIT (MIN/None fallback) | -1:ROLLBACK (bounds/rev err) | NULL:HALT (-2/pin).     | || [A.0] T4_GATE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] Seven Compile-Time ABI, Width & Envelope Pins | Z=0 CALIBERS ]--------------------------------+ || [A.1] PINS      ||
-// ||   + - [ DOC: Static Invariants Anchored to Opening O.3..O.6 ] - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Halts compilation upfront if min limits exceed max, trits desync, or POD size drifts.               : ||                 ||
-// ||   : Systems : Zero-cost compile-time calipers pinning Rev 5, 16..64b<=>8..32t, MIN..MAX, POD=8B, and T4 enum.     : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (9 Compile-Time ABI Calipers) | Z=0 CALIBERS ]------------------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Locks 8 compile-time `const _: () = assert!` calipers across O.3 axioms, O.4 bounds & POD sizes.    | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Halts compilation immediately if ABI revision, bit/trit symmetry, or 8B/20B struct sizes drift.     | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Evaluated at zero runtime cost by `rustc` before any code in Block 5 can link or run.               | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Static ABI, Corridor & Layout Assertions ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] ASSERTS ||
+// || | - - [ Group A.1.1.a: Eight Zero-Cost Compile-Time Calipers ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(TEMPLATE_INTERFACE_REV == 5);                                                                // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] LAD_OPEN  ||
     (TEMPLATE_WORD_MIN_BITS / 2) == TEMPLATE_TRIT_MIN_LANES                                                          // | || [A.1] LAD_MIN   ||
         && (TEMPLATE_TRIT_MAX_LANES * 2) == TEMPLATE_WORD_MAX_BITS                                                   // | || [A.1] LAD_MAX   ||
 );                                                                                                                 // ==| || [A.1] LAD_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] ENV_OPEN  ||
-    TEMPLATE_FALLBACK_MIN_CAP > 0                                                                                    // | || [A.1] ENV_NZ    ||
+    TEMPLATE_ABS_MIN_CAP <= TEMPLATE_FALLBACK_MIN_CAP                                                                // | || [A.1] ENV_ABS1  ||
         && TEMPLATE_FALLBACK_MIN_CAP <= TEMPLATE_IDEAL_CAP                                                           // | || [A.1] ENV_MID   ||
         && TEMPLATE_IDEAL_CAP <= TEMPLATE_MAX_CAP                                                                    // | || [A.1] ENV_HI    ||
+        && TEMPLATE_MAX_CAP <= TEMPLATE_ABS_MAX_CAP                                                                  // | || [A.1] ENV_ABS2  ||
 );                                                                                                                 // ==| || [A.1] ENV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] CORR_OPEN ||
     TEMPLATE_BUFFER_CAP >= TEMPLATE_FALLBACK_MIN_CAP                                                                 // | || [A.1] CORR_MIN  ||
@@ -34,70 +37,43 @@ const _: () = assert!(                                                          
     (TEMPLATE_HOST_BITS / 2) == TEMPLATE_HOST_TRITS                                                                  // | || [A.1] HOST_B2T  ||
         && (TEMPLATE_HOST_TRITS * 2) == TEMPLATE_HOST_BITS                                                           // | || [A.1] HOST_T2B  ||
 );                                                                                                                 // ==| || [A.1] HOST_PIN  ||
-const _: () = assert!(core::mem::size_of::<TemplateCfg>() == 8);                                                     // | || [A.1] SIZE_PIN  ||
+const _: () = assert!(core::mem::size_of::<TemplateCfg>() == 8);                                                     // | || [A.1] CFG_SIZE  ||
+const _: () = assert!(core::mem::size_of::<TemplateFlightCard>() == 20);                                             // | || [A.1] FC_SIZE   ||
+const _: () = assert!(core::mem::size_of::<TemplateProofSheet>() == 16);                                           // ==| || [A.1] PS_SIZE   ||
 const _: () = assert!(                                                                                               // | || [A.1] T4_OPEN   ||
     (TemplateStatus::Proceed as i8) == 1 && (TemplateStatus::Await as i8) == 0                                       // | || [A.1] T4_POS    ||
         && (TemplateStatus::Rollback as i8) == -1 && (TemplateStatus::Halt as i8) == -2                              // | || [A.1] T4_NEG    ||
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive Pass & Fail Cell Self-Audit | Z=0 RUNTIME PROBE ]---------------------------+ || [A.2] AUDIT     ||
-// ||   + - [ DOC: Stack-Only Pass (+1) & Falsification (-1) Sensor ] - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Tests both when the cell works cleanly and when bad inputs should fail safely without crashing.     : ||                 ||
-// ||   : Systems : Pure stack-only bounds probe and self-audit with zero heap allocation and zero global mutation.     : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/** Verifies caller capacity lies inside `[TEMPLATE_FALLBACK_MIN_CAP ..= TEMPLATE_MAX_CAP]`. */                      // | || [A.2] DOC_BP1   ||
-/** */                                                                                                               // | || [A.2] DOC_BP2   ||
-/** ### For Everyday Builders & Non-Programmers */                                                                   // | || [A.2] DOC_BP3   ||
-/** Rejects sizes below rescue minimum (`16`) or above ceiling (`256`) before use. */                                // | || [A.2] DOC_BP4   ||
-/** */                                                                                                               // | || [A.2] DOC_BP5   ||
-/** ### For Systems Programmers & Engine Architects */                                                               // | || [A.2] DOC_BP6   ||
-/** Pure const range guard returning `Proceed` inside `[MIN..=MAX]` and `Rollback` otherwise. */                     // | || [A.2] DOC_BP7   ||
-/** */                                                                                                               // | || [A.2] DOC_BP8   ||
-/** # Arguments */                                                                                                   // | || [A.2] DOC_BP9   ||
-/** * `cap` - Candidate stack or slab capacity count to inspect (`u32`). */                                          // | || [A.2] DOC_BP10  ||
-/** */                                                                                                               // | || [A.2] DOC_BP11  ||
-/** # Returns */                                                                                                     // | || [A.2] DOC_BP12  ||
-/** `TemplateStatus::Proceed` when in corridor, else `TemplateStatus::Rollback`. */                                  // | || [A.2] DOC_BP13  ||
-/** */                                                                                                               // | || [A.2] DOC_BP14  ||
-/** # Examples */                                                                                                    // | || [A.2] DOC_BP15  ||
-/** ``` */                                                                                                           // | || [A.2] DOC_BP16  ||
-/** use omni_template::{TEMPLATE_FALLBACK_MIN_CAP, TEMPLATE_MAX_CAP, bounds_probe}; */                               // | || [A.2] DOC_BP17  ||
-/** use omni_template::TemplateStatus; */                                                                            // | || [A.2] DOC_BP17B ||
-/** assert_eq!(bounds_probe(TEMPLATE_FALLBACK_MIN_CAP), TemplateStatus::Proceed); */                                 // | || [A.2] DOC_BP18  ||
-/** assert_eq!(bounds_probe(TEMPLATE_MAX_CAP + 1), TemplateStatus::Rollback); */                                     // | || [A.2] DOC_BP19  ||
-/** ``` */                                                                                                           // | || [A.2] DOC_BP20  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Non-Destructive Cell Self-Audit) | Z=0 RUNTIME PROBE ]--------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Runs stack-only `bounds_probe` and `template_self_audit` across pass and adversarial fault vectors. | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Proves nominal defaults pass AND bad revisions/over-ceiling bounds invert cleanly to `Rollback`.    | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Non-destructive pure functions safe to invoke from Block 4 Triad gates and Block 5 readiness probes.| || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Stack-Only Corridor Probe & Self-Audit ([MIN/REQ]) ]----------------------------------------------- | || [A.2.1] PROBES  ||
+// || | - - [ Group A.2.1.a: Corridor Bounds & Adversarial Self-Audit ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+/**
+ * Verifies caller capacity lies inside `[TEMPLATE_FALLBACK_MIN_CAP ..= TEMPLATE_MAX_CAP]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `TemplateStatus::Rollback` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`) out of bounds.
+ */                                                                                                                  // | || [A.2] DOC_BP    ||
 #[must_use]                                                                                                          // | || [A.2] BP_MU     ||
 pub const fn bounds_probe(cap: u32) -> TemplateStatus {                                                              // | || [A.2] BOUNDS    ||
-    // Reject out-of-corridor sizes upfront so downstream slab indexing cannot overrun.                              // | || [A.2] BP_WHY    ||
     if cap < TEMPLATE_FALLBACK_MIN_CAP || cap > TEMPLATE_MAX_CAP {                                                   // | || [A.2] CORR_CHK  ||
         return TemplateStatus::Rollback;                                                                             // | || [A.2] CORR_ERR  ||
     }                                                                                                                // | || [A.2] CORR_END  ||
     TemplateStatus::Proceed                                                                                          // | || [A.2] CORR_OK   ||
 }                                                                                                                    // | || [A.2] BOUNDS_E  ||
-/** Executes non-destructive pass/fail self-audit across nominal and fault vectors. */                               // | || [A.2] DOC_SA1   ||
-/** */                                                                                                               // | || [A.2] DOC_SA2   ||
-/** ### For Everyday Builders & Non-Programmers */                                                                   // | || [A.2] DOC_SA3   ||
-/** Runs built-in pass and reject checks right on the stack before trusting downstream behavior. */                  // | || [A.2] DOC_SA4   ||
-/** */                                                                                                               // | || [A.2] DOC_SA5   ||
-/** ### For Systems Programmers & Engine Architects */                                                               // | || [A.2] DOC_SA6   ||
-/** Verifies fallback normalization, `None` rejection, bad revision rollback, and `MAX+1` bounds. */                 // | || [A.2] DOC_SA7   ||
-/** */                                                                                                               // | || [A.2] DOC_SA8   ||
-/** # Returns */                                                                                                     // | || [A.2] DOC_SA9   ||
-/** `Ok(())` when nominal pass and negative fault vectors both behave cleanly. */                                    // | || [A.2] DOC_SA10  ||
-/** */                                                                                                               // | || [A.2] DOC_SA11  ||
-/** # Errors */                                                                                                      // | || [A.2] DOC_SA12  ||
-/** Returns a static diagnostic string if validation or corridor bounds drift. */                                    // | || [A.2] DOC_SA13  ||
-/** */                                                                                                               // | || [A.2] DOC_SA14  ||
-/** # Examples */                                                                                                    // | || [A.2] DOC_SA15  ||
-/** ``` */                                                                                                           // | || [A.2] DOC_SA16  ||
-/** assert!(omni_template::template_self_audit().is_ok()); */                                                        // | || [A.2] DOC_SA17  ||
-/** ``` */                                                                                                           // | || [A.2] DOC_SA18  ||
+/**
+ * Executes non-destructive pass/fail self-audit across nominal and fault vectors.
+ *
+ * # Errors
+ * Returns `Err("[E-T0-0002] ...")` (`Tryte5 243/0xF3 Halt`) if nominal or fault vectors drift.
+ */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn template_self_audit() -> Result<(), &'static str> {                                                           // | || [A.2] SELF      ||
     let norm = normalize_cfg(None);                                                                                  // | || [A.2] PASS_DEF  ||
     let bad_rev = TemplateCfg { version_tag: 0, flags: TEMPLATE_FALLBACK_MIN_CAP };                                  // | || [A.2] FAIL_REV  ||
     let over_cap = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 };                 // | || [A.2] FAIL_CAP  ||
-    // Verify nominal defaults pass AND None/rev/cap faults invert to Rollback.                                      // | || [A.2] SA_WHY    ||
     if !matches!(validate_cfg(Some(&norm)), TemplateStatus::Proceed)                                                 // | || [A.2] SA_OK1    ||
         || !matches!(bounds_probe(norm.flags), TemplateStatus::Proceed)                                              // | || [A.2] SA_OK2    ||
         || !matches!(validate_cfg(None), TemplateStatus::Rollback)                                                   // | || [A.2] SA_FAIL1  ||
@@ -108,42 +84,26 @@ pub fn template_self_audit() -> Result<(), &'static str> {                      
     }                                                                                                                // | || [A.2] SA_CE     ||
     Ok(())                                                                                                         // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] SELF_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Catch / Throw / Tripwire Signal Triad & T4 Interlock | AUDIT --> CLOSING ]---------------------+ || [A.3] TRIAD     ||
-/** Runs the live Signal Triad gate returning `Proceed`, `Await`, `Rollback`, or `Halt`. */                          // | || [A.3] DOC_TG1   ||
-/** */                                                                                                               // | || [A.3] DOC_TG2   ||
-/** ### For Everyday Builders & Non-Programmers */                                                                   // | || [A.3] DOC_TG3   ||
-/** Grades normal/degraded passes (`Catch`), bad input (`Throw`), and faults (`Tripwire`). */                        // | || [A.3] DOC_TG4   ||
-/** */                                                                                                               // | || [A.3] DOC_TG5   ||
-/** ### For Systems Programmers & Engine Architects */                                                               // | || [A.3] DOC_TG6   ||
-/** Halts closed (`TemplateStatus::Halt`) if [`template_self_audit`] fails upfront. */                               // | || [A.3] DOC_TG7   ||
-/** */                                                                                                               // | || [A.3] DOC_TG8   ||
-/** # Arguments */                                                                                                   // | || [A.3] DOC_TG9   ||
-/** * `cfg` - Optional borrowed [`TemplateCfg`] override tested through T4 gates. */                                 // | || [A.3] DOC_TG10  ||
-/** */                                                                                                               // | || [A.3] DOC_TG11  ||
-/** # Returns */                                                                                                     // | || [A.3] DOC_TG12  ||
-/** `Proceed` (+1), `Await` (0 fallback), `Rollback` (-1 bad), or `Halt` (-2 wire). */                               // | || [A.3] DOC_TG13  ||
-/** */                                                                                                               // | || [A.3] DOC_TG14  ||
-/** # Examples */                                                                                                    // | || [A.3] DOC_TG15  ||
-/** ``` */                                                                                                           // | || [A.3] DOC_TG16  ||
-/** use omni_template::{TEMPLATE_IDEAL_CAP, TEMPLATE_INTERFACE_REV, TEMPLATE_MAX_CAP}; */                            // | || [A.3] DOC_TG17  ||
-/** use omni_template::{TemplateCfg, TemplateStatus, template_triad_gate}; */                                        // | || [A.3] DOC_TG18  ||
-/** let good = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP }; */                    // | || [A.3] DOC_TG19  ||
-/** assert_eq!(template_triad_gate(Some(&good)), TemplateStatus::Proceed); */                                        // | || [A.3] DOC_TG20  ||
-/** assert_eq!(template_triad_gate(None), TemplateStatus::Await); */                                                 // | || [A.3] DOC_TG21  ||
-/** let bad = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 }; */                   // | || [A.3] DOC_TG22  ||
-/** assert_eq!(template_triad_gate(Some(&bad)), TemplateStatus::Rollback); */                                        // | || [A.3] DOC_TG23  ||
-/** ``` */                                                                                                           // | || [A.3] DOC_TG24  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [TRIAD] Section 3 - Live Assertions, Signal Triad & DAR Map | AUDIT --> CLOSING ]----------------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Runs `template_triad_gate` (`Catch`/`Throw`/`Tripwire`) and maps 4-Signal Quad + O(1) `DAR_MAP`.    | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Halts fail-closed on broken self-audit before Block 5 Flight Cards execute downstream actions.      | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - `template_triad_gate` composes `template_self_audit`, `validate_cfg`, `bounds_probe` & `protocol`.  | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
+// || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+/**
+ * Runs the live Signal Triad gate returning `Proceed`, `Await`, `Rollback`, or `Halt`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Self-audit failure -> `TemplateStatus::Halt` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`)
+ * - Bad rev or bounds -> `TemplateStatus::Rollback` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`)
+ */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn template_triad_gate(cfg: Option<&TemplateCfg>) -> TemplateStatus {                                            // | || [A.3] TRIAD_FN  ||
-    // Tripwire (NULL:HALT): abort fail-closed if the cell's own self-audit invariant is broken.                     // | || [A.3] WIRE_WHY  ||
     if template_self_audit().is_err() {                                                                              // | || [A.3] GATE_WIRE ||
         return TemplateStatus::Halt;                                                                                 // | || [A.3] HALT_RET  ||
     }                                                                                                                // | || [A.3] GATE_END  ||
-    let explicit = cfg.is_some_and(|c| c.version_tag != 0 && c.flags != 0);                                          // | || [A.3] EXPLICIT  ||
-    let norm = normalize_cfg(cfg);                                                                                   // | || [A.3] NORM_CALL ||
-    // Throw (-1:ROLLBACK): reject stale revision or bad capacity before Catch runs.                                 // | || [A.3] THROW_WHY ||
+    let (norm, prov) = normalize_cfg_with_prov(cfg);                                                                 // | || [A.3] NORM_CALL ||
     if !matches!(validate_cfg(Some(&norm)), TemplateStatus::Proceed)                                                 // | || [A.3] THROW_REV ||
         || !matches!(bounds_probe(norm.flags), TemplateStatus::Proceed)                                              // | || [A.3] THROW_BND ||
     {                                                                                                                // | || [A.3] THROW_CB  ||
@@ -153,79 +113,165 @@ pub fn template_triad_gate(cfg: Option<&TemplateCfg>) -> TemplateStatus {       
     if matches!(proto, TemplateStatus::Rollback | TemplateStatus::Halt) {                                            // | || [A.3] PROTO_CHK ||
         return TemplateStatus::Rollback;                                                                             // | || [A.3] PROTO_BAD ||
     }                                                                                                                // | || [A.3] PROTO_END ||
-    // Catch (+1:PROCEED / 0:AWAIT): honor explicit verified config or adapt cleanly on fallback.                    // | || [A.3] CATCH_WHY ||
-    if explicit && matches!(proto, TemplateStatus::Proceed) {                                                        // | || [A.3] CATCH_CHK ||
+    if prov != TEMPLATE_PROV_FALLBACK && matches!(proto, TemplateStatus::Proceed) {                                  // | || [A.3] CATCH_CHK ||
         TemplateStatus::Proceed                                                                                      // | || [A.3] CATCH_OK  ||
     } else {                                                                                                         // | || [A.3] CATCH_ELS ||
-        TemplateStatus::Await                                                                                        // | || [A.3] CATCH_AW  ||
-    }                                                                                                              // ==| || [A.3] CATCH_END ||
+        TemplateStatus::Await                                                                                      // ==| || [A.3] CATCH_AW  ||
+    }                                                                                                                // | || [A.3] CATCH_END ||
 }                                                                                                                    // | || [A.3] TRIAD_END ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : Returns Proceed (+1) on explicit valid input or Await (0) on MIN/None fallback.   : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : Rejects invalid rev or out-of-corridor capacity cleanly with Rollback (-1).       : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : Compile-time const pins + template_self_audit failure trap with Halt (-2).        : || [A.3] TRIPWIRE  ||
-// ||   : T4 Gate (+1/0/-1/NULL)    : AUDIT --> CLOSING clears Block 5 only after static pins + self_audit hold.        : || [A.3] T4_GATE   ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] Four-Section Ontological Unit Tests (Always Pass..Emergence) | Z=0 EMERGENCE ]----------------+ || [A.4] EMERGE    ||
+// || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Audit Signal Semantics                              | || [A.3] SIG_QUAD  ||
+// || | DAR_MAP  : A.1=O.3_pins@R20 | A.2=body_bounds@R10 | A.3=triad_gate@R15 | A.4=unit_suite@R5                      | || [A.3] DAR_MAP   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - Four-Section Ontological Unit Suite | Z=0 UNIT_TESTS ]----------------------------+ || [A.4] TESTS     ||
+// || | DOC: WHAT - Runs 4 inline `#[cfg(test)]` tests (Always Pass, Never Fail, Invariants & Limits, Emergence).       | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Mirrors the 4-tier external test layout right inside the cell while staying stripped from no_std.   | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Compiled strictly under `#[cfg(test)]`; zero test code leaks into Blocks 2, 3, or 5.                | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Four-Section Inline Unit Tests ([STD]) ]----------------------------------------------------------- | || [A.4.1] UNIT_MOD||
+// || | - - [ Group A.4.1.a: Always Pass / Never Fail / Invariants / Emergence ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
 #[cfg(test)]                                                                                                         // | || [A.4] CFG_TEST  ||
-#[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW     ||
-mod tests {                                                                                                          // | || [A.4] MOD_T     ||
-    use super::*;                                                                                                    // | || [A.4] USE_SUP   ||
-    // Section 1: Always Pass (Nominal Config Validation & Default Normalization)                                    // | || [A.4] SEC1      ||
-    #[test]                                                                                                          // | || [A.4] T1_ATT    ||
-    fn test_template_sec1_always_pass_nominal_cfg() {                                                                // | || [A.4] T1_FN     ||
-        let norm = normalize_cfg(None);                                                                              // | || [A.4] T1_NORM   ||
-        assert_eq!(norm.version_tag, TEMPLATE_INTERFACE_REV);                                                        // | || [A.4] T1_A1     ||
-        assert_eq!(validate_cfg(Some(&norm)), TemplateStatus::Proceed);                                              // | || [A.4] T1_A2     ||
-        assert_eq!(protocol_status(None), TemplateStatus::Await);                                                    // | || [A.4] T1_A3     ||
-        let exp = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP };                    // | || [A.4] T1_EXP    ||
-        assert_eq!(template_triad_gate(Some(&exp)), TemplateStatus::Proceed);                                        // | || [A.4] T1_A4     ||
+mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
+    use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
+    fn test_template_sec1_always_pass() {                                                                            // | || [A.4] SEC1_PASS ||
+        let ok = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP };                     // | || [A.4] T1_CFG    ||
+        assert_eq!(validate_cfg(Some(&ok)), TemplateStatus::Proceed);                                                // | || [A.4] T1_VAL    ||
+        assert_eq!(template_triad_gate(Some(&ok)), TemplateStatus::Proceed);                                         // | || [A.4] T1_TRIAD  ||
     }                                                                                                                // | || [A.4] T1_END    ||
-    // Section 2: Never Fail (Invalid Revision, None & Out-Of-Corridor Fault Inversion)                              // | || [A.4] SEC2      ||
-    #[test]                                                                                                          // | || [A.4] T2_ATT    ||
-    fn test_template_sec2_never_fail_rejects_bad_rev_and_caps() {                                                    // | || [A.4] T2_FN     ||
-        assert_eq!(validate_cfg(None), TemplateStatus::Rollback);                                                    // | || [A.4] T2_A1     ||
-        let bad_rev = TemplateCfg { version_tag: 0, flags: TEMPLATE_FALLBACK_MIN_CAP };                              // | || [A.4] T2_BREV   ||
-        assert_eq!(validate_cfg(Some(&bad_rev)), TemplateStatus::Rollback);                                          // | || [A.4] T2_A2     ||
-        assert_eq!(bounds_probe(TEMPLATE_FALLBACK_MIN_CAP - 1), TemplateStatus::Rollback);                           // | || [A.4] T2_A3     ||
-        assert_eq!(bounds_probe(TEMPLATE_MAX_CAP + 1), TemplateStatus::Rollback);                                    // | || [A.4] T2_A4     ||
-        let over = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 };                 // | || [A.4] T2_OVER   ||
-        assert_eq!(template_triad_gate(Some(&over)), TemplateStatus::Rollback);                                      // | || [A.4] T2_A5     ||
+    #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
+    fn test_template_sec2_never_fail() {                                                                             // | || [A.4] SEC2_FAIL ||
+        let bad = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 };                  // | || [A.4] T2_CFG    ||
+        assert_eq!(validate_cfg(None), TemplateStatus::Rollback);                                                    // | || [A.4] T2_NONE   ||
+        assert_eq!(template_triad_gate(Some(&bad)), TemplateStatus::Rollback);                                       // | || [A.4] T2_TRIAD  ||
     }                                                                                                                // | || [A.4] T2_END    ||
-    // Section 3: Invariants (8B POD Layout, Min/Max Edge Bounds & Signal Triad)                                     // | || [A.4] SEC3      ||
-    #[test]                                                                                                          // | || [A.4] T3_ATT    ||
-    fn test_template_sec3_invariants_layout_bounds_and_triad() {                                                     // | || [A.4] T3_FN     ||
-        assert_eq!(core::mem::size_of::<TemplateCfg>(), 8);                                                          // | || [A.4] T3_A1     ||
-        assert_eq!(bounds_probe(TEMPLATE_FALLBACK_MIN_CAP), TemplateStatus::Proceed);                                // | || [A.4] T3_A2     ||
-        assert_eq!(bounds_probe(TEMPLATE_MAX_CAP), TemplateStatus::Proceed);                                         // | || [A.4] T3_A3     ||
-        assert_eq!(template_triad_gate(None), TemplateStatus::Await);                                                // | || [A.4] T3_A4     ||
+    #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
+    fn test_template_sec3_invariants_and_assertions() {                                                              // | || [A.4] SEC3_INV  ||
+        assert_eq!(bounds_probe(TEMPLATE_FALLBACK_MIN_CAP), TemplateStatus::Proceed);                                // | || [A.4] T3_MIN    ||
+        assert_eq!(bounds_probe(TEMPLATE_MAX_CAP), TemplateStatus::Proceed);                                         // | || [A.4] T3_MAX    ||
+        assert_eq!(template_triad_gate(None), TemplateStatus::Await);                                                // | || [A.4] T3_AWAIT  ||
     }                                                                                                                // | || [A.4] T3_END    ||
-    // Section 4: Emergence (Self-Audit & Block 5 Execution / Readiness Integration)                                 // | || [A.4] SEC4      ||
-    #[test]                                                                                                          // | || [A.4] T4_ATT    ||
-    fn test_template_sec4_emergence_self_audit_and_readiness() {                                                     // | || [A.4] T4_FN     ||
-        let valid = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP };                  // | || [A.4] T4_VAL    ||
-        let over = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 };                 // | || [A.4] T4_OVR    ||
-        assert!(template_self_audit().is_ok());                                                                      // | || [A.4] T4_A1     ||
-        assert_eq!(execute_template_procedure(Some(&valid)), Ok(valid));                                             // | || [A.4] T4_EX1    ||
-        assert_eq!(execute_template_procedure(None), Ok(normalize_cfg(None)));                                       // | || [A.4] T4_EX2    ||
-        assert_eq!(execute_template_procedure(Some(&over)), Err(TemplateStatus::Rollback));                          // | || [A.4] T4_EX3    ||
-        assert!(is_template_ready());                                                                                // | || [A.4] T4_A2     ||
-        assert_eq!(template_status(), "READY");                                                                      // | || [A.4] T4_A3     ||
-        assert!(!TEMPLATE_MODULE_ID.is_empty());                                                                     // | || [A.4] T4_A4     ||
+    #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
+    fn test_template_sec4_emergence_readiness() {                                                                    // | || [A.4] SEC4_EMER ||
+        let ok = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP };                     // | || [A.4] T4_OK     ||
+        let bad = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 };                  // | || [A.4] T4_BAD    ||
+        let ps_ok = template_proof_sheet(Some(&ok));                                                                 // | || [A.4] T4_PSOK   ||
+        let ps_bad = template_proof_sheet(Some(&bad));                                                               // | || [A.4] T4_PSB    ||
+        let card = template_flight_card(Some(&ok));                                                                  // | || [A.4] T4_CARD   ||
+        assert!(template_self_audit().is_ok());                                                                      // | || [A.4] T4_SELF   ||
+        assert!(is_template_ready());                                                                                // | || [A.4] T4_READY  ||
+        assert_eq!(template_status(), "READY");                                                                      // | || [A.4] T4_STATUS ||
+        assert_eq!(ps_ok.validity, 1);                                                                               // | || [A.4] T4_PV     ||
+        assert_eq!(ps_ok.criteria_mask, 0x000F);                                                                     // | || [A.4] T4_PM     ||
+        assert_ne!(ps_ok.earned_baton, 0);                                                                           // | || [A.4] T4_PB     ||
+        assert_eq!(ps_bad.validity, -1);                                                                             // | || [A.4] T4_BV     ||
+        assert_eq!(ps_bad.earned_baton, 0);                                                                          // | || [A.4] T4_BB     ||
+        assert_eq!(project_template_rail_label(&card), "CLEAR:PROCEED");                                             // | || [A.4] T4_RL     ||
+        assert!(can_commit_template(&card));                                                                         // | || [A.4] T4_CM     ||
+        assert_eq!(commit_template_cfg(&card), Ok(ok));                                                              // | || [A.4] T4_COK    ||
     }                                                                                                                // | || [A.4] T4_END    ||
-}                                                                                                                    // | || [A.4] MOD_TE    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Runs safe self-checks (good path, bad path, min/max bounds, edge checks) right inside  : || [A.4] HUMAN     ||
-// ||   :   the module before Block 5 exposes any readiness probes to downstream callers.                               : ||                 ||
-// ||   : For Systems Programmers & Architects: Pairs 7 compile-time static pins, stack-only bounds/self_audit/triad,   : || [A.4] ENGINE    ||
-// ||   :   and all 4 ontological unit sections cleanly before AUDIT --> CLOSING clears Block 5 execution.              : ||                 ||
-// ||   : @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ static_asserts=7|self_audit=true|unit_tests=4|four_sections=true                             : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true                        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ zero_heap=true|non_destructive=true|no_leak=true                                             : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+}                                                                                                                    // | || [A.4] MOD_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Executable Proof Sheet Synthesizer (1x Eval & Baton Relay) | Z=0 PROOF SYNTHESIS ]-------------+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes 16B `TemplateProofSheet` evaluating Sec 1..Sec 4 once (`1x`) and releasing baton.       | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Eliminates duplicate `template_self_audit()` re-runs in Block 5 and withholds baton on any fault.   | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - Consumed 1x by Block 5 `C.1` (`template_flight_card`) & `C.4` (`can_commit_template`).              | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Valid & Sound Proof Sheet Synthesizer ([STD]) ]---------------------------------------------------- | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: Section Verdicts, Executable `template_proof_sheet` & Baton Interlock ] - - - - - - - - -  | || [GRP] A.5.1.a   ||
+// || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
+// || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
+/**
+ * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`TemplateProofSheet`].
+ *
+ * Releases `earned_baton != 0` strictly when `validity > 0` and `t4_verdict >= 0`. Withholds `0`
+ * and stamps `escalation_code` (`1` for `[E-T0-0001]`, `2` for `[E-T0-0002]`) on any fault.
+ */                                                                                                                  // | || [A.5] DOC_PS    ||
+#[must_use]                                                                                                          // | || [A.5] MU_PS     ||
+pub fn template_proof_sheet(cfg: Option<&TemplateCfg>) -> TemplateProofSheet {                                       // | || [A.5] FN_PS     ||
+    let sec1: i8 = if TEMPLATE_INTERFACE_REV == 5                                                                    // | || [A.5] PS_S1A    ||
+        && core::mem::size_of::<TemplateProofSheet>() == 16                                                          // | || [A.5] PS_S1B    ||
+    {                                                                                                                // | || [A.5] PS_S1C    ||
+        1                                                                                                            // | || [A.5] PS_S1D    ||
+    } else {                                                                                                         // | || [A.5] PS_S1E    ||
+        -2                                                                                                           // | || [A.5] PS_S1F    ||
+    };                                                                                                               // | || [A.5] PS_S1G    ||
+    let sec2: i8 = if template_self_audit().is_ok() { 1 } else { -2 };                                               // | || [A.5] PS_S2     ||
+    let sec3: i8 = if sec1 > 0 && sec2 > 0 {                                                                         // | || [A.5] PS_S3A    ||
+        let (norm, prov) = normalize_cfg_with_prov(cfg);                                                             // | || [A.5] PS_S3B    ||
+        if !matches!(validate_cfg(Some(&norm)), TemplateStatus::Proceed)                                             // | || [A.5] PS_S3C    ||
+            || !matches!(bounds_probe(norm.flags), TemplateStatus::Proceed)                                          // | || [A.5] PS_S3D    ||
+        {                                                                                                            // | || [A.5] PS_S3E    ||
+            TemplateStatus::Rollback as i8                                                                           // | || [A.5] PS_S3F    ||
+        } else if prov != TEMPLATE_PROV_FALLBACK                                                                     // | || [A.5] PS_S3G    ||
+            && matches!(protocol_status(Some(&norm)), TemplateStatus::Proceed)                                       // | || [A.5] PS_S3H    ||
+        {                                                                                                            // | || [A.5] PS_S3I    ||
+            TemplateStatus::Proceed as i8                                                                            // | || [A.5] PS_S3J    ||
+        } else {                                                                                                     // | || [A.5] PS_S3K    ||
+            TemplateStatus::Await as i8                                                                              // | || [A.5] PS_S3L    ||
+        }                                                                                                            // | || [A.5] PS_S3M    ||
+    } else {                                                                                                         // | || [A.5] PS_S3N    ||
+        TemplateStatus::Halt as i8                                                                                   // | || [A.5] PS_S3O    ||
+    };                                                                                                               // | || [A.5] PS_S3P    ||
+    let sec4: i8 = if sec1 > 0 && sec2 > 0 && sec3 >= 0 { 1 } else { sec3 };                                         // | || [A.5] PS_S4     ||
+    let mut mask: u16 = 0;                                                                                           // | || [A.5] PS_M0     ||
+    if sec1 >= 0 { mask |= 0x0001; }                                                                                 // | || [A.5] PS_M1     ||
+    if sec2 >= 0 { mask |= 0x0002; }                                                                                 // | || [A.5] PS_M2     ||
+    if sec3 >= 0 { mask |= 0x0004; }                                                                                 // | || [A.5] PS_M3     ||
+    if sec4 >= 0 { mask |= 0x0008; }                                                                                 // | || [A.5] PS_M4     ||
+    let mut t4 = sec1;                                                                                               // | || [A.5] PS_T0     ||
+    if sec2 < t4 { t4 = sec2; }                                                                                      // | || [A.5] PS_T1     ||
+    if sec3 < t4 { t4 = sec3; }                                                                                      // | || [A.5] PS_T2     ||
+    if sec4 < t4 { t4 = sec4; }                                                                                      // | || [A.5] PS_T3     ||
+    let validity: i8 = if mask == 0x000F && t4 >= 0 {                                                                // | || [A.5] PS_V1     ||
+        1                                                                                                            // | || [A.5] PS_V2     ||
+    } else if mask == 0x000F {                                                                                       // | || [A.5] PS_V3     ||
+        -2                                                                                                           // | || [A.5] PS_V4     ||
+    } else {                                                                                                         // | || [A.5] PS_V5     ||
+        -1                                                                                                           // | || [A.5] PS_V6     ||
+    };                                                                                                               // | || [A.5] PS_VE     ||
+    let soundness: i8 = if validity == 1 && t4 == 1 {                                                                // | || [A.5] PS_N1     ||
+        1                                                                                                            // | || [A.5] PS_N2     ||
+    } else if validity == 1 && t4 == 0 {                                                                             // | || [A.5] PS_N3     ||
+        0                                                                                                            // | || [A.5] PS_N4     ||
+    } else {                                                                                                         // | || [A.5] PS_N5     ||
+        -1                                                                                                           // | || [A.5] PS_N6     ||
+    };                                                                                                               // | || [A.5] PS_NE     ||
+    let escalation_code: u16 = if validity > 0 {                                                                     // | || [A.5] PS_E0     ||
+        0                                                                                                            // | || [A.5] PS_E1     ||
+    } else if sec1 <= 0 || sec2 <= 0 {                                                                               // | || [A.5] PS_E2     ||
+        2                                                                                                            // | || [A.5] PS_E3     ||
+    } else {                                                                                                         // | || [A.5] PS_E4     ||
+        1                                                                                                            // | || [A.5] PS_E5     ||
+    };                                                                                                               // | || [A.5] PS_EE     ||
+    let earned_baton: u32 = if validity > 0 && t4 >= 0 {                                                             // | || [A.5] PS_B0     ||
+        (0x0001u32 << 16) | (u32::from(t4 == 1) << 8) | u32::from(mask)                                            // ==| || [A.5] PS_B1     ||
+    } else {                                                                                                         // | || [A.5] PS_B2     ||
+        0                                                                                                            // | || [A.5] PS_B3     ||
+    };                                                                                                               // | || [A.5] PS_BE     ||
+    TemplateProofSheet {                                                                                             // | || [A.5] PS_LIT    ||
+        earned_baton,                                                                                                // | || [A.5] PS_LB     ||
+        criteria_mask: mask,                                                                                         // | || [A.5] PS_LM     ||
+        escalation_code,                                                                                             // | || [A.5] PS_LE     ||
+        sec1_verify: sec1,                                                                                           // | || [A.5] PS_L1     ||
+        sec2_validate: sec2,                                                                                         // | || [A.5] PS_L2     ||
+        sec3_triad: sec3,                                                                                            // | || [A.5] PS_L3     ||
+        sec4_emerge: sec4,                                                                                           // | || [A.5] PS_L4     ||
+        validity,                                                                                                    // | || [A.5] PS_LV     ||
+        soundness,                                                                                                   // | || [A.5] PS_LS     ||
+        t4_verdict: t4,                                                                                              // | || [A.5] PS_LT     ||
+        reserved: 0,                                                                                                 // | || [A.5] PS_LP     ||
+    }                                                                                                                // | || [A.5] PS_END    ||
+}                                                                                                                    // | || [A.5] FN_PSE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Verifies sizes, safe limits, and bad inputs automatically before running anything.     : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs 8 const ABI assertions, non-destructive self-audit, Signal Triad, DAR_MAP, : || [A.6] INTERMED  ||
+// ||   :   and a 4-section #[cfg(test)] suite inside Block 4 with zero test leakage into Blocks 2, 3, or 5.            : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap pure core:: DAR airlock locking 8 static asserts, 4 unit      : || [A.6] ENGINE    ||
+// ||   :   tests, 4-Signal Quad, and Valid/Sound Proof Sheet ahead of Block 5 Sandwich-Effect execution.               : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=rust_audit.lib | archetype=rust_lib_qa | domain=bedrock | subsystems=3                  : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=9 | self_audit=true             : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ unit_tests=4 | four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ dar_cell=true | signal_triad=true | t4_tripwires=true | bounds_checked=true | zero_heap=true : || [A.6] CONTR_4   ||
+// ||   : @audit_contract+ non_destructive=true | no_leak=true | audience=tri | schema_tier=template_schema             : || [A.6] CONTR_5   ||
+// ||   : @audit_contract+ subsections=5 | groups=5                                                                     : || [A.6] CONTR_6   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+

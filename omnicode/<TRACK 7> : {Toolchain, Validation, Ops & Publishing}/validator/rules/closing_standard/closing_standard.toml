@@ -240,8 +240,35 @@ closing_c_roles = [                                                             
 closing_c_lifecycles = [                                                                                              # | || [B.1.3] CL_STRT ||
   "inline_exec", "constexpr_exec", "macro_epilogue", "tu_exec", "entry_exec", "probe_exec",                           # | || [B.1.3] CL_L1   ||
 ]                                                                                                                     # | || [B.1.3] CL_END  ||
-closing_rust_classes = ["rust_lib", "rust_mod", "rust_bin"]                                                           # | || [B.1.3] RS_CLS  ||
-closing_go_classes = ["go_pkg", "go_cmd"]                                                                             # | || [B.1.3] GO_CLS  ||
+closing_rust_classes = [                                                                                              # | || [B.1.3] RS_OPN  ||
+  "rust_closing", "rust_lib", "rust_mod", "rust_mod_hub", "rust_module", "rust_bin",                                  # | || [B.1.3] RS_CL1  ||
+  "rust_unit_test", "rust_probe",                                                                                     # | || [B.1.3] RS_CL2  ||
+]                                                                                                                     # | || [B.1.3] RS_END  ||
+rust_subclasses = [                                                                                                   # | || [B.1.3] RS_SUBS ||
+  "base", "lib", "mod_hub", "module", "auditor", "abi", "bin", "unit_test", "probe",                                  # | || [B.1.3] RS_SUBL ||
+]                                                                                                                     # | || [B.1.3] RS_SUBE ||
+closing_rust_archetypes = [                                                                                           # | || [B.1.3] RA_STRT ||
+  "rust_closing_port", "rust_closing", "split_orchestrator", "capstone_orchestrator",                                 # | || [B.1.3] RA_A1   ||
+  "facade_umbrella", "operational", "rust_bin_entry", "rust_test_suite",                                              # | || [B.1.3] RA_A2   ||
+]                                                                                                                     # | || [B.1.3] RA_END  ||
+closing_rust_roles = [                                                                                                # | || [B.1.3] RR_STRT ||
+  "common_base", "crate_root", "mod_orchestrator", "library_module", "auditor_module",                                # | || [B.1.3] RR_R1   ||
+  "abi_boundary", "cli_entrypoint", "unit_test_suite", "verification_probe",                                          # | || [B.1.3] RR_R2   ||
+]                                                                                                                     # | || [B.1.3] RR_END  ||
+closing_rust_lifecycles = [                                                                                           # | || [B.1.3] RL_STRT ||
+  "const_exec", "fn_exec", "bin_main", "test_harness", "stateless_reexport",                                          # | || [B.1.3] RL_L1   ||
+]                                                                                                                     # | || [B.1.3] RL_END  ||
+closing_go_classes = ["go_closing", "go_mod", "go_pkg", "go_cmd", "go_unit_test", "go_probe"]                         # | || [B.1.3] GO_CLS  ||
+go_subclasses = ["gomod", "base", "pkg", "cmd", "bridge", "unit_test", "probe"]                                       # | || [B.1.3] GO_SUBS ||
+closing_go_archetypes = [                                                                                             # | || [B.1.3] GA_STRT ||
+  "go_closing_port", "go_closing", "go_mod_manifest", "operational",                                                  # | || [B.1.3] GA_A1   ||
+  "go_cli_entry", "go_test_suite",                                                                                    # | || [B.1.3] GA_A2   ||
+]                                                                                                                     # | || [B.1.3] GA_END  ||
+closing_go_roles = [                                                                                                  # | || [B.1.3] GR_STRT ||
+  "module_manifest", "common_base", "library_package", "cli_entrypoint",                                              # | || [B.1.3] GR_R1   ||
+  "bridge_conductor", "unit_test_suite", "verification_probe",                                                        # | || [B.1.3] GR_R2   ||
+]                                                                                                                     # | || [B.1.3] GR_END  ||
+closing_go_lifecycles = ["pkg_exec", "cmd_main", "test_runner", "manifest_static"]                                    # | || [B.1.3] GL_L1   ||
 closing_makefile_classes = ["makefile_closing", "gnu_makefile", "gnu_makefile_forwarder"]                             # | || [B.1.3] MK_CLS  ||
 makefile_subclasses = ["hub", "forwarder"]                                                                            # | || [B.1.3] MK_SUBS ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||

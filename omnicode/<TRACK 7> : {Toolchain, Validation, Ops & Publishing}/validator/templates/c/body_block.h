@@ -16,7 +16,12 @@
 // || | DOC: HOW  - B.1.1 defines pure OMNI_NODISCARD static inline guard using OMNI_NULL and Block 2 rev pin only.     | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Non-Mutating Pointer & ABI Revision Guard ([MIN/REQ]) ]-------------------------------------------- | || [B.1.1] GUARD   ||
 // || | - - [ Group B.1.1.a: Read-Only ABI Revision Predicate ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
-/** @brief Validate POD config rev. @param[in] cfg Config ptr. @return PROCEED or ROLLBACK. */                       // | || [B.1.1] DOC_VAL ||
+/**
+ * @brief Validate caller POD configuration pointer and immutable Rev 5 ABI pin.
+ * @param[in] cfg Borrowed configuration record pointer to verify (non-null required).
+ * @return OMNI_TMPL_PROCEED (+1) on match, or OMNI_TMPL_ROLLBACK (-1) on null
+ *   (`OMNI_TEMPLATE_ERR_NULL_PTR`) or stale rev (`OMNI_TEMPLATE_ERR_REV_MISMATCH`).
+ */                                                                                                                  // | || [B.1.1] DOC_VAL ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [B.1.1] RET_VAL ||
 omni_template_validate_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                       // | || [B.1.1] FN_VAL  ||
   if (cfg == OMNI_NULL) {                                                                                            // | || [B.1.1] NULL_CK ||
@@ -34,7 +39,11 @@ omni_template_validate_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {  
 // || | DOC: HOW  - B.2.1 returns stack POD; B.2.2 validates once before writing sinks & sets 2-bit SRC_CONFIG_DATA.    | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Stack-Owned Elastic Fallback Normalizer (MIN / IDEAL Tier) ([MIN/REQ]) ]--------------------------- | || [B.2.1] NORM    ||
 // || | - - [ Group B.2.1.a: Elastic Tier Capacity Normalizer ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
-/** @brief Normalize config with MIN/IDEAL rungs. @param[in] cfg Optional ptr. @return Stack POD. */                 // | || [B.2.1] DOC_NRM ||
+/**
+ * @brief Normalize optional caller config against Block 2 elastic MIN/IDEAL fallback rungs.
+ * @param[in] cfg Optional caller config override pointer (OMNI_NULL selects fallback defaults).
+ * @return Zero-heap stack `omnicode_template_cfg_t` populated from caller values or O.4 rungs.
+ */                                                                                                                  // | || [B.2.1] DOC_NRM ||
 OMNI_NODISCARD static inline omnicode_template_cfg_t                                                                 // | || [B.2.1] RET_NRM ||
 omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                      // | || [B.2.1] FN_NRM  ||
   omnicode_template_cfg_t out;                                                                                       // | || [B.2.1] OUT_DCL ||
@@ -55,7 +64,8 @@ omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT { 
  * @param[in] raw_cfg Optional caller config override pointer (OMNI_NULL selects fallback rung).
  * @param[out] out_cfg Non-null, non-aliasing destination for normalized 8B POD config.
  * @param[out] out_src Non-null, non-aliasing destination for 4-state provenance (0..3).
- * @return OMNI_TMPL_PROCEED (+1) for valid explicit data, AWAIT (0) on fallback, ROLLBACK (-1).
+ * @return OMNI_TMPL_PROCEED (+1) explicit data, AWAIT (0) fallback, or ROLLBACK (-1) on null sink
+ *   (`OMNI_TEMPLATE_ERR_NULL_PTR`), bad rev (`0x0F02`), or corridor breach (`0x0F03`).
  */                                                                                                                  // | || [B.2.2] DOC_RES ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [B.2.2] RET_RES ||
 omni_template_resolve_cfg(                                                                                           // | || [B.2.2] FN_RES  ||
@@ -106,7 +116,12 @@ omni_template_resolve_cfg(                                                      
 // || | DOC: HOW  - B.3.1 composes B.2.2 cleanly; B.3.2 exposes optional extern prototype for paired body_block.c.      | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Quad-State T4 Protocol Selector ([MIN/REQ]) ]------------------------------------------------------ | || [B.3.1] SELECT  ||
 // || | - - [ Group B.3.1.a: Single-Pass Protocol Status Composer ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
-/** @brief Evaluate T4 verdict over config. @param[in] cfg Optional ptr. @return T4 status. */                       // | || [B.3.1] DOC_PRO ||
+/**
+ * @brief Evaluate quad-state T4 protocol status over an optional caller configuration pointer.
+ * @param[in] cfg Optional borrowed config pointer (OMNI_NULL selects survival fallback rung).
+ * @return OMNI_TMPL_PROCEED (+1), AWAIT (0 fallback), or ROLLBACK (-1) on rev/corridor fault
+ *   (`OMNI_TEMPLATE_ERR_REV_MISMATCH` / `OMNI_TEMPLATE_ERR_CORRIDOR`).
+ */                                                                                                                  // | || [B.3.1] DOC_PRO ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [B.3.1] RET_PRO ||
 omni_template_protocol_status(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [B.3.1] FN_PRO  ||
   omnicode_template_cfg_t resolved;                                                                                  // | || [B.3.1] CFG_LOC ||

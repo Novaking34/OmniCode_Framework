@@ -7,7 +7,7 @@
 // || | - [O.1]    [MIN/REQ] File Doc & Guard      : Hoverable @file docstring + once-guard matched at EOF in Block 5.  | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Polyglot Firewall     : Freestanding stddef/stdint/stdbool, __ASSEMBLER__ & extern "C".    | || [O.0] ITEM_2    ||
 // || | - [O.3]    [MIN/REQ] Unoverrideable Axioms : Rev/width/corridor + Rank-0 error pins (O.3.1) & host/enums (O.3.2)| || [O.0] ITEM_3    ||
-// || | - [O.4]    [STD]     Config, Fallback, POD : __has_include seam (O.4.1), clamps (O.4.2), rails & 20B Card (4.3).| || [O.0] ITEM_4    ||
+// || | - [O.4]    [STD]     Config, Fallback, POD : __has_include seam, clamps, rails, 20B Card & 16B Proof Sheet.     | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Aud Model & Gate  : Tri-audience mental model + verified @intake_posture handshake.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Header Once-Guard | Z=0 THRESHOLD ]-----------------------------------------+ || [REQ] O.1 GUARD ||
@@ -179,13 +179,23 @@ typedef enum omnicode_template_cpi_rail {                                       
   OMNI_TMPL_CPI_THROW = -1,/**< -1:THROW: localized fault routed to DAR repair coordinates. */                       // | || [-1] THROW      ||
   OMNI_TMPL_CPI_TRIP = -2  /**< NULL:TRIP: hard tripwire lock escalated to Operator review. */                       // | || [NULL] TRIP     ||
 } omnicode_template_cpi_rail_t;                                                                                      // | || [O.4.3] CPI_END ||
-// || | - - [ Group O.4.3.b: Zero-Padding 8B Config POD & 20B Stack Flight Card POD ] - - - - - - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
-/** @brief Stack-only 8B POD config matching Rust #[repr(C)] TemplateCfg (4B align, 0 padding). */                   // | || [O.4.3] DOC_CFG ||
+// || | - - [ Group O.4.3.b: Zero-Padding 8B Config, 20B Flight Card & 16B Proof Sheet PODs ] - - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
+/**
+ * @brief Stack-only 8B POD config matching Rust #[repr(C)] TemplateCfg (4B align, 0 padding).
+ *
+ * Rejects stale `version_tag` (`OMNI_TEMPLATE_ERR_REV_MISMATCH`) and out-of-corridor `flags`
+ * (`OMNI_TEMPLATE_ERR_CORRIDOR`) in Block 3 `B.1..B.2`.
+ */                                                                                                                  // | || [O.4.3] DOC_CFG ||
 typedef struct omnicode_template_cfg {                                                                               // | || [O.4.3] CFG_STR ||
   uint32_t version_tag; /**< Interface rev matching OMNI_TEMPLATE_INTERFACE_REV (bytes 0..3). */                     // | || [POD] VERSION   ||
   uint32_t flags;       /**< Requested or normalized capacity in O.4 corridor (bytes 4..7). */                       // | || [POD] FLAGS     ||
 } omnicode_template_cfg_t;                                                                                         // ==| || [POD] END_CF    ||
-/** @brief Zero-padding 20B stack Flight Card pairing Macro CPI- & Micro -SI rails. */                               // | || [O.4.3] DOC_FC  ||
+/**
+ * @brief Zero-padding 20B stack Flight Card pairing Macro CPI- and Micro -SI rails (4B align).
+ *
+ * Stamped once (`1x`) in Block 5 `C.1` from Block 4 `A.5` `omni_template_proof_sheet` and gated
+ * by Block 5 `C.4` `omni_template_can_commit` before committing any resolved config.
+ */                                                                                                                  // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_template_flight_card {                                                                       // | || [O.4.3] FC_STR  ||
   uint32_t rev_tag;    /**< Verified interface revision pin (bytes 0..3). */                                         // | || [POD] REV_TAG   ||
   uint32_t active_cap; /**< Resolved active corridor capacity (bytes 4..7). */                                       // | || [POD] ACT_CAP   ||
@@ -200,6 +210,25 @@ typedef struct omnicode_template_flight_card {                                  
   uint8_t sec3_ok;     /**< Block 4 Section 3 Triad-Gate witness flag (0/1; byte 18). */                             // | || [POD] SEC3_OK   ||
   uint8_t sec4_ok;     /**< Block 4 Section 4 Edge-Probe witness flag (0/1; byte 19). */                             // | || [POD] SEC4_OK   ||
 } omnicode_template_flight_card_t;                                                                                 // ==| || [POD] END_FC    ||
+/**
+ * @brief Zero-padding 16B stack Proof Sheet sealing Block 4 criteria & earned baton (4B align).
+ *
+ * Computed once (`1x`) in Block 4 `A.5` `omni_template_proof_sheet`. Releases a non-zero
+ * `earned_baton` strictly when `validity > 0` and `t4_verdict >= OMNI_TMPL_AWAIT`.
+ */                                                                                                                  // | || [O.4.3] DOC_PS  ||
+typedef struct omnicode_template_proof_sheet {                                                                       // | || [O.4.3] PS_STR  ||
+  uint32_t earned_baton;    /**< Non-zero baton iff valid & non-fault (bytes 0..3). */                               // | || [POD] PS_BATON  ||
+  uint16_t criteria_mask;   /**< 4-bit section pass bitmask (0x000F clean; bytes 4..5). */                           // | || [POD] PS_MASK   ||
+  uint16_t escalation_code; /**< Rank-0 error code OMNI_TEMPLATE_ERR_* (bytes 6..7). */                              // | || [POD] PS_ESC    ||
+  int8_t sec1_verify;       /**< Section 1 Always-Pass verdict (+1/-1/-2; byte 8). */                                // | || [POD] PS_SEC1   ||
+  int8_t sec2_validate;     /**< Section 2 Never-Fail verdict (+1/-1; byte 9). */                                    // | || [POD] PS_SEC2   ||
+  int8_t sec3_triad;        /**< Section 3 Triad-Gate verdict (+1/0/-1/-2; byte 10). */                              // | || [POD] PS_SEC3   ||
+  int8_t sec4_emerge;       /**< Section 4 Edge-Probe verdict (+1/-1; byte 11). */                                   // | || [POD] PS_SEC4   ||
+  int8_t validity;          /**< Structural validity (+1 valid, -1 invalid, -2 halt; 12). */                         // | || [POD] PS_VALID  ||
+  int8_t soundness;         /**< Runtime soundness (+1 full, 0 await, -1 fault; byte 13). */                         // | || [POD] PS_SOUND  ||
+  int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                             // | || [POD] PS_T4     ||
+  uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                                // | || [POD] PS_PAD    ||
+} omnicode_template_proof_sheet_t;                                                                                 // ==| || [POD] END_PS    ||
 /** @brief Survival fallback POD initializer built strictly from O.3 rev and O.4 buffer cap. */                      // | || [O.4.3] DOC_INI ||
 #define OMNI_TEMPLATE_DEFAULT_CFG { OMNI_TEMPLATE_INTERFACE_REV, OMNI_TEMPLATE_BUFFER_CAP }                          // | || [O.4.3] DFLT_CF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||

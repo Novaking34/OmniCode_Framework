@@ -9,7 +9,7 @@
 // [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract & Print Edition Note]
 = OmniCode AsciiDoc Documentation Wireframe: Living 5-Block Reference
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-30
+v0.2.0-dev, 2026-12-24
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
 //   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
@@ -23,12 +23,12 @@ v0.1.3-dev, 2026-11-30
 :doc-group: track7.validator.templates
 :doc-layer: Track 7 Documentation Governance - AsciiDoc Wireframe
 :doc-archetype: wireframe | documentation-template | reference-spine
-:doc-version: 0.1.3-dev
-:doc-coordinate: 16% of Cycle 0 toward 1.0.0
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
 :doc-interface-rev: Rev 5
 :doc-status: active-framing
 :doc-created: 2026-11-26
-:doc-updated: 2026-11-30
+:doc-updated: 2026-12-24
 :doc-repository: https://github.com/Novaking34/OmniCode_Framework
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
@@ -48,12 +48,13 @@ v0.1.3-dev, 2026-11-30
 :scripture-web-text: You shall write on the stones all the words of this law very plainly.
 :scripture-principle: Open-border documentation carries clear ceiling and floor beams \
   without cramped side walls.
-:seal-head: OMNI-SEAL-V2:O:4ae66fada1b26f35c258aab5
-:seal-body: d8a82b9691d71cc8ff2961f2dfe64fa745b26c8205cb55cd
+:seal-head: OMNI-SEAL-V2:O:c88ee03a5284850b8323d14a
+:seal-body: 2ff536b40c87460054eef01ebfb6efde64ee74d62d7b10e1
 :scripture-seal: {seal-head}:{seal-body}
 // --------------------------------------------------------------------------- end::meta-grounding[]
-// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Shows every AsciiDoc tool, where it fits, and why it serves plain reading.
+:purpose-intermediate: Maps exact 100-col tagged borders, 5-block contracts, and sibling wireframes.
 :purpose-expert: Pins live :attr: metadata, 100-col tag::/end:: ceilings/floors, and M.0..M.9.
 // ----------------------------------------------------------------------------- end::meta-purpose[]
 // ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
@@ -1026,8 +1027,9 @@ bibliography::[] // Expands asciidoctor-bibtex citations (cite:[key]) automatica
 // Reconciles Block 5 directly with Block 1 (`Exodus 37:14`, `Deuteronomy 27:8`, `OMNI-SEAL-V2`),
 // preserves the ledger-registered Block 5 third key, and seals the closing contract cleanly.
 // :closing-contract: archetype=statement|t4=4|third_key=true|ceiling_cols=100|no_leak=true
-// :scripture-third-key: 1 Kings 15:9 (open:WEB) [C38.25[--++0]]
-// :scripture-third-key-text: "In the twentieth year of Jeroboam king of Israel
-//   began Asa to reign over Judah."
+// :scripture-third-key: John 17:12 (open:WEB) [C110.49[-0+00]]
+// :scripture-third-key-text: "While I was with them in the world, I kept them in your name.
+//   Those whom you have given me I have kept. None of them is lost, except the son of
+//   destruction, that the Scripture might be fulfilled."
 // ----------------------------------------------------------------- end::statement-seal-third-key[]
 // ======================================================================== end::block-5-statement[]

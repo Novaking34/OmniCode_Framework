@@ -1,94 +1,93 @@
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure Protocols Over Opening Context       | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure Go Protocols Over Opening Context    | [Z:+1] BODY    || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Order List | [B.1] ValidateCfg | [B.2] NormalizeCfg | [B.3] ProtocolStatus | [B.4] WHY/Gate     || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.N) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   ValidateCfg      : Structural guard checking *TemplateCfg against O.3 revision pin.          | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> NormalizeCfg     : Elastic fallback normalizer applying O.4 IDEAL or MIN degradation rung.   | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   ProtocolStatus   : Cohesive pure selector mapping state cleanly to 4-state T4 status.        | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   Dual WHY & Contract: Y=Body boundary free of tests (Block 4) and main() entry (Block 5).     | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
+// || | - [class] go_body.pkg : Pure side-effect-free Go package protocols (zero tests, zero `main()`, zero I/O).       | || [B.0] HOST_CLS  ||
+// || | - [B.1] [Square]   ValidateCfg          : Nil-safe structural guard checking `*TemplateCfg` against Rev 5.      | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> NormalizeCfgWithProv : Elastic MIN/IDEAL normalizer emitting explicit 2-bit provenance tag.  | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   ProtocolStatus       : Pure selector mapping normalized config cleanly to Quad-State T4.     | || [B.0] ITEM_3    ||
+// || | - [B.4] {Circle}   Tri-Audience WHY     : Body boundary free of tests (Block 4) and execution (Block 5).        | || [B.0] ITEM_4    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Structural Config Validation Protocol | Z=0 INVARIANT GUARD ]---------------------------------+ || [B.1] VALIDATE  ||
-// ||   + - [ DOC: Nil-Safe Input & ABI Revision Guard ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Confirms supplied settings match expected ABI version cleanly before downstream steps rely on them. : ||                 ||
-// ||   : Systems : Pure side-effect-free predicate checking nil safety and cfg.VersionTag == TemplateInterfaceRev.     : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Verifies an optional `*TemplateCfg` is non-nil and matches `TemplateInterfaceRev` (`5`).            | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Rejects nil pointers or outdated ABI revisions upfront instead of panicking or guessing silently.   | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Pure side-effect-free predicate returning `StatusProceed` or `StatusRollback` with zero I/O.        | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Nil-Safe ABI Revision Guard ([MIN/REQ]) ]---------------------------------------------------------- | || [B.1.1] VAL_FN  ||
+// || | - - [ Group B.1.1.a: Structural Config Validation Predicate ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 // ValidateCfg verifies an optional TemplateCfg against Block 2 ABI revision without I/O.                            // | || [B.1] DOC_V1    ||
-//                                                                                                                   // | || [B.1] DOC_V2    ||
-// Everyday: Rejects nil or outdated settings with StatusRollback instead of panicking or guessing.                  // | || [B.1] DOC_V3    ||
-// Systems : Pure guard returning StatusProceed iff cfg != nil and cfg.VersionTag matches Rev 5.                     // | || [B.1] DOC_V4    ||
+// Returns StatusProceed (+1) on match, or StatusRollback (-1) on nil/stale rev [E-T7-0001].                         // | || [B.1] DOC_V2    ||
 func ValidateCfg(cfg *TemplateCfg) TemplateStatus {                                                                  // | || [B.1] FN_VAL    ||
-    // Reject nil or mismatched ABI revision upfront so invalid configs never travel downstream.                     // | || [B.1] VAL_WHY   ||
     if cfg == nil || cfg.VersionTag != TemplateInterfaceRev {                                                      // ==| || [B.1] VAL_CHK   ||
         return StatusRollback                                                                                        // | || [B.1] VAL_ERR   ||
     }                                                                                                                // | || [B.1] VAL_END   ||
     return StatusProceed                                                                                             // | || [B.1] VAL_OK    ||
 }                                                                                                                    // | || [B.1] FN_VALE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.2: <Triangle> Elastic Fallback Normalization Protocol | Z=0 FALLBACK FLOOR ]------------------------------+ || [B.2] NORMALIZE ||
-// ||   + - [ DOC: Data-Driven Override vs Elastic MIN/IDEAL Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Fills missing settings using IDEAL defaults normally or degrades safely to MIN on pressure.         : ||                 ||
-// ||   : Systems : Returns value TemplateCfg replacing zero fields with TemplateBufferCap or TemplateFallbackMinCap.   : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// NormalizeCfg fills unset fields cleanly using elastic MIN/IDEAL fallback rungs.                                   // | || [B.2] DOC_N1    ||
-//                                                                                                                   // | || [B.2] DOC_N2    ||
-// Everyday: Supplies safe workstation defaults when external inputs omit version or size fields.                    // | || [B.2] DOC_N3    ||
-// Systems : Pure value normalizer honoring TemplateElasticTier without mutating caller memory.                      // | || [B.2] DOC_N4    ||
-func NormalizeCfg(cfg *TemplateCfg) TemplateCfg {                                                                    // | || [B.2] FN_NRM    ||
-    // Step down to MIN survival capacity automatically when TemplateElasticTier == 0.                               // | || [B.2] NRM_WHY   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// || +---[ B.2: <Triangle> Elastic Fallback Normalization & Provenance Protocol | Z=0 FALLBACK FLOOR ]-----------------+ || [B.2] NORMALIZE ||
+// || | DOC: WHAT - Fills zero/missing fields using elastic MIN/IDEAL defaults while returning 2-bit provenance tags.   | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Tracks whether caller input was explicit or defaulted so fallback never masquerades as explicit.    | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Pure value normalizers (`NormalizeCfgWithProv`, `NormalizeCfg`) that never mutate caller memory.    | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Provenance-Tagged Elastic Normalizer ([MIN/REQ]) ]------------------------------------------------- | || [B.2.1] NORM_FN ||
+// || | - - [ Group B.2.1.a: Elastic MIN/IDEAL Fallback & Value Wrapper ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+// NormalizeCfgWithProv fills unset fields and reports 2-bit provenance (Fallback vs Explicit).                      // | || [B.2] DOC_NP    ||
+// Never mutates caller memory; nil or zero fields resolve cleanly to O.3 elastic defaults.                          // | || [B.2] DOC_NP2   ||
+func NormalizeCfgWithProv(cfg *TemplateCfg) (TemplateCfg, uint8) {                                                   // | || [B.2] FN_NP     ||
     targetCap := TemplateFallbackMinCap                                                                              // | || [B.2] CAP_MIN   ||
     if TemplateElasticTier > 0 {                                                                                     // | || [B.2] TIER_CHK  ||
         targetCap = TemplateBufferCap                                                                                // | || [B.2] CAP_IDL   ||
     }                                                                                                                // | || [B.2] TIER_END  ||
     if cfg == nil {                                                                                                  // | || [B.2] NRM_NIL   ||
-        return TemplateCfg{VersionTag: TemplateInterfaceRev, Flags: targetCap}                                       // | || [B.2] NRM_NRET  ||
+        return TemplateCfg{VersionTag: TemplateInterfaceRev, Flags: targetCap}, TemplateProvFallback                 // | || [B.2] NRM_NRET  ||
     }                                                                                                                // | || [B.2] NRM_NEND  ||
     out := *cfg                                                                                                      // | || [B.2] NRM_CPY   ||
+    prov := TemplateProvExplicit                                                                                     // | || [B.2] PRV_EXP   ||
     if out.VersionTag == 0 {                                                                                         // | || [B.2] REV_CHK   ||
         out.VersionTag = TemplateInterfaceRev                                                                      // ==| || [B.2] REV_DFLT  ||
+        prov = TemplateProvFallback                                                                                  // | || [B.2] PRV_FB1   ||
     }                                                                                                                // | || [B.2] REV_END   ||
     if out.Flags == 0 {                                                                                              // | || [B.2] FLG_CHK   ||
         out.Flags = targetCap                                                                                        // | || [B.2] FLG_DFLT  ||
+        prov = TemplateProvFallback                                                                                  // | || [B.2] PRV_FB2   ||
     }                                                                                                                // | || [B.2] FLG_END   ||
-    return out                                                                                                       // | || [B.2] NRM_RET   ||
+    return out, prov                                                                                                 // | || [B.2] NRM_RET   ||
+}                                                                                                                    // | || [B.2] FN_NPE    ||
+// NormalizeCfg returns a normalized TemplateCfg value using elastic MIN/IDEAL fallback rungs.                       // | || [B.2] DOC_N1    ||
+func NormalizeCfg(cfg *TemplateCfg) TemplateCfg {                                                                    // | || [B.2] FN_NRM    ||
+    out, _ := NormalizeCfgWithProv(cfg)                                                                              // | || [B.2] NRM_CALL  ||
+    return out                                                                                                       // | || [B.2] NRM_OUT   ||
 }                                                                                                                    // | || [B.2] FN_NRME   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Protocol Dispatch Readiness | Z=0 PROTOCOL SURFACE ]-------------------------------------+ || [B.3] DISPATCH  ||
-// ||   + - [ DOC: Quad-State Protocol Selection Without Entrypoints ] - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Returns Proceed (+1), Await (0 fallback), or Rollback (-1) without touching OS entrypoints.         : ||                 ||
-// ||   : Systems : Composes ValidateCfg and NormalizeCfg across [TemplateFallbackMinCap ..= TemplateMaxCap].           : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ProtocolStatus evaluates T4 validation state across caller config and O.4 bounds cleanly.                         // | || [B.3] DOC_P1    ||
-//                                                                                                                   // | || [B.3] DOC_P2    ||
-// Everyday: Reports Proceed for explicit valid config, Await on defaults, Rollback out of bounds.                   // | || [B.3] DOC_P3    ||
-// Systems : Pure Y-Space selector keeping Block 3 separate from Block 4 QA and Block 5 main().                      // | || [B.3] DOC_P4    ||
+// || | DOC: WHAT - Evaluates caller config across revision and corridor limits into Quad-State `TemplateStatus`.       | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps pure Y-Space decision logic decoupled from Block 4 self-audit and Block 5 Flight Cards.       | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Composes `NormalizeCfgWithProv` and `ValidateCfg` across `[TemplateFallbackMinCap..TemplateMaxCap]`.| || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Quad-State Protocol Verdict Selector ([MIN/REQ]) ]------------------------------------------------- | || [B.3.1] PRO_FN  ||
+// || | - - [ Group B.3.1.a: Corridor-Checked T4 Dispatch Predicate ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+// ProtocolStatus evaluates T4 validation state across caller config and corridor bounds cleanly.                    // | || [B.3] DOC_P1    ||
+// Returns StatusProceed (+1), StatusAwait (0 fallback), or StatusRollback (-1) [E-T7-0001].                         // | || [B.3] DOC_P2    ||
 func ProtocolStatus(cfg *TemplateCfg) TemplateStatus {                                                               // | || [B.3] FN_PRO    ||
-    explicit := cfg != nil && cfg.VersionTag != 0 && cfg.Flags != 0                                                  // | || [B.3] PRO_EXP   ||
-    norm := NormalizeCfg(cfg)                                                                                        // | || [B.3] COMPOSE   ||
+    norm, prov := NormalizeCfgWithProv(cfg)                                                                          // | || [B.3] COMPOSE   ||
     if ValidateCfg(&norm) != StatusProceed {                                                                         // | || [B.3] REV_CHK   ||
         return StatusRollback                                                                                        // | || [B.3] REV_FAIL  ||
     }                                                                                                                // | || [B.3] REV_END   ||
-    // Clamp normalized capacity inside [MIN..=MAX] before honoring explicit caller intent.                          // | || [B.3] PRO_WHY   ||
     if norm.Flags < TemplateFallbackMinCap || norm.Flags > TemplateMaxCap {                                          // | || [B.3] CAP_CHK   ||
         return StatusRollback                                                                                        // | || [B.3] CAP_FAIL  ||
     }                                                                                                                // | || [B.3] CAP_END   ||
-    if TemplateElasticTier > 0 && explicit {                                                                         // | || [B.3] TIER_GATE ||
+    if TemplateElasticTier > 0 && prov != TemplateProvFallback {                                                     // | || [B.3] TIER_GATE ||
         return StatusProceed                                                                                       // ==| || [B.3] T4_SELECT ||
     }                                                                                                                // | || [B.3] TIER_END  ||
     return StatusAwait                                                                                             // ==| || [B.3] T4_DEG    ||
 }                                                                                                                    // | || [B.3] FN_PROE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.4 WHY  ||
-// ||   : For Everyday Builders: Keeps pure reusable Go functions in Block 3 using Opening bounds, leaving tests in     : || [B.4] HUMAN     ||
-// ||   :   Block 4 (and external tests/unit/*_test.go) and main() execution strictly in Block 5.                       : ||                 ||
-// ||   : For Systems Programmers & Architects: Establishes Y (Body) as composable pure Go logic consuming Static X     : || [B.4] ENGINE    ||
-// ||   :   constants with zero external imports, zero CGO, zero func main(), and zero func Test*() leakage.            : ||                 ||
-// ||   : @body_contract archetype=operational|subsystems=4|zero_deps=true|cgo=false                                    : || [B.4] CONTRACT  ||
-// ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
+// ||   : For Everyday Builders: Keeps pure reusable Go functions in Block 3 using Opening bounds, leaving checks in    : || [B.4] HUMAN     ||
+// ||   :   Block 4 and execution/readiness entrypoints strictly in Block 5.                                            : || [B.4] HUMAN+    ||
+// ||   : For Intermediate Developers: Combines nil-safe validation, 2-bit provenance normalization, and corridor       : || [B.4] INTERMED  ||
+// ||   :   selection under `class=go_body.pkg` (`archetype=operational`) with zero hidden mutation or I/O.             : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Pure Go 1.26 Y-Space logic consuming Static X constants with zero       : || [B.4] ENGINE    ||
+// ||   :   external imports, zero CGO, zero `func main()`, and zero `func Test*()` leakage across blocks.              : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | subsystems=3 | zero_deps=true | cgo=false          : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=template_schema | subsections=3 | groups=3          : || [B.4] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+

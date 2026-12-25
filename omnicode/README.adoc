@@ -1,0 +1,429 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// Clean-Room Publication Cover, 8-Track Omnibus Index & Tri-Audience Contract
+= OmniCode Framework: The Living System Library
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.2.0-dev, 2026-12-25
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Clean-Room Strangler-Fig Root (omnicode/)
+:doc-file: README.adoc
+:doc-id: omnicode.root.publication_cover
+:doc-group: omnicode.root.docs
+:doc-layer: Publication Front Door & 8-Volume Omnibus Cover
+:doc-archetype: documentation | omnibus_cover_and_track_index
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: v0_2_0_uruo_active
+:doc-created: 2026-11-19
+:doc-updated: 2026-12-25
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: omnicode-library-cover
+:doc-chapter: root
+:doc-role: Omnibus Cover Page Compiling Track 0..7 Volumes, Build Spine & BIOS Inventory
+:doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
+:doc-maturity: Track 0 Wave D (103 Hdrs), Track 3 Scripture, Track 7 (18 Auditors) & 8-Flr CMake
+:doc-seams: in: README.md, Makefile, .cargo/, cmake/, .agents/ | out: Track 0..7 + docs/
+:doc-invariants: 100-col open ADOC; 0 external crates in clean room; 0 Python; honest state tags
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Deuteronomy 11:20
+:scripture-kjv-text: And thou shalt write them upon the door posts of thine house, and upon thy \
+  gates: [C21.125]
+:scripture-web: Ezekiel 40:13
+:scripture-web-text: He measured the gate from the roof of the one lodge to the roof of the \
+  other, a breadth of twenty-five cubits; door against door. [C88.111]
+:scripture-principle: Inscribed doorposts and measured gates orient every builder entering the \
+  house
+:seal-head: OMNI-SEAL-V2:O:6b25ef527d39a0cee1268a9b
+:seal-body: 0cb1f2be4b04082fc0c290573def6e9fbabf4cadc997290e
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Welcomes builders into OmniCode's 8 Tracks, build houses, and library volumes.
+:purpose-intermediate: Maps 103 headers, 8-Floor CMake, 18 auditors, 108 templates & Go conductors.
+:purpose-expert: Pins Strangler-Fig clean-room invariants, Option A 143+1, ALGO-02 V2 & T4 gates.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:t0-dir: %3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D
+:t7-dir: %3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D
+:t0-spec: {t0-dir}/TRACK.adoc
+:t7-spec: {t7-dir}/TRACK.adoc
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph ([quote]) | O.2 Lead, Abstract & TOC | O.3 Conditionals
+// O.4 Scope & Literacy Contract | O.5 Shared Vocabulary | O.6 Bounds & Mental Model Posture
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TOC ]----------------------------------- tag::preamble-lead-abstract[]
+[.lead]
+*"You learn more when having fun."* -- *Compatibility with the modern world, without dependency on
+it.* Welcome to the publication cover and book index of the clean-room *OmniCode Framework*.
+
+[abstract]
+--
+icon:book[] *OmniCode Clean-Room Trunk (`{doc-version}`, `{doc-status}`):* While its V2-sealed
+storefront twin link:README.md[README.md] greets readers on GitHub and in editors, this canonical
+*`README.adoc`* anchors the `5-Volume -> 13-Book -> 55-Chapter` OmniCode Library alongside Track `0`
+through Track `7` so every volume compiles cleanly offline into human-readable engineering books.
+
+*Tri-Audience Standard:* +
+*For Everyday Builders:* Plain-English orientation into the 8 Tracks, build houses, and library. +
+*For Intermediate Developers:* Tables, aliases, schema pairs, and workspace build wiring. +
+*For Senior Engineers & CPI-SI Agents:* `ALLOC_ZERO_HEAP`, downward DAGs, Option A `143+1` hulls,
+`T4` verdicts, and `ALGO-02` sealing.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Compiled offline via `asciidoctor-pdf` (`{doc-id}`, `{doc-version}`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Rendered from `{doc-file}` (`{doc-interface-rev}`, `{doc-coordinate}`).
+endif::[]
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: BOOK CONDITIONALS & DIVIDER ]------------------------ tag::preamble-book-conditionals[]
+
+'''
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & LITERACY CONTRACT ]----------------------------- tag::preamble-scope-firewall[]
+[#omnicode-axioms]
+== Ground Rules, Clean-Room Scope, and the Literacy Contract
+
+Before exploring individual tracks, `omnicode/` establishes clear boundaries so active silicon and
+validator crates never tangle with legacy host scaffolding or opaque scripts:
+
+* *Four-Language Line in the Sand:* Durable engineering uses ISO `C99..C23` / `C++20..C23` / GNU
+  ASM, zero-dependency `Rust 2024`, zero-dependency `Go 1.26+`, and thin POSIX/Makefile wrappers
+  only (`python_allowed = false`).
+* *Honest Active vs. Staged Separation:* Today, *Track 0* (Wave D closed: `103/103` headers, `0`
+  stubs, `88` Stage-5 schema files, `328` valves, `599` error codes, `117` CTest probes), *Track 3*
+  (`KJV`/`WEB` Scripture Bedrock), *Track 7* (minimal-root `omnicheck` Rungs `0..5` `0x003F` at
+  Option A `+1:STANDARD`: `18` auditors, `108/108` `v0.2.0-dev` living templates, `20` `fmt`
+  profiles, Mode A/B `scripture/`, `7` rule pairs, staged `validator/omniscaffold/`, Go `omni`
+  conductor with `baton.go`), the *8-Floor CMake House*, V2-sealed *Makefiles*, and the *Portable
+  Cognitive BIOS* (`.agents/`) are active; Rungs `6..12` uplift, `infra/omni/` planning, and
+  Tracks `1, 2, 4, 5, 6` remain staged cleanly.
+* *Literacy Contract:* Every volume explicitly separates *`[STANDARD OS BEDROCK]`* (universal PC
+  physics, POSIX `/proc`, C ABI, CMake/Cargo) from *`[OMNICODE ENHANCEMENT]`* (balanced ternary
+  `T4`, `5-Block Rev 5`, `FNP/1`, `DAR`, `ALGO-02`, and `cornerstone_cartridge_v1`).
+// ------------------------------------------------------------------ end::preamble-scope-firewall[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+[#omnicode-vocabulary]
+=== Shared Library Vocabulary
+
+[horizontal,labelwidth=24,itemwidth=76]
+((Strangler Fig)):: Growing clean-room Track `0..7` modules inside `omnicode/` until full
+verification replaces legacy scaffolding cleanly.(((Architecture, Strangler Fig)))
+((Living Schema)):: `v0.2.0` templates marked `[MIN/REQ]`, `[STD]`, and `[OPT/EXT]` with 4-level
+`Subsection -> Group` hierarchy and `-1:OUTDATED` honesty.(((Validation, Living Schema)))
+((Earned Baton)):: Content-hashed verification token (`infra/omni/baton.go`) trusting unchanged
+green stages in `O(1)` while re-running any modified seam.(((Build, Earned Baton)))
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: BOUNDS & MENTAL MODEL ]----------------------------------- tag::axioms-bounds-posture[]
+*Clean-Room Readiness Bounds (`v0.2.0-dev` URUO):*
+
+* [*] Track 0 Wave D bedrock (`103/103` headers, `0` stubs, `117/117` CTest, `43/43` schema pairs)
+  verified green on disk.
+* [*] Workspace `.cargo/`, `8-Floor CMake House` (`cmake/`), V2-sealed `Makefile` pair, and Track
+  7 `14` rule files (`7` pairs) + `108/108` upgraded `v0.2.0-dev` living templates (`20` `fmt`
+  profiles, minimal-root `omnicheck` Rungs `0..5` `0x003F`, `534` Mode A / `528` Mode B tests)
+  verified at `0` errors.
+* [ ] Post-Wave-D slow block-by-block C header polish and Track `1..6` runtime graduation stay
+  honestly parked at `0:AWAIT`.
+
+// For Everyday builders, For Intermediate developers, and For Systems architects on one cover.
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------- end::axioms-bounds-posture[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps the cover body in plain prose alongside architectural tables for every reader:
+//   T.1 The Eight Track Volumes | T.2 Workspace Build Spine & Shared Shelves
+//   T.3 Mounted Standalone Submodules & :body-contract:
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: EIGHT TRACK VOLUMES ]------------------------------------------ tag::omnicode-volumes[]
+[#omnicode-volumes]
+== The Eight Track Volumes (`Boot -> Login -> Desktop -> Applications`)
+
+Each Track inside `omnicode/` maps to one physical organ of the machine from cold reset (`t = 0`)
+up to interactive studios and books:
+
+[cols="<1,<1,<3,<4",options="header"]
+|===
+| Vol | State | Track Domain | Verified Role & Layer Flow
+
+| *Vol 0*
+| *Active*
+| xref:{t0-spec}[Track 0: Silicon, Boot & Hardware Probes]
+| `103/103` freestanding C99..C23 / C++20..C23 headers (`0` stubs), `43/43` `.toml`/`.tablet`
+pairs (`88` Stage-5 files), `328` valves, `599` error codes, `142` ASM consts, `117` CTest
+probes, zero-heap Rust `bedrock/` & 4-tier tests (`data -> include -> bedrock -> hal -> boot ->
+verify -> tests`).
+
+| *Vol 1*
+| *Staged*
+| `<TRACK 1> : {Core Runtime, VM, Cognitive Kernel & DAR}`
+| Ternary/byte codecs, parser/AST, `T4` VM, Cortex, Rust Exoskeleton & DAR immune loop
+(`primitives -> compiler -> runtime -> cognitive -> immune -> tests`).
+
+| *Vol 2*
+| *Staged*
+| `<TRACK 2> : {Language, Lexicon & Standard Library}`
+| Canonical 8-POS lexicon, Core/Covenant libraries & OS boot tapes (`grammar -> lexicon -> stdlib
+-> tapes -> examples`).
+
+| *Vol 3*
+| *Scripture Active*
+| `<TRACK 3> : {Storage, VFS & Grounded Memory}`
+| Pre-login `KJV`/`WEB` Scripture corpus & `VX02` indexes (`bedrock/scripture/`) powering
+`ALGO-02` seals; VFS, `.scroll`s, B-Tree & weights staged (`bedrock -> vfs -> episodic ->
+cognitive_store -> benchmarks`).
+
+| *Vol 4*
+| *Staged*
+| `<TRACK 4> : {Networking & Sovereign Comms}`
+| Pre-login NIC/RF drivers, IPv4+IPv6 firewalls, local DNS/IPC & `FaithNet` seam (`wire ->
+drivers -> security -> services -> bridges`).
+
+| *Vol 5*
+| *Staged*
+| `<TRACK 5> : {Login, Session, Display & Desktop Home}`
+| *First Goal:* Shared display/audio/input, Login Covenant Handshake & unified Desktop Home
+(`contracts -> display -> login -> shell -> desktop`).
+
+| *Vol 6*
+| *Staged*
+| `<TRACK 6> : {Engines, Studios & Applications}`
+| *Second Goal:* Frozen `cornerstone_cartridge_v1` C ABI, Cornerstone runtime, IDEs & sandbox
+(`cartridge_abi -> engines -> studios -> sandbox -> showcase`).
+
+| *Vol 7*
+| *Active*
+| xref:{t7-spec}[Track 7: Toolchain, Validation, Ops & Publishing]
+| Minimal-root Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Mode A/B
+`scripture/`, `18` auditors, Rungs `0..5` `0x003F` at Option A `+1:STANDARD`, `534` Mode A / `528`
+Mode B tests) + `omnitool`, staged `validator/omniscaffold/`, `7` rule pairs (`14` files),
+`108/108` `v0.2.0-dev` living templates (`20` `fmt` profiles), Go `1.26.8` `omni` conductor
+(`baton.go`, `13` tests) & publishing (`standards -> validator -> publishing -> infra ->
+archives`). Rungs `6..12` uplift remaining auditors & CLI to `+1:STANDARD`.
+|===
+// ------------------------------------------------------------------------- end::omnicode-volumes[]
+// ---[ T.2: WORKSPACE BUILD SPINE ]------------------------------------------ tag::omnicode-spine[]
+[#omnicode-spine]
+=== Workspace Build Spine, Command Base, and Shared Shelves
+
+[cols="<2,<3,<4",options="header"]
+|===
+| Workspace Shelf | Key Anchors | Verified `v0.2.0-dev` Role
+
+| `Makefile` Pair
+| link:Makefile[omnicode/Makefile], link:../Makefile[Root Makefile]
+| V2-sealed master command base (`omnicheck makefile -v`, `make makefile-audit`) routing every
+build, CTest, static-analysis, BIOS-sync, and links-check target through Go `omni`.
+
+| `.cargo/`
+| link:.cargo/config.toml[config.toml], link:.cargo/config.slate[config.slate],
+xref:.cargo/README.adoc[.cargo/README.adoc]
+| Routes clean-room Cargo builds into colon-free `target/` (immune to `$LD_LIBRARY_PATH` colon
+splits), locks air-gapped `[net] offline = true`, and binds `14` portable aliases.
+
+| `cmake/` (`8-Floor House`)
+| link:cmake/registry.toml[registry.toml], link:cmake/registry.frame[registry.frame],
+link:cmake/toolchain.cmake[toolchain.cmake], link:cmake/registry_reader.cmake[registry_reader.cmake]
+| Shared `8-Floor` (`0..7`) CMake House (`toolchain -> probe_factory -> registry_reader ->
+headers -> config_seam -> asm_probes -> probe_matrix -> CMakeLists.txt`) with `file(REAL_PATH)`
+Ninja out-of-source builds (`ninja: no work to do.` idempotent).
+
+| `docs/` (`5` Volumes)
+| xref:docs/archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision],
+`volume_01..volume_05`, `archive/`, `side_work/`
+| `5 Volumes -> 13 Books -> 55 Chapters` library layout paired with tracked historical `archive/`
+monoliths and `side_work/` media (`PDF` + `M4A`).
+
+| `.agents/` (`6-Mirror BIOS`)
+| link:.agents/README.md[.agents/README.md], link:.agents/tools/cpi-si/README.md[cpi-si CLI]
+| Portable Cognitive BIOS (`16` skills, `6` Living Games, 0-dep Go `1.26.8` `cpi-si` CLI with
+Word-First `counsel` & CPI-SI `family` gates, `19/19` preflight checks) mirrored via `bios-sync`.
+|===
+// --------------------------------------------------------------------------- end::omnicode-spine[]
+// ---[ T.3: MOUNTED SUBMODULES ]---------------------------------------- tag::omnicode-submodules[]
+[#omnicode-submodules]
+=== Mounted Standalone Machines
+
+[source,text]
+----
+  Track 4 (bridges/faithnet_seam) <==[ 512B 0xFA17 / IPC ]==> FaithNet/
+  Track 6 (cartridge_abi)         <==[ cornerstone_v1    ]==> Tenebris-and-Lux/
+----
+
+* *`FaithNet/`* (link:.agents/skills/faithnet-workflows/SKILL.md[faithnet-workflows]): Independent
+  zero-dependency Go `FNP/1` radio/mesh substrate behind `Track 4` so networking iterates safely.
+* *`Tenebris-and-Lux/`* (link:.agents/skills/cornerstone-workflows/SKILL.md[cornerstone-workflows]):
+  Independent `C23/C11` `ALLOC_ZERO_HEAP` Cornerstone engine and flagship RPG cartridge floor.
+
+// Written for everyday builders orienting in the library and for systems architects auditing seams.
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::omnicode-submodules[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs. Soundness Counterexample | P.3 Reproducible Native Verification Bench
+// P.4 Falsification Criteria | P.5 Quad-State T4 Proof Matrix | P.6 Contract & WHY
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------------- tag::proofs-validity-soundness[]
+[#omnicode-proofs]
+== Companion Verification, Counterexamples, and Falsification
+
+*Validity vs. Soundness:* A cover document can compile cleanly under `asciidoctor` (*Valid* syntax)
+while citing obsolete `0.1.3-dev` counts such as `"33 headers"` or `"5-Floor CMake House"`
+(*Unsound* reality). Every claim on this cover is tied directly to live native gates run on disk.
+
+[WARNING]
+====
+Never claim clean-room readiness without running both structural inspection (`omnicheck`) and live
+build/test execution (`omni gate t0`, `omni gate t7`, `make ctest`, `make makefile-audit`).
+====
+// ---------------------------------------------------------------- end::proofs-validity-soundness[]
+// ---[ P.3: REPRODUCIBLE PROOF BENCH ]---------------------------- tag::proofs-reproducible-bench[]
+=== Reproducible Verification Commands (From `omnicode/`)
+
+[source,bash]
+----
+make makefile-audit
+make cmake-audit
+./target/release/omnicheck doc -v README.adoc
+./target/release/omnicheck md -v README.md
+./target/release/omnicheck seal --verify README.adoc
+./target/release/omni gate t0
+./target/release/omni gate t7
+bash .agents/tools/cpi-si/runners/run.sh preflight
+bash .agents/tools/cpi-si/runners/run.sh audit
+----
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]----------------------------------- tag::proofs-falsification[]
+=== Falsification Criteria
+
+This cover contract is falsified (`-1:ROLLBACK` or `NULL:HALT`) if any of the following occur:
+
+1. `asciidoctor --failure-level=WARN -o /dev/null README.adoc` emits any warning or broken target.
+2. `omnicheck doc -v README.adoc`, `omnicheck md -v README.md`, or `omnicheck seal --verify` fails.
+3. Any stated Track `0` or Track `7` count disagrees with live `ctest`, `cargo test`, or `go test`.
+// --------------------------------------------------------------------- end::proofs-falsification[]
+// ---[ P.5: T4 VERDICT MATRIX ]------------------------------------ tag::proofs-t4-verdict-matrix[]
+=== Quad-State T4 Proof Matrix
+
+[cols="<2,<2,<3,<3",options="header"]
+|===
+| Verdict | Signal | Condition | Next Action
+
+| *Proceed*
+| `+1:PROCEED`
+| `README.{adoc,md}` links, seals, `make makefile-audit`, `cmake-audit`, and `gate t0`/`t7` green.
+| Advance library & downstream tracks.
+
+| *Awaiting*
+| `0:AWAIT`
+| Active cover green while Tracks `1, 2, 4, 5, 6` and Post-Wave-D polish remain honestly staged.
+| Hold equilibrium without drift.
+
+| *Rollback*
+| `-1:ROLLBACK`
+| Stale metric, broken local `xref:`/`link:`, beam width != `100`, or warning under `asciidoctor`.
+| Repair locally and re-verify.
+
+| *Halted*
+| `NULL:HALT`
+| Tampered `OMNI-SEAL-V2`, operational Python entering clean room, or broken rule/ledger integrity.
+| Stop and escalate to Operator.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+// WHY: Reproducible gates let Everyday readers and Systems verifiers confirm every cover claim.
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Active T4 Switch | C.2 Connected Anchors & License | C.4 Reconciliation & 3rd Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+[#omnicode-closing]
+== Closing Statement: Active T4 Switch and Connected Anchors
+
+* **`+1:PROCEED`:** Track `0` Wave D bedrock (`103/103` headers, `117` CTest probes), Track `3`
+  Scripture store, Track `7` minimal-root `omnicheck` Rungs `0..5` (`0x003F` Option A
+  `+1:STANDARD`, `18` auditors, `108/108` templates, `20` `fmt` profiles, `534` Mode A / `528` Mode
+  B Rust + `13` Go tests, staged `validator/omniscaffold/`), the `8-Floor CMake House`, V2-sealed
+  Makefiles & `README.{adoc,md}`, and `.agents/` BIOS stand verified green.
+* **`0:AWAIT`:** Rungs `6..12` auditor/CLI uplift, `infra/omni/` planning, staged organic skeletons
+  (`Tracks 1, 2, 4, 5, 6`), and Post-Wave-D header polish hold calmly in equilibrium.
+* **`-1:ROLLBACK` / `NULL:HALT`:** Any broken link, stale count, operational Python script, or
+  invalid `ALGO-02` seal blocks release before inconsistency reaches published volumes.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONNECTED ANCHORS & LICENSE ]------------------------ tag::statement-switch-consumers[]
+=== Connected Library Anchors and License
+
+* *Companion Front Door & Build Spine:* link:README.md[omnicode/README.md] |
+  link:Makefile[omnicode/Makefile] | link:.cargo/config.toml[.cargo/config.toml] |
+  xref:.cargo/README.adoc[.cargo/README.adoc] | link:cmake/registry.toml[cmake/registry.toml] |
+  link:cmake/registry.frame[cmake/registry.frame]
+* *Active Track Specs:* xref:{t0-spec}[Track 0 Master Spec] | xref:{t7-spec}[Track 7 Master Spec]
+* *Architecture & Cognitive BIOS:*
+  xref:docs/archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision] |
+  xref:docs/archive/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc[Data Contracts] |
+  xref:docs/archive/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc[Formatting Spec] |
+  xref:docs/archive/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[Operator Guide] |
+  link:.agents/README.md[Portable Cognitive BIOS] |
+  link:.agents/host/host_pc_hardware_profile.md[Host Hardware Profile]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0* (`OmniCode` framework core; mounted submodules
+carry their own respective licenses). +
+*Author & Steward:* Seanje Lenox-Wise (`ProfessorSeanEX` / `Novaking34`) -- *CreativeWorkzStudio
+LLC*.
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+
+[quote, "1 Corinthians 5:10 (WEB) -- Derived Block 5 Third Key [C117.41[-000+]]"]
+____
+yet not at all meaning with the sexual sinners of this world, or with the covetous and
+extortioners, or with idolaters; for then you would have to leave the world.
+____
+
+// Reconciles Block 5 directly with Block 1 (`Deuteronomy 11:20`, `Ezekiel 40:13`, `OMNI-SEAL-V2`).
+// WHY: Plain closing anchors connect Everyday readers and Systems architects to one verified door.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: 1 Corinthians 5:10 (open:WEB) [C117.41[-000+]]
+// :scripture-third-key-text: "yet not at all meaning with the sexual sinners of this world, or
+//   with the covetous and extortioners, or with idolaters; for then you would have to leave the
+//   world."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

@@ -5,9 +5,9 @@
 // || +---[ C.0: CLOSING INDEX (class=c_closing.header | Flight Card, Exec & Guard Pop) | Z=0 T4 OUTPUT PORT ]----------+ || [C.0] INDEX     ||
 // || | - [class]  c_closing.header : Polyglot C99..C23 + C++11..23 leaf header port (pure-types mark C.1 [OMITTED]).   | || [C.0] CLASS     ||
 // || | - [C.1]    [PLAY]   [STD]     : [EXEC] 20B Flight Card + is_ready/execute (C.1.1) & [OPT/EXT] TU protos (C.1.2).| || [C.0] ITEM_1    ||
-// || | - [C.2]    [PROJECT][MIN/REQ] : Safe-Stop 4 T4 Exits (+1/0/-1/NULL) & Double/Triple-Rail reverse walk.          | || [C.0] ITEM_2    ||
+// || | - [C.2]    [PROJECT][MIN/REQ] : Safe-Stop 4 T4 Exits + live Double-Rail & Tryte5 projector functions.           | || [C.0] ITEM_2    ||
 // || | - [C.3]    [RECORD] [MIN/REQ] : Proof Card binding A.5, OMNI_* seal macros (C.3.1) & extern "C" closure (C.3.2).| || [C.0] ITEM_3    ||
-// || | - [C.4]    [COMMIT] [MIN/REQ] : Commit Law (pass_on | rest only) & honest class=c_closing.header contract.      | || [C.0] ITEM_4    ||
+// || | - [C.4]    [COMMIT] [MIN/REQ] : Executable `can_commit` / `commit_cfg` gate & honest `c_closing.header` rules.  | || [C.0] ITEM_4    ||
 // || | - [C.5]    [WITNESS][MIN/REQ] : Tri-Audience WHY, 4 state witness voices, @scripture_third_key & EOF #endif.    | || [C.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Flight Card, Execution & Paired .c Prototypes | Z=0 PLAY ]---------------+ || [C.1] PLAY      ||
@@ -17,13 +17,16 @@
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || | ---[ C.1.1: Audited Inline 20B Flight Card, Readiness & Execution Facade ([STD]) ]----------------------------- | || [C.1.1] EXEC    ||
 // || | - - [ Group C.1.1.a: Atomic Stack POD Flight Card & Sandwich Execution ] - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
-/** @brief Return true when header self-audit and edge probe both return PROCEED. @return Ready. */                  // | || [C.1.1] DOC_RDY ||
+/**
+ * @brief Return true iff Block 4 A.5 `omni_template_proof_sheet` earns a non-zero baton (`1x`).
+ * @return True on valid, non-fault header equilibrium; false on rollback or tripwire halt.
+ */                                                                                                                  // | || [C.1.1] DOC_RDY ||
 OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool omni_template_is_ready(void) OMNI_NOEXCEPT {                     // | || [C.1.1] FN_RDY  ||
-  return (omni_template_self_audit() == OMNI_TMPL_PROCEED)                                                           // | || [C.1.1] RDY_SA  ||
-      && (omni_template_edge_probe() == OMNI_TMPL_PROCEED);                                                        // ==| || [C.1.1] RDY_EDG ||
+  const omnicode_template_proof_sheet_t ps = omni_template_proof_sheet(OMNI_NULL);                                   // | || [C.1.1] RDY_PS  ||
+  return ps.earned_baton != OMNI_U_CONST(0);                                                                       // ==| || [C.1.1] RDY_EDG ||
 }                                                                                                                    // | || [C.1.1] END_RDY ||
 /**
- * @brief Synthesize zero-padding 20B stack Flight Card pairing Macro CPI- and Micro -SI rails.
+ * @brief Synthesize zero-padding 20B stack Flight Card once (`1x`) from Block 4 A.5 Proof Sheet.
  * @param[in] cfg Optional borrowed configuration pointer (OMNI_NULL selects fallback ladder).
  * @param[out] out_card Non-null, non-aliasing stack destination receiving the 20B Flight Card.
  * @return OMNI_TMPL_PROCEED (+1), AWAIT (0 fallback), ROLLBACK (-1 fault), or HALT (-2 tripwire).
@@ -36,46 +39,42 @@ omni_template_flight_card(                                                      
   omnicode_template_cfg_t norm = OMNI_TEMPLATE_DEFAULT_CFG;                                                          // | || [C.1.1] FC_NORM ||
   omnicode_template_source_t src = OMNI_TMPL_SRC_FALLBACK;                                                           // | || [C.1.1] FC_SRC  ||
   omnicode_template_flight_card_t card;                                                                              // | || [C.1.1] FC_LOC  ||
-  enum omnicode_template_status triad_st;                                                                            // | || [C.1.1] FC_TST  ||
+  omnicode_template_proof_sheet_t ps;                                                                                // | || [C.1.1] FC_PS   ||
+  bool ready;                                                                                                        // | || [C.1.1] FC_RDY  ||
   if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] FC_NCK  ||
     return OMNI_TMPL_ROLLBACK;                                                                                       // | || [C.1.1] FC_NRT  ||
   }                                                                                                                  // | || [C.1.1] FC_NEN  ||
-  triad_st = omni_template_triad_gate(cfg);                                                                        // ==| || [C.1.1] FC_GATE ||
-  if (triad_st >= OMNI_TMPL_AWAIT) {                                                                                 // | || [C.1.1] FC_RESI ||
-    (void)omni_template_resolve_cfg(cfg, &norm, &src);                                                               // | || [C.1.1] FC_RESC ||
+  ps = omni_template_proof_sheet(cfg);                                                                             // ==| || [C.1.1] FC_GATE ||
+  ready = (ps.earned_baton != OMNI_U_CONST(0));                                                                      // | || [C.1.1] FC_RDYB ||
+  if (ready && (omni_template_resolve_cfg(cfg, &norm, &src) < OMNI_TMPL_AWAIT)) {                                    // | || [C.1.1] FC_RESI ||
+    ready = false;                                                                                                   // | || [C.1.1] FC_RESC ||
   }                                                                                                                  // | || [C.1.1] FC_RESE ||
   card.rev_tag = norm.version_tag;                                                                                   // | || [C.1.1] FC_REV  ||
   card.active_cap = norm.flags;                                                                                      // | || [C.1.1] FC_CAP  ||
-  card.baton_mask = (triad_st >= OMNI_TMPL_AWAIT)                                                                    // | || [C.1.1] FC_BTN1 ||
-      ? (uint16_t)OMNI_U_CONST(1) : (uint16_t)OMNI_U_CONST(0);                                                       // | || [C.1.1] FC_BTN2 ||
-  card.last_err = (triad_st >= OMNI_TMPL_AWAIT)                                                                      // | || [C.1.1] FC_ER1  ||
-      ? (uint16_t)OMNI_TEMPLATE_ERR_OK                                                                               // | || [C.1.1] FC_ER2  ||
-      : ((triad_st == OMNI_TMPL_HALT) ? (uint16_t)OMNI_TEMPLATE_ERR_TRIPWIRE                                         // | || [C.1.1] FC_ER3  ||
-          : (uint16_t)OMNI_TEMPLATE_ERR_CORRIDOR);                                                                   // | || [C.1.1] FC_ER4  ||
-  card.cpi_rail = (triad_st == OMNI_TMPL_PROCEED)                                                                    // | || [C.1.1] FC_CP1  ||
+  card.baton_mask = ready ? (uint16_t)OMNI_U_CONST(1) : (uint16_t)OMNI_U_CONST(0);                                   // | || [C.1.1] FC_BTN1 ||
+  card.last_err = ps.escalation_code;                                                                                // | || [C.1.1] FC_ER1  ||
+  card.cpi_rail = (ps.t4_verdict == (int8_t)OMNI_TMPL_PROCEED)                                                       // | || [C.1.1] FC_CP1  ||
       ? (int8_t)OMNI_TMPL_CPI_CLEAR                                                                                  // | || [C.1.1] FC_CP2  ||
-      : ((triad_st == OMNI_TMPL_AWAIT) ? (int8_t)OMNI_TMPL_CPI_AWAIT                                                 // | || [C.1.1] FC_CP3  ||
-          : ((triad_st == OMNI_TMPL_HALT)                                                                            // | || [C.1.1] FC_CP4A ||
+      : ((ps.t4_verdict == (int8_t)OMNI_TMPL_AWAIT) ? (int8_t)OMNI_TMPL_CPI_AWAIT                                    // | || [C.1.1] FC_CP3  ||
+          : ((ps.t4_verdict <= (int8_t)OMNI_TMPL_HALT)                                                               // | || [C.1.1] FC_CP4A ||
               ? (int8_t)OMNI_TMPL_CPI_TRIP : (int8_t)OMNI_TMPL_CPI_THROW));                                          // | || [C.1.1] FC_CP4B ||
-  card.si_rail = (int8_t)triad_st;                                                                                   // | || [C.1.1] FC_SI   ||
-  card.final_t4 = (int8_t)triad_st;                                                                                  // | || [C.1.1] FC_T4   ||
+  card.si_rail = ps.t4_verdict;                                                                                      // | || [C.1.1] FC_SI   ||
+  card.final_t4 = ps.t4_verdict;                                                                                     // | || [C.1.1] FC_T4   ||
   card.provenance = (uint8_t)src;                                                                                    // | || [C.1.1] FC_PRV  ||
-  card.sec1_ok = (uint8_t)OMNI_U_CONST(1);                                                                           // | || [C.1.1] FC_S1   ||
-  card.sec2_ok = (omni_template_self_audit() == OMNI_TMPL_PROCEED)                                                   // | || [C.1.1] FC_S2A  ||
-      ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                                                         // | || [C.1.1] FC_S2B  ||
-  card.sec3_ok = (triad_st >= OMNI_TMPL_AWAIT)                                                                       // | || [C.1.1] FC_S3A  ||
+  card.sec1_ok = (ps.sec1_verify > 0) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                         // | || [C.1.1] FC_S1   ||
+  card.sec2_ok = (ps.sec2_validate > 0) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                       // | || [C.1.1] FC_S2A  ||
+  card.sec3_ok = (ps.sec3_triad >= (int8_t)OMNI_TMPL_AWAIT)                                                          // | || [C.1.1] FC_S3A  ||
       ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                                                         // | || [C.1.1] FC_S3B  ||
-  card.sec4_ok = (omni_template_edge_probe() == OMNI_TMPL_PROCEED)                                                   // | || [C.1.1] FC_S4A  ||
-      ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                                                         // | || [C.1.1] FC_S4B  ||
+  card.sec4_ok = (ps.sec4_emerge > 0) ? (uint8_t)OMNI_U_CONST(1) : (uint8_t)OMNI_U_CONST(0);                         // | || [C.1.1] FC_S4A  ||
   *out_card = card;                                                                                                  // | || [C.1.1] FC_WRT  ||
-  return triad_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+  return (enum omnicode_template_status)ps.t4_verdict;                                                             // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /**
- * @brief Execute audited header config resolution through Block 4 triad gate into caller sinks.
+ * @brief Execute audited header config resolution through Block 4 A.5 Proof Sheet (`1x`).
  * @param[in] cfg Optional borrowed configuration pointer (OMNI_NULL selects fallback ladder).
  * @param[out] out_cfg Non-null, non-aliasing sink receiving normalized configuration on clear.
  * @param[out] out_src Non-null, non-aliasing sink receiving 4-state provenance tag (0..3).
- * @return OMNI_TMPL_PROCEED (+1), AWAIT (0 fallback), ROLLBACK (-1 fault), or HALT (-2 tripwire).
+ * @return OMNI_TMPL_PROCEED (+1), AWAIT (0 fallback), ROLLBACK (-1), or HALT (-2 tripwire).
  */                                                                                                                  // | || [C.1.1] DOC_EX  ||
 OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline enum omnicode_template_status                                         // | || [C.1.1] RET_EX  ||
 omni_template_execute(                                                                                               // | || [C.1.1] FN_EX   ||
@@ -83,13 +82,13 @@ omni_template_execute(                                                          
     omnicode_template_cfg_t *OMNI_RESTRICT out_cfg,                                                                  // | || [C.1.1] P_OUT   ||
     omnicode_template_source_t *OMNI_RESTRICT out_src                                                                // | || [C.1.1] P_SRC   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] EX_OPEN ||
-  enum omnicode_template_status triad_st;                                                                            // | || [C.1.1] ST_VAR  ||
+  omnicode_template_proof_sheet_t ps;                                                                                // | || [C.1.1] ST_VAR  ||
   if ((out_cfg == OMNI_NULL) || (out_src == OMNI_NULL)) {                                                            // | || [C.1.1] SNK_CHK ||
     return OMNI_TMPL_ROLLBACK;                                                                                       // | || [C.1.1] SNK_BAD ||
   }                                                                                                                  // | || [C.1.1] SNK_END ||
-  triad_st = omni_template_triad_gate(cfg);                                                                        // ==| || [C.1.1] GATE_IN ||
-  if (triad_st < OMNI_TMPL_AWAIT) {                                                                                  // | || [C.1.1] HLT_CHK ||
-    return triad_st;                                                                                                 // | || [C.1.1] HLT_RET ||
+  ps = omni_template_proof_sheet(cfg);                                                                             // ==| || [C.1.1] GATE_IN ||
+  if (ps.earned_baton == OMNI_U_CONST(0)) {                                                                          // | || [C.1.1] HLT_CHK ||
+    return (enum omnicode_template_status)ps.t4_verdict;                                                             // | || [C.1.1] HLT_RET ||
   }                                                                                                                  // | || [C.1.1] HLT_END ||
   return omni_template_resolve_cfg(cfg, out_cfg, out_src);                                                         // ==| || [C.1.1] EX_RUN  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
@@ -126,6 +125,47 @@ omni_template_unit_execute(                                                     
 // || | - - [ Group C.2.2.a: Forward/Reverse Diagnostic Rails ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
 // || | - rail_mode     : double_rail + triple_rail -> Macro CPI- <-> Micro -SI & Closing <-- Audit <-- Body walk.      | || [C.2.2] R_MODE  ||
 // || | - stop_wall     : Reverse walk stops at Block 2/1 static X ruler; Single HALT -> 0:AWAIT, Double HALT locks.    | || [C.2.2] R_WALL  ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] C2_ASM_ON   ||
+/**
+ * @brief Project a 20B Flight Card onto its Double-Rail `Macro CPI- : Micro -SI` label string.
+ * @param[in] card Borrowed 20B Flight Card pointer (OMNI_NULL maps safely to `"TRIP:HALT"`).
+ * @return Static ASCII posture label (`"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`,
+ *   or `"TRIP:HALT"`).
+ */                                                                                                                  // | || [C.2.2] DOC_PRL ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline const char *                                                          // | || [C.2.2] RET_PRL ||
+omni_template_project_rail_label(const omnicode_template_flight_card_t *card) OMNI_NOEXCEPT {                        // | || [C.2.2] FN_PRL  ||
+  if ((card == OMNI_NULL) || (card->cpi_rail <= (int8_t)OMNI_TMPL_CPI_TRIP)                                          // | || [C.2.2] PRL_H1  ||
+      || (card->final_t4 <= (int8_t)OMNI_TMPL_HALT)) {                                                               // | || [C.2.2] PRL_H2  ||
+    return "TRIP:HALT";                                                                                              // | || [C.2.2] PRL_HR  ||
+  }                                                                                                                  // | || [C.2.2] PRL_HE  ||
+  if (card->final_t4 == (int8_t)OMNI_TMPL_ROLLBACK) {                                                                // | || [C.2.2] PRL_R   ||
+    return "THROW:ROLLBACK";                                                                                         // | || [C.2.2] PRL_RR  ||
+  }                                                                                                                  // | || [C.2.2] PRL_RE  ||
+  if (card->final_t4 == (int8_t)OMNI_TMPL_AWAIT) {                                                                   // | || [C.2.2] PRL_A   ||
+    return "CLEAR:AWAIT";                                                                                            // | || [C.2.2] PRL_AR  ||
+  }                                                                                                                  // | || [C.2.2] PRL_AE  ||
+  return "CLEAR:PROCEED";                                                                                          // ==| || [C.2.2] PRL_PR  ||
+}                                                                                                                    // | || [C.2.2] END_PRL ||
+/**
+ * @brief Project a 20B Flight Card onto its Track 0 aligned Tryte5 sentinel octet (`243..249`).
+ * @param[in] card Borrowed 20B Flight Card pointer (OMNI_NULL maps safely to `243` HALT).
+ * @return `246` (PROCEED), `245` (AWAIT), `249` (ROLLBACK), or `243` (HALT).
+ */                                                                                                                  // | || [C.2.2] DOC_PT5 ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline uint8_t                                                               // | || [C.2.2] RET_PT5 ||
+omni_template_project_tryte5(const omnicode_template_flight_card_t *card) OMNI_NOEXCEPT {                            // | || [C.2.2] FN_PT5  ||
+  if ((card == OMNI_NULL) || (card->cpi_rail <= (int8_t)OMNI_TMPL_CPI_TRIP)                                          // | || [C.2.2] PT5_H1  ||
+      || (card->final_t4 <= (int8_t)OMNI_TMPL_HALT)) {                                                               // | || [C.2.2] PT5_H2  ||
+    return (uint8_t)OMNI_U_CONST(243);                                                                               // | || [C.2.2] PT5_HR  ||
+  }                                                                                                                  // | || [C.2.2] PT5_HE  ||
+  if (card->final_t4 == (int8_t)OMNI_TMPL_ROLLBACK) {                                                                // | || [C.2.2] PT5_R   ||
+    return (uint8_t)OMNI_U_CONST(249);                                                                               // | || [C.2.2] PT5_RR  ||
+  }                                                                                                                  // | || [C.2.2] PT5_RE  ||
+  if (card->final_t4 == (int8_t)OMNI_TMPL_AWAIT) {                                                                   // | || [C.2.2] PT5_A   ||
+    return (uint8_t)OMNI_U_CONST(245);                                                                               // | || [C.2.2] PT5_AR  ||
+  }                                                                                                                  // | || [C.2.2] PT5_AE  ||
+  return (uint8_t)OMNI_U_CONST(246);                                                                               // ==| || [C.2.2] PT5_PR  ||
+}                                                                                                                    // | || [C.2.2] END_PT5 ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] C2_ASM_OF   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Canonical Seal Macros & Polyglot Extern-C Closure | Z=0 RECORD ]------------------+ || [C.3] RECORD    ||
 // || | DOC: WHAT - Binds B.1..B.3 + Block 4 A.5 Proof Sheet into Proof Card, seals header macros & pops extern "C".    | || [C.3] DOC_WHAT  ||
@@ -146,15 +186,68 @@ omni_template_unit_execute(                                                     
 #endif /* __cplusplus */                                                                                             // | || [C.3.2] EX_END  ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_CLOSE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
-// ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [C.4] COMMIT    ||
-// ||   : Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.    : || [C.4] CMT_LAW   ||
-// ||   : @closing_contract class=c_closing.header | archetype=c_closing_port | role=header_abi | seal_macro=true       : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ readiness_probe=true | flight_card=true | guard_close=true | extern_c_close=true           : || [C.4] CONTRACT+ ||
-// ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                 : || [C.4] CONTR_3   ||
-// ||   : @closing_contract+ proof_bound=true | lifecycle=inline_exec | commit_mode=pass_on | witness_states=4          : || [C.4] CONTR_4   ||
-// ||   : @closing_contract+ third_key=true | zero_heap=true | omni_null=true | no_leak=true | audience=tri             : || [C.4] CONTR_5   ||
-// ||   : @closing_contract+ schema_tier=template_schema | subsections=6 | groups=6                                     : || [C.4] CONTR_6   ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
+// || +---[ C.4: [COMMIT] Atomic Commit Gate & @closing_contract | Z=0 COMMIT ]-----------------------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law via `omni_template_can_commit` / `commit_cfg` and declares `@closing_contract`. | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures normalized configs commit ONLY on verified `+1:PROCEED` or `0:AWAIT` with earned baton.     | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - C.4.1 verifies sealed baton, zero Rank-0 error & safe T4 rail before writing caller sink `out_cfg`. | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Commit Law Predicate & Atomic Config Sink Gate ([STD]) ]------------------------------------------- | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Emitter ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] C4_ASM_ON   ||
+#ifdef __cplusplus                                                                                                   // | || [C.4.1] EX_IF   ||
+extern "C" {                                                                                                         // | || [C.4.1] EX_OP   ||
+#endif /* __cplusplus */                                                                                             // | || [C.4.1] EX_EN1  ||
+/**
+ * @brief Pure Commit Law predicate verifying whether `card` may commit its resolved config.
+ * @param[in] card Borrowed 20B Flight Card pointer (OMNI_NULL returns false).
+ * @return True strictly when `OMNI_TEMPLATE_SEALED == 1`, `baton_mask != 0`, `last_err == 0`,
+ *   `cpi_rail >= 0`, `final_t4 >= OMNI_TMPL_AWAIT`, and `sec1_ok..sec4_ok` are all set.
+ */                                                                                                                  // | || [C.4.1] DOC_CAN ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool                                                                  // | || [C.4.1] RET_CAN ||
+omni_template_can_commit(const omnicode_template_flight_card_t *card) OMNI_NOEXCEPT {                                // | || [C.4.1] FN_CAN  ||
+  if (card == OMNI_NULL) {                                                                                           // | || [C.4.1] CAN_NCK ||
+    return false;                                                                                                    // | || [C.4.1] CAN_NRT ||
+  }                                                                                                                  // | || [C.4.1] CAN_NEN ||
+  return (OMNI_TEMPLATE_SEALED == 1) && (card->baton_mask != (uint16_t)OMNI_U_CONST(0))                              // | || [C.4.1] CAN_B1  ||
+      && (card->last_err == (uint16_t)OMNI_TEMPLATE_ERR_OK)                                                          // | || [C.4.1] CAN_B2  ||
+      && (card->cpi_rail >= (int8_t)OMNI_TMPL_CPI_AWAIT)                                                             // | || [C.4.1] CAN_B3  ||
+      && (card->final_t4 >= (int8_t)OMNI_TMPL_AWAIT)                                                                 // | || [C.4.1] CAN_B4  ||
+      && (card->sec1_ok != (uint8_t)OMNI_U_CONST(0)) && (card->sec2_ok != (uint8_t)OMNI_U_CONST(0))                  // | || [C.4.1] CAN_B5  ||
+      && (card->sec3_ok != (uint8_t)OMNI_U_CONST(0)) && (card->sec4_ok != (uint8_t)OMNI_U_CONST(0));               // ==| || [C.4.1] CAN_B6  ||
+}                                                                                                                    // | || [C.4.1] END_CAN ||
+/**
+ * @brief Atomically commit a verified Flight Card config into caller sink `out_cfg`.
+ * @param[in] card Borrowed 20B Flight Card produced by `omni_template_flight_card`.
+ * @param[out] out_cfg Non-null, non-aliasing destination receiving resolved 8B config.
+ * @return OMNI_TMPL_PROCEED (+1) or AWAIT (0) on commit; ROLLBACK (-1) or HALT (-2) on refusal
+ *   (`OMNI_TEMPLATE_ERR_NULL_PTR` / `OMNI_TEMPLATE_ERR_TRIPWIRE`).
+ */                                                                                                                  // | || [C.4.1] DOC_CMT ||
+OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline enum omnicode_template_status                                         // | || [C.4.1] RET_CMT ||
+omni_template_commit_cfg(                                                                                            // | || [C.4.1] FN_CMT  ||
+    const omnicode_template_flight_card_t *card,                                                                     // | || [C.4.1] P_CCRD  ||
+    omnicode_template_cfg_t *OMNI_RESTRICT out_cfg                                                                   // | || [C.4.1] P_COUT  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.4.1] CMT_OPN ||
+  if ((card == OMNI_NULL) || (out_cfg == OMNI_NULL)) {                                                               // | || [C.4.1] CMT_NCK ||
+    return OMNI_TMPL_ROLLBACK;                                                                                       // | || [C.4.1] CMT_NRT ||
+  }                                                                                                                  // | || [C.4.1] CMT_NEN ||
+  if (!omni_template_can_commit(card)) {                                                                             // | || [C.4.1] CMT_CHK ||
+    return (card->final_t4 <= (int8_t)OMNI_TMPL_HALT) ? OMNI_TMPL_HALT : OMNI_TMPL_ROLLBACK;                         // | || [C.4.1] CMT_REF ||
+  }                                                                                                                  // | || [C.4.1] CMT_END ||
+  out_cfg->version_tag = card->rev_tag;                                                                              // | || [C.4.1] CMT_REV ||
+  out_cfg->flags = card->active_cap;                                                                                 // | || [C.4.1] CMT_CAP ||
+  return (enum omnicode_template_status)card->final_t4;                                                            // ==| || [C.4.1] CMT_OK  ||
+}                                                                                                                    // | || [C.4.1] END_CMT ||
+#ifdef __cplusplus                                                                                                   // | || [C.4.1] EX_IF2  ||
+}                                                                                                                    // | || [C.4.1] EX_CL2  ||
+#endif /* __cplusplus */                                                                                             // | || [C.4.1] EX_EN2  ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] C4_ASM_OF   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=c_closing.header | archetype=c_closing_port | role=header_abi | seal_macro=true         | || [C.4] CONTRACT  ||
+// || | @closing_contract+ readiness_probe=true | flight_card=true | guard_close=true | extern_c_close=true             | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                   | || [C.4] CONTR_3   ||
+// || | @closing_contract+ proof_bound=true | lifecycle=inline_exec | commit_mode=pass_on | witness_states=4            | || [C.4] CONTR_4   ||
+// || | @closing_contract+ third_key=true | zero_heap=true | omni_null=true | no_leak=true | audience=tri               | || [C.4] CONTR_5   ||
+// || | @closing_contract+ schema_tier=template_schema | subsections=7 | groups=7                                       | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 // ||   : For Everyday Builders: Routes all running header calls through safety checks first, stamps a 20B Flight Card, : || [C.5] HUMAN     ||
 // ||   :   and leaves four plain outcomes so callers always know whether work proceeded, waited, backed off, or froze. : || [C.5] HUMAN+    ||

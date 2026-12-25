@@ -213,6 +213,8 @@ Desktop.ini
 !/omnicode/.cargo/
 !/omnicode/.clangd
 !/omnicode/Makefile
+!/omnicode/README.adoc
+!/omnicode/README.md
 !/omnicode/cmake/
 !/omnicode/docs/
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
@@ -235,6 +237,11 @@ Desktop.ini
 /_PHONE_REVIEW/
 **/_PHONE_REVIEW/
 omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture.rs
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/**
+/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/cipher.rs
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/unit/scripture/
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/unit/scripture/**
 
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK

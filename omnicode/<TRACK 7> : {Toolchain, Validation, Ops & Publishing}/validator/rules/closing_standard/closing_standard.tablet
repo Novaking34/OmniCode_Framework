@@ -185,8 +185,21 @@
 || | closing_c_roles_ext      : bedrock_capstone | schema_reader | abi_boundary | translation_unit                      | || [B.2] CR_R2     ||
 || | closing_c_roles_ext      : cpp_translation_unit | entry_point | test_driver                                        | || [B.2] CR_R3     ||
 || | closing_c_lifecycles     : inline_exec | constexpr_exec | macro_epilogue | tu_exec | entry_exec | probe_exec       | || [B.2] CL_L1     ||
-|| | closing_rust_classes     : rust_lib | rust_mod | rust_bin                                                          | || [B.2] RS_CLS    ||
-|| | closing_go_classes       : go_pkg | go_cmd                                                                         | || [B.2] GO_CLS    ||
+|| | closing_rust_classes     : rust_closing | rust_lib | rust_mod | rust_mod_hub | rust_module | rust_bin              | || [B.2] RS_CLS    ||
+|| | closing_rust_classes_ext : rust_unit_test | rust_probe                                                             | || [B.2] RS_CLSE   ||
+|| | rust_subclasses          : base | lib | mod_hub | module | auditor | abi | bin | unit_test | probe                 | || [B.2] RS_SUBCL  ||
+|| | closing_rust_archetypes  : rust_closing_port | rust_closing | split_orchestrator | capstone_orchestrator           | || [B.2] RA_A1     ||
+|| | closing_rust_arch_ext    : facade_umbrella | operational | rust_bin_entry | rust_test_suite                        | || [B.2] RA_A2     ||
+|| | closing_rust_roles       : common_base | crate_root | mod_orchestrator | library_module | auditor_module           | || [B.2] RR_R1     ||
+|| | closing_rust_roles_ext   : abi_boundary | cli_entrypoint | unit_test_suite | verification_probe                    | || [B.2] RR_R2     ||
+|| | closing_rust_lifecycles  : const_exec | fn_exec | bin_main | test_harness | stateless_reexport                     | || [B.2] RL_L1     ||
+|| | closing_go_classes       : go_closing | go_mod | go_pkg | go_cmd | go_unit_test | go_probe                         | || [B.2] GO_CLS    ||
+|| | go_subclasses            : gomod | base | pkg | cmd | bridge | unit_test | probe                                   | || [B.2] GO_SUBCL  ||
+|| | closing_go_archetypes    : go_closing_port | go_closing | go_mod_manifest | operational | go_cli_entry             | || [B.2] GA_A1     ||
+|| | closing_go_arch_ext      : go_test_suite                                                                           | || [B.2] GA_A2     ||
+|| | closing_go_roles         : module_manifest | common_base | library_package | cli_entrypoint | bridge_conductor     | || [B.2] GR_R1     ||
+|| | closing_go_roles_ext     : unit_test_suite | verification_probe                                                    | || [B.2] GR_R2     ||
+|| | closing_go_lifecycles    : pkg_exec | cmd_main | test_runner | manifest_static                                     | || [B.2] GL_L1     ||
 || | closing_makefile_classes : makefile_closing | gnu_makefile | gnu_makefile_forwarder                                | || [B.2] MK_CLS    ||
 || | makefile_subclasses      : hub | forwarder                                                                         | || [B.2] MK_SUB    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||

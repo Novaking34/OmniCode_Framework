@@ -21,8 +21,8 @@
 // @scale         O(N_tracked) linear scan across root + mounted submodules
 // @seams         in: git ls-files + submodules | out: .links/* + MANIFEST.json
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
-//                2. Hard-skips secrets (.env*), scripture.rs, _INCOMING/,
-//                   target/, build/, .cache/, and node_modules/.
+//                2. Hard-skips secrets (.env*), scripture.rs/cipher.rs,
+//                   _INCOMING/, target/, build/, .cache/, and node_modules/.
 //                3. Separates 0-byte Pass-2 0:AWAIT stubs and binary PDFs out
 //                   of NotebookLM raw-URL paste batches (zero import errors).
 //                4. Zero wall-clock timestamps inside generated files so repeat
@@ -164,7 +164,7 @@ func isQuarantined(relSlash string) bool {
 		}
 		if seg == ".git" || seg == "target" || seg == "build" ||
 			seg == ".cache" || seg == "node_modules" || seg == "_incoming" ||
-			seg == "_phone_review" || seg == "scripture.rs" || seg == "__pycache__" ||
+			seg == "_phone_review" || seg == "scripture.rs" || seg == "cipher.rs" || seg == "__pycache__" ||
 			seg == "knowledge.lock" {
 			return true
 		}
@@ -560,7 +560,7 @@ func renderReadme(
 	b.WriteString("@role          Supply RFC-3986 Static GitHub URLs & Visual Maps for NotebookLM\n")
 	b.WriteString("@invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).\n")
 	b.WriteString("               2. Generated deterministically by `go run scripts/sync_links.go`.\n")
-	b.WriteString("               3. Zero secrets (.env*), zero scripture.rs, zero 0-byte batch errors.\n")
+	b.WriteString("               3. Zero secrets (.env*), zero scripture.rs/cipher.rs, zero 0-byte batch errors.\n")
 	b.WriteString("================================================================================\n")
 	b.WriteString("-->\n\n")
 	b.WriteString("# OmniCode `.links/` -- Static GitHub Visual Atlas for Gemini Notebook & Mobile/Web\n\n")
@@ -667,7 +667,7 @@ func renderReadme(
 
 	b.WriteString("## Block 5 (Closing): Bridge Invariant & Seal\n\n")
 	b.WriteString("- Every raw URL in `.links/batches/*.txt` points to a non-empty UTF-8 tracked file with strict RFC-3986 encoding.\n")
-	b.WriteString("- Private files (`.env*`, `scripture.rs`, `_INCOMING/`, `target/`, `build/`) are hard-excluded.\n")
+	b.WriteString("- Private files (`.env*`, `scripture.rs`, `cipher.rs`, `_INCOMING/`, `target/`, `build/`) are hard-excluded.\n")
 	b.WriteString("- Pair static `.links/` URLs with `agy-bridge publish` (`BigHouse_Living_Bridge/` native Google Docs `01..08`) so Gemini Notebook combines live auto-syncing docs with direct source-code snapshots.\n")
 	b.WriteString("- **Status:** `LINKS_ATLAS_SEALED (+1:PROCEED)`\n")
 	return b.String()

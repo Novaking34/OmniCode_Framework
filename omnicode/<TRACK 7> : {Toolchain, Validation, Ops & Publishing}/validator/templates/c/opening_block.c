@@ -7,7 +7,7 @@
 // || | - [O.1]    [MIN/REQ] File Doc & Self-Hdr  : Hoverable @file doc + paired self-header #include (no #ifndef).     | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Zero-Libc Firewall   : Freestanding stddef/stdint/stdbool without file-wide extern "C".    | || [O.0] ITEM_2    ||
 // || | - [O.3]    [MIN/REQ] TU Private Axioms    : Self-header ABI rev lock (O.3.1) + TU host/enum pins (O.3.2).       | || [O.0] ITEM_3    ||
-// || | - [O.4]    [STD]     Config & .rodata     : __has_include seam (O.4.1), clamps (O.4.2) & .rodata state (O.4.3). | || [O.0] ITEM_4    ||
+// || | - [O.4]    [STD]     Config & .rodata     : __has_include seam, clamps, .rodata state & 16B TU Proof Sheet POD. | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Aud Model & Gate : TU axiom/fallback model + verified class=c_opening.unit gate.       | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Self-Header Anchor | Z=0 THRESHOLD ]----------------------------------------+ || [REQ] O.1 GUARD ||
@@ -131,14 +131,37 @@ enum omnicode_template_unit_axioms {                                            
 #error "TU fallback RETRY_CAP breached absolute retry ceiling"                                                       // | || [O.4.2] ERR_RTY ||
 #endif                                                                                                               // | || [O.4.2] END_RTY ||
 // || | ---[ O.4.3: TU-Private Opaque State Record & W^X .rodata Survival Fallback Table ([STD]) ]--------------------- | || [O.4.3] ONTOLOGY||
-// || | - - [ Group O.4.3.a: 16B TU State POD & W^X .rodata Fallback Descriptor ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.3.a   ||
-/** @brief TU-private 16B stack/rodata state descriptor kept hidden from public .h ABI consumers. */                 // | || [O.4.3] DOC_CTX ||
+// || | - - [ Group O.4.3.a: 16B TU State, 16B Proof Sheet & W^X .rodata Descriptor ] - - - - - - - - - - - - - - - - - | || [GRP] O.4.3.a   ||
+/**
+ * @brief TU-private 16B stack/rodata state descriptor kept hidden from public .h ABI consumers.
+ *
+ * Verified by Block 3 `B.1.1` `omni_tmpl_unit_state_valid` before any batch clamp executes.
+ */                                                                                                                  // | || [O.4.3] DOC_CTX ||
 typedef struct omnicode_template_unit_state {                                                                        // | || [O.4.3] CTX_STR ||
   uint32_t rev_tag;      /**< Interface rev lock matched against OMNI_TMPL_UNIT_REV_PIN (0..3). */                   // | || [POD] REV_TAG   ||
   uint32_t batch_cap;    /**< Active batch capacity inside fallback corridor (bytes 4..7). */                        // | || [POD] BATCH_CAP ||
   uint32_t retry_cap;    /**< Active retry budget bounded by RETRY_ABS_MAX (bytes 8..11). */                         // | || [POD] RETRY_CAP ||
   uint32_t cfg_injected; /**< Provenance latch (0 = fallback, 1 = build/header injected; 12..15). */                 // | || [POD] INJECTED  ||
 } omnicode_template_unit_state_t;                                                                                  // ==| || [POD] END_CTX   ||
+/**
+ * @brief TU-private 16B zero-padding Proof Sheet sealing Block 4 criteria & earned baton.
+ *
+ * Synthesized once (`1x`) in Block 4 `A.5` `omni_tmpl_unit_proof_sheet` and consumed by Block 5
+ * `C.1` and `C.4` without re-running TU self-audit or edge probes.
+ */                                                                                                                  // | || [O.4.3] DOC_PS  ||
+typedef struct omnicode_template_unit_proof_sheet {                                                                  // | || [O.4.3] PS_STR  ||
+  uint32_t earned_baton;    /**< Non-zero baton iff valid & non-fault (bytes 0..3). */                               // | || [POD] PS_BATON  ||
+  uint16_t criteria_mask;   /**< 4-bit section pass bitmask (0x000F clean; bytes 4..5). */                           // | || [POD] PS_MASK   ||
+  uint16_t escalation_code; /**< Rank-0 error code OMNI_TEMPLATE_ERR_* (bytes 6..7). */                              // | || [POD] PS_ESC    ||
+  int8_t sec1_verify;       /**< Section 1 Always-Pass verdict (+1/-1/-2; byte 8). */                                // | || [POD] PS_SEC1   ||
+  int8_t sec2_validate;     /**< Section 2 Never-Fail verdict (+1/-1; byte 9). */                                    // | || [POD] PS_SEC2   ||
+  int8_t sec3_triad;        /**< Section 3 Triad-Gate verdict (+1/0/-1/-2; byte 10). */                              // | || [POD] PS_SEC3   ||
+  int8_t sec4_emerge;       /**< Section 4 Edge-Probe verdict (+1/-1; byte 11). */                                   // | || [POD] PS_SEC4   ||
+  int8_t validity;          /**< Structural validity (+1 valid, -1 invalid, -2 halt; 12). */                         // | || [POD] PS_VALID  ||
+  int8_t soundness;         /**< Runtime soundness (+1 full, 0 await, -1 fault; byte 13). */                         // | || [POD] PS_SOUND  ||
+  int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                             // | || [POD] PS_T4     ||
+  uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                                // | || [POD] PS_PAD    ||
+} omnicode_template_unit_proof_sheet_t;                                                                            // ==| || [POD] END_PS    ||
 /** @brief W^X read-only .rodata survival fallback descriptor for zero-heap TU startup. */                           // | || [O.4.3] DOC_ROD ||
 OMNI_MAYBE_UNUSED static const omnicode_template_unit_state_t k_omni_tmpl_unit_fallback = {                          // | || [O.4.3] ROD_OPN ||
   OMNI_TMPL_UNIT_REV_PIN, OMNI_TMPL_UNIT_IDEAL_BATCH,                                                                // | || [O.4.3] ROD_V1  ||

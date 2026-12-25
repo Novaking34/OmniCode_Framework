@@ -15,7 +15,12 @@
 // || | DOC: HOW  - B.1.1 defines static predicate over Opening Block TU pins with zero magic literals.                 | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Static Internal TU State Integrity Predicate ([MIN/REQ]) ]----------------------------------------- | || [B.1.1] GUARD   ||
 // || | - - [ Group B.1.1.a: Read-Only TU State Validator ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
-/** @brief Validate TU state rev and batch bounds. @param[in] st TU state ptr. @return True ok. */                   // | || [B.1.1] DOC_ST  ||
+/**
+ * @brief Validate TU-private `.rodata` state revision pin and batch corridor bounds.
+ * @param[in] st Borrowed TU state descriptor pointer (`OMNI_NULL` returns false).
+ * @return True when rev matches `OMNI_TMPL_UNIT_REV_PIN` and `batch_cap` sits in `[MIN..MAX]`;
+ *   false maps to `OMNI_TEMPLATE_ERR_NULL_PTR` (`0x0F01`) or `OMNI_TEMPLATE_ERR_REV_MISMATCH`.
+ */                                                                                                                  // | || [B.1.1] DOC_ST  ||
 static bool                                                                                                          // | || [B.1.1] RET_ST  ||
 omni_tmpl_unit_state_valid(const omnicode_template_unit_state_t *st) {                                               // | || [B.1.1] FN_ST   ||
   if (st == OMNI_NULL) {                                                                                             // | || [B.1.1] NULL_CK ||
@@ -37,7 +42,8 @@ omni_tmpl_unit_state_valid(const omnicode_template_unit_state_t *st) {          
  * @param[in] requested_items Caller work-item count (0 selects unit_st->batch_cap fallback).
  * @param[in] unit_st Non-aliasing pointer to TU-private read-only fallback state descriptor.
  * @param[out] out_clamped Non-null, non-aliasing destination for resolved batch item count.
- * @return OMNI_TMPL_PROCEED (+1) explicit, AWAIT (0) fallback, or OMNI_TMPL_ROLLBACK (-1).
+ * @return OMNI_TMPL_PROCEED (+1) explicit, AWAIT (0) fallback, or ROLLBACK (-1) on null sink
+ *   (`OMNI_TEMPLATE_ERR_NULL_PTR`) or batch corridor breach (`OMNI_TEMPLATE_ERR_CORRIDOR`).
  */                                                                                                                  // | || [B.2.1] DOC_CLM ||
 static enum omnicode_template_status                                                                                 // | || [B.2.1] RET_CLM ||
 omni_tmpl_unit_clamp_batch(                                                                                          // | || [B.2.1] FN_CLM  ||
@@ -71,7 +77,8 @@ omni_tmpl_unit_clamp_batch(                                                     
  * @param[in] cfg Caller-validated configuration record pointer (must not be OMNI_NULL).
  * @param[in] requested_items Caller work-item count (0 selects TU .rodata ideal batch fallback).
  * @param[out] out_clamped Non-null, non-aliasing sink receiving the bounded item count.
- * @return OMNI_TMPL_PROCEED (+1) on explicit match, AWAIT (0) on fallback, ROLLBACK (-1) on fault.
+ * @return OMNI_TMPL_PROCEED (+1) explicit, AWAIT (0) fallback, or ROLLBACK (-1) on null/rev
+ *   (`0x0F01`/`0x0F02`) or corridor breach (`OMNI_TEMPLATE_ERR_CORRIDOR`).
  */                                                                                                                  // | || [B.3.1] DOC_STP ||
 enum omnicode_template_status                                                                                        // | || [B.3.1] RET_STP ||
 omni_template_step_batch(                                                                                            // | || [B.3.1] FN_STP  ||

@@ -7,7 +7,7 @@
 // || | - [O.1]    [MIN/REQ] File Doc & Guard     : Hoverable @file docstring + #ifndef/#define guard matched in Blk 5. | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Freestanding Firewall: C++17+ check, <cstddef>/<cstdint>/<type_traits> & scoped namespace. | || [O.0] ITEM_2    ||
 // || | - [O.3]    [MIN/REQ] Constexpr Axioms     : Inline constexpr walls + Rank-0 errors (O.3.1) & host probes (3.2). | || [O.0] ITEM_3    ||
-// || | - [O.4]    [STD]     Config, Fallback, POD: __has_include seam (O.4.1), clamps (4.2), rails & 20B Card (O.4.3). | || [O.0] ITEM_4    ||
+// || | - [O.4]    [STD]     Config, Fallback, POD: __has_include seam, clamps, rails, 20B Card & 16B ProofSheet POD.   | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Aud Model & Gate : Tri-audience mental model + verified cpp_opening.header posture.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Header Once-Guard | Z=0 THRESHOLD ]-----------------------------------------+ || [REQ] O.1 GUARD ||
@@ -179,13 +179,23 @@ enum class CpiRail : std::int8_t {                                              
   kThrow = -1, /**< -1:THROW: localized fault routed to DAR repair coordinates. */                                   // | || [-1] THROW      ||
   kTrip = -2   /**< NULL:TRIP: hard tripwire lock escalated to Operator review. */                                   // | || [NULL] TRIP     ||
 };                                                                                                                   // | || [O.4.3] CPI_END ||
-// || | - - [ Group O.4.3.b: Zero-Padding 8B Config POD & 20B Stack Flight Card POD ] - - - - - - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
-/** @brief Standard-layout 8B POD config matching C/Rust #[repr(C)] TemplateCfg (4B align). */                       // | || [O.4.3] DOC_CFG ||
+// || | - - [ Group O.4.3.b: Zero-Padding 8B Config, 20B FlightCard & 16B ProofSheet PODs ] - - - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
+/**
+ * @brief Standard-layout 8B POD config matching C/Rust #[repr(C)] TemplateCfg (4B align).
+ *
+ * Rejects stale `version_tag` (`kErrRevMismatch`) and out-of-corridor `flags` (`kErrCorridor`)
+ * in Block 3 `B.1..B.2`.
+ */                                                                                                                  // | || [O.4.3] DOC_CFG ||
 struct alignas(4) Config {                                                                                           // | || [O.4.3] CFG_STR ||
   std::uint32_t version_tag; /**< Interface rev matching kInterfaceRev (bytes 0..3). */                              // | || [POD] VERSION   ||
   std::uint32_t flags;       /**< Requested or normalized capacity in corridor (bytes 4..7). */                      // | || [POD] FLAGS     ||
 };                                                                                                                 // ==| || [POD] END_CF    ||
-/** @brief Zero-padding 20B standard-layout stack FlightCard pairing CPI- & -SI rails. */                            // | || [O.4.3] DOC_FC  ||
+/**
+ * @brief Zero-padding 20B standard-layout stack FlightCard pairing CPI- & -SI rails (4B align).
+ *
+ * Stamped once (`1x`) in Block 5 `C.1` from Block 4 `A.5` `proof_sheet` and checked by Block 5
+ * `C.4` `can_commit` before committing any resolved config.
+ */                                                                                                                  // | || [O.4.3] DOC_FC  ||
 struct alignas(4) FlightCard {                                                                                       // | || [O.4.3] FC_STR  ||
   std::uint32_t rev_tag;    /**< Verified interface revision pin (bytes 0..3). */                                    // | || [POD] REV_TAG   ||
   std::uint32_t active_cap; /**< Resolved active corridor capacity (bytes 4..7). */                                  // | || [POD] ACT_CAP   ||
@@ -200,6 +210,25 @@ struct alignas(4) FlightCard {                                                  
   std::uint8_t sec3_ok;     /**< Block 4 Section 3 Triad-Gate witness flag (0/1; byte 18). */                        // | || [POD] SEC3_OK   ||
   std::uint8_t sec4_ok;     /**< Block 4 Section 4 Edge-Probe witness flag (0/1; byte 19). */                        // | || [POD] SEC4_OK   ||
 };                                                                                                                 // ==| || [POD] END_FC    ||
+/**
+ * @brief Zero-padding 16B standard-layout ProofSheet sealing Block 4 criteria & earned baton.
+ *
+ * Computed once (`1x`) in Block 4 `A.5` `proof_sheet` (compile-time constexpr-proven). Releases
+ * a non-zero `earned_baton` strictly when `validity > 0` and `t4_verdict >= 0`.
+ */                                                                                                                  // | || [O.4.3] DOC_PS  ||
+struct alignas(4) ProofSheet {                                                                                       // | || [O.4.3] PS_STR  ||
+  std::uint32_t earned_baton;    /**< Non-zero baton iff valid & non-fault (bytes 0..3). */                          // | || [POD] PS_BATON  ||
+  std::uint16_t criteria_mask;   /**< 4-bit section pass bitmask (0x000F clean; bytes 4..5). */                      // | || [POD] PS_MASK   ||
+  std::uint16_t escalation_code; /**< Rank-0 error code kErr* (bytes 6..7). */                                       // | || [POD] PS_ESC    ||
+  std::int8_t sec1_verify;       /**< Section 1 Always-Pass verdict (+1/-1/-2; byte 8). */                           // | || [POD] PS_SEC1   ||
+  std::int8_t sec2_validate;     /**< Section 2 Never-Fail verdict (+1/-1; byte 9). */                               // | || [POD] PS_SEC2   ||
+  std::int8_t sec3_triad;        /**< Section 3 Triad-Gate verdict (+1/0/-1/-2; byte 10). */                         // | || [POD] PS_SEC3   ||
+  std::int8_t sec4_emerge;       /**< Section 4 Edge-Probe verdict (+1/-1; byte 11). */                              // | || [POD] PS_SEC4   ||
+  std::int8_t validity;          /**< Structural validity (+1 valid, -1 invalid, -2 halt; 12). */                    // | || [POD] PS_VALID  ||
+  std::int8_t soundness;         /**< Runtime soundness (+1 full, 0 await, -1 fault; byte 13). */                    // | || [POD] PS_SOUND  ||
+  std::int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                        // | || [POD] PS_T4     ||
+  std::uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                           // | || [POD] PS_PAD    ||
+};                                                                                                                 // ==| || [POD] END_PS    ||
 /** @brief Survival fallback constexpr POD config built from immutable rev and buffer cap. */                        // | || [O.4.3] DOC_INI ||
 inline constexpr Config kDefaultConfig{kInterfaceRev, kBufferCap};                                                 // ==| || [O.4.3] DFLT_CF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||

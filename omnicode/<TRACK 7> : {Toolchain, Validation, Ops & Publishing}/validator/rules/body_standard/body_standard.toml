@@ -211,8 +211,15 @@ body_c_classes = [                                                              
 c_subclasses = [                                                                                                      # | || [B.1.2] C_SUBS  ||
   "base", "header", "sub_orchestrator", "orchestrator", "reader", "abi", "unit", "entry", "probe",                    # | || [B.1.2] C_SUBCL ||
 ]                                                                                                                     # | || [B.1.2] C_SUBE  ||
-body_rust_classes = ["rust_lib", "rust_bin", "rust_probe"]                                                            # | || [B.1.2] RS_CLS  ||
-body_go_classes = ["go_pkg", "go_cmd"]                                                                                # | || [B.1.2] GO_CLS  ||
+body_rust_classes = [                                                                                                 # | || [B.1.2] RS_OPN  ||
+  "rust_body", "rust_lib", "rust_mod_hub", "rust_module", "rust_bin",                                                 # | || [B.1.2] RS_CL1  ||
+  "rust_unit_test", "rust_probe",                                                                                     # | || [B.1.2] RS_CL2  ||
+]                                                                                                                     # | || [B.1.2] RS_END  ||
+rust_subclasses = [                                                                                                   # | || [B.1.2] RS_SUBS ||
+  "base", "lib", "mod_hub", "module", "auditor", "abi", "bin", "unit_test", "probe",                                  # | || [B.1.2] RS_SUBL ||
+]                                                                                                                     # | || [B.1.2] RS_SUBE ||
+body_go_classes = ["go_body", "go_mod", "go_pkg", "go_cmd", "go_unit_test", "go_probe"]                               # | || [B.1.2] GO_CLS  ||
+go_subclasses = ["gomod", "base", "pkg", "cmd", "bridge", "unit_test", "probe"]                                       # | || [B.1.2] GO_SUBS ||
 body_makefile_classes = ["makefile_body", "gnu_makefile", "gnu_makefile_forwarder"]                                   # | || [B.1.2] MK_CLS  ||
 makefile_subclasses = ["hub", "forwarder"]                                                                            # | || [B.1.2] MK_SUBS ||
 # || | ---[ B.1.3: Canonical 30 Verified @body_contract Keys ]--------------------------------------------------------- | || [B.1.3] KEYS    ||

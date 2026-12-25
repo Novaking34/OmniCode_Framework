@@ -16,7 +16,12 @@
 // || | ---[ B.1.1: Internal-Linkage Constexpr TU State Integrity Predicate ([MIN/REQ]) ]------------------------------ | || [B.1.1] GUARD   ||
 // || | - - [ Group B.1.1.a: TU .rodata Revision & Batch Corridor Predicate ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 namespace {                                                                                                          // | || [B.1.1] ANON_OP ||
-/** @brief Validate TU state rev and batch bounds. @param[in] st TU state ref. @return True ok. */                   // | || [B.1.1] DOC_ST  ||
+/**
+ * @brief Validate TU-private `.rodata` state revision pin and batch corridor bounds.
+ * @param[in] st Borrowed `UnitState` descriptor reference to verify.
+ * @return True iff `rev_tag == kUnitRevPin` and `batch_cap` sits inside `[MIN..MAX]`;
+ *   false maps to `kErrRevMismatch` or `kErrCorridor`.
+ */                                                                                                                  // | || [B.1.1] DOC_ST  ||
 [[nodiscard]] constexpr bool unit_state_valid(const UnitState& st) noexcept {                                        // | || [B.1.1] FN_ST   ||
   return (st.rev_tag == kUnitRevPin)                                                                                 // | || [B.1.1] REV_CHK ||
       && (st.batch_cap >= OMNI_CPP_UNIT_MIN_BATCH)                                                                   // | || [B.1.1] MIN_CHK ||
@@ -36,7 +41,8 @@ namespace {                                                                     
  * @param[in] requested_items Caller work-item count (0 selects unit_st.batch_cap fallback).
  * @param[in] unit_st Reference to TU-private read-only fallback state descriptor.
  * @param[out] out_clamped Destination reference receiving the bounded batch item count.
- * @return Status::kProceed (+1) explicit, Status::kAwait (0) fallback, Status::kRollback (-1).
+ * @return `Status::kProceed` (+1) explicit, `kAwait` (0) fallback, or `kRollback` (-1) on
+ *   corrupted state (`kErrRevMismatch`) or batch corridor breach (`kErrCorridor`).
  */                                                                                                                  // | || [B.2.1] DOC_CLM ||
 [[nodiscard]] constexpr Status clamp_unit_batch(                                                                     // | || [B.2.1] FN_CLM  ||
     std::uint32_t requested_items,                                                                                   // | || [B.2.1] P_REQ   ||
@@ -70,7 +76,8 @@ namespace {                                                                     
  * @param[in] cfg Caller-validated configuration record reference.
  * @param[in] requested_items Caller work-item count (0 selects TU .rodata ideal batch fallback).
  * @param[out] out_clamped Destination reference receiving the bounded item count.
- * @return Status::kProceed (+1) on explicit match, kAwait (0) fallback, kRollback (-1) fault.
+ * @return `Status::kProceed` (+1) explicit, `kAwait` (0) fallback, or `kRollback` (-1) on stale
+ *   rev (`kErrRevMismatch`) or corridor breach (`kErrCorridor`).
  */                                                                                                                  // | || [B.3.1] DOC_STP ||
 Status step_batch(                                                                                                   // | || [B.3.1] FN_STP  ||
     const Config& cfg,                                                                                               // | || [B.3.1] P_CFG   ||

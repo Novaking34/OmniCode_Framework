@@ -15,7 +15,12 @@
 // || | DOC: HOW  - B.1.1 defines pure [[nodiscard]] constexpr noexcept guard over Block 2 inline constexpr constants.  | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Non-Null Reference ABI Revision & Corridor Guard ([MIN/REQ]) ]------------------------------------- | || [B.1.1] GUARD   ||
 // || | - - [ Group B.1.1.a: Immutable ABI & Corridor Range Predicate ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
-/** @brief Validate config ref rev and bounds. @param[in] cfg Config ref. @return T4 status. */                      // | || [B.1.1] DOC_VAL ||
+/**
+ * @brief Validate caller `Config` reference against Rev 5 ABI pin and O.4 corridor bounds.
+ * @param[in] cfg Non-null configuration record reference to inspect.
+ * @return `Status::kProceed` (+1) on match, or `Status::kRollback` (-1) on stale rev
+ *   (`kErrRevMismatch`) or corridor breach (`kErrCorridor`).
+ */                                                                                                                  // | || [B.1.1] DOC_VAL ||
 [[nodiscard]] constexpr Status validate_config(const Config& cfg) noexcept {                                         // | || [B.1.1] FN_VAL  ||
   if (cfg.version_tag != kInterfaceRev) {                                                                          // ==| || [B.1.1] REV_PIN ||
     return Status::kRollback;                                                                                        // | || [B.1.1] REV_RT  ||
@@ -32,7 +37,11 @@
 // || | DOC: HOW  - B.2.1 returns stack POD; B.2.2 validates first, then stamps kFallback..kConfigData via if constexpr.| || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Stack-Owned Constexpr Elastic Fallback Normalizer (MIN / IDEAL Tier) ([MIN/REQ]) ]----------------- | || [B.2.1] NORM    ||
 // || | - - [ Group B.2.1.a: Elastic Tier Resolution Over Block 2 Fallbacks ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
-/** @brief Normalize config with elastic tier. @param[in] raw_cfg Optional ptr. @return Config. */                   // | || [B.2.1] DOC_NRM ||
+/**
+ * @brief Normalize optional caller config against Block 2 elastic MIN/IDEAL fallback rungs.
+ * @param[in] raw_cfg Optional caller configuration pointer (`nullptr` selects fallback defaults).
+ * @return Zero-heap stack `Config` populated from explicit overrides or O.4 fallback constants.
+ */                                                                                                                  // | || [B.2.1] DOC_NRM ||
 [[nodiscard]] constexpr Config normalize_config(const Config* raw_cfg) noexcept {                                    // | || [B.2.1] FN_NRM  ||
   constexpr std::uint32_t kTargetCap = (kElasticTier > 0U) ? kBufferCap : kFallbackMinCap;                           // | || [B.2.1] TRG_CAP ||
   const bool has_rev = (raw_cfg != nullptr) && (raw_cfg->version_tag != 0U);                                         // | || [B.2.1] HAS_REV ||
@@ -48,7 +57,8 @@
  * @param[in] raw_cfg Optional caller config override pointer (nullptr selects fallback rung).
  * @param[out] out_cfg Destination reference receiving normalized 8B POD config on valid clear.
  * @param[out] out_src Destination reference receiving 4-state provenance (0..3) on valid clear.
- * @return Status::kProceed (+1) for valid explicit data, kAwait (0) fallback, kRollback (-1).
+ * @return `Status::kProceed` (+1) explicit data, `kAwait` (0) fallback, or `kRollback` (-1) on
+ *   stale rev (`kErrRevMismatch`) or corridor breach (`kErrCorridor`).
  */                                                                                                                  // | || [B.2.2] DOC_RES ||
 [[nodiscard]] constexpr Status resolve_config(                                                                       // | || [B.2.2] FN_RES  ||
     const Config* raw_cfg,                                                                                           // | || [B.2.2] P_RAW   ||
@@ -86,7 +96,12 @@
 // || | DOC: HOW  - B.3.1 composes B.2.2 cleanly; B.3.2 declares [OPT/EXT: paired_tu] step_batch defined in .cpp unit.  | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Quad-State T4 Protocol Selector ([STD]) ]---------------------------------------------------------- | || [B.3.1] SELECT  ||
 // || | - - [ Group B.3.1.a: Zero-Allocation T4 Verdict Composition ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
-/** @brief Evaluate T4 verdict over config. @param[in] raw_cfg Optional ptr. @return T4 status. */                   // | || [B.3.1] DOC_PRO ||
+/**
+ * @brief Evaluate quad-state T4 protocol status over an optional caller configuration pointer.
+ * @param[in] raw_cfg Optional borrowed config pointer (`nullptr` selects survival fallback).
+ * @return `Status::kProceed` (+1), `kAwait` (0 fallback), or `kRollback` (-1) on rev/corridor
+ *   fault (`kErrRevMismatch` / `kErrCorridor`).
+ */                                                                                                                  // | || [B.3.1] DOC_PRO ||
 [[nodiscard]] constexpr Status protocol_status(const Config* raw_cfg) noexcept {                                     // | || [B.3.1] FN_PRO  ||
   Config resolved{kInterfaceRev, kBufferCap};                                                                        // | || [B.3.1] CFG_LOC ||
   Source src = Source::kFallback;                                                                                    // | || [B.3.1] SRC_LOC ||

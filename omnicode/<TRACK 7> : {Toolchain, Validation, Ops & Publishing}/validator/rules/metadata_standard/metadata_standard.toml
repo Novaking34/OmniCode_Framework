@@ -196,6 +196,23 @@ meta_c_qualifiers = [                                                           
   "wx_safe", "freestanding", "hosted_probe",                                                                          # | || [B.1.2] MQ_V1   ||
   "tier_0_bedrock", "tier_1_working", "tier_2_quarantine",                                                            # | || [B.1.2] MQ_V2   ||
 ]                                                                                                                     # | || [B.1.2] MQ_END  ||
+meta_rust_archetypes = [                                                                                              # | || [B.1.2] MR_STRT ||
+  "rust_metadata", "bedrock_base", "bedrock_lib", "bedrock_module", "bedrock_abi",                                    # | || [B.1.2] MR_A1   ||
+  "rust_base", "rust_lib", "rust_mod_hub", "rust_module", "rust_auditor",                                             # | || [B.1.2] MR_A2   ||
+  "rust_abi", "rust_bin", "rust_unit_test", "rust_probe",                                                             # | || [B.1.2] MR_A3   ||
+]                                                                                                                     # | || [B.1.2] MR_END  ||
+meta_rust_qualifiers = [                                                                                              # | || [B.1.2] MRQ_ST  ||
+  "wx_safe", "no_std", "std_only", "zero_deps", "zero_unsafe", "operational",                                         # | || [B.1.2] MRQ_V1  ||
+  "tier_0_bedrock", "tier_1_working", "tier_2_quarantine",                                                            # | || [B.1.2] MRQ_V2  ||
+]                                                                                                                     # | || [B.1.2] MRQ_END ||
+meta_go_archetypes = [                                                                                                # | || [B.1.2] MG_STRT ||
+  "go_metadata", "go_mod_manifest", "go_base", "go_pkg", "go_cmd",                                                    # | || [B.1.2] MG_A1   ||
+  "go_bridge", "go_unit_test", "go_probe",                                                                            # | || [B.1.2] MG_A2   ||
+]                                                                                                                     # | || [B.1.2] MG_END  ||
+meta_go_qualifiers = [                                                                                                # | || [B.1.2] MGQ_ST  ||
+  "wx_safe", "std_only", "zero_deps", "cgo_disabled", "operational",                                                  # | || [B.1.2] MGQ_V1  ||
+  "tier_0_bedrock", "tier_1_working", "tier_2_quarantine",                                                            # | || [B.1.2] MGQ_V2  ||
+]                                                                                                                     # | || [B.1.2] MGQ_END ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # ||   + - [ B.2: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Names all 8 header boxes and 24 fields clearly so every document carries full context.  : || [B.2] HUMAN     ||

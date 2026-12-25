@@ -190,8 +190,25 @@ audit_c_archetypes = [                                                          
   "c_unit_qa", "c_test_driver", "cpp_base_abi", "cpp_header_abi", "cpp_sub_orchestrator_qa",                          # | || [B.1.2] AC_A2   ||
   "cpp_orchestrator_qa", "cpp_reader_qa", "cpp_unit_qa", "cpp_test_driver", "facade_umbrella",                        # | || [B.1.2] AC_A3   ||
 ]                                                                                                                     # | || [B.1.2] AC_END  ||
-audit_rust_classes = ["rust_lib", "rust_mod", "rust_bin"]                                                             # | || [B.1.2] RS_CL   ||
-audit_go_classes = ["go_pkg", "go_main"]                                                                              # | || [B.1.2] GO_CL   ||
+audit_rust_classes = [                                                                                                # | || [B.1.2] RS_OPN  ||
+  "rust_audit", "rust_lib", "rust_mod", "rust_mod_hub", "rust_module", "rust_bin",                                    # | || [B.1.2] RS_CL1  ||
+  "rust_unit_test", "rust_probe",                                                                                     # | || [B.1.2] RS_CL2  ||
+]                                                                                                                     # | || [B.1.2] RS_END  ||
+rust_subclasses = [                                                                                                   # | || [B.1.2] RS_SUBS ||
+  "base", "lib", "mod_hub", "module", "auditor", "abi", "bin", "unit_test", "probe",                                  # | || [B.1.2] RS_SUBL ||
+]                                                                                                                     # | || [B.1.2] RS_SUBE ||
+audit_rust_archetypes = [                                                                                             # | || [B.1.2] AR_STRT ||
+  "rust_base_qa", "rust_lib_qa", "rust_mod_hub_qa", "rust_module_qa", "rust_auditor_qa",                              # | || [B.1.2] AR_A1   ||
+  "rust_abi_qa", "rust_bin_qa", "rust_unit_suite", "rust_test_driver", "facade_umbrella",                             # | || [B.1.2] AR_A2   ||
+]                                                                                                                     # | || [B.1.2] AR_END  ||
+audit_go_classes = [                                                                                                  # | || [B.1.2] GO_OPN  ||
+  "go_audit", "go_mod", "go_pkg", "go_main", "go_cmd", "go_unit_test", "go_probe",                                    # | || [B.1.2] GO_CL   ||
+]                                                                                                                     # | || [B.1.2] GO_END  ||
+go_subclasses = ["gomod", "base", "pkg", "cmd", "bridge", "unit_test", "probe"]                                       # | || [B.1.2] GO_SUBS ||
+audit_go_archetypes = [                                                                                               # | || [B.1.2] AG_STRT ||
+  "go_mod_qa", "go_base_qa", "go_pkg_qa", "go_cmd_qa", "go_bridge_qa",                                                # | || [B.1.2] AG_A1   ||
+  "go_unit_suite", "go_test_driver", "go_qa_bench",                                                                   # | || [B.1.2] AG_A2   ||
+]                                                                                                                     # | || [B.1.2] AG_END  ||
 audit_makefile_classes = ["makefile_audit", "gnu_makefile", "gnu_makefile_forwarder"]                                 # | || [B.1.2] MK_CL   ||
 makefile_subclasses = ["hub", "forwarder"]                                                                            # | || [B.1.2] MK_SUBS ||
 audit_domain_tags = [                                                                                                 # | || [B.1.2] DOM_OPN ||
@@ -199,6 +216,7 @@ audit_domain_tags = [                                                           
   "vault", "isa", "fs", "capabilities", "landmarks", "embodiment", "sabbath", "quarantine",                           # | || [B.1.2] DOM_T0B ||
   "readers", "bedrock", "config", "data", "hal", "boot", "verify", "tests", "cartridge",                              # | || [B.1.2] DOM_T0C ||
   "rules", "toolchain", "ledger", "docs", "build", "workspace",                                                       # | || [B.1.2] DOM_HSE ||
+  "bridge", "substrate", "cli", "formatter",                                                                          # | || [B.1.2] DOM_T7  ||
 ]                                                                                                                     # | || [B.1.2] DOM_END ||
 audit_proof_sections = ["always_pass", "never_fail", "assertions", "emergence"]                                       # | || [B.1.2] SECT_4  ||
 audit_signal_states = ["CLEAR:+1", "CATCH:0", "THROW:-1", "TRIPWIRE:NULL"]                                            # | || [B.1.2] SIGNALS ||
@@ -276,7 +294,7 @@ expected_audit_flow_marker_count = 3                                            
 expected_audit_toml_class_count = 2                                                                                   # | || [A.1.1] TOMLCLS ||
 expected_audit_proof_section_count = 4                                                                                # | || [A.1.1] SECT_4  ||
 expected_audit_signal_state_count = 4                                                                                 # | || [A.1.1] SIG_4   ||
-expected_audit_domain_tag_count = 32                                                                                  # | || [A.1.1] DOMS    ||
+expected_audit_domain_tag_count = 36                                                                                  # | || [A.1.1] DOMS    ||
 expected_audit_contract_key_count = 32                                                                                # | || [A.1.1] KEYS    ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||

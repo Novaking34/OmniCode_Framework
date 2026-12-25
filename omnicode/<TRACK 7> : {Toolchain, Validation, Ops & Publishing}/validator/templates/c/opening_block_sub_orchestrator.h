@@ -7,7 +7,7 @@
 // || | - [O.1]    [MIN/REQ] File Doc & Need Mask : Hoverable @file doc + re-entrant OMNI_SUB_ORCH_NEED_MASK default.   | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Polyglot Firewall    : Freestanding prelude/stdint/stdbool & balanced per-entry extern "C".| || [O.0] ITEM_2    ||
 // || | - [O.3]    [MIN/REQ] Once-Guarded Axioms  : CORE_H guard locking uint16_t leaf bitmasks (0x0001..) & error band.| || [O.0] ITEM_3    ||
-// || | - [O.4]    [STD]     Fallback & 20B Card  : __has_include seam, clamped rungs, 4-state src, 8B cfg & 20B Card.  | || [O.0] ITEM_4    ||
+// || | - [O.4]    [STD]     Fallback & PODs      : __has_include seam, clamped rungs, 4-state src, 8B/20B/16B PODs.    | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Aud Model & Gate : Split-guard mental model + verified c_opening.sub_orchestrator gate.| || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Re-Entrant Need-Mask Intake | Z=0 THRESHOLD ]-------------------------------+ || [REQ] O.1 GUARD ||
@@ -164,13 +164,23 @@ typedef enum omnicode_sub_orch_cpi_rail {                                       
   OMNI_SO_CPI_THROW = -1,/**< -1:THROW: localized fault routed to DAR repair coordinates. */                         // | || [-1] THROW      ||
   OMNI_SO_CPI_TRIP = -2  /**< NULL:TRIP: hard tripwire lock escalated to Operator review. */                         // | || [NULL] TRIP     ||
 } omnicode_sub_orch_cpi_rail_t;                                                                                      // | || [O.4.3] CPI_END ||
-// || | - - [ Group O.4.3.b: Zero-Padding 8B Config POD, 20B Flight Card POD & CORE_H Closure ] - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
-/** @brief Stack-only 8B POD config for sub-orchestrator policy overrides (4B align, 0 padding). */                  // | || [O.4.3] DOC_CFG ||
+// || | - - [ Group O.4.3.b: Zero-Padding 8B Config, 20B Card, 16B Proof Sheet & CORE_H Pop ] - - - - - - - - - - - -   | || [GRP] O.4.3.b   ||
+/**
+ * @brief Stack-only 8B POD config for sub-orchestrator policy overrides (4B align, 0 padding).
+ *
+ * Rejects stale `version_tag` (`OMNI_SUB_ORCH_ERR_DAG_MASK`) and out-of-corridor `target_cap`
+ * (`OMNI_SUB_ORCH_ERR_CORRIDOR`) in Block 3 `B.2`.
+ */                                                                                                                  // | || [O.4.3] DOC_CFG ||
 typedef struct omnicode_sub_orch_cfg {                                                                               // | || [O.4.3] CFG_STR ||
   uint32_t version_tag; /**< Interface rev matching OMNI_SUB_ORCH_INTERFACE_REV (bytes 0..3). */                     // | || [POD] VERSION   ||
   uint32_t target_cap;  /**< Requested or normalized capacity in O.4 corridor (bytes 4..7). */                       // | || [POD] CAP       ||
 } omnicode_sub_orch_cfg_t;                                                                                         // ==| || [POD] END_CF    ||
-/** @brief Zero-padding 20B stack Flight Card carrying uint16_t earned baton mask. */                                // | || [O.4.3] DOC_FC  ||
+/**
+ * @brief Zero-padding 20B stack Flight Card carrying uint16_t earned leaf baton mask (4B align).
+ *
+ * Stamped once (`1x`) in Block 5 `C.1` from Block 4 `A.5` `omni_sub_orch_proof_sheet` and gated
+ * by Block 5 `C.4` `omni_sub_orch_can_commit` before committing any resolved config.
+ */                                                                                                                  // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_sub_orch_flight_card {                                                                       // | || [O.4.3] FC_STR  ||
   uint32_t rev_tag;    /**< Verified interface revision pin (bytes 0..3). */                                         // | || [POD] REV_TAG   ||
   uint32_t active_cap; /**< Resolved active corridor capacity (bytes 4..7). */                                       // | || [POD] ACT_CAP   ||
@@ -185,6 +195,25 @@ typedef struct omnicode_sub_orch_flight_card {                                  
   uint8_t sec3_ok;     /**< Block 4 Section 3 Triad-Gate witness flag (0/1; byte 18). */                             // | || [POD] SEC3_OK   ||
   uint8_t sec4_ok;     /**< Block 4 Section 4 Edge-Probe witness flag (0/1; byte 19). */                             // | || [POD] SEC4_OK   ||
 } omnicode_sub_orch_flight_card_t;                                                                                 // ==| || [POD] END_FC    ||
+/**
+ * @brief Zero-padding 16B stack Proof Sheet sealing Block 4 criteria & DAG baton (4B align).
+ *
+ * Computed once (`1x`) in Block 4 `A.5` `omni_sub_orch_proof_sheet`. Releases a non-zero
+ * `earned_baton` (`0x10000 | mask`) iff `validity > 0` and `t4_verdict >= OMNI_SO_AWAIT`.
+ */                                                                                                                  // | || [O.4.3] DOC_PS  ||
+typedef struct omnicode_sub_orch_proof_sheet {                                                                       // | || [O.4.3] PS_STR  ||
+  uint32_t earned_baton;    /**< Non-zero baton (0x10000|mask) iff valid & non-fault (0..3). */                      // | || [POD] PS_BATON  ||
+  uint16_t criteria_mask;   /**< 4-bit section pass bitmask (0x000F clean; bytes 4..5). */                           // | || [POD] PS_MASK   ||
+  uint16_t escalation_code; /**< Rank-0 error code OMNI_SUB_ORCH_ERR_* (bytes 6..7). */                              // | || [POD] PS_ESC    ||
+  int8_t sec1_verify;       /**< Section 1 Always-Pass verdict (+1/-1/-2; byte 8). */                                // | || [POD] PS_SEC1   ||
+  int8_t sec2_validate;     /**< Section 2 Never-Fail verdict (+1/-1; byte 9). */                                    // | || [POD] PS_SEC2   ||
+  int8_t sec3_triad;        /**< Section 3 Triad-Gate verdict (+1/0/-1/-2; byte 10). */                              // | || [POD] PS_SEC3   ||
+  int8_t sec4_emerge;       /**< Section 4 Edge-Probe verdict (+1/-1; byte 11). */                                   // | || [POD] PS_SEC4   ||
+  int8_t validity;          /**< Structural validity (+1 valid, -1 invalid, -2 halt; 12). */                         // | || [POD] PS_VALID  ||
+  int8_t soundness;         /**< Runtime soundness (+1 full, 0 await, -1 fault; byte 13). */                         // | || [POD] PS_SOUND  ||
+  int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                             // | || [POD] PS_T4     ||
+  uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                                // | || [POD] PS_PAD    ||
+} omnicode_sub_orch_proof_sheet_t;                                                                                 // ==| || [POD] END_PS    ||
 /** @brief Survival fallback POD initializer built strictly from O.3 rev and O.4 ideal cap. */                       // | || [O.4.3] DOC_INI ||
 #define OMNI_SUB_ORCH_DEFAULT_CFG { OMNI_SUB_ORCH_INTERFACE_REV, OMNI_SUB_ORCH_IDEAL_CAP }                           // | || [O.4.3] DFLT_CF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||

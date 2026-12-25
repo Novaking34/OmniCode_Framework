@@ -1,24 +1,24 @@
 // =============================================================================
 // BLOCK 1: METADATA BLOCK
-// ( Hardened 50-Target Workspace-to-Google-Drive Atomic WAL Bridge Conductor )
+// ( Hardened 55-Target Workspace-to-Google-Drive Atomic WAL Bridge Conductor )
 // =============================================================================
 // @project       OmniCode Framework / Big House Ecosystem
 // @file          scripts/sync_drive_bridge.go
 // @id            root.scripts.sync_drive_bridge
 // @layer         Layer 2: Workspace-Owned Sovereign Drive Sync & WAL Ratchet
 // @archetype     operational | zero_dep_go_tool | resilient_wal_sync
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-12-16
-// @updated       2026-12-21
+// @updated       2026-12-24
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Living Bridge (54 Workspace Drive Targets + Atomic WAL)
+// @system        OmniCode Living Bridge (55 Workspace Drive Targets + Atomic WAL)
 // @role          SHA-256 Gated, Per-Tool Quota Probed, Exponential-Backoff Sync
 // @maturity      Rev 5 Operational Hardening (Post-Interrupted-Sync Fire-Drill)
 // @chassis       go1.26-stdlib | zero-external-deps | atomic-rename-wal
-// @scale         O(N_targets=50) local SHA-256 scan; O(N_drifted) Drive writes
+// @scale         O(N_targets=55) local SHA-256 scan; O(N_drifted) Drive writes
 // @seams         in: scripts/drive_bridge_targets.json | out: target/drive_bridge_wal.json
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Independent per-tool GCP quota-project probe: activates
@@ -39,6 +39,7 @@ package main
 // =============================================================================
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -51,15 +52,16 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"syscall"
 	"time"
 )
 
 const (
 	defaultManifestRel   = "scripts/drive_bridge_targets.json"
 	defaultMaxRetries    = 4
-	expectedTargets      = 54
+	expectedTargets      = 55
 	pendingCreateDriveID = "PENDING_CREATE"
-	walSchemaVersion     = "1.1.0"
+	walSchemaVersion     = "1.2.0"
 
 	kindGDoc      = "gdoc"
 	kindGDriveRaw = "gdrive_raw"
@@ -74,7 +76,15 @@ const (
 	syncModeRawCreate  = "raw_create"
 	syncModeBackfilled = "backfilled"
 
-	maxDeltaEditSpans = 25
+	maxDeltaEditSpans  = 6
+	maxDeltaBatchBytes = 32 * 1024
+	maxSingleSpanBytes = 16 * 1024
+	quotaCacheTTL      = 6 * time.Hour
+
+	timeoutReadonly     = 45 * time.Second
+	timeoutGDocsBatch   = 90 * time.Second
+	timeoutMutateUpload = 180 * time.Second
+	timeoutLocalHelper  = 60 * time.Second
 )
 
 var defaultBackoffSchedule = []time.Duration{
@@ -171,10 +181,23 @@ type targetSyncOutcome struct {
 	CreatedDriveID  string
 }
 
+type walQuotaCache struct {
+	ProjectID         string `json:"project_id"`
+	GDriveDedicated   bool   `json:"gdrive_dedicated"`
+	GDriveMode        string `json:"gdrive_mode"`
+	GDriveNote        string `json:"gdrive_note,omitempty"`
+	GDocsDedicated    bool   `json:"gdocs_dedicated"`
+	GDocsMode         string `json:"gdocs_mode"`
+	GDocsNote         string `json:"gdocs_note,omitempty"`
+	GDocsActivationUL string `json:"gdocs_activation_url,omitempty"`
+	ProbedUTC         string `json:"probed_utc"`
+}
+
 type bridgeWAL struct {
 	SchemaVersion string              `json:"schema_version"`
 	GCPProjectID  string              `json:"gcp_project_id"`
 	UpdatedUTC    string              `json:"updated_utc"`
+	QuotaCache    *walQuotaCache      `json:"quota_cache,omitempty"`
 	Targets       map[string]walEntry `json:"targets"`
 }
 
@@ -220,6 +243,7 @@ type syncEngine struct {
 	maxRetries     int
 	targetFilter   string
 	fullImportOnly bool
+	refreshLinks   bool
 	out            io.Writer
 	errOut         io.Writer
 }
@@ -229,13 +253,56 @@ type syncEngine struct {
 // ( Manifest/WAL I/O, Independent Quota Probe, Retry Backoff & Ratchet Sync )
 // =============================================================================
 
-func defaultCmdRunner(dir string, name string, args ...string) (string, error) {
-	cmd := exec.Command(name, args...)
-	if dir != "" {
-		cmd.Dir = dir
+func selectCommandTimeout(overrideTimeout time.Duration, name string, args []string) time.Duration {
+	if overrideTimeout > 0 {
+		return overrideTimeout
 	}
-	raw, err := cmd.CombinedOutput()
-	return string(raw), err
+	base := filepath.Base(name)
+	if base == "gdrive" || base == "gdocs" {
+		for _, a := range args {
+			if a == "readonly" {
+				return timeoutReadonly
+			}
+		}
+		if base == "gdocs" {
+			for _, a := range args {
+				if a == "batch" {
+					return timeoutGDocsBatch
+				}
+				if a == "import-md" {
+					return timeoutMutateUpload
+				}
+			}
+		}
+		return timeoutMutateUpload
+	}
+	return timeoutLocalHelper
+}
+
+func newBoundedCmdRunner(overrideTimeout time.Duration) cmdRunner {
+	return func(dir string, name string, args ...string) (string, error) {
+		timeout := selectCommandTimeout(overrideTimeout, name, args)
+		ctx, cancel := context.WithTimeout(context.Background(), timeout)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, name, args...)
+		if dir != "" {
+			cmd.Dir = dir
+		}
+		cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+		cmd.Cancel = func() error {
+			if cmd.Process != nil {
+				return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+			}
+			return nil
+		}
+		cmd.WaitDelay = 2 * time.Second
+		raw, err := cmd.CombinedOutput()
+		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+			return string(raw), fmt.Errorf("command timeout after %s (%s %s): %w",
+				timeout, filepath.Base(name), strings.Join(args, " "), ctx.Err())
+		}
+		return string(raw), err
+	}
 }
 
 func loadManifest(path string) (bridgeManifest, error) {
@@ -447,6 +514,47 @@ func (e *syncEngine) probeQuotaSupport(projectID string, offline bool) quotaProb
 	return res
 }
 
+func quotaToWALCache(q quotaProbeResult) *walQuotaCache {
+	return &walQuotaCache{
+		ProjectID:         q.ProjectID,
+		GDriveDedicated:   q.GDriveDedicated,
+		GDriveMode:        q.GDriveMode,
+		GDriveNote:        q.GDriveNote,
+		GDocsDedicated:    q.GDocsDedicated,
+		GDocsMode:         q.GDocsMode,
+		GDocsNote:         q.GDocsNote,
+		GDocsActivationUL: q.GDocsActivationUL,
+		ProbedUTC:         time.Now().UTC().Format(time.RFC3339),
+	}
+}
+
+func (e *syncEngine) resolveQuotaWithWALCache(wal *bridgeWAL, projectID string, offline bool) (quotaProbeResult, bool) {
+	if offline || strings.TrimSpace(projectID) == "" {
+		return e.probeQuotaSupport(projectID, true), false
+	}
+	if wal.QuotaCache != nil && wal.QuotaCache.ProjectID == projectID {
+		if probedAt, err := time.Parse(time.RFC3339, wal.QuotaCache.ProbedUTC); err == nil {
+			age := time.Since(probedAt)
+			if age >= 0 && age < quotaCacheTTL {
+				c := wal.QuotaCache
+				return quotaProbeResult{
+					ProjectID:         c.ProjectID,
+					GDriveDedicated:   c.GDriveDedicated,
+					GDriveMode:        c.GDriveMode,
+					GDriveNote:        c.GDriveNote + " (cached)",
+					GDocsDedicated:    c.GDocsDedicated,
+					GDocsMode:         c.GDocsMode,
+					GDocsNote:         c.GDocsNote + " (cached)",
+					GDocsActivationUL: c.GDocsActivationUL,
+				}, false
+			}
+		}
+	}
+	q := e.probeQuotaSupport(projectID, false)
+	wal.QuotaCache = quotaToWALCache(q)
+	return q, true
+}
+
 func (e *syncEngine) filterTargets(group string) []bridgeTarget {
 	out := make([]bridgeTarget, 0, len(e.manifest.Targets))
 	for _, t := range e.manifest.Targets {
@@ -473,12 +581,19 @@ func (e *syncEngine) ensurePreSyncArtifacts(skipPack bool, checkLinks bool) erro
 		}
 	}
 	if checkLinks {
-		_, _ = fmt.Fprintln(e.out, "[PRE-SYNC] refreshing & verifying .links/ static GitHub atlas via scripts/sync_links.go ...")
-		if out, err := e.runner(e.repoRoot, "go", "run", "scripts/sync_links.go"); err != nil {
-			return fmt.Errorf("scripts/sync_links.go failed: %v\n%s", err, strings.TrimSpace(out))
-		}
-		if out, err := e.runner(e.repoRoot, "go", "run", "scripts/sync_links.go", "--check"); err != nil {
-			return fmt.Errorf("scripts/sync_links.go --check failed: %v\n%s", err, strings.TrimSpace(out))
+		if e.refreshLinks {
+			_, _ = fmt.Fprintln(e.out, "[PRE-SYNC] refreshing & verifying .links/ static GitHub atlas via scripts/sync_links.go ...")
+			if out, err := e.runner(e.repoRoot, "go", "run", "scripts/sync_links.go"); err != nil {
+				return fmt.Errorf("scripts/sync_links.go failed: %v\n%s", err, strings.TrimSpace(out))
+			}
+			if out, err := e.runner(e.repoRoot, "go", "run", "scripts/sync_links.go", "--check"); err != nil {
+				return fmt.Errorf("scripts/sync_links.go --check failed: %v\n%s", err, strings.TrimSpace(out))
+			}
+		} else {
+			_, _ = fmt.Fprintln(e.out, "[PRE-SYNC] verifying .links/ static GitHub atlas read-only (pass --refresh-links to regenerate) ...")
+			if out, err := e.runner(e.repoRoot, "go", "run", "scripts/sync_links.go", "--check"); err != nil {
+				return fmt.Errorf("scripts/sync_links.go --check failed: %v\n%s", err, strings.TrimSpace(out))
+			}
 		}
 	}
 	return nil
@@ -1115,9 +1230,16 @@ func (e *syncEngine) tryMutateGDocDelta(label string, docID string, cur parsedDo
 	if len(spans) == 0 {
 		return outcome, false
 	}
-	if len(spans) > maxDeltaEditSpans || (totalBytes > 0 && sentBytes*2 >= totalBytes) {
-		_, _ = fmt.Fprintf(e.out, "[DELTA-SKIP] %s: %d/%d sections (%dB/%dB >= 50%%); using single fast import-md\n",
-			label, changedSections, len(cur.Sections), sentBytes, totalBytes)
+	var maxSpanBytes int64
+	for _, sp := range spans {
+		if n := int64(len(sp.InsertMD)); n > maxSpanBytes {
+			maxSpanBytes = n
+		}
+	}
+	if len(spans) > maxDeltaEditSpans || sentBytes > maxDeltaBatchBytes ||
+		maxSpanBytes > maxSingleSpanBytes || (totalBytes > 0 && sentBytes*2 >= totalBytes) {
+		_, _ = fmt.Fprintf(e.out, "[DELTA-SKIP] %s: %d spans, %d/%d sections (%dB/%dB, max_span=%dB); using single fast import-md\n",
+			label, len(spans), changedSections, len(cur.Sections), sentBytes, totalBytes, maxSpanBytes)
 		return outcome, false
 	}
 
@@ -1514,15 +1636,21 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 	if err != nil {
 		return syncStats{}, err
 	}
-	quota := e.probeQuotaSupport(quotaProject, offline || dryRun)
 	targets := e.filterTargets(group)
 	stats := syncStats{Total: len(targets)}
 
-	_, _ = fmt.Fprintf(e.out, "[BRIDGE] mode=%s targets=%d gdrive_quota=%s gdocs_quota=%s\n",
-		map[bool]string{true: "dry-run", false: "sync"}[dryRun],
-		len(targets), quota.GDriveMode, quota.GDocsMode)
-
+	type driftedTarget struct {
+		target  bridgeTarget
+		absPath string
+		sum     string
+		size    int64
+		prev    walEntry
+		hasPrev bool
+	}
+	drifted := make([]driftedTarget, 0, len(targets))
 	walDirty := false
+
+	// Phase 1: Local SHA-256 scan against atomic WAL before making any network calls.
 	for _, t := range targets {
 		absPath := filepath.Join(e.repoRoot, filepath.FromSlash(t.LocalPath))
 		sum, size, err := fileSHA256(absPath)
@@ -1553,6 +1681,57 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 			}
 			continue
 		}
+		drifted = append(drifted, driftedTarget{
+			target:  t,
+			absPath: absPath,
+			sum:     sum,
+			size:    size,
+			prev:    prev,
+			hasPrev: ok,
+		})
+	}
+
+	// Fast-path exit when every selected target matches WAL locally: 0 remote RPCs.
+	if len(drifted) == 0 && !dryRun {
+		if walDirty {
+			if err := saveWALAtomic(e.walPath, wal); err != nil {
+				return stats, fmt.Errorf("WAL atomic commit failed after section backfill: %w", err)
+			}
+		}
+		_, _ = fmt.Fprintf(e.out, "[BRIDGE] mode=sync targets=%d unchanged=%d (0-drift local WAL fast-path; 0 remote calls)\n",
+			len(targets), stats.Unchanged)
+		_, _ = fmt.Fprintf(e.out, "[SYNC] done: published=0 (delta=0 full_doc=0 raw=0) backfilled=%d unchanged=%d retries=0 missing=%d failed=0 sent_bytes=0 corpus_bytes=0\n",
+			stats.Backfilled, stats.Unchanged, stats.Missing)
+		return stats, nil
+	}
+
+	var quota quotaProbeResult
+	if dryRun {
+		quota = e.probeQuotaSupport(quotaProject, true)
+	} else {
+		var quotaDirty bool
+		quota, quotaDirty = e.resolveQuotaWithWALCache(&wal, quotaProject, offline)
+		if quotaDirty {
+			walDirty = true
+		}
+	}
+
+	_, _ = fmt.Fprintf(e.out, "[BRIDGE] mode=%s targets=%d drifted=%d gdrive_quota=%s gdocs_quota=%s\n",
+		map[bool]string{true: "dry-run", false: "sync"}[dryRun],
+		len(targets), len(drifted), quota.GDriveMode, quota.GDocsMode)
+
+	// Shortest-Job-First: commit small manifests/readmes to WAL before large packets.
+	sort.SliceStable(drifted, func(i, j int) bool {
+		return drifted[i].size < drifted[j].size
+	})
+
+	for _, d := range drifted {
+		t := d.target
+		absPath := d.absPath
+		sum := d.sum
+		size := d.size
+		prev := d.prev
+		ok := d.hasPrev
 
 		var parsed parsedDoc
 		if t.Kind == kindGDoc {
@@ -1579,7 +1758,13 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 			continue
 		}
 
+		prevGDriveDed := quota.GDriveDedicated
+		prevGDocsDed := quota.GDocsDedicated
 		outcome, err := e.mutateTargetWithRetry(t, absPath, size, parsed, prev, ok, force, &quota)
+		if quota.GDriveDedicated != prevGDriveDed || quota.GDocsDedicated != prevGDocsDed {
+			wal.QuotaCache = quotaToWALCache(quota)
+			walDirty = true
+		}
 		stats.Retries += outcome.Retries
 		if err != nil {
 			stats.Failed++
@@ -1687,12 +1872,13 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 	}
 	defer os.RemoveAll(tmpRoot)
 
-	// Prepare 5 synthetic files including KNOWLEDGE_PACK_MANIFEST.json & a PENDING_CREATE batch.
+	// Prepare 5 synthetic files sized strictly ascending (t1 < t2 < t3 < t4 < t5)
+	// so Shortest-Job-First runs t1_doc -> t2_manifest -> t3_grammar -> t4_links -> t5_pending.
 	files := map[string]string{
-		"pack/01.md":                        "# Pack 01\nhello world\n",
-		"pack/KNOWLEDGE_PACK_MANIFEST.json": "{\"pack_count\":7}\n",
-		"lang/GRAMMAR.md":                   "# Grammar\nA <--! B\n",
-		"links/README.md":                   "# Links\nstatic urls\n",
+		"pack/01.md":                        "# Pack 01\nhi\n",
+		"pack/KNOWLEDGE_PACK_MANIFEST.json": "{\"coordinate\":\"0.2.0-dev\",\"pack_count\":7}\n",
+		"lang/GRAMMAR.md":                   "# Grammar\nA <--! B\n# Balanced ternary rule specs\n",
+		"links/README.md":                   "# Links\nstatic raw github urls for atlas index and sync\n",
 		"links/batch_new_p2.txt":            "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md\n",
 	}
 	for rel, body := range files {
@@ -1807,17 +1993,14 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		return fmt.Errorf("[SEC 3] PENDING_CREATE DriveID not persisted to manifest: %+v err=%v", reloadedM.Targets, err)
 	}
 
-	// Pass 3: Full idempotency (0 uploads including KNOWLEDGE_PACK_MANIFEST.json & t5_pending).
+	// Pass 3: Full idempotency (0 uploads AND 0 remote calls via pre-network WAL fast-path).
 	beforeCalls := len(calls)
 	st3, err := eng.runSync("all", false, true, false, false, synthManifest.GCPProjectID)
 	if err != nil || st3.Published != 0 || st3.Unchanged != 5 {
 		return fmt.Errorf("[SEC 1] idempotency pass mismatch: st=%+v err=%v", st3, err)
 	}
-	// Only the 2 readonly quota probes may run on a 0-diff sync; zero mutate calls allowed.
-	for _, c := range calls[beforeCalls:] {
-		if strings.Contains(c, " mutate ") {
-			return fmt.Errorf("[SEC 1] unexpected remote mutation on 0-diff sync: %s", c)
-		}
+	if len(calls) != beforeCalls {
+		return fmt.Errorf("[SEC 1] expected 0 remote calls on 0-drift sync, got %d: %v", len(calls)-beforeCalls, calls[beforeCalls:])
 	}
 
 	// Section 4: Real manifest structural, repo-path & 1:1 .links/batches check.
@@ -2214,7 +2397,145 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		return fmt.Errorf("[SEC 8] mismatch auto-heal fallback failed: st=%+v full=%d err=%v", st8c, deltaFullImportCalls, err)
 	}
 
-	_, _ = fmt.Fprintf(out, "[SELF-TEST] PASS 8/8 (idempotent=0-uploads, wal-ratchet=1->5, pending-create=OK, retry-403+per-tool-quota=OK, manifest=%d/%d targets, pull-inbox=OK, push-outbox=OK, section-parser+lcs-diff=OK, delta-batch+auto-heal=OK)\n",
+	// Section 9: Hang-up & caching wisdom (PGID timeout kill, >32 KiB delta cap,
+	// WAL QuotaCache TTL reuse across drifted runs, and Shortest-Job-First upload order).
+	// 9A: Bounded PGID subprocess timeout kills child process group within < 1s.
+	pgidStart := time.Now()
+	boundedRunner := newBoundedCmdRunner(150 * time.Millisecond)
+	_, timeoutErr := boundedRunner(tmpRoot, "sh", "-c", "sleep 30")
+	pgidElapsed := time.Since(pgidStart)
+	if !errors.Is(timeoutErr, context.DeadlineExceeded) || pgidElapsed > 2*time.Second {
+		return fmt.Errorf("[SEC 9A] bounded PGID timeout failed: err=%v elapsed=%s", timeoutErr, pgidElapsed)
+	}
+
+	// 9B: >32 KiB single-section edit (<50% of doc) skips gdocs mutate batch -> import-md.
+	largePad := strings.Repeat("Sovereign bedrock architectural invariant telemetry record line.\n", 650) // ~41 KiB
+	hugeDocV1 := strings.Join([]string{
+		"# OmniCode Knowledge Packet: Huge Test",
+		"",
+		"- **Category:** `plans_and_offshoots`",
+		"- **Coordinate:** `v0.2.0-dev`",
+		"",
+		"---",
+		"",
+		"## Source: `agents/plans/sec_a.md`",
+		"",
+		largePad,
+		"---",
+		"",
+		"## Source: `agents/plans/sec_b.md`",
+		"",
+		"Small initial B.",
+		"",
+		"---",
+		"",
+		"## Source: `agents/plans/sec_c.md`",
+		"",
+		largePad,
+		"---",
+		"",
+		"## Source: `agents/plans/sec_d.md`",
+		"",
+		largePad,
+		"---",
+		"",
+	}, "\n")
+	hugeDocV2 := strings.Replace(hugeDocV1, "Small initial B.", largePad, 1)
+	hugeDocPath := filepath.Join(tmpRoot, "pack", "huge_delta.md")
+	if err := os.WriteFile(hugeDocPath, []byte(hugeDocV1), 0o644); err != nil {
+		return err
+	}
+	hugeRemote := []gdocStructureEl{
+		{Index: 1, Type: "HEADING", Level: 1, Text: "OmniCode Knowledge Packet: Huge Test", StartIndex: 1, EndIndex: 40},
+		{Index: 2, Type: "HEADING", Level: 2, Text: "Source: agents/plans/sec_a.md", StartIndex: 100, EndIndex: 135},
+		{Index: 3, Type: "HEADING", Level: 2, Text: "Source: agents/plans/sec_b.md", StartIndex: 42000, EndIndex: 42035},
+		{Index: 4, Type: "HEADING", Level: 2, Text: "Source: agents/plans/sec_c.md", StartIndex: 42100, EndIndex: 42135},
+		{Index: 5, Type: "HEADING", Level: 2, Text: "Source: agents/plans/sec_d.md", StartIndex: 84000, EndIndex: 84035},
+		{Index: 6, Type: "HORIZONTAL_RULE", Text: "---", StartIndex: 126000, EndIndex: 126002},
+	}
+	var sec9BatchCalls, sec9ImportCalls, sec9ReadonlyInfoCalls int
+	var sec9UploadOrder []string
+	sec9SmallPath := filepath.Join(tmpRoot, "pack", "sjf_small.txt")
+	sec9LargePath := filepath.Join(tmpRoot, "pack", "sjf_large.txt")
+	if err := os.WriteFile(sec9SmallPath, []byte("small-10B\n"), 0o644); err != nil {
+		return err
+	}
+	if err := os.WriteFile(sec9LargePath, []byte(strings.Repeat("large-payload-line\n", 30)), 0o644); err != nil {
+		return err
+	}
+	sec9Manifest := bridgeManifest{
+		GCPProjectID: "gen-lang-client-0301097218",
+		WALRelPath:   "target/sec9_wal.json",
+		Folders:      map[string]string{"bridge_root": "ROOT_FAKE"},
+		Targets: []bridgeTarget{
+			{ID: "large_first_in_manifest", Group: "knowledge_raw", Kind: kindGDriveRaw, LocalPath: "pack/sjf_large.txt", DriveID: "RAW_LARGE"},
+			{ID: "small_second_in_manifest", Group: "knowledge_raw", Kind: kindGDriveRaw, LocalPath: "pack/sjf_small.txt", DriveID: "RAW_SMALL"},
+			{ID: "huge_doc", Group: "knowledge_docs", Kind: kindGDoc, LocalPath: "pack/huge_delta.md", DriveID: "DOC_HUGE", Title: "Huge KP"},
+		},
+	}
+	sec9Runner := func(_ string, name string, args ...string) (string, error) {
+		joined := name + " " + strings.Join(args, " ")
+		if strings.Contains(joined, "readonly info") {
+			sec9ReadonlyInfoCalls++
+			return "OK\n", nil
+		}
+		if name == "gdocs" && strings.Contains(joined, "readonly structure") {
+			rawJSON, _ := json.Marshal(hugeRemote)
+			return string(rawJSON), nil
+		}
+		if name == "gdocs" && strings.Contains(joined, "mutate batch") {
+			sec9BatchCalls++
+			return "Batch ok", nil
+		}
+		if name == "gdocs" && strings.Contains(joined, "mutate import-md") {
+			sec9ImportCalls++
+			sec9UploadOrder = append(sec9UploadOrder, "DOC_HUGE")
+			return "imported ok", nil
+		}
+		if name == "gdrive" && strings.Contains(joined, "mutate update") && len(args) >= 3 {
+			sec9UploadOrder = append(sec9UploadOrder, args[2])
+			return "updated ok", nil
+		}
+		return "", fmt.Errorf("unexpected sec9 mock cmd: %s", joined)
+	}
+	var sec9Log strings.Builder
+	sec9Eng := &syncEngine{
+		repoRoot:   tmpRoot,
+		manifest:   sec9Manifest,
+		walPath:    filepath.Join(tmpRoot, "target", "sec9_wal.json"),
+		runner:     sec9Runner,
+		sleepFn:    func(_ time.Duration) {},
+		backoffs:   []time.Duration{time.Millisecond},
+		maxRetries: 2,
+		out:        &sec9Log,
+		errOut:     &sec9Log,
+	}
+	// Pass 9.1: SJF uploads RAW_SMALL (10B) before RAW_LARGE (570B) before DOC_HUGE (~120KiB).
+	st9a, err := sec9Eng.runSync("all", false, true, false, false, sec9Manifest.GCPProjectID)
+	if err != nil || st9a.Published != 3 {
+		return fmt.Errorf("[SEC 9E] SJF pass 1 failed: st=%+v err=%v", st9a, err)
+	}
+	if len(sec9UploadOrder) != 3 || sec9UploadOrder[0] != "RAW_SMALL" || sec9UploadOrder[1] != "RAW_LARGE" || sec9UploadOrder[2] != "DOC_HUGE" {
+		return fmt.Errorf("[SEC 9E] SJF order mismatch: got %v want [RAW_SMALL RAW_LARGE DOC_HUGE]", sec9UploadOrder)
+	}
+	if sec9ReadonlyInfoCalls != 2 {
+		return fmt.Errorf("[SEC 9D] expected 2 initial quota probes, got %d", sec9ReadonlyInfoCalls)
+	}
+	// Pass 9.2: Edit huge_doc (>32 KiB section change) -> QuotaCache skips repeat readonly probes
+	// AND >32 KiB cap skips mutate batch directly into import-md!
+	if err := os.WriteFile(hugeDocPath, []byte(hugeDocV2), 0o644); err != nil {
+		return err
+	}
+	st9b, err := sec9Eng.runSync("all", false, true, false, false, sec9Manifest.GCPProjectID)
+	if err != nil || st9b.FullImported != 1 || sec9BatchCalls != 0 || sec9ImportCalls != 2 {
+		return fmt.Errorf("[SEC 9B] >32KiB delta cap failed: st=%+v batch=%d import=%d err=%v log=%s",
+			st9b, sec9BatchCalls, sec9ImportCalls, err, sec9Log.String())
+	}
+	if sec9ReadonlyInfoCalls != 2 {
+		return fmt.Errorf("[SEC 9D] WAL QuotaCache did not reuse quota probe (calls=%d want=2)", sec9ReadonlyInfoCalls)
+	}
+
+	_, _ = fmt.Fprintf(out, "[SELF-TEST] PASS 9/9 (idempotent=0-calls, wal-ratchet=1->5, pending-create=OK, retry-403+per-tool-quota=OK, manifest=%d/%d targets, pull-inbox=OK, push-outbox=OK, section-parser+lcs-diff=OK, delta-batch+auto-heal=OK, pgid-timeout+32KiB-cap+quota-cache+sjf=OK)\n",
 		len(realM.Targets), expectedTargets)
 	return nil
 }
@@ -2861,8 +3182,10 @@ func main() {
 	syncFlag := flag.Bool("sync", false, "Execute hardened Drive WAL sync with per-tool quota probe & exponential backoff")
 	pullInboxFlag := flag.Bool("pull-inbox", false, "Pull Google Drive Mobile_Inbox via agy-bridge and mirror new 0:AWAIT captures to scratchpads/active")
 	pushOutboxFlag := flag.Bool("push-outbox", false, "Push PC_TO_PHONE_OUTBOX_LIVE.md to Google Drive BigHouse_Living_Bridge/Mobile_Outbox in-place")
-	selfTestFlag := flag.Bool("self-test", false, "Run offline 8-section self-test harness and validate bridge target manifest")
-	skipPackFlag := flag.Bool("skip-pack", false, "Skip pre-sync cpi-si pack and .links/ refresh")
+	selfTestFlag := flag.Bool("self-test", false, "Run offline 9-section self-test harness and validate bridge target manifest")
+	skipPackFlag := flag.Bool("skip-pack", false, "Skip pre-sync cpi-si pack and .links/ check")
+	refreshLinksFlag := flag.Bool("refresh-links", false, "Regenerate .links/ static GitHub atlas before sync (default false: read-only check)")
+	cmdTimeoutFlag := flag.Duration("cmd-timeout", 0, "Override subprocess timeout (default 0: tiered 45s/90s/180s with PGID kill)")
 	offlineFlag := flag.Bool("offline", false, "Skip live readonly GCP quota probes")
 	forceFlag := flag.Bool("force", false, "Force mutation even when local SHA-256 matches WAL")
 	fullImportFlag := flag.Bool("full-import", false, "Bypass incremental Google Docs section-delta patching and use fast lossless import-md")
@@ -2913,12 +3236,13 @@ func main() {
 		manifestPath:   manifestPath,
 		manifest:       m,
 		walPath:        walPath,
-		runner:         defaultCmdRunner,
+		runner:         newBoundedCmdRunner(*cmdTimeoutFlag),
 		sleepFn:        time.Sleep,
 		backoffs:       defaultBackoffSchedule,
 		maxRetries:     *maxRetriesFlag,
 		targetFilter:   strings.TrimSpace(*targetFlag),
 		fullImportOnly: *fullImportFlag,
+		refreshLinks:   *refreshLinksFlag,
 		out:            os.Stdout,
 		errOut:         os.Stderr,
 	}

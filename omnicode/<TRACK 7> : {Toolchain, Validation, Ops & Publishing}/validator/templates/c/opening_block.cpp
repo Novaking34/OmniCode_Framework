@@ -7,7 +7,7 @@
 // || | - [O.1]    [MIN/REQ] File Doc & Self-Hdr  : Hoverable @file doc + paired self-header #include (no once-guard).  | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Freestanding Firewall: C++17+ check, <cstddef>/<cstdint>/<type_traits> & module namespace. | || [O.0] ITEM_2    ||
 // || | - [O.3]    [MIN/REQ] TU Private Constexpr : Anonymous-namespace ABI lock (O.3.1) + host width/trit probes (3.2).| || [O.0] ITEM_3    ||
-// || | - [O.4]    [STD]     Config, Fallback, POD: __has_include seam (O.4.1), clamps (4.2) & TU-private state (O.4.3).| || [O.0] ITEM_4    ||
+// || | - [O.4]    [STD]     Config, Fallback, POD: __has_include seam, clamps, UnitState & 16B UnitProofSheet POD.     | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Aud Model & Gate : Tri-audience TU model + verified class=cpp_opening.unit posture.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Self-Header Anchor | Z=0 THRESHOLD ]----------------------------------------+ || [REQ] O.1 GUARD ||
@@ -135,15 +135,38 @@ constexpr std::uint32_t kUnitRevPin = 5U;                                       
 #error "TU fallback RETRY_CAP breached absolute retry ceiling"                                                       // | || [O.4.2] ERR_RTY ||
 #endif                                                                                                               // | || [O.4.2] END_RTY ||
 // || | ---[ O.4.3: TU-Private Anonymous-Namespace Opaque State & W^X .rodata Fallback ([STD]) ]----------------------- | || [O.4.3] ONTOLOGY||
-// || | - - [ Group O.4.3.a: 16B Standard-Layout UnitState & Read-Only Survival Fallback ] - - - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
+// || | - - [ Group O.4.3.a: 16B UnitState, 16B UnitProofSheet & Read-Only Survival Fallback ] - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
 namespace {                                                                                                          // | || [O.4.3] ANON_OP ||
-/** @brief TU-private 16B standard-layout state descriptor kept hidden from public .hpp ABI. */                      // | || [O.4.3] DOC_CTX ||
+/**
+ * @brief TU-private 16B standard-layout state descriptor kept hidden from public .hpp ABI.
+ *
+ * Verified at compile time in Block 4 `A.1` via `unit_state_valid(kUnitFallbackState)`.
+ */                                                                                                                  // | || [O.4.3] DOC_CTX ||
 struct alignas(4) UnitState {                                                                                        // | || [O.4.3] CTX_STR ||
   std::uint32_t rev_tag;      /**< Interface rev lock matched against kUnitRevPin (bytes 0..3). */                   // | || [POD] REV_TAG   ||
   std::uint32_t batch_cap;    /**< Active batch capacity inside fallback corridor (bytes 4..7). */                   // | || [POD] BATCH_CAP ||
   std::uint32_t retry_cap;    /**< Active retry budget bounded by kUnitRetryAbsMax (bytes 8..11). */                 // | || [POD] RETRY_CAP ||
   std::uint32_t cfg_injected; /**< Provenance latch (0 = fallback, 1 = injected; bytes 12..15). */                   // | || [POD] INJECTED  ||
 };                                                                                                                 // ==| || [POD] END_CTX   ||
+/**
+ * @brief TU-private 16B standard-layout ProofSheet sealing Block 4 TU criteria & earned baton.
+ *
+ * Synthesized once (`1x`) in Block 4 `A.5` `unit_proof_sheet` and consumed by Block 5 `C.1` and
+ * `C.4` without re-running TU self-audit or edge probes.
+ */                                                                                                                  // | || [O.4.3] DOC_PS  ||
+struct alignas(4) UnitProofSheet {                                                                                   // | || [O.4.3] PS_STR  ||
+  std::uint32_t earned_baton;    /**< Non-zero baton iff valid & non-fault (bytes 0..3). */                          // | || [POD] PS_BATON  ||
+  std::uint16_t criteria_mask;   /**< 4-bit section pass bitmask (0x000F clean; bytes 4..5). */                      // | || [POD] PS_MASK   ||
+  std::uint16_t escalation_code; /**< Rank-0 error code kErr* (bytes 6..7). */                                       // | || [POD] PS_ESC    ||
+  std::int8_t sec1_verify;       /**< Section 1 Always-Pass verdict (+1/-1/-2; byte 8). */                           // | || [POD] PS_SEC1   ||
+  std::int8_t sec2_validate;     /**< Section 2 Never-Fail verdict (+1/-1; byte 9). */                               // | || [POD] PS_SEC2   ||
+  std::int8_t sec3_triad;        /**< Section 3 Triad-Gate verdict (+1/0/-1/-2; byte 10). */                         // | || [POD] PS_SEC3   ||
+  std::int8_t sec4_emerge;       /**< Section 4 Edge-Probe verdict (+1/-1; byte 11). */                              // | || [POD] PS_SEC4   ||
+  std::int8_t validity;          /**< Structural validity (+1 valid, -1 invalid, -2 halt; 12). */                    // | || [POD] PS_VALID  ||
+  std::int8_t soundness;         /**< Runtime soundness (+1 full, 0 await, -1 fault; byte 13). */                    // | || [POD] PS_SOUND  ||
+  std::int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                        // | || [POD] PS_T4     ||
+  std::uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                           // | || [POD] PS_PAD    ||
+};                                                                                                                 // ==| || [POD] END_PS    ||
 /** @brief W^X read-only .rodata survival fallback descriptor for zero-heap C++ TU startup. */                       // | || [O.4.3] DOC_ROD ||
 [[maybe_unused]] constexpr UnitState kUnitFallbackState{                                                             // | || [O.4.3] ROD_OPN ||
   kUnitRevPin, OMNI_CPP_UNIT_IDEAL_BATCH, OMNI_CPP_UNIT_RETRY_CAP, OMNI_CPP_UNIT_CFG_INJECTED                        // | || [O.4.3] ROD_VAL ||
