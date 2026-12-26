@@ -274,7 +274,7 @@ Every figure in this journal was verified directly on disk after final edits:
 3. Cross-Surface Quarantine, BIOS & Bridge Checks:
    - scripts/agy_cloud_setup.sh   : MODE-A WORKSTATION (cipher.rs active) | AUDIT OK +1:PROCEED
    - Go cpi-si -race + preflight  : 19/19 gates PASS (pack.go + airlock.go cipher.rs tests PASS)
-   - sync_drive_bridge --self-test: PASS 9/9 (55/55 targets)
+   - sync_drive_bridge --self-test: PASS 9/9 (59/59 targets)
 ```
 
 Verify this journal natively inside `.agents/`:

@@ -196,7 +196,7 @@ staged organic skeletons honestly:
 | [Track 7][t7-spec] | **Active** | `18` auditors, `14` rules, `108/108` tpls, `20` fmt, `534+13` |
 | Tracks `1,2,4,5,6` | **Staged** | Organic skeletons awaiting Strangler Fig graduation |
 | `docs/` | **Active** | `5` Volumes -> `13` Books -> `55` Chapters, `archive/` & media |
-| [.agents/][bios-doc] | **Active** | `16` skills, `6` Games, Go CLI (`19/19`), `55`-target bridge |
+| [.agents/][bios-doc] | **Active** | `16` skills, `6` Games, Go CLI (`19/19`), `59`-target bridge |
 
 ### The 8-Track Boot-to-App Spine
 

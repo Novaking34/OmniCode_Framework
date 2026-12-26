@@ -336,7 +336,7 @@ BLOCK 5: CLOSING BLOCK
   `5/5 +1:STANDARD` incl. local `--close` V2-sealed `src/scripture/cipher.rs`, Clean Water Filter `0x003E` with
   `110` Stage-1 diagnostic links, `70/141` crate / `85/167` Track 7 `+1:STANDARD`, `534` Mode A / `528` Mode B Rust
   + `13` Go tests, staged `validator/omniscaffold/` `21` dirs & `omnicheck/tests/` Pass-2 mirror `43` dirs,
-  `55`-target Drive WAL bridge `9/9`, `19/19` Go `cpi-si` preflight gates, `16/16` skills synced, `Journal 041` &
+  `59`-target Drive WAL bridge `9/9`, `19/19` Go `cpi-si` preflight gates, `16/16` skills synced, `Journal 041` &
   Christmas study `HOL-001` recorded); **Rung `6` (`src/auditors/framework/` decomposition & live DAR wiring) ->
   `Rungs 7..12` -> `validator/omniscaffold/` -> `infra/omni/`** stand ready at `0:AWAIT` ahead of Post-Wave-D
   Track 0 header polish.

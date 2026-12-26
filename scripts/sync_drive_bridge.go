@@ -1,6 +1,6 @@
 // =============================================================================
 // BLOCK 1: METADATA BLOCK
-// ( Hardened 55-Target Workspace-to-Google-Drive Atomic WAL Bridge Conductor )
+// ( Hardened 59-Target Workspace-to-Google-Drive Atomic WAL Bridge Conductor )
 // =============================================================================
 // @project       OmniCode Framework / Big House Ecosystem
 // @file          scripts/sync_drive_bridge.go
@@ -11,14 +11,14 @@
 // @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-12-16
-// @updated       2026-12-24
+// @updated       2026-12-25
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Living Bridge (55 Workspace Drive Targets + Atomic WAL)
+// @system        OmniCode Living Bridge (59 Workspace Drive Targets + Atomic WAL)
 // @role          SHA-256 Gated, Per-Tool Quota Probed, Exponential-Backoff Sync
 // @maturity      Rev 5 Operational Hardening (Post-Interrupted-Sync Fire-Drill)
 // @chassis       go1.26-stdlib | zero-external-deps | atomic-rename-wal
-// @scale         O(N_targets=55) local SHA-256 scan; O(N_drifted) Drive writes
+// @scale         O(N_targets=59) local SHA-256 scan; O(N_drifted) Drive writes
 // @seams         in: scripts/drive_bridge_targets.json | out: target/drive_bridge_wal.json
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Independent per-tool GCP quota-project probe: activates
@@ -59,7 +59,7 @@ import (
 const (
 	defaultManifestRel   = "scripts/drive_bridge_targets.json"
 	defaultMaxRetries    = 4
-	expectedTargets      = 55
+	expectedTargets      = 59
 	pendingCreateDriveID = "PENDING_CREATE"
 	walSchemaVersion     = "1.2.0"
 
@@ -72,6 +72,7 @@ const (
 
 	syncModeDeltaBatch = "delta_batch"
 	syncModeFullImport = "full_import"
+	syncModeDocCreate  = "doc_create"
 	syncModeRawUpdate  = "raw_update"
 	syncModeRawCreate  = "raw_create"
 	syncModeBackfilled = "backfilled"
@@ -1358,7 +1359,7 @@ func (e *syncEngine) mutateTargetWithRetry(t bridgeTarget, absPath string, rawSi
 
 	// Attempt surgical section-delta batch patch first for Google Docs when
 	// prior section hashes exist and preamble is unchanged.
-	if t.Kind == kindGDoc && !e.fullImportOnly && !force && hasPrev && parsed.Sectionable &&
+	if t.Kind == kindGDoc && t.DriveID != pendingCreateDriveID && !e.fullImportOnly && !force && hasPrev && parsed.Sectionable &&
 		len(prev.Sections) > 0 && prev.PreambleSHA256 != "" && prev.PreambleSHA256 == parsed.PreambleSHA256 {
 		deltaOut, ok := e.tryMutateGDocDelta(t.ID, t.DriveID, parsed, prev.Sections, rawSize, quota)
 		outcome.Retries += deltaOut.Retries
@@ -1400,16 +1401,34 @@ func (e *syncEngine) mutateTargetWithRetry(t bridgeTarget, absPath string, rawSi
 			}
 		case kindGDoc:
 			bin = "gdocs"
-			syncMode = syncModeFullImport
-			args = []string{
-				"mutate", "import-md", absPath,
-				"--update", t.DriveID,
-				"--title", t.Title,
-				"--pageless=true",
-				"--render-diagrams=false",
-				"--render-math=false",
-				"--auto-fit-tables=false",
-				"--polish-layout=false",
+			if t.DriveID == pendingCreateDriveID {
+				if strings.TrimSpace(t.ParentFolderID) == "" {
+					return outcome, fmt.Errorf("target %s has %s without parent_folder_id", t.ID, pendingCreateDriveID)
+				}
+				syncMode = syncModeDocCreate
+				args = []string{
+					"mutate", "import-md", absPath,
+					"--folder", t.ParentFolderID,
+					"--title", t.Title,
+					"--pageless=true",
+					"--render-diagrams=false",
+					"--render-math=false",
+					"--auto-fit-tables=false",
+					"--polish-layout=false",
+					"--json",
+				}
+			} else {
+				syncMode = syncModeFullImport
+				args = []string{
+					"mutate", "import-md", absPath,
+					"--update", t.DriveID,
+					"--title", t.Title,
+					"--pageless=true",
+					"--render-diagrams=false",
+					"--render-math=false",
+					"--auto-fit-tables=false",
+					"--polish-layout=false",
+				}
 			}
 			if quota.GDocsDedicated && quota.ProjectID != "" {
 				args = append(args, "--project="+quota.ProjectID)
@@ -1423,7 +1442,7 @@ func (e *syncEngine) mutateTargetWithRetry(t bridgeTarget, absPath string, rawSi
 
 		out, err := e.runner(e.repoRoot, bin, args...)
 		if err == nil {
-			if syncMode == syncModeRawCreate {
+			if syncMode == syncModeRawCreate || syncMode == syncModeDocCreate {
 				newID := extractAnyDriveID(out)
 				if newID == "" {
 					return outcome, fmt.Errorf("could not parse uploaded Drive ID for %s from: %s", t.ID, strings.TrimSpace(out))
@@ -1745,11 +1764,11 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 			modeHint := t.Kind
 			actionVerb := "update"
 			destLabel := t.DriveID
-			if t.Kind == kindGDriveRaw && t.DriveID == pendingCreateDriveID {
+			if t.DriveID == pendingCreateDriveID {
 				actionVerb = "create"
 				destLabel = "parent:" + t.ParentFolderID
 			}
-			if t.Kind == kindGDoc && !e.fullImportOnly && !force && ok && parsed.Sectionable &&
+			if t.Kind == kindGDoc && t.DriveID != pendingCreateDriveID && !e.fullImportOnly && !force && ok && parsed.Sectionable &&
 				len(prev.Sections) > 0 && prev.PreambleSHA256 == parsed.PreambleSHA256 {
 				modeHint = "gdoc:delta"
 			}
@@ -1833,6 +1852,10 @@ func (e *syncEngine) runSync(group string, dryRun bool, skipPack bool, offline b
 			stats.FullImported++
 			_, _ = fmt.Fprintf(e.out, "[SYNCED] %-24s (gdoc:fast  | %s) sha=%s bytes=%d\n",
 				t.ID, outcome.QuotaMode, sum[:12], size)
+		case syncModeDocCreate:
+			stats.FullImported++
+			_, _ = fmt.Fprintf(e.out, "[CREATE] %-24s (gdoc:fast  | %s) drive_id=%s sha=%s bytes=%d\n",
+				t.ID, outcome.QuotaMode, t.DriveID, sum[:12], size)
 		case syncModeRawCreate:
 			stats.RawUpdated++
 			_, _ = fmt.Fprintf(e.out, "[CREATE] %-24s (%-10s | %s) drive_id=%s sha=%s bytes=%d\n",
@@ -1872,14 +1895,15 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 	}
 	defer os.RemoveAll(tmpRoot)
 
-	// Prepare 5 synthetic files sized strictly ascending (t1 < t2 < t3 < t4 < t5)
-	// so Shortest-Job-First runs t1_doc -> t2_manifest -> t3_grammar -> t4_links -> t5_pending.
+	// Prepare 6 synthetic files sized strictly ascending (t1 < t2 < t3 < t4 < t5 < t6)
+	// so Shortest-Job-First runs t1_doc -> t2_manifest -> t3_grammar -> t4_links -> t5_pending -> t6_pending_doc.
 	files := map[string]string{
 		"pack/01.md":                        "# Pack 01\nhi\n",
 		"pack/KNOWLEDGE_PACK_MANIFEST.json": "{\"coordinate\":\"0.2.0-dev\",\"pack_count\":7}\n",
 		"lang/GRAMMAR.md":                   "# Grammar\nA <--! B\n# Balanced ternary rule specs\n",
 		"links/README.md":                   "# Links\nstatic raw github urls for atlas index and sync\n",
 		"links/batch_new_p2.txt":            "https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md\n",
+		"pack/06_part02.md":                 "# Pack 06 Part 2\nSplit knowledge pack document validating PENDING_CREATE Google Doc import-md --folder support.\n",
 	}
 	for rel, body := range files {
 		full := filepath.Join(tmpRoot, filepath.FromSlash(rel))
@@ -1901,6 +1925,7 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 			{ID: "t3_grammar", Group: "lang_ref_docs", Kind: kindGDoc, LocalPath: "lang/GRAMMAR.md", DriveID: "DOC_G", Title: "GRAMMAR"},
 			{ID: "t4_links", Group: "links_root", Kind: kindGDriveRaw, LocalPath: "links/README.md", DriveID: "RAW_L"},
 			{ID: "t5_pending", Group: "links_batches", Kind: kindGDriveRaw, LocalPath: "links/batch_new_p2.txt", DriveID: pendingCreateDriveID, ParentFolderID: "FLD_BATCHES"},
+			{ID: "t6_pending_doc", Group: "knowledge_docs", Kind: kindGDoc, LocalPath: "pack/06_part02.md", DriveID: pendingCreateDriveID, ParentFolderID: "FLD_DOCS", Title: "Pack 06 Part 2"},
 		},
 	}
 	synthManifestPath := filepath.Join(tmpRoot, "manifest.json")
@@ -1912,12 +1937,12 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 	// - gdrive dedicated quota succeeds while gdocs returns SERVICE_DISABLED -> clean per-tool fallback;
 	// - mid-flight hard failure on t2_manifest (first pass) preserves t1_doc in WAL;
 	// - resume pass simulates 403 RATE_LIMIT_EXCEEDED once on t3_grammar, retries and succeeds,
-	//   and auto-creates t5_pending (PENDING_CREATE -> NEW_RAW_55555) persisting manifest.json;
+	//   and auto-creates t5_pending (NEW_RAW_55555) & t6_pending_doc (NEW_DOC_66666) persisting manifest.json;
 	// - third pass proves 0-upload idempotency including KNOWLEDGE_PACK_MANIFEST.json.
 	failT2Once := true
 	rateLimitT3Once := true
 	var calls []string
-	var gdriveSawQuota, gdocsSawNoQuota, sawPendingUpload bool
+	var gdriveSawQuota, gdocsSawNoQuota, sawPendingUpload, sawPendingDocCreate bool
 
 	mockRunner := func(_ string, name string, args ...string) (string, error) {
 		joined := name + " " + strings.Join(args, " ")
@@ -1945,6 +1970,10 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		if name == "gdocs" && len(args) >= 3 && args[0] == "mutate" {
 			if !strings.Contains(joined, "--project=") {
 				gdocsSawNoQuota = true
+			}
+			if strings.Contains(joined, "--folder FLD_DOCS") && strings.Contains(joined, "--json") {
+				sawPendingDocCreate = true
+				return `{"documentId":"NEW_DOC_66666"}`, nil
 			}
 			if strings.Contains(joined, "--update DOC_G") && rateLimitT3Once {
 				rateLimitT3Once = false
@@ -1979,24 +2008,24 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		return fmt.Errorf("[SEC 2] WAL after interrupt mismatch: %+v err=%v", wal1.Targets, err)
 	}
 
-	// Pass 2: Resume strictly skips t1_doc, commits t2..t5, retries 403 once on t3_grammar,
-	// and mints NEW_RAW_55555 into manifest.json for t5_pending.
+	// Pass 2: Resume strictly skips t1_doc, commits t2..t6, retries 403 once on t3_grammar,
+	// and mints NEW_RAW_55555 & NEW_DOC_66666 into manifest.json for t5_pending & t6_pending_doc.
 	st2, err := eng.runSync("all", false, true, false, false, synthManifest.GCPProjectID)
-	if err != nil || st2.Unchanged != 1 || st2.Published != 4 || st2.Retries != 1 {
+	if err != nil || st2.Unchanged != 1 || st2.Published != 5 || st2.Retries != 1 {
 		return fmt.Errorf("[SEC 3] resume mismatch: st=%+v err=%v", st2, err)
 	}
-	if !gdriveSawQuota || !gdocsSawNoQuota || !sawPendingUpload {
-		return fmt.Errorf("[SEC 3] per-tool quota/pending-create failed: gdrive=%v gdocs=%v pending=%v", gdriveSawQuota, gdocsSawNoQuota, sawPendingUpload)
+	if !gdriveSawQuota || !gdocsSawNoQuota || !sawPendingUpload || !sawPendingDocCreate {
+		return fmt.Errorf("[SEC 3] per-tool quota/pending-create failed: gdrive=%v gdocs=%v pendingRaw=%v pendingDoc=%v", gdriveSawQuota, gdocsSawNoQuota, sawPendingUpload, sawPendingDocCreate)
 	}
 	reloadedM, err := loadManifest(synthManifestPath)
-	if err != nil || reloadedM.Targets[4].DriveID != "NEW_RAW_55555" {
+	if err != nil || reloadedM.Targets[4].DriveID != "NEW_RAW_55555" || reloadedM.Targets[5].DriveID != "NEW_DOC_66666" {
 		return fmt.Errorf("[SEC 3] PENDING_CREATE DriveID not persisted to manifest: %+v err=%v", reloadedM.Targets, err)
 	}
 
 	// Pass 3: Full idempotency (0 uploads AND 0 remote calls via pre-network WAL fast-path).
 	beforeCalls := len(calls)
 	st3, err := eng.runSync("all", false, true, false, false, synthManifest.GCPProjectID)
-	if err != nil || st3.Published != 0 || st3.Unchanged != 5 {
+	if err != nil || st3.Published != 0 || st3.Unchanged != 6 {
 		return fmt.Errorf("[SEC 1] idempotency pass mismatch: st=%+v err=%v", st3, err)
 	}
 	if len(calls) != beforeCalls {
@@ -2025,8 +2054,8 @@ func runSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 		seenIDs[t.ID] = true
 		seenLocalPaths[filepath.ToSlash(t.LocalPath)] = true
 		if t.DriveID == pendingCreateDriveID {
-			if t.Kind != kindGDriveRaw || strings.TrimSpace(t.ParentFolderID) == "" {
-				return fmt.Errorf("[SEC 4] %s requires kind=%s and parent_folder_id on %s", pendingCreateDriveID, kindGDriveRaw, t.ID)
+			if (t.Kind != kindGDriveRaw && t.Kind != kindGDoc) || strings.TrimSpace(t.ParentFolderID) == "" {
+				return fmt.Errorf("[SEC 4] %s requires kind=%s|%s and parent_folder_id on %s", pendingCreateDriveID, kindGDriveRaw, kindGDoc, t.ID)
 			}
 		} else {
 			pairKey := t.Kind + ":" + t.DriveID

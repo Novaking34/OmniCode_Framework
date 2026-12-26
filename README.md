@@ -155,7 +155,7 @@ Versions are **macro state coordinates**, not raw commit counters: Slot 1 (`M`) 
   `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..5` (`0x003F`
   Option A `+1:STANDARD`, `108/108` living templates, `20` `fmt` profiles, `18` auditors, Mode A/B
   `scripture/`, `534` Mode A / `528` Mode B Rust + `13` Go tests, staged `omniscaffold/`),
-  V2-sealed Makefiles & READMEs, and `55`-target bridge.
+  V2-sealed Makefiles & READMEs, and `59`-target bridge.
 * `v1.0.0` (`100%`): First full stable revolution complete (`80` ticks ahead -- zero rush).
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
@@ -217,7 +217,7 @@ flowchart TD
 | Legacy Root (`T0..5`) | Rust, ASM, C | `v0.1.3` VM, lexicon & DAR graduating cleanly |
 | [FaithNet/][fn-readme] | Go 1.26 (`0` deps) | Offline-first `FNP/1` (`512B`), `Tryte5` & AP |
 | [Tenebris][tl-readme] | ISO `C23/C11`, Rust | Cornerstone engine & flagship RPG cartridge |
-| [BIOS][bios-root], [.links][links-root] | Go, MD, TOML | `16` skills, `6` Games, `55`-target WAL |
+| [BIOS][bios-root], [.links][links-root] | Go, MD, TOML | `16` skills, `6` Games, `59`-target WAL |
 <!-- --------------------------------------------------------- end::theorem-topology-inventory[] -->
 <!-- ---[ T.2: VERIFIED QUICK-START COMMANDS ]-------------------- tag::theorem-quickstart-cli[] -->
 
@@ -266,7 +266,7 @@ bash omnicode/.agents/tools/cpi-si/runners/run.sh audit
 * **Tenebris-and-Lux (`C23/C11`):**
   `(cd Tenebris-and-Lux && cmake -B build && ctest --test-dir build)`
 * **Legacy Root Host VM (`v0.1.3`):** `cargo test -- --test-threads=1` and `cargo run -- repl`
-* **Hardened Drive WAL Bridge (`55` targets):** `go run scripts/sync_drive_bridge.go --self-test`
+* **Hardened Drive WAL Bridge (`59` targets):** `go run scripts/sync_drive_bridge.go --self-test`
 <!-- --------------------------------------------------------- end::theorem-sibling-navigation[] -->
 <!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 
@@ -305,7 +305,7 @@ empirical floor preventing drift.
   `18` auditors, `14` rule files, `108/108` `v0.2.0-dev` living templates, `20` `fmt` profiles,
   `534` Mode A / `528` Mode B tests) & Go `omni` (`baton.go`, `13`)
 - [x] Seal root & `omnicode/Makefile` plus `omnicode/README.{adoc,md}` & root `README.md` (`V2`)
-- [x] Harden `55`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
+- [x] Harden `59`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
   `.pack_inputs_cache.json`, read-only `.links/` default)
 - [ ] Plan & modularize Track 7 Go conductor `infra/omni/` (Stage III Part B)
 - [ ] Complete Post-Wave-D slow block-by-block C header polish & Track `1..6` clean-room graduation

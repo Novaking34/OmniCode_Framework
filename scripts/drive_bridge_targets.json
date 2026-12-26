@@ -8,11 +8,11 @@
     "version": "0.2.0-dev",
     "interface_rev": "Rev 5",
     "created": "2026-12-16",
-    "updated": "2026-12-24",
-    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
+    "updated": "2026-12-25",
+    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise \u0026 Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
-    "role": "Canonical 55-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference & .links/ mirrors.",
-    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 55 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating and PENDING_CREATE auto-upload targets for newly split .links/ batches) are tracked here."
+    "role": "Canonical 59-target registry for workspace-owned Drive Docs, Raw Packs, Language Reference \u0026 .links/ mirrors.",
+    "notes": "Pack 07_antigravity_skills_and_bridge.md assembles external ~/.gemini/config files and remains owned by agy-bridge; all 59 workspace-owned Drive artifacts (including KNOWLEDGE_PACK_MANIFEST.json for 0-upload no-op SHA-256 gating, multi-part Pack 06 split docs/raws, and PENDING_CREATE auto-upload targets for newly split .links/ batches and Google Docs) are tracked here."
   },
   "gcp_project_id": "gen-lang-client-0301097218",
   "wal_rel_path": "omnicode/target/drive_bridge_wal.json",
@@ -21,8 +21,8 @@
     "knowledge_docs": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
     "knowledge_raw": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh",
     "lang_ref": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
-    "links_root": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV",
-    "links_batches": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    "links_batches": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI",
+    "links_root": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
   },
   "targets": [
     {
@@ -32,7 +32,7 @@
       "local_path": "omnicode/target/knowledge_pack/01_bios_identity_and_host.md",
       "drive_id": "1kJ027XoMX9OLm17yq1Xaxx5q8tKfh274u7DBObKvr8Y",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "01 - BIOS Identity, Voice & Host Calibration"
+      "title": "01 - BIOS Identity, Voice \u0026 Host Calibration"
     },
     {
       "id": "kp_doc_02",
@@ -41,7 +41,7 @@
       "local_path": "omnicode/target/knowledge_pack/02_silas_workshop_journals.md",
       "drive_id": "1w_b2rPwpap8s71W6DhFEi6tAbNn6w1eyAJM9ArF8gcE",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "02 - Silas Oren Reflective & Architecture Journals"
+      "title": "02 - Silas Oren Reflective \u0026 Architecture Journals"
     },
     {
       "id": "kp_doc_03",
@@ -50,7 +50,7 @@
       "local_path": "omnicode/target/knowledge_pack/03_living_grammar_and_lineage.md",
       "drive_id": "1T1f8M_ZirLvXAYNCy-ERzWizRWwwhRT1XCE0KMVQ0Y8",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "03 - OmniCode Living Grammar & Provenance Lineage"
+      "title": "03 - OmniCode Living Grammar \u0026 Provenance Lineage"
     },
     {
       "id": "kp_doc_04",
@@ -59,7 +59,7 @@
       "local_path": "omnicode/target/knowledge_pack/04_plans_and_offshoots.md",
       "drive_id": "1xdH2htBy6vc8Jtnwo022AZU1cX7PoZAhCHqLuK-BkUM",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "04 - Active Runway, Vision & Offshoot Plans"
+      "title": "04 - Active Runway, Vision \u0026 Offshoot Plans"
     },
     {
       "id": "kp_doc_05",
@@ -68,16 +68,25 @@
       "local_path": "omnicode/target/knowledge_pack/05_empirical_reports_and_skills.md",
       "drive_id": "1DWdzWlN7IxgceEpj6SGyYbId77Cc-A5z5QrfdzhPMY4",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "05 - Empirical Dissertation Reports & Operational Skills"
+      "title": "05 - Empirical Dissertation Reports \u0026 Operational Skills"
     },
     {
       "id": "kp_doc_06",
       "group": "knowledge_docs",
       "kind": "gdoc",
-      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs.md",
+      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part01.md",
       "drive_id": "1yg1yczXYi4FT0_KiYUM7ua7drX02idrkt5lJMVF1uCw",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "06 - OmniCode Language Specs & Track Architecture"
+      "title": "06 - OmniCode Language Specs \u0026 Track Architecture (Part 01)"
+    },
+    {
+      "id": "kp_doc_06_p2",
+      "group": "knowledge_docs",
+      "kind": "gdoc",
+      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part02.md",
+      "drive_id": "1nCR12KEOJrY17OpPFHMfNEAqkjYrOLZ7JP5ayxno1mo",
+      "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "title": "06 - OmniCode Language Specs \u0026 Track Architecture (Part 02)"
     },
     {
       "id": "kp_doc_08",
@@ -86,7 +95,7 @@
       "local_path": "omnicode/target/knowledge_pack/08_visual_repo_atlas.md",
       "drive_id": "13dJofgzAKYJy364TH9dHdE5ctahGbWwUCQ-KeGlnwn4",
       "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
-      "title": "08 - Big House Visual Repo Atlas & Static GitHub Links"
+      "title": "08 - Big House Visual Repo Atlas \u0026 Static GitHub Links"
     },
     {
       "id": "kp_raw_01",
@@ -132,8 +141,16 @@
       "id": "kp_raw_06",
       "group": "knowledge_raw",
       "kind": "gdrive_raw",
-      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs.md",
+      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part01.md",
       "drive_id": "1tMuutuYwVaB6rX7FyQmlE03G7rheYmOX",
+      "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+    },
+    {
+      "id": "kp_raw_06_p2",
+      "group": "knowledge_raw",
+      "kind": "gdrive_raw",
+      "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part02.md",
+      "drive_id": "1e5J8uBJ0nrpEbHmxvqlDCLdc5-l-a6F7",
       "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
     },
     {
@@ -313,7 +330,7 @@
       "group": "links_batches",
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_01_track0_manifests_data_config_p2.txt",
-      "drive_id": "PENDING_CREATE",
+      "drive_id": "12CWB1VY-AyuTMAeZ9zUAGODCmUw1-wio",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
@@ -337,7 +354,7 @@
       "group": "links_batches",
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p2.txt",
-      "drive_id": "PENDING_CREATE",
+      "drive_id": "1jo7Rwh68X3gCfELikxHAH5a_slHnLvmO",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
@@ -345,7 +362,7 @@
       "group": "links_batches",
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p3.txt",
-      "drive_id": "PENDING_CREATE",
+      "drive_id": "1Y-y58QpRtXU_zIcD2AZNjxKdGWQwq-VH",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
@@ -393,7 +410,23 @@
       "group": "links_batches",
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p4.txt",
-      "drive_id": "PENDING_CREATE",
+      "drive_id": "1HCmBOAhf0X3LRJFkEpRRDjLOgrh7JWHU",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_05_p5",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p5.txt",
+      "drive_id": "1HeZ5u8gSalvfjj9sTbOcVY3IoG_EK_m6",
+      "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+    },
+    {
+      "id": "links_batch_05_p6",
+      "group": "links_batches",
+      "kind": "gdrive_raw",
+      "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p6.txt",
+      "drive_id": "1nQ03nqJZfweH64YZPjjoaCBJSooaJYnw",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
@@ -457,7 +490,7 @@
       "group": "links_batches",
       "kind": "gdrive_raw",
       "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p7.txt",
-      "drive_id": "PENDING_CREATE",
+      "drive_id": "1k4_PoF1hQn4NXCIwmoEuXl2bk_JvullZ",
       "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
     },
     {
