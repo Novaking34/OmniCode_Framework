@@ -33,7 +33,7 @@
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-12-25                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-25                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-27                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -42,7 +42,7 @@
 # || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Track 7 Clean-Room Validator (`omnicheck`) & Toolchain                                   | || [M.4] SYSTEM    ||
 # || | @role          Pin omnicheck Rung 0..12 Ladder, Parallel Wings, Earned Batons & Cycle-Free Seams                 | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; Rungs 0..5 +1:STANDARD | Rungs 6..12 Pass-2 Queued)            | || [M.4] MATURITY  ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; Rungs 0..6 +1:STANDARD | Rungs 7..12 Pass-2 Queued)            | || [M.4] MATURITY  ||
 # || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
 # || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero-deps | zero_shebang                           | || [M.5] PROFILE   ||
@@ -96,7 +96,7 @@
 # || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
 # || | - [O.1]    [MIN/REQ] Schema Identity   : Passive `[schema]` table pinning `omnicheck_crate_registry` at Rank 1.  | || [O.0] ITEM_1    ||
 # || | - [O.2]    [STD]     Passivity Firewall: `[opening.policy]` W^X, zero-dep, offline & zero-Python booleans.       | || [O.0] ITEM_2    ||
-# || | - [O.3]    [MIN/REQ] Ladder & Mask Pins: `[opening.pins]` Option A rulers, 13 rungs, 0x003F active & 0x7FFF full.| || [O.0] ITEM_3    ||
+# || | - [O.3]    [MIN/REQ] Ladder & Mask Pins: `[opening.pins]` Option A rulers, 13 rungs, 0x007F active & 0x7FFF full.| || [O.0] ITEM_3    ||
 # || | - [O.4]    [OPT/EXT] Scale Envelope    : `[opening.envelope]` MIN/IDEAL/MAX module caps for Pass-2 growth.       | || [O.0] ITEM_4    ||
 # || | - [O.5..6] [STD]     Tri-Aud & Gate    : Everyday + Intermediate + Senior/CPI-SI model + `@intake_posture`.      | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -115,7 +115,7 @@ rank = 1                                                                        
 version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
 coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
-status = "rungs_0_to_5_sealed_rungs_6_to_12_pass2_queued"                                                             # | || [O.1] STATUS    ||
+status = "rungs_0_to_6_sealed_rungs_7_to_12_pass2_queued"                                                             # | || [O.1] STATUS    ||
 passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] WX_SAFE   ||
 tablet_pair = "none_crate_ladder_blueprint"                                                                           # | || [O.1] PAIR      ||
 schema_tier = "standard"                                                                                              # | || [OPT/EXT] TIER  ||
@@ -134,7 +134,7 @@ allow_global_egress_default = false                                             
 zero_brick_read_only_probes = true                                                                                    # | || [O.2] READ_ONLY ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: [MIN/REQ] Immutable Option A Geometry & Crate Baton Pins | Z=0 PINS ]-----------------------------------+ || [MIN/REQ] O.3   ||
-# || | DOC: WHAT - Locks Option A rulers, 13-rung topology, 0x003F active baton & 0x7FFF full crate capstone ceiling.   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Locks Option A rulers, 13-rung topology, 0x007F active baton & 0x7FFF full crate capstone ceiling.   | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero magic rung counts or baton masks reach Block 3: every topology limit is declared upfront here.  | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - `[opening.pins]` scalars govern Block 3 `[[rungs]]`, `[relay.scales]` & `[[surfaces]]` records.      | || [O.3] DOC_HOW   ||
 # || | ---[ O.3.1: Geometry Rulers & Crate Baton Ceilings ([opening.pins]) ]------------------------------------------- | || [O.3.1] PINS    ||
@@ -145,36 +145,36 @@ vault_record_bytes = 144                                                        
 content_cols = 121                                                                                                    # | || [O.3] LUCAS=121 ||
 max_active_cols = 100                                                                                                 # | || [O.3] CODE=100  ||
 # || | - - [ Group O.3.1.b: Rung Counts, Baton Masks & Active Frontier Cursor ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
-active_baton_mask = 0x003F                                                                                            # | || [OPT/EXT] ACTV  ||
+active_baton_mask = 0x007F                                                                                            # | || [OPT/EXT] ACTV  ||
 full_crate_mask = 0x7FFF                                                                                              # | || [OPT/EXT] FULL  ||
 full_crate_bits = 0b0111_1111_1111_1111                                                                               # | || [OPT/EXT] BITS  ||
 rung_count = 13                                                                                                       # | || [O.3] RUNGS=13  ||
 root_file_count = 3                                                                                                   # | || [O.3] ROOTS=3   ||
 domain_folder_count = 8                                                                                               # | || [O.3] DIRS=8    ||
 auditor_capsule_count = 18                                                                                            # | || [O.3] AUD=18    ||
-active_rung = 5                                                                                                       # | || [O.3] CUR_R=5   ||
-next_rung = 6                                                                                                         # | || [O.3] NXT_R=6   ||
-next_target = "src/auditors/framework/"                                                                               # | || [O.3] NEXT_TGT  ||
+active_rung = 6                                                                                                       # | || [O.3] CUR_R=6   ||
+next_rung = 7                                                                                                         # | || [O.3] NXT_R=7   ||
+next_target = "src/fmt/"                                                                                              # | || [O.3] NEXT_TGT  ||
 frame = { cols = 143, bytes = 144, active_max = 100 }                                                                 # | || [OPT/EXT] INLN  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: [OPT/EXT] Pass-2 Module Growth Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]----------------------------+ || [OPT/EXT] O.4   ||
-# || | DOC: WHAT - Declares minimal rung count (13), Rung-5 baseline (146 files) & Pass-2 decomposed ceiling (175).     | || [O.4] DOC_WHAT  ||
+# || | DOC: WHAT - Declares minimal rung count (13), Rung-6 baseline (169 files) & Pass-2 decomposed ceiling (195).     | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: scale leaf decomposition cleanly here while Rung 0..12 DAG stays fixed. | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Governs Pass-2 monolith splitting across `[[tiers]]` & `[[rungs]]` without breaking root minimalism. | || [O.4] DOC_HOW   ||
 # || | ---[ O.4.1: Crate Decomposition Envelope ([opening.envelope]) ]------------------------------------------------- | || [O.4.1] ENVEL   ||
 # || | - - [ Group O.4.1.a: MIN / IDEAL / MAX Module Capacity Bounds ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [opening.envelope]                                                                                                    # | || [O.4] ENVELOPE  ||
 min_cap = 13                                                                                                          # | || [O.4] MIN=13    ||
-ideal_cap = 146                                                                                                       # | || [O.4] IDEAL=146 ||
-max_cap = 175                                                                                                         # | || [O.4] MAX=175   ||
-caps = { min = 13, ideal = 146, max = 175 }                                                                           # | || [OPT/EXT] CAPS  ||
+ideal_cap = 169                                                                                                       # | || [O.4] IDEAL=169 ||
+max_cap = 195                                                                                                         # | || [O.4] MAX=195   ||
+caps = { min = 13, ideal = 169, max = 195 }                                                                           # | || [OPT/EXT] CAPS  ||
 fallback_tier = "min"                                                                                                 # | || [O.4] FALLBACK  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
 # ||   : For Everyday Builders: Lists the crate's safety stops, rung count, and next file to upgrade before touching    : || [O.5] HUMAN     ||
 # ||   :   any Rust code, so Pass-2 work climbs cleanly from the ground floor up to the CLI binaries and test suites.   : || [O.5] HUMAN+    ||
-# ||   : For Intermediate Developers: Pins `active_baton_mask = 0x003F` (Rungs `0..5`: `build.rs`..`scripture/`), full  : || [O.5] INTERMED  ||
-# ||   :   and `next_target = "src/auditors/framework/"` so Track 7 validators, scaffolds & `infra/omni` stay synced.   : || [O.5] INTERMED+ ||
+# ||   : For Intermediate Developers: Pins `active_baton_mask = 0x007F` (Rungs `0..6`: `build.rs`..`framework/`), full  : || [O.5] INTERMED  ||
+# ||   :   and `next_target = "src/fmt/"` so Track 7 validators, scaffolds & `infra/omni` stay synced.                  : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Confines `[schema]`, W^X walls, 15-bit baton bounds & growth envelope    : || [O.5] ENGINE    ||
 # ||   :   inside Static Hemisphere X (`O.0..O.4`) with `toml_opening.registry` exact semantics before Block 3 DAG.     : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
@@ -198,7 +198,7 @@ fallback_tier = "min"                                                           
 # || |  | RUNG  9 (0x0800) CLI     : src/cli/{args,bundles,commands,mod}.rs (POSIX + DAR reporter)          |           | || [B.0] R09       ||
 # || |  | RUNG  8 (0x0400) TRACK   : src/auditors/track/{discovery,pairing,polyglot,mod} + auditors/mod.rs  |           | || [B.0] R08       ||
 # || |  | RUNG  7 (0x0380) WINGS   : 7A src/fmt/ :: 7B traditional/ (8x) -> 7C omnicode/ (4x) + lang/mod    |           | || [B.0] R07       ||
-# || |  | RUNG  6 (0x0040) FRAMEWK : src/auditors/framework/{metadata,opening,body,audit,closing,mod}       |           | || [B.0] R06       ||
+# || |  | RUNG  6 (0x0040) FRAMEWK : src/auditors/framework/{meta..clos,mod}       [+1:STANDARD SEALED]     |           | || [B.0] R06       ||
 # || |  | RUNG  4..5 (0x0030)      : [ R4 src/rules/ :: R5 src/scripture/ ]       [+1:STANDARD SEALED]     |            | || [B.0] R04_05    ||
 # || |  | RUNG  3 (0x0008) CORE    : src/core.rs (HygieneRulers + DarTicket)       [+1:STANDARD SEALED]     |           | || [B.0] R03       ||
 # || |  | RUNG  2 (0x0004) COMMON  : src/common/{ascii..contracts,mod}             [+1:STANDARD SEALED]   |             | || [B.0] R02       ||
@@ -226,14 +226,14 @@ budget = { rungs = 13, folders = 8, baton_bits = 15 }                           
 [[tiers]]                                                                                                             # | || [B.1.1] TIER_1  ||
 name = "ideal"                                                                                                        # | || [B.1.1] T1_NAME ||
 rank = 1                                                                                                              # | || [B.1.1] T1_RANK ||
-floor_cap = 146                                                                                                       # | || [B.1.1] T1_CAP  ||
-budget = { tracked_rs = 146, active_std = 80, pass2_queued = 66 }                                                     # | || [OPT/EXT] T1_BG ||
+floor_cap = 169                                                                                                       # | || [B.1.1] T1_CAP  ||
+budget = { tracked_rs = 169, active_std = 114, pass2_queued = 55 }                                                    # | || [OPT/EXT] T1_BG ||
 # || | ---[ B.1.2: Pass-2 Decomposed Target Ceiling & Relay Scales (max, relay.scales) ]------------------------------- | || [B.1.2] MAX_CAP ||
 # || | - - [ Group B.1.2.a: Rank 2 Full Pass-2 Decomposed Ceiling (max) ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 [[tiers]]                                                                                                             # | || [B.1.2] TIER_2  ||
 name = "max"                                                                                                          # | || [B.1.2] T2_NAME ||
 rank = 2                                                                                                              # | || [B.1.2] T2_RANK ||
-floor_cap = 175                                                                                                       # | || [B.1.2] T2_CAP  ||
+floor_cap = 195                                                                                                       # | || [B.1.2] T2_CAP  ||
 budget = { auditor_capsules = 18, test_dirs = 43, mask = 0x7FFF }                                                     # | || [OPT/EXT] T2_BG ||
 # || | - - [ Group B.1.2.b: Three Anti-Avalanche Baton Relay Scales ([relay.scales]) ] - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.b   ||
 [relay.scales]                                                                                                        # | || [B.1.2] RLY_TBL ||
@@ -358,18 +358,33 @@ baton_bit = "0x0040"                                                            
 cumulative_mask = "0x007F"                                                                                            # | || [B.2.2] R6_MASK ||
 lane = "auditors_spine"                                                                                               # | || [B.2.2] R6_LANE ||
 path = "src/auditors/framework/"                                                                                      # | || [B.2.2] R6_PATH ||
-status = "pass1_staged_outdated"                                                                                      # | || [B.2.2] R6_STAT ||
+status = "active_standard"                                                                                            # | || [B.2.2] R6_STAT ||
 depends_on_rungs = [1, 2, 3, 4, 5]                                                                                    # | || [B.2.2] R6_DEPS ||
 parallel_with = []                                                                                                    # | || [B.2.2] R6_PAR  ||
 pass2_targets = [                                                                                                     # | || [B.2.2] R6_TGT  ||
-  "src/auditors/framework/metadata/",                                                                                 # | || [B.2.2] R6_T1   ||
-  "src/auditors/framework/opening/",                                                                                  # | || [B.2.2] R6_T2   ||
-  "src/auditors/framework/body/",                                                                                     # | || [B.2.2] R6_T3   ||
-  "src/auditors/framework/audit/",                                                                                    # | || [B.2.2] R6_T4   ||
-  "src/auditors/framework/closing/",                                                                                  # | || [B.2.2] R6_T5   ||
-  "src/auditors/framework/mod.rs",                                                                                    # | || [B.2.2] R6_T6   ||
+  "src/auditors/framework/metadata/types.rs",                                                                         # | || [B.2.2] R6_T1   ||
+  "src/auditors/framework/metadata/scan.rs",                                                                          # | || [B.2.2] R6_T2   ||
+  "src/auditors/framework/metadata/verify.rs",                                                                        # | || [B.2.2] R6_T3   ||
+  "src/auditors/framework/metadata/mod.rs",                                                                           # | || [B.2.2] R6_T4   ||
+  "src/auditors/framework/opening/types.rs",                                                                          # | || [B.2.2] R6_T5   ||
+  "src/auditors/framework/opening/scan.rs",                                                                           # | || [B.2.2] R6_T6   ||
+  "src/auditors/framework/opening/verify.rs",                                                                         # | || [B.2.2] R6_T7   ||
+  "src/auditors/framework/opening/mod.rs",                                                                            # | || [B.2.2] R6_T8   ||
+  "src/auditors/framework/body/types.rs",                                                                             # | || [B.2.2] R6_T9   ||
+  "src/auditors/framework/body/scan.rs",                                                                              # | || [B.2.2] R6_T10  ||
+  "src/auditors/framework/body/verify.rs",                                                                            # | || [B.2.2] R6_T11  ||
+  "src/auditors/framework/body/mod.rs",                                                                               # | || [B.2.2] R6_T12  ||
+  "src/auditors/framework/audit/types.rs",                                                                            # | || [B.2.2] R6_T13  ||
+  "src/auditors/framework/audit/scan.rs",                                                                             # | || [B.2.2] R6_T14  ||
+  "src/auditors/framework/audit/verify.rs",                                                                           # | || [B.2.2] R6_T15  ||
+  "src/auditors/framework/audit/mod.rs",                                                                              # | || [B.2.2] R6_T16  ||
+  "src/auditors/framework/closing/types.rs",                                                                          # | || [B.2.2] R6_T17  ||
+  "src/auditors/framework/closing/scan.rs",                                                                           # | || [B.2.2] R6_T18  ||
+  "src/auditors/framework/closing/verify.rs",                                                                         # | || [B.2.2] R6_T19  ||
+  "src/auditors/framework/closing/mod.rs",                                                                            # | || [B.2.2] R6_T20  ||
+  "src/auditors/framework/mod.rs",                                                                                    # | || [B.2.2] R6_T21  ||
 ]                                                                                                                     # | || [B.2.2] R6_TGTE ||
-role = "Decompose 5 Block 1..5 framework monoliths into {types,scan,verify,mod} leaves"                               # | || [B.2.2] R6_ROLE ||
+role = "5 Block 1..5 framework capsules ({types,scan,verify,mod} + hub) at +1:STANDARD"                               # | || [B.2.2] R6_ROLE ||
 # || | ---[ B.2.3: Rungs 7..9 Parallel Formatter/Language Wings, Track Sweeper & CLI (`fmt/`, `languages/`, `cli/`) ]-- | || [B.2.3] R7_9    ||
 # || | - - [ Group B.2.3.a: Three-Wing Rung 7 (7A::7B->7C), Track Sweeper (Rung 8) & CLI (Rung 9) ] - - - - - - - - -   | || [GRP] B.2.3.a   ||
 [[rungs]]                                                                                                             # | || [B.2.3] R7_TBL  ||
@@ -457,7 +472,7 @@ status = "pass1_staged_outdated"                                                
 depends_on_rungs = [10, 11]                                                                                           # | || [B.2.4] R12_DEP ||
 parallel_with = []                                                                                                    # | || [B.2.4] R12_PAR ||
 pass2_targets = ["tests/unit/", "tests/functional/", "tests/integrated/", "tests/system/"]                            # | || [B.2.4] R12_TGT ||
-role = "4-tier Clean Water Filter suites (common+func 0x003E+unit R1..5 +1:STANDARD)"                                 # | || [B.2.4] R12_RL  ||
+role = "4-tier Clean Water Filter suites (common+func 0x007E+unit R1..6 +1:STANDARD)"                                 # | || [B.2.4] R12_RL  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # || +---[ B.3: [STD] <Triangle> Pass-2 Cycle-Removal & Decomposition Surfaces ([[surfaces]]) | Z=0 SURFACES ]----------+ || [STD] B.3 SURF  ||
 # || | DOC: WHAT - Pins the 2 cycle-removal seams (`core`/`rules`) and progressive 17-monolith decomposition contract.  | || [B.3] DOC_WHAT  ||
@@ -481,8 +496,8 @@ remediation.action = 'RESOLVED Rung 4: lifted pre-audits via rules::RuleFilePreA
 [[surfaces]]                                                                                                          # | || [B.3.2] SURF_2  ||
 name = 'progressive_monolith_slimming'                                                                                # | || [B.3.2] S2_NAME ||
 fallback_tier = "min"                                                                                                 # | || [B.3.2] S2_FALL ||
-remediation.target_rung = 6                                                                                           # | || [OPT/EXT] S2_RG ||
-remediation.action = 'split 17 monolithic auditor mod.rs files one tested leaf at a time'                             # | || [OPT/EXT] S2_AC ||
+remediation.target_rung = 7                                                                                           # | || [OPT/EXT] S2_RG ||
+remediation.action = 'split 12 remaining language auditor mod.rs files one tested leaf at a time'                     # | || [OPT/EXT] S2_AC ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # || +---[ B.4: [OPT/EXT] {Circle} Outward Downstream Consumer Seams ([seams]) | Z=0 PORT TABLE ]-----------------------+ || [OPT/EXT] B.4   ||
 # || | DOC: WHAT - Declares read-only outward Track 7 consumers wired to this crate ladder registry contract.           | || [B.4] DOC_WHAT  ||
@@ -580,8 +595,8 @@ halting_gate = "NULL:TRIPWIRE on rung cycle, multi-call avalanche, or W^X bounda
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 # || | - - [ Group A.4.2.a: Four-Pole Quad Outcomes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> all 13 rung records, baton masks & Rungs 0..5 seals pass cleanly"                           # | || [A.4.2] SIG_P1  ||
-catch_0 = "0:CATCH -> Rungs 0..5 active (0x003F); Rungs 6..12 cleanly staged ahead of Pass-2 climb"                   # | || [A.4.2] SIG_0   ||
+clear_pos1 = "+1:CLEAR -> all 13 rung records, baton masks & Rungs 0..6 seals pass cleanly"                           # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Rungs 0..6 active (0x007F); Rungs 7..12 cleanly staged ahead of Pass-2 climb"                   # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> upward rung edge, missing baton, or geometry drift via [audit.dar]"                         # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> corrupted seal, Mode B break, or circular edge -> Operator"                         # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
@@ -594,7 +609,7 @@ check_emergence = "sec=A.4 | target=registry.toml | res=R5 | restore=rebalance w
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]------------------------------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
-# || | DOC: WHY  - Keeps honest Rung 0..5 completion clearly distinguished from queued Rung 6..12 Pass-2 modules.       | || [A.5] DOC_WHY   ||
+# || | DOC: WHY  - Keeps honest Rung 0..6 completion clearly distinguished from queued Rung 7..12 Pass-2 modules.       | || [A.5] DOC_WHY   ||
 # || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` locks final readiness before Block 5 executes.                | || [A.5] DOC_HOW   ||
 # || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([audit.proof_sheet]) ]------------------------------------------- | || [A.5.1] PROOF   ||
 # || | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
@@ -655,8 +670,8 @@ baton_consumers = [                                                             
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 # || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
-proceed_pos1 = "+1:PROCEED -> 5/5 +1:STANDARD + Rungs 0..5 sealed (0x003F); Pass-2 map live"                          # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> Rungs 0..5 build.rs..scripture/ sealed; Rungs 6..12 queued for Pass-2"                          # | || [C.2.1] POS_2   ||
+proceed_pos1 = "+1:PROCEED -> 5/5 +1:STANDARD + Rungs 0..6 sealed (0x007F); Pass-2 map live"                          # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Rungs 0..6 build.rs..framework/ sealed; Rungs 7..12 queued for Pass-2"                          # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes rung cycle or count skew"                    # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks crate ladder"                    # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
@@ -676,11 +691,11 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operat
 # || | - - [ Group C.3.1.a: Proof Binding & Authoritative Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.4 (Rungs 0..12 | 0x003F active / 0x7FFF full | 3 remediation surfaces)"                    # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.4 (Rungs 0..12 | 0x007F active / 0x7FFF full | 3 remediation surfaces)"                    # | || [C.3.1] BODY    ||
 coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
-status = "OMNICHECK_CRATE_LADDER_RUNG5_SEALED"                                                                        # | || [C.3.1] STATUS  ||
+status = "OMNICHECK_CRATE_LADDER_RUNG6_SEALED"                                                                        # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 # ||   + - [ C.4: [MIN/REQ] [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [MIN/REQ] C.4   ||
 # ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
@@ -695,7 +710,7 @@ status = "OMNICHECK_CRATE_LADDER_RUNG5_SEALED"                                  
 # ||   : For Intermediate Developers: Links 4 Track 7 consumers & Double-Rail recovery directly to Block 4 A.5 proof.   : || [C.5] INTERMED  ||
 # ||   : For Senior Engineers & CPI-SI Agents: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.  : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Rung 0..12 ladder blueprint forward.   : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : Rungs 0..5 sealed (0x003F) + 4-stage filter (0x003E); Rungs 6..12 wait.     : || [C.5] WIT_0     ||
+# ||   : - witness_await    (0:AWAIT)     : Rungs 0..6 sealed (0x007F) + 4-stage filter (0x007E); Rungs 7..12 wait.     : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints broken rung rank, baton mask, or geometry fault.     : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, cyclic edge, or Double HALT locks crate promotion.     : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Leviticus 6:9 (open:WEB) [C11.185[+-+0+]]                                                 : || [C.5] 3RD_KEY   ||

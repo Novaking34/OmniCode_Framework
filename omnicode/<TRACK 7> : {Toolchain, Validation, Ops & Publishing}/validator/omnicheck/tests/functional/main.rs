@@ -35,18 +35,18 @@
 // || | ---[ M.4.1: Architectural Role, Chassis Envelope & Runner Seams ([MIN/REQ]) ]---------------------------------- | || [M.4.1] ROLE_SM ||
 // || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
 // || | @system        OmniCode Track 7 Verification Floor (`functional_tests` Stage-1 Convergence Runner)              | || [M.4] SYSTEM    ||
-// || | @role          Mount 7 Functional Domains & Converge `error..scripture` Into Stage-1 Baton `0x003E`             | || [M.4] ROLE      ||
+// || | @role          Mount 7 Functional Domains & Converge `error..framework` Into Stage-1 Baton `0x007E`             | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Tier-1 Functional Runner)                         | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only | zero_unsafe | repr_c                                            | || [M.5] PROFILE   ||
-// || | @scale         O(F) over 7 registered domains (`0x0002|..|0x0020 == 0x003E`, 110 error links)                   | || [M.5] SCALE     ||
+// || | @scale         O(F) over 7 registered domains (`0x0002|..|0x0040 == 0x007E`, 140 error links)                   | || [M.5] SCALE     ||
 // || | @format        rust_vault_unit_test                                                                             | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-bit <=> Option A 143+1 LF = 144 B                                  | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT (-2) | MIN=0x0002 (error) | IDEAL=0x003E (5 folders) | MAX=7 Domains                   | || [EXT] ENVELOPE  ||
+// || | @envelope      NULL:HALT (-2) | MIN=0x0002 (error) | IDEAL=0x007E (6 folders) | MAX=7 Domains                   | || [EXT] ENVELOPE  ||
 // || | @tags          domain:tests class:rust_metadata.unit_test schema_tier:standard                                  | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
 // || | @seams         in: functional/{error,common,core,rules,scripture,cli,auditors} | uses: common | out: cargo test | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
-// || |                2. Converges Stage-1 receipts (`0x003E`, 110 error-code links) and checks Tier-2 advancement.    | || [M.6] INVAR 2   ||
+// || |                2. Converges Stage-1 receipts (`0x007E`, 140 error-code links) and checks Tier-2 advancement.    | || [M.6] INVAR 2   ||
 // || |                3. Preserves untouched `cli` and `auditors` mounts cleanly inside the 7-domain registry.         | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
@@ -67,9 +67,9 @@
 // ||   :   For Everyday Builders: Runs the front-door Stage-1 functional checks across every validator surface so      : || [M.8] HUMAN     ||
 // ||   :     broken foundations are caught cleanly before deeper unit, integrated, or system tests run.                : || [M.8] HUMAN+    ||
 // ||   :   For Intermediate Developers: Mounts `common`, `error`, `common_func`, `core`, `rules`, `scripture`, `cli`,  : || [M.8] INTERMED  ||
-// ||   :     and `auditors`, converging Stage-1 folder receipts into `0x003E` with Tier-2 filter advancement checks.   : || [M.8] INTERMED+ ||
-// ||   :   For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter runner uniting Rungs `1..5` folder hubs     : || [M.8] ENGINE    ||
-// ||   :     (`0x0002|0x0004|0x0008|0x0010|0x0020 == 0x003E`, 110 error-code links) under one 16B Proof Sheet.         : || [M.8] ENGINE+   ||
+// ||   :     and `auditors`, converging Stage-1 folder receipts into `0x007E` with Tier-2 filter advancement checks.   : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter runner uniting Rungs `1..6` folder hubs     : || [M.8] ENGINE    ||
+// ||   :     (`0x0002|0x0004|..|0x0040 == 0x007E`, 140 error-code links) under one 16B Proof Sheet.                    : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.9] OPEN      ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
@@ -88,22 +88,23 @@
 // || | - [class]  rust_opening.unit_test : Tier-1 functional binary entrypoint converging 7 domain suites (`0x003E`).  | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [MIN/REQ] Suite Rustdoc & Allow: Closed `/*! ... */` docs + `#![allow(dead_code)]`.                  | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Domain Mounts        : Mounts `common`, `error`, `common_func`, `core`, `rules`, `scr`...  | || [O.0] ITEM_2    ||
-// || | - [O.3]    [MIN/REQ] Runner Pins & Mask   : Rev 5, tier `1`, `0x003E` Stage-1 baton, `110` links & 7 domains.   | || [O.0] ITEM_3    ||
+// || | - [O.3]    [MIN/REQ] Runner Pins & Mask   : Rev 5, tier `1`, `0x007E` Stage-1 baton, `140` links & 7 domains.   | || [O.0] ITEM_3    ||
 // || | - [O.4]    [STD]     Status & Proof PODs  : `FuncRunnerStatus`, 12B FlightCard & 16B ProofSheet.                | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Audience & Gate  : Everyday/Intermediate/Systems model + verified `@intake_posture`.   | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Runner Multi-Line Rustdoc & Dead-Code Allowance | Z=0 THRESHOLD ]--------------------------------------+ || [O.1] SUITE_DOC ||
 // || | DOC: WHAT - Documents the Tier-1 Functional Cargo test binary (`functional_tests`) entrypoint.                  | || [O.1] DOC_WHAT  ||
-// || | DOC: WHY  - Unifies all 7 functional domains and proves Stage-1 Clean Water Filter convergence (`0x003E`).      | || [O.1] DOC_WHY   ||
+// || | DOC: WHY  - Unifies all 7 functional domains and proves Stage-1 Clean Water Filter convergence (`0x007E`).      | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Closed `/*! ... */` multi-line docs + `#![allow(dead_code)]` cleanly inside `O.1.1`.                | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Closed Multi-Line Documentation & Allow Latch ([MIN/REQ]) ]---------------------------------------- | || [O.1.1] DOC_STD ||
 // || | - - [ Group O.1.1.a: Functional Runner Header & Clean Water Filter Convergence ] - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 /*!
- * Track 7 Tier-1 Functional surface test binary entrypoint (`0x003E` Stage-1 convergence).
+ * Track 7 Tier-1 Functional surface test binary entrypoint (`0x007E` Stage-1 convergence).
  *
  * # Clean Water Filter Stage 1
  * Converges folder receipts from `error` (`0x0002`), `common_func` (`0x0004`), `core`
- * (`0x0008`), `rules` (`0x0010`), and `scripture` (`0x0020`) alongside `cli` and `auditors`.
+ * (`0x0008`), `rules` (`0x0010`), `scripture` (`0x0020`), and `auditors::framework` (`0x0040`)
+ * alongside `cli` and remaining `auditors`.
  */                                                                                                                  // | || [O.1] MOD_DOC   ||
 #![allow(dead_code, unused_imports)]                                                                               // ==| || [PIN] ALLOW_DC  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -132,8 +133,8 @@ use crate::common::{                                                            
 use omnicheck::error::Tryte5Trunk;                                                                                 // ==| || [O.2] USE_T5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Tier-1 Runner Pins, Baton & Domain Roster | Z=0 PINS ]---------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Locks Rev 5, macro tier `1`, Stage-1 expected baton `0x003E`, 110 error links & 7 domains.          | || [O.3] DOC_WHAT  ||
-// || | DOC: WHY  - Proves all 5 upgraded functional folders converge cleanly alongside `cli` and `auditors`.           | || [O.3] DOC_WHY   ||
+// || | DOC: WHAT - Locks Rev 5, macro tier `1`, Stage-1 expected baton `0x007E`, 140 error links & 7 domains.          | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Proves all 6 upgraded functional folders converge cleanly alongside `cli` and `auditors`.           | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Checked statically in Block 4 `A.1` const assertions before any runtime test executes.              | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Runner Revision, Stage-1 Baton & Domain Roster ([MIN/REQ]) ]--------------------------------------- | || [O.3.1] VECTORS ||
 // || | - - [ Group O.3.1.a: Tier-1 Functional Runner Constants ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
@@ -141,10 +142,12 @@ use omnicheck::error::Tryte5Trunk;                                              
 pub const FUNC_RUNNER_REV: u32 = 5;                                                                                // ==| || [PIN] REV=5     ||
 /** Macro altitude tier identifier (`1` = Tier-1 Functional Surface). */                                             // | || [O.3] DOC_TIER  ||
 pub const SUITE_TIER: u8 = 1;                                                                                      // ==| || [PIN] TIER=1    ||
-/** Cumulative Stage-1 functional baton (`0x0002|0x0004|0x0008|0x0010|0x0020 == 0x003E`). */                         // | || [O.3] DOC_BTN   ||
-pub const FUNC_STAGE1_EXPECTED_BATON: u32 = 0x003E;                                                                // ==| || [PIN] BTN=003E  ||
-/** Total error links across `error`(17), `common`(20), `core`(9), `rules`(24), `scripture`(40). */                  // | || [O.3] DOC_LNK   ||
-pub const FUNC_STAGE1_EXPECTED_LINKS: u16 = 110;                                                                   // ==| || [PIN] LNK=110   ||
+/** Cumulative Stage-1 functional baton (`0x0002|0x0004|0x0008|0x0010|0x0020|0x0040 == 0x007E`). */                  // | || [O.3] DOC_BTN   ||
+pub const FUNC_STAGE1_EXPECTED_BATON: u32 = 0x007E;                                                                // ==| || [PIN] BTN=007E  ||
+/**
+ * Total error links across `error`(17), `common`(20), `core`(9), `rules`(24), `scr`(40), `fwk`(30).
+ */                                                                                                                  // | || [O.3] DOC_LNK   ||
+pub const FUNC_STAGE1_EXPECTED_LINKS: u16 = 140;                                                                   // ==| || [PIN] LNK=140   ||
 /** Registered domain modules verified inside Tier-1 functional testing (`7`). */                                    // | || [O.3] DOC_DOM   ||
 pub const DOMAINS: [&str; 7] = [                                                                                     // | || [PIN] DOM_0     ||
     "error", "common", "core", "rules", "scripture", "cli", "auditors",                                              // | || [PIN] DOM_1     ||
@@ -233,10 +236,10 @@ pub struct FuncRunnerProofSheet {                                               
 // || Level 2 Cogs: [B.0] Order List | [B.1] Domains | [B.2] Baton Rollup | [B.3] Filter Receipt | [B.4] WHY/Gate         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
-// || | - [class] rust_body.unit_test : Stage-1 convergence oracle uniting 5 upgraded functional folders (`0x003E`).    | || [B.0] HOST_CLS  ||
+// || | - [class] rust_body.unit_test : Stage-1 convergence oracle uniting 6 upgraded functional folders (`0x007E`).    | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Domain Roster    : `func_runner_domain_count` & `func_runner_has_domain` lookup helpers.     | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Baton Rollup     : `func_runner_stage1_baton` converging `error..scripture` (`0x003E`).      | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Filter Receipt   : `func_runner_filter_receipt` & `eval_func_runner_status` (`110` links).   | || [B.0] ITEM_3    ||
+// || | - [B.2] <Triangle> Baton Rollup     : `func_runner_stage1_baton` converging `error..framework` (`0x007E`).      | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Filter Receipt   : `func_runner_filter_receipt` & `eval_func_runner_status` (`140` links).   | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Tri-Audience WHY : Strict zero-`#[test]` Body boundary + `@body_contract`.                   | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Registered Functional Domain Roster Helpers | Z=0 ROSTER ]------------------------------------+ || [B.1] ROSTER    ||
@@ -260,14 +263,14 @@ pub fn func_runner_has_domain(name: &str) -> bool {                             
     DOMAINS.contains(&name)                                                                                          // | || [B.1] HD_RET    ||
 }                                                                                                                    // | || [B.1] FN_HDE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Stage-1 Cumulative Folder Baton Rollup (`0x003E`) | Z=0 ROLLUP ]----------------------------+ || [B.2] ROLLUP    ||
-// || | DOC: WHAT - Rolls `error`, `common_func`, `core`, `rules` & `scripture` Stage-1 receipts into baton `0x003E`.   | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures all 5 Rung-1..5 functional folders earn their baton and clear Tier-2 advancement.           | || [B.2] DOC_WHY   ||
+// || +---[ B.2: <Triangle> Stage-1 Cumulative Folder Baton Rollup (`0x007E`) | Z=0 ROLLUP ]----------------------------+ || [B.2] ROLLUP    ||
+// || | DOC: WHAT - Rolls `error`, `common_func`, `core`, `rules`, `scripture` & `framework` receipts into `0x007E`.    | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures all 6 Rung-1..6 functional folders earn their baton and clear Tier-2 advancement.           | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - Evaluates each folder hub once and ORs `earned_baton` only when `can_advance_filter_stage` holds.   | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Five-Folder Stage-1 Baton Aggregator ([MIN/REQ]) ]------------------------------------------------- | || [B.2.1] FAULT_FN||
+// || | ---[ B.2.1: Six-Folder Stage-1 Baton Aggregator ([MIN/REQ]) ]-------------------------------------------------- | || [B.2.1] FAULT_FN||
 // || | - - [ Group B.2.1.a: Clean Water Filter Stage-1 Baton Convergence ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
- * Converges `error`, `common_func`, `core`, `rules`, and `scripture` Stage-1 batons (`0x003E`).
+ * Converges `error..framework` Stage-1 batons (`0x007E`).
  */                                                                                                                  // | || [B.2] DOC_BT    ||
 #[must_use]                                                                                                          // | || [B.2] MU_BT     ||
 pub fn func_runner_stage1_baton() -> u32 {                                                                           // | || [B.2] FN_BT     ||
@@ -276,23 +279,25 @@ pub fn func_runner_stage1_baton() -> u32 {                                      
     let r_cor = core::func_core_filter_receipt();                                                                    // | || [B.2] BT_CR     ||
     let r_rul = rules::func_rules_filter_receipt();                                                                  // | || [B.2] BT_RL     ||
     let r_scr = scripture::func_scripture_filter_receipt();                                                          // | || [B.2] BT_SC     ||
+    let r_fwk = auditors::framework::func_framework_filter_receipt();                                                // | || [B.2] BT_FW     ||
     let mut baton: u32 = 0;                                                                                          // | || [B.2] BT_0      ||
     if can_advance_filter_stage(&r_err, FILTER_TIER_UNIT) { baton |= r_err.earned_baton; }                           // | || [B.2] BT_1      ||
     if can_advance_filter_stage(&r_com, FILTER_TIER_UNIT) { baton |= r_com.earned_baton; }                           // | || [B.2] BT_2      ||
     if can_advance_filter_stage(&r_cor, FILTER_TIER_UNIT) { baton |= r_cor.earned_baton; }                           // | || [B.2] BT_3      ||
     if can_advance_filter_stage(&r_rul, FILTER_TIER_UNIT) { baton |= r_rul.earned_baton; }                           // | || [B.2] BT_4      ||
     if can_advance_filter_stage(&r_scr, FILTER_TIER_UNIT) { baton |= r_scr.earned_baton; }                           // | || [B.2] BT_5      ||
+    if can_advance_filter_stage(&r_fwk, FILTER_TIER_UNIT) { baton |= r_fwk.earned_baton; }                           // | || [B.2] BT_6      ||
     baton                                                                                                          // ==| || [B.2] BT_RET    ||
 }                                                                                                                    // | || [B.2] FN_BTE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Stage-1 Runner Filter Receipt & Status Evaluator | Z=0 ORACLE ]-------------------------------+ || [B.3] ORACLE    ||
-// || | DOC: WHAT - Synthesizes 16B `func_runner_filter_receipt()` (`0x003E`, 110 links) & evaluates status.            | || [B.3] DOC_WHAT  ||
-// || | DOC: WHY  - Certifies that all 5 upgraded functional folders are clean before Tier-2 unit isolation begins.     | || [B.3] DOC_WHY   ||
-// || | DOC: HOW  - Sums 110 error-code links across 5 folders and verifies `can_advance_filter_stage` cleanly.         | || [B.3] DOC_HOW   ||
+// || | DOC: WHAT - Synthesizes 16B `func_runner_filter_receipt()` (`0x007E`, 140 links) & evaluates status.            | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Certifies that all 6 upgraded functional folders are clean before Tier-2 unit isolation begins.     | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Sums 140 error-code links across 6 folders and verifies `can_advance_filter_stage` cleanly.         | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Stage-1 Runner Receipt Synthesizer & Status Selector ([MIN/REQ]) ]--------------------------------- | || [B.3.1] ORACLE_F||
-// || | - - [ Group B.3.1.a: Clean Water Filter Stage-1 Receipt (`0x003E`) & Evaluator ] - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+// || | - - [ Group B.3.1.a: Clean Water Filter Stage-1 Receipt (`0x007E`) & Evaluator ] - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 /**
- * Converges all 5 upgraded Stage-1 functional folder hubs into one [`CleanWaterFilterReceipt`].
+ * Converges all 6 upgraded Stage-1 functional folder hubs into one [`CleanWaterFilterReceipt`].
  */                                                                                                                  // | || [B.3] DOC_FR    ||
 #[must_use]                                                                                                          // | || [B.3] MU_FR     ||
 pub fn func_runner_filter_receipt() -> CleanWaterFilterReceipt {                                                     // | || [B.3] FN_FR     ||
@@ -301,23 +306,27 @@ pub fn func_runner_filter_receipt() -> CleanWaterFilterReceipt {                
     let r_cor = core::func_core_filter_receipt();                                                                    // | || [B.3] FR_CR     ||
     let r_rul = rules::func_rules_filter_receipt();                                                                  // | || [B.3] FR_RL     ||
     let r_scr = scripture::func_scripture_filter_receipt();                                                          // | || [B.3] FR_SC     ||
+    let r_fwk = auditors::framework::func_framework_filter_receipt();                                                // | || [B.3] FR_FW     ||
     let mut baton: u32 = 0;                                                                                          // | || [B.3] FR_B0     ||
     if can_advance_filter_stage(&r_err, FILTER_TIER_UNIT) { baton |= r_err.earned_baton; }                           // | || [B.3] FR_B1     ||
     if can_advance_filter_stage(&r_com, FILTER_TIER_UNIT) { baton |= r_com.earned_baton; }                           // | || [B.3] FR_B2     ||
     if can_advance_filter_stage(&r_cor, FILTER_TIER_UNIT) { baton |= r_cor.earned_baton; }                           // | || [B.3] FR_B3     ||
     if can_advance_filter_stage(&r_rul, FILTER_TIER_UNIT) { baton |= r_rul.earned_baton; }                           // | || [B.3] FR_B4     ||
     if can_advance_filter_stage(&r_scr, FILTER_TIER_UNIT) { baton |= r_scr.earned_baton; }                           // | || [B.3] FR_B5     ||
+    if can_advance_filter_stage(&r_fwk, FILTER_TIER_UNIT) { baton |= r_fwk.earned_baton; }                           // | || [B.3] FR_B6     ||
     let links = r_err.error_code_links                                                                               // | || [B.3] FR_L0     ||
         + r_com.error_code_links                                                                                     // | || [B.3] FR_L1     ||
         + r_cor.error_code_links                                                                                     // | || [B.3] FR_L2     ||
         + r_rul.error_code_links                                                                                     // | || [B.3] FR_L3     ||
-        + r_scr.error_code_links;                                                                                    // | || [B.3] FR_L4     ||
+        + r_scr.error_code_links                                                                                     // | || [B.3] FR_L4     ||
+        + r_fwk.error_code_links;                                                                                    // | || [B.3] FR_L5     ||
     let s1 = if SUITE_TIER == 1 && func_runner_domain_count() == 7 { 1 } else { -1 };                                // | || [B.3] FR_S1     ||
     let guards_ok = r_err.sec2_fail_guard > 0                                                                        // | || [B.3] FR_G0     ||
         && r_com.sec2_fail_guard > 0                                                                                 // | || [B.3] FR_G1     ||
         && r_cor.sec2_fail_guard > 0                                                                                 // | || [B.3] FR_G2     ||
         && r_rul.sec2_fail_guard > 0                                                                                 // | || [B.3] FR_G3     ||
-        && r_scr.sec2_fail_guard > 0;                                                                                // | || [B.3] FR_G4     ||
+        && r_scr.sec2_fail_guard > 0                                                                                 // | || [B.3] FR_G4     ||
+        && r_fwk.sec2_fail_guard > 0;                                                                                // | || [B.3] FR_G5     ||
     let s2 = if guards_ok { 1 } else { -1 };                                                                         // | || [B.3] FR_S2     ||
     let s3 = if links == FUNC_STAGE1_EXPECTED_LINKS && baton == FUNC_STAGE1_EXPECTED_BATON {                         // | || [B.3] FR_S3A    ||
         1                                                                                                            // | || [B.3] FR_S3B    ||
@@ -355,9 +364,9 @@ pub const fn eval_func_runner_status(rcpt: &CleanWaterFilterReceipt) -> FuncRunn
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
 // ||   : For Everyday Builders: Gathers all Stage-1 functional folder results into one clear Stage-1 pass/fail check.  : || [B.4] HUMAN     ||
-// ||   : For Intermediate Developers: Rolls `error`, `common_func`, `core`, and `rules` receipts into `0x001E` (`70`   : || [B.4] INTERMED  ||
-// ||   :   links) strictly inside Block 3 so Block 4 owns every `#[test]` attribute cleanly (`no_leak=true`).          : || [B.4] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter convergence binary oracle uniting Rungs `1..4`: || [B.4] ENGINE    ||
+// ||   : For Intermediate Developers: Rolls `error`, `common_func`, `core`, `rules`, `scripture` & `framework` into    : || [B.4] INTERMED  ||
+// ||   :   `0x007E` (`140` links) strictly inside Block 3 so Block 4 owns every `#[test]` cleanly (`no_leak=true`).    : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter convergence binary oracle uniting Rungs `1..6`: || [B.4] ENGINE    ||
 // ||   :   folder hubs and certifying `can_advance_filter_stage(..., FILTER_TIER_UNIT)` before Tier-2 unit isolation.  : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=rust_body.unit_test | archetype=verification_probe | subsystems=3 | zero_deps=true       : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ zero_unsafe=true | no_leak=true | audience=tri                                                : || [B.4] CONTRACT+ ||
@@ -372,16 +381,16 @@ pub const fn eval_func_runner_status(rcpt: &CleanWaterFilterReceipt) -> FuncRunn
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Functional Runner 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]-----------+ || [A.0] QA_INDEX  ||
 // || | - [class] rust_audit.unit_test : Stage-1 runner bench, Signal Triad, 4 `#[test]`s & 16B Proof Sheet.            | || [A.0] HOST_CLS  ||
-// || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time calipers pinning Rev 5, `0x001E`, child seals & PODs.         | || [A.0] ITEM_1    ||
-// || | - [A.2]   [VALIDATE] Never Fail  : `runner_self_audit` cascading `common` + all 4 converged folder hubs.        | || [A.0] ITEM_2    ||
+// || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time calipers pinning Rev 5, `0x007E`, child seals & PODs.         | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `runner_self_audit` cascading `common` + all 6 converged folder hubs.        | || [A.0] ITEM_2    ||
 // || | - [A.3]   [TRIAD]    Assertions  : `func_runner_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP`.           | || [A.0] ITEM_3    ||
-// || | - [A.4]   [EMERGE]   Func Tests  : 4 live `#[test]` functions certifying `0x001E` Stage-1 convergence.          | || [A.0] ITEM_4    ||
-// || | - [A.5]   [PROOF]    Proof Sheet : Executable `func_runner_proof_sheet` (16B POD, 1x eval, baton `0x001E`).     | || [A.0] ITEM_5    ||
+// || | - [A.4]   [EMERGE]   Func Tests  : 4 live `#[test]` functions certifying `0x007E` Stage-1 convergence.          | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `func_runner_proof_sheet` (16B POD, 1x eval, baton `0x007E`).     | || [A.0] ITEM_5    ||
 // || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`archetype=rust_unit_suite`).          | || [A.0] ITEM_6    ||
-// || | T4 Tripwires: +1:PROCEED (`0x001E`) | 0:AWAIT | -1:ROLLBACK (folder failure) | NULL:HALT (caliper/audit).       | || [A.0] T4_GATE   ||
+// || | T4 Tripwires: +1:PROCEED (`0x007E`) | 0:AWAIT | -1:ROLLBACK (folder failure) | NULL:HALT (caliper/audit).       | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (5 Compile-Time Calipers) | Z=0 CALIBERS ]----------------------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Locks 5 compile-time assertions for Rev 5, tier `1`, `0x001E`, 4 hub seals & 12B/16B PODs.          | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 5 compile-time assertions for Rev 5, tier `1`, `0x007E`, 6 hub seals & 12B/16B PODs.          | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Fails compilation immediately if any converged Stage-1 folder hub or POD size ever drifts.          | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Evaluated by `rustc` at zero runtime cost using `std::mem::size_of` (since `mod core` is local).    | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Static Seal, Baton & POD Layout Calipers ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] ASSERTS ||
@@ -389,7 +398,7 @@ pub const fn eval_func_runner_status(rcpt: &CleanWaterFilterReceipt) -> FuncRunn
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
     FUNC_RUNNER_REV == 5                                                                                             // | || [A.1] REV_1     ||
         && SUITE_TIER == 1                                                                                           // | || [A.1] REV_2     ||
-        && FUNC_STAGE1_EXPECTED_BATON == 0x003E                                                                      // | || [A.1] REV_3     ||
+        && FUNC_STAGE1_EXPECTED_BATON == 0x007E                                                                      // | || [A.1] REV_3     ||
         && DOMAINS.len() == 7                                                                                        // | || [A.1] REV_4     ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
@@ -399,6 +408,7 @@ const _: () = assert!(                                                          
         && core::FUNC_CORE_SEALED == 1                                                                               // | || [A.1] SLD_4     ||
         && rules::FUNC_RULES_SEALED == 1                                                                             // | || [A.1] SLD_5     ||
         && scripture::FUNC_SCRIPTURE_SEALED == 1                                                                     // | || [A.1] SLD_6     ||
+        && auditors::framework::FUNC_FRAMEWORK_SEALED == 1                                                           // | || [A.1] SLD_7     ||
 );                                                                                                                 // ==| || [A.1] SEAL_PIN  ||
 const _: () = assert!(std::mem::size_of::<FuncRunnerFlightCard>() == 12);                                          // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(std::mem::size_of::<FuncRunnerProofSheet>() == 16);                                          // ==| || [A.1] PS_SIZE   ||
@@ -410,13 +420,13 @@ const _: () = assert!(                                                          
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Cascading Runner Self-Audit) | Z=0 RUNTIME PROBE ]------------------+ || [A.2] AUDIT     ||
-// || | DOC: WHAT - Runs `runner_self_audit` cascading `common` + all 5 converged Stage-1 folder hub self-audits.       | || [A.2] DOC_WHAT  ||
+// || | DOC: WHAT - Runs `runner_self_audit` cascading `common` + all 6 converged Stage-1 folder hub self-audits.       | || [A.2] DOC_WHAT  ||
 // || | DOC: WHY  - Guards against silent Stage-1 domain breakage before Tier-2 unit suites advance cleanly.            | || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - Non-destructive cascade consumed 1x by `func_runner_proof_sheet` and Block 4 `#[test]` cases.       | || [A.2] DOC_HOW   ||
 // || | ---[ A.2.1: Functional Runner Self-Audit Probe ([MIN/REQ]) ]--------------------------------------------------- | || [A.2.1] PROBE   ||
-// || | - - [ Group A.2.1.a: Workbench & Five-Folder Self-Audit Cascade ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+// || | - - [ Group A.2.1.a: Workbench & Six-Folder Self-Audit Cascade ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /**
- * Cascades non-destructive self-audits across `common` and all 5 upgraded functional hubs.
+ * Cascades non-destructive self-audits across `common` and all 6 upgraded functional hubs.
  *
  * # Errors
  * Returns a static diagnostic string if the workbench or any converged hub self-audit fails.
@@ -431,6 +441,7 @@ pub fn runner_self_audit() -> Result<(), &'static str> {                        
     core::func_core_self_audit()?;                                                                                   // | || [A.2] SA_CR     ||
     rules::func_rules_self_audit()?;                                                                                 // | || [A.2] SA_RL     ||
     scripture::func_scripture_self_audit()?;                                                                         // | || [A.2] SA_SC     ||
+    auditors::framework::func_framework_self_audit()?;                                                               // | || [A.2] SA_FWK    ||
     Ok(())                                                                                                         // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] SELF_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -452,10 +463,10 @@ pub fn func_runner_triad_gate() -> FuncRunnerStatus {                           
     eval_func_runner_status(&rcpt)                                                                                 // ==| || [A.3] EVAL_RET  ||
 }                                                                                                                    // | || [A.3] TRIAD_END ||
 // || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Functional Runner Signal Semantics                  | || [A.3] SIG_QUAD  ||
-// || | DAR_MAP  : A.1=O.3_0x003E@R20 | A.2=five_hubs@R10 | A.3=triad_gate@R15 | A.4=four_sec_tests@R5                  | || [A.3] DAR_MAP   ||
+// || | DAR_MAP  : A.1=O.3_0x007E@R20 | A.2=six_hubs@R10 | A.3=triad_gate@R15 | A.4=four_sec_tests@R5                   | || [A.3] DAR_MAP   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Live Four-Section Functional Runner Tests | Z=0 FUNC_TESTS ]----------------------+ || [A.4] TESTS     ||
-// || | DOC: WHAT - Executes 4 canonical Stage-1 `#[test]` cases certifying 7 domains, `0x003E` baton & Tier-2 gate.    | || [A.4] DOC_WHAT  ||
+// || | DOC: WHAT - Executes 4 canonical Stage-1 `#[test]` cases certifying 7 domains, `0x007E` baton & Tier-2 gate.    | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Proves the Clean Water Filter Stage-1 binary converges cleanly before Tier-2 unit suites run.       | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - Executed via `cargo test --test functional_tests` with zero `#[test]` leakage outside Block 4.      | || [A.4] DOC_HOW   ||
 // || | ---[ A.4.1: Four-Section Stage-1 Functional Runner Test Cases ([STD]) ]---------------------------------------- | || [A.4.1] UNIT_FNS||
@@ -478,17 +489,19 @@ fn test_func_runner_sec2_never_fail_bounds_and_stage_guard() {                  
     assert!(!can_advance_filter_stage(&bad, FILTER_TIER_UNIT));                                                      // | || [A.4] T2_ADV    ||
 }                                                                                                                    // | || [A.4] T2_END    ||
 #[test]                                                                                                              // | || [A.4] T3_ATTR   ||
-fn test_func_runner_sec3_invariants_five_folders_advance_to_unit() {                                                 // | || [A.4] SEC3_INV  ||
+fn test_func_runner_sec3_invariants_six_folders_advance_to_unit() {                                                  // | || [A.4] SEC3_INV  ||
     let r_err = error::func_error_filter_receipt();                                                                  // | || [A.4] T3_ER     ||
     let r_com = common_func::func_common_filter_receipt();                                                           // | || [A.4] T3_CM     ||
     let r_cor = core::func_core_filter_receipt();                                                                    // | || [A.4] T3_CR     ||
     let r_rul = rules::func_rules_filter_receipt();                                                                  // | || [A.4] T3_RL     ||
     let r_scr = scripture::func_scripture_filter_receipt();                                                          // | || [A.4] T3_SC     ||
+    let r_fwk = auditors::framework::func_framework_filter_receipt();                                                // | || [A.4] T3_FW     ||
     assert!(can_advance_filter_stage(&r_err, FILTER_TIER_UNIT));                                                     // | || [A.4] T3_A1     ||
     assert!(can_advance_filter_stage(&r_com, FILTER_TIER_UNIT));                                                     // | || [A.4] T3_A2     ||
     assert!(can_advance_filter_stage(&r_cor, FILTER_TIER_UNIT));                                                     // | || [A.4] T3_A3     ||
     assert!(can_advance_filter_stage(&r_rul, FILTER_TIER_UNIT));                                                     // | || [A.4] T3_A4     ||
     assert!(can_advance_filter_stage(&r_scr, FILTER_TIER_UNIT));                                                     // | || [A.4] T3_A5     ||
+    assert!(can_advance_filter_stage(&r_fwk, FILTER_TIER_UNIT));                                                     // | || [A.4] T3_A6     ||
     let rcpt = func_runner_filter_receipt();                                                                         // | || [A.4] T3_RC     ||
     assert_eq!(rcpt.earned_baton, FUNC_STAGE1_EXPECTED_BATON);                                                       // | || [A.4] T3_BT     ||
     assert_eq!(rcpt.error_code_links, FUNC_STAGE1_EXPECTED_LINKS);                                                   // | || [A.4] T3_LK     ||
@@ -509,8 +522,8 @@ fn test_func_runner_sec4_emergence_readiness() {                                
 }                                                                                                                    // | || [A.4] T4_END    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Executable Stage-1 Runner Proof Sheet Synthesizer (1x Eval) | Z=0 PROOF SYNTHESIS ]------------+ || [A.5] PROOF     ||
-// || | DOC: WHAT - Synthesizes 16B `FuncRunnerProofSheet` evaluating Sec 1..Sec 4 once (`1x`) + `0x003E` relay.        | || [A.5] DOC_WHAT  ||
-// || | DOC: WHY  - Hands Block 5 one verified Stage-1 POD without re-running all 5 folder hubs per query.              | || [A.5] DOC_WHY   ||
+// || | DOC: WHAT - Synthesizes 16B `FuncRunnerProofSheet` evaluating Sec 1..Sec 4 once (`1x`) + `0x007E` relay.        | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Hands Block 5 one verified Stage-1 POD without re-running all 6 folder hubs per query.              | || [A.5] DOC_WHY   ||
 // || | DOC: HOW  - Consumed 1x by Block 5 `C.1` (`func_runner_flight_card`) & `C.4` (`commit_func_runner_verdict`).    | || [A.5] DOC_HOW   ||
 // || | ---[ A.5.1: Valid & Sound Functional Runner Proof Sheet Synthesizer ([STD]) ]---------------------------------- | || [A.5.1] PROOF   ||
 // || | - - [ Group A.5.1.a: Section Verdicts, Executable `func_runner_proof_sheet` & Baton Interlock ] - - - - - - -   | || [GRP] A.5.1.a   ||
@@ -528,6 +541,7 @@ pub fn func_runner_proof_sheet() -> FuncRunnerProofSheet {                      
         && core::FUNC_CORE_SEALED == 1                                                                               // | || [A.5] PS_S1E    ||
         && rules::FUNC_RULES_SEALED == 1                                                                             // | || [A.5] PS_S1F    ||
         && scripture::FUNC_SCRIPTURE_SEALED == 1                                                                     // | || [A.5] PS_S1F2   ||
+        && auditors::framework::FUNC_FRAMEWORK_SEALED == 1                                                           // | || [A.5] PS_S1F3   ||
     {                                                                                                                // | || [A.5] PS_S1G    ||
         1                                                                                                            // | || [A.5] PS_S1H    ||
     } else {                                                                                                         // | || [A.5] PS_S1I    ||
@@ -598,9 +612,9 @@ pub fn func_runner_proof_sheet() -> FuncRunnerProofSheet {                      
 // ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Confirms every Stage-1 functional domain passes before deeper unit tests begin.        : || [A.6] HUMAN     ||
 // ||   : For Intermediate Developers: Pins 5 static calipers, `runner_self_audit`, Signal Triad, 4 `#[test]` cases     : || [A.6] INTERMED  ||
-// ||   :   & executable `func_runner_proof_sheet` inside Block 4 certifying `0x001E` Stage-1 convergence.              : || [A.6] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter convergence runner (`0x001E`, 70 links)       : || [A.6] ENGINE    ||
-// ||   :   linking Rungs `1..4` hubs into `can_advance_filter_stage(..., FILTER_TIER_UNIT)`.                           : || [A.6] ENGINE+   ||
+// ||   :   & executable `func_runner_proof_sheet` inside Block 4 certifying `0x007E` Stage-1 convergence.              : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter convergence runner (`0x007E`, 140 links)      : || [A.6] ENGINE    ||
+// ||   :   linking Rungs `1..6` hubs into `can_advance_filter_stage(..., FILTER_TIER_UNIT)`.                           : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=rust_audit.unit_test | archetype=rust_unit_suite | domain=tests | subsystems=3          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=5 | self_audit=true             : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ unit_tests=4 | four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true : || [A.6] CONTR_3   ||
@@ -665,7 +679,7 @@ pub fn functional_runner_status() -> &'static str {                             
 // || | DOC: HOW  - Const projectors reverse-walk `Closing <-- Audit <-- Folder Hub` onto `CLEAR/THROW/TRIP`.           | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Live Projectors ([MIN/REQ]) ]----------------------------------- | || [C.2.1] POS_HDR ||
 // || | - - [ Group C.2.1.a: Quad-State Exits, Reverse-Walk Rails & Projection Functions ] - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-// || | - proceed  : +1:PROCEED   ( All 5 upgraded folders converge into Stage-1 baton `0x003E`, 110 error links )      | || [C.2] POS_1     ||
+// || | - proceed  : +1:PROCEED   ( All 6 upgraded folders converge into Stage-1 baton `0x007E`, 140 error links )      | || [C.2] POS_1     ||
 // || | - await    : 0:AWAIT      ( Functional runner resting calmly at Tryte5 245 pending review )                     | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Any Stage-1 folder failure -> Closing <-- Audit localization back to folder hub )   | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken caliper or self-audit halts runner closed at Tryte5 243 )                    | || [C.2] POS_4     ||
@@ -715,12 +729,12 @@ pub const FUNC_RUNNER_SEALED: u32 = 1;                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // || +---[ C.4: [COMMIT] Atomic Runner Commit Gate & @closing_contract | Z=0 COMMIT ]----------------------------------+ || [C.4] COMMIT    ||
 // || | DOC: WHAT - Enforces Commit Law in `const fn` (`can_commit_func_runner` & `commit_func_runner_verdict`).        | || [C.4] DOC_WHAT  ||
-// || | DOC: WHY  - Releases cumulative Stage-1 baton `0x003E` ONLY when all 4 sections clear with zero padding drift.  | || [C.4] DOC_WHY   ||
-// || | DOC: HOW  - `can_commit_func_runner` checks 12B POD pins; `commit_func_runner_verdict` emits `Ok(0x003E)`.      | || [C.4] DOC_HOW   ||
+// || | DOC: WHY  - Releases cumulative Stage-1 baton `0x007E` ONLY when all 4 sections clear with zero padding drift.  | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `can_commit_func_runner` checks 12B POD pins; `commit_func_runner_verdict` emits `Ok(0x007E)`.      | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Stage-1 Baton Emitter ([STD]) ]--------------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Stage-1 Runner Gate ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
- * Pure `const` Commit Law predicate verifying whether `card` may release Stage-1 `0x003E`.
+ * Pure `const` Commit Law predicate verifying whether `card` may release Stage-1 `0x007E`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_func_runner(card: &FuncRunnerFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -734,7 +748,7 @@ pub const fn can_commit_func_runner(card: &FuncRunnerFlightCard) -> bool {      
         && card.reserved == 0                                                                                      // ==| || [C.4] CAN_PAD   ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 /**
- * Atomically verifies [`can_commit_func_runner`] before releasing Stage-1 baton `0x003E`.
+ * Atomically verifies [`can_commit_func_runner`] before releasing Stage-1 baton `0x007E`.
  *
  * # Errors
  * Returns `Err("E-AUDT-0031")` on halt or `Err("E-AUDT-0021")` on rollback.
@@ -760,10 +774,10 @@ pub const fn commit_func_runner_verdict(                                        
 // ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 // ||   : For Everyday Builders: Confirms all Stage-1 functional surfaces pass before deeper unit tests begin.          : || [C.5] HUMAN     ||
 // ||   : For Intermediate Developers: Feeds 12B `FuncRunnerFlightCard` from Block 4 `A.5` (`1x`), projects             : || [C.5] INTERMED  ||
-// ||   :   Double-Rail/Tryte5 & releases cumulative Stage-1 baton `0x003E` (`110` error links) cleanly.                : || [C.5] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter convergence binary closing Rungs `1..5`       : || [C.5] ENGINE    ||
+// ||   :   Double-Rail/Tryte5 & releases cumulative Stage-1 baton `0x007E` (`140` error links) cleanly.                : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-1 Clean Water Filter convergence binary closing Rungs `1..6`       : || [C.5] ENGINE    ||
 // ||   :   surface screening with ALGO-02 V2 3rd key witness ahead of Tier-2 unit isolation (`unit_tests`).            : || [C.5] ENGINE+   ||
-// ||   : - witness_proceed  (+1:PROCEED)  : All 5 folder hubs converge (`0x003E`, 110 links); Tier-2 gate open.        : || [C.5] WIT_P1    ||
+// ||   : - witness_proceed  (+1:PROCEED)  : All 6 folder hubs converge (`0x007E`, 140 links); Tier-2 gate open.        : || [C.5] WIT_P1    ||
 // ||   : - witness_await    (0:AWAIT)     : Functional runner pauses calmly at Tryte5 245 without mutating assertions. : || [C.5] WIT_0     ||
 // ||   : - witness_rollback (-1:ROLLBACK) : Folder convergence fault routes cleanly back to failing Stage-1 domain.    : || [C.5] WIT_N1    ||
 // ||   : - witness_halt     (NULL:HALT)   : Broken caliper or self-audit halts runner closed at Tryte5 243.            : || [C.5] WIT_NULL  ||

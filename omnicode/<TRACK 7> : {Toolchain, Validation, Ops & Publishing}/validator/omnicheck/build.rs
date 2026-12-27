@@ -26,7 +26,7 @@
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-24                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-27                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -35,7 +35,7 @@
 // || | ---[ M.4.1: Architectural Role, Chassis Envelope & Rust Seams ([MIN/REQ]) ]------------------------------------ | || [M.4.1] ROLE_SM ||
 // || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
 // || | @system        OmniCode Clean-Room Track 7 Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
-// || | @role          Probe Local Cipher & Sealed Rung 0..4 Foundation (`0x001F`) & Emit Cargo Directives              | || [M.4] ROLE      ||
+// || | @role          Probe Local Cipher & Sealed Rung 0..6 Foundation (`0x007F`) & Emit Cargo Directives              | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Rung-0 Build Binary)                              | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only | zero_unsafe | zero_heap | repr_c                                | || [M.5] PROFILE   ||
 // || | @scale         O(1) stack-only path sanity & metadata existence probe at Cargo build time                       | || [M.5] SCALE     ||
@@ -44,7 +44,7 @@
 // || | @envelope      NULL:HALT (-2) | MIN=1 (Mode B) | IDEAL=2 (Mode A/B) | MAX=4 (T4)                                | || [EXT] ENVELOPE  ||
 // || | @tags          domain:build class:rust_metadata.bin schema_tier:standard                                        | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
-// || | @seams         probes: cipher.rs + Rung 0..4 (0x001F) | emits: cfg + OMNI_SEALED_FOUNDATION_MASK                | || [M.6] WIRING    ||
+// || | @seams         probes: cipher.rs + Rung 0..6 (0x007F) | emits: cfg + OMNI_SEALED_FOUNDATION_MASK                | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
 // || |                2. Path-existence probe only: never opens, reads, or prints private `cipher.rs` key bytes.       | || [M.6] INVAR 2   ||
 // || |                3. Emits Cargo directives strictly via Block 5 C.4 atomic commit gate on `>= 0:AWAIT` only.      | || [M.6] INVAR 3   ||
@@ -104,13 +104,13 @@
  * public/cloud repository builds (Mode B) compile without manual flags.
  *
  * ### For Systems Programmers & CPI-SI DAR Agents
- * Stands as Rung `0` (`0x0001`) in `src/registry.toml` guarding sealed Rung `1..5` (`src/error/`,
- * `src/common/`, `src/core.rs`, `src/rules/`, `src/scripture/`, cumulative `0x003F`). Performs
- * strictly path validation and filesystem metadata inspection -- private cipher bytes are never
- * opened or read.
+ * Stands as Rung `0` (`0x0001`) in `src/registry.toml` guarding sealed Rungs `1..6`
+ * (`src/error/`, `src/common/`, `src/core.rs`, `src/rules/`, `src/scripture/`, and
+ * `src/auditors/framework/`, cumulative `0x007F`). Performs strictly path validation and
+ * filesystem metadata inspection -- private cipher bytes are never opened or read.
  *
  * ### Diagnostic & DAR Codes (1:1 Mirror of `src/error/codes.rs::DIAG_BUILD_*` & `sentinels.toml`)
- * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed      | +1:PROCEED | exit 0]`: Mode A + Rung 0..5 ok.
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed      | +1:PROCEED | exit 0]`: Mode A + Rung 0..6 ok.
  * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await        | 0:AWAIT    | exit 0]`: Mode B public standby.
  * - `[E-SEAL-0003 | Tryte5 251/0xFB TrapParityCrc| -1:ROLLBACK| exit 1]`: Bad probe suffix.
  * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus      | -1:ROLLBACK| exit 1]`: Dir or foundation miss.
@@ -174,53 +174,60 @@ pub const BUILD_BATON_RUNG0: u32 = 0x0001;                                      
 /**
  * Earned Rung-1 crate baton bit matching `src/error/` (`0x0002`).
  *
- * Composed into [`SEALED_FOUNDATION_MASK`] (`0x003F`) once Rung 1 stands sealed at `+1:STANDARD`.
+ * Composed into [`SEALED_FOUNDATION_MASK`] (`0x007F`) once Rung 1 stands sealed at `+1:STANDARD`.
  */                                                                                                                  // | || [O.3] DOC_BR1   ||
 pub const SEALED_BATON_RUNG1_ERROR: u32 = 0x0002;                                                                    // | || [PIN] BATON_R1  ||
 /**
  * Earned Rung-2 crate baton bit matching `src/common/` (`0x0004`).
  *
- * Composed into [`SEALED_FOUNDATION_MASK`] (`0x003F`) once Rung 2 stands sealed at `+1:STANDARD`.
+ * Composed into [`SEALED_FOUNDATION_MASK`] (`0x007F`) once Rung 2 stands sealed at `+1:STANDARD`.
  */                                                                                                                  // | || [O.3] DOC_BR2   ||
 pub const SEALED_BATON_RUNG2_COMMON: u32 = 0x0004;                                                                   // | || [PIN] BATON_R2  ||
 /**
  * Earned Rung-3 crate baton bit matching `src/core.rs` (`0x0008`).
  *
- * Composed into [`SEALED_FOUNDATION_MASK`] (`0x003F`) once Rung 3 stands sealed at `+1:STANDARD`.
+ * Composed into [`SEALED_FOUNDATION_MASK`] (`0x007F`) once Rung 3 stands sealed at `+1:STANDARD`.
  */                                                                                                                  // | || [O.3] DOC_BR3   ||
 pub const SEALED_BATON_RUNG3_CORE: u32 = 0x0008;                                                                     // | || [PIN] BATON_R3  ||
 /**
  * Earned Rung-4 crate baton bit matching `src/rules/` (`0x0010`).
  *
- * Composed into [`SEALED_FOUNDATION_MASK`] (`0x003F`) once Rung 4 stands sealed at `+1:STANDARD`.
+ * Composed into [`SEALED_FOUNDATION_MASK`] (`0x007F`) once Rung 4 stands sealed at `+1:STANDARD`.
  */                                                                                                                  // | || [O.3] DOC_BR4   ||
 pub const SEALED_BATON_RUNG4_RULES: u32 = 0x0010;                                                                    // | || [PIN] BATON_R4  ||
 /**
  * Earned Rung-5 crate baton bit matching `src/scripture/` (`0x0020`).
  *
- * Composed into [`SEALED_FOUNDATION_MASK`] (`0x003F`) once Rung 5 stands sealed at `+1:STANDARD`.
+ * Composed into [`SEALED_FOUNDATION_MASK`] (`0x007F`) once Rung 5 stands sealed at `+1:STANDARD`.
  */                                                                                                                  // | || [O.3] DOC_BR5   ||
 pub const SEALED_BATON_RUNG5_SCRIPTURE: u32 = 0x0020;                                                                // | || [PIN] BATON_R5  ||
 /**
- * Cumulative sealed foundation baton spanning Rungs `0..5` (`build.rs`..`scripture/`).
+ * Earned Rung-6 crate baton bit matching `src/auditors/framework/` (`0x0040`).
  *
- * Emitted to `rustc` via [`FOUNDATION_MASK_ENV_DIRECTIVE`] (`0x003F`) on committed builds.
+ * Composed into [`SEALED_FOUNDATION_MASK`] (`0x007F`) once Rung 6 stands sealed at `+1:STANDARD`.
+ */                                                                                                                  // | || [O.3] DOC_BR6   ||
+pub const SEALED_BATON_RUNG6_FRAMEWORK: u32 = 0x0040;                                                                // | || [PIN] BATON_R6  ||
+/**
+ * Cumulative sealed foundation baton spanning Rungs `0..6` (`build.rs`..`framework/`).
+ *
+ * Emitted to `rustc` via [`FOUNDATION_MASK_ENV_DIRECTIVE`] (`0x007F`) on committed builds.
  */                                                                                                                  // | || [O.3] DOC_FMK   ||
 pub const SEALED_FOUNDATION_MASK: u32 = BUILD_BATON_RUNG0                                                            // | || [PIN] FMK_0     ||
     | SEALED_BATON_RUNG1_ERROR                                                                                       // | || [PIN] FMK_1     ||
     | SEALED_BATON_RUNG2_COMMON                                                                                      // | || [PIN] FMK_2     ||
     | SEALED_BATON_RUNG3_CORE                                                                                        // | || [PIN] FMK_3     ||
     | SEALED_BATON_RUNG4_RULES                                                                                       // | || [PIN] FMK_4     ||
-    | SEALED_BATON_RUNG5_SCRIPTURE;                                                                                // ==| || [PIN] FMK=003F  ||
+    | SEALED_BATON_RUNG5_SCRIPTURE                                                                                   // | || [PIN] FMK_5     ||
+    | SEALED_BATON_RUNG6_FRAMEWORK;                                                                                // ==| || [PIN] FMK=007F  ||
 /**
- * Cargo `rustc-env` directive publishing the verified Rung `0..5` foundation baton (`0x003F`).
+ * Cargo `rustc-env` directive publishing the verified Rung `0..6` foundation baton (`0x007F`).
  */                                                                                                                  // | || [O.3] DOC_FENV  ||
 pub const FOUNDATION_MASK_ENV_DIRECTIVE: &str =                                                                      // | || [PIN] FENV_0    ||
-    "cargo::rustc-env=OMNI_SEALED_FOUNDATION_MASK=0x003F";                                                           // | || [PIN] FENV_1    ||
+    "cargo::rustc-env=OMNI_SEALED_FOUNDATION_MASK=0x007F";                                                           // | || [PIN] FENV_1    ||
 /**
- * Watched Rung `0..5` foundation paths passed to `cargo::rerun-if-changed=...` on commit.
+ * Watched Rung `0..6` foundation paths passed to `cargo::rerun-if-changed=...` on commit.
  */                                                                                                                  // | || [O.3] DOC_FWP   ||
-pub const FOUNDATION_WATCH_PATHS: [&str; 7] = [                                                                      // | || [PIN] FWP_0     ||
+pub const FOUNDATION_WATCH_PATHS: [&str; 8] = [                                                                      // | || [PIN] FWP_0     ||
     "build.rs",                                                                                                      // | || [PIN] FWP_1     ||
     "src/registry.toml",                                                                                             // | || [PIN] FWP_2     ||
     "src/error",                                                                                                     // | || [PIN] FWP_3     ||
@@ -228,14 +235,15 @@ pub const FOUNDATION_WATCH_PATHS: [&str; 7] = [                                 
     "src/core.rs",                                                                                                   // | || [PIN] FWP_5     ||
     "src/rules",                                                                                                     // | || [PIN] FWP_6     ||
     "src/scripture",                                                                                                 // | || [PIN] FWP_7     ||
+    "src/auditors/framework",                                                                                        // | || [PIN] FWP_8     ||
 ];                                                                                                                   // | || [PIN] FWP_E     ||
 /**
- * Twenty-eight sealed public Rung `0..5` foundation files watched by [`probe_foundation_rungs`].
+ * Forty-nine sealed public Rung `0..6` foundation files watched by [`probe_foundation_rungs`].
  *
  * Deliberately excludes `.gitignore`d local-only `src/scripture/cipher.rs` so Mode B public
  * checkouts verify cleanly at `0:AWAIT` (`I-SEAL-0002`) without tripping `E-SEAL-0004`.
  */                                                                                                                  // | || [O.3] DOC_SFF   ||
-pub const SEALED_FOUNDATION_FILES: [&str; 28] = [                                                                    // | || [PIN] SFF_0     ||
+pub const SEALED_FOUNDATION_FILES: [&str; 49] = [                                                                    // | || [PIN] SFF_0     ||
     "src/registry.toml",                                                                                             // | || [PIN] SFF_1     ||
     "src/error/codes.rs",                                                                                            // | || [PIN] SFF_2     ||
     "src/error/dar_ticket.rs",                                                                                       // | || [PIN] SFF_3     ||
@@ -264,6 +272,27 @@ pub const SEALED_FOUNDATION_FILES: [&str; 28] = [                               
     "src/scripture/study.rs",                                                                                        // | || [PIN] SFF_26    ||
     "src/scripture/cipher_seam.rs",                                                                                  // | || [PIN] SFF_27    ||
     "src/scripture/mod.rs",                                                                                          // | || [PIN] SFF_28    ||
+    "src/auditors/framework/metadata/types.rs",                                                                      // | || [PIN] SFF_29    ||
+    "src/auditors/framework/metadata/scan.rs",                                                                       // | || [PIN] SFF_30    ||
+    "src/auditors/framework/metadata/verify.rs",                                                                     // | || [PIN] SFF_31    ||
+    "src/auditors/framework/metadata/mod.rs",                                                                        // | || [PIN] SFF_32    ||
+    "src/auditors/framework/opening/types.rs",                                                                       // | || [PIN] SFF_33    ||
+    "src/auditors/framework/opening/scan.rs",                                                                        // | || [PIN] SFF_34    ||
+    "src/auditors/framework/opening/verify.rs",                                                                      // | || [PIN] SFF_35    ||
+    "src/auditors/framework/opening/mod.rs",                                                                         // | || [PIN] SFF_36    ||
+    "src/auditors/framework/body/types.rs",                                                                          // | || [PIN] SFF_37    ||
+    "src/auditors/framework/body/scan.rs",                                                                           // | || [PIN] SFF_38    ||
+    "src/auditors/framework/body/verify.rs",                                                                         // | || [PIN] SFF_39    ||
+    "src/auditors/framework/body/mod.rs",                                                                            // | || [PIN] SFF_40    ||
+    "src/auditors/framework/audit/types.rs",                                                                         // | || [PIN] SFF_41    ||
+    "src/auditors/framework/audit/scan.rs",                                                                          // | || [PIN] SFF_42    ||
+    "src/auditors/framework/audit/verify.rs",                                                                        // | || [PIN] SFF_43    ||
+    "src/auditors/framework/audit/mod.rs",                                                                           // | || [PIN] SFF_44    ||
+    "src/auditors/framework/closing/types.rs",                                                                       // | || [PIN] SFF_45    ||
+    "src/auditors/framework/closing/scan.rs",                                                                        // | || [PIN] SFF_46    ||
+    "src/auditors/framework/closing/verify.rs",                                                                      // | || [PIN] SFF_47    ||
+    "src/auditors/framework/closing/mod.rs",                                                                         // | || [PIN] SFF_48    ||
+    "src/auditors/framework/mod.rs",                                                                                 // | || [PIN] SFF_49    ||
 ];                                                                                                                   // | || [PIN] SFF_E     ||
 /**
  * Watched scripture folder passed to `cargo::rerun-if-changed=...`.
@@ -434,7 +463,7 @@ pub struct BuildFlightCard {                                                    
      */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
     /**
-     * Cumulative earned readiness baton bitmask (`0x003F` on `>= 0:AWAIT`, `0x0000` on fault).
+     * Cumulative earned readiness baton bitmask (`0x007F` on `>= 0:AWAIT`, `0x0000` on fault).
      */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
     /**
@@ -592,7 +621,7 @@ pub fn validate_probe_rel_path(rel_path: &str) -> BuildStatus {                 
 /**
  * Verifies with zero heap allocation that every relative path in `files` exists as a regular file.
  *
- * Used by [`probe_foundation_rungs`] to guard all `28` sealed public Rung `0..5` artifacts.
+ * Used by [`probe_foundation_rungs`] to guard all `49` sealed public Rung `0..6` artifacts.
  */                                                                                                                  // | || [B.3] DOC_VFS   ||
 #[must_use]                                                                                                          // | || [B.3] MU_VFS    ||
 pub fn verify_foundation_slice(files: &[&str]) -> bool {                                                             // | || [B.3] FN_VFS    ||
@@ -607,10 +636,10 @@ pub fn verify_foundation_slice(files: &[&str]) -> bool {                        
     true                                                                                                           // ==| || [B.3] VFS_OK    ||
 }                                                                                                                    // | || [B.3] FN_VFSE   ||
 /**
- * Probes sealed Rung `0..5` foundation files (`SEALED_FOUNDATION_FILES`) via stack-only stat calls.
+ * Probes sealed Rung `0..6` foundation files (`SEALED_FOUNDATION_FILES`) via stack-only stat calls.
  *
  * # Diagnostic & DAR Codes
- * - All `28` public files ok -> `BuildStatus::Proceed` (`[I-SEAL-0001 | Tryte5 246/0xF6 Proceed]`)
+ * - All `49` public files ok -> `BuildStatus::Proceed` (`[I-SEAL-0001 | Tryte5 246/0xF6 Proceed]`)
  * - Any sealed foundation file missing -> `BuildStatus::Rollback` (`[E-SEAL-0004 | Tryte5 248]`)
  */                                                                                                                  // | || [B.3] DOC_PFR   ||
 #[must_use]                                                                                                          // | || [B.3] MU_PFR    ||
@@ -625,12 +654,12 @@ pub fn probe_foundation_rungs() -> BuildStatus {                                
  * Probes Mode A (`Proceed`) vs Mode B (`Await`) via metadata only without reading cipher bytes.
  *
  * Calls [`validate_probe_rel_path`] upfront so malformed or traversal paths never reach the OS
- * filesystem API, then verifies [`probe_foundation_rungs`] (`28` Rung `0..5` files) before
+ * filesystem API, then verifies [`probe_foundation_rungs`] (`49` Rung `0..6` files) before
  * checking `Path::is_dir` and `Path::is_file` -- private ALGO-02 key bytes are never opened.
  *
  * # Diagnostic & DAR Codes
- * - Regular file present + Rung 0..5 ok -> `BuildStatus::Proceed` (`[I-SEAL-0001 | Tryte5 246]`)
- * - Path absent + Rung 0..5 ok -> `BuildStatus::Await` (`[I-SEAL-0002 | Tryte5 245/0xF5 Await]`)
+ * - Regular file present + Rung 0..6 ok -> `BuildStatus::Proceed` (`[I-SEAL-0001 | Tryte5 246]`)
+ * - Path absent + Rung 0..6 ok -> `BuildStatus::Await` (`[I-SEAL-0002 | Tryte5 245/0xF5 Await]`)
  * - Directory collision or foundation miss -> `BuildStatus::Rollback` (`[E-SEAL-0004 | 248]`)
  * - Propagates `E-SEAL-0003` (`Rollback`) and `E-CLI-0005` (`Halt`) from syntax validation.
  */                                                                                                                  // | || [B.3] DOC_PRB   ||
@@ -688,9 +717,9 @@ pub fn probe_cipher_status(rel_path: &str) -> BuildStatus {                     
 const _: () = assert!(                                                                                               // | || [A.1] REV_OPEN  ||
     BUILD_INTERFACE_REV == 5                                                                                         // | || [A.1] REV_V5    ||
         && BUILD_BATON_RUNG0 == 0x0001                                                                               // | || [A.1] REV_R0    ||
-        && SEALED_FOUNDATION_MASK == 0x003F                                                                          // | || [A.1] REV_FMK   ||
-        && FOUNDATION_WATCH_PATHS.len() == 7                                                                         // | || [A.1] REV_FWP   ||
-        && SEALED_FOUNDATION_FILES.len() == 28                                                                       // | || [A.1] REV_SFF   ||
+        && SEALED_FOUNDATION_MASK == 0x007F                                                                          // | || [A.1] REV_FMK   ||
+        && FOUNDATION_WATCH_PATHS.len() == 8                                                                         // | || [A.1] REV_FWP   ||
+        && SEALED_FOUNDATION_FILES.len() == 49                                                                       // | || [A.1] REV_SFF   ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(BUILD_EXIT_OK == 0 && BUILD_EXIT_ROLLBACK == 1 && BUILD_EXIT_HALT == 2);                     // ==| || [A.1] EXIT_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] T5_OPEN   ||
@@ -708,9 +737,9 @@ const _: () = assert!(core::mem::size_of::<BuildProofSheet>() == 16);           
  */                                                                                                                  // | || [A.1] DOC_SPOK  ||
 pub const BUILD_STATIC_PROOF_OK: bool = BUILD_INTERFACE_REV == 5                                                     // | || [A.1] SPOK_1    ||
     && BUILD_BATON_RUNG0 == 0x0001                                                                                   // | || [A.1] SPOK_2    ||
-    && SEALED_FOUNDATION_MASK == 0x003F                                                                              // | || [A.1] SPOK_2B   ||
-    && FOUNDATION_WATCH_PATHS.len() == 7                                                                             // | || [A.1] SPOK_2C   ||
-    && SEALED_FOUNDATION_FILES.len() == 28                                                                           // | || [A.1] SPOK_2D   ||
+    && SEALED_FOUNDATION_MASK == 0x007F                                                                              // | || [A.1] SPOK_2B   ||
+    && FOUNDATION_WATCH_PATHS.len() == 8                                                                             // | || [A.1] SPOK_2C   ||
+    && SEALED_FOUNDATION_FILES.len() == 49                                                                           // | || [A.1] SPOK_2D   ||
     && BUILD_EXIT_OK == 0                                                                                            // | || [A.1] SPOK_3    ||
     && BUILD_EXIT_ROLLBACK == 1                                                                                      // | || [A.1] SPOK_4    ||
     && BUILD_EXIT_HALT == 2                                                                                          // | || [A.1] SPOK_5    ||
@@ -744,7 +773,7 @@ pub fn build_self_audit() -> Result<(), &'static str> {                         
         || !ENABLE_CFG_DIRECTIVE.starts_with("cargo::rustc-cfg=")                                                    // | || [A.2] SA_ENA    ||
         || !FOUNDATION_MASK_ENV_DIRECTIVE                                                                            // | || [A.2] SA_FENV1  ||
             .starts_with("cargo::rustc-env=OMNI_SEALED_FOUNDATION_MASK=")                                            // | || [A.2] SA_FENV2  ||
-        || SEALED_FOUNDATION_MASK != 0x003F                                                                          // | || [A.2] SA_FMK    ||
+        || SEALED_FOUNDATION_MASK != 0x007F                                                                          // | || [A.2] SA_FMK    ||
         || verify_foundation_slice(&["src/nonexistent_foundation_probe.rs"])                                         // | || [A.2] SA_VFS    ||
         || BUILD_DIAG_MODA_PROCEED != "I-SEAL-0001"                                                                  // | || [A.2] SA_D1     ||
         || BUILD_DIAG_MODB_AWAIT != "I-SEAL-0002"                                                                    // | || [A.2] SA_D2     ||
@@ -989,7 +1018,7 @@ pub fn build_proof_sheet(rel_path: &str) -> BuildProofSheet {                   
  * Populates a 12-byte stack [`BuildFlightCard`] from Block 4 `A.5` [`build_proof_sheet`] (`1x`).
  *
  * Evaluates Block 4 criteria once (`1x`) without re-running `build_self_audit()`. Sets
- * `baton_mask = SEALED_FOUNDATION_MASK` (`0x003F`) strictly when `ps.earned_baton != 0`
+ * `baton_mask = SEALED_FOUNDATION_MASK` (`0x007F`) strictly when `ps.earned_baton != 0`
  * (`I-SEAL-0001` or `I-SEAL-0002`), and zeroes `baton_mask` on `-1:ROLLBACK` (`E-SEAL-0003` /
  * `E-SEAL-0004`) or `NULL:HALT` (`E-CLI-0005`/`E-CLI-0006`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
@@ -1069,7 +1098,7 @@ fn main() -> ExitCode {                                                         
 // || | DOC: HOW  - Const projectors walk `Closing <-- Audit <-- Probe` onto `CLEAR/THROW/TRIP`, `243..255` & tags.     | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Live DAR Projectors ([MIN/REQ]) ]------------------------------- | || [C.2.1] POS_HDR ||
 // || | - - [ Group C.2.1.a: Quad-State Exits, Reverse-Walk Rails & Projection Functions ] - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-// || | - proceed  : +1:PROCEED   ( Mode A: `I-SEAL-0001` / Tryte5 `246` -> emits cfg & exits `0`, baton `0x003F` )     | || [C.2] POS_1     ||
+// || | - proceed  : +1:PROCEED   ( Mode A: `I-SEAL-0001` / Tryte5 `246` -> emits cfg & exits `0`, baton `0x007F` )     | || [C.2] POS_1     ||
 // || | - await    : 0:AWAIT      ( Mode B: `I-SEAL-0002` / Tryte5 `245` -> skips cfg & exits `0` cleanly )             | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Bad suffix `E-SEAL-0003` / dir `E-SEAL-0004` -> `exit 1` with DAR trace )           | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Traversal `E-CLI-0005` / preflight `E-CLI-0006` -> locks build closed, `exit 2` )   | || [C.2] POS_4     ||
@@ -1196,7 +1225,7 @@ pub const fn can_commit_build(card: &BuildFlightCard) -> bool {                 
  * Atomically verifies [`can_commit_build`] (earned `A.5` proof baton) and emits Cargo directives.
  *
  * Emits `cargo::rerun-if-changed` across `FOUNDATION_WATCH_PATHS`, `src/scripture`, and
- * `src/scripture/cipher.rs`, plus `FOUNDATION_MASK_ENV_DIRECTIVE` (`0x003F`) and
+ * `src/scripture/cipher.rs`, plus `FOUNDATION_MASK_ENV_DIRECTIVE` (`0x007F`) and
  * `CHECK_CFG_DIRECTIVE` on both `+1:PROCEED` and `0:AWAIT`, and emits `ENABLE_CFG_DIRECTIVE`
  * strictly when `card.micro_si == +1` (Mode A). Refuses `-1:ROLLBACK` and `NULL:HALT` cleanly.
  *

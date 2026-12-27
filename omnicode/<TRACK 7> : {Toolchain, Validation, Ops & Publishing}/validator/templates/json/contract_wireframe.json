@@ -1,0 +1,314 @@
+{
+  "block_1_metadata": {
+    "_doc": {
+      "room": "BLOCK 1: METADATA VAULT (M.0..M.9 | Pure RFC-8259 Commentless JSON Contract)",
+      "what": "Anchors 5-Block identity, seams, scripture witness, and tier rules in strict JSON.",
+      "why": "Pure RFC-8259 JSON forbids // and /* */ comments, so co-located _doc keys carry law.",
+      "how": "Keep block_1_metadata..block_5_closing ordered at root; verify with jq empty."
+    },
+    "_tiers": {
+      "min_req": [
+        "project", "file", "id", "version", "role", "wx_safe", "invariants", "scripture_witness"
+      ],
+      "standard": [
+        "m0_index", "group", "layer", "archetype", "coordinate", "interface_rev", "created",
+        "updated", "author", "repository", "system", "maturity", "chassis", "scale", "seams",
+        "tri_audience", "metadata_contract"
+      ],
+      "optional": ["envelope", "tags"]
+    },
+    "m0_index": {
+      "grain": "STRUCTURED_JSON_OBJECT",
+      "rfc_standard": "RFC_8259_COMMENTLESS",
+      "blocks": [
+        "block_1_metadata",
+        "block_2_opening",
+        "block_3_body",
+        "block_4_audit",
+        "block_5_closing"
+      ]
+    },
+    "project": "OmniCode Framework / MillenniumOS (Big House Ecosystem)",
+    "file": "<path/to/contract.json>",
+    "id": "<omnicode.domain.json.contract_id>",
+    "group": "<domain.json.contracts>",
+    "layer": "<Layer Description - Pure RFC-8259 5-Block JSON Contract>",
+    "archetype": "json_contract | wx_safe | commentless_rfc8259",
+    "version": "0.2.0-dev",
+    "coordinate": "20% of Cycle 0 toward 1.0.0",
+    "interface_rev": "Rev 5",
+    "created": "<YYYY-MM-DD>",
+    "updated": "2026-12-26",
+    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
+    "repository": "https://github.com/Novaking34/OmniCode_Framework",
+    "system": "<Owning Big House Subsystem>",
+    "role": "<Single-Line Purpose of This Pure JSON Operational Contract>",
+    "maturity": "RFC-8259 5-Block Active (<=100 cols; zero comments; +1:STANDARD template_schema)",
+    "chassis": "pure-json | RFC-8259 | 7-bit-ASCII | LF | wx_safe=true | zero-secrets",
+    "scale": "O(K) over bounded top-level keys and declarative policy records",
+    "wx_safe": true,
+    "envelope": {
+      "halt": -2,
+      "min": "block_1..block_5 + min_req keys",
+      "ideal": "full +1:STANDARD _doc + contracts",
+      "max": "extensible domain payload drawers"
+    },
+    "tags": [
+      "domain:json",
+      "class:json_contract",
+      "rfc8259:true",
+      "wx_safe:true"
+    ],
+    "seams": {
+      "template_source": "validator/templates/json/contract_wireframe.json",
+      "validator": "validator/omnicheck/src/auditors/framework/mod.rs",
+      "consumer": "<path/to/consuming_script_or_module>"
+    },
+    "invariants": [
+      "1. Strictly valid RFC-8259 JSON (jq empty exit 0; zero //, /* */, or # comments).",
+      "2. Preserves ordered block_1_metadata through block_5_closing keys at root.",
+      "3. 100% 7-bit ASCII, Unix LF, <= 100 cols per line, zero secrets or tokens.",
+      "4. Uses co-located _doc and _tiers objects so humans and tools read intent natively."
+    ],
+    "scripture_witness": {
+      "scripture_kjv": "<Book Chapter:Verse>",
+      "scripture_kjv_text": "<Exact Track 3 KJV witness verse text>",
+      "scripture_web": "<Book Chapter:Verse>",
+      "scripture_web_text": "<Exact Track 3 WEB witness verse text>",
+      "principle": "<Single-line principle bridging Scripture witness to structured JSON truth>",
+      "scripture_seal": "OMNI-SEAL-V2:<O|C>:<24-HEX-HMAC96>:<48-HEX-CAPSULE>"
+    },
+    "tri_audience": {
+      "everyday_builders": "Organizes settings into five labeled sections with plain explanations.",
+      "intermediate_developers": "Uses _doc and _tiers keys where comments are illegal.",
+      "senior_engineers_and_agents": "Implements StructuredJsonObject 5-Block +1:STANDARD."
+    },
+    "metadata_contract": {
+      "archetype": "json_metadata.contract",
+      "grain": "structured_json_object",
+      "rfc8259": true,
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_2_opening": {
+    "_doc": {
+      "room": "BLOCK 2: OPENING BLOCK (O.0..O.6 | Scope, Airlock, Pins & Intake Posture)",
+      "what": "Declares environment scope, W^X airlock pins, immutable bounds, and tier tables.",
+      "why": "Keeps declarative constraints up front before Block 3 operational rules load.",
+      "how": "Pure JSON objects only; Block 4 verifies pins against live host or contract state."
+    },
+    "_tiers": {
+      "min_req": ["o0_index", "scope", "pins", "intake_posture"],
+      "standard": ["_doc", "airlock", "tiers", "tri_audience_model"],
+      "optional": ["platform_overrides"]
+    },
+    "o0_index": {
+      "class": "json_opening.contract",
+      "chambers": ["scope", "airlock", "pins", "tiers", "tri_audience_model", "intake_posture"]
+    },
+    "scope": {
+      "surfaces": ["local_workstation", "cloud_sandbox", "ci_runner"],
+      "read_only_data": true,
+      "secrets_permitted": false
+    },
+    "airlock": {
+      "wx_safe": true,
+      "python_allowed": false,
+      "zero_deps": true,
+      "rfc8259_strict": true
+    },
+    "pins": {
+      "interface_rev": 5,
+      "max_line_cols": 100,
+      "min_tier_id": 0,
+      "ideal_tier_id": 1,
+      "max_tier_id": 2
+    },
+    "tiers": {
+      "min": { "id": 0, "label": "MIN", "max_jobs": 2, "reserve_mib": 1024 },
+      "ideal": { "id": 1, "label": "IDEAL", "max_jobs": 8, "reserve_mib": 1536 },
+      "max": { "id": 2, "label": "MAX", "max_jobs": 16, "reserve_mib": 3072 }
+    },
+    "tri_audience_model": {
+      "everyday_builders": "States safety stops and default limits clearly before action begins.",
+      "intermediate_developers": "Groups scope, W^X airlock, and MIN/IDEAL/MAX pins in Block 2.",
+      "senior_engineers_and_agents": "Locks Static Hemisphere X contract bounds ahead of Block 3."
+    },
+    "intake_posture": {
+      "class": "json_opening.contract",
+      "wx_safe": true,
+      "python_allowed": false,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_3_body": {
+    "_doc": {
+      "room": "BLOCK 3: BODY BLOCK (B.0..B.3 | Declarative Rules & Operational Payload)",
+      "what": "Hosts the primary structured specification and rules consumed by tools and agents.",
+      "why": "Separating declarative payload from Block 2 pins and Block 4 audits prevents tangle.",
+      "how": "Group related settings under clear nouns with _doc explanations and zero comments."
+    },
+    "_tiers": {
+      "min_req": ["b0_order_map", "primary_spec", "body_contract"],
+      "standard": ["_doc", "operational_rules", "tri_audience_why"],
+      "optional": ["surface_mappings"]
+    },
+    "b0_order_map": {
+      "class": "json_body.contract",
+      "sections": ["primary_spec", "operational_rules", "tri_audience_why", "body_contract"]
+    },
+    "primary_spec": {
+      "mode_a_local_sealing": true,
+      "mode_b_cloud_clean": true,
+      "required_languages": ["c", "rust", "go", "bash"],
+      "forbidden_durable_languages": ["python"]
+    },
+    "operational_rules": {
+      "single_block_editing": true,
+      "zero_bulk_codegen_scripts": true,
+      "zero_hardcoded_secrets": true,
+      "canonical_line_ending": "LF"
+    },
+    "tri_audience_why": {
+      "everyday_builders": "Keeps every active workspace setting grouped in one readable block.",
+      "intermediate_developers": "Exports clean keys for jq, Go, and Rust readers with zero drift.",
+      "senior_engineers_and_agents": "Binds operational policy to json_body.contract cleanly."
+    },
+    "body_contract": {
+      "class": "json_body.contract",
+      "archetype": "data_contract",
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_4_audit": {
+    "_doc": {
+      "room": "BLOCK 4: AUDIT PROCEDURES BLOCK (A.0..A.6 | 4-Section Verification & Proof Sheet)",
+      "what": "Declares 4-section verification checks, DAR repair links, and Proof Sheet posture.",
+      "why": "Pure JSON cannot run code, so Block 4 pins exact checks external auditors run.",
+      "how": "Run jq empty, ASCII/width scans, and omnicheck framework checks against every entry."
+    },
+    "_tiers": {
+      "min_req": [
+        "a0_qa_index", "a1_always_pass", "a2_never_fail", "a5_proof_sheet", "audit_contract"
+      ],
+      "standard": ["_doc", "a3_live_invariants", "a4_emergence_probes"],
+      "optional": ["dar_map"]
+    },
+    "a0_qa_index": {
+      "class": "json_audit.contract",
+      "sections": [
+        "a1_always_pass", "a2_never_fail", "a3_live_invariants", "a4_emergence_probes"
+      ]
+    },
+    "a1_always_pass": [
+      "jq empty exits 0 with zero parse errors or trailing commas.",
+      "All five ordered root keys block_1_metadata..block_5_closing exist.",
+      "Every line is <= 100 columns, 7-bit ASCII, Unix LF, and wx_safe=true."
+    ],
+    "a2_never_fail": [
+      "Rejects //, /* */, or # comment lines inside pure RFC-8259 JSON.",
+      "Rejects hardcoded tokens, passwords, API keys, or secret environment dumps.",
+      "Rejects empty project, file, id, version, or role metadata strings."
+    ],
+    "a3_live_invariants": {
+      "rfc8259_valid": true,
+      "zero_comments": true,
+      "max_line_cols": 100,
+      "zero_secrets": true,
+      "python_allowed": false
+    },
+    "a4_emergence_probes": [
+      "auditors::framework::evaluate_framework_content_with_rules grades +1:STANDARD (0 errors).",
+      "Downstream shell scripts and Go/Rust readers query keys cleanly with jq or serde."
+    ],
+    "dar_map": [
+      { "sec": "A.1", "target": "rfc8259_syntax", "restore": "validate with jq empty" },
+      { "sec": "A.2", "target": "secret_or_comment", "restore": "strip comments & move secrets" },
+      { "sec": "A.3", "target": "width_or_ascii", "restore": "wrap lines <= 100 ASCII cols" },
+      { "sec": "A.4", "target": "framework_tier", "restore": "verify _doc & contracts in B1..B5" }
+    ],
+    "a5_proof_sheet": {
+      "sec1_always_pass": "+1:CLEAR",
+      "sec2_never_fail": "+1:CLEAR",
+      "sec3_assertions": "+1:CLEAR",
+      "sec4_emergence": "+1:CLEAR",
+      "validity": "VALID",
+      "soundness": "SOUND",
+      "t4_verdict": "+1:PROCEED"
+    },
+    "audit_contract": {
+      "class": "json_audit.contract",
+      "verify": true,
+      "validate": true,
+      "four_sections": true,
+      "proof_sheet": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_5_closing": {
+    "_doc": {
+      "room": "BLOCK 5: CLOSING BLOCK (C.0..C.5 | Readiness, Quad-State Witness & Contract)",
+      "what": "Binds Proof Sheet readiness, quad-state exits, commit gate, and triadic witness.",
+      "why": "Gives humans and validators one calm exit summary without breaking RFC-8259 JSON.",
+      "how": "Keep witness_proceed..witness_halt and closing_contract aligned with block_4_audit."
+    },
+    "_tiers": {
+      "min_req": ["c0_closing_ledger", "c1_readiness", "c5_triadic_witness", "closing_contract"],
+      "standard": ["_doc", "c2_quad_state_verdicts", "c3_earned_baton", "c4_commit_gate"],
+      "optional": ["handoff_notes"]
+    },
+    "c0_closing_ledger": {
+      "class": "json_closing.contract",
+      "flow": "PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS"
+    },
+    "c1_readiness": {
+      "is_ready": true,
+      "proof_bound": true,
+      "t4_state": "+1:PROCEED"
+    },
+    "c2_quad_state_verdicts": {
+      "proceed": "+1:PROCEED -> RFC-8259 valid, all 5 blocks ordered, _doc & contracts green",
+      "await": "0:AWAIT -> valid 0:MINIMAL 5-Block JSON resting cleanly awaiting STD upgrade",
+      "rollback": "-1:ROLLBACK -> missing required block/field or width > 100 cols caught",
+      "halt": "NULL:HALT -> invalid JSON syntax, illegal comments, or secret leak tripped"
+    },
+    "c3_earned_baton": {
+      "status": "TEMPLATE_JSON_CONTRACT_SEALED",
+      "reconcile": "block_1 -> block_2 -> block_3 -> block_4 -> block_5"
+    },
+    "c4_commit_gate": {
+      "commit_mode": "pass_on",
+      "requires_valid_json": true,
+      "requires_zero_comments": true,
+      "requires_zero_secrets": true
+    },
+    "c5_triadic_witness": {
+      "witness_proceed": "Valid RFC-8259 5-Block JSON with co-located _doc and contracts clear.",
+      "witness_await": "Minimal 5-Block JSON resting honestly at 0:MINIMAL awaiting enrichment.",
+      "witness_rollback": "Missing required metadata or audit/closing keys caught cleanly.",
+      "witness_halt": "Illegal comment syntax, malformed JSON, or secret leak stops closed.",
+      "scripture_third_key": "<Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]"
+    },
+    "closing_contract": {
+      "class": "json_closing.contract",
+      "archetype": "data_contract",
+      "t4_state": "+1:PROCEED",
+      "t4_positions": 4,
+      "proof_bound": true,
+      "witness_states": 4,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  }
+}

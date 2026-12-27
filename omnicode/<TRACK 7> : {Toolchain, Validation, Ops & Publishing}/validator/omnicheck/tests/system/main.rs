@@ -87,22 +87,22 @@
 // || | - [class]  rust_opening.unit_test : Tier-4 system binary entrypoint converging 7 domain suites (`0x003E`).      | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [MIN/REQ] Suite Rustdoc & Allow: Closed `/*! ... */` docs + `#![allow(dead_code)]`.                  | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Domain Mounts        : Mounts `common`, `error..scripture`, `cli`, and exact `auditors`.   | || [O.0] ITEM_2    ||
-// || | - [O.3]    [MIN/REQ] Runner Pins & Mask   : Rev 5, tier `4`, `0x003E` Stage-4 baton, 32 links & 7 domains.      | || [O.0] ITEM_3    ||
+// || | - [O.3]    [MIN/REQ] Runner Pins & Mask   : Rev 5, tier `4`, `0x007E` Stage-4 baton, 42 links & 7 domains.      | || [O.0] ITEM_3    ||
 // || | - [O.4]    [STD]     Status & Proof PODs  : `SysRunnerStatus`, 12B FlightCard & 16B ProofSheet.                 | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Audience & Gate  : Everyday/Intermediate/Systems model + verified `@intake_posture`.   | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Runner Multi-Line Rustdoc & Dead-Code Allowance | Z=0 THRESHOLD ]--------------------------------------+ || [O.1] SUITE_DOC ||
 // || | DOC: WHAT - Documents the Tier-4 System Cargo test binary (`system_tests`) entrypoint.                          | || [O.1] DOC_WHAT  ||
-// || | DOC: WHY  - Unifies all 7 live binary domains (`mod auditors;` exact) and closes Clean Water Filter `0x003E`.   | || [O.1] DOC_WHY   ||
+// || | DOC: WHY  - Unifies all 7 live binary domains (`mod auditors;` exact) and closes Clean Water Filter `0x007E`.   | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Closed `/*! ... */` multi-line docs + `#![allow(dead_code)]` cleanly inside `O.1.1`.                | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Closed Multi-Line Documentation & Allow Latch ([MIN/REQ]) ]---------------------------------------- | || [O.1.1] DOC_STD ||
 // || | - - [ Group O.1.1.a: System Runner Header & Clean Water Filter Capstone ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 /*!
- * Track 7 Tier-4 System live-binary test binary entrypoint (`0x003E` Stage-4 capstone).
+ * Track 7 Tier-4 System live-binary test binary entrypoint (`0x007E` Stage-4 capstone).
  *
- * Mounts the shared `common` workbench, the five upgraded Stage-4 domain suites (`error`,
- * `common_sys`, `core`, `rules`, `scripture`), plus the existing `cli` and exact `auditors`
- * modules required by `infra/omni`'s `--skip auditors::` split.
+ * Mounts the shared `common` workbench, the six upgraded Stage-4 domain suites (`error`,
+ * `common_sys`, `core`, `rules`, `scripture`, `auditors::framework`), plus the existing `cli`
+ * and exact `auditors` modules required by `infra/omni`'s `--skip auditors::` split.
  */                                                                                                                  // | || [O.1] DOC_END   ||
 #![allow(dead_code)]                                                                                                 // | || [O.1] ALLOW_DC  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -130,7 +130,7 @@ use common::{                                                                   
 };                                                                                                                 // ==| || [O.2] USE_WE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Tier-4 Runner Pins & Domain Roster | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Locks Rev 5, tier `4`, Stage-4 baton `0x003E`, `32` links & the 7-domain system roster.             | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks Rev 5, tier `4`, Stage-4 baton `0x007E`, `42` links & the 7-domain system roster.             | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Anchors Clean Water Filter Stage-4 capstone counts and runner invariants at compile time.           | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Pinned statically in Block 4 `A.1` using `std::mem::size_of` (`mod core` is local).                 | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Revision, Tier, Baton & Domain Roster Constants ([MIN/REQ]) ]-------------------------------------- | || [O.3.1] VECTORS ||
@@ -139,10 +139,10 @@ use common::{                                                                   
 pub const SYS_RUNNER_REV: u32 = 5;                                                                                 // ==| || [PIN] REV=5     ||
 /** Clean Water Filter altitude tier for `system_tests` (`4`). */                                                    // | || [O.3] DOC_TR    ||
 pub const SYSTEM_TIER: u8 = 4;                                                                                     // ==| || [PIN] TIER=4    ||
-/** Cumulative Stage-4 baton across `error..scripture` (`0x0002|0x0004|0x0008|0x0010|0x0020`). */                    // | || [O.3] DOC_BTN   ||
-pub const SYS_STAGE4_EXPECTED_BATON: u32 = 0x003E;                                                                 // ==| || [PIN] BTN=003E  ||
-/** Cumulative Stage-4 coded diagnostic links across `error..scripture` (`6+6+6+6+8 = 32`). */                       // | || [O.3] DOC_LNK   ||
-pub const SYS_STAGE4_EXPECTED_LINKS: u16 = 32;                                                                     // ==| || [PIN] LINKS=32  ||
+/** Cumulative Stage-4 baton across `error..framework` (`0x0002|..|0x0040 == 0x007E`). */                            // | || [O.3] DOC_BTN   ||
+pub const SYS_STAGE4_EXPECTED_BATON: u32 = 0x007E;                                                                 // ==| || [PIN] BTN=007E  ||
+/** Cumulative Stage-4 coded diagnostic links across `error..framework` (`6+6+6+6+8+10 = 42`). */                    // | || [O.3] DOC_LNK   ||
+pub const SYS_STAGE4_EXPECTED_LINKS: u16 = 42;                                                                     // ==| || [PIN] LINKS=42  ||
 /** Canonical 7-domain Tier-4 system test roster mounted by `tests/system/main.rs`. */                               // | || [O.3] DOC_DM    ||
 pub const DOMAINS: [&str; 7] = [                                                                                     // | || [O.3] DM_0      ||
     "error", "common", "core", "rules", "scripture", "cli", "auditors",                                              // | || [O.3] DM_1      ||
@@ -231,10 +231,10 @@ pub struct SysRunnerProofSheet {                                                
 // || Level 2 Cogs: [B.0] Order List | [B.1] Domain Roster | [B.2] Baton Rollup | [B.3] Filter Receipt | [B.4] WHY/Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
-// || | - [class] rust_body.unit_test : Stage-4 system runner convergence helpers across `error..scripture` (`0x003E`). | || [B.0] HOST_CLS  ||
+// || | - [class] rust_body.unit_test : Stage-4 system runner convergence helpers across `error..framework` (`0x007E`). | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Domain Roster    : `sys_runner_domain_count` & `sys_runner_has_domain` (`7` domains).        | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Baton Rollup     : `sys_runner_stage4_baton` converging 5 Stage-4 receipts (`0x003E`).       | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Filter Receipt   : `sys_runner_filter_receipt` (`0x003E`, 32 links) & `eval_sys_runner`.     | || [B.0] ITEM_3    ||
+// || | - [B.2] <Triangle> Baton Rollup     : `sys_runner_stage4_baton` converging 6 Stage-4 receipts (`0x007E`).       | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Filter Receipt   : `sys_runner_filter_receipt` (`0x007E`, 42 links) & `eval_sys_runner`.     | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Tri-Audience WHY : Strict zero-`#[test]` Body boundary + `@body_contract`.                   | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] System Domain Roster Query Helpers | Z=0 ROSTER ]---------------------------------------------+ || [B.1] ROSTER    ||
@@ -254,13 +254,13 @@ pub fn sys_runner_has_domain(name: &str) -> bool {                              
     DOMAINS.contains(&name)                                                                                          // | || [B.1] HD_RET    ||
 }                                                                                                                    // | || [B.1] FN_HDE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Stage-4 Cumulative Folder Baton Rollup (`0x003E`) | Z=0 ROLLUP ]----------------------------+ || [B.2] ROLLUP    ||
-// || | DOC: WHAT - Rolls `error`, `common_sys`, `core`, `rules` & `scripture` Stage-4 receipts into baton `0x003E`.    | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures all 5 Rung-1..5 live binary domains earn their Stage-4 baton cleanly.                       | || [B.2] DOC_WHY   ||
+// || +---[ B.2: <Triangle> Stage-4 Cumulative Folder Baton Rollup (`0x007E`) | Z=0 ROLLUP ]----------------------------+ || [B.2] ROLLUP    ||
+// || | DOC: WHAT - Rolls `error`, `common_sys`, `core`, `rules`, `scripture` & `framework` receipts into `0x007E`.     | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures all 6 Rung-1..6 live binary domains earn their Stage-4 baton cleanly.                       | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - Evaluates each Stage-4 receipt once and ORs `earned_baton` only when `tier_rank == 4` & `t4 == 1`.  | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Five-Folder Stage-4 Baton Aggregator ([MIN/REQ]) ]------------------------------------------------- | || [B.2.1] FAULT_FN||
+// || | ---[ B.2.1: Six-Folder Stage-4 Baton Aggregator ([MIN/REQ]) ]-------------------------------------------------- | || [B.2.1] FAULT_FN||
 // || | - - [ Group B.2.1.a: Clean Water Filter Stage-4 Baton Convergence ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
-/** Converges `error`, `common_sys`, `core`, `rules`, and `scripture` Stage-4 batons (`0x003E`). */                  // | || [B.2] DOC_BT    ||
+/** Converges `error..framework` Stage-4 batons (`0x007E`). */                                                       // | || [B.2] DOC_BT    ||
 #[must_use]                                                                                                          // | || [B.2] MU_BT     ||
 pub fn sys_runner_stage4_baton() -> u32 {                                                                            // | || [B.2] FN_BT     ||
     let r_err = error::sys_error_filter_receipt();                                                                   // | || [B.2] BT_ER     ||
@@ -268,8 +268,9 @@ pub fn sys_runner_stage4_baton() -> u32 {                                       
     let r_cor = core::sys_core_filter_receipt();                                                                     // | || [B.2] BT_CR     ||
     let r_rul = rules::sys_rules_filter_receipt();                                                                   // | || [B.2] BT_RL     ||
     let r_scr = scripture::sys_scripture_filter_receipt();                                                           // | || [B.2] BT_SC     ||
+    let r_fwk = auditors::framework::sys_framework_filter_receipt();                                                 // | || [B.2] BT_FW     ||
     let mut baton: u32 = 0;                                                                                          // | || [B.2] BT_0      ||
-    for r in [r_err, r_com, r_cor, r_rul, r_scr] {                                                                   // | || [B.2] BT_LP     ||
+    for r in [r_err, r_com, r_cor, r_rul, r_scr, r_fwk] {                                                            // | || [B.2] BT_LP     ||
         if r.tier_rank == FILTER_TIER_SYSTEM && r.t4_verdict == 1 && r.reserved == 0 {                               // | || [B.2] BT_IF     ||
             baton |= r.earned_baton;                                                                                 // | || [B.2] BT_OR     ||
         }                                                                                                            // | || [B.2] BT_IFE    ||
@@ -278,12 +279,12 @@ pub fn sys_runner_stage4_baton() -> u32 {                                       
 }                                                                                                                    // | || [B.2] FN_BTE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Stage-4 Runner Filter Receipt & Status Evaluator | Z=0 ORACLE ]-------------------------------+ || [B.3] ORACLE    ||
-// || | DOC: WHAT - Synthesizes 16B `sys_runner_filter_receipt()` (`0x003E`, 32 links) & evaluates status.              | || [B.3] DOC_WHAT  ||
-// || | DOC: WHY  - Certifies that all 5 upgraded Stage-4 domains + compiled binaries close Clean Water Filter cleanly. | || [B.3] DOC_WHY   ||
-// || | DOC: HOW  - Sums 32 coded links across 5 domains and verifies `omnicheck` + `omnitool` binaries exist on disk.  | || [B.3] DOC_HOW   ||
+// || | DOC: WHAT - Synthesizes 16B `sys_runner_filter_receipt()` (`0x007E`, 42 links) & evaluates status.              | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Certifies that all 6 upgraded Stage-4 domains + compiled binaries close Clean Water Filter cleanly. | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Sums 42 coded links across 6 domains and verifies `omnicheck` + `omnitool` binaries exist on disk.  | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Stage-4 Runner Receipt Synthesizer & Status Selector ([MIN/REQ]) ]--------------------------------- | || [B.3.1] ORACLE_F||
-// || | - - [ Group B.3.1.a: Clean Water Filter Stage-4 Receipt (`0x003E`) & Evaluator ] - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
-/** Converges all 5 upgraded Stage-4 system suites into one [`CleanWaterFilterReceipt`]. */                          // | || [B.3] DOC_FR    ||
+// || | - - [ Group B.3.1.a: Clean Water Filter Stage-4 Receipt (`0x007E`) & Evaluator ] - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+/** Converges all 6 upgraded Stage-4 system suites into one [`CleanWaterFilterReceipt`]. */                          // | || [B.3] DOC_FR    ||
 #[must_use]                                                                                                          // | || [B.3] MU_FR     ||
 pub fn sys_runner_filter_receipt() -> CleanWaterFilterReceipt {                                                      // | || [B.3] FN_FR     ||
     let r_err = error::sys_error_filter_receipt();                                                                   // | || [B.3] FR_ER     ||
@@ -291,7 +292,8 @@ pub fn sys_runner_filter_receipt() -> CleanWaterFilterReceipt {                 
     let r_cor = core::sys_core_filter_receipt();                                                                     // | || [B.3] FR_CR     ||
     let r_rul = rules::sys_rules_filter_receipt();                                                                   // | || [B.3] FR_RL     ||
     let r_scr = scripture::sys_scripture_filter_receipt();                                                           // | || [B.3] FR_SC     ||
-    let all = [r_err, r_com, r_cor, r_rul, r_scr];                                                                   // | || [B.3] FR_ALL    ||
+    let r_fwk = auditors::framework::sys_framework_filter_receipt();                                                 // | || [B.3] FR_FW     ||
+    let all = [r_err, r_com, r_cor, r_rul, r_scr, r_fwk];                                                            // | || [B.3] FR_ALL    ||
     let mut baton: u32 = 0;                                                                                          // | || [B.3] FR_B0     ||
     let mut links: u16 = 0;                                                                                          // | || [B.3] FR_L0     ||
     let mut guards_ok = true;                                                                                        // | || [B.3] FR_G0     ||
@@ -338,9 +340,9 @@ pub const fn eval_sys_runner_status(rcpt: &CleanWaterFilterReceipt) -> SysRunner
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
 // ||   : For Everyday Builders: Gathers all Stage-4 live-binary results into one clear Stage-4 capstone check.         : || [B.4] HUMAN     ||
-// ||   : For Intermediate Developers: Rolls `error`, `common_sys`, `core`, `rules`, and `scripture` receipts into      : || [B.4] INTERMED  ||
-// ||   :   `0x003E` (`32` links) strictly inside Block 3 so Block 4 owns every `#[test]` cleanly (`no_leak=true`).     : || [B.4] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-4 Clean Water Filter capstone binary oracle uniting Rungs `1..5`   : || [B.4] ENGINE    ||
+// ||   : For Intermediate Developers: Rolls `error`, `common_sys`, `core`, `rules`, `scripture` & `framework` into     : || [B.4] INTERMED  ||
+// ||   :   `0x007E` (`42` links) strictly inside Block 3 so Block 4 owns every `#[test]` cleanly (`no_leak=true`).     : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-4 Clean Water Filter capstone binary oracle uniting Rungs `1..6`   : || [B.4] ENGINE    ||
 // ||   :   live subprocess suites while preserving `mod auditors;` exact for `infra/omni` scheduling.                  : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=rust_body.unit_test | archetype=verification_probe | subsystems=3 | zero_deps=true       : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ zero_unsafe=true | no_leak=true | audience=tri                                                : || [B.4] CONTRACT+ ||
@@ -355,16 +357,16 @@ pub const fn eval_sys_runner_status(rcpt: &CleanWaterFilterReceipt) -> SysRunner
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & System Runner 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]---------------+ || [A.0] QA_INDEX  ||
 // || | - [class] rust_audit.unit_test : Stage-4 runner bench, Signal Triad, 4 `#[test]`s & 16B Proof Sheet.            | || [A.0] HOST_CLS  ||
-// || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time calipers pinning Rev 5, `0x003E`, child seals & PODs.         | || [A.0] ITEM_1    ||
-// || | - [A.2]   [VALIDATE] Never Fail  : `system_runner_self_audit` cascading `common` + all 5 Stage-4 system suites. | || [A.0] ITEM_2    ||
+// || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time calipers pinning Rev 5, `0x007E`, child seals & PODs.         | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `system_runner_self_audit` cascading `common` + all 6 Stage-4 system suites. | || [A.0] ITEM_2    ||
 // || | - [A.3]   [TRIAD]    Assertions  : `sys_runner_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP`.            | || [A.0] ITEM_3    ||
-// || | - [A.4]   [EMERGE]   Sys Tests   : 4 live `#[test]` functions certifying binaries & `0x003E` Stage-4 capstone.  | || [A.0] ITEM_4    ||
-// || | - [A.5]   [PROOF]    Proof Sheet : Executable `sys_runner_proof_sheet` (16B POD, 1x eval, baton `0x003E`).      | || [A.0] ITEM_5    ||
+// || | - [A.4]   [EMERGE]   Sys Tests   : 4 live `#[test]` functions certifying binaries & `0x007E` Stage-4 capstone.  | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `sys_runner_proof_sheet` (16B POD, 1x eval, baton `0x007E`).      | || [A.0] ITEM_5    ||
 // || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`archetype=rust_unit_suite`).          | || [A.0] ITEM_6    ||
-// || | T4 Tripwires: +1:PROCEED (`0x003E`) | 0:AWAIT | -1:ROLLBACK (domain failure) | NULL:HALT (caliper/audit).       | || [A.0] T4_GATE   ||
+// || | T4 Tripwires: +1:PROCEED (`0x007E`) | 0:AWAIT | -1:ROLLBACK (domain failure) | NULL:HALT (caliper/audit).       | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (5 Compile-Time Calipers) | Z=0 CALIBERS ]----------------------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Locks 5 compile-time assertions for Rev 5, tier `4`, `0x003E`, 5 suite seals & 12B/16B PODs.        | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 5 compile-time assertions for Rev 5, tier `4`, `0x007E`, 6 suite seals & 12B/16B PODs.        | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Fails compilation immediately if any converged Stage-4 system suite or POD size ever drifts.        | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Evaluated by `rustc` at zero runtime cost using `std::mem::size_of` (`mod core` is local).          | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Static Seal, Baton & POD Layout Calipers ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] ASSERTS ||
@@ -372,7 +374,7 @@ pub const fn eval_sys_runner_status(rcpt: &CleanWaterFilterReceipt) -> SysRunner
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
     SYS_RUNNER_REV == 5                                                                                              // | || [A.1] REV_1     ||
         && SYSTEM_TIER == 4                                                                                          // | || [A.1] REV_2     ||
-        && SYS_STAGE4_EXPECTED_BATON == 0x003E                                                                       // | || [A.1] REV_3     ||
+        && SYS_STAGE4_EXPECTED_BATON == 0x007E                                                                       // | || [A.1] REV_3     ||
         && DOMAINS.len() == 7                                                                                        // | || [A.1] REV_4     ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
@@ -382,6 +384,7 @@ const _: () = assert!(                                                          
         && core::SYS_CORE_SEALED == 1                                                                                // | || [A.1] SLD_4     ||
         && rules::SYS_RULES_SEALED == 1                                                                              // | || [A.1] SLD_5     ||
         && scripture::SYS_SCRIPTURE_SEALED == 1                                                                      // | || [A.1] SLD_6     ||
+        && auditors::framework::SYS_FRAMEWORK_SEALED == 1                                                            // | || [A.1] SLD_7     ||
 );                                                                                                                 // ==| || [A.1] SEAL_PIN  ||
 const _: () = assert!(std::mem::size_of::<SysRunnerFlightCard>() == 12);                                           // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(std::mem::size_of::<SysRunnerProofSheet>() == 16);                                           // ==| || [A.1] PS_SIZE   ||
@@ -393,13 +396,13 @@ const _: () = assert!(                                                          
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Cascading Runner Self-Audit) | Z=0 RUNTIME PROBE ]------------------+ || [A.2] AUDIT     ||
-// || | DOC: WHAT - Runs `system_runner_self_audit` cascading `common` + all 5 Stage-4 system suite self-audits.        | || [A.2] DOC_WHAT  ||
-// || | DOC: WHY  - Guards against silent Stage-4 domain drift before claiming Clean Water Filter closure (`0x003E`).   | || [A.2] DOC_WHY   ||
+// || | DOC: WHAT - Runs `system_runner_self_audit` cascading `common` + all 6 Stage-4 system suite self-audits.        | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Guards against silent Stage-4 domain drift before claiming Clean Water Filter closure (`0x007E`).   | || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - Non-destructive cascade consumed 1x by `sys_runner_proof_sheet` and Block 4 `#[test]` cases.        | || [A.2] DOC_HOW   ||
 // || | ---[ A.2.1: System Runner Self-Audit Probe ([MIN/REQ]) ]------------------------------------------------------- | || [A.2.1] PROBE   ||
-// || | - - [ Group A.2.1.a: Workbench & Five-Domain Self-Audit Cascade ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+// || | - - [ Group A.2.1.a: Workbench & Six-Domain Self-Audit Cascade ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /**
- * Cascades non-destructive self-audits across `common` and all 5 upgraded Stage-4 system suites.
+ * Cascades non-destructive self-audits across `common` and all 6 upgraded Stage-4 system suites.
  *
  * # Errors
  * Returns a static diagnostic string if the workbench or any converged system suite fails.
@@ -414,6 +417,7 @@ pub fn system_runner_self_audit() -> Result<(), &'static str> {                 
     core::sys_core_self_audit()?;                                                                                    // | || [A.2] SA_CR     ||
     rules::sys_rules_self_audit()?;                                                                                  // | || [A.2] SA_RL     ||
     scripture::sys_scripture_self_audit()?;                                                                          // | || [A.2] SA_SC     ||
+    auditors::framework::sys_framework_self_audit()?;                                                                // | || [A.2] SA_FWK    ||
     Ok(())                                                                                                         // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] SELF_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -423,7 +427,9 @@ pub fn system_runner_self_audit() -> Result<(), &'static str> {                 
 // || | DOC: HOW  - Calls `system_runner_self_audit()` then evaluates `sys_runner_filter_receipt()` cleanly.            | || [A.3] DOC_HOW   ||
 // || | ---[ A.3.1: Runner Signal Triad Gate & DAR Coordinates ([STD]) ]----------------------------------------------- | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
-/** Runs the Stage-4 system runner Signal Triad gate returning [`SysRunnerStatus`]. */                               // | || [A.3] DOC_TG    ||
+/**
+ * Runs the Stage-4 system runner Signal Triad gate returning [`SysRunnerStatus`].
+ */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn sys_runner_triad_gate() -> SysRunnerStatus {                                                                  // | || [A.3] TRIAD_FN  ||
     if system_runner_self_audit().is_err() {                                                                         // | || [A.3] GATE_WIRE ||
@@ -433,11 +439,11 @@ pub fn sys_runner_triad_gate() -> SysRunnerStatus {                             
     eval_sys_runner_status(&rcpt)                                                                                  // ==| || [A.3] EVAL_RET  ||
 }                                                                                                                    // | || [A.3] TRIAD_END ||
 // || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State System Runner Signal Semantics                      | || [A.3] SIG_QUAD  ||
-// || | DAR_MAP  : A.1=O.3_0x003E@R20 | A.2=five_sys_suites@R10 | A.3=triad_gate@R15 | A.4=four_sec_tests@R5            | || [A.3] DAR_MAP   ||
+// || | DAR_MAP  : A.1=O.3_0x007E@R20 | A.2=six_sys_suites@R10 | A.3=triad_gate@R15 | A.4=four_sec_tests@R5             | || [A.3] DAR_MAP   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Live Four-Section System Runner Tests | Z=0 SYS_TESTS ]---------------------------+ || [A.4] TESTS     ||
-// || | DOC: WHAT - Executes 4 canonical Stage-4 `#[test]` cases certifying binaries, 7 domains & `0x003E` capstone.    | || [A.4] DOC_WHAT  ||
-// || | DOC: WHY  - Proves the Clean Water Filter Stage-4 binary closes Rungs `1..5` cleanly over compiled binaries.    | || [A.4] DOC_WHY   ||
+// || | DOC: WHAT - Executes 4 canonical Stage-4 `#[test]` cases certifying binaries, 7 domains & `0x007E` capstone.    | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Proves the Clean Water Filter Stage-4 binary closes Rungs `1..6` cleanly over compiled binaries.    | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - Executed via `cargo test --test system_tests` with `mod auditors;` preserved for `infra/omni`.      | || [A.4] DOC_HOW   ||
 // || | ---[ A.4.1: Four-Section Stage-4 System Runner Test Cases ([STD]) ]-------------------------------------------- | || [A.4.1] UNIT_FNS||
 // || | - - [ Group A.4.1.a: Always Pass / Never Fail / Invariants / Emergence ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
@@ -483,14 +489,16 @@ fn test_sys_runner_sec4_emergence_readiness() {                                 
 }                                                                                                                    // | || [A.4] T4_END    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Executable Stage-4 Runner Proof Sheet Synthesizer (1x Eval) | Z=0 PROOF SYNTHESIS ]------------+ || [A.5] PROOF     ||
-// || | DOC: WHAT - Synthesizes 16B `SysRunnerProofSheet` evaluating Sec 1..Sec 4 once (`1x`) + `0x003E` relay.         | || [A.5] DOC_WHAT  ||
-// || | DOC: WHY  - Hands Block 5 one verified Stage-4 POD without repeating all 5 system receipts per query.           | || [A.5] DOC_WHY   ||
+// || | DOC: WHAT - Synthesizes 16B `SysRunnerProofSheet` evaluating Sec 1..Sec 4 once (`1x`) + `0x007E` relay.         | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Hands Block 5 one verified Stage-4 POD without repeating all 6 system receipts per query.           | || [A.5] DOC_WHY   ||
 // || | DOC: HOW  - Consumed 1x by Block 5 `C.1` (`sys_runner_flight_card`) & `C.4` (`commit_sys_runner_verdict`).      | || [A.5] DOC_HOW   ||
 // || | ---[ A.5.1: Valid & Sound System Runner Proof Sheet Synthesizer ([STD]) ]-------------------------------------- | || [A.5.1] PROOF   ||
 // || | - - [ Group A.5.1.a: Section Verdicts, Executable `sys_runner_proof_sheet` & Baton Interlock ] - - - - - - - -  | || [GRP] A.5.1.a   ||
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
-/** Evaluates Stage-4 system runner criteria once (`1x`) into [`SysRunnerProofSheet`]. */                            // | || [A.5] DOC_PS    ||
+/**
+ * Evaluates Stage-4 system runner criteria once (`1x`) into [`SysRunnerProofSheet`].
+ */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn sys_runner_proof_sheet() -> SysRunnerProofSheet {                                                             // | || [A.5] FN_PS     ||
     let sec1: i8 = if SYS_RUNNER_REV == 5                                                                            // | || [A.5] PS_S1A    ||
@@ -500,6 +508,7 @@ pub fn sys_runner_proof_sheet() -> SysRunnerProofSheet {                        
         && core::SYS_CORE_SEALED == 1                                                                                // | || [A.5] PS_S1E    ||
         && rules::SYS_RULES_SEALED == 1                                                                              // | || [A.5] PS_S1F    ||
         && scripture::SYS_SCRIPTURE_SEALED == 1                                                                      // | || [A.5] PS_S1F2   ||
+        && auditors::framework::SYS_FRAMEWORK_SEALED == 1                                                            // | || [A.5] PS_S1F3   ||
     {                                                                                                                // | || [A.5] PS_S1G    ||
         1                                                                                                            // | || [A.5] PS_S1H    ||
     } else {                                                                                                         // | || [A.5] PS_S1I    ||
@@ -570,9 +579,9 @@ pub fn sys_runner_proof_sheet() -> SysRunnerProofSheet {                        
 // ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Confirms every Stage-4 live binary domain passes across the real workspace.            : || [A.6] HUMAN     ||
 // ||   : For Intermediate Developers: Pins 5 static calipers, `system_runner_self_audit`, Signal Triad, 4 `#[test]`s   : || [A.6] INTERMED  ||
-// ||   :   & executable `sys_runner_proof_sheet` inside Block 4 certifying `0x003E` Stage-4 capstone convergence.      : || [A.6] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-4 Clean Water Filter capstone runner (`0x003E`, 32 links) uniting  : || [A.6] ENGINE    ||
-// ||   :   Rungs `1..5` OS process suites while preserving exact `mod auditors;` for `infra/omni` scheduling.          : || [A.6] ENGINE+   ||
+// ||   :   & executable `sys_runner_proof_sheet` inside Block 4 certifying `0x007E` Stage-4 capstone convergence.      : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-4 Clean Water Filter capstone runner (`0x007E`, 42 links) uniting  : || [A.6] ENGINE    ||
+// ||   :   Rungs `1..6` OS process suites while preserving exact `mod auditors;` for `infra/omni` scheduling.          : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=rust_audit.unit_test | archetype=rust_unit_suite | domain=tests | subsystems=3          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=5 | self_audit=true             : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ unit_tests=4 | four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true : || [A.6] CONTR_3   ||

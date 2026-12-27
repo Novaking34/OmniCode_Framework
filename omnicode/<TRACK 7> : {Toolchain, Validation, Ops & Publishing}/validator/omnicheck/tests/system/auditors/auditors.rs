@@ -41,8 +41,11 @@
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Common Harness Import )
+// ( Common Harness Import & Rung-6 Framework Mount )
 // =============================================================================
+
+#[path = "framework/mod.rs"]
+pub mod framework;
 
 use crate::common;
 

@@ -325,7 +325,12 @@ fn evaluate_file_before_mint(
                 cl.tier.as_token()
             );
         }
-        MetadataFileKind::Md | MetadataFileKind::OmniTape => {
+        MetadataFileKind::Md
+        | MetadataFileKind::OmniTape
+        | MetadataFileKind::Shell
+        | MetadataFileKind::Json
+        | MetadataFileKind::Jsonc
+        | MetadataFileKind::Generic => {
             template_summary = format!(
                 "blocks open={} body={} audit={} closing={}",
                 o.tier.as_token(),

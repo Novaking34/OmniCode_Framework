@@ -90,6 +90,58 @@ fn test_unit_cmake_sec2_never_fail_rejects_missing_blocks_and_non_ascii() {
 }
 
 #[test]
+fn test_unit_cmake_sec2_module_requires_guard_and_forbids_project() {
+    let rules = RuleSet::builtin_rev5();
+    let bad_mod = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "project(ForbiddenModule)\n",
+    );
+    let mut r_bad = CheckReport::default();
+    audit_cmake_content_with_rules(
+        Path::new("cmake/probe_factory.cmake"),
+        bad_mod.as_bytes(),
+        &rules,
+        &mut r_bad,
+    );
+    assert!(
+        r_bad.issues.iter().any(|i| i.message.contains("include_guard(GLOBAL)")),
+        "{:?}",
+        r_bad.issues
+    );
+    assert!(
+        r_bad.issues.iter().any(|i| i.message.contains("must not declare `project(...)`")),
+        "{:?}",
+        r_bad.issues
+    );
+
+    let ok_mod = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\ninclude_guard(GLOBAL)\n",
+        "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+    );
+    let mut r_ok = CheckReport::default();
+    audit_cmake_content_with_rules(
+        Path::new("cmake/probe_factory.cmake"),
+        ok_mod.as_bytes(),
+        &rules,
+        &mut r_ok,
+    );
+    assert_eq!(r_ok.error_count(), 0, "{:?}", r_ok.issues);
+
+    let mut r_root = CheckReport::default();
+    audit_cmake_content_with_rules(
+        Path::new("CMakeLists.txt"),
+        b"# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        &rules,
+        &mut r_root,
+    );
+    assert!(
+        r_root.issues.iter().any(|i| i.message.contains("cmake_minimum_required")),
+        "{:?}",
+        r_root.issues
+    );
+}
+
+#[test]
 fn test_unit_cmake_sec3_invariants_auditor_id() {
     assert_eq!(CMAKE_AUDITOR_ID, "omnicode.track7.validator.omnicheck.auditors.cmake");
     assert!(!UNIT_CMAKE_ID.is_empty());

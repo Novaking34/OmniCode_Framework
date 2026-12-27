@@ -283,17 +283,26 @@ pub struct ErrorHubProofSheet {                                                 
 // || | - - [ Group B.1.1.a: Curated Rung-1A..1C Symbol Exports ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 pub use self::codes::{                                                                                               // | || [B.1] EXP_C0    ||
     CODES_BATON_BIT, CODES_INTERFACE_REV, CODES_MODULE_ID, CODES_SEALED, CodesFlightCard,                            // | || [B.1] EXP_C1    ||
-    CodesProofSheet, CodesStatus, DIAG_BUILD_BAD_SUFFIX, DIAG_BUILD_DIR_COLLIDE,                                     // | || [B.1] EXP_C2    ||
-    DIAG_BUILD_MODA_PROCEED, DIAG_BUILD_MODB_AWAIT, DIAG_BUILD_PATH_TRAVERSAL,                                       // | || [B.1] EXP_C3    ||
-    DIAG_BUILD_PREFLIGHT_HALT, DIAG_CORE_BAD_TRYTE5, DIAG_CORE_SELF_AUDIT,                                           // | || [B.1] EXP_C4    ||
-    DIAG_CORE_ZERO_SUBCODE, DIAG_SUBCODE_MAX, DIAG_SUBCODE_MIN, DiagDomain, DiagLevel,                               // | || [B.1] EXP_C5    ||
-    OmniDiagCode, TRYTE5_FATAL_COUNT, TRYTE5_PAYLOAD_MAX, TRYTE5_RECOVERABLE_COUNT,                                  // | || [B.1] EXP_C6    ||
-    TRYTE5_TRUNK_COUNT, TRYTE5_TRUNK_MAX, TRYTE5_TRUNK_MIN, Tryte5Trunk,                                             // | || [B.1] EXP_C7    ||
-    can_commit_codes_card, codes_bounds_probe, codes_flight_card, codes_proof_sheet,                                 // | || [B.1] EXP_C8    ||
-    codes_self_audit, codes_static_proof, codes_status, codes_triad_gate, commit_diag_tag,                           // | || [B.1] EXP_C9    ||
-    eval_diag_code_status, execute_diag_code, is_codes_ready, is_valid_subcode,                                      // | || [B.1] EXP_C10   ||
-    is_valid_tryte5_trunk, project_codes_diag_tag, project_codes_rail_label,                                         // | || [B.1] EXP_C11   ||
-    project_codes_tryte5,                                                                                            // | || [B.1] EXP_C12   ||
+    CodesProofSheet, CodesStatus, DIAG_AUDT_BANNER_MISSING, DIAG_AUDT_CLASS_CONFLICT,                                // | || [B.1] EXP_C2    ||
+    DIAG_AUDT_CONTRACT_DRIFT, DIAG_AUDT_DESTRUCTIVE_LEAK, DIAG_AUDT_GEOMETRY_DRIFT,                                  // | || [B.1] EXP_C2A   ||
+    DIAG_AUDT_SELF_AUDIT_HALT, DIAG_BODY_BANNER_MISSING, DIAG_BODY_CLASS_CONFLICT,                                   // | || [B.1] EXP_C2B   ||
+    DIAG_BODY_CONTRACT_DRIFT, DIAG_BODY_GEOMETRY_DRIFT, DIAG_BODY_SELF_AUDIT_HALT,                                   // | || [B.1] EXP_C2C   ||
+    DIAG_BODY_TEST_LEAK, DIAG_BUILD_BAD_SUFFIX, DIAG_BUILD_DIR_COLLIDE, DIAG_BUILD_MODA_PROCEED,                     // | || [B.1] EXP_C3    ||
+    DIAG_BUILD_MODB_AWAIT, DIAG_BUILD_PATH_TRAVERSAL, DIAG_BUILD_PREFLIGHT_HALT,                                     // | || [B.1] EXP_C3A   ||
+    DIAG_CLOS_BANNER_MISSING, DIAG_CLOS_CLASS_CONFLICT, DIAG_CLOS_CONTRACT_DRIFT,                                    // | || [B.1] EXP_C3B   ||
+    DIAG_CLOS_GEOMETRY_DRIFT, DIAG_CLOS_LEAK_OR_COMMIT, DIAG_CLOS_SELF_AUDIT_HALT,                                   // | || [B.1] EXP_C3C   ||
+    DIAG_CORE_BAD_TRYTE5, DIAG_CORE_SELF_AUDIT, DIAG_CORE_ZERO_SUBCODE, DIAG_FRWK_HUB_EMPTY,                         // | || [B.1] EXP_C4    ||
+    DIAG_FRWK_HUB_HALT, DIAG_FRWK_HUB_PARTIAL, DIAG_FRWK_HUB_REGISTRY, DIAG_META_BANNER_MISSING,                     // | || [B.1] EXP_C4A   ||
+    DIAG_META_EMPTY_TAG, DIAG_META_GEOMETRY_DRIFT, DIAG_META_MINIMAL_NOTICE, DIAG_META_MISALIGNED,                   // | || [B.1] EXP_C4B   ||
+    DIAG_META_OUTDATED_NOTICE, DIAG_META_SELF_AUDIT_HALT, DIAG_META_WX_VIOLATION,                                    // | || [B.1] EXP_C4C   ||
+    DIAG_OPEN_BANNER_MISSING, DIAG_OPEN_CLASS_CONFLICT, DIAG_OPEN_GEOMETRY_DRIFT,                                    // | || [B.1] EXP_C4D   ||
+    DIAG_OPEN_INCOMPLETE_HULL, DIAG_OPEN_POSTURE_DRIFT, DIAG_OPEN_SELF_AUDIT_HALT,                                   // | || [B.1] EXP_C4E   ||
+    DIAG_SUBCODE_MAX, DIAG_SUBCODE_MIN, DiagDomain, DiagLevel, OmniDiagCode, TRYTE5_FATAL_COUNT,                     // | || [B.1] EXP_C5    ||
+    TRYTE5_PAYLOAD_MAX, TRYTE5_RECOVERABLE_COUNT, TRYTE5_TRUNK_COUNT, TRYTE5_TRUNK_MAX,                              // | || [B.1] EXP_C6    ||
+    TRYTE5_TRUNK_MIN, Tryte5Trunk, can_commit_codes_card, codes_bounds_probe, codes_flight_card,                     // | || [B.1] EXP_C7    ||
+    codes_proof_sheet, codes_self_audit, codes_static_proof, codes_status, codes_triad_gate,                         // | || [B.1] EXP_C8    ||
+    commit_diag_tag, eval_diag_code_status, execute_diag_code, is_codes_ready, is_valid_subcode,                     // | || [B.1] EXP_C9    ||
+    is_valid_tryte5_trunk, project_codes_diag_tag, project_codes_rail_label, project_codes_tryte5,                   // | || [B.1] EXP_C10   ||
 };                                                                                                                   // | || [B.1] EXP_CE    ||
 pub use self::dar_ticket::{                                                                                          // | || [B.1] EXP_D0    ||
     BLOCK_INDEX_MAX, BLOCK_INDEX_MIN, DAR_TICKET_BATON_BIT, DAR_TICKET_MODULE_ID, DAR_TICKET_REV,                    // | || [B.1] EXP_D1    ||

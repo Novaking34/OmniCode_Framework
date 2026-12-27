@@ -857,15 +857,16 @@ pub fn is_open_border_beam(line: &str, ceiling_cols: usize) -> bool {           
             || line.len() == LEGACY_VAULT_COLS)                                                                    // ==| || [B.3] OBB_10    ||
 }                                                                                                                    // | || [B.3] FN_OBBE   ||
 /**
- * Returns `true` for a Block 1 Markdown `OMNI-SEAL-V2` cryptographic seal line (`<= 112` cols).
+ * Returns `true` for a Block 1 Markdown or open-border JSONC `OMNI-SEAL-V2` line (`<= 112`).
  *
- * Because `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` is 88 fixed bytes and Markdown lacks AsciiDoc
- * attribute interpolation, single-line `@scripture-seal:` / `@scripture_seal` tags span 104..110
- * columns inside Block 1 HTML comments and are exempted from the 100-col prose cap.
+ * Because `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` is 88 fixed bytes and Markdown / open-border
+ * JSONC lack AsciiDoc attribute interpolation, single-line `@scripture-seal:` / `@scripture_seal`
+ * tags span 104..110 columns inside Block 1 comments and are exempted from the 100-col cap.
  */                                                                                                                  // | || [B.3] DOC_MDV2  ||
 #[must_use]                                                                                                          // | || [B.3] MU_MDV2   ||
 pub fn is_md_v2_seal_exempt_line(line: &str) -> bool {                                                               // | || [B.3] FN_MDV2   ||
-    let t = line.trim();                                                                                             // | || [B.3] MDV2_TR   ||
+    let raw = line.trim();                                                                                           // | || [B.3] MDV2_RW   ||
+    let t = raw.strip_prefix("//").map_or(raw, str::trim_start);                                                     // | || [B.3] MDV2_TR   ||
     line.len() <= MD_V2_SEAL_MAX_COLS                                                                                // | || [B.3] MDV2_C1   ||
         && (t.starts_with("@scripture_seal ") || t.starts_with("@scripture-seal:"))                                  // | || [B.3] MDV2_C2   ||
         && t.contains("OMNI-SEAL-V2:")                                                                             // ==| || [B.3] MDV2_C3   ||

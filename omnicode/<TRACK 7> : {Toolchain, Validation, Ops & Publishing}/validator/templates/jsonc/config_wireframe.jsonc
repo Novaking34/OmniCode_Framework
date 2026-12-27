@@ -1,0 +1,180 @@
+{
+  // ===[ BLOCK 1: METADATA ]=========================================== tag::block-1-metadata[]
+  // ---[ M.0: METADATA INDEX & JSONC OPEN-BORDER LAW ]----------------------- tag::meta-index[]
+  //   Grain       : OpenTaggedBorder (100-col single-line `//` beams INSIDE root `{ ... }`).
+  //   Mitigation 1: Root `{` sits on Line 1 so strict JSONC parsers never choke on pre-root trivia.
+  //   Mitigation 2: Zero `/* ... */` block comments prevents glob strings (`**/*.rs`) from closing.
+  //   Mitigation 3: Zero right `||` walls stops AST re-indentation from shattering frames.
+  //   Mitigation 4: Zero injected `"block_*"` keys honors `$schema` `additionalProperties:false`.
+  //   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags/@env.
+  // ------------------------------------------------------------------------- end::meta-index[]
+  // ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]----------------------- tag::meta-identity[]
+  // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+  // @file          validator/templates/jsonc/config_wireframe.jsonc
+  // @id            omnicode.track7.validator.templates.jsonc.config_wireframe
+  // @group         track7.validator.templates
+  // @layer         Track 7 Living Schema - 100-Col Open-Border JSONC Config Wireframe
+  // @archetype     jsonc_config | wx_safe | open_border_100 | schema_strict_compat
+  // @ontology      <ACTIVE> <passive> [ jsonc_config ] | 100-col inside-root `//` beams | LF
+  // @version       0.2.0-dev
+  // @coordinate    20% of Cycle 0 toward 1.0.0
+  // @interface_rev Rev 5
+  // @created       2026-12-26
+  // @updated       2026-12-26
+  // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+  // @repository    https://github.com/Novaking34/OmniCode_Framework
+  // ---------------------------------------------------------------------- end::meta-identity[]
+  // ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+  // @system        OmniCode Track 7 Living Schema Catalog (`validator/templates/jsonc/`)
+  // @role          Reference 5-Block Inside-Root `//` JSONC Wireframe For `$schema`-Locked Configs
+  // @maturity      Open-Border 100-Col Active (Inside-Root `//` Beams; +1:STANDARD Wireframe)
+  // @chassis       jsonc | 100-col open-border `//` | 7-bit ASCII | LF | wx_safe=true
+  // @scale         O(K) declarative keys compatible with VS Code, Devcontainers & TypeScript JSONC
+  // @wx_safe       true
+  // @envelope      NULL:HALT (-2) | MIN=5-Block `//` banners | IDEAL=+1:STANDARD | MAX=Schema Keys
+  // @tags          domain:jsonc class:jsonc_config open_border:100 inside_root:true wx_safe:true
+  // @seams         in: validator/templates/json/contract_wireframe.json | out: devcontainer.json
+  // @invariants    1. Line 1 opens `{` and final line closes `}` (zero outside-root comments).
+  //                2. Strictly single-line `//` beams <= 100 cols; zero block comments or `||`.
+  //                3. Stripping `^\s*//` lines yields valid RFC-8259 JSON (`jq empty` exits `0`).
+  //                4. Zero synthetic JSON keys injected, honoring `$schema` `additionalProperties`.
+  // --------------------------------------------------------------------- end::meta-placement[]
+  // ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]------------------------- tag::meta-grounding[]
+  // @scripture_kjv Ezekiel 41:5
+  //   "After he measured the wall of the house, six cubits; and the breadth of every side
+  //    chamber, four cubits, round about the house on every side." [C88.147[0+00-]]
+  // @scripture_web Revelation 21:14
+  //   "The wall of the city had twelve foundations, and on them twelve names of the twelve
+  //    Apostles of the Lamb." [C127.206[+00++]]
+  // @principle     Measured inside-root beams align JSONC configs without breaking external schemas
+  // @scripture_seal OMNI-SEAL-V2:O:264c9f121917cbed86279a23:1190430d196b7a7f4f33367173380568d850512abe0bad40
+  // --------------------------------------------------------------------- end::meta-grounding[]
+  // ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[]
+  // For Everyday Builders: Organizes container and editor JSONC settings into five clear sections
+  //   using clean `//` headings without adding extra keys that break your editor.
+  // For Intermediate Developers: Places 100-col open-border `//` banners inside the root `{ ... }`
+  //   so re-indentation, glob patterns (`**/*.rs`), and strict `$schema` validators all stay green.
+  // For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Jsonc` (`OpenTaggedBorder`)
+  //   with full 5-Block contracts and ALGO-02 V2 witness sealing on strict schema-locked configs.
+  // ----------------------------------------------------------------------- end::meta-purpose[]
+  // ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+  // @metadata_contract archetype=jsonc_metadata.config | ceiling_cols=100 | open_sides=true
+  // @metadata_contract+ inside_root=true | single_line_comments_only=true | wx_safe=true
+  // @metadata_contract+ seal=V2 | no_leak=true | audience=tri | schema_tier=standard
+  // ---------------------------------------------------------------------- end::meta-contract[]
+  // =================================================================== end::block-1-metadata[]
+
+  // ===[ BLOCK 2: OPENING - SCHEMA & CHASSIS BOUNDS ]==================== tag::block-2-opening[]
+  // ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+  //   O.1 Schema & Container Identity | O.2 Airlock | O.3 Hardware Bounds | O.4 Intake Posture
+  // ----------------------------------------------------------------------- end::opening-index[]
+  // ---[ O.1..O.3: SCHEMA ANCHOR, CONTAINER IMAGE & HOST REQUIREMENTS ]--- tag::opening-bounds[]
+  //   DOC: WHAT - Declares external `$schema`, container image, and TIER_IDEAL host resources.
+  //   DOC: WHY  - Keeps active JSON keys 100% conformant with upstream devcontainer `$schema`.
+  //   DOC: HOW  - All 5-Block scaffolding stays in `//` comment lines strictly inside `{ ... }`.
+  // ---------------------------------------------------------------------- end::opening-bounds[]
+  "$schema": "https://json.schemastore.org/devcontainer.json",
+  "name": "Big House Sovereign Cloud Sandbox (TIER_IDEAL Template)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  // ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+  // For Everyday Builders: Picks the container image and minimum CPU/RAM before tools install.
+  // For Intermediate Developers: Keeps `$schema` and `hostRequirements` clean for editor checks.
+  // For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X bounds under OpenTagged.
+  // @intake_posture class=jsonc_opening.config | ceiling_cols=100 | open_sides=true
+  // @intake_posture+ inside_root=true | wx_safe=true | no_leak=true | audience=tri
+  // @intake_posture+ schema_tier=standard
+  // ---------------------------------------------------------------------- end::intake-posture[]
+  // ===================================================================== end::block-2-opening[]
+
+  // ===[ BLOCK 3: BODY - FEATURES & CORE CONFIGURATION ]==================== tag::block-3-body[]
+  // ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+  //   B.1 Core Toolchain Features | B.2 Environment Policy | B.3 Tri-Audience WHY & Contract
+  // ------------------------------------------------------------------------ end::body-order[]
+  // ---[ B.1: CORE TOOLCHAIN FEATURES (FOUR-LANGUAGE LINE) ]------------- tag::body-features[]
+  //   DOC: WHAT - Declares Go 1.26, stable Rust, and CLI features inside the devcontainer spec.
+  //   DOC: WHY  - Keeps remote cloud sandboxes aligned with the Four-Language Line in the Sand.
+  //   DOC: HOW  - Standard devcontainer `features` object; zero synthetic OmniCode keys injected.
+  // --------------------------------------------------------------------- end::body-features[]
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.26"
+    },
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "stable"
+    }
+  },
+  // ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+  // For Everyday Builders: Installs Go and Rust automatically when opening a cloud workspace.
+  // For Intermediate Developers: Keeps active JSON keys clean so external JSON Schemas pass.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_body.config` (`OpenTaggedBorder`).
+  // @body_contract class=jsonc_body.config | archetype=data_contract | ceiling_cols=100
+  // @body_contract+ open_sides=true | inside_root=true | wx_safe=true | no_leak=true
+  // @body_contract+ audience=tri | schema_tier=standard
+  // --------------------------------------------------------------------- end::body-contract[]
+  // ======================================================================== end::block-3-body[]
+
+  // ===[ BLOCK 4: AUDIT - LIFECYCLE HOOKS & VERIFICATION ]================= tag::block-4-audit[]
+  // ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+  //   A.1 Verify Hooks | A.2 Never-Fail Syntax | A.3 Live Invariants | A.4 Emerge | A.5 Proof
+  // ------------------------------------------------------------------------ end::audit-index[]
+  // ---[ A.1..A.4: LIFECYCLE VERIFICATION HOOKS & FOUR-SECTION CHECKS ]--- tag::audit-checks[]
+  //   VERIFY_1   : Stripping `^\s*//` yields valid RFC-8259 JSON (`jq empty` exits `0`).
+  //   VALIDATE_1 : Zero `/* */` block comments, zero `||` walls, zero pre-root trivia, <=100 cols.
+  //   ASSERT_1   : `onCreateCommand` initializes recursive submodules & MIN/IDEAL/MAX chassis.
+  //   EMERGE_1   : `postStartCommand` prints read-only `--status` chassis truth on every wake.
+  //   DAR_MAP    : A.1=jq_strip@R20 | A.2=single_line_//_only@R10 | A.3=$schema@R15 | A.4=boot@R5
+  // ---------------------------------------------------------------------- end::audit-checks[]
+  "onCreateCommand": "bash scripts/agy_cloud_setup.sh --calibrate",
+  "postStartCommand": "bash scripts/agy_cloud_setup.sh --status",
+  // ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]-------------------------- tag::audit-contract[]
+  //   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+  //   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+  // For Everyday Builders: Runs automatic container calibration and status checks safely.
+  // For Intermediate Developers: Pairs lifecycle commands with comment-stripped `jq` verification.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_audit.config` (`OpenTaggedBorder`).
+  // @audit_contract class=jsonc_audit.config | verify=true | validate=true | four_sections=true
+  // @audit_contract+ proof_sheet=true | dar_table=true | ceiling_cols=100 | inside_root=true
+  // @audit_contract+ no_leak=true | audience=tri | schema_tier=standard
+  // ---------------------------------------------------------------------- end::audit-contract[]
+  // ======================================================================= end::block-4-audit[]
+
+  // ===[ BLOCK 5: CLOSING - CUSTOMIZATIONS, WITNESS & CONTRACT ]========= tag::block-5-closing[]
+  // ---[ C.0..C.4: EDITOR CUSTOMIZATIONS & READINESS GATE ]-------------- tag::closing-ready[]
+  //   DOC: WHAT - Declares IDE extension mounts, quad-state exits, and `@closing_contract`.
+  //   DOC: WHY  - Final root key carries no trailing comma so comment-stripped JSON parses clean.
+  //   DOC: HOW  - Keep every `//` witness & contract line strictly INSIDE closing `}` on last L.
+  //   proof_sheet_ref: Block 4 A.5 (VALID+SOUND)
+  // --------------------------------------------------------------------- end::closing-ready[]
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "rust-lang.rust-analyzer",
+        "asciidoctor.asciidoctor-vscode"
+      ]
+    }
+  }
+  // ---[ C.5: TRI-AUDIENCE WHY, 4 WITNESS STATES, CONTRACT & 3RD KEY ]- tag::closing-witness[]
+  // For Everyday Builders: Installs Go, Rust, and AsciiDoc editor support on container startup.
+  // For Intermediate Developers: Ends the final JSON key cleanly with zero trailing comma while
+  //   keeping Block 5 witness lines and closing contracts inside the root `{ ... }` braces.
+  // For Senior Engineers & CPI-SI Agents: Completes `jsonc_closing.config` (`OpenTaggedBorder`,
+  //   `inside_root=true`, `ceiling_cols=100`) ready for ALGO-02 V2 `--open` witness sealing.
+  // - witness_proceed  (+1:PROCEED)  : Comment-stripped `jq empty` exits `0` & 5 blocks clear.
+  // - witness_await    (0:AWAIT)     : Minimal 5-Block JSONC rests calmly awaiting STD upgrade.
+  // - witness_rollback (-1:ROLLBACK) : Missing block beam, `/* */` comment, or col > 100 caught.
+  // - witness_halt     (NULL:HALT)   : Pre-root comment, invalid JSON AST, or secret leak trips.
+  // @closing_contract class=jsonc_closing.config | archetype=data_contract | t4_state=+1:PROCEED
+  // @closing_contract+ t4_positions=4 | proof_bound=true | witness_states=4 | inside_root=true
+  // @closing_contract+ ceiling_cols=100 | open_sides=true | no_leak=true | audience=tri
+  // @closing_contract+ schema_tier=standard | third_key=true
+  // @scripture_third_key Lamentations 3:41 (open:WEB) [C83.230[++00+]]
+  //   "Let us lift up our heart with our hands to God in the heavens."
+  // ------------------------------------------------------------------- end::closing-witness[]
+  // ===================================================================== end::block-5-closing[]
+}

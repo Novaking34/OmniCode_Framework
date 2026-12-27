@@ -573,6 +573,31 @@ impl DarRepairTicket {                                                          
     ) -> Self {                                                                                                      // | || [B.2] FN_COV5   ||
         Self::new(code, coord, DarRepairTier::Tier3CovenantLocked, action_hint, None)                                // | || [B.2] COV_RET   ||
     }                                                                                                                // | || [B.2] FN_COVE   ||
+    /**
+     * Constructs a localized 5-Block framework [`DarRepairTicket`] pinned to `[B<block>:<room>]`.
+     *
+     * Maps Rung-6 Block `1..=5` verifiers (`metadata`, `opening`, `body`, `audit`, `closing`)
+     * onto uniform `[B1:M.7]`, `[B2:O.6]`, `[B3:B.4]`, `[B4:A.6]`, and `[B5:C.4]` room
+     * coordinates paired with [`DarRepairTier`] safety bounds and plain-ASCII recovery guidance.
+     *
+     * # Diagnostic & DAR Codes
+     * - Invalid `block` (`0` or `> 5`): `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`
+     * - Invalid `z_zone` (`< -1` or `> +1`): `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds]`
+     * - Empty `action_hint`: `[E-CORE-0203 | Tryte5 244/0xF4 Rollback]`
+     */                                                                                                              // | || [B.2] DOC_FRM   ||
+    #[must_use]                                                                                                      // | || [B.2] MU_FRM    ||
+    pub fn for_framework_room(                                                                                       // | || [B.2] FN_FRM1   ||
+        code: OmniDiagCode,                                                                                          // | || [B.2] FN_FRM2   ||
+        block: u8,                                                                                                   // | || [B.2] FN_FRM3   ||
+        room: &str,                                                                                                  // | || [B.2] FN_FRM4   ||
+        line: Option<usize>,                                                                                         // | || [B.2] FN_FRM5   ||
+        z_zone: Option<i8>,                                                                                          // | || [B.2] FN_FRM6   ||
+        tier: DarRepairTier,                                                                                         // | || [B.2] FN_FRM7   ||
+        action_hint: impl Into<String>,                                                                              // | || [B.2] FN_FRM8   ||
+    ) -> Self {                                                                                                      // | || [B.2] FN_FRM9   ||
+        let coord = DiagCoord::in_block_room(block, room, line, z_zone);                                             // | || [B.2] FRM_CRD   ||
+        Self::new(code, coord, tier, action_hint, None)                                                            // ==| || [B.2] FRM_RET   ||
+    }                                                                                                                // | || [B.2] FN_FRME   ||
 }                                                                                                                    // | || [B.2] IMPL_TKTE ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Quad-State DAR Ticket Evaluator | Z=0 PROTOCOL SURFACE ]---------------------------------+ || [B.3] DISPATCH  ||
@@ -678,6 +703,10 @@ pub const fn dar_coord_bounds_probe(block: u8, z_zone: i8) -> DarTicketStatus { 
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn dar_ticket_self_audit() -> Result<(), &'static str> {                                                         // | || [A.2] SELF      ||
     let coord = DiagCoord::in_block_room(1, "M.7", Some(42), Some(-1));                                              // | || [A.2] SA_CRD    ||
+    let fw_tkt = DarRepairTicket::for_framework_room(                                                                // | || [A.2] SA_FW0    ||
+        super::codes::DIAG_META_BANNER_MISSING, 1, "M.1", Some(1), Some(1),                                          // | || [A.2] SA_FW1    ||
+        DarRepairTier::Tier2Semantic, "Add BLOCK 1: METADATA banner",                                                // | || [A.2] SA_FW2    ||
+    );                                                                                                               // | || [A.2] SA_FWE    ||
     if !is_valid_block_index(1)                                                                                      // | || [A.2] SA_C1     ||
         || !is_valid_block_index(5)                                                                                  // | || [A.2] SA_C2     ||
         || is_valid_block_index(0)                                                                                   // | || [A.2] SA_C3     ||
@@ -688,6 +717,8 @@ pub fn dar_ticket_self_audit() -> Result<(), &'static str> {                    
         || !DarRepairTier::Tier1Mechanical.allows_auto_write()                                                       // | || [A.2] SA_C8     ||
         || DarRepairTier::Tier3CovenantLocked.allows_auto_write()                                                    // | || [A.2] SA_C9     ||
         || coord.format_block_room().as_deref() != Some("[B1:M.7]")                                                  // | || [A.2] SA_C10    ||
+        || fw_tkt.coord.format_block_room().as_deref() != Some("[B1:M.1]")                                           // | || [A.2] SA_C11    ||
+        || eval_dar_ticket_status(Some(&fw_tkt)) != DarTicketStatus::Proceed                                         // | || [A.2] SA_C12    ||
     {                                                                                                                // | || [A.2] SA_CB     ||
         return Err("[E-CORE-0204] error::dar_ticket self-audit failed: coord contract drifted");                     // | || [A.2] SA_ERR    ||
     }                                                                                                                // | || [A.2] SA_CE     ||

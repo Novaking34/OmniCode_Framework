@@ -571,16 +571,24 @@ audit_remote_contract() {                                                       
       errs=$((errs + 1))                                                                                              # | || [A.3.1] SME_IN  ||
     fi                                                                                                                # | || [A.3.1] FI_SME  ||
     qh=".hostRequirements.cpus and .hostRequirements.memory"                                                          # | || [A.3.1] QH_SET  ||
-    if [ -r "$DEVCONT_JSON" ] && ! jq -e "$qh" "$DEVCONT_JSON" >/dev/null 2>&1; then                                  # | || [A.3.1] JQ_HRQ  ||
-      printf '[AUDIT-ERR] %s missing hostRequirements\n' "$DEVCONT_JSON" >&2                                          # | || [A.3.1] HRQ_ER  ||
-      errs=$((errs + 1))                                                                                              # | || [A.3.1] HRQ_IN  ||
-    fi                                                                                                                # | || [A.3.1] FI_HRQ  ||
     local qsd='.onCreateCommand | contains("git submodule update --init --recursive")'                                # | || [A.3.1] QSM_D   ||
-    if [ -r "$DEVCONT_JSON" ] && ! jq -e "$qsd" "$DEVCONT_JSON" >/dev/null 2>&1; then                                 # | || [A.3.1] JQ_SMD  ||
-      printf '[AUDIT-ERR] %s onCreateCommand missing recursive submodule init\n' "$DEVCONT_JSON" >&2                  # | || [A.3.1] SMD_ER  ||
-      errs=$((errs + 1))                                                                                              # | || [A.3.1] SMD_IN  ||
-    fi                                                                                                                # | || [A.3.1] FI_SMD  ||
+    if [ -r "$DEVCONT_JSON" ]; then                                                                                   # | || [A.3.1] IF_DVC  ||
+      local dc_clean                                                                                                  # | || [A.3.1] DC_LOC  ||
+      dc_clean="$(sed '/^[[:space:]]*\/\//d' "$DEVCONT_JSON")"                                                        # | || [A.3.1] DC_SED  ||
+      if ! printf '%s\n' "$dc_clean" | jq -e "$qh" >/dev/null 2>&1; then                                              # | || [A.3.1] JQ_HRQ  ||
+        printf '[AUDIT-ERR] %s missing hostRequirements\n' "$DEVCONT_JSON" >&2                                        # | || [A.3.1] HRQ_ER  ||
+        errs=$((errs + 1))                                                                                            # | || [A.3.1] HRQ_IN  ||
+      fi                                                                                                              # | || [A.3.1] FI_HRQ  ||
+      if ! printf '%s\n' "$dc_clean" | jq -e "$qsd" >/dev/null 2>&1; then                                             # | || [A.3.1] JQ_SMD  ||
+        printf '[AUDIT-ERR] %s onCreateCommand missing submodule init\n' "$DEVCONT_JSON" >&2                          # | || [A.3.1] SMD_ER  ||
+        errs=$((errs + 1))                                                                                            # | || [A.3.1] SMD_IN  ||
+      fi                                                                                                              # | || [A.3.1] FI_SMD  ||
+    fi                                                                                                                # | || [A.3.1] FI_DVC2 ||
   fi                                                                                                                  # | || [A.3.1] FI_JQ   ||
+  local parity_sh="$REPO_ROOT/.devcontainer/setup_workstation_parity.sh"                                              # | || [A.3.1] PAR_SH  ||
+  if [ -e "$parity_sh" ] && [ ! -x "$parity_sh" ]; then                                                               # | || [A.3.1] PAR_CK  ||
+    printf '[AUDIT-ERR] %s is not executable\n' "$parity_sh" >&2; errs=$((errs + 1))                                  # | || [A.3.1] PAR_ER  ||
+  fi                                                                                                                  # | || [A.3.1] PAR_FI  ||
   if [ "$errs" -ne 0 ]; then                                                                                          # | || [A.3.1] IF_ER   ||
     printf '[agy_cloud_setup] AUDIT FAILED (errors=%s) VERDICT: -1:ROLLBACK\n' "$errs" >&2                            # | || [A.3.1] AUD_FL  ||
     return 1                                                                                                          # | || [A.3.1] RET_FL  ||

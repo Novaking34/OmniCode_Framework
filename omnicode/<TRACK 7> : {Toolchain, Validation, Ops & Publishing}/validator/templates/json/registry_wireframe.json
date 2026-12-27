@@ -1,0 +1,319 @@
+{
+  "block_1_metadata": {
+    "_doc": {
+      "room": "BLOCK 1: METADATA VAULT (M.0..M.9 | Pure RFC-8259 1:1 SSOT Registry JSON)",
+      "what": "Declares identity, parity laws, and scripture witness for a 1:1 disk registry.",
+      "why": "Pure JSON registries must stay machine-parseable while remaining human-navigable.",
+      "how": "Keep block_1_metadata..block_5_closing ordered at root with co-located _doc keys."
+    },
+    "_tiers": {
+      "min_req": [
+        "project", "file", "id", "version", "role", "wx_safe", "invariants", "scripture_witness"
+      ],
+      "standard": [
+        "m0_index", "group", "layer", "archetype", "coordinate", "interface_rev", "created",
+        "updated", "author", "repository", "system", "maturity", "chassis", "scale", "seams",
+        "tri_audience", "metadata_contract"
+      ],
+      "optional": ["envelope", "tags"]
+    },
+    "m0_index": {
+      "grain": "STRUCTURED_JSON_OBJECT",
+      "rfc_standard": "RFC_8259_COMMENTLESS",
+      "blocks": [
+        "block_1_metadata",
+        "block_2_opening",
+        "block_3_body",
+        "block_4_audit",
+        "block_5_closing"
+      ]
+    },
+    "project": "OmniCode Framework / MillenniumOS (Big House Ecosystem)",
+    "file": "<path/to/domain_registry.json>",
+    "id": "<omnicode.domain.json.registry_id>",
+    "group": "<domain.json.registries>",
+    "layer": "<Layer Description - Machine-Readable 1:1 SSOT JSON Registry>",
+    "archetype": "json_registry | ssot_inventory | wx_safe | commentless_rfc8259",
+    "version": "0.2.0-dev",
+    "coordinate": "20% of Cycle 0 toward 1.0.0",
+    "interface_rev": "Rev 5",
+    "created": "<YYYY-MM-DD>",
+    "updated": "2026-12-26",
+    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
+    "repository": "https://github.com/Novaking34/OmniCode_Framework",
+    "system": "<Owning Big House Domain or BIOS Registry>",
+    "role": "Machine-Readable 5-Block 1:1 SSOT Inventory Pairing Disk Artifacts With Metadata",
+    "maturity": "RFC-8259 5-Block Active (<=100 cols; zero comments; +1:STANDARD template_schema)",
+    "chassis": "pure-json | RFC-8259 | 7-bit-ASCII | LF | wx_safe=true | zero-secrets",
+    "scale": "O(N) over N indexed files in the owning domain directory (exact 1:1 parity)",
+    "wx_safe": true,
+    "envelope": {
+      "halt": -2,
+      "min": "1 indexed governance entry",
+      "ideal": "exact 1:1 disk directory parity",
+      "max": "bounded per-domain SSOT inventory"
+    },
+    "tags": [
+      "domain:json",
+      "class:json_registry",
+      "ssot_1_to_1:true",
+      "wx_safe:true"
+    ],
+    "seams": {
+      "template_source": "validator/templates/json/registry_wireframe.json",
+      "domain_charter": "<./domain_charter.md>",
+      "bios_index": "<../README.md>"
+    },
+    "invariants": [
+      "1. Strictly valid RFC-8259 JSON (jq empty exit 0; zero comments; <= 100 cols).",
+      "2. entries maintains exact 1:1 parity with non-ignored files in the owning directory.",
+      "3. Active runway items are separated cleanly from completed records and blank templates.",
+      "4. Zero secrets or tokens; every block carries _doc and contract metadata."
+    ],
+    "scripture_witness": {
+      "scripture_kjv": "<Book Chapter:Verse>",
+      "scripture_kjv_text": "<Exact Track 3 KJV witness verse text>",
+      "scripture_web": "<Book Chapter:Verse>",
+      "scripture_web_text": "<Exact Track 3 WEB witness verse text>",
+      "principle": "<Single-line principle bridging Scripture witness to honest 1:1 accounting>",
+      "scripture_seal": "OMNI-SEAL-V2:<O|C>:<24-HEX-HMAC96>:<48-HEX-CAPSULE>"
+    },
+    "tri_audience": {
+      "everyday_builders": "Acts as a clean table of contents tracking every file in a folder.",
+      "intermediate_developers": "Enforces 1:1 disk parity and lifecycle counts in pure JSON.",
+      "senior_engineers_and_agents": "Implements StructuredJsonObject SSOT registry (+1:STANDARD)."
+    },
+    "metadata_contract": {
+      "archetype": "json_metadata.registry",
+      "grain": "structured_json_object",
+      "rfc8259": true,
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_2_opening": {
+    "_doc": {
+      "room": "BLOCK 2: OPENING BLOCK (O.0..O.6 | Lifecycle States, Counts & Intake Posture)",
+      "what": "Pins lifecycle states, domain directory root, and expected 1:1 count totals.",
+      "why": "Detects stale or orphaned registry entries immediately before walking Block 3 items.",
+      "how": "Keep summary_counts strictly equal to the actual lengths inside block_3_body.entries."
+    },
+    "_tiers": {
+      "min_req": ["o0_index", "lifecycle_states", "summary_counts", "intake_posture"],
+      "standard": ["_doc", "airlock", "tri_audience_model"],
+      "optional": ["category_descriptions"]
+    },
+    "o0_index": {
+      "class": "json_opening.registry",
+      "chambers": [
+        "lifecycle_states", "airlock", "summary_counts", "tri_audience_model", "intake_posture"
+      ]
+    },
+    "coordinate": "0.2.0-dev",
+    "lifecycle_states": [
+      "ACTIVE_GOVERNANCE",
+      "SETTLED_BASELINE",
+      "ACTIVE_RUNWAY",
+      "COMPLETED_LEDGER",
+      "BLANK_TEMPLATE"
+    ],
+    "airlock": {
+      "wx_safe": true,
+      "python_allowed": false,
+      "strict_1_to_1_parity": true,
+      "rfc8259_strict": true
+    },
+    "summary_counts": {
+      "total_entries": 2,
+      "governance_count": 1,
+      "active_count": 1,
+      "completed_count": 0,
+      "template_count": 0
+    },
+    "tri_audience_model": {
+      "everyday_builders": "Shows the total file count and allowed status labels upfront.",
+      "intermediate_developers": "Pins lifecycle enums and totals checked against Block 3 entries.",
+      "senior_engineers_and_agents": "Locks SSOT parity axioms under json_opening.registry."
+    },
+    "intake_posture": {
+      "class": "json_opening.registry",
+      "wx_safe": true,
+      "python_allowed": false,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_3_body": {
+    "_doc": {
+      "room": "BLOCK 3: BODY BLOCK (B.0..B.3 | 1:1 Domain File Entries & Lineage Notes)",
+      "what": "Enumerates every governed artifact in the owning folder with category and lineage.",
+      "why": "Single source of truth prevents forgotten drafts or drifted files across mirrors.",
+      "how": "Maintain sorted entries matching summary_counts in block_2_opening 1:1."
+    },
+    "_tiers": {
+      "min_req": ["b0_order_map", "entries", "body_contract"],
+      "standard": ["_doc", "tri_audience_why"],
+      "optional": ["archive_pointers"]
+    },
+    "b0_order_map": {
+      "class": "json_body.registry",
+      "sections": ["entries", "tri_audience_why", "body_contract"]
+    },
+    "entries": [
+      {
+        "path": "domain_charter.md",
+        "category": "governance",
+        "lifecycle_state": "ACTIVE_GOVERNANCE",
+        "created": "<YYYY-MM-DD>",
+        "updated": "2026-12-26",
+        "lineage_note": "Establishes domain charter, lifecycle boundaries, and verification gates."
+      },
+      {
+        "path": "active/item_001.md",
+        "category": "active_runway",
+        "lifecycle_state": "ACTIVE_RUNWAY",
+        "created": "<YYYY-MM-DD>",
+        "updated": "2026-12-26",
+        "lineage_note": "Active working entry tracked 1:1 against disk until moved to completed."
+      }
+    ],
+    "tri_audience_why": {
+      "everyday_builders": "Lists every tracked document in plain order with one-line notes.",
+      "intermediate_developers": "Separates governance, active, completed, and template rows.",
+      "senior_engineers_and_agents": "Enables O(N) disk parity audits against json_body.registry."
+    },
+    "body_contract": {
+      "class": "json_body.registry",
+      "archetype": "data_contract",
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_4_audit": {
+    "_doc": {
+      "room": "BLOCK 4: AUDIT PROCEDURES BLOCK (A.0..A.6 | 1:1 Disk Parity & Proof Sheet)",
+      "what": "Declares 1:1 disk-to-registry parity rules, count checks, and Proof Sheet posture.",
+      "why": "Ensures registry files never fall out of sync with actual files on disk.",
+      "how": "Compare summary_counts against entries.length and actual directory listings."
+    },
+    "_tiers": {
+      "min_req": [
+        "a0_qa_index", "a1_always_pass", "a2_never_fail", "a5_proof_sheet", "audit_contract"
+      ],
+      "standard": ["_doc", "a3_live_invariants", "a4_emergence_probes"],
+      "optional": ["dar_map"]
+    },
+    "a0_qa_index": {
+      "class": "json_audit.registry",
+      "sections": [
+        "a1_always_pass", "a2_never_fail", "a3_live_invariants", "a4_emergence_probes"
+      ]
+    },
+    "a1_always_pass": [
+      "jq empty exits 0 with pure RFC-8259 JSON and zero comments.",
+      "block_2_opening.summary_counts.total_entries == block_3_body.entries.length.",
+      "Every entry declares path, category, lifecycle_state, created, updated, and lineage_note."
+    ],
+    "a2_never_fail": [
+      "Rejects duplicate path rows or unknown lifecycle_state strings.",
+      "Rejects orphan files on disk omitted from block_3_body.entries.",
+      "Rejects missing files listed in block_3_body.entries."
+    ],
+    "a3_live_invariants": {
+      "rfc8259_valid": true,
+      "exact_1_to_1_parity": true,
+      "max_line_cols": 100,
+      "zero_secrets": true
+    },
+    "a4_emergence_probes": [
+      "cpi-si audit and omnicheck framework verify parity with zero drift.",
+      "Every template entry keeps <YYYY-MM-DD> placeholders until instantiated."
+    ],
+    "dar_map": [
+      { "sec": "A.1", "target": "count_mismatch", "restore": "reconcile summary_counts" },
+      { "sec": "A.2", "target": "disk_orphan", "restore": "register or remove orphan file" },
+      { "sec": "A.3", "target": "rfc8259_or_width", "restore": "run jq empty & wrap <= 100" },
+      { "sec": "A.4", "target": "framework_tier", "restore": "verify B1..B5 contracts" }
+    ],
+    "a5_proof_sheet": {
+      "sec1_always_pass": "+1:CLEAR",
+      "sec2_never_fail": "+1:CLEAR",
+      "sec3_assertions": "+1:CLEAR",
+      "sec4_emergence": "+1:CLEAR",
+      "validity": "VALID",
+      "soundness": "SOUND",
+      "t4_verdict": "+1:PROCEED"
+    },
+    "audit_contract": {
+      "class": "json_audit.registry",
+      "verify": true,
+      "validate": true,
+      "four_sections": true,
+      "proof_sheet": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  },
+  "block_5_closing": {
+    "_doc": {
+      "room": "BLOCK 5: CLOSING BLOCK (C.0..C.5 | Parity Readiness, Witness & Contract)",
+      "what": "Certifies 1:1 disk-to-registry parity, quad-state exits, and closing witness.",
+      "why": "Closes the registry cleanly so BIOS audits trust every listed path and count.",
+      "how": "Verify summary_counts == entries.length before claiming +1:PROCEED."
+    },
+    "_tiers": {
+      "min_req": ["c0_closing_ledger", "c1_readiness", "c5_triadic_witness", "closing_contract"],
+      "standard": ["_doc", "c2_quad_state_verdicts", "c3_earned_baton", "c4_commit_gate"],
+      "optional": ["sync_notes"]
+    },
+    "c0_closing_ledger": {
+      "class": "json_closing.registry",
+      "flow": "PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS"
+    },
+    "c1_readiness": {
+      "is_ready": true,
+      "parity_verified": true,
+      "t4_state": "+1:PROCEED"
+    },
+    "c2_quad_state_verdicts": {
+      "proceed": "+1:PROCEED -> RFC-8259 valid and 1:1 disk inventory parity confirmed",
+      "await": "0:AWAIT -> minimal 5-Block registry standing cleanly awaiting STD enrichment",
+      "rollback": "-1:ROLLBACK -> summary_counts skew or orphan/missing entry detected",
+      "halt": "NULL:HALT -> invalid JSON syntax, illegal comments, or secret leak tripped"
+    },
+    "c3_earned_baton": {
+      "status": "TEMPLATE_JSON_REGISTRY_SEALED",
+      "reconcile": "block_1 -> block_2 -> block_3 -> block_4 -> block_5"
+    },
+    "c4_commit_gate": {
+      "commit_mode": "pass_on",
+      "requires_valid_json": true,
+      "requires_1_to_1_parity": true,
+      "requires_zero_secrets": true
+    },
+    "c5_triadic_witness": {
+      "witness_proceed": "All domain files accounted 1:1 in valid RFC-8259 5-Block JSON.",
+      "witness_await": "Registry stands in valid 0:MINIMAL posture awaiting full STD fields.",
+      "witness_rollback": "Count mismatch, duplicate path, or missing disk file caught cleanly.",
+      "witness_halt": "Malformed JSON, illegal comment lines, or secret leak stops closed.",
+      "scripture_third_key": "<Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]"
+    },
+    "closing_contract": {
+      "class": "json_closing.registry",
+      "archetype": "data_contract",
+      "t4_state": "+1:PROCEED",
+      "t4_positions": 4,
+      "proof_bound": true,
+      "witness_states": 4,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "template_schema"
+    }
+  }
+}

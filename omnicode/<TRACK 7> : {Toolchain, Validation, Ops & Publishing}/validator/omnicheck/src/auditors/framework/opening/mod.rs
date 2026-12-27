@@ -1,3058 +1,783 @@
-// =============================================================================
-// BLOCK 1: METADATA BLOCK
-// ( Track 7 Fractal Opening Block Auditor: O.1..O.6 Intake & Posture Truth )
-// =============================================================================
-// @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-// @file          validator/omnicheck/src/auditors/framework/opening/mod.rs
-// @id            omnicode.track7.validator.omnicheck.auditors.opening
-// @layer         Track 7: Automated Toolchain - Fractal Block 2 Opening Auditor
-// @archetype     operational | sovereign_opening_validator
-// @version       0.2.0-dev
-// @coordinate    20% of Cycle 0 toward 1.0.0
-// @interface_rev Rev 5
-// @created       2026-11-22
-// @updated       2026-12-24
-// @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-// @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Track 7 Structural Validator (`omnicheck`)
-// @role          Classify Block 2 Conformance, Audit O.1..O.K & Verify Posture
-// @maturity      Rev 5 5-Block Hardened | Quad-State Fractal Mini-Machine Auditor
-// @chassis       zero-deps | Rust 2024 std-only
-// @scale         O(N) single-pass Block 2 intake, preamble & posture analyzer
-// @seams         in: core + rules + metadata | out: all format auditors + cli
-// @invariants    1. Universal 5-Block Protocol (Rev 5, [80, 100] cols).
-//                2. Classifies Block 2 cleanly into NULL:ERROR, -1:OUTDATED,
-//                   0:MINIMAL, or +1:STANDARD without breaking clean Rev 5.
-//                3. Extracts deterministic IntakeBehavioralProfile and rejects
-//                   any contradiction between @intake_posture and live wiring.
-//
-// PURPOSE & ARCHITECTURAL ROLE:
-//   Validates Block 2 (`OPENING BLOCK` / `SETUP` / `HEAD`) as each file's
-//   fractal `t = 0` mini-machine power-on manifold across manifests, build
-//   scripts, source code, and AsciiDoc manuals.
-//
-//   ### For Everyday Builders & Non-Programmers:
-//   Checks the "start-up checklist" room of every file (`O.1..O.6`) to make
-//   sure setup lines weren't left dangling outside Block 2, plain-English
-//   reasoning appears before heavy code starts, and safety promises match
-//   what the file actually loads.
-//
-//   ### For Systems Programmers & Validator Architects:
-//   Measures orphan preamble lines between Block 1 and Block 2, validates
-//   `140`-col Opening Vestibule spans via shared `inspect_sovereign_140_span`,
-//   verifies `[V-SPACE] 0 SHALEM` / `OPENING --> BODY` flow markers, and emits
-//   a deterministic [`IntakeBehavioralProfile`] feeding future `ALGO-02` seals.
-// =============================================================================
-
-//! Fractal Block 2 (`OPENING BLOCK`) intake manifold & behavioral posture auditor.
-
-// =============================================================================
-// BLOCK 2: OPENING BLOCK
-// ( Auditor Identifier, Intake Behavioral Profile & Three-Tier Assessment )
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 2.1: Standard Library & Shared Track 7 Imports
-// -----------------------------------------------------------------------------
-
-use std::collections::BTreeMap;
-use std::path::Path;
-
-use crate::auditors::metadata::{
-    MetadataFileKind, inspect_framed_image_span, inspect_open_border_adoc_span,
-};
-pub(crate) use crate::common::lex::{
-    has_c_call_token, has_rust_heap_alloc, has_rust_std_import, has_standalone_c_ident,
-    has_standalone_rust_ident, scan_go_import_line, strip_c_comments_on_line,
-    strip_rust_comments_on_line,
-};
-use crate::common::vault::{contains_z_compact, strip_metadata_line_decor};
-use crate::core::{
-    AuditScope, CheckReport, GroupCoord, OpeningTier, SubsectionCoord,
-    audit_subsection_group_hierarchy, find_open_border_adoc_span, find_opening_vestibule_span,
-    is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
-    strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
-};
-use crate::rules::RuleSet;
-
-/// Canonical module identifier registered inside `ACTIVE_AUDITORS`.
-pub const OPENING_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.opening";
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 2.2: Deterministic Intake Behavioral Profile & Assessment
-// -----------------------------------------------------------------------------
-
-pub use crate::common::paths::{
-    is_c_sub_orchestrator_path, is_cargo_config_toml_path, is_cargo_manifest_toml_path,
-    is_cargo_strict_toml_path, is_cmake_module_path, is_makefile_forwarder_path,
-};
-
-/// Deterministic behavioral intake vector extracted from Block 2 wiring and
-/// declared `@intake_posture` contracts, ready for future `ALGO-02` v2 binding.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct IntakeBehavioralProfile {
-    /// Declared `@intake_posture` key-value promises (lowercased keys).
-    pub declared_posture: BTreeMap<String, String>,
-    /// True when the buffer has no leading `#!` executable shebang.
-    pub observed_wx_passive: bool,
-    /// True when Block 2 contains non-empty external dependencies.
-    pub observed_has_external_deps: bool,
-    /// Observed `python_allowed` setting when declared (`Some(true/false)`).
-    pub observed_python_allowed: Option<bool>,
-    /// Observed `allow_global_egress_default` setting when declared.
-    pub observed_egress_allowed: Option<bool>,
-    /// Observed `zero_brick_read_only_probes` setting when declared.
-    pub observed_read_only_probes: Option<bool>,
-    /// Observed `[opening.policy].wx_safe` setting when declared.
-    pub observed_policy_wx_safe: Option<bool>,
-    /// Observed `[opening.policy].zero_deps` setting when declared.
-    pub observed_policy_zero_deps: Option<bool>,
-    /// First custom `[opening]` or `[opening.*]` table encountered in TOML.
-    pub observed_cargo_forbidden_opening_table: Option<String>,
-    /// First Cargo crate-manifest Opening table (`package`/`workspace`/`dependencies`/`features`).
-    pub observed_cargo_manifest_open_table: Option<String>,
-    /// First Cargo workspace-config Opening table (`build`/`net`/`http`/`registries.*`).
-    pub observed_cargo_config_open_table: Option<String>,
-    /// True when CMake/Clang strict warning walls (`-Werror` / `/WX`) appear.
-    pub observed_strict_warnings: bool,
-    /// Count of active non-comment preamble lines stranded before `BLOCK 2:`.
-    pub orphan_preamble_lines: usize,
-    /// True when `O.0` Opening Index & Axiom Map appears inside Block 2.
-    pub has_opening_index: bool,
-    /// Detected `O.1..O.K` chamber markers inside Block 2.
-    pub chambers_found: Vec<String>,
-    /// Ordered countable `O.1..O.K` chamber numbers extracted in Block 2.
-    pub chamber_numbers: Vec<usize>,
-    /// Explicitly omitted non-core chambers (`omit=O.x` or `O.x: [OMITTED]`).
-    pub omitted_chambers: Vec<String>,
-    /// Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 2.
-    pub z_markers_found: Vec<String>,
-    /// True when `BLOCK 2:` opens a wide Sovereign Opening Vestibule (`140` or `143` cols).
-    pub has_140_vestibule: bool,
-    /// Detected column width of the Opening Vestibule (`143`, `140`, or `0`).
-    pub detected_vault_cols: usize,
-    /// True when Vestibule flow gate markers (`V-SPACE`, `OPENING`, `BODY`, `-->`) appear.
-    pub has_flow_gate: bool,
-    /// True when dual-audience Block 2 rationale (`Everyday` + `Systems`/`Architect`) appears.
-    pub has_dual_audience: bool,
-    /// True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears.
-    pub has_tri_audience: bool,
-    /// True when Block 2 contains room-welded `DOC:` rows inside `Z=0` chambers.
-    pub has_room_connected_doc: bool,
-    /// True when Block 2 contains a legacy detached floating `Z=-1` `[ DOC: ... ]` sub-box.
-    pub has_detached_doc_subbox: bool,
-    /// Hard hull geometry errors on a declared `140`-col Opening Vestibule.
-    pub vestibule_geometry_errors: Vec<(usize, String)>,
-    /// Direct contradictions between declared `@intake_posture` and live wiring.
-    pub contradictions: Vec<String>,
-    /// True when active Block 2 C/C++ code exposes an `extern "C"` or `__cplusplus` guard.
-    pub observed_has_extern_c: bool,
-    /// True when active Block 2 C/C++ code guards C declarations with `__ASSEMBLER__`.
-    pub observed_has_asm_guard: bool,
-    /// True when active Block 2 C/C++ code includes `<stdio.h>`, `<stdlib.h>`, or `<string.h>`.
-    pub observed_has_hosted_c_include: bool,
-    /// True when active Block 2 C/C++ code calls `malloc`, `calloc`, `realloc`, or `free`.
-    pub observed_has_heap_alloc: bool,
-    /// True when active Block 2 Rust code declares `#![no_std]` or `#![cfg_attr(..., no_std)]`.
-    pub observed_rust_no_std_attr: bool,
-    /// True when active Block 2 Rust code imports `std::` / `alloc::` or `extern crate std`.
-    pub observed_rust_std_import: bool,
-    /// True when active Block 2 Rust code uses heap containers/macros (`Vec::`, `vec![`, etc.).
-    pub observed_rust_heap_alloc: bool,
-    /// True when active Block 2 Rust code uses `#[repr(C)]` or `#[repr(u8)]`.
-    pub observed_rust_repr_c: bool,
-    /// True when active Block 2 Rust code contains standalone `unsafe` tokens.
-    pub observed_rust_unsafe: bool,
-    /// True when active Block 2 Go code imports `"C"` (CGO).
-    pub observed_go_cgo: bool,
-    /// True when `BLOCK 2:` banner exists in the buffer.
-    pub has_block2_banner: bool,
-    /// True when legacy Rev 5 `Sub-Assembly 2.` section headers appear in Block 2.
-    pub has_legacy_subassembly: bool,
-    /// True when Block 2 explicitly declares skeleton / minimal mode.
-    pub has_skeleton_marker: bool,
-    /// True when Block 2 uses modern `100`-col tagged open-border ceilings/floors.
-    pub is_open_border_doc: bool,
-    /// Extracted 3-level `Subsection` coordinates (`O.y.z`) inside Block 2.
-    pub subsections_found: Vec<SubsectionCoord>,
-    /// Extracted 4-level `Group` coordinates (`O.y.z.<g>`) inside Block 2.
-    pub groups_found: Vec<GroupCoord>,
-    /// True when active Block 2 Makefile lines declare `.RECIPEPREFIX`.
-    pub observed_makefile_recipeprefix: bool,
-    /// True when active Block 2 Makefile lines declare `.ONESHELL:`.
-    pub observed_makefile_oneshell: bool,
-    /// True when any Block 2 Makefile line contains a literal TAB (`\t`).
-    pub observed_makefile_has_tab: bool,
-}
-
-/// Complete quad-state Block 2 assessment outcome for a single audited file.
-#[derive(Debug, Clone)]
-pub struct OpeningAssessment {
-    /// Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
-    pub tier: OpeningTier,
-    /// Extracted fractal intake chambers, preamble count, and posture profile.
-    pub profile: IntakeBehavioralProfile,
-    /// Itemized upgrade debt gaps when `tier != Standard`.
-    pub gaps: Vec<String>,
-}
-
-// =============================================================================
-// BLOCK 3: BODY BLOCK
-// ( Extraction, Preamble Analysis, Posture Cross-Check & Classifier )
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 3.1: Format-Aware Block 2 Intake & Orphan Preamble Extractor
-// -----------------------------------------------------------------------------
-
-/// Extracts Block 2 `O.1..O.6` chambers, `140`-col Opening Vestibule geometry,
-/// orphan preamble line counts, and [`IntakeBehavioralProfile`] truth signals.
-pub fn extract_opening_profile_with_rules(
-    text: &str,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-) -> IntakeBehavioralProfile {
-    let mut prof = IntakeBehavioralProfile {
-        observed_wx_passive: !text.starts_with("#!"),
-        ..Default::default()
-    };
-
-    let lines: Vec<&str> = text.lines().collect();
-    let block2_opt = lines.iter().position(|l| is_block_banner_line(l, "BLOCK 2:"));
-    let Some(block2_idx) = block2_opt else {
-        return prof;
-    };
-    prof.has_block2_banner = true;
-
-    let block3_idx = lines
-        .iter()
-        .enumerate()
-        .skip(block2_idx + 1)
-        .find(|(_, l)| is_block_banner_line(l, "BLOCK 3:"))
-        .map(|(i, _)| i)
-        .unwrap_or(lines.len());
-    let block2_line = block2_idx + 1;
-    let block3_line = block3_idx + 1;
-
-    if kind.supports_vault_140() {
-        inspect_opening_vestibule_geometry(
-            text,
-            &lines,
-            kind,
-            block2_line,
-            block3_line,
-            rules,
-            &mut prof,
-        );
-    }
-
-    let preamble_end = if prof.has_140_vestibule && block2_idx > 0 {
-        let prev_line = lines[block2_idx - 1];
-        let prev_trim = strip_vault_comment_prefix(prev_line);
-        let prev_is_beam = kind == MetadataFileKind::Adoc
-            && is_open_border_beam(prev_line, rules.adoc_ceiling_cols);
-        let shared_frame_joint = block2_idx >= 2
-            && prev_trim.starts_with("+===")
-            && strip_vault_comment_prefix(lines[block2_idx - 2]).starts_with("||");
-        if shared_frame_joint {
-            block2_idx
-        } else if prev_trim.starts_with("+===") || prev_is_beam {
-            block2_idx - 1
-        } else {
-            block2_idx
-        }
-    } else {
-        block2_idx
-    };
-    prof.orphan_preamble_lines = count_orphan_preamble_lines(&lines[..preamble_end], kind, rules);
-
-    let scan_start = if prof.has_140_vestibule
-        && block2_idx > 0
-        && (strip_vault_comment_prefix(lines[block2_idx - 1]).starts_with("+===")
-            || (kind == MetadataFileKind::Adoc
-                && is_open_border_beam(lines[block2_idx - 1], rules.adoc_ceiling_cols))
-            || (kind == MetadataFileKind::Md
-                && crate::core::is_tagged_open_border_md_open(
-                    lines[block2_idx - 1],
-                    rules.md_ceiling_cols,
-                )))
-    {
-        block2_idx - 1
-    } else if prof.is_open_border_doc {
-        block2_idx
-    } else {
-        preamble_end
-    };
-    let block2_lines = &lines[scan_start..block3_idx];
-    let (subs, grps, h_errs) = audit_subsection_group_hierarchy('O', block2_lines, scan_start + 1);
-    prof.subsections_found = subs;
-    prof.groups_found = grps;
-    prof.vestibule_geometry_errors.extend(h_errs);
-    if kind == MetadataFileKind::Makefile {
-        for raw in block2_lines {
-            if raw.contains('\t') {
-                prof.observed_makefile_has_tab = true;
-            }
-            let active = strip_unquoted_hash(raw).trim();
-            if active.contains(".RECIPEPREFIX") {
-                prof.observed_makefile_recipeprefix = true;
-            }
-            if active.starts_with(".ONESHELL") || active.contains(".ONESHELL:") {
-                prof.observed_makefile_oneshell = true;
-            }
-        }
-    }
-    scan_block2_chambers_and_wiring(block2_lines, scan_start + 1, kind, rules, &mut prof);
-    verify_posture_consistency(&mut prof);
-
-    prof
-}
-
-fn inspect_opening_vestibule_geometry(
-    text: &str,
-    lines: &[&str],
-    kind: MetadataFileKind,
-    block2_line: usize,
-    block3_line: usize,
-    rules: &RuleSet,
-    prof: &mut IntakeBehavioralProfile,
-) {
-    if let Some((start_ln, end_ln)) = find_opening_vestibule_span(
-        text,
-        block2_line,
-        block3_line,
-        rules.max_line_cols,
-        rules.vault_cols,
-    ) {
-        prof.has_140_vestibule = true;
-        let span = &lines[start_ln - 1..end_ln];
-        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
-        let errs = inspect_framed_image_span(
-            span,
-            start_ln,
-            "Opening Image",
-            matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
-            rules,
-        );
-        prof.vestibule_geometry_errors.extend(errs);
-        return;
-    }
-
-    if kind == MetadataFileKind::Adoc {
-        if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
-            lines,
-            block2_line,
-            block3_line,
-            rules.adoc_ceiling_cols,
-        ) {
-            prof.has_140_vestibule = true;
-            let span = &lines[start_ln - 1..end_ln];
-            let first_len = span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
-            prof.detected_vault_cols = first_len;
-            prof.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
-                lines[start_ln - 1],
-                rules.adoc_ceiling_cols,
-            );
-            let max_cols = if prof.is_open_border_doc {
-                rules.adoc_max_line_cols
-            } else {
-                crate::core::effective_adoc_max_line_cols(text, rules)
-            };
-            prof.vestibule_geometry_errors.extend(inspect_open_border_adoc_span(
-                span,
-                start_ln,
-                "Opening Image",
-                rules.adoc_ceiling_cols,
-                max_cols,
-            ));
-            return;
-        }
-        let lo = block2_line.saturating_sub(2);
-        let hi = (block2_line + 1).min(lines.len()).min(block3_line - 1);
-        if let Some((idx, _)) = lines
-            .iter()
-            .enumerate()
-            .take(hi)
-            .skip(lo)
-            .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
-        {
-            prof.has_140_vestibule = true;
-            prof.vestibule_geometry_errors.push((
-                idx + 1,
-                "Block 2 Open-Border Opening opens without closing `===...===` floor".into(),
-            ));
-            return;
-        }
-    } else if kind == MetadataFileKind::Md {
-        if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
-            lines,
-            block2_line,
-            block3_line,
-            rules.md_ceiling_cols,
-        ) {
-            prof.has_140_vestibule = true;
-            prof.is_open_border_doc = true;
-            let span = &lines[start_ln - 1..end_ln];
-            prof.detected_vault_cols = span
-                .first()
-                .copied()
-                .map_or(rules.md_ceiling_cols, str::len);
-            prof.vestibule_geometry_errors.extend(
-                crate::auditors::metadata::inspect_open_border_md_span(
-                    span,
-                    start_ln,
-                    "Opening Image",
-                    rules.md_ceiling_cols,
-                    rules.md_max_line_cols,
-                ),
-            );
-            return;
-        }
-        if block2_line >= 1
-            && block2_line <= lines.len()
-            && crate::core::is_tagged_open_border_md_open(
-                lines[block2_line - 1],
-                rules.md_ceiling_cols,
-            )
-        {
-            prof.has_140_vestibule = true;
-            prof.is_open_border_doc = true;
-            prof.vestibule_geometry_errors.push((
-                block2_line,
-                "Block 2 Open-Border Opening opens without closing HTML floor".into(),
-            ));
-            return;
-        }
-    }
-
-    let lo = block2_line.saturating_sub(2);
-    let hi = (block2_line + 1).min(lines.len()).min(block3_line - 1);
-    for (idx, line) in lines.iter().enumerate().take(hi).skip(lo) {
-        let b = strip_vault_comment_prefix(line);
-        let prev_hull = idx > 0 && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
-        let next_is_double_hull = idx + 1 < lines.len()
-            && strip_vault_comment_prefix(lines[idx + 1]).starts_with("||");
-        if line.len() > rules.max_line_cols
-            && b.starts_with("+===")
-            && !prev_hull
-            && (kind != MetadataFileKind::Frame || next_is_double_hull)
-        {
-            prof.has_140_vestibule = true;
-            prof.vestibule_geometry_errors.push((
-                idx + 1,
-                "Block 2 Opening Vestibule opens without closing `+===...===+` cap".into(),
-            ));
-            break;
-        }
-    }
-}
-
-fn count_orphan_preamble_lines(
-    preamble: &[&str],
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-) -> usize {
-    if matches!(
-        kind,
-        MetadataFileKind::Tablet | MetadataFileKind::Adoc | MetadataFileKind::Md
-    ) {
-        return 0;
-    }
-    let is_wide_cap = |l: &str| -> bool {
-        let b = strip_vault_comment_prefix(l);
-        l.len() > rules.max_line_cols && b.starts_with("+===") && b.ends_with('+')
-    };
-    let mut start_idx = 0usize;
-    if let Some(first_cap) = preamble.iter().position(|l| is_wide_cap(l)) {
-        let mut close = first_cap;
-        for (idx, line) in preamble.iter().enumerate().skip(first_cap + 1) {
-            let b = strip_vault_comment_prefix(line);
-            if b.starts_with("+==[") {
-                break;
-            }
-            if is_wide_cap(line) {
-                close = idx;
-            } else if !(b.starts_with("||") || b.starts_with('|') || b.starts_with('+')) {
-                break;
-            }
-        }
-        if close > first_cap {
-            start_idx = close + 1;
-        }
-    }
-
-    let mut count = 0usize;
-    for raw in &preamble[start_idx..] {
-        let t = raw.trim();
-        if t.is_empty()
-            || t.starts_with('#')
-            || t.starts_with("//")
-            || t.starts_with("/*")
-            || t.starts_with('*')
-            || t == "////"
-        {
-            continue;
-        }
-        if kind == MetadataFileKind::Rust
-            && (t.starts_with("//!") || t.starts_with("#![") || t.starts_with("pub "))
-        {
-            continue;
-        }
-        if kind == MetadataFileKind::C
-            && (t.starts_with("#ifndef") || t.starts_with("#define") || t == "#pragma once")
-        {
-            continue;
-        }
-        count += 1;
-    }
-    count
-}
-
-fn extract_o_numbers(clean: &str) -> Vec<usize> {
-    if clean.contains("BLOCK 2:")
-        || clean.contains("V-SPACE")
-        || clean.contains("Level 2 ")
-        || clean.contains("Chambers:")
-    {
-        return Vec::new();
-    }
-    let mut nums = Vec::new();
-    let bytes = clean.as_bytes();
-    let mut i = 0usize;
-    while i + 2 < bytes.len() {
-        if bytes[i] == b'O' && bytes[i + 1] == b'.' {
-            let prev_ok = i == 0
-                || !(bytes[i - 1].is_ascii_alphanumeric()
-                    || bytes[i - 1] == b'.'
-                    || bytes[i - 1] == b'/'
-                    || bytes[i - 1] == b'_');
-            let mut j = i + 2;
-            while j < bytes.len() && bytes[j].is_ascii_digit() {
-                j += 1;
-            }
-            if prev_ok && j > i + 2 {
-                let is_range = j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1] == b'.';
-                let is_subchamber =
-                    j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1].is_ascii_digit();
-                let next_ok = !is_range
-                    && j < bytes.len()
-                    && (bytes[j] == b':'
-                        || bytes[j] == b')'
-                        || (bytes[j] == b'`' && j + 1 < bytes.len() && bytes[j + 1] == b')')
-                        || (i > 0 && bytes[i - 1] == b'[' && bytes[j] == b']')
-                        || is_subchamber);
-                if next_ok
-                    && let Ok(n) = clean[i + 2..j].parse::<usize>()
-                    && n >= 1
-                    && !nums.contains(&n)
-                {
-                    nums.push(n);
-                }
-            }
-            i = j;
-        } else {
-            i += 1;
-        }
-    }
-    nums
-}
-
-fn extract_omitted_chambers_on_line(
-    raw_line: &str,
-    clean: &str,
-    kind: MetadataFileKind,
-    allow_open_adoc: bool,
-) -> Vec<String> {
-    let upper = clean.to_ascii_uppercase();
-    if !upper.contains("[OMITTED]") {
-        return Vec::new();
-    }
-    let trim = raw_line.trim_start();
-    if kind == MetadataFileKind::Adoc && !trim.starts_with("||") && !allow_open_adoc {
-        return Vec::new();
-    }
-    let mut out = Vec::new();
-    let bytes = upper.as_bytes();
-    let mut i = 0usize;
-    while i + 2 < bytes.len() {
-        if bytes[i] == b'O' && bytes[i + 1] == b'.' && bytes[i + 2].is_ascii_digit() {
-            let prev_ok = i == 0 || !bytes[i - 1].is_ascii_alphanumeric();
-            let mut j = i + 2;
-            while j < bytes.len() && bytes[j].is_ascii_digit() {
-                j += 1;
-            }
-            if prev_ok {
-                let rest = upper[j..].trim_start();
-                let is_box_header = clean.starts_with("+---[") || clean.starts_with("+ - [");
-                let explicit_omit = rest.starts_with("[OMITTED]")
-                    || rest.starts_with(": [OMITTED]")
-                    || rest.starts_with("] [OMITTED]")
-                    || (is_box_header && extract_o_numbers(clean).len() == 1);
-                if explicit_omit
-                    && let Ok(n) = upper[i + 2..j].parse::<usize>()
-                {
-                    let tag = format!("O.{n}");
-                    if !out.contains(&tag) {
-                        out.push(tag);
-                    }
-                }
-            }
-            i = j;
-        } else {
-            i += 1;
-        }
-    }
-    out
-}
-
-fn scan_block2_chambers_and_wiring(
-    block2_lines: &[&str],
-    scan_start_ln: usize,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    prof: &mut IntakeBehavioralProfile,
-) {
-    let mut has_everyday = false;
-    let mut has_intermediate = false;
-    let mut has_systems = false;
-    let mut has_vspace = false;
-    let mut has_flow_arrow = false;
-    let mut in_deps_section = false;
-    let mut active_toml_sec = String::new();
-    let mut active_frame_sec = String::new();
-    let mut last_chamber = 0usize;
-    let mut combined_range: Option<(usize, usize)> = None;
-    let mut in_adoc_fence = false;
-    let mut in_c_block_comment = false;
-    let mut in_go_block_comment = false;
-    let mut in_go_import_block = false;
-    let mut rust_block_depth = 0usize;
-    let mut in_adoc_comment = false;
-    let mut in_o0_index_box = false;
-
-    for (rel_idx, raw_line) in block2_lines.iter().enumerate() {
-        let line_no = scan_start_ln + rel_idx;
-        if kind == MetadataFileKind::Adoc {
-            let trim = raw_line.trim();
-            if trim == "////" {
-                in_adoc_comment = !in_adoc_comment;
-                last_chamber = 0;
-                combined_range = None;
-                in_o0_index_box = false;
-                continue;
-            }
-            if trim == "----" {
-                in_adoc_fence = !in_adoc_fence;
-                continue;
-            }
-        }
-        let is_open_seam = prof.is_open_border_doc
-            && ((kind == MetadataFileKind::Adoc
-                && crate::core::is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))
-                || (kind == MetadataFileKind::Md
-                    && crate::core::is_tagged_open_border_md_seam(
-                        raw_line,
-                        rules.md_ceiling_cols,
-                    )));
-        let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
-        if is_open_seam && raw_line.contains(" end::") {
-            in_o0_index_box = false;
-        }
-        if !in_adoc_fence
-            && ((clean.starts_with("+---") && !clean.starts_with("+---["))
-                || clean.starts_with("+ - -"))
-        {
-            in_o0_index_box = false;
-        }
-        if !in_o0_index_box && (!prof.is_open_border_doc || is_open_seam) {
-            for c in &rules.open_standard_chambers {
-                if contains_chamber_token(&clean, c) && !prof.chambers_found.contains(c) {
-                    prof.chambers_found.push(c.clone());
-                }
-            }
-        }
-        if !in_adoc_fence {
-            let allow_open_adoc = prof.has_140_vestibule && in_adoc_comment;
-            for tag in extract_omitted_chambers_on_line(raw_line, &clean, kind, allow_open_adoc) {
-                if !prof.omitted_chambers.contains(&tag) {
-                    prof.omitted_chambers.push(tag);
-                }
-            }
-            if clean.starts_with("+ - -") || clean.starts_with("+---") {
-                combined_range = None;
-            }
-            if contains_chamber_token(&clean, "O.0") && (!prof.is_open_border_doc || is_open_seam) {
-                prof.has_opening_index = true;
-                if clean.starts_with("+---[") || clean.starts_with("+ - [") || is_open_seam {
-                    in_o0_index_box = true;
-                    if prof.has_140_vestibule && last_chamber > 0 {
-                        prof.vestibule_geometry_errors.push((
-                            line_no,
-                            format!(
-                                "Out-of-order Block 2 chambers: O.0 must precede O.{last_chamber}"
-                            ),
-                        ));
-                    }
-                }
-            }
-            if !in_o0_index_box && (!prof.is_open_border_doc || is_open_seam) {
-                let nums = extract_o_numbers(&clean);
-                let is_combined_roof = (clean.starts_with("+ - [") || clean.starts_with("+---["))
-                    && nums.len() >= 2
-                    && nums.windows(2).all(|w| w[0] <= w[1]);
-                for &n in &nums {
-                    let tag = format!("O.{n}");
-                    if !prof.chambers_found.contains(&tag) {
-                        prof.chambers_found.push(tag);
-                    }
-                    if !prof.chamber_numbers.contains(&n) {
-                        prof.chamber_numbers.push(n);
-                    }
-                    if prof.has_140_vestibule {
-                        let in_open_combo =
-                            combined_range.is_some_and(|(lo, hi)| n >= lo && n <= hi);
-                        if n < last_chamber && !in_open_combo {
-                            prof.vestibule_geometry_errors.push((
-                                line_no,
-                                format!(
-                                    "Out-of-order Block 2 chambers: O.{last_chamber} before O.{n}"
-                                ),
-                            ));
-                        } else if n > last_chamber {
-                            last_chamber = n;
-                        }
-                    }
-                }
-                if is_combined_roof
-                    && let (Some(&lo), Some(&hi)) = (nums.first(), nums.last())
-                {
-                    combined_range = Some((lo, hi));
-                }
-            }
-        }
-        for z in &rules.meta_z_markers {
-            if (raw_line.contains(z.as_str()) || contains_z_compact(raw_line, z))
-                && !prof.z_markers_found.contains(z)
-            {
-                prof.z_markers_found.push(z.clone());
-            }
-        }
-        if raw_line.contains("V-SPACE") || raw_line.contains("0 SHALEM") {
-            has_vspace = true;
-        }
-        if raw_line.contains("Sub-Assembly 2.") {
-            prof.has_legacy_subassembly = true;
-        }
-        if raw_line.contains("SKELETON") || raw_line.contains("MINIMAL SKELETON") {
-            prof.has_skeleton_marker = true;
-        }
-        if raw_line.contains("-->") && raw_line.contains("OPENING") && raw_line.contains("BODY") {
-            has_flow_arrow = true;
-        }
-        if clean.starts_with("DOC:") || clean.starts_with("| DOC:") {
-            prof.has_room_connected_doc = true;
-        }
-        if clean.starts_with("+ - [ DOC:") || clean.starts_with("+ - [DOC:") {
-            prof.has_detached_doc_subbox = true;
-        }
-        let raw_low = raw_line.to_ascii_lowercase();
-        if raw_low.contains("for everyday")
-            || raw_low.contains("layman")
-            || clean.contains("Everyday:")
-        {
-            has_everyday = true;
-        }
-        if raw_low.contains("for intermediate") || clean.contains("Intermediate:") {
-            has_intermediate = true;
-        }
-        if raw_low.contains("for systems")
-            || raw_low.contains("for senior")
-            || raw_low.contains("cpi-si")
-            || raw_low.contains("engine architects")
-            || raw_low.contains("systems architects")
-            || raw_low.contains("expert")
-            || raw_low.contains("architect")
-            || clean.contains("Systems:")
-            || clean.contains("Systems :")
-        {
-            has_systems = true;
-        }
-        if let Some(after) = strip_posture_directive(&clean, raw_line) {
-            parse_posture_tokens(after, &mut prof.declared_posture);
-        }
-        if let Some(omit_val) = prof.declared_posture.get("omit").cloned() {
-            for item in omit_val.split(',') {
-                let norm = item.trim().to_ascii_uppercase();
-                if norm.starts_with("O.") && !prof.omitted_chambers.contains(&norm) {
-                    prof.omitted_chambers.push(norm);
-                }
-            }
-        }
-        if prof
-            .declared_posture
-            .get("skeleton")
-            .map(String::as_str)
-            == Some("true")
-        {
-            prof.has_skeleton_marker = true;
-        }
-
-        if raw_line.contains("OMNI_BEDROCK_STRICT_FLAGS")
-            || raw_line.contains("OMNI_BASE_STRICT_FLAGS")
-            || raw_line.contains("OMNI_STRICT_WARNING_FLAGS")
-            || raw_line.contains("strict_flags")
-            || raw_line.contains("-Werror")
-            || raw_line.contains("/WX")
-        {
-            prof.observed_strict_warnings = true;
-        }
-
-        if kind == MetadataFileKind::C {
-            let active_c = strip_c_comments_on_line(raw_line, &mut in_c_block_comment);
-            inspect_c_wiring_line(&active_c, rules, prof);
-        } else if kind == MetadataFileKind::Rust {
-            let active_rs = strip_rust_comments_on_line(raw_line, &mut rust_block_depth);
-            inspect_rust_wiring_line(&active_rs, prof);
-        } else if kind == MetadataFileKind::Go {
-            let active_go = strip_c_comments_on_line(raw_line, &mut in_go_block_comment);
-            let (saw_cgo, saw_ext) = scan_go_import_line(&active_go, &mut in_go_import_block);
-            prof.observed_go_cgo |= saw_cgo;
-            prof.observed_has_external_deps |= saw_ext;
-        } else if matches!(
-            kind,
-            MetadataFileKind::Toml
-                | MetadataFileKind::Slate
-                | MetadataFileKind::Frame
-                | MetadataFileKind::Cmake
-                | MetadataFileKind::Tablet
-        ) {
-            inspect_active_wiring_line(
-                raw_line,
-                kind,
-                rules.vault_cols,
-                &mut active_toml_sec,
-                &mut active_frame_sec,
-                &mut in_deps_section,
-                prof,
-            );
-        }
-    }
-
-    prof.has_dual_audience = has_everyday && has_systems;
-    prof.has_tri_audience = has_everyday && has_intermediate && has_systems;
-    prof.has_flow_gate = has_vspace && has_flow_arrow;
-}
-
-fn inspect_active_wiring_line(
-    raw_line: &str,
-    kind: MetadataFileKind,
-    vault_cols: usize,
-    active_toml_sec: &mut String,
-    active_frame_sec: &mut String,
-    in_deps_section: &mut bool,
-    prof: &mut IntakeBehavioralProfile,
-) {
-    if kind == MetadataFileKind::Tablet {
-        if is_supported_vault_width(raw_line.len(), vault_cols)
-            && raw_line.starts_with("|| | ")
-        {
-            let p = vault_pillar_idx_for_width(raw_line.len());
-            let r = vault_room_right_idx_for_width(raw_line.len());
-            if raw_line.get(p..p + 2) == Some("||")
-                && let Some(court) = raw_line.get(4..r).map(str::trim)
-            {
-                for seg in court.split('|') {
-                    if let Some((lhs, rhs)) = seg.split_once(':') {
-                        match lhs.trim() {
-                            "python_allowed" => {
-                                prof.observed_python_allowed = parse_bool_prefix(rhs);
-                            }
-                            "allow_global_egress" | "allow_global_egress_default" => {
-                                prof.observed_egress_allowed = parse_bool_prefix(rhs);
-                            }
-                            "zero_brick_probes" | "zero_brick_read_only_probes" => {
-                                prof.observed_read_only_probes = parse_bool_prefix(rhs);
-                            }
-                            _ => {}
-                        }
-                    }
-                }
-            }
-        }
-        return;
-    }
-    let trim = raw_line.trim();
-    if kind == MetadataFileKind::Frame {
-        if let Some(rest) = trim.strip_prefix("+==[") {
-            if let Some(end) = rest.find(']') {
-                *active_frame_sec = rest[..end].trim().to_string();
-            }
-            return;
-        }
-        if trim.starts_with("+==") || trim.starts_with("+--") || trim.starts_with("||") {
-            return;
-        }
-        let court = if is_supported_vault_width(raw_line.len(), vault_cols) {
-            let p = vault_pillar_idx_for_width(raw_line.len());
-            let r = vault_room_right_idx_for_width(raw_line.len());
-            if raw_line.get(p..p + 2) == Some("||") {
-                raw_line[..=r]
-                    .trim_end()
-                    .strip_suffix('|')
-                    .unwrap_or(&raw_line[..r])
-                    .trim()
-            } else {
-                trim
-            }
-        } else {
-            trim
-        };
-        let body = court.strip_prefix('|').unwrap_or(court).trim();
-        let unwrapped = body
-            .strip_prefix('[')
-            .and_then(|s| s.strip_suffix(']'))
-            .map_or(body, str::trim);
-        for seg in unwrapped.split("::") {
-            for part in seg.split("&!") {
-                let clause = part
-                    .trim()
-                    .trim_matches(|c| matches!(c, '[' | ']' | '<' | '>' | '{' | '}' | ' '));
-                if let Some((lhs, rhs)) = clause.split_once(":=") {
-                    match lhs.trim() {
-                        "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),
-                        "allow_global_egress" | "allow_global_egress_default" => {
-                            prof.observed_egress_allowed = parse_bool_prefix(rhs);
-                        }
-                        "zero_brick_read_only_probes" => {
-                            prof.observed_read_only_probes = parse_bool_prefix(rhs);
-                        }
-                        _ => {}
-                    }
-                }
-            }
-        }
-        let _ = active_frame_sec;
-        return;
-    }
-
-    let active = strip_unquoted_hash(raw_line).trim();
-    if active.is_empty() {
-        return;
-    }
-    if kind == MetadataFileKind::Slate {
-        if active.starts_with('[')
-            && active.ends_with(']')
-            && !active.contains(":=")
-            && !active.contains("=>")
-            && !active.contains("=:")
-        {
-            let sec = active.trim_matches(|c| c == '[' || c == ']' || c == ' ');
-            *in_deps_section = sec == "dependencies" || sec == "dev-dependencies";
-            *active_toml_sec = sec.to_string();
-            return;
-        }
-        if *in_deps_section {
-            prof.observed_has_external_deps = true;
-        }
-        if let Some((lhs, rhs)) = active.split_once("=>")
-            && lhs.trim() == "external_libs"
-        {
-            let r = rhs.trim();
-            if !r.starts_with("[]") {
-                prof.observed_has_external_deps = true;
-            }
-        }
-        return;
-    }
-
-    if kind == MetadataFileKind::Toml {
-        if active.starts_with('[') && active.ends_with(']') {
-            let sec = active
-                .trim_start_matches('[')
-                .trim_end_matches(']')
-                .trim();
-            *active_toml_sec = sec.to_string();
-            *in_deps_section = sec == "dependencies" || sec == "dev-dependencies";
-            if (sec == "opening" || sec.starts_with("opening."))
-                && prof.observed_cargo_forbidden_opening_table.is_none()
-            {
-                prof.observed_cargo_forbidden_opening_table = Some(sec.to_string());
-            }
-            if (matches!(
-                sec,
-                "package" | "workspace" | "dependencies" | "features" | "badges"
-            ) || sec.starts_with("package.")
-                || sec.starts_with("workspace."))
-                && prof.observed_cargo_manifest_open_table.is_none()
-            {
-                prof.observed_cargo_manifest_open_table = Some(sec.to_string());
-            }
-            if (matches!(sec, "build" | "net" | "http" | "cargo-new")
-                || sec.starts_with("registries.")
-                || sec.starts_with("source."))
-                && prof.observed_cargo_config_open_table.is_none()
-            {
-                prof.observed_cargo_config_open_table = Some(sec.to_string());
-            }
-            return;
-        }
-        if *in_deps_section {
-            prof.observed_has_external_deps = true;
-        }
-        if let Some((lhs, rhs)) = active.split_once('=') {
-            match lhs.trim() {
-                "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),
-                "allow_global_egress" | "allow_global_egress_default" => {
-                    prof.observed_egress_allowed = parse_bool_prefix(rhs);
-                }
-                "zero_brick_probes" | "zero_brick_read_only_probes" => {
-                    prof.observed_read_only_probes = parse_bool_prefix(rhs);
-                }
-                "wx_safe" if *active_toml_sec == "opening.policy" => {
-                    prof.observed_policy_wx_safe = parse_bool_prefix(rhs);
-                }
-                "zero_deps" if *active_toml_sec == "opening.policy" => {
-                    prof.observed_policy_zero_deps = parse_bool_prefix(rhs);
-                }
-                _ => {}
-            }
-        }
-    }
-}
-
-fn inspect_c_wiring_line(active: &str, rules: &RuleSet, prof: &mut IntakeBehavioralProfile) {
-    let trimmed = active.trim();
-    if trimmed.is_empty() {
-        return;
-    }
-    if trimmed.contains("extern \"C\"") || trimmed.contains("__cplusplus") {
-        prof.observed_has_extern_c = true;
-    }
-    if trimmed.contains("__ASSEMBLER__") {
-        prof.observed_has_asm_guard = true;
-    }
-    if trimmed.starts_with("#include")
-        && rules
-            .forbidden_includes
-            .iter()
-            .any(|inc| trimmed.contains(inc.as_str()))
-    {
-        prof.observed_has_hosted_c_include = true;
-    }
-    if rules
-        .forbidden_allocs
-        .iter()
-        .any(|alloc| has_c_call_token(trimmed, alloc))
-    {
-        prof.observed_has_heap_alloc = true;
-    }
-}
-
-fn inspect_rust_wiring_line(active: &str, prof: &mut IntakeBehavioralProfile) {
-    let trimmed = active.trim();
-    if trimmed.is_empty() {
-        return;
-    }
-    if trimmed.contains("#![no_std]")
-        || (trimmed.contains("#![cfg_attr(") && trimmed.contains("no_std"))
-    {
-        prof.observed_rust_no_std_attr = true;
-    }
-    if trimmed.contains("#[repr(C)]") || trimmed.contains("#[repr(u8)]") {
-        prof.observed_rust_repr_c = true;
-    }
-    if has_rust_std_import(trimmed) {
-        prof.observed_rust_std_import = true;
-    }
-    if has_rust_heap_alloc(trimmed) {
-        prof.observed_rust_heap_alloc = true;
-    }
-    if has_standalone_rust_ident(trimmed, "unsafe") {
-        prof.observed_rust_unsafe = true;
-    }
-}
-
-fn contains_chamber_token(clean: &str, chamber: &str) -> bool {
-    let colon = format!("{chamber}:");
-    let bracket = format!("[{chamber}]");
-    let dot_space = format!("{chamber} ");
-    clean.contains(&colon) || clean.contains(&bracket) || clean.contains(&dot_space)
-}
-
-fn parse_bool_prefix(rhs: &str) -> Option<bool> {
-    let tok = rhs.split_whitespace().next()?;
-    match tok {
-        "true" => Some(true),
-        "false" => Some(false),
-        _ => None,
-    }
-}
-
-fn strip_posture_directive<'a>(clean: &'a str, raw_line: &'a str) -> Option<&'a str> {
-    let trim = raw_line
-        .trim()
-        .strip_suffix("-->")
-        .unwrap_or(raw_line.trim())
-        .trim();
-    let hash_s = trim.strip_prefix("# ").unwrap_or("");
-    let slash_s = trim.strip_prefix("// ").unwrap_or("");
-    let html_s = trim.strip_prefix("<!-- ").unwrap_or("");
-    for s in [clean, trim, hash_s, slash_s, html_s] {
-        for pfx in [
-            "@intake_posture+",
-            "@intake_posture",
-            ":intake-posture:",
-            ":intake_posture:",
-        ] {
-            if let Some(after) = s.strip_prefix(pfx) {
-                return Some(after);
-            }
-        }
-    }
-    None
-}
-
-fn parse_posture_tokens(raw: &str, out: &mut BTreeMap<String, String>) {
-    for part in raw.split(['|', ' ', '\t']) {
-        let p = part.trim().trim_start_matches(':').trim_end_matches(':').trim();
-        if let Some((k, v)) = p.split_once('=') {
-            let kl = k.trim().to_ascii_lowercase();
-            let vl = v.trim().trim_end_matches(',').to_ascii_lowercase();
-            if !kl.is_empty() && !vl.is_empty() {
-                out.insert(kl, vl);
-            }
-        }
-    }
-}
-
-fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
-    let decl = &prof.declared_posture;
-    if decl.get("wx_safe").map(String::as_str) == Some("true")
-        && (!prof.observed_wx_passive || prof.observed_policy_wx_safe == Some(false))
-    {
-        prof.contradictions.push(
-            "@intake_posture claims wx_safe=true but executable `#!` or wx_safe=false detected"
-                .into(),
-        );
-    }
-    if decl.get("zero_deps").map(String::as_str) == Some("true")
-        && (prof.observed_has_external_deps || prof.observed_policy_zero_deps == Some(false))
-    {
-        prof.contradictions.push(
-            "@intake_posture claims zero_deps=true while external deps or zero_deps=false detected"
-                .into(),
-        );
-    }
-    if decl.get("python").map(String::as_str) == Some("false")
-        && prof.observed_python_allowed == Some(true)
-    {
-        prof.contradictions.push(
-            "@intake_posture claims python=false while python_allowed=true is enabled".into(),
-        );
-    }
-    if decl.get("egress").map(String::as_str) == Some("false")
-        && prof.observed_egress_allowed == Some(true)
-    {
-        prof.contradictions.push(
-            "@intake_posture claims egress=false while allow_global_egress_default=true".into(),
-        );
-    }
-    if decl.get("read_only").map(String::as_str) == Some("true")
-        && prof.observed_read_only_probes == Some(false)
-    {
-        prof.contradictions.push(
-            "@intake_posture claims read_only=true while zero_brick_read_only_probes=false"
-                .into(),
-        );
-    }
-    if decl.get("strict_warnings").map(String::as_str) == Some("true")
-        && !prof.observed_strict_warnings
-    {
-        prof.contradictions.push(
-            "@intake_posture claims strict_warnings=true without -Werror/strict warning wall"
-                .into(),
-        );
-    }
-    if (decl.get("freestanding").map(String::as_str) == Some("true")
-        || decl.get("zero_deps").map(String::as_str) == Some("true"))
-        && prof.observed_has_hosted_c_include
-    {
-        prof.contradictions.push(
-            "@intake_posture claims freestanding/zero_deps=true while hosted C header included"
-                .into(),
-        );
-    }
-    if decl.get("zero_heap").map(String::as_str) == Some("true")
-        && (prof.observed_has_heap_alloc || prof.observed_rust_heap_alloc)
-    {
-        prof.contradictions.push(
-            "@intake_posture claims zero_heap=true while heap allocator call detected".into(),
-        );
-    }
-    if decl.get("no_std").map(String::as_str) == Some("true") && prof.observed_rust_std_import {
-        prof.contradictions.push(
-            "@intake_posture claims no_std=true while hosted std::/alloc:: import appeared".into(),
-        );
-    }
-    if decl.get("no_std_crate").map(String::as_str) == Some("true")
-        && (!prof.observed_rust_no_std_attr || prof.observed_rust_std_import)
-    {
-        prof.contradictions.push(
-            "@intake_posture claims no_std_crate=true without #![no_std]/no_std gate".into(),
-        );
-    }
-    if decl.get("repr_c").map(String::as_str) == Some("true") && !prof.observed_rust_repr_c {
-        prof.contradictions.push(
-            "@intake_posture claims repr_c=true without #[repr(C)]/#[repr(u8)] declaration".into(),
-        );
-    }
-    if decl.get("zero_unsafe").map(String::as_str) == Some("true") && prof.observed_rust_unsafe {
-        prof.contradictions.push(
-            "@intake_posture claims zero_unsafe=true while unsafe keyword appeared".into(),
-        );
-    }
-    if decl.get("extern_c").map(String::as_str) == Some("true") && !prof.observed_has_extern_c {
-        prof.contradictions.push(
-            "@intake_posture claims extern_c=true without __cplusplus extern \"C\" guard".into(),
-        );
-    }
-    if decl.get("asm_safe").map(String::as_str) == Some("true") && !prof.observed_has_asm_guard {
-        prof.contradictions.push(
-            "@intake_posture claims asm_safe=true without __ASSEMBLER__ guard".into(),
-        );
-    }
-    if decl.get("cgo").map(String::as_str) == Some("false") && prof.observed_go_cgo {
-        prof.contradictions.push(
-            "@intake_posture claims cgo=false while import \"C\" (CGO) was detected".into(),
-        );
-    }
-    if let Some(aud) = decl.get("audience").map(String::as_str) {
-        if aud == "tri" && !prof.has_tri_audience {
-            prof.contradictions.push(
-                "@intake_posture claims audience=tri without Everyday + Intermediate + \
-                 Senior/Systems prose in Block 2"
-                    .into(),
-            );
-        } else if !matches!(aud, "dual" | "tri") {
-            prof.contradictions.push(format!(
-                "@intake_posture declares unknown audience='{aud}' (expected dual|tri)"
-            ));
-        }
-    }
-    if let Some(tier) = decl.get("schema_tier").map(String::as_str)
-        && !crate::core::is_valid_schema_tier(tier)
-    {
-        prof.contradictions.push(format!(
-            "@intake_posture declares unknown schema_tier='{tier}' \
-             (minimum|standard|extended|template_schema)"
-        ));
-    }
-    if let Some(raw_sub) = decl.get("subsections") {
-        match raw_sub.parse::<usize>() {
-            Ok(expected) if expected != prof.subsections_found.len() => {
-                prof.contradictions.push(format!(
-                    "@intake_posture claims subsections={expected} while Block 2 declares {}",
-                    prof.subsections_found.len()
-                ));
-            }
-            Err(_) => prof.contradictions.push(format!(
-                "@intake_posture subsections='{raw_sub}' must be a non-negative integer"
-            )),
-            _ => {}
-        }
-    }
-    if let Some(raw_grp) = decl.get("groups") {
-        match raw_grp.parse::<usize>() {
-            Ok(expected) if expected != prof.groups_found.len() => {
-                prof.contradictions.push(format!(
-                    "@intake_posture claims groups={expected} while Block 2 declares {}",
-                    prof.groups_found.len()
-                ));
-            }
-            Err(_) => prof.contradictions.push(format!(
-                "@intake_posture groups='{raw_grp}' must be a non-negative integer"
-            )),
-            _ => {}
-        }
-    }
-    if decl.get("zero_tab").map(String::as_str) == Some("true") && prof.observed_makefile_has_tab {
-        prof.contradictions.push(
-            "@intake_posture claims zero_tab=true while literal TAB byte appeared in Block 2"
-                .into(),
-        );
-    }
-    if decl.get("recipeprefix").map(String::as_str) == Some("true")
-        && !prof.observed_makefile_recipeprefix
-    {
-        prof.contradictions.push(
-            "@intake_posture claims recipeprefix=true without `.RECIPEPREFIX` in Block 2".into(),
-        );
-    }
-    if decl.get("oneshell").map(String::as_str) == Some("true") && !prof.observed_makefile_oneshell
-    {
-        prof.contradictions
-            .push("@intake_posture claims oneshell=true without `.ONESHELL:` in Block 2".into());
-    }
-    for core in ["O.0", "O.1", "O.3"] {
-        if prof.omitted_chambers.iter().any(|c| c == core) {
-            prof.contradictions.push(format!(
-                "Load-bearing Block 2 core chamber {core} cannot be omitted via [OMITTED]/omit="
-            ));
-        }
-    }
-}
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 3.2: Quad-State Opening Classifier
-// -----------------------------------------------------------------------------
-
-/// Audits Block 2 Opening Intake for one file, pushing hard errors on
-/// `NULL:ERROR` violations and recording `[OPEN]` tier counters cleanly on `report`.
-pub fn audit_opening_with_rules(
-    path: &Path,
-    text: &str,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    report: &mut CheckReport,
-) -> OpeningAssessment {
-    audit_opening_scoped(path, text, kind, rules, AuditScope::WholeFile, report)
-}
-
-/// Audits Block 2 Opening Intake with explicit whole-file vs block-unit [`AuditScope`].
-pub fn audit_opening_scoped(
-    path: &Path,
-    text: &str,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    _scope: AuditScope,
-    report: &mut CheckReport,
-) -> OpeningAssessment {
-    let profile = extract_opening_profile_with_rules(text, kind, rules);
-    let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
-    let mut gaps: Vec<String> = Vec::new();
-
-    if rules.require_5block && rules.open_require_block2 && !profile.has_block2_banner {
-        hard_errors.push((None, "Missing BLOCK 2: OPENING envelope banner".into()));
-    }
-
-    for (line_no, msg) in &profile.vestibule_geometry_errors {
-        hard_errors.push((Some(*line_no), msg.clone()));
-    }
-
-    if rules.open_require_posture_honesty {
-        for c in &profile.contradictions {
-            hard_errors.push((None, c.clone()));
-        }
-    }
-    if kind == MetadataFileKind::Toml {
-        let cargo_manifest = is_cargo_manifest_toml_path(path);
-        let cargo_config = is_cargo_config_toml_path(path);
-        let cargo_strict = cargo_manifest || cargo_config;
-        let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-        if cargo_strict
-            && let Some(ref tbl) = profile.observed_cargo_forbidden_opening_table
-        {
-            hard_errors.push((
-                None,
-                format!(
-                    "Cargo-strict TOML forbids custom [{tbl}] root table (use cargo_opening class)"
-                ),
-            ));
-        }
-        if cargo_manifest
-            && let Some(ref tbl) = profile.observed_cargo_config_open_table
-        {
-            hard_errors.push((
-                None,
-                format!(
-                    "Cargo crate manifest Block 2 forbids workspace-config table [{tbl}] \
-                     (belongs in .cargo/config.toml)"
-                ),
-            ));
-        }
-        if cargo_config
-            && let Some(ref tbl) = profile.observed_cargo_manifest_open_table
-        {
-            hard_errors.push((
-                None,
-                format!(
-                    "Cargo workspace config Block 2 forbids crate-manifest table [{tbl}] \
-                     (belongs in Cargo.toml)"
-                ),
-            ));
-        }
-        if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
-            match crate::core::split_class_and_subclass(cls) {
-                Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-                Ok((root, sub)) => {
-                    if !rules.open_toml_classes.is_empty()
-                        && !rules.open_toml_classes.iter().any(|c| c == root)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!("Unknown @intake_posture TOML Opening class '{cls}'"),
-                        ));
-                    } else if root == "toml_opening" {
-                        if cargo_strict {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with Cargo-strict TOML \
-                                     (expected class=cargo_opening.{})",
-                                    if cargo_config { "config" } else { "manifest" }
-                                ),
-                            ));
-                        } else if let Some(s) = sub {
-                            if !rules.open_toml_subclasses.iter().any(|c| c == s) {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Unknown @intake_posture TOML Opening subclass '{s}' \
-                                         (allowed: {:?})",
-                                        rules.open_toml_subclasses
-                                    ),
-                                ));
-                            } else if fname.eq_ignore_ascii_case("track.toml") && s != "track" {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} conflicts with track.toml \
-                                         (expected class=toml_opening.track)"
-                                    ),
-                                ));
-                            } else if fname.eq_ignore_ascii_case("scripture_hash_ledger.toml")
-                                && s != "ledger"
-                            {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} conflicts with hash ledger \
-                                         (expected class=toml_opening.ledger)"
-                                    ),
-                                ));
-                            }
-                        }
-                    } else if root == "cargo_opening" {
-                        if !cargo_strict {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} used on non-Cargo TOML \
-                                     (expected class=toml_opening)"
-                                ),
-                            ));
-                        } else if let Some(s) = sub {
-                            if !rules.open_cargo_subclasses.iter().any(|c| c == s) {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Unknown @intake_posture Cargo Opening subclass '{s}' \
-                                         (allowed: {:?})",
-                                        rules.open_cargo_subclasses
-                                    ),
-                                ));
-                            } else if cargo_manifest && s != "manifest" {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} conflicts with Cargo.toml \
-                                         (expected class=cargo_opening.manifest)"
-                                    ),
-                                ));
-                            } else if cargo_config && s != "config" {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} conflicts with \
-                                         .cargo/config.toml (expected class=cargo_opening.config)"
-                                    ),
-                                ));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Slate
-        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
-    {
-        let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-        match crate::core::split_class_and_subclass(cls) {
-            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-            Ok((root, sub)) => {
-                if rules.open_slate_classes.iter().any(|c| c == root) {
-                    if let Some(s) = sub {
-                        if !rules.open_slate_subclasses.iter().any(|c| c == s) {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "Unknown @intake_posture Slate Opening subclass '{s}' \
-                                     (allowed: {:?})",
-                                    rules.open_slate_subclasses
-                                ),
-                            ));
-                        } else if fname.eq_ignore_ascii_case("cargo.slate")
-                            && s != "cargo_manifest"
-                        {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with cargo.slate \
-                                     (expected class=slate_opening.cargo_manifest)"
-                                ),
-                            ));
-                        } else if fname.eq_ignore_ascii_case("config.slate") && s != "cargo_config"
-                        {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with config.slate \
-                                     (expected class=slate_opening.cargo_config)"
-                                ),
-                            ));
-                        } else if fname.eq_ignore_ascii_case("cmake.slate") && s != "cmake" {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with cmake.slate \
-                                     (expected class=slate_opening.cmake)"
-                                ),
-                            ));
-                        }
-                    }
-                } else if rules.open_toml_classes.iter().any(|c| c == root) {
-                    let allowed_subs = if root == "cargo_opening" {
-                        &rules.open_cargo_subclasses
-                    } else {
-                        &rules.open_toml_subclasses
-                    };
-                    if let Some(s) = sub
-                        && !allowed_subs.iter().any(|c| c == s)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "Unknown @intake_posture subclass '{s}' for '{root}' \
-                                 (allowed: {allowed_subs:?})"
-                            ),
-                        ));
-                    }
-                } else {
-                    hard_errors.push((
-                        None,
-                        format!("Unknown @intake_posture Slate Opening class '{cls}'"),
-                    ));
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Frame
-        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
-    {
-        const FRAME_SUBS: &[&str] = &["track", "module", "house"];
-        let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-        match crate::core::split_class_and_subclass(cls) {
-            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-            Ok((root, sub)) => {
-                if root == "frame_opening" {
-                    if let Some(s) = sub {
-                        if !FRAME_SUBS.contains(&s) {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "Unknown @intake_posture Frame Opening subclass '{s}' \
-                                     (allowed: {FRAME_SUBS:?})"
-                                ),
-                            ));
-                        } else if fname.eq_ignore_ascii_case("track.frame") && s != "track" {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with track.frame \
-                                     (expected class=frame_opening.track)"
-                                ),
-                            ));
-                        }
-                    }
-                } else {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "Unknown @intake_posture Frame Opening class '{cls}' \
-                             (expected frame_opening.<track|module|house>)"
-                        ),
-                    ));
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Tablet
-        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
-    {
-        const TABLET_SUBS: &[&str] = &[
-            "abi",
-            "data",
-            "error_codes",
-            "profile",
-            "config",
-            "rules",
-            "rule",
-        ];
-        match crate::core::split_class_and_subclass(cls) {
-            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-            Ok((root, sub)) => {
-                if root == "tablet_opening" {
-                    if let Some(s) = sub
-                        && !TABLET_SUBS.contains(&s)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "Unknown @intake_posture Tablet Opening subclass '{s}' \
-                                 (allowed: {TABLET_SUBS:?})"
-                            ),
-                        ));
-                    }
-                } else if root == "toml_opening" {
-                    if let Some(s) = sub
-                        && !rules.open_toml_subclasses.iter().any(|c| c == s)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "Unknown @intake_posture legacy Tablet subclass '{s}' \
-                                 (allowed: {:?})",
-                                rules.open_toml_subclasses
-                            ),
-                        ));
-                    }
-                } else {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "Unknown @intake_posture Tablet Opening class '{cls}' \
-                             (expected tablet_opening.<subclass>)"
-                        ),
-                    ));
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Cmake {
-        let cmake_module = is_cmake_module_path(path);
-        if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
-            const CMAKE_SUBS: &[&str] = &["orchestrator", "module"];
-            match crate::core::split_class_and_subclass(cls) {
-                Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-                Ok((root, sub)) => {
-                    if !rules.open_cmake_classes.is_empty()
-                        && !rules.open_cmake_classes.iter().any(|c| c == root)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!("Unknown @intake_posture CMake Opening class '{cls}'"),
-                        ));
-                    } else if root == "cmake_opening" {
-                        if let Some(s) = sub {
-                            if !CMAKE_SUBS.contains(&s) {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Unknown @intake_posture CMake Opening subclass '{s}' \
-                                         (allowed: {CMAKE_SUBS:?})"
-                                    ),
-                                ));
-                            } else if cmake_module && s != "module" {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} used on CMake module \
-                                         (*.cmake) (expected class=cmake_opening.module or \
-                                         legacy class=cmake_module)"
-                                    ),
-                                ));
-                            } else if !cmake_module && s != "orchestrator" {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} used on CMakeLists.txt \
-                                         orchestrator (expected class=cmake_opening.orchestrator \
-                                         or legacy class=cmake_orchestrator)"
-                                    ),
-                                ));
-                            }
-                        }
-                    } else if sub.is_some() {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "@intake_posture legacy class={cls} cannot take subclass \
-                                 (use class=cmake_opening.<orchestrator|module>)"
-                            ),
-                        ));
-                    } else if cmake_module && root == "cmake_orchestrator" {
-                        hard_errors.push((
-                            None,
-                            "@intake_posture class=cmake_orchestrator used on CMake module \
-                             (*.cmake) (expected class=cmake_opening.module or legacy \
-                             class=cmake_module)"
-                                .into(),
-                        ));
-                    } else if !cmake_module && root == "cmake_module" {
-                        hard_errors.push((
-                            None,
-                            "@intake_posture class=cmake_module used on CMakeLists.txt \
-                             orchestrator (expected class=cmake_opening.orchestrator or \
-                             legacy class=cmake_orchestrator)"
-                                .into(),
-                        ));
-                    }
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Makefile {
-        if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
-            let is_fwd_file = path
-                .file_name()
-                .and_then(|s| s.to_str())
-                .is_some_and(|n| n.to_ascii_lowercase().contains("forwarder"));
-            match crate::core::split_class_and_subclass(cls) {
-                Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-                Ok((root, sub)) => {
-                    if !rules.open_makefile_classes.iter().any(|c| c == root) {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "Unknown @intake_posture Makefile Opening class '{cls}' \
-                                 (expected makefile_opening.<hub|forwarder>)"
-                            ),
-                        ));
-                    } else if root == "makefile_opening" {
-                        if let Some(s) = sub {
-                            if !rules.makefile_subclasses.iter().any(|c| c == s) {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Unknown @intake_posture Makefile subclass '{s}' \
-                                         (allowed: {:?})",
-                                        rules.makefile_subclasses
-                                    ),
-                                ));
-                            } else if is_fwd_file && s != "forwarder" {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@intake_posture class={cls} conflicts with forwarder \
-                                         template (expected class=makefile_opening.forwarder)"
-                                    ),
-                                ));
-                            }
-                        }
-                    } else if sub.is_some() {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "@intake_posture legacy class={cls} cannot take subclass \
-                                 (use makefile_opening.<hub|forwarder>)"
-                            ),
-                        ));
-                    }
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::C
-        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
-    {
-        let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
-        let fname_low = path
-            .file_name()
-            .and_then(|s| s.to_str())
-            .unwrap_or("")
-            .to_ascii_lowercase();
-        let is_sub_orch_tmpl = fname_low.contains("_sub_orchestrator.");
-        let is_c_header = ext.eq_ignore_ascii_case("h");
-        let is_cpp_header = ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh");
-        let is_c_unit = ext.eq_ignore_ascii_case("c");
-        let is_cpp_unit = ext.eq_ignore_ascii_case("cpp")
-            || ext.eq_ignore_ascii_case("cc")
-            || ext.eq_ignore_ascii_case("cxx");
-        match crate::core::split_class_and_subclass(cls) {
-            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-            Ok((root, sub)) => {
-                if !rules.open_c_classes.is_empty()
-                    && !rules.open_c_classes.iter().any(|c| c == root)
-                {
-                    hard_errors.push((
-                        None,
-                        format!("Unknown @intake_posture C/C++ Opening class '{cls}'"),
-                    ));
-                } else if root == "c_opening" {
-                    if is_cpp_header || is_cpp_unit {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "@intake_posture class={cls} conflicts with C++ file (.{ext}) \
-                                 (expected class=cpp_opening.<subclass>)"
-                            ),
-                        ));
-                    } else if let Some(s) = sub {
-                        if !rules.c_subclasses.iter().any(|c| c == s) {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "Unknown @intake_posture C Opening subclass '{s}' \
-                                     (allowed: {:?})",
-                                    rules.c_subclasses
-                                ),
-                            ));
-                        } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with sub-orchestrator \
-                                     template (expected class=c_opening.sub_orchestrator)"
-                                ),
-                            ));
-                        } else if is_c_header
-                            && !matches!(
-                                s,
-                                "base"
-                                    | "header"
-                                    | "sub_orchestrator"
-                                    | "orchestrator"
-                                    | "reader"
-                                    | "abi"
-                            )
-                        {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with C header (.h) \
-                                     (expected base|header|sub_orchestrator|orchestrator|\
-                                     reader|abi)"
-                                ),
-                            ));
-                        } else if is_c_unit && !matches!(s, "unit" | "entry" | "probe") {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with C unit (.c) \
-                                     (expected class=c_opening.unit, c_opening.entry, or \
-                                     c_opening.probe)"
-                                ),
-                            ));
-                        }
-                    }
-                } else if root == "cpp_opening" {
-                    if is_c_header || is_c_unit {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "@intake_posture class={cls} conflicts with C file (.{ext}) \
-                                 (expected class=c_opening.<subclass>)"
-                            ),
-                        ));
-                    } else if let Some(s) = sub {
-                        if !rules.c_subclasses.iter().any(|c| c == s) {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "Unknown @intake_posture C++ Opening subclass '{s}' \
-                                     (allowed: {:?})",
-                                    rules.c_subclasses
-                                ),
-                            ));
-                        } else if is_sub_orch_tmpl && s != "sub_orchestrator" {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with sub-orchestrator \
-                                     template (expected class=cpp_opening.sub_orchestrator)"
-                                ),
-                            ));
-                        } else if is_cpp_header
-                            && !matches!(
-                                s,
-                                "base"
-                                    | "header"
-                                    | "sub_orchestrator"
-                                    | "orchestrator"
-                                    | "reader"
-                                    | "abi"
-                            )
-                        {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with C++ header (.hpp) \
-                                     (expected base|header|sub_orchestrator|orchestrator|\
-                                     reader|abi)"
-                                ),
-                            ));
-                        } else if is_cpp_unit && !matches!(s, "unit" | "entry" | "probe") {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@intake_posture class={cls} conflicts with C++ unit (.cpp) \
-                                     (expected class=cpp_opening.unit, cpp_opening.entry, or \
-                                     cpp_opening.probe)"
-                                ),
-                            ));
-                        }
-                    }
-                } else if sub.is_some() {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture legacy class={cls} cannot take subclass \
-                             (use c_opening.<subclass> or cpp_opening.<subclass>)"
-                        ),
-                    ));
-                } else if is_c_header && !matches!(root, "c_header" | "c_sub_orchestrator") {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture class={cls} conflicts with C header (.h) \
-                             (expected class=c_opening.<header|sub_orchestrator|orchestrator> \
-                             or legacy c_header/c_sub_orchestrator)"
-                        ),
-                    ));
-                } else if is_cpp_header && !matches!(root, "cpp_header" | "cpp_sub_orchestrator") {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture class={cls} conflicts with C++ header (.hpp) \
-                             (expected class=cpp_opening.<header|sub_orchestrator|orchestrator> \
-                             or legacy cpp_header/cpp_sub_orchestrator)"
-                        ),
-                    ));
-                } else if is_c_unit && !matches!(root, "c_unit" | "c_probe") {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture class={cls} conflicts with C unit (.c) \
-                             (expected class=c_opening.<unit|probe> or legacy c_unit/c_probe)"
-                        ),
-                    ));
-                } else if is_cpp_unit && !matches!(root, "cpp_unit" | "cpp_probe") {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture class={cls} conflicts with C++ unit (.cpp) \
-                             (expected class=cpp_opening.<unit|probe> or legacy cpp_unit/cpp_probe)"
-                        ),
-                    ));
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Rust
-        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
-    {
-        match crate::core::split_class_and_subclass(cls) {
-            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-            Ok((root, sub)) => {
-                if !rules.open_rust_classes.is_empty()
-                    && !rules.open_rust_classes.iter().any(|c| c == root)
-                {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "Unknown @intake_posture Rust Opening class '{cls}' (allowed: {:?})",
-                            rules.open_rust_classes
-                        ),
-                    ));
-                } else if root == "rust_opening" {
-                    if let Some(s) = sub
-                        && !rules.rust_subclasses.iter().any(|c| c == s)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "Unknown @intake_posture Rust Opening subclass '{s}' \
-                                 (allowed: {:?})",
-                                rules.rust_subclasses
-                            ),
-                        ));
-                    }
-                } else if sub.is_some() {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture legacy class={cls} cannot take subclass \
-                             (use rust_opening.<subclass>)"
-                        ),
-                    ));
-                }
-            }
-        }
-    } else if kind == MetadataFileKind::Go
-        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
-    {
-        match crate::core::split_class_and_subclass(cls) {
-            Err(msg) => hard_errors.push((None, format!("@intake_posture {msg}"))),
-            Ok((root, sub)) => {
-                if !rules.open_go_classes.is_empty()
-                    && !rules.open_go_classes.iter().any(|c| c == root)
-                {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "Unknown @intake_posture Go Opening class '{cls}' (allowed: {:?})",
-                            rules.open_go_classes
-                        ),
-                    ));
-                } else if root == "go_opening" {
-                    if let Some(s) = sub
-                        && !rules.go_subclasses.iter().any(|c| c == s)
-                    {
-                        hard_errors.push((
-                            None,
-                            format!(
-                                "Unknown @intake_posture Go Opening subclass '{s}' \
-                                 (allowed: {:?})",
-                                rules.go_subclasses
-                            ),
-                        ));
-                    }
-                } else if sub.is_some() {
-                    hard_errors.push((
-                        None,
-                        format!(
-                            "@intake_posture legacy class={cls} cannot take subclass \
-                             (use go_opening.<subclass>)"
-                        ),
-                    ));
-                }
-            }
-        }
-    }
-
-    if kind.supports_vault_140() {
-        if rules.open_forbid_orphan_preamble && profile.orphan_preamble_lines > 0 {
-            gaps.push(format!(
-                "orphan-preamble ({} active line(s) stranded before BLOCK 2)",
-                profile.orphan_preamble_lines
-            ));
-        }
-        if rules.open_require_vestibule_140 && !profile.has_140_vestibule {
-            gaps.push(format!(
-                "vestibule-{} (missing 140-col Block 2 Vestibule)",
-                rules.vault_cols
-            ));
-        }
-        for c in &rules.open_standard_chambers {
-            if !profile.chambers_found.contains(c) && !profile.omitted_chambers.contains(c) {
-                gaps.push(format!("chamber:{c}"));
-            }
-        }
-        if !profile.is_open_border_doc {
-            for z in &rules.meta_z_markers {
-                if !profile.z_markers_found.contains(z) {
-                    gaps.push(format!("z-relief:{z}"));
-                }
-            }
-            if rules.open_require_flow_gate && !profile.has_flow_gate {
-                gaps.push("flow-gate (V-SPACE / OPENING --> BODY)".into());
-            }
-        }
-        if rules.open_require_dual_audience && !profile.has_dual_audience {
-            gaps.push("dual-audience-opening (Everyday + Systems)".into());
-        }
-        if rules.open_require_intake_posture && profile.declared_posture.is_empty() {
-            gaps.push("intake-posture (@intake_posture t=0 declaration)".into());
-        }
-        if profile.has_140_vestibule && !gaps.is_empty() {
-            hard_errors.push((
-                None,
-                format!(
-                    "Incomplete {}-col Opening Vestibule missing: {}",
-                    profile.detected_vault_cols,
-                    gaps.join(", ")
-                ),
-            ));
-        }
-        if rules.open_require_index_o0 && !profile.has_opening_index {
-            gaps.push("index:O.0 (upgrade Block 2 to include O.0 Opening Index)".into());
-        }
-        if rules.open_require_room_doc
-            && profile.has_140_vestibule
-            && matches!(
-                kind,
-                MetadataFileKind::Toml
-                    | MetadataFileKind::Cmake
-                    | MetadataFileKind::Makefile
-                    | MetadataFileKind::C
-                    | MetadataFileKind::Rust
-                    | MetadataFileKind::Go
-            )
-            && (!profile.has_room_connected_doc || profile.has_detached_doc_subbox)
-        {
-            gaps.push(
-                "room-doc (weld DOC: WHAT/WHY/HOW inside Z=0 chambers; avoid detached Z=-1 \
-                 [ DOC: ] sub-boxes)"
-                    .into(),
-            );
-        }
-        let open_ceiling_cols = if kind == MetadataFileKind::Md {
-            rules.md_ceiling_cols
-        } else {
-            rules.adoc_ceiling_cols
-        };
-        let is_matched_open_border =
-            profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
-        if profile.has_140_vestibule
-            && !is_matched_open_border
-            && profile.detected_vault_cols != 0
-            && profile.detected_vault_cols != rules.vault_cols
-            && hard_errors.is_empty()
-        {
-            gaps.push(format!(
-                "vestibule-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
-                rules.vault_cols,
-                profile.detected_vault_cols,
-                rules.vault_cols,
-                rules.vault_cols + 1
-            ));
-        }
-        if matches!(
-            kind,
-            MetadataFileKind::Toml
-                | MetadataFileKind::Slate
-                | MetadataFileKind::Frame
-                | MetadataFileKind::Tablet
-                | MetadataFileKind::Cmake
-                | MetadataFileKind::Makefile
-                | MetadataFileKind::C
-                | MetadataFileKind::Rust
-                | MetadataFileKind::Go
-        ) && profile.has_140_vestibule
-            && hard_errors.is_empty()
-        {
-            match profile.declared_posture.get("class").map(String::as_str) {
-                Some(cls)
-                    if kind == MetadataFileKind::Tablet
-                        && !cls.starts_with("tablet_opening.") =>
-                {
-                    gaps.push(format!(
-                        "legacy:v0.2-tablet-class (upgrade class={cls} to \
-                         tablet_opening.<subclass>)"
-                    ));
-                }
-                Some(cls)
-                    if kind == MetadataFileKind::Makefile
-                        && !cls.starts_with("makefile_opening.") =>
-                {
-                    gaps.push(format!(
-                        "legacy:v0.2-makefile-class (upgrade class={cls} to \
-                         makefile_opening.<hub|forwarder>)"
-                    ));
-                }
-                Some(cls) if !cls.contains('.') => gaps.push(format!(
-                    "legacy:v0.2-subclass (upgrade bare class={cls} to dotted <root>.<subclass>)"
-                )),
-                None => gaps.push(
-                    "legacy:v0.2-subclass (declare dotted class=<root>.<subclass> in \
-                     @intake_posture)"
-                        .into(),
-                ),
-                Some(_) => {}
-            }
-            let schema_tier = profile
-                .declared_posture
-                .get("schema_tier")
-                .map(|v| v.to_ascii_lowercase());
-            match schema_tier.as_deref() {
-                None => gaps.push(
-                    "legacy:v0.2-schema-tier (declare schema_tier=minimum|standard|extended \
-                     in @intake_posture)"
-                        .into(),
-                ),
-                Some("minimum") => gaps.push(
-                    "minimal:schema-tier-minimum (explicit v0.2.0 minimum schema tier)".into(),
-                ),
-                Some(_) => {}
-            }
-            let audience = profile
-                .declared_posture
-                .get("audience")
-                .map(|v| v.to_ascii_lowercase());
-            if schema_tier.as_deref() != Some("minimum")
-                && (audience.as_deref() != Some("tri") || !profile.has_tri_audience)
-            {
-                gaps.push(
-                    "legacy:v0.2-tri-audience (upgrade O.5 & @intake_posture to audience=tri)"
-                        .into(),
-                );
-            }
-        }
-    } else if rules.open_require_intake_posture && profile.declared_posture.is_empty() {
-        gaps.push("intake-posture (@intake_posture t=0 declaration)".into());
-    }
-
-    let open_ceiling_cols = if kind == MetadataFileKind::Md {
-        rules.md_ceiling_cols
-    } else {
-        rules.adoc_ceiling_cols
-    };
-    let is_matched_open_border =
-        profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
-    let is_transitional_140 = profile.has_140_vestibule
-        && !is_matched_open_border
-        && profile.detected_vault_cols != 0
-        && profile.detected_vault_cols != rules.vault_cols;
-    let is_legacy_rev5 = !profile.has_skeleton_marker
-        && (profile.orphan_preamble_lines > 0 || profile.has_legacy_subassembly);
-    let has_non_minimal_gap = gaps.iter().any(|g| !g.starts_with("minimal:"));
-    let has_framed_upgrade_debt = profile.has_140_vestibule && has_non_minimal_gap;
-
-    let tier = if !hard_errors.is_empty() {
-        for (line_no, msg) in hard_errors {
-            report.push_error(path, line_no, msg);
-        }
-        OpeningTier::Misaligned
-    } else if gaps.is_empty() {
-        OpeningTier::Standard
-    } else if !rules.open_allow_minimal_skeleton
-        || is_transitional_140
-        || is_legacy_rev5
-        || has_framed_upgrade_debt
-    {
-        OpeningTier::AlignedOutdated
-    } else {
-        OpeningTier::Minimal
-    };
-    report.record_opening_tier(tier);
-    OpeningAssessment {
-        tier,
-        profile,
-        gaps,
-    }
-}
-
-// =============================================================================
-// BLOCK 4: AUDIT PROCEDURES BLOCK
-// ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
-// =============================================================================
-
-/// Executes O(1) in-memory verification of Block 2 4-tier classification
-/// (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`) and posture checks.
-///
-/// # Errors
-/// Returns a static diagnostic string if classification or honesty gates drift.
-pub fn opening_self_audit() -> Result<(), &'static str> {
-    let rules = RuleSet::builtin_rev5();
-    let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
-    let mut r_skel = CheckReport::default();
-    let a_skel = audit_opening_with_rules(
-        Path::new("skel.toml"),
-        skeleton,
-        MetadataFileKind::Toml,
-        &rules,
-        &mut r_skel,
-    );
-    if a_skel.tier != OpeningTier::Minimal || r_skel.error_count() != 0 {
-        return Err("opening self-audit failed: clean skeleton did not yield 0:MINIMAL");
-    }
-
-    let legacy = "# BLOCK 1:\n# BLOCK 2:\n# Sub-Assembly 2.1: Legacy Intake\n\
-                  # BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
-    let mut r_leg = CheckReport::default();
-    let a_leg = audit_opening_with_rules(
-        Path::new("leg.toml"),
-        legacy,
-        MetadataFileKind::Toml,
-        &rules,
-        &mut r_leg,
-    );
-    if a_leg.tier != OpeningTier::AlignedOutdated || r_leg.error_count() != 0 {
-        return Err("opening self-audit failed: clean legacy did not yield -1:OUTDATED");
-    }
-
-    let dishonest = concat!(
-        "# BLOCK 1:\n# BLOCK 2:\n",
-        "# @intake_posture zero_deps=true\n",
-        "[dependencies]\nserde = \"1.0\"\n",
-        "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
-    );
-    let mut r_bad = CheckReport::default();
-    let a_bad = audit_opening_with_rules(
-        Path::new("dishonest.toml"),
-        dishonest,
-        MetadataFileKind::Toml,
-        &rules,
-        &mut r_bad,
-    );
-    if a_bad.tier != OpeningTier::Misaligned || r_bad.error_count() == 0 {
-        return Err("opening self-audit failed: posture contradiction escaped detection");
-    }
-
-    let c_dishonest = concat!(
-        "/* BLOCK 1: */\n/* BLOCK 2: */\n",
-        "// @intake_posture freestanding=true|extern_c=true|zero_heap=true\n",
-        "#include <stdio.h>\n",
-        "/* BLOCK 3: */\n/* BLOCK 4: */\n/* BLOCK 5: */\n",
-    );
-    let mut r_c_bad = CheckReport::default();
-    let a_c_bad = audit_opening_with_rules(
-        Path::new("dishonest.h"),
-        c_dishonest,
-        MetadataFileKind::C,
-        &rules,
-        &mut r_c_bad,
-    );
-    if a_c_bad.tier != OpeningTier::Misaligned || a_c_bad.profile.contradictions.len() < 2 {
-        return Err("opening self-audit failed: C posture contradiction escaped detection");
-    }
-
-    let c_honest = concat!(
-        "/* BLOCK 1: */\n/* BLOCK 2: */\n",
-        "#include <stddef.h>\n",
-        "#ifdef __cplusplus\nextern \"C\" {\n#endif\n",
-        "// @intake_posture freestanding=true|zero_deps=true|zero_heap=true|extern_c=true\n",
-        "/* BLOCK 3: */\n/* BLOCK 4: */\n/* BLOCK 5: */\n",
-    );
-    let mut r_c_ok = CheckReport::default();
-    let a_c_ok = audit_opening_with_rules(
-        Path::new("honest.h"),
-        c_honest,
-        MetadataFileKind::C,
-        &rules,
-        &mut r_c_ok,
-    );
-    if !a_c_ok.profile.contradictions.is_empty() || r_c_ok.error_count() != 0 {
-        return Err("opening self-audit failed: honest C posture flagged false error");
-    }
-
-    Ok(())
-}
-
-#[cfg(test)]
-#[allow(clippy::items_after_test_module)]
-mod tests {
-    use super::*;
-    use crate::core::T4Verdict;
-
-    fn sample_standard_opening_toml() -> String {
-        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
-        let row = |left: &str, right: &str| -> String {
-            let lpad = format!("{left:<117}");
-            let rpad = format!("{right:<16}");
-            format!("# || {lpad}|| {rpad}||")
-        };
-        let box_roof = |title: &str, right: &str| -> String {
-            let head = format!("+---[ {title} ]");
-            let dashes = "-".repeat(115usize.saturating_sub(head.len()));
-            row(&format!("{head}{dashes}+"), right)
-        };
-        let box_floor = |right: &str| -> String {
-            row(&format!("+{}+", "-".repeat(114)), right)
-        };
-        let code = |src: &str, right: &str| -> String {
-            let lpad = format!("{src:<118}");
-            let rpad = format!("{right:<16}");
-            format!("{lpad}# | || {rpad}||")
-        };
-        let aside_roof = |title: &str, right: &str| -> String {
-            let head = format!("  + - [ {title} ] ");
-            let dashes = "-".repeat(114usize.saturating_sub(head.len()));
-            row(&format!("{head}{dashes}+"), right)
-        };
-        let aside_floor = |right: &str| -> String {
-            let body = " -".repeat(54);
-            row(&format!("  +{body} - +"), right)
-        };
-        let out = vec![
-            "# BLOCK 1: METADATA".to_string(),
-            "".to_string(),
-            cap.clone(),
-            row(
-                "BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6",
-                "[Z:+1] OPENING",
-            ),
-            cap.clone(),
-            box_roof("O.0: Opening Index & Axiom Map | Z=0 INDEX", "[REQ] O.0 INDEX"),
-            row(
-                "  | O.1 Anchor | O.2 Firewall | O.3 Bounds | O.4 Switches | O.5..O.6 Gate",
-                "[O.0] MAP",
-            ),
-            box_floor("[O.0] END"),
-            box_roof("O.1: Threshold & Toolchain", "[O.1] Z=0 BOX"),
-            row(
-                "  | DOC: WHAT - Locks sample intake identity before Body probes.",
-                "[O.1] DOC_WHAT",
-            ),
-            code("[track]", "[O.1] TRACK"),
-            code("id = \"sample\"", "[O.1] ID"),
-            code("python_allowed = false", "[O.1] NO_PYTHON"),
-            box_floor("[O.1] END"),
-            box_roof("O.2: Zero-Deps Firewall", "[O.2] Z=0 BOX"),
-            code("[dependencies]", "[O.2] ZERO_DEPS"),
-            box_floor("[O.2] END"),
-            box_roof("O.3: Bounds & Constants", "[O.3] Z=0 BOX"),
-            box_floor("[O.3] END"),
-            box_roof("O.4: Switches", "[O.4] Z=0 BOX"),
-            code("[features]", "[O.4] FEATURES"),
-            box_floor("[O.4] END"),
-            aside_roof("O.5: Tri-Audience Mental Model | Z=-1 SANCTUARY", "[O.5] Z=-1 BOX"),
-            row("  : For Everyday Builders: Plain checklist before running probes.", "[O.5] HUMAN"),
-            row(
-                "  : For Intermediate Developers: Maps [track] & [features] keys.",
-                "[O.5] MID",
-            ),
-            row(
-                "  : For Systems Programmers & Architects: Fixed bounds + zero external deps.",
-                "[O.5] ENGINE",
-            ),
-            aside_floor("[O.5] FLOOR"),
-            aside_roof(
-                "O.6: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
-                "[O.6] Z=-1 BOX",
-            ),
-            row(
-                "  : @intake_posture class=toml_opening.data | wx_safe=true | zero_deps=true | \
-                 python=false",
-                "[O.6] PROMISE",
-            ),
-            row(
-                "  : @intake_posture+ audience=tri | schema_tier=standard",
-                "[O.6] PROMISE+",
-            ),
-            row("  : OPENING --> BODY verified cleanly at t = 0.", "[O.6] READY"),
-            aside_floor("[O.6] FLOOR"),
-            cap,
-            "# BLOCK 3: BODY".to_string(),
-            "# BLOCK 4: AUDIT".to_string(),
-            "# BLOCK 5: CLOSING".to_string(),
-        ];
-        out.join("\n")
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 1: Always Pass (Full 140-Col STANDARD Opening Terminal Image)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_opening_sec1_always_pass_standard_opening_vestibule() {
-        let rules = RuleSet::builtin_rev5();
-        let src = sample_standard_opening_toml();
-        let mut r = CheckReport::default();
-        let a = audit_opening_with_rules(
-            Path::new("std.toml"),
-            &src,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(r.verdict(), T4Verdict::Proceed, "{:?}", r.issues);
-        assert_eq!(a.tier, OpeningTier::Standard, "gaps: {:?}", a.gaps);
-        assert_eq!(r.opening_standard, 1);
-        assert_eq!(a.profile.orphan_preamble_lines, 0);
-    }
-
-    #[test]
-    fn test_opening_sec1_always_pass_compact_dual_audience_and_minimal_skeleton() {
-        let rules = RuleSet::builtin_rev5();
-        let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
-        let mut r_skel = CheckReport::default();
-        let a_skel = audit_opening_with_rules(
-            Path::new("skel.toml"),
-            skeleton,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_skel,
-        );
-        assert_eq!(a_skel.tier, OpeningTier::Minimal);
-        assert_eq!(r_skel.opening_minimal, 1);
-        assert_eq!(r_skel.verdict(), T4Verdict::Proceed);
-
-        let compact = sample_standard_opening_toml()
-            .replace(
-                "  : For Everyday Builders: Plain checklist before running probes.",
-                "  : Everyday: Plain checklist before running probes.             ",
-            )
-            .replace(
-                "  : For Systems Programmers & Architects: Fixed bounds + zero external deps.",
-                "  : Systems : Fixed bounds + zero external deps.                            ",
-            );
-        let mut r_cmp = CheckReport::default();
-        let a_cmp = audit_opening_with_rules(
-            Path::new("compact.toml"),
-            &compact,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_cmp,
-        );
-        assert_eq!(a_cmp.tier, OpeningTier::Standard, "gaps: {:?}", a_cmp.gaps);
-        assert!(a_cmp.profile.has_dual_audience);
-
-        let expanded = sample_standard_opening_toml()
-            .replace(
-                "O.5: Tri-Audience Mental Model | Z=-1 SANCTUARY",
-                "O.7: Tri-Audience Mental Model | Z=-1 SANCTUARY",
-            )
-            .replace(
-                "O.6: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
-                "O.8: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
-            )
-            .replace("[O.5]", "[O.7]")
-            .replace("[O.6]", "[O.8]");
-        let row_line = format!(
-            "# || {:<117}|| {:<16}||",
-            "  : @intake_posture+ audience=tri | schema_tier=standard | omit=O.5,O.6",
-            "[O.8] PROMISE+"
-        );
-        let orig_line = format!(
-            "# || {:<117}|| {:<16}||",
-            "  : @intake_posture+ audience=tri | schema_tier=standard",
-            "[O.8] PROMISE+"
-        );
-        let expanded_ok = expanded.replacen(&orig_line, &row_line, 1);
-        let mut r_exp = CheckReport::default();
-        let a_exp = audit_opening_with_rules(
-            Path::new("expanded_o8.toml"),
-            &expanded_ok,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_exp,
-        );
-        assert_eq!(
-            a_exp.tier,
-            OpeningTier::Standard,
-            "gaps: {:?}, issues: {:?}",
-            a_exp.gaps,
-            r_exp.issues
-        );
-        assert_eq!(a_exp.profile.chamber_numbers, vec![1, 2, 3, 4, 7, 8]);
-        assert!(a_exp.profile.omitted_chambers.contains(&"O.5".to_string()));
-        assert!(a_exp.profile.omitted_chambers.contains(&"O.6".to_string()));
-
-        // v0.1.3 bare class + dual-only + no schema_tier -> -1:OUTDATED, 0 errors, PROCEED.
-        let v013 = sample_standard_opening_toml()
-            .replace(
-                "  : For Intermediate Developers: Maps [track] & [features] keys.",
-                "  : Context note inside O.5 chamber.                            ",
-            )
-            .replace("class=toml_opening.data", "class=toml_opening     ")
-            .replace(
-                "  : @intake_posture+ audience=tri | schema_tier=standard",
-                "  : Dual-audience legacy posture check.                 ",
-            );
-        let mut r_leg = CheckReport::default();
-        let a_leg = audit_opening_with_rules(
-            Path::new("v013_open.toml"),
-            &v013,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_leg,
-        );
-        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
-        assert_eq!(r_leg.error_count(), 0);
-        assert_eq!(a_leg.tier, OpeningTier::AlignedOutdated, "gaps: {:?}", a_leg.gaps);
-        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-subclass")));
-        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-schema-tier")));
-        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-tri-audience")));
-
-        // v0.2.0 explicit schema_tier=minimum with dotted subclass -> 0:MINIMAL, 0 errors.
-        let v020_min = sample_standard_opening_toml()
-            .replace(
-                "  : For Intermediate Developers: Maps [track] & [features] keys.",
-                "  : Compact v0.2.0 minimum O.5 note.                            ",
-            )
-            .replace(
-                "  : @intake_posture+ audience=tri | schema_tier=standard",
-                "  : @intake_posture+ schema_tier=minimum                ",
-            );
-        let mut r_min = CheckReport::default();
-        let a_min = audit_opening_with_rules(
-            Path::new("v020_min_open.toml"),
-            &v020_min,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_min,
-        );
-        assert_eq!(r_min.verdict(), T4Verdict::Proceed, "{:?}", r_min.issues);
-        assert_eq!(r_min.error_count(), 0);
-        assert_eq!(a_min.tier, OpeningTier::Minimal, "gaps: {:?}", a_min.gaps);
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 2: Never Fail (Fractured Image, Open Box, Reorder & Lies)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_opening_sec2_never_fail_rejects_broken_vestibule_and_lies() {
-        let rules = RuleSet::builtin_rev5();
-        let fractured = sample_standard_opening_toml().replacen("|| [Z:+1]", "| [Z:+1]", 1);
-        let mut r1 = CheckReport::default();
-        let a1 = audit_opening_with_rules(
-            Path::new("bad.toml"),
-            &fractured,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r1,
-        );
-        assert_eq!(a1.tier, OpeningTier::Misaligned);
-        assert_eq!(r1.verdict(), T4Verdict::Rollback);
-
-        let lied = sample_standard_opening_toml()
-            .replacen("python_allowed = false", "python_allowed = true ", 1);
-        let mut r2 = CheckReport::default();
-        let a2 = audit_opening_with_rules(
-            Path::new("lie.toml"),
-            &lied,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r2,
-        );
-        assert_eq!(a2.tier, OpeningTier::Misaligned);
-        assert!(!a2.profile.contradictions.is_empty());
-
-        let unclosed: String = sample_standard_opening_toml()
-            .lines()
-            .filter(|l| !l.contains("[O.1] END"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        let mut r3 = CheckReport::default();
-        let a3 = audit_opening_with_rules(
-            Path::new("openbox.toml"),
-            &unclosed,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r3,
-        );
-        assert_eq!(a3.tier, OpeningTier::Misaligned);
-
-        let swapped = sample_standard_opening_toml()
-            .replacen("O.2: Zero-Deps Firewall", "O.9_TMP", 1)
-            .replacen("O.3: Bounds & Constants", "O.2: Zero-Deps Firewall", 1)
-            .replacen("O.9_TMP", "O.3: Bounds & Constants", 1);
-        let mut r4 = CheckReport::default();
-        let a4 = audit_opening_with_rules(
-            Path::new("swapped.toml"),
-            &swapped,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r4,
-        );
-        assert_eq!(a4.tier, OpeningTier::Misaligned);
-
-        let long_code = format!(
-            "id = \"{}\"{}# | || [O.1] LONG_ID    ||",
-            "x".repeat(97),
-            " ".repeat(13)
-        );
-        assert_eq!(long_code.len(), 143);
-        let over100: String = sample_standard_opening_toml()
-            .lines()
-            .map(|l| {
-                if l.contains("id = \"sample\"") {
-                    long_code.as_str()
-                } else {
-                    l
-                }
-            })
-            .collect::<Vec<_>>()
-            .join("\n");
-        let mut r5 = CheckReport::default();
-        let a5 = audit_opening_with_rules(
-            Path::new("over100.toml"),
-            &over100,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r5,
-        );
-        assert_eq!(a5.tier, OpeningTier::Misaligned);
-
-        let asm_ok = "// BLOCK 1:\n// BLOCK 2:\n#ifndef __ASSEMBLER__\n\
-                      #ifdef __cplusplus\nextern \"C\" {\n#endif\n#endif\n\
-                      // @intake_posture asm_safe=true|extern_c=true\n\
-                      // BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n";
-        let mut r6 = CheckReport::default();
-        let a6 = audit_opening_with_rules(
-            Path::new("asm_ok.h"),
-            asm_ok,
-            MetadataFileKind::C,
-            &rules,
-            &mut r6,
-        );
-        assert!(a6.profile.observed_has_asm_guard);
-        assert!(a6.profile.contradictions.is_empty());
-
-        let asm_bad = asm_ok.replace("#ifndef __ASSEMBLER__\n", "");
-        let mut r7 = CheckReport::default();
-        let a7 = audit_opening_with_rules(
-            Path::new("asm_bad.h"),
-            &asm_bad,
-            MetadataFileKind::C,
-            &rules,
-            &mut r7,
-        );
-        assert_eq!(a7.tier, OpeningTier::Misaligned);
-        assert!(a7.profile.contradictions.iter().any(|c| c.contains("asm_safe")));
-
-        let rs_ok = concat!(
-            "// BLOCK 1:\n// BLOCK 2:\n#![cfg_attr(not(feature = \"std\"), no_std)]\n",
-            "#[repr(C)]\npub struct S(u8);\n",
-            "// @",
-            "intake_posture no_std_crate=true|zero_heap=true|repr_c=true|zero_unsafe=true\n",
-            "// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
-        );
-        let mut r8 = CheckReport::default();
-        let a8 = audit_opening_with_rules(
-            Path::new("ok.rs"),
-            rs_ok,
-            MetadataFileKind::Rust,
-            &rules,
-            &mut r8,
-        );
-        assert!(a8.profile.observed_rust_no_std_attr);
-        assert!(a8.profile.observed_rust_repr_c);
-        assert!(a8.profile.contradictions.is_empty(), "{:?}", a8.profile.contradictions);
-
-        let rs_bad = rs_ok.replace("pub struct S(u8);", "use std::vec::Vec;\nunsafe fn u() {}");
-        let mut r9 = CheckReport::default();
-        let a9 = audit_opening_with_rules(
-            Path::new("bad.rs"),
-            &rs_bad,
-            MetadataFileKind::Rust,
-            &rules,
-            &mut r9,
-        );
-        assert_eq!(a9.tier, OpeningTier::Misaligned);
-        assert!(a9.profile.contradictions.len() >= 2);
-
-        let old_p = format!(
-            "# || {:<117}|| {:<16}||",
-            "  : @intake_posture+ audience=tri | schema_tier=standard",
-            "[O.6] PROMISE+"
-        );
-        let new_p = format!(
-            "# || {:<117}|| {:<16}||",
-            "  : @intake_posture+ audience=tri | schema_tier=standard | omit=O.3",
-            "[O.6] PROMISE+"
-        );
-        let core_omit_ok = sample_standard_opening_toml().replacen(&old_p, &new_p, 1);
-        let mut r10 = CheckReport::default();
-        let a10 = audit_opening_with_rules(
-            Path::new("omit_core.toml"),
-            &core_omit_ok,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r10,
-        );
-        assert_eq!(a10.tier, OpeningTier::Misaligned);
-        assert!(a10.profile.contradictions.iter().any(|c| c.contains("O.3")));
-
-        let o8_o7_bad = sample_standard_opening_toml()
-            .replace("O.5: Tri-Audience", "O.8: Tri-Audience")
-            .replace("O.6: Pre-Body", "O.7: Pre-Body");
-        let mut r11 = CheckReport::default();
-        let a11 = audit_opening_with_rules(
-            Path::new("o8_o7.toml"),
-            &o8_o7_bad,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r11,
-        );
-        assert_eq!(a11.tier, OpeningTier::Misaligned);
-
-        let no_o0: String = sample_standard_opening_toml()
-            .replace("O.0..O.6", "O.1..O.6")
-            .lines()
-            .filter(|l| !l.contains("O.0"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        let mut r_leg_143 = CheckReport::default();
-        let a_leg_143 = audit_opening_with_rules(
-            Path::new("legacy_no_o0.toml"),
-            &no_o0,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_leg_143,
-        );
-        assert_eq!(a_leg_143.tier, OpeningTier::AlignedOutdated);
-        assert_eq!(r_leg_143.error_count(), 0);
-
-        let new_omit0 = format!(
-            "# || {:<117}|| {:<16}||",
-            "  : @intake_posture+ audience=tri | schema_tier=standard | omit=O.0",
-            "[O.6] PROMISE+"
-        );
-        let omit_o0 = sample_standard_opening_toml().replacen(&old_p, &new_omit0, 1);
-        let mut r_omit0 = CheckReport::default();
-        let a_omit0 = audit_opening_with_rules(
-            Path::new("omit_o0.toml"),
-            &omit_o0,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_omit0,
-        );
-        assert_eq!(a_omit0.tier, OpeningTier::Misaligned);
-        assert!(a_omit0.profile.contradictions.iter().any(|c| c.contains("O.0")));
-
-        let cargo_bad_tbl = sample_standard_opening_toml().replacen(
-            "id = \"sample\"",
-            "[opening.policy]\npython_allowed = false",
-            1,
-        );
-        let mut r_cargo_tbl = CheckReport::default();
-        let a_cargo_tbl = audit_opening_with_rules(
-            Path::new("Cargo.toml"),
-            &cargo_bad_tbl,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_cargo_tbl,
-        );
-        assert_eq!(a_cargo_tbl.tier, OpeningTier::Misaligned);
-
-        let cargo_bad_cls = sample_standard_opening_toml().replacen(
-            "@intake_posture wx_safe=true | zero_deps=true | python=false",
-            "@intake_posture class=toml_opening|wx_safe=true|zero_deps=true",
-            1,
-        );
-        let mut r_cargo_cls = CheckReport::default();
-        let a_cargo_cls = audit_opening_with_rules(
-            Path::new(".cargo/config.toml"),
-            &cargo_bad_cls,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_cargo_cls,
-        );
-        assert_eq!(a_cargo_cls.tier, OpeningTier::Misaligned);
-
-        let policy_lie = sample_standard_opening_toml().replacen(
-            "id = \"sample\"",
-            "[opening.policy]\nwx_safe = false",
-            1,
-        );
-        let mut r_pol = CheckReport::default();
-        let a_pol = audit_opening_with_rules(
-            Path::new("pol_lie.toml"),
-            &policy_lie,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_pol,
-        );
-        assert_eq!(a_pol.tier, OpeningTier::Misaligned);
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 3: Invariants (Legacy Preamble Stranded -> Outdated Zero Errors)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_opening_sec3_invariants_outdated_with_orphan_preamble_passes() {
-        let rules = RuleSet::builtin_rev5();
-        let legacy = "# BLOCK 1:\n[track]\nid = \"old\"\n# BLOCK 2:\n# BLOCK 3:\n\
-                      # BLOCK 4:\n# BLOCK 5:\n";
-        let mut r = CheckReport::default();
-        let a = audit_opening_with_rules(
-            Path::new("old.toml"),
-            legacy,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(a.tier, OpeningTier::AlignedOutdated);
-        assert_eq!(r.verdict(), T4Verdict::Proceed);
-        assert_eq!(a.profile.orphan_preamble_lines, 2);
-        assert!(a.gaps.iter().any(|g| g.contains("orphan-preamble")));
-        assert!(a.gaps.iter().any(|g| g.contains("vestibule-143")));
-    }
-
-    #[test]
-    fn test_opening_sec2_cmake_class_orchestrator_vs_module() {
-        let rules = RuleSet::builtin_rev5();
-        assert!(is_cmake_module_path(Path::new("cmake/toolchain.cmake")));
-        assert!(is_cmake_module_path(Path::new("opening_block_module.cmake")));
-        assert!(!is_cmake_module_path(Path::new("CMakeLists.txt")));
-        assert!(!is_cmake_module_path(Path::new("cmake.slate")));
-        assert!(!is_cmake_module_path(Path::new("opening_block.cmake")));
-
-        let mod_claim_orch = concat!(
-            "# BLOCK 1:\n# BLOCK 2:\n",
-            "# @intake_posture class=cmake_orchestrator | wx_safe=true | zero_deps=true\n",
-            "# BLOCK 3:\n",
-        );
-        let mut r1 = CheckReport::default();
-        let a1 = audit_opening_with_rules(
-            Path::new("cmake/toolchain.cmake"),
-            mod_claim_orch,
-            MetadataFileKind::Cmake,
-            &rules,
-            &mut r1,
-        );
-        assert_eq!(a1.tier, OpeningTier::Misaligned);
-        assert!(
-            r1.issues
-                .iter()
-                .any(|i| i.message.contains("expected class=cmake_opening.module")),
-            "{:?}",
-            r1.issues
-        );
-
-        let root_claim_mod = mod_claim_orch.replacen(
-            "class=cmake_orchestrator",
-            "class=cmake_module",
-            1,
-        );
-        let mut r2 = CheckReport::default();
-        let a2 = audit_opening_with_rules(
-            Path::new("CMakeLists.txt"),
-            &root_claim_mod,
-            MetadataFileKind::Cmake,
-            &rules,
-            &mut r2,
-        );
-        assert_eq!(a2.tier, OpeningTier::Misaligned);
-        assert!(
-            r2.issues
-                .iter()
-                .any(|i| i.message.contains("expected class=cmake_opening.orchestrator")),
-            "{:?}",
-            r2.issues
-        );
-
-        let v02_mod = include_str!("../../../../../templates/cmake/opening_block_module.cmake");
-        let mut r3 = CheckReport::default();
-        let a3 = audit_opening_with_rules(
-            Path::new("cmake/toolchain.cmake"),
-            &format!("# BLOCK 1:\n{v02_mod}\n# BLOCK 3:\n"),
-            MetadataFileKind::Cmake,
-            &rules,
-            &mut r3,
-        );
-        assert_eq!(r3.error_count(), 0, "{:?}", r3.issues);
-        assert_eq!(a3.tier, OpeningTier::Standard, "{:?}", a3.gaps);
-
-        let legacy_mod = v02_mod
-            .replace("class=cmake_opening.module", "class=cmake_module        ")
-            .replace(
-                "audience=tri | schema_tier=template_schema",
-                "no_leak=true                              ",
-            );
-        let mut r4 = CheckReport::default();
-        let a4 = audit_opening_with_rules(
-            Path::new("cmake/toolchain.cmake"),
-            &format!("# BLOCK 1:\n{legacy_mod}\n# BLOCK 3:\n"),
-            MetadataFileKind::Cmake,
-            &rules,
-            &mut r4,
-        );
-        assert_eq!(r4.error_count(), 0, "{:?}", r4.issues);
-        assert_eq!(a4.tier, OpeningTier::AlignedOutdated, "{:?}", a4.gaps);
-    }
-
-    #[test]
-    fn test_opening_sec2_c_opening_template_standard_and_class_guards() {
-        let rules = RuleSet::builtin_rev5();
-        for (fname, src) in [
-            ("opening_block.h", include_str!("../../../../../templates/c/opening_block.h")),
-            (
-                "opening_block_sub_orchestrator.h",
-                include_str!("../../../../../templates/c/opening_block_sub_orchestrator.h"),
-            ),
-            ("opening_block.c", include_str!("../../../../../templates/c/opening_block.c")),
-            ("opening_block.hpp", include_str!("../../../../../templates/c/opening_block.hpp")),
-            ("opening_block.cpp", include_str!("../../../../../templates/c/opening_block.cpp")),
-        ] {
-            let mut r_ok = CheckReport::default();
-            let a_ok = audit_opening_with_rules(
-                Path::new(fname),
-                src,
-                MetadataFileKind::C,
-                &rules,
-                &mut r_ok,
-            );
-            assert_eq!(r_ok.verdict(), T4Verdict::Proceed, "{fname}: {:?}", r_ok.issues);
-            assert_eq!(a_ok.tier, OpeningTier::Standard, "{fname} gaps: {:?}", a_ok.gaps);
-            assert!(a_ok.profile.has_opening_index, "{fname} missing O.0");
-            assert!(a_ok.profile.has_room_connected_doc, "{fname} missing DOC:");
-            assert!(!a_ok.profile.has_detached_doc_subbox, "{fname} detached DOC:");
-        }
-        let tmpl = include_str!("../../../../../templates/c/opening_block.h");
-
-        let header_claim_unit = concat!(
-            "/* BLOCK 1: */\n/* BLOCK 2: */\n",
-            "// @intake_posture class=c_unit | wx_safe=true | zero_deps=true\n",
-            "/* BLOCK 3: */\n",
-        );
-        for (fname, cls, needle) in [
-            ("bad_hdr.h", "c_unit", "conflicts with C header (.h)"),
-            ("bad_hdr_cpp.h", "cpp_header", "conflicts with C header (.h)"),
-            ("bad_unit.c", "c_header", "conflicts with C unit (.c)"),
-            ("bad_unit_cpp.c", "cpp_unit", "conflicts with C unit (.c)"),
-            ("bad_hpp.hpp", "c_header", "conflicts with C++ header (.hpp)"),
-            ("bad_hpp_u.hpp", "cpp_unit", "conflicts with C++ header (.hpp)"),
-            ("bad_cpp.cpp", "c_unit", "conflicts with C++ unit (.cpp)"),
-            ("bad_cpp_h.cpp", "cpp_header", "conflicts with C++ unit (.cpp)"),
-        ] {
-            let buf = header_claim_unit.replacen("class=c_unit", &format!("class={cls}"), 1);
-            let mut rep = CheckReport::default();
-            let res = audit_opening_with_rules(
-                Path::new(fname),
-                &buf,
-                MetadataFileKind::C,
-                &rules,
-                &mut rep,
-            );
-            assert_eq!(res.tier, OpeningTier::Misaligned, "{fname}/{cls}");
-            assert!(
-                rep.issues.iter().any(|i| i.message.contains(needle)),
-                "{fname}/{cls}: {:?}",
-                rep.issues
-            );
-        }
-
-        let bogus_cls = header_claim_unit.replacen("class=c_unit", "class=c_bogus", 1);
-        let mut r_bg = CheckReport::default();
-        let a_bg = audit_opening_with_rules(
-            Path::new("bogus.h"),
-            &bogus_cls,
-            MetadataFileKind::C,
-            &rules,
-            &mut r_bg,
-        );
-        assert_eq!(a_bg.tier, OpeningTier::Misaligned);
-        assert!(r_bg.issues.iter().any(|i| i.message.contains("Unknown @intake_posture C/C++")));
-
-        let target_doc = tmpl
-            .lines()
-            .find(|l| l.contains("[O.1] DOC_WHAT"))
-            .expect("O.1 DOC_WHAT row must exist");
-        let det_top = format!(
-            "// ||   + - [ DOC: Detached ]{} + || [O.1] DOC_WHAT  ||",
-            " -".repeat(45)
-        );
-        let det_bot = format!("// ||   +{} + || [O.1] DOC_END   ||", " -".repeat(55));
-        let detached = tmpl.replacen(target_doc, &format!("{det_top}\n{det_bot}"), 1);
-        let mut r_det = CheckReport::default();
-        let a_det = audit_opening_with_rules(
-            Path::new("detached.h"),
-            &detached,
-            MetadataFileKind::C,
-            &rules,
-            &mut r_det,
-        );
-        assert_eq!(r_det.error_count(), 0, "{:?}", r_det.issues);
-        assert_eq!(a_det.tier, OpeningTier::AlignedOutdated);
-        assert!(a_det.profile.has_detached_doc_subbox);
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 4: Emergence (Self-Audit Readiness Synthesis)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_opening_sec4_emergence_readiness() {
-        assert!(opening_self_audit().is_ok());
-        assert!(is_opening_auditor_ready());
-    }
-}
-
-// =============================================================================
-// BLOCK 5: CLOSING BLOCK
-// ( Epilogue Readiness Probe )
-// =============================================================================
-
-/// Returns `true` when [`opening_self_audit`] succeeds cleanly.
-pub fn is_opening_auditor_ready() -> bool {
-    opening_self_audit().is_ok()
-}
+// +======================================================================================================================+===================+
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 7 Rung-6B Block 2 Opening Hub     | [Z:+1] META    || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// ||                                                                                                                     || [M.0] OPEN      ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [REQ] M.0 INDEX ||
+// || | - [M.1..M.3] [MIN/REQ] Identity & Lifecycle : Project, file, @id, @group, @layer, bounded @archetype & dates.   | || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] [MIN/REQ] Role, Chassis & Seams: System, role, maturity, zero-heap hub chassis, seams & laws.      | || [M.0] ITEM_2    ||
+// || | - [M.7]      [MIN/REQ] Triadic V2 Seal      : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96.      | || [M.0] ITEM_3    ||
+// || | - [M.8]      [STD]     Tri-Audience Purpose : Everyday Builders + Intermediate Devs + Senior/CPI-SI Agents.     | || [M.0] ITEM_4    ||
+// || | - [M.9]      [STD]     @metadata_contract   : Block 1 handoff lock (`METADATA --> OPENING`) & schema tier.      | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// ||                                                                                                                     || [M.1] OPEN      ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ([MIN/REQ]) ]-------------------------------------- | || [M.1.1] ID_LIFE ||
+// || | - - [ Group M.1.1.a: Header Lineage & Bounded Rust Mod-Hub Ontology ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.a   ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          validator/omnicheck/src/auditors/framework/opening/mod.rs                                        | || [M.1] FILE      ||
+// || | @id            omnicode.track7.validator.omnicheck.auditors.opening                                             | || [M.2] ID        ||
+// || | @group         track7.validator.omnicheck                                                                       | || [M.2] GROUP     ||
+// || | @layer         Track 7 Rung-6B - Block 2 Opening Capsule Hub (3 Leaves `0x07` -> Capsule Baton `0x02`)          | || [M.2] LAYER     ||
+// || | @archetype     rust_mod_hub | split_orchestrator | operational | zero_deps | zero_unsafe | tier_1_working       | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> [ rust_vault_mod_hub ] | Option A 143+1 LF = 144 B | Rust 2024                          | || [M.2] ONTOLOGY  ||
+// || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-11-22                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-26                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+// ||                                                                                                                     || [M.4] OPEN      ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | ---[ M.4.1: Architectural Role, Chassis Envelope & Hub Seams ([MIN/REQ]) ]------------------------------------- | || [M.4.1] ROLE_SM ||
+// || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
+// || | @system        OmniCode Clean-Room Track 7 Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
+// || | @role          Orchestrate Block 2 `types`, `scan` & `verify` (`0x07`) Into Capsule Baton `0x02`                | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Rung-6B Block 2 Opening Capsule Hub)              | || [M.4] MATURITY  ||
+// || | @chassis       zero-deps | zero-heap | Rust 2024 | zero_unsafe | repr_c                                         | || [M.5] PROFILE   ||
+// || | @scale         O(1) 3-leaf baton rollup (`0x01|0x02|0x04 == 0x07`) -> Framework Capsule Bit `0x02`              | || [M.5] SCALE     ||
+// || | @format        rust_vault_mod_hub                                                                               | || [EXT] FORMAT    ||
+// || | @width_ladder  16-bit..64-bit <=> 8-trit..32-bit <=> Option A 143+1 LF = 144 B                                  | || [EXT] LADDER    ||
+// || | @envelope      NULL:HALT (-2) | MIN=0x01 (types) | IDEAL=0x07 (3 leaves) | MAX=0x02 Framework Bit 1             | || [EXT] ENVELOPE  ||
+// || | @tags          domain:toolchain class:rust_metadata.mod_hub schema_tier:standard                                | || [EXT] CUSTOM    ||
+// || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
+// || | @seams         below: Rungs 1..5 (`0x003F`) + metadata | children: types, scan, verify | out: body..framework   | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
+// || |                2. Strictly downward DAG over Rungs `1..5` + `metadata`; zero upward cycles into `body..cli`.    | || [M.6] INVAR 2   ||
+// || |                3. Capsule baton `0x02` commits strictly when all 3 leaves (`0x01|0x02|0x04 == 0x07`) clear.     | || [M.6] INVAR 3   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+// ||                                                                                                                     || [M.7] OPEN      ||
+// ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
+// ||   : @scripture_kjv Exodus 38:14                                                                                   : || [Z:-1] KJV (0)  ||
+// ||   :   "The hangings of the one side of the gate were fifteen cubits; their pillars three, and their sockets       : || [Z:-1] KJV_TXT  ||
+// ||   :    three."                                                                                                    : || [Z:-1] KJV_TXT+ ||
+// ||   : @scripture_web Exodus 38:15                                                                                   : || [Z:-1] WEB (+1) ||
+// ||   :   "and so for the other side: on this hand and that hand by the gate of the court were hangings of fifteen    : || [Z:-1] WEB_TXT  ||
+// ||   :    cubits; their pillars three, and their sockets three."                                                     : || [Z:-1] WEB_TXT+ ||
+// ||   :   Coordinates: [C10.217[++--0]] (Exodus 38:14) | [C10.218[++--+]] (Exodus 38:15) dual-witness coordinates     : || [Z:-1] ANCHOR   ||
+// ||   : @principle     Balanced pillars on both sides of the entrance gate hold Block 2 equilibrium true              : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:d56fce6679722c825cf0979d:1d25e0d5ff5525472061b8fa5dec14d57d0a6305d4b44cd1      : || [Z:-1] CIPHER   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.8] OPEN      ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+// ||   :   For Everyday Builders: Provides one clear entry point for checking Block 2 startup setup across code,       : || [M.8] HUMAN     ||
+// ||   :     Shell scripts, pure JSON, JSONC, docs, and non-templated text files cleanly.                              : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Mounts `types`, `scan`, and `verify`, re-exports every canonical Block 2       : || [M.8] INTERMED  ||
+// ||   :     API cleanly, and rolls leaf proofs (`0x01|0x02|0x04 == 0x07`) into Capsule Baton `0x02`.                  : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Zero-heap `rust_mod_hub` strictly downward over Rungs `1..5` +        : || [M.8] ENGINE    ||
+// ||   :     `metadata` (`0x01`), emitting localized `[B2:O.n]` `DIAG_OPEN_*` DAR tickets across all 16 file kinds.    : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.9] OPEN      ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=rust_metadata.mod_hub | modules=10 | tags=24 | seal=V2 | no_leak=true            : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                            : || [M.9] CONTR_2   ||
+// ||   : Identity, bounded mod-hub ontology, and ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.   : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Block 2 Opening Capsule Hub       | [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Hub Doc | O.2 Child Mods | O.3 Bitmasks | O.4 Hub Card | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ O.0: Opening Index & Block 2 Hub Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  rust_opening.mod_hub : Zero-heap Rung-6B capsule hub uniting `types`, `scan` & `verify` (`0x07`).    | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] Hub Rustdoc          : Closed `/*! ... */` docs mapping `DIAG_OPEN_0201..0206`.            | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Downward Child Mods  : Interlocks Rungs `1..5` + `metadata` & mounts `types/scan/verify`.  | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Baton Bitmask Pins   : Rev 5, leaf mask `0x07` -> Capsule Baton `0x02` & 3-leaf roster.    | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Hub Status & Rollup  : `OpeningHubStatus`, 12B FlightCard & 16B `OpeningHubProofSheet`.    | || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Audience & Gate  : Everyday/Intermediate/Systems model + verified `@intake_posture`.   | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Module-Hub Multi-Line Rustdoc Header | Z=0 THRESHOLD ]-------------------------------------------------+ || [O.1] HUB_DOC   ||
+// || | DOC: WHAT - Documents Rung-6B Block 2 Opening capsule hub, 3 leaves, 4 grains & `DIAG_OPEN_0201..0206`.         | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps folder hubs thin, acyclic, zero-heap & cleanly documented in `cargo doc`.                     | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Uses Option A multi-line `/*! ... */` docstring window (`<= 96` cols, zero rail pollution).         | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Closed Multi-Line Hub Documentation ([MIN/REQ]) ]-------------------------------------------------- | || [O.1.1] DOC_STD ||
+// || | - - [ Group O.1.1.a: Tri-Audience Hub Header & Rung-6B Diagnostic Codes ] - - - - - - - - - - - - - - - - - - - | || [GRP] O.1.1.a   ||
+/*!
+ * Rung-6B (`0x02`) Block 2 Opening intake manifold, 4-grain scanner & localized DAR verifier hub.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-OPEN-0201 | Tryte5 244/0xF4 Rollback]`: Missing Block 2 Opening banner or JSON key.
+ * - `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]`: Vestibule, open-border, or JSON comment drift.
+ * - `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`: `@intake_posture` honesty contradiction.
+ * - `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`: Unknown or conflicting Block 2 class/subclass.
+ * - `[E-OPEN-0205 | Tryte5 249/0xF9 TrapBounds]`: Incomplete framed Block 2 Opening hull.
+ * - `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`: Block 2 capsule self-audit or hub registry halt.
+ *
+ * # For Everyday Builders & Non-Programmers
+ * Audits Block 2 startup checklists fairly across code, Shell scripts, pure JSON, JSONC, docs,
+ * and plain-text files with localized plain-English repair hints.
+ *
+ * # For Systems Programmers & Crate Architects
+ * Enforces strict downward DAG order (`Rungs 1..5 0x003F + metadata 0x01 -> types 0x01 ->
+ * scan 0x02 -> verify 0x04 -> opening/mod.rs 0x02`) with zero heap allocation inside the hub.
+ */                                                                                                                  // | || [O.1] DOC_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+// || +---[ O.2: Downward-DAG Import & Child Module Firewall | Z=0 FIREWALL ]-------------------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Admits Rung-3/4/5/6A proof seals and mounts ordered leaves `types`, `scan`, `verify`.               | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Enforces strict downward capsule layering with zero upward edges into `body..closing`.              | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Explicit named downward imports + 3 `pub mod` leaves (`0x01`, `0x02`, `0x04`).                      | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Sealed Downward Imports & Three Mounted Child Leaves ([MIN/REQ]) ]--------------------------------- | || [O.2.1] MOD_LIST||
+// || | - - [ Group O.2.1.a: Lower-Rung Interlock Seals & Ordered Rung-6B Submodules ] - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+use crate::auditors::framework::metadata::METADATA_SEALED;                                                           // | || [O.2] USE_META  ||
+use crate::core::CORE_SEALED;                                                                                        // | || [O.2] USE_CORE  ||
+use crate::rules::RULES_SEALED;                                                                                      // | || [O.2] USE_RUL   ||
+use crate::scripture::SCRIPTURE_SEALED;                                                                              // | || [O.2] USE_SCR   ||
+/**
+ * Rung-6B (`0x01`) Block 2 Opening profile, assessment structs & `DIAG_OPEN_0201..0206`.
+ */                                                                                                                  // | || [O.2] DOC_TY    ||
+pub mod types;                                                                                                       // | || [O.2] MOD_TY    ||
+/**
+ * Rung-6B (`0x02`) multi-grain Block 2 chamber, wiring, JSON/JSONC/Shell & honesty scanner.
+ */                                                                                                                  // | || [O.2] DOC_SC    ||
+pub mod scan;                                                                                                        // | || [O.2] MOD_SC    ||
+/**
+ * Rung-6B (`0x04`) Block 2 class/subclass policy verifier & localized `[B2:O.n]` DAR reporter.
+ */                                                                                                                  // | || [O.2] DOC_VF    ||
+pub mod verify;                                                                                                    // ==| || [O.2] MOD_VF    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// || +---[ O.3: Immutable Hub Revision, Baton Bitmasks & Roster | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Locks Rev 5, 3 leaf bits (`0x01|0x02|0x04 == 0x07`), capsule bit `0x02` & 3-leaf roster.            | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - O(1) bitmask batons let `framework/mod.rs` trust Block 2 without cascading re-climbs.               | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Pinned statically in Block 4 `A.1` const assertions (`0x01|0x02|0x04 == 0x07`).                     | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: Hub ABI, Leaf Baton Masks & Submodule Roster ([MIN/REQ]) ]----------------------------------------- | || [O.3.1] MASKS   ||
+// || | - - [ Group O.3.1.a: Three Leaf Bits, 0x07 Mask, Capsule Bit 0x02 & Roster ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+/**
+ * Hub interface ABI revision pin (`Rev 5`).
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
+pub const OPENING_INTERFACE_REV: u32 = 5;                                                                          // ==| || [PIN] REV=5     ||
+/**
+ * Earned intra-capsule baton bit assigned to `opening::types` (`0x01`).
+ */                                                                                                                  // | || [O.3] DOC_B1    ||
+pub const OPENING_BIT_TYPES: u32 = types::OPENING_TYPES_BATON_BIT;                                                   // | || [PIN] BIT_01    ||
+/**
+ * Earned intra-capsule baton bit assigned to `opening::scan` (`0x02`).
+ */                                                                                                                  // | || [O.3] DOC_B2    ||
+pub const OPENING_BIT_SCAN: u32 = scan::OPENING_SCAN_BATON_BIT;                                                      // | || [PIN] BIT_02    ||
+/**
+ * Earned intra-capsule baton bit assigned to `opening::verify` (`0x04`).
+ */                                                                                                                  // | || [O.3] DOC_B3    ||
+pub const OPENING_BIT_VERIFY: u32 = verify::OPENING_VERIFY_BATON_BIT;                                                // | || [PIN] BIT_04    ||
+/**
+ * Complete cumulative intra-capsule baton mask certifying all 3 Block 2 leaves (`0x07`).
+ */                                                                                                                  // | || [O.3] DOC_FULL  ||
+pub const OPENING_FULL_MASK: u32 = OPENING_BIT_TYPES | OPENING_BIT_SCAN | OPENING_BIT_VERIFY;                      // ==| || [PIN] MASK=0x07 ||
+/**
+ * Framework-level Block 2 capsule baton bit released to `framework/mod.rs` (`0x02`).
+ */                                                                                                                  // | || [O.3] DOC_CAP   ||
+pub const OPENING_BATON_BIT: u32 = 0x02;                                                                           // ==| || [PIN] CAP=0x02  ||
+/**
+ * Ordered list of active Rung-6B `opening/` leaf identifiers (`types..verify`).
+ */                                                                                                                  // | || [O.3] DOC_SUB   ||
+pub const OPENING_PUBLIC_SUBMODULES: [&str; 3] = [                                                                   // | || [O.3] SUB_DEF   ||
+    types::OPENING_TYPES_MODULE_ID,                                                                                  // | || [O.3] SUB_0     ||
+    scan::OPENING_SCAN_MODULE_ID,                                                                                    // | || [O.3] SUB_1     ||
+    verify::OPENING_VERIFY_MODULE_ID,                                                                                // | || [O.3] SUB_2     ||
+];                                                                                                                 // ==| || [O.3] SUB_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]-----------------------+ || [O.4] ONTOLOGY  ||
+// || | DOC: WHAT - Defines `OpeningHubStatus` (`+1/0/-1/-2`), 12B FlightCard & 16B `OpeningHubProofSheet`.             | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Exposes exact missing leaf bits to `framework/mod.rs` with zero heap cost.                          | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - `#[repr(C)]` layouts pinned strictly to `12` and `16` bytes in Block 4 `A.1` static calipers.       | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: Hub T4 Enum, 12B Flight Card & 16B Proof Sheet Records ([STD]) ]----------------------------------- | || [O.4.1] PODS    ||
+// || | - - [ Group O.4.1.a: OpeningHubStatus, OpeningHubFlightCard (12B) & ProofSheet (16B) ] - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+/**
+ * Quad-state T4 outcome for `auditors::framework::opening` capsule rollup (`+1/0/-1/-2`).
+ *
+ * # Diagnostic & DAR Mapping
+ * - `Proceed (+1)`: all 3 leaves passed and earned full `OPENING_FULL_MASK` (`0x07`).
+ * - `Await (0)`: partial leaf rollup resting cleanly at standby.
+ * - `Rollback (-1)`: zero active opening leaves ready (`E-OPEN-0203`).
+ * - `Halt (-2)`: zero expected mask or hub self-audit tripwire (`E-OPEN-0206`).
+ */                                                                                                                  // | || [O.4] DOC_ST    ||
+#[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
+pub enum OpeningHubStatus {                                                                                          // | || [O.4] ST_DEF    ||
+    /** All 3 Block 2 leaves passed and earned full `OPENING_FULL_MASK` (`0x07`). */                                 // | || [O.4] ST_D1     ||
+    Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
+    /** Partial leaf readiness holding calmly at `0:AWAIT`. */                                                       // | || [O.4] ST_D2     ||
+    Await = 0,                                                                                                       // | || [0] AWAIT       ||
+    /** Zero active opening leaves passed readiness checks. */                                                       // | || [O.4] ST_D3     ||
+    Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
+    /** Expected mask zero or hub self-audit invariant tripped fail-closed (`E-OPEN-0206`). */                       // | || [O.4] ST_D4     ||
+    Halt = -2,                                                                                                       // | || [NULL] HALT     ||
+}                                                                                                                    // | || [O.4] ST_END    ||
+/**
+ * Fixed 12-byte `#[repr(C)]` zero-padding Block 2 Opening Hub Flight Card POD.
+ *
+ * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
+ * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + child_count (1B) +`
+ * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ */                                                                                                                  // | || [O.4] DOC_FC    ||
+#[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
+pub struct OpeningHubFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
+    /** Observed bitmask of ready child leaves (`0x00..=0x07`). */                                                   // | || [O.4] FC_F1     ||
+    pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
+    /** Expected full bitmask required for `+1:PROCEED` (`OPENING_FULL_MASK = 0x07`). */                             // | || [O.4] FC_F2     ||
+    pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
+    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F3     ||
+    pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
+    /** Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`OpeningHubStatus`]). */                                  // | || [O.4] FC_F4     ||
+    pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
+    /** Count of mounted child leaves audited by this capsule (`3`). */                                              // | || [O.4] FC_F5     ||
+    pub child_count: u8,                                                                                             // | || [POD] CHILDREN  ||
+    /** Explicit zero alignment pad byte locking exact 12-byte ABI size. */                                          // | || [O.4] FC_F6     ||
+    pub reserved: u8,                                                                                                // | || [POD] PAD       ||
+}                                                                                                                  // ==| || [POD] END_FC    ||
+/**
+ * Fixed 16-byte `#[repr(C)]` zero-padding Block 2 Opening Hub Proof Sheet POD.
+ *
+ * Aggregates `types`, `scan`, and `verify` Proof Sheets once (`1x`) and locks `earned_baton`
+ * non-zero (upper 16 bits carrying `OPENING_BATON_BIT = 0x02`) strictly when valid and `>= 0`.
+ */                                                                                                                  // | || [O.4] DOC_PS    ||
+#[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
+pub struct OpeningHubProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
+    /** Earned capsule baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
+    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
+    /** Zero when clean, else DAR subcode (`206` on halt, `203` on rollback). */                                     // | || [O.4] PS_F3     ||
+    pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
+    /** Section 1 static child seals and registry verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
+    /** Section 2 Rungs `1..5` + `metadata` + 3-leaf Proof Sheet rollup verdict (`+1` or `-2`). */                   // | || [O.4] PS_F5     ||
+    pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
+    /** Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
+    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
+    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
+    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
+    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
+    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
+}                                                                                                                  // ==| || [POD] END_PS    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
+// ||   : For Everyday Builders: Organizes Block 2 startup checking across code, Shell, JSON, JSONC & plain text.       : || [O.5] HUMAN     ||
+// ||   : For Intermediate Developers: Mounts `types`, `scan` & `verify` (`0x07 -> 0x02`), preserving 100% of existing  : || [O.5] INTERMED  ||
+// ||   :   public & `pub(crate)` lex/paths re-exports while emitting localized `[B2:O.n]` `DarRepairTicket`s.          : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap `rust_opening.mod_hub` downward over Rungs `1..5` + `metadata`: || [O.5] ENGINE    ||
+// ||   :   synthesizing `OpeningHubFlightCard` (12B) & `OpeningHubProofSheet` (16B) for `framework/mod.rs`.            : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+// ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
+// ||   : @intake_posture class=rust_opening.mod_hub | zero_deps=true | zero_heap=true | repr_c=true                    : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ zero_unsafe=true | no_leak=true | audience=tri | schema_tier=standard                        : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ subsections=4 | groups=4                                                                     : || [O.6] POSTURE++ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Curated Re-Exports & 3-Leaf Rollup        | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Org Chart | [B.1] Re-Exports | [B.2] Active Mask | [B.3] Hub Status | [B.4] WHY & Contract      || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ B.0: Internal Org Chart (class=rust_body.mod_hub | B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION ]-----+ || [B.0] ORG CHART ||
+// || | - [B.1] [Square]   [MIN/REQ] Curated Facade     : Explicit named `pub use` exports from `types`, `scan`, `vfy`. | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> [MIN/REQ] opening_active_mask: Composes 3-leaf readiness once into `0x00..=0x07`.            | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   [STD]     opening_eval_status: Translates active vs expected mask to `OpeningHubStatus`.     | || [B.0] ITEM_3    ||
+// || | - [B.4] {Circle}   [STD]     Tri-Aud WHY/Gate   : Zero-heap split-orchestrator boundary + `@body_contract`.     | || [B.0] ITEM_4    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+// || +---[ B.1: [Square] Curated Public Child Re-Exports | Z=0 FACADE ]------------------------------------------------+ || [B.1] REEXPORTS ||
+// || | DOC: WHAT - Publishes explicit named symbols from `types`, `scan`, `verify`, `common::lex` & `common::paths`.   | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Preserves 100% of existing Block 2 caller imports across Track 7 auditors, CLI & unit suites.       | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Explicit named `pub use` & `pub(crate) use` lines with zero glob imports and zero heap allocation.  | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Named Public & Crate Re-Export Surface ([MIN/REQ]) ]----------------------------------------------- | || [B.1.1] PUB_USE ||
+// || | - - [ Group B.1.1.a: Curated Rung-6B Block 2 Opening Exports ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+pub use crate::common::paths::{                                                                                      // | || [B.1] EXP_PT0   ||
+    is_c_sub_orchestrator_path, is_cargo_config_toml_path, is_cargo_manifest_toml_path,                              // | || [B.1] EXP_PT1   ||
+    is_cargo_strict_toml_path, is_cmake_module_path, is_makefile_forwarder_path,                                     // | || [B.1] EXP_PT2   ||
+};                                                                                                                   // | || [B.1] EXP_PTE   ||
+pub use self::types::{                                                                                               // | || [B.1] EXP_T0    ||
+    DIAG_OPEN_BANNER_MISSING, DIAG_OPEN_CLASS_CONFLICT, DIAG_OPEN_GEOMETRY_DRIFT,                                    // | || [B.1] EXP_T1    ||
+    DIAG_OPEN_INCOMPLETE_HULL, DIAG_OPEN_POSTURE_DRIFT, DIAG_OPEN_SELF_AUDIT_HALT,                                   // | || [B.1] EXP_T2    ||
+    IntakeBehavioralProfile, OPENING_AUDITOR_ID, OPENING_DIAG_CODE_COUNT, OPENING_TYPES_BATON_BIT,                   // | || [B.1] EXP_T3    ||
+    OPENING_TYPES_MODULE_ID, OPENING_TYPES_REV, OPENING_TYPES_SEALED, OpeningAssessment,                             // | || [B.1] EXP_T4    ||
+    OpeningTypesFlightCard, OpeningTypesProofSheet, OpeningTypesStatus, can_commit_opening_types,                    // | || [B.1] EXP_T5    ||
+    commit_opening_types_baton, eval_opening_types_status, is_opening_types_ready,                                   // | || [B.1] EXP_T6    ||
+    opening_types_flight_card, opening_types_proof_sheet, opening_types_self_audit,                                  // | || [B.1] EXP_T7    ||
+    opening_types_static_proof, opening_types_triad_gate, project_opening_types_rail,                                // | || [B.1] EXP_T8    ||
+    project_opening_types_tryte5,                                                                                    // | || [B.1] EXP_T9    ||
+};                                                                                                                   // | || [B.1] EXP_TE    ||
+pub use self::scan::{                                                                                                // | || [B.1] EXP_S0    ||
+    OPENING_SCAN_BATON_BIT, OPENING_SCAN_MODULE_ID, OPENING_SCAN_REV, OPENING_SCAN_SEALED,                           // | || [B.1] EXP_S1    ||
+    OpeningScanFlightCard, OpeningScanProofSheet, OpeningScanStatus, can_commit_opening_scan,                        // | || [B.1] EXP_S2    ||
+    commit_opening_scan_baton, eval_opening_scan_status, extract_opening_profile_with_rules,                         // | || [B.1] EXP_S3    ||
+    is_opening_scan_ready, opening_scan_flight_card, opening_scan_proof_sheet,                                       // | || [B.1] EXP_S4    ||
+    opening_scan_self_audit, opening_scan_static_proof, opening_scan_triad_gate,                                     // | || [B.1] EXP_S5    ||
+    project_opening_scan_rail, project_opening_scan_tryte5,                                                          // | || [B.1] EXP_S6    ||
+};                                                                                                                   // | || [B.1] EXP_SE    ||
+pub use self::verify::{                                                                                              // | || [B.1] EXP_V0    ||
+    OPENING_VERIFY_BATON_BIT, OPENING_VERIFY_MODULE_ID, OPENING_VERIFY_REV, OPENING_VERIFY_SEALED,                   // | || [B.1] EXP_V1    ||
+    OpeningVerifyFlightCard, OpeningVerifyProofSheet, OpeningVerifyStatus, audit_opening_scoped,                     // | || [B.1] EXP_V2    ||
+    audit_opening_with_rules, can_commit_opening_verify, commit_opening_verify_baton,                                // | || [B.1] EXP_V3    ||
+    eval_opening_verify_status, is_opening_verify_ready, opening_verify_flight_card,                                 // | || [B.1] EXP_V4    ||
+    opening_verify_proof_sheet, opening_verify_self_audit, opening_verify_static_proof,                              // | || [B.1] EXP_V5    ||
+    opening_verify_triad_gate, project_opening_verify_rail, project_opening_verify_tryte5,                           // | || [B.1] EXP_V6    ||
+};                                                                                                                 // ==| || [B.1] EXP_VE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// || +---[ B.2: <Triangle> Single-Pass 3-Leaf Readiness Mask Rollup | Z=0 BATON_ROLLUP ]-------------------------------+ || [B.2] MASK_ROLL ||
+// || | DOC: WHAT - Evaluates all 3 Block 2 leaves once (`1x`) and packs earned bits into `0x00..=0x07`.                | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Exposes exact missing leaf bits in O(1) without cascading re-climbs across child modules.           | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Zero-heap aggregator OR-ing `OPENING_BIT_*` whenever each mounted child reports ready.              | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Cumulative Three-Leaf Baton Aggregator ([MIN/REQ]) ]----------------------------------------------- | || [B.2.1] AGG_FN  ||
+// || | - - [ Group B.2.1.a: Single-Pass Bitmask Rollup ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Aggregates all three Block 2 Opening leaves into one `u32` bitmask (`0x00..=0x07`).
+ *
+ * # Bit Positions
+ * - `0x01`: `types::is_opening_types_ready()`
+ * - `0x02`: `scan::is_opening_scan_ready()`
+ * - `0x04`: `verify::is_opening_verify_ready()`
+ */                                                                                                                  // | || [B.2] DOC_MSK   ||
+#[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
+pub fn opening_active_mask() -> u32 {                                                                                // | || [B.2] FN_MSK    ||
+    let mut mask: u32 = 0;                                                                                           // | || [B.2] MSK_INIT  ||
+    if types::is_opening_types_ready() { mask |= OPENING_BIT_TYPES; }                                                // | || [B.2] SET_TY    ||
+    if scan::is_opening_scan_ready() { mask |= OPENING_BIT_SCAN; }                                                   // | || [B.2] SET_SC    ||
+    if verify::is_opening_verify_ready() { mask |= OPENING_BIT_VERIFY; }                                             // | || [B.2] SET_VF    ||
+    mask                                                                                                           // ==| || [B.2] RET_MSK   ||
+}                                                                                                                    // | || [B.2] FN_MSKE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+// || +---[ B.3: {Circle} Pure Hub Readiness Verdict Selector | Z=0 SELECTOR ]------------------------------------------+ || [B.3] SELECTOR  ||
+// || | DOC: WHAT - Maps observed child bitmask against `expected_mask` cleanly into `OpeningHubStatus`.                | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Separates pure zero-heap mask classification in Block 3 from Block 4 proofs and Block 5 cards.      | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - `expected == 0` halts; full mask proceeds; `active == 0` rolls back; partial awaits.                | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Mask-to-T4 Verdict Translator ([STD]) ]------------------------------------------------------------ | || [B.3.1] EVAL_FN ||
+// || | - - [ Group B.3.1.a: Pure Bitmask Classification ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+/**
+ * Classifies an observed child baton mask against `expected` into [`OpeningHubStatus`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `expected == 0` -> `OpeningHubStatus::Halt` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`)
+ * - `(active & expected) == expected` -> `OpeningHubStatus::Proceed`
+ * - `active == 0` -> `OpeningHubStatus::Rollback` (`E-OPEN-0203`); else `Await`
+ */                                                                                                                  // | || [B.3] DOC_EV    ||
+#[must_use]                                                                                                          // | || [B.3] EV_MU     ||
+pub const fn opening_eval_status(active: u32, expected: u32) -> OpeningHubStatus {                                   // | || [B.3] FN_EV     ||
+    if expected == 0 { return OpeningHubStatus::Halt; }                                                              // | || [B.3] EXP_ZERO  ||
+    if (active & expected) == expected { OpeningHubStatus::Proceed }                                               // ==| || [B.3] RET_PRO   ||
+    else if active == 0 { OpeningHubStatus::Rollback }                                                               // | || [B.3] RET_RB    ||
+    else { OpeningHubStatus::Await }                                                                               // ==| || [B.3] RET_AW    ||
+}                                                                                                                    // | || [B.3] FN_EVE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] B.4 WHY  ||
+// ||   : For Everyday Builders: Keeps the Block 2 Opening doorway thin and honest across every file format.            : || [B.4] HUMAN     ||
+// ||   : For Intermediate Developers: Publishes curated named `pub use` exports and single-pass `0x07` baton rollup    : || [B.4] INTERMED  ||
+// ||   :   under `class=rust_body.mod_hub` (`archetype=split_orchestrator`) preserving 100% of Block 2 caller APIs.    : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap downward-DAG hub strictly above Rungs `1..5` + `metadata`     : || [B.4] ENGINE    ||
+// ||   :   bridging `types`, `scan` & `verify` (`0x07`) into Block 2 capsule baton `0x02` cleanly.                     : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=rust_body.mod_hub | archetype=split_orchestrator | subsystems=3 | zero_deps=true         : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ zero_heap=true | zero_unsafe=true | no_leak=true | audience=tri                               : || [B.4] CONTRACT+ ||
+// ||   : @body_contract+ schema_tier=standard | subsections=3 | groups=3                                               : || [B.4] CONTR_3   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Opening Hub 4x4 Bench   | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]   || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ A.0: QA INDEX & Opening Hub 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]-----------------+ || [A.0] QA_INDEX  ||
+// || | - [class] rust_audit.mod_hub : Zero-heap Rung-6B Block 2 hub 4x4 proof bench, 3-leaf baton pins & DAR map.      | || [A.0] HOST_CLS  ||
+// || | - [A.1]   [VERIFY]   Always Pass : 6 compile-time calipers locking lower rungs, `0x07`, `0x02`, 3 mods & PODs.  | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `opening_self_audit` cascading `types`, `scan` & `verify` self-audits.       | || [A.0] ITEM_2    ||
+// || | - [A.3]   [TRIAD]    Assertions  : `opening_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP`.               | || [A.0] ITEM_3    ||
+// || | - [A.4]   [EMERGE]   Unit Suite  : 4-section zero-heap `#[cfg(test)]` suite verifying `0x07 -> 0x02`.           | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `opening_proof_sheet` (16B POD, 1x 3-leaf Proof Sheet relay).     | || [A.0] ITEM_5    ||
+// || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`zero_heap=true`, `AUDIT --> CLOSING`).| || [A.0] ITEM_6    ||
+// || | T4 Tripwires: +1:PROCEED (0x07) | 0:AWAIT (Partial) | -1:ROLLBACK (0 active) | NULL:HALT (E-OPEN-0206).         | || [A.0] T4_GATE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (6 Compile-Time Hub & Baton Calipers) | Z=0 CALIBERS ]----------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Locks lower rungs + `metadata`, 3 disjoint leaf bits (`0x07`), capsule bit `0x02` & 12B/16B PODs.   | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Zero-cost compile-time calipers stop bitmask collisions or hub ABI drift before runtime.            | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Six `const _: () = assert!(...)` assertions spanning lower rungs -> 3 leaves -> Block 2 Hub.        | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Static Hub Mask, Disjoint Leaf Bit & Layout Assertions ([MIN/REQ]) ]------------------------------- | || [A.1.1] ASSERTS ||
+// || | - - [ Group A.1.1.a: Six Zero-Cost Compile-Time Rung-6B Hub Calipers ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+const _: () = assert!(                                                                                               // | || [A.1] R16_0     ||
+    CORE_SEALED == 1 && RULES_SEALED == 1 && SCRIPTURE_SEALED == 1 && METADATA_SEALED == 1,                          // | || [A.1] R16_1     ||
+);                                                                                                                 // ==| || [A.1] R16_PIN   ||
+const _: () = assert!(                                                                                               // | || [A.1] MSK_PIN0  ||
+    OPENING_INTERFACE_REV == 5 && OPENING_FULL_MASK == 0x07 && OPENING_BATON_BIT == 0x02                             // | || [A.1] MSK_PIN1  ||
+);                                                                                                                 // ==| || [A.1] MSK_PIN   ||
+const _: () = assert!(                                                                                               // | || [A.1] DISJ_0    ||
+    (OPENING_BIT_TYPES & OPENING_BIT_SCAN) == 0                                                                      // | || [A.1] DISJ_1    ||
+        && (OPENING_BIT_SCAN & OPENING_BIT_VERIFY) == 0                                                              // | || [A.1] DISJ_2    ||
+        && (OPENING_BIT_TYPES & OPENING_BIT_VERIFY) == 0                                                             // | || [A.1] DISJ_3    ||
+        && OPENING_PUBLIC_SUBMODULES.len() == 3,                                                                     // | || [A.1] DISJ_4    ||
+);                                                                                                                 // ==| || [A.1] DISJ_E    ||
+const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
+    types::OPENING_TYPES_SEALED == 1                                                                                 // | || [A.1] SLD_1     ||
+        && scan::OPENING_SCAN_SEALED == 1                                                                            // | || [A.1] SLD_2     ||
+        && verify::OPENING_VERIFY_SEALED == 1,                                                                       // | || [A.1] SLD_3     ||
+);                                                                                                                 // ==| || [A.1] SLD_E     ||
+const _: () = assert!(core::mem::size_of::<OpeningHubFlightCard>() == 12);                                         // ==| || [A.1] FC_SIZE   ||
+const _: () = assert!(core::mem::size_of::<OpeningHubProofSheet>() == 16);                                         // ==| || [A.1] PS_SIZE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Cascading 3-Leaf Hub Self-Audit) | Z=0 RUNTIME PROBE ]--------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Cascades non-destructive self-audits across `types`, `scan`, `verify` plus hub mask checks.         | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Guarantees every Block 2 leaf holds invariant truth before releasing capsule baton `0x02`.          | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Short-circuits on first child error inside `opening_self_audit()`.                                  | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Cascading Three-Leaf Capsule Self-Audit ([MIN/REQ]) ]---------------------------------------------- | || [A.2.1] PROBES  ||
+// || | - - [ Group A.2.1.a: `opening_self_audit` Cascading `types -> scan -> verify` ] - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+/**
+ * Cascades non-destructive Rung-6B Block 2 self-audits across `types`, `scan`, and `verify`.
+ *
+ * # Errors
+ * Returns the first invariant violation tagged `E-OPEN-0206` from the hub or any child leaf.
+ */                                                                                                                  // | || [A.2] DOC_SA    ||
+pub fn opening_self_audit() -> Result<(), &'static str> {                                                            // | || [A.2] SELF      ||
+    if CORE_SEALED != 1 || RULES_SEALED != 1 || SCRIPTURE_SEALED != 1 || METADATA_SEALED != 1                        // | || [A.2] SA_REG0   ||
+        || OPENING_PUBLIC_SUBMODULES.len() != 3                                                                      // | || [A.2] SA_REG1   ||
+    {                                                                                                                // | || [A.2] SA_REGB   ||
+        return Err(concat!(                                                                                          // | || [A.2] SA_E1     ||
+            "[E-OPEN-0206] opening hub self-audit failed: ",                                                         // | || [A.2] SA_E1B    ||
+            "lower rung or submodule registry drifted"                                                               // | || [A.2] SA_E1C    ||
+        ));                                                                                                          // | || [A.2] SA_E1D    ||
+    }                                                                                                                // | || [A.2] SA_REGE   ||
+    types::opening_types_self_audit()?;                                                                              // | || [A.2] SA_TY     ||
+    scan::opening_scan_self_audit()?;                                                                                // | || [A.2] SA_SC     ||
+    verify::opening_verify_self_audit()?;                                                                            // | || [A.2] SA_VF     ||
+    if !matches!(                                                                                                    // | || [A.2] SA_M1     ||
+        opening_eval_status(OPENING_FULL_MASK, OPENING_FULL_MASK),                                                   // | || [A.2] SA_M1B    ||
+        OpeningHubStatus::Proceed                                                                                    // | || [A.2] SA_M1C    ||
+    ) || !matches!(                                                                                                  // | || [A.2] SA_M2     ||
+        opening_eval_status(OPENING_BIT_TYPES, OPENING_FULL_MASK),                                                   // | || [A.2] SA_M2B    ||
+        OpeningHubStatus::Await                                                                                      // | || [A.2] SA_M2C    ||
+    )                                                                                                                // | || [A.2] SA_M2D    ||
+        || !matches!(opening_eval_status(0, OPENING_FULL_MASK), OpeningHubStatus::Rollback)                          // | || [A.2] SA_M3     ||
+        || !matches!(opening_eval_status(OPENING_FULL_MASK, 0), OpeningHubStatus::Halt)                              // | || [A.2] SA_M4     ||
+    {                                                                                                                // | || [A.2] SA_MB     ||
+        return Err("[E-OPEN-0206] opening hub self-audit failed: baton mask mapping drifted");                       // | || [A.2] SA_E2     ||
+    }                                                                                                                // | || [A.2] SA_ME     ||
+    Ok(())                                                                                                         // ==| || [A.2] VERDICT   ||
+}                                                                                                                    // | || [A.2] SELF_E    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [TRIAD] Section 3 - Live Signal Triad Gate & DAR Map | AUDIT --> CLOSING ]-----------------------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Runs `opening_triad_gate` over `expected_mask` and pins 4-Signal Quad + O(1) `DAR_MAP`.             | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Fails closed (`Halt`) when hub self-audit breaks before releasing capsule baton `0x02`.             | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Calls `opening_self_audit()` then evaluates `opening_active_mask()` against `expected_mask`.        | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Hub Signal Triad Gate & DAR Coordinates ([STD]) ]-------------------------------------------------- | || [A.3.1] TRIAD_FN||
+// || | - - [ Group A.3.1.a: `opening_triad_gate` & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+/**
+ * Runs the Block 2 `opening/` Signal Triad gate against `expected_mask`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Hub or child self-audit failure -> `OpeningHubStatus::Halt` (`[E-OPEN-0206]`)
+ * - Otherwise classifies [`opening_active_mask`] against `expected_mask` cleanly
+ */                                                                                                                  // | || [A.3] DOC_TG    ||
+#[must_use]                                                                                                          // | || [A.3] TG_MU     ||
+pub fn opening_triad_gate(expected_mask: u32) -> OpeningHubStatus {                                                  // | || [A.3] TRIAD_FN  ||
+    if opening_self_audit().is_err() { return OpeningHubStatus::Halt; }                                              // | || [A.3] GATE_WIRE ||
+    opening_eval_status(opening_active_mask(), expected_mask)                                                      // ==| || [A.3] EVAL_RET  ||
+}                                                                                                                    // | || [A.3] TRIAD_END ||
+// || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Opening Hub Signal Semantics                        | || [A.3] SIG_QUAD  ||
+// || | DAR_MAP  : A.1=O.3_masks_12B@R20 | A.2=leaf_self_audits@R10 | A.3=triad_gate@R15 | A.4=hub_unit_suite@R5        | || [A.3] DAR_MAP   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - Four-Section Zero-Heap Opening Hub Unit Suite | Z=0 UNIT_TESTS ]------------------+ || [A.4] TESTS     ||
+// || | DOC: WHAT - Runs 4 zero-heap inline tests verifying re-exports, fault masks, C.2 projectors & `0x02`.           | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms capsule orchestration stays sound whenever `types`, `scan` or `verify` changes underneath. | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Compiled strictly under `#[cfg(test)]`; zero heap calls and zero test leakage outside Block 4.      | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Four-Section Hub Unit Tests ([STD]) ]-------------------------------------------------------------- | || [A.4.1] UNIT_MOD||
+// || | - - [ Group A.4.1.a: Always Pass / Never Fail / Invariants / Emergence ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+#[cfg(test)]                                                                                                         // | || [A.4] CFG_TEST  ||
+#[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
+mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
+    use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
+    fn test_opening_hub_sec1_always_pass_reexports_and_baton() {                                                     // | || [A.4] SEC1_PASS ||
+        let card = opening_flight_card();                                                                            // | || [A.4] T1_CARD   ||
+        assert_eq!(OPENING_PUBLIC_SUBMODULES.len(), 3);                                                              // | || [A.4] T1_LEN    ||
+        assert_eq!(opening_active_mask(), OPENING_FULL_MASK);                                                        // | || [A.4] T1_MASK   ||
+        assert_eq!(project_opening_hub_rail(&card), "CLEAR:PROCEED");                                                // | || [A.4] T1_RAIL   ||
+        assert_eq!(project_opening_missing_mask(&card), 0);                                                          // | || [A.4] T1_MISS   ||
+        assert!(can_commit_opening_hub(&card));                                                                      // | || [A.4] T1_CAN    ||
+        assert_eq!(commit_opening_capsule_baton(&card), Ok(OPENING_BATON_BIT));                                      // | || [A.4] T1_CMT    ||
+    }                                                                                                                // | || [A.4] T1_END    ||
+    #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
+    fn test_opening_hub_sec2_never_fail_guards_and_fault_cards() {                                                   // | || [A.4] SEC2_FAIL ||
+        assert_eq!(opening_eval_status(0, OPENING_FULL_MASK), OpeningHubStatus::Rollback);                           // | || [A.4] T2_RB     ||
+        assert_eq!(opening_triad_gate(0), OpeningHubStatus::Halt);                                                   // | || [A.4] T2_HALT   ||
+        let bad = OpeningHubFlightCard {                                                                             // | || [A.4] T2_BAD0   ||
+            active_mask: OPENING_BIT_TYPES, expected_mask: OPENING_FULL_MASK,                                        // | || [A.4] T2_BAD1   ||
+            macro_cpi: 1, micro_si: OpeningHubStatus::Await as i8, child_count: 3, reserved: 0,                      // | || [A.4] T2_BAD2   ||
+        };                                                                                                           // | || [A.4] T2_BADE   ||
+        assert_eq!(project_opening_missing_mask(&bad), 0x06);                                                        // | || [A.4] T2_MSE    ||
+        assert_eq!(commit_opening_capsule_baton(&bad), Err("E-OPEN-0206"));                                          // | || [A.4] T2_NCMT   ||
+    }                                                                                                                // | || [A.4] T2_END    ||
+    #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
+    fn test_opening_hub_sec3_invariants_unique_submodule_ids() {                                                     // | || [A.4] SEC3_INV  ||
+        assert_ne!(OPENING_PUBLIC_SUBMODULES[0], OPENING_PUBLIC_SUBMODULES[1]);                                      // | || [A.4] T3_1      ||
+        assert_ne!(OPENING_PUBLIC_SUBMODULES[1], OPENING_PUBLIC_SUBMODULES[2]);                                      // | || [A.4] T3_2      ||
+        assert_ne!(OPENING_PUBLIC_SUBMODULES[0], OPENING_PUBLIC_SUBMODULES[2]);                                      // | || [A.4] T3_3      ||
+        assert!(is_opening_types_ready() && is_opening_scan_ready() && is_opening_verify_ready());                   // | || [A.4] T3_RDY    ||
+    }                                                                                                                // | || [A.4] T3_END    ||
+    #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
+    fn test_opening_hub_sec4_emergence_readiness_and_proof_sheet() {                                                 // | || [A.4] SEC4_EMER ||
+        let ps_ok = opening_proof_sheet(OPENING_FULL_MASK);                                                          // | || [A.4] T4_PSOK   ||
+        let ps_zero = opening_proof_sheet(0);                                                                        // | || [A.4] T4_PSZ    ||
+        assert!(opening_self_audit().is_ok());                                                                       // | || [A.4] T4_SELF   ||
+        assert!(is_opening_auditor_ready());                                                                         // | || [A.4] T4_READY  ||
+        assert_eq!(ps_ok.validity, 1);                                                                               // | || [A.4] T4_PSV    ||
+        assert_eq!(ps_ok.soundness, 1);                                                                              // | || [A.4] T4_PSS    ||
+        assert_eq!(ps_ok.criteria_mask, 0x000F);                                                                     // | || [A.4] T4_PSM    ||
+        assert_eq!(ps_ok.earned_baton >> 16, OPENING_BATON_BIT);                                                     // | || [A.4] T4_PSB    ||
+        assert_eq!(ps_zero.earned_baton, 0);                                                                         // | || [A.4] T4_PZB    ||
+        assert_eq!(OPENING_AUDITOR_ID, "omnicode.track7.validator.omnicheck.auditors.opening");                      // | || [A.4] T4_ID     ||
+    }                                                                                                                // | || [A.4] T4_END    ||
+}                                                                                                                    // | || [A.4] MOD_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Executable Hub Proof Sheet Synthesizer (1x Child Baton Relay) | Z=0 PROOF SYNTHESIS ]----------+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes 16B `OpeningHubProofSheet` from 3 child Proof Sheets once (`1x`) -> `0x02`.             | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Demonstrates O(1) upward earned-baton relay across `types`, `scan` & `verify` into `framework/`.    | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - Consumed 1x by Block 5 `C.1` (`opening_flight_card`) and `C.4` (`can_commit_opening_hub`).          | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Valid & Sound Hub Proof Sheet Synthesizer ([STD]) ]------------------------------------------------ | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: Section Verdicts, Executable `opening_proof_sheet` & Capsule Baton Relay ] - - - - - - -   | || [GRP] A.5.1.a   ||
+// || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
+// || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
+/**
+ * Evaluates all 3 Block 2 child Proof Sheets once (`1x`) and synthesizes a 16B
+ * [`OpeningHubProofSheet`] releasing Capsule Baton `0x02`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Packs `OPENING_BATON_BIT` (`0x02`) in high 16 bits strictly when all 4 sections hold.
+ * - Sets `escalation_code = 206` (`E-OPEN-0206`) on halt or `203` (`E-OPEN-0203`) on rollback.
+ */                                                                                                                  // | || [A.5] DOC_PS    ||
+#[must_use]                                                                                                          // | || [A.5] MU_PS     ||
+pub fn opening_proof_sheet(expected_mask: u32) -> OpeningHubProofSheet {                                             // | || [A.5] FN_PS     ||
+    let sec1: i8 = if CORE_SEALED == 1 && RULES_SEALED == 1                                                          // | || [A.5] PS_S1A    ||
+        && SCRIPTURE_SEALED == 1 && METADATA_SEALED == 1                                                             // | || [A.5] PS_S1A2   ||
+        && types::OPENING_TYPES_SEALED == 1 && scan::OPENING_SCAN_SEALED == 1                                        // | || [A.5] PS_S1B    ||
+        && verify::OPENING_VERIFY_SEALED == 1                                                                        // | || [A.5] PS_S1C    ||
+    { 1 } else { -2 };                                                                                               // | || [A.5] PS_S1E    ||
+    let t_ps = types::opening_types_proof_sheet(None);                                                               // | || [A.5] PS_TY     ||
+    let s_ps = scan::opening_scan_proof_sheet(None);                                                                 // | || [A.5] PS_SC     ||
+    let v_ps = verify::opening_verify_proof_sheet(None);                                                             // | || [A.5] PS_VF     ||
+    let mut active: u32 = 0;                                                                                         // | || [A.5] PS_ACT0   ||
+    if t_ps.earned_baton != 0 { active |= OPENING_BIT_TYPES; }                                                       // | || [A.5] PS_ACT1   ||
+    if s_ps.earned_baton != 0 { active |= OPENING_BIT_SCAN; }                                                        // | || [A.5] PS_ACT2   ||
+    if v_ps.earned_baton != 0 { active |= OPENING_BIT_VERIFY; }                                                      // | || [A.5] PS_ACT3   ||
+    let sec2: i8 = if active == OPENING_FULL_MASK { 1 } else { -2 };                                                 // | || [A.5] PS_S2     ||
+    let sec3: i8 = if sec1 > 0 && sec2 > 0 {                                                                         // | || [A.5] PS_S3     ||
+        opening_eval_status(active, expected_mask) as i8                                                             // | || [A.5] PS_S3B    ||
+    } else { -2 };                                                                                                   // | || [A.5] PS_S3C    ||
+    let sec4: i8 = if sec1 > 0 && sec2 > 0 && sec3 >= 0 { 1 } else { sec3 };                                         // | || [A.5] PS_S4     ||
+    let mut mask: u16 = 0;                                                                                           // | || [A.5] PS_M0     ||
+    if sec1 >= 0 { mask |= 0x0001; }                                                                                 // | || [A.5] PS_M1     ||
+    if sec2 >= 0 { mask |= 0x0002; }                                                                                 // | || [A.5] PS_M2     ||
+    if sec3 >= 0 { mask |= 0x0004; }                                                                                 // | || [A.5] PS_M3     ||
+    if sec4 >= 0 { mask |= 0x0008; }                                                                                 // | || [A.5] PS_M4     ||
+    let t4 = sec1.min(sec2).min(sec3).min(sec4);                                                                     // | || [A.5] PS_T4     ||
+    let validity: i8 = if mask == 0x000F && t4 >= 0 { 1 } else if mask == 0x000F { -2 } else { -1 };                 // | || [A.5] PS_VAL    ||
+    let soundness: i8 = if validity == 1 && t4 == 1 { 1 }                                                            // | || [A.5] PS_SND    ||
+        else if validity == 1 && t4 == 0 { 0 } else { -1 };                                                          // | || [A.5] PS_SNDB   ||
+    let esc: u16 = if validity > 0 && t4 == 1 { 0 } else if t4 == -1 { 203 } else { 206 };                           // | || [A.5] PS_ESC    ||
+    let earned: u32 = if validity > 0 && t4 >= 0 {                                                                   // | || [A.5] PS_B0     ||
+        (OPENING_BATON_BIT << 16) | (u32::from(t4 == 1) << 8) | u32::from(mask)                                      // | || [A.5] PS_B1     ||
+    } else { 0 };                                                                                                    // | || [A.5] PS_BE     ||
+    OpeningHubProofSheet {                                                                                           // | || [A.5] PS_LIT    ||
+        earned_baton: earned, criteria_mask: mask, escalation_code: esc,                                             // | || [A.5] PS_L1     ||
+        sec1_verify: sec1, sec2_validate: sec2,                                                                      // | || [A.5] PS_L1B    ||
+        sec3_triad: sec3, sec4_emerge: sec4, validity, soundness, t4_verdict: t4, reserved: 0,                       // | || [A.5] PS_L2     ||
+    }                                                                                                              // ==| || [A.5] PS_RET    ||
+}                                                                                                                    // | || [A.5] FN_PSE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Confirms Block 2 types, scanning & verification work cleanly before Closing opens.     : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Cascades self-audits and 1x Proof Sheets across `types`, `scan` & `verify` into  : || [A.6] INTERMED  ||
+// ||   :   capsule baton `0x02` with zero heap allocation inside the hub and full backward API compatibility.          : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap `rust_audit.mod_hub` 4x4 DAR bench interlocking downward on   : || [A.6] ENGINE    ||
+// ||   :   Rungs `1..5` + `metadata` and certifying full `0x07 -> 0x02` closure for `auditors::framework`.             : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=rust_audit.mod_hub | archetype=rust_mod_hub_qa | domain=toolchain | verify=true         : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ validate=true | t4_tripwires=true | four_sections=true | live_assertions=true                : || [A.6] CONTR_2   ||
+// ||   : @audit_contract+ proof_sheet=true | dar_table=true | non_destructive=true | zero_heap=true | no_leak=true     : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=5 | groups=5                               : || [A.6] CONTR_4   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 5: CLOSING BLOCK | [PROTO] SYNTYNE | AUDIT --> CLOSING | Opening Capsule Hub Port            | [Z:+1] CLOSING || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS               || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ C.0: CLOSING INDEX (class=rust_closing.mod_hub | role=mod_orchestrator | AUDIT --> CLOSING) | Z=0 INDEX ]---+ || [C.0] INDEX     ||
+// || | - [class] rust_closing.mod_hub : Zero-heap Rung-6B Block 2 capsule closing port (PLAY..WITNESS).                | || [C.0] CLASS     ||
+// || | - [C.1] [PLAY]    [MIN/REQ] Hub Flight & Ready : `opening_flight_card`, `is_opening_auditor_ready` & status.    | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT] [STD]     Missing & Rail Proj: Rail label, missing bitmask, diag tag & Tryte5 projectors.     | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]  [MIN/REQ] Hub ID & Seal      : `OPENING_MODULE_ID` & compile-time `OPENING_SEALED = 1`.       | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]  [STD]     Atomic Capsule Gate: `can_commit_opening_hub` & `commit_opening_capsule_baton`.     | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS] [MIN/REQ] 4 Voices & 3rd Key : Tri-Audience WHY, 4 witness lines & `@scripture_third_key`.    | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] [EXEC] Zero-Heap Hub Flight Card & Readiness Probes | Z=0 EXEC ]--------------------------------+ || [C.1] EXEC      ||
+// || | DOC: WHAT - Synthesizes 12B `OpeningHubFlightCard` from `opening_proof_sheet` once (`1x`) & reports status.     | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Feeds `framework/mod.rs` a single zero-heap readiness summary for Rung-6B Block 2 (`0x02`).         | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - Calls `opening_proof_sheet(OPENING_FULL_MASK)` once and maps its T4 verdict into 12B POD.           | || [C.1] DOC_HOW   ||
+// || | ---[ C.1.1: Live Hub Flight Card & Readiness Probes ([MIN/REQ]) ]---------------------------------------------- | || [C.1.1] PLAY_FN ||
+// || | - - [ Group C.1.1.a: `opening_flight_card`, `is_opening_auditor_ready` & `opening_hub_status` ] - - - - - - -   | || [GRP] C.1.1.a   ||
+/**
+ * Synthesizes a 12-byte [`OpeningHubFlightCard`] from [`opening_proof_sheet`] in one pass.
+ *
+ * # Diagnostic & DAR Codes
+ * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
+ * - Partial leaf rollup -> `micro_si = 0` (`CLEAR:AWAIT`)
+ * - Zero leaves ready -> `micro_si = -1` (`THROW:ROLLBACK`, `E-OPEN-0203`)
+ * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2` (`E-OPEN-0206`)
+ */                                                                                                                  // | || [C.1] DOC_FC    ||
+#[must_use]                                                                                                          // | || [C.1] MU_FC     ||
+pub fn opening_flight_card() -> OpeningHubFlightCard {                                                               // | || [C.1] FN_FC     ||
+    let ps = opening_proof_sheet(OPENING_FULL_MASK);                                                                 // | || [C.1] FC_PS     ||
+    let active_mask = if ps.sec2_validate > 0 { OPENING_FULL_MASK } else { opening_active_mask() };                  // | || [C.1] FC_ACT    ||
+    OpeningHubFlightCard {                                                                                           // | || [C.1] FC_LIT    ||
+        active_mask,                                                                                                 // | || [C.1] FC_L1     ||
+        expected_mask: OPENING_FULL_MASK,                                                                            // | || [C.1] FC_L2     ||
+        macro_cpi: if ps.sec1_verify > 0 && ps.sec2_validate > 0 { 1 } else { -2 },                                  // | || [C.1] FC_L3     ||
+        micro_si: ps.t4_verdict,                                                                                     // | || [C.1] FC_L4     ||
+        child_count: OPENING_PUBLIC_SUBMODULES.len() as u8,                                                          // | || [C.1] FC_L5     ||
+        reserved: 0,                                                                                                 // | || [C.1] FC_L6     ||
+    }                                                                                                              // ==| || [C.1] FC_RET    ||
+}                                                                                                                    // | || [C.1] FN_FCE    ||
+/**
+ * Returns `true` when all 3 Block 2 `opening/` submodules pass self-audit cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever any Block 2 leaf trips `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
+#[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
+pub fn is_opening_auditor_ready() -> bool { opening_self_audit().is_ok() }                                         // ==| || [C.1] FN_RDY    ||
+/**
+ * Returns concise hub readiness label (`"READY"` or `"UNAVAILABLE"`) for Block 2 telemetry.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
+#[must_use]                                                                                                          // | || [C.1] MU_STS    ||
+pub fn opening_hub_status() -> &'static str {                                                                        // | || [C.1] FN_STS    ||
+    if is_opening_auditor_ready() { "READY" } else { "UNAVAILABLE" }                                               // ==| || [C.1] STS_RET   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Zero-Heap Rail, Missing-Mask, Diag Tag & Tryte5 Projectors | Z=0 PROJECT ]-------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Projects `OpeningHubFlightCard` onto Double-Rail label, missing bitmask, DAR tag & Tryte5 byte.     | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Pinpoints any missing Block 2 leaf bit (`0x01..0x04`) in O(1) without heap allocation.              | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Const projectors walk `Closing <-- Audit <-- Body` onto rails, missing bits & Tryte5 bytes.         | || [C.2] DOC_HOW   ||
+// || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Live Hub Projectors ([MIN/REQ]) ]------------------------------- | || [C.2.1] POS_HDR ||
+// || | - - [ Group C.2.1.a: Quad-State Exits, Reverse-Walk Rails & Zero-Heap Projectors ] - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+// || | - proceed  : +1:PROCEED   ( All 3 Block 2 opening leaves earn 0x07; capsule baton 0x02 released )               | || [C.2] POS_1     ||
+// || | - await    : 0:AWAIT      ( Partial leaf rollup holds calmly at Tryte5 245 )                                    | || [C.2] POS_2     ||
+// || | - rollback : -1:ROLLBACK  ( Zero active leaves isolated E-OPEN-0203 -> Closing <-- Audit )                      | || [C.2] POS_3     ||
+// || | - halt     : NULL:HALT    ( Broken mask/registry E-OPEN-0206 locks Block 2 hub closed )                         | || [C.2] POS_4     ||
+// || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
+/**
+ * Projects [`OpeningHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
+#[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
+pub const fn project_opening_hub_rail(card: &OpeningHubFlightCard) -> &'static str {                                 // | || [C.2] FN_PRL    ||
+    if card.macro_cpi <= 0 || card.micro_si <= -2 { "TRIP:HALT" }                                                    // | || [C.2] PRL_H     ||
+    else if card.micro_si == -1 { "THROW:ROLLBACK" }                                                                 // | || [C.2] PRL_R     ||
+    else if card.micro_si == 0 { "CLEAR:AWAIT" }                                                                     // | || [C.2] PRL_A     ||
+    else { "CLEAR:PROCEED" }                                                                                       // ==| || [C.2] PRL_P     ||
+}                                                                                                                    // | || [C.2] FN_PRLE   ||
+/**
+ * Computes the exact missing Block 2 leaf bitmask (`expected_mask & !active_mask`).
+ */                                                                                                                  // | || [C.2] DOC_MIS   ||
+#[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
+pub const fn project_opening_missing_mask(card: &OpeningHubFlightCard) -> u32 {                                      // | || [C.2] FN_MIS    ||
+    card.expected_mask & !card.active_mask                                                                         // ==| || [C.2] MIS_RET   ||
+}                                                                                                                    // | || [C.2] FN_MISE   ||
+/**
+ * Maps [`OpeningHubFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-OPEN-0206"`: hub halt, zero expected mask, or partial missing leaf bits
+ * - `"E-OPEN-0203"`: zero active Block 2 leaves (`Rollback`)
+ * - `"CLEAR"`: full `0x07` leaf closure verified cleanly
+ */                                                                                                                  // | || [C.2] DOC_TAG   ||
+#[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
+pub const fn project_opening_diag_tag(card: &OpeningHubFlightCard) -> &'static str {                                 // | || [C.2] FN_TAG    ||
+    if card.macro_cpi <= 0 || card.expected_mask == 0 || card.micro_si <= -2 { "E-OPEN-0206" }                       // | || [C.2] TAG_1     ||
+    else if card.micro_si == -1 { "E-OPEN-0203" }                                                                    // | || [C.2] TAG_2     ||
+    else if card.micro_si == 0 || project_opening_missing_mask(card) != 0 { "E-OPEN-0206" }                          // | || [C.2] TAG_3     ||
+    else { "CLEAR" }                                                                                               // ==| || [C.2] TAG_OK    ||
+}                                                                                                                    // | || [C.2] FN_TAGE   ||
+/**
+ * Projects [`OpeningHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
+#[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
+pub const fn project_opening_hub_tryte5(card: &OpeningHubFlightCard) -> u8 {                                         // | || [C.2] FN_PT5    ||
+    if card.macro_cpi <= 0 || card.micro_si <= -2 { crate::error::Tryte5Trunk::Halt.as_u8() }                        // | || [C.2] PT5_H     ||
+    else if card.micro_si == -1 { crate::error::Tryte5Trunk::Rollback.as_u8() }                                      // | || [C.2] PT5_R     ||
+    else if card.micro_si == 0 { crate::error::Tryte5Trunk::Await.as_u8() }                                          // | || [C.2] PT5_A     ||
+    else { crate::error::Tryte5Trunk::Proceed.as_u8() }                                                            // ==| || [C.2] PT5_P     ||
+}                                                                                                                    // | || [C.2] FN_PT5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Authoritative Hub Identity & Compile-Time Joint Baton | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Seals canonical dot-separated hub ID and `OPENING_SEALED = 1` joint baton pin.                      | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives `framework/mod.rs` and `body..closing` O(1) compile-time proof of Block 2 closure.            | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - Exports `OPENING_MODULE_ID` matching Block 1 `@id` alongside `OPENING_SEALED = 1`.                  | || [C.3] DOC_HOW   ||
+// || | ---[ C.3.1: Hub Identity Constant & Joint Seal ([MIN/REQ]) ]--------------------------------------------------- | || [C.3.1] REC_PIN ||
+// || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+/**
+ * Canonical dot-separated Block 2 opening hub identity constant matching Block 1 `@id`.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
+pub const OPENING_MODULE_ID: &str = OPENING_AUDITOR_ID;                                                            // ==| || [C.3] SEAL_ID   ||
+/**
+ * Earned compile-time joint baton certifying Rung-6B Block 2 capsule closure cleanly (`1`).
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
+pub const OPENING_SEALED: u32 = 1;                                                                                 // ==| || [C.3] SEALED    ||
+// || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Atomic Capsule Baton Commit Gate & @closing_contract | Z=0 COMMIT ]---------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law in `const fn` (`can_commit_opening_hub` & `commit_opening_capsule_baton`).      | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Releases Block 2 capsule baton `0x02` ONLY when all 3 leaves earn `OPENING_FULL_MASK` (`0x07`).     | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `can_commit_opening_hub` checks POD pins in `const fn`; commit function returns typed `Result`.     | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Commit Law Predicate & Atomic Capsule Baton Releaser ([STD]) ]------------------------------------- | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Capsule Baton Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Block 2 baton `0x02`.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
+#[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
+pub const fn can_commit_opening_hub(card: &OpeningHubFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
+    OPENING_SEALED == 1                                                                                              // | || [C.4] CAN_SLD   ||
+        && !OPENING_MODULE_ID.is_empty()                                                                             // | || [C.4] CAN_ID    ||
+        && card.expected_mask == OPENING_FULL_MASK                                                                   // | || [C.4] CAN_EXP   ||
+        && project_opening_missing_mask(card) == 0                                                                   // | || [C.4] CAN_MISS  ||
+        && card.macro_cpi > 0                                                                                        // | || [C.4] CAN_MC    ||
+        && card.micro_si == (OpeningHubStatus::Proceed as i8)                                                        // | || [C.4] CAN_MS    ||
+        && card.reserved == 0                                                                                      // ==| || [C.4] CAN_PAD   ||
+}                                                                                                                    // | || [C.4] FN_CANE   ||
+/**
+ * Atomically verifies [`can_commit_opening_hub`] before releasing Block 2 baton `0x02`.
+ *
+ * # Errors
+ * Returns diagnostic tag `"E-OPEN-0206"` or `"E-OPEN-0203"` when Commit Law refuses release.
+ */                                                                                                                  // | || [C.4] DOC_CMT   ||
+pub const fn commit_opening_capsule_baton(                                                                           // | || [C.4] FN_CMT0   ||
+    card: &OpeningHubFlightCard,                                                                                     // | || [C.4] FN_CMT1   ||
+) -> Result<u32, &'static str> {                                                                                     // | || [C.4] FN_CMT2   ||
+    if !can_commit_opening_hub(card) { return Err(project_opening_diag_tag(card)); }                                 // | || [C.4] CMT_CHK   ||
+    Ok(OPENING_BATON_BIT)                                                                                          // ==| || [C.4] CMT_OK    ||
+}                                                                                                                    // | || [C.4] FN_CMTE   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=rust_closing.mod_hub | archetype=split_orchestrator | role=mod_orchestrator             | || [C.4] CONTRACT  ||
+// || | @closing_contract+ lifecycle=fn_exec | flight_card=true | readiness_probe=true | module_id=true                 | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                   | || [C.4] CONTR_3   ||
+// || | @closing_contract+ proof_bound=true | commit_mode=pass_on | witness_states=4 | third_key=true                   | || [C.4] CONTR_4   ||
+// || | @closing_contract+ zero_heap=true | no_leak=true | audience=tri | schema_tier=standard                          | || [C.4] CONTR_5   ||
+// || | @closing_contract+ subsections=4 | groups=4                                                                     | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+// ||   : For Everyday Builders: Confirms Block 2 opening checks work fairly across code, Shell, JSON, JSONC & text.    : || [C.5] HUMAN     ||
+// ||   : For Intermediate Developers: Publishes `opening_flight_card`, `is_opening_auditor_ready`, `OPENING_SEALED`    : || [C.5] INTERMED  ||
+// ||   :   & `0x02` commit gate under `class=rust_closing.mod_hub` downward over Rungs `1..5` + `metadata`.            : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap downward-DAG Rung-6B closing port bridging `0x07` leaf        : || [C.5] ENGINE    ||
+// ||   :   batons into Block 2 capsule bit `0x02` with O(1) `OPENING_SEALED == 1` & ALGO-02 V2 3rd key witness.        : || [C.5] ENGINE+   ||
+// ||   : - witness_proceed  (+1:PROCEED)  : All 3 Block 2 leaves pass; 0x07 -> 12B card commits capsule bit 0x02.      : || [C.5] WIT_P1    ||
+// ||   : - witness_await    (0:AWAIT)     : Partial Block 2 leaf rollout rests calmly at 0:AWAIT cleanly.              : || [C.5] WIT_0     ||
+// ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk Closing <-- Audit isolates missing child bit (E-OPEN-0203).   : || [C.5] WIT_N1    ||
+// ||   : - witness_halt     (NULL:HALT)   : Broken mask, registry, or self-audit E-OPEN-0206 locks hub closed.         : || [C.5] WIT_NULL  ||
+// ||   : @scripture_third_key Proverbs 9:4 (open:WEB) [C68.122[0000+]]                                                 : || [C.5] 3RD_KEY   ||
+// ||   :   "Whoever is simple, let him turn in here!" As for him who is void of understanding, she says to him,"       : || [C.5] 3RD_TXT   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
+// +======================================================================================================================+===================+

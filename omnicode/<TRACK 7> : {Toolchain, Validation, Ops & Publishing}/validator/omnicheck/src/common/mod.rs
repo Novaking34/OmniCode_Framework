@@ -316,14 +316,16 @@ pub use self::ascii::{                                                          
 };                                                                                                                   // | || [B.1] EXP_AE    ||
 pub use self::paths::{                                                                                               // | || [B.1] EXP_P0    ||
     DIAG_PATHS_DEPTH_OVER, DIAG_PATHS_EMPTY, DIAG_PATHS_SELF_AUDIT, DIAG_PATHS_TRAVERSAL,                            // | || [B.1] EXP_P1    ||
-    PATHS_BATON_BIT, PATHS_MAX_REL_DEPTH, PATHS_MODULE_ID, PATHS_REV, PATHS_SEALED,                                  // | || [B.1] EXP_P2    ||
-    PathsFlightCard, PathsProofSheet, PathsStatus, can_commit_paths_card, commit_normalized_ext,                     // | || [B.1] EXP_P3    ||
-    eval_path_target_status, execute_path_check, has_parent_traversal, is_c_sub_orchestrator_path,                   // | || [B.1] EXP_P4    ||
-    is_cargo_config_toml_path, is_cargo_manifest_toml_path, is_cargo_strict_toml_path,                               // | || [B.1] EXP_P5    ||
-    is_cmake_module_path, is_makefile_forwarder_path, is_paths_ready, is_template_schema_buffer,                     // | || [B.1] EXP_P6    ||
-    is_templates_dir_path, lower_extension, paths_flight_card, paths_proof_sheet, paths_self_audit,                  // | || [B.1] EXP_P7    ||
-    paths_static_proof, paths_status, paths_triad_gate, project_paths_diag_tag,                                      // | || [B.1] EXP_P8    ||
-    project_paths_rail_label, project_paths_tryte5,                                                                  // | || [B.1] EXP_P9    ||
+    PATHS_BATON_BIT, PATHS_FLAG_C_SUB_ORCH, PATHS_FLAG_CARGO, PATHS_FLAG_CMAKE, PATHS_FLAG_JSON,                     // | || [B.1] EXP_P2    ||
+    PATHS_FLAG_JSONC, PATHS_FLAG_SHELL, PATHS_FLAG_TEMPLATES, PATHS_MAX_REL_DEPTH, PATHS_MODULE_ID,                  // | || [B.1] EXP_P2B   ||
+    PATHS_REV, PATHS_SEALED, PathsFlightCard, PathsProofSheet, PathsStatus, can_commit_paths_card,                   // | || [B.1] EXP_P3    ||
+    commit_normalized_ext, eval_path_target_status, execute_path_check, has_parent_traversal,                        // | || [B.1] EXP_P4    ||
+    is_c_sub_orchestrator_path, is_cargo_config_toml_path, is_cargo_manifest_toml_path,                              // | || [B.1] EXP_P5    ||
+    is_cargo_strict_toml_path, is_cmake_module_path, is_json_path, is_jsonc_path,                                    // | || [B.1] EXP_P6    ||
+    is_makefile_forwarder_path, is_paths_ready, is_shell_script_path, is_template_schema_buffer,                     // | || [B.1] EXP_P7    ||
+    is_templates_dir_path, lower_extension, paths_flight_card, paths_proof_sheet, paths_self_audit,                  // | || [B.1] EXP_P8    ||
+    paths_static_proof, paths_status, paths_triad_gate, project_paths_diag_tag,                                      // | || [B.1] EXP_P9    ||
+    project_paths_rail_label, project_paths_tryte5,                                                                  // | || [B.1] EXP_P10   ||
 };                                                                                                                   // | || [B.1] EXP_PE    ||
 pub use self::lex::{                                                                                                 // | || [B.1] EXP_L0    ||
     DIAG_LEX_DEPTH_OVERFLOW, DIAG_LEX_MALFORMED_FENCE, DIAG_LEX_SELF_AUDIT,                                          // | || [B.1] EXP_L1    ||

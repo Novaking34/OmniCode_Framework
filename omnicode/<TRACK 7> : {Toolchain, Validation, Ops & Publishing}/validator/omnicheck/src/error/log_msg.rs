@@ -408,6 +408,43 @@ impl StructuredLogRecord {                                                      
         self                                                                                                         // | || [B.2] WD_RET    ||
     }                                                                                                                // | || [B.2] FN_WDE    ||
     /**
+     * Constructs a [`StructuredLogRecord`] directly from a localized [`DarRepairTicket`].
+     *
+     * Copies `ticket.code` and `ticket.coord.line` automatically so code, line coordinate, room
+     * tag, repair tier, and recovery hint stay synchronized in one call.
+     *
+     * # Diagnostic & DAR Codes
+     * - Mismatched `ticket.code.level != level` trips `[E-CORE-0303 | Tryte5 251 TrapParityCrc]`
+     *   in [`eval_log_record_status`].
+     */                                                                                                              // | || [B.2] DOC_FDT   ||
+    #[must_use]                                                                                                      // | || [B.2] MU_FDT    ||
+    pub fn from_dar_ticket(                                                                                          // | || [B.2] FN_FDT1   ||
+        level: DiagLevel,                                                                                            // | || [B.2] FN_FDT2   ||
+        target: impl Into<String>,                                                                                   // | || [B.2] FN_FDT3   ||
+        message: impl Into<String>,                                                                                  // | || [B.2] FN_FDT4   ||
+        ticket: DarRepairTicket,                                                                                     // | || [B.2] FN_FDT5   ||
+    ) -> Self {                                                                                                      // | || [B.2] FN_FDT6   ||
+        let line = ticket.coord.line;                                                                                // | || [B.2] FDT_LN    ||
+        let code = ticket.code;                                                                                      // | || [B.2] FDT_CD    ||
+        Self::new(level, target, line, message).with_code(code).with_dar(ticket)                                   // ==| || [B.2] FDT_RET   ||
+    }                                                                                                                // | || [B.2] FN_FDTE   ||
+    /**
+     * Renders a deterministic single-line plain-ASCII log message with optional DAR repair hint.
+     *
+     * Preserves exact [`StructuredLogRecord::format_ascii`] prefix and appends
+     * `" [DAR <tier> -> <action_hint>]"` whenever a [`DarRepairTicket`] is attached.
+     */                                                                                                              // | || [B.2] DOC_ASH   ||
+    #[must_use]                                                                                                      // | || [B.2] MU_ASH    ||
+    pub fn format_ascii_with_hint(&self) -> String {                                                                 // | || [B.2] FN_ASH    ||
+        let base = self.format_ascii();                                                                              // | || [B.2] ASH_BS    ||
+        match self.dar_ticket.as_ref() {                                                                             // | || [B.2] ASH_MT    ||
+            Some(t) if !t.action_hint.trim().is_empty() => {                                                         // | || [B.2] ASH_SM    ||
+                format!("{base} [DAR {} -> {}]", t.tier.as_str(), t.action_hint.trim())                              // | || [B.2] ASH_FM    ||
+            }                                                                                                        // | || [B.2] ASH_SE    ||
+            _ => base,                                                                                               // | || [B.2] ASH_NO    ||
+        }                                                                                                          // ==| || [B.2] ASH_RET   ||
+    }                                                                                                                // | || [B.2] FN_ASHE   ||
+    /**
      * Renders a deterministic single-line plain-ASCII log message.
      *
      * # Output Grammar
@@ -610,9 +647,15 @@ pub fn log_msg_self_audit() -> Result<(), &'static str> {                       
         return Err("error::log_msg self-audit failed: ASCII log line drifted (E-CORE-0304)");                        // | || [A.2] SA_E2     ||
     }                                                                                                                // | || [A.2] SA_AE     ||
     let blank = StructuredLogRecord::new(DiagLevel::Error, "", None, "msg");                                         // | || [A.2] SA_BLK    ||
+    let tkt = DarRepairTicket::for_framework_room(                                                                   // | || [A.2] SA_TK0    ||
+        super::codes::DIAG_META_BANNER_MISSING, 1, "M.1", Some(1), Some(1),                                          // | || [A.2] SA_TK1    ||
+        super::dar_ticket::DarRepairTier::Tier2Semantic, "Add BLOCK 1 banner",                                       // | || [A.2] SA_TK2    ||
+    );                                                                                                               // | || [A.2] SA_TKE    ||
+    let dar_rec = StructuredLogRecord::from_dar_ticket(DiagLevel::Error, "a.rs", "missing", tkt);                    // | || [A.2] SA_DR     ||
     if !matches!(eval_log_record_status(Some(&ok_rec)), LogMsgStatus::Proceed)                                       // | || [A.2] SA_P1     ||
         || !matches!(eval_log_record_status(None), LogMsgStatus::Await)                                              // | || [A.2] SA_P2     ||
         || !matches!(eval_log_record_status(Some(&blank)), LogMsgStatus::Rollback)                                   // | || [A.2] SA_P3     ||
+        || !dar_rec.format_ascii_with_hint().contains("[DAR Tier2:Semantic -> Add BLOCK 1 banner]")                  // | || [A.2] SA_P4     ||
     {                                                                                                                // | || [A.2] SA_PB     ||
         return Err("error::log_msg self-audit failed: record status gate drifted (E-CORE-0304)");                    // | || [A.2] SA_E3     ||
     }                                                                                                                // | || [A.2] SA_PE     ||

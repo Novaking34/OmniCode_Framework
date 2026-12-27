@@ -58,7 +58,7 @@
 // ||   :   know the spirit of truth, and the spirit of error."                                                         : || [Z:-1] WEB_TXT2 ||
 // ||   :   Coordinates: [C63.31[-0-00]] (Psalms 89:14) | [C126.3[---0-]] (1 John 4:6) dual-witness coordinates         : || [Z:-1] ANCHOR   ||
 // ||   : @principle     True diagnostic codes separate truth from error on one just scale without masking faults       : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:bebc5ac5496e045628ff9769:25e2fc66a616b302694c36f250588de2e09f1f32744704e4      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:f9a299532ace24b6ca9ff68b:9bc0050b05252b013545dd9bbe9894d02afcbb472c2a73e6      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -515,17 +515,234 @@ pub const DIAG_BUILD_PREFLIGHT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(   
     6,                                                                                                               // | || [O.4] B6_4      ||
     Tryte5Trunk::Halt,                                                                                               // | || [O.4] B6_5      ||
 );                                                                                                                   // | || [O.4] B6_E      ||
+// || | - - [ Group O.4.2.b: Canonical 5-Block Framework & Hub Diagnostic Presets (Rung 6) ] - - - - - - - - - - - - -  | || [GRP] O.4.2.b   ||
+/**
+ * `[E-META-0101 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Missing Block 1/5 banner or JSON key.
+ */                                                                                                                  // | || [O.4] DOC_M101  ||
+pub const DIAG_META_BANNER_MISSING: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] M101_1    ||
+    DiagLevel::Error, DiagDomain::Metadata, 101, Tryte5Trunk::Rollback,                                              // | || [O.4] M101_2    ||
+);                                                                                                                   // | || [O.4] M101_E    ||
+/**
+ * `[E-META-0102 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Block 1 Option A or 100-col drift.
+ */                                                                                                                  // | || [O.4] DOC_M102  ||
+pub const DIAG_META_GEOMETRY_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] M102_1    ||
+    DiagLevel::Error, DiagDomain::Metadata, 102, Tryte5Trunk::TrapBounds,                                            // | || [O.4] M102_2    ||
+);                                                                                                                   // | || [O.4] M102_E    ||
+/**
+ * `[E-META-0103 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty `@tag` or required JSON field.
+ */                                                                                                                  // | || [O.4] DOC_M103  ||
+pub const DIAG_META_EMPTY_TAG: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] M103_1    ||
+    DiagLevel::Error, DiagDomain::Metadata, 103, Tryte5Trunk::Rollback,                                              // | || [O.4] M103_2    ||
+);                                                                                                                   // | || [O.4] M103_E    ||
+/**
+ * `[E-META-0104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Passive `wx_safe=true` file carries `#!`.
+ */                                                                                                                  // | || [O.4] DOC_M104  ||
+pub const DIAG_META_WX_VIOLATION: OmniDiagCode = OmniDiagCode::with_trunk(                                           // | || [O.4] M104_1    ||
+    DiagLevel::Error, DiagDomain::Metadata, 104, Tryte5Trunk::Halt,                                                  // | || [O.4] M104_2    ||
+);                                                                                                                   // | || [O.4] M104_E    ||
+/**
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Date, contract, or seal drift.
+ */                                                                                                                  // | || [O.4] DOC_M105  ||
+pub const DIAG_META_MISALIGNED: OmniDiagCode = OmniDiagCode::with_trunk(                                             // | || [O.4] M105_1    ||
+    DiagLevel::Error, DiagDomain::Metadata, 105, Tryte5Trunk::TrapParityCrc,                                         // | || [O.4] M105_2    ||
+);                                                                                                                   // | || [O.4] M105_E    ||
+/**
+ * `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Clean `0:MINIMAL` Block 1 baseline notice.
+ */                                                                                                                  // | || [O.4] DOC_M106  ||
+pub const DIAG_META_MINIMAL_NOTICE: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] M106_1    ||
+    DiagLevel::Info, DiagDomain::Metadata, 106, Tryte5Trunk::Await,                                                  // | || [O.4] M106_2    ||
+);                                                                                                                   // | || [O.4] M106_E    ||
+/**
+ * `[W-META-0107 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Prior-generation `-1:OUTDATED` upgrade note.
+ */                                                                                                                  // | || [O.4] DOC_M107  ||
+pub const DIAG_META_OUTDATED_NOTICE: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] M107_1    ||
+    DiagLevel::Warn, DiagDomain::Metadata, 107, Tryte5Trunk::Await,                                                  // | || [O.4] M107_2    ||
+);                                                                                                                   // | || [O.4] M107_E    ||
+/**
+ * `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Block 1 capsule self-audit tripwire.
+ */                                                                                                                  // | || [O.4] DOC_M108  ||
+pub const DIAG_META_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] M108_1    ||
+    DiagLevel::Error, DiagDomain::Metadata, 108, Tryte5Trunk::Halt,                                                  // | || [O.4] M108_2    ||
+);                                                                                                                   // | || [O.4] M108_E    ||
+/**
+ * `[E-OPEN-0201 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Missing Block 2 Opening banner/key.
+ */                                                                                                                  // | || [O.4] DOC_O201  ||
+pub const DIAG_OPEN_BANNER_MISSING: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] O201_1    ||
+    DiagLevel::Error, DiagDomain::Opening, 201, Tryte5Trunk::Rollback,                                               // | || [O.4] O201_2    ||
+);                                                                                                                   // | || [O.4] O201_E    ||
+/**
+ * `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Block 2 vestibule/open-border err.
+ */                                                                                                                  // | || [O.4] DOC_O202  ||
+pub const DIAG_OPEN_GEOMETRY_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] O202_1    ||
+    DiagLevel::Error, DiagDomain::Opening, 202, Tryte5Trunk::TrapBounds,                                             // | || [O.4] O202_2    ||
+);                                                                                                                   // | || [O.4] O202_E    ||
+/**
+ * `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `@intake_posture` contradiction.
+ */                                                                                                                  // | || [O.4] DOC_O203  ||
+pub const DIAG_OPEN_POSTURE_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] O203_1    ||
+    DiagLevel::Error, DiagDomain::Opening, 203, Tryte5Trunk::TrapParityCrc,                                          // | || [O.4] O203_2    ||
+);                                                                                                                   // | || [O.4] O203_E    ||
+/**
+ * `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unknown or conflicting Block 2 class.
+ */                                                                                                                  // | || [O.4] DOC_O204  ||
+pub const DIAG_OPEN_CLASS_CONFLICT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] O204_1    ||
+    DiagLevel::Error, DiagDomain::Opening, 204, Tryte5Trunk::Rollback,                                               // | || [O.4] O204_2    ||
+);                                                                                                                   // | || [O.4] O204_E    ||
+/**
+ * `[E-OPEN-0205 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Incomplete framed Opening hull.
+ */                                                                                                                  // | || [O.4] DOC_O205  ||
+pub const DIAG_OPEN_INCOMPLETE_HULL: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] O205_1    ||
+    DiagLevel::Error, DiagDomain::Opening, 205, Tryte5Trunk::TrapBounds,                                             // | || [O.4] O205_2    ||
+);                                                                                                                   // | || [O.4] O205_E    ||
+/**
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Block 2 capsule self-audit tripwire.
+ */                                                                                                                  // | || [O.4] DOC_O206  ||
+pub const DIAG_OPEN_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] O206_1    ||
+    DiagLevel::Error, DiagDomain::Opening, 206, Tryte5Trunk::Halt,                                                   // | || [O.4] O206_2    ||
+);                                                                                                                   // | || [O.4] O206_E    ||
+/**
+ * `[E-BODY-0301 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Missing Block 3 Body banner or key.
+ */                                                                                                                  // | || [O.4] DOC_B301  ||
+pub const DIAG_BODY_BANNER_MISSING: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] B301_1    ||
+    DiagLevel::Error, DiagDomain::Body, 301, Tryte5Trunk::Rollback,                                                  // | || [O.4] B301_2    ||
+);                                                                                                                   // | || [O.4] B301_E    ||
+/**
+ * `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Block 3 framed/open-border drift.
+ */                                                                                                                  // | || [O.4] DOC_B302  ||
+pub const DIAG_BODY_GEOMETRY_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] B302_1    ||
+    DiagLevel::Error, DiagDomain::Body, 302, Tryte5Trunk::TrapBounds,                                                // | || [O.4] B302_2    ||
+);                                                                                                                   // | || [O.4] B302_E    ||
+/**
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `@body_contract` contradiction.
+ */                                                                                                                  // | || [O.4] DOC_B303  ||
+pub const DIAG_BODY_CONTRACT_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] B303_1    ||
+    DiagLevel::Error, DiagDomain::Body, 303, Tryte5Trunk::TrapParityCrc,                                             // | || [O.4] B303_2    ||
+);                                                                                                                   // | || [O.4] B303_E    ||
+/**
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unit-test or audit leakage in Body.
+ */                                                                                                                  // | || [O.4] DOC_B304  ||
+pub const DIAG_BODY_TEST_LEAK: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] B304_1    ||
+    DiagLevel::Error, DiagDomain::Body, 304, Tryte5Trunk::Rollback,                                                  // | || [O.4] B304_2    ||
+);                                                                                                                   // | || [O.4] B304_E    ||
+/**
+ * `[E-BODY-0305 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unknown or conflicting Block 3 class.
+ */                                                                                                                  // | || [O.4] DOC_B305  ||
+pub const DIAG_BODY_CLASS_CONFLICT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] B305_1    ||
+    DiagLevel::Error, DiagDomain::Body, 305, Tryte5Trunk::Rollback,                                                  // | || [O.4] B305_2    ||
+);                                                                                                                   // | || [O.4] B305_E    ||
+/**
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Block 3 capsule self-audit tripwire.
+ */                                                                                                                  // | || [O.4] DOC_B306  ||
+pub const DIAG_BODY_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] B306_1    ||
+    DiagLevel::Error, DiagDomain::Body, 306, Tryte5Trunk::Halt,                                                      // | || [O.4] B306_2    ||
+);                                                                                                                   // | || [O.4] B306_E    ||
+/**
+ * `[E-AUDT-0401 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Missing Block 4 Audit banner or key.
+ */                                                                                                                  // | || [O.4] DOC_A401  ||
+pub const DIAG_AUDT_BANNER_MISSING: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] A401_1    ||
+    DiagLevel::Error, DiagDomain::Audit, 401, Tryte5Trunk::Rollback,                                                 // | || [O.4] A401_2    ||
+);                                                                                                                   // | || [O.4] A401_E    ||
+/**
+ * `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Block 4 bench/open-border drift.
+ */                                                                                                                  // | || [O.4] DOC_A402  ||
+pub const DIAG_AUDT_GEOMETRY_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] A402_1    ||
+    DiagLevel::Error, DiagDomain::Audit, 402, Tryte5Trunk::TrapBounds,                                               // | || [O.4] A402_2    ||
+);                                                                                                                   // | || [O.4] A402_E    ||
+/**
+ * `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `@audit_contract` contradiction.
+ */                                                                                                                  // | || [O.4] DOC_A403  ||
+pub const DIAG_AUDT_CONTRACT_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] A403_1    ||
+    DiagLevel::Error, DiagDomain::Audit, 403, Tryte5Trunk::TrapParityCrc,                                            // | || [O.4] A403_2    ||
+);                                                                                                                   // | || [O.4] A403_E    ||
+/**
+ * `[E-AUDT-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Destructive mutation or leak in Block 4.
+ */                                                                                                                  // | || [O.4] DOC_A404  ||
+pub const DIAG_AUDT_DESTRUCTIVE_LEAK: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] A404_1    ||
+    DiagLevel::Error, DiagDomain::Audit, 404, Tryte5Trunk::Halt,                                                     // | || [O.4] A404_2    ||
+);                                                                                                                   // | || [O.4] A404_E    ||
+/**
+ * `[E-AUDT-0405 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unknown or conflicting Block 4 class.
+ */                                                                                                                  // | || [O.4] DOC_A405  ||
+pub const DIAG_AUDT_CLASS_CONFLICT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] A405_1    ||
+    DiagLevel::Error, DiagDomain::Audit, 405, Tryte5Trunk::Rollback,                                                 // | || [O.4] A405_2    ||
+);                                                                                                                   // | || [O.4] A405_E    ||
+/**
+ * `[E-AUDT-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Block 4 capsule self-audit tripwire.
+ */                                                                                                                  // | || [O.4] DOC_A406  ||
+pub const DIAG_AUDT_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] A406_1    ||
+    DiagLevel::Error, DiagDomain::Audit, 406, Tryte5Trunk::Halt,                                                     // | || [O.4] A406_2    ||
+);                                                                                                                   // | || [O.4] A406_E    ||
+/**
+ * `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Missing Block 5 Closing banner/key.
+ */                                                                                                                  // | || [O.4] DOC_L501  ||
+pub const DIAG_CLOS_BANNER_MISSING: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] L501_1    ||
+    DiagLevel::Error, DiagDomain::Closing, 501, Tryte5Trunk::Rollback,                                               // | || [O.4] L501_2    ||
+);                                                                                                                   // | || [O.4] L501_E    ||
+/**
+ * `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Block 5 port/open-border drift.
+ */                                                                                                                  // | || [O.4] DOC_L502  ||
+pub const DIAG_CLOS_GEOMETRY_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] L502_1    ||
+    DiagLevel::Error, DiagDomain::Closing, 502, Tryte5Trunk::TrapBounds,                                             // | || [O.4] L502_2    ||
+);                                                                                                                   // | || [O.4] L502_E    ||
+/**
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `@closing_contract` drift.
+ */                                                                                                                  // | || [O.4] DOC_L503  ||
+pub const DIAG_CLOS_CONTRACT_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] L503_1    ||
+    DiagLevel::Error, DiagDomain::Closing, 503, Tryte5Trunk::TrapParityCrc,                                          // | || [O.4] L503_2    ||
+);                                                                                                                   // | || [O.4] L503_E    ||
+/**
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Block 5 leakage or commit-law breach.
+ */                                                                                                                  // | || [O.4] DOC_L504  ||
+pub const DIAG_CLOS_LEAK_OR_COMMIT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] L504_1    ||
+    DiagLevel::Error, DiagDomain::Closing, 504, Tryte5Trunk::Rollback,                                               // | || [O.4] L504_2    ||
+);                                                                                                                   // | || [O.4] L504_E    ||
+/**
+ * `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unknown or conflicting Block 5 class.
+ */                                                                                                                  // | || [O.4] DOC_L505  ||
+pub const DIAG_CLOS_CLASS_CONFLICT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] L505_1    ||
+    DiagLevel::Error, DiagDomain::Closing, 505, Tryte5Trunk::Rollback,                                               // | || [O.4] L505_2    ||
+);                                                                                                                   // | || [O.4] L505_E    ||
+/**
+ * `[E-CLOS-0506 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Block 5 capsule self-audit tripwire.
+ */                                                                                                                  // | || [O.4] DOC_L506  ||
+pub const DIAG_CLOS_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] L506_1    ||
+    DiagLevel::Error, DiagDomain::Closing, 506, Tryte5Trunk::Halt,                                                   // | || [O.4] L506_2    ||
+);                                                                                                                   // | || [O.4] L506_E    ||
+/**
+ * `[E-CORE-0701 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-6 `framework/` hub halt or zero mask.
+ */                                                                                                                  // | || [O.4] DOC_F701  ||
+pub const DIAG_FRWK_HUB_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                               // | || [O.4] F701_1    ||
+    DiagLevel::Error, DiagDomain::Core, 701, Tryte5Trunk::Halt,                                                      // | || [O.4] F701_2    ||
+);                                                                                                                   // | || [O.4] F701_E    ||
+/**
+ * `[E-CORE-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero active Block 1..5 capsules.
+ */                                                                                                                  // | || [O.4] DOC_F702  ||
+pub const DIAG_FRWK_HUB_EMPTY: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] F702_1    ||
+    DiagLevel::Error, DiagDomain::Core, 702, Tryte5Trunk::Rollback,                                                  // | || [O.4] F702_2    ||
+);                                                                                                                   // | || [O.4] F702_E    ||
+/**
+ * `[W-CORE-0703 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial Block 1..5 capsule rollup (`<0x1F`).
+ */                                                                                                                  // | || [O.4] DOC_F703  ||
+pub const DIAG_FRWK_HUB_PARTIAL: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] F703_1    ||
+    DiagLevel::Warn, DiagDomain::Core, 703, Tryte5Trunk::Await,                                                      // | || [O.4] F703_2    ||
+);                                                                                                                   // | || [O.4] F703_E    ||
+/**
+ * `[E-CORE-0704 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: Framework capsule registry drift.
+ */                                                                                                                  // | || [O.4] DOC_F704  ||
+pub const DIAG_FRWK_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk(                                           // | || [O.4] F704_1    ||
+    DiagLevel::Error, DiagDomain::Core, 704, Tryte5Trunk::TrapParityCrc,                                             // | || [O.4] F704_2    ||
+);                                                                                                                   // | || [O.4] F704_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Defines clear error tags (`E-META-0101`) and whether each issue is recoverable.        : || [O.5] HUMAN     ||
 // ||   : For Intermediate Developers: Aligns `Tryte5Trunk` (`243..=255`) 1:1 with Track 0 `sentinels.toml`, separating : || [O.5] INTERMED  ||
 // ||   :   orthogonal subsystem `DiagDomain` prefixes from hardware/DAR syndrome octets cleanly before Block 3 logic.  : || [O.5] INTERMED+ ||
 // ||   : For Senior Engineers & CPI-SI Agents: Pure `#[repr(C)]` Rung-1A types (`OmniDiagCode` 6B, FlightCard 20B),    : || [O.5] ENGINE    ||
-// ||   :   zero upward deps, zero unsafe, and canonical Rung-0/1A `DIAG_*` constants anchored in Static Hemisphere X.  : || [O.5] ENGINE+   ||
+// ||   :   zero upward deps, zero unsafe, and canonical Rung-0/1A/6 `DIAG_*` constants anchored in Static Hemisphere X.: || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
 // ||   : @intake_posture class=rust_opening.lib | zero_deps=true | repr_c=true | zero_unsafe=true | no_leak=true       : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=5 | groups=6                               : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=5 | groups=7                               : || [O.6] POSTURE+  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -1050,6 +1267,12 @@ pub fn codes_self_audit() -> Result<(), &'static str> {                         
         || codes_bounds_probe(242, 1) != CodesStatus::Halt                                                           // | || [A.2] SA_C7     ||
         || codes_bounds_probe(244, 0) != CodesStatus::Rollback                                                       // | || [A.2] SA_C8     ||
         || codes_bounds_probe(244, 10_000) != CodesStatus::Rollback                                                  // | || [A.2] SA_C9     ||
+        || !DIAG_META_BANNER_MISSING.is_valid()                                                                      // | || [A.2] SA_F1     ||
+        || !DIAG_OPEN_POSTURE_DRIFT.is_valid()                                                                       // | || [A.2] SA_F2     ||
+        || !DIAG_BODY_TEST_LEAK.is_valid()                                                                           // | || [A.2] SA_F3     ||
+        || !DIAG_AUDT_DESTRUCTIVE_LEAK.is_valid()                                                                    // | || [A.2] SA_F4     ||
+        || !DIAG_CLOS_CONTRACT_DRIFT.is_valid()                                                                      // | || [A.2] SA_F5     ||
+        || !DIAG_FRWK_HUB_HALT.is_valid()                                                                            // | || [A.2] SA_F6     ||
     {                                                                                                                // | || [A.2] SA_CB     ||
         return Err("[E-CORE-0103] error::codes self-audit failed: parity or format drifted");                        // | || [A.2] SA_ERR    ||
     }                                                                                                                // | || [A.2] SA_CE     ||

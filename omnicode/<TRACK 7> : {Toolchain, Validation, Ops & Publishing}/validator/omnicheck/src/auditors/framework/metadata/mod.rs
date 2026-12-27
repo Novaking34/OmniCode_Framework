@@ -1,3320 +1,781 @@
-// =============================================================================
-// BLOCK 1: METADATA BLOCK
-// ( Track 7 Sovereign Metadata Vault, Three-Tier & CMake Format Auditor )
-// =============================================================================
-// @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-// @file          validator/omnicheck/src/auditors/framework/metadata/mod.rs
-// @id            omnicode.track7.validator.omnicheck.auditors.metadata
-// @layer         Track 7: Automated Toolchain - Sovereign Metadata Auditor
-// @archetype     operational | sovereign_metadata_validator
-// @version       0.2.0-dev
-// @coordinate    20% of Cycle 0 toward 1.0.0
-// @interface_rev Rev 5
-// @created       2026-11-22
-// @updated       2026-12-24
-// @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-// @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Track 7 Structural Validator (`omnicheck`)
-// @role          Classify Metadata Conformance, Validate 140-Col Vaults & Seals
-// @maturity      Rev 5 5-Block Hardened | 3-Tier Sovereign Metadata Auditor
-// @chassis       zero-deps | Rust 2024 std-only
-// @scale         O(N) single-pass Block 1/5 Vault extractor + O(1) seal check
-// @seams         in: core + rules + scripture | out: all format auditors + cli
-// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Classifies every audited file into -1:ROLLBACK (FAILED),
-//                   0:PASSED_OUTDATED, or +1:STANDARD cleanly.
-//                3. Verifies 140-col Z-relief Vault geometry (120 + 20) &
-//                   live Track 3 OMNI-SEAL-V1 (TESTING) decryption when claimed.
-//
-// PURPOSE & ARCHITECTURAL ROLE:
-//   Centralizes Block 1 / Block 5 Metadata Vault auditing across all OmniCode
-//   file formats (`.toml`, `.frame`, `.slate`, `CMakeLists.txt`, `.adoc`, `.rs`,
-//   `.c`/`.h`, `.omni`/`.tape`, `.tablet`) while respecting each format's syntax
-//   skin, distinguishing outdated-but-clean Rev 5 files from hard failures or
-//   full 140-col Sovereign Vellum STANDARD vaults.
-//
-//   ### For Everyday Builders & Non-Programmers:
-//   Prevents breaking older valid files during an upgrade while clearly marking
-//   which files pass as legacy (`0:PASSED_OUTDATED`), which pass the full new
-//   standard (`+1:STANDARD`), and which have broken fields (`-1:ROLLBACK`).
-//
-//   ### For Systems Programmers & Validator Architects:
-//   Performs unified border-stripping over native comment skins, validates
-//   `140`-col / col-120 gutter pillar alignment (`Z=+1 / Z=0 / Z=-1`), verifies
-//   `YYYY-MM-DD` lifecycle causality, and invokes `scripture::unseal_metadata_payload`
-//   against Track 3 KJV/WEB witness texts + Block 5 WEB Decrypting Echoes.
-// =============================================================================
-
-//! Sovereign Vellum Metadata Vault & three-tier conformance auditor.
-
-// =============================================================================
-// BLOCK 2: OPENING BLOCK
-// ( Auditor Identifier, Format Taxonomy & Extracted Metadata Structs )
-// =============================================================================
-
-use std::collections::BTreeMap;
-use std::path::Path;
-
-use crate::common::contracts::parse_contract_kv_tokens;
-use crate::common::lex::is_multiline_doc_window_open;
-pub(crate) use crate::common::vault::{contains_z_compact, strip_metadata_line_decor};
-use crate::core::{
-    AuditScope, CheckReport, ColumnZone, GroupCoord, MetadataTier, SubsectionCoord,
-    audit_subsection_group_hierarchy, find_open_border_adoc_span, inspect_framed_code_line,
-    is_block_banner_line, is_open_border_beam, is_supported_vault_width,
-    strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
-};
-use crate::rules::RuleSet;
-use crate::scripture::{
-    SealMode, SealVersion, compute_file_shape_digest, detect_seal_version,
-    discover_scripture_root, group_for_file_id_from_default_ledger, is_valid_seal_v1_syntax,
-    is_valid_seal_v2_syntax, legacy_combinator_gaps_from_default_ledger,
-    load_witness_from_store, load_witness_v1_compat, unseal_metadata_payload_v1,
-    unseal_metadata_payload_v2_with_declared_third, validate_distinct_witness_refs,
-};
-
-/// Canonical module identifier registered inside `ACTIVE_AUDITORS`.
-pub const METADATA_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.metadata";
-
-/// Language skin classification guiding format-aware metadata extraction.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum MetadataFileKind {
-    /// AsciiDoc manual or specification (`.adoc`).
-    Adoc,
-    /// Markdown manual, README storefront, or Cognitive BIOS document (`.md`).
-    Md,
-    /// TOML manifest or rule data contract (`.toml`).
-    Toml,
-    /// Sealed 100-column Sovereign Vellum vault (`.tablet`).
-    Tablet,
-    /// Architectural context timber frame (`.frame`).
-    Frame,
-    /// Double-bracket working roster (`.slate`).
-    Slate,
-    /// CMake build orchestration manifest (`CMakeLists.txt`).
-    Cmake,
-    /// GNU Make command-base orchestrator or forwarder (`Makefile`, `*.mk`).
-    Makefile,
-    /// Rust source or test module (`.rs`).
-    Rust,
-    /// Go source or test module (`.go`).
-    Go,
-    /// C or C++ header or source (`.c`, `.h`, `.cpp`, `.hpp`).
-    C,
-    /// Native OmniCode object or ribbon source (`.omni`, `.tape`).
-    OmniTape,
-}
-
-impl MetadataFileKind {
-    /// Detects [`MetadataFileKind`] deterministically from file name or extension.
-    pub fn from_path(path: &Path) -> Self {
-        let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-        if name == "CMakeLists.txt" || name.ends_with(".cmake") {
-            return Self::Cmake;
-        }
-        if name == "Makefile"
-            || name == "GNUmakefile"
-            || name.starts_with("Makefile.")
-            || name.ends_with(".mk")
-        {
-            return Self::Makefile;
-        }
-        if name == "go.mod" {
-            return Self::Go;
-        }
-        match path.extension().and_then(|s| s.to_str()).unwrap_or("") {
-            "adoc" => Self::Adoc,
-            "md" | "markdown" => Self::Md,
-            "toml" => Self::Toml,
-            "tablet" => Self::Tablet,
-            "frame" => Self::Frame,
-            "slate" => Self::Slate,
-            "rs" => Self::Rust,
-            "go" => Self::Go,
-            "c" | "h" | "cpp" | "hpp" => Self::C,
-            "omni" | "tape" => Self::OmniTape,
-            _ => Self::Toml,
-        }
-    }
-
-    /// Returns `true` when this format supports full `140`-col Block 1 Vaults.
-    pub const fn supports_vault_140(self) -> bool {
-        let _ = self;
-        true
-    }
-
-    /// Canonical format tag mixed into `ALGO-02` `V2` `shape_digest`.
-    pub const fn shape_tag(self) -> &'static str {
-        match self {
-            Self::Adoc => "adoc",
-            Self::Md => "md",
-            Self::Toml => "toml",
-            Self::Tablet => "tablet",
-            Self::Frame => "frame",
-            Self::Slate => "slate",
-            Self::Cmake => "cmake",
-            Self::Makefile => "makefile",
-            Self::Rust => "rust",
-            Self::Go => "go",
-            Self::C => "c",
-            Self::OmniTape => "omnitape",
-        }
-    }
-}
-
-/// Extracted Block 1 & Block 5 Sovereign Metadata attributes for one file.
-#[derive(Debug, Clone, Default)]
-pub struct ExtractedMetadata {
-    /// Key-value `@tag` map (lowercased key without `@`, trimmed value).
-    pub tags: BTreeMap<String, String>,
-    /// Optional explicit `@group` tag anchoring `ALGO-02` cluster affinity.
-    pub group: Option<String>,
-    /// Any explicitly declared `@key` lines with empty values (`line_no, tag`).
-    pub empty_tags: Vec<(usize, String)>,
-    /// Line number if legacy single `@date` tag is present.
-    pub bare_date_line: Option<usize>,
-    /// Detected `M.1`..`M.8` chamber markers inside Block 1.
-    pub modules_found: Vec<String>,
-    /// Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 1.
-    pub z_markers_found: Vec<String>,
-    /// True if dual-audience `PURPOSE & ARCHITECTURAL ROLE` is present in Block 1.
-    pub has_purpose_dual_audience: bool,
-    /// True if tri-audience (`Everyday` + `Intermediate` + `Systems/Senior/CPI-SI`) appears.
-    pub has_tri_audience: bool,
-    /// True if Block 1 opens a Sovereign (`140` or `143`-col) `+===...===+` hull.
-    pub has_140_vault_hull: bool,
-    /// Detected width of the Block 1 Sovereign hull (`140`, `143`, or `0` if unframed).
-    pub detected_vault_cols: usize,
-    /// Line-level geometry faults observed inside a declared Block 1 Sovereign Vault.
-    pub vault_geometry_errors: Vec<(usize, String)>,
-    /// True when `BLOCK 1:` banner exists in the buffer.
-    pub has_block1_banner: bool,
-    /// True when `BLOCK 5:` banner exists in the buffer.
-    pub has_block5_banner: bool,
-    /// True when Block 1 explicitly declares skeleton / minimal / wireframe mode.
-    pub has_skeleton_marker: bool,
-    /// True if Block 5 holds a legacy WEB Echo (`@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`).
-    pub has_block5_web_echo: bool,
-    /// Extracted Block 5 legacy WEB echo line content.
-    pub block5_echo_line: String,
-    /// True if Block 5 holds a triadic V2 3rd key
-    /// (`@scripture_third_key` / `[SCRIPTURE:THIRD:KEY]`).
-    pub has_block5_third_key: bool,
-    /// Extracted Block 5 `@scripture_third_key` line content.
-    pub block5_third_key_line: String,
-    /// Exploratory domain `@tag` keys declared beyond the 24 canonical Vault tags.
-    pub custom_tags: Vec<String>,
-    /// True if Block 1 declares `[M.0]` Metadata Index / TOC (`meta_require_index_m0`).
-    pub has_m0_index: bool,
-    /// True if Block 1 declares `[M.9]` Metadata Contract gate (`meta_require_metadata_contract`).
-    pub has_m9_contract: bool,
-    /// True if Block 1 declares `METADATA --> OPENING` flow arrow (`meta_require_flow_arrow`).
-    pub has_flow_arrow: bool,
-    /// Extracted `@metadata_contract` payload when declared inside Block 1.
-    pub metadata_contract_line: Option<String>,
-    /// True when `@metadata_contract` explicitly includes `no_leak=true`.
-    pub has_metadata_contract_no_leak: bool,
-    /// Optional exploratory Block 1 chambers (`M.10`..`M.99`, `M.X`) beyond `M.0`..`M.9`.
-    pub exploratory_modules: Vec<String>,
-    /// Extracted 3-level `Subsection` coordinates (`M.y.z`) inside Block 1.
-    pub subsections_found: Vec<SubsectionCoord>,
-    /// Extracted 4-level `Group` coordinates (`M.y.z.<g>`) inside Block 1.
-    pub groups_found: Vec<GroupCoord>,
-    /// True when Block 1 uses modern `100`-col tagged open-border ceilings/floors.
-    pub is_open_border_doc: bool,
-}
-
-/// Complete quad-state Block 1 assessment outcome for a single audited file.
-#[derive(Debug, Clone)]
-pub struct MetadataAssessment {
-    /// Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
-    pub tier: MetadataTier,
-    /// Parsed Sovereign Metadata fields and geometry flags.
-    pub extracted: ExtractedMetadata,
-    /// Explicit upgrade debt reasons when `tier != Standard`.
-    pub gaps: Vec<String>,
-    /// `true` when live Track 4 cryptographic unseal ran and succeeded.
-    pub seal_verified_crypto: bool,
-}
-
-// =============================================================================
-// BLOCK 3: BODY BLOCK
-// ( Extraction, 140-Col Z-Depth Geometry, Seal Verification & CMake Auditor )
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 3.1: Format-Aware Block 1 / Block 5 Metadata Extractor
-// -----------------------------------------------------------------------------
-
-/// Extracts Block 1 tags, M.1..M.8 chambers, Z-markers, `140`-col geometry,
-/// and Block 5 WEB Echoes cleanly across any OmniCode language skin.
-pub fn extract_metadata_with_rules(
-    text: &str,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-) -> ExtractedMetadata {
-    let mut meta = ExtractedMetadata::default();
-    let lines: Vec<&str> = text.lines().collect();
-
-    let block2_idx = lines
-        .iter()
-        .position(|l| is_block_banner_line(l, "BLOCK 2:"))
-        .unwrap_or(lines.len());
-    let block5_opt = lines.iter().position(|l| is_block_banner_line(l, "BLOCK 5:"));
-    let block5_idx = block5_opt.unwrap_or(lines.len());
-    meta.has_block5_banner = block5_opt.is_some();
-
-    let block1_lines = &lines[..block2_idx];
-    meta.has_block1_banner = block1_lines
-        .iter()
-        .any(|l| is_block_banner_line(l, "BLOCK 1:"));
-    if kind.supports_vault_140() {
-        inspect_block1_vault_geometry(block1_lines, kind, rules, &mut meta);
-    }
-    let (subs, grps, h_errs) = audit_subsection_group_hierarchy('M', block1_lines, 1);
-    meta.subsections_found = subs;
-    meta.groups_found = grps;
-    meta.vault_geometry_errors.extend(h_errs);
-
-    let mut has_purpose = false;
-    let mut has_everyday = false;
-    let mut has_intermediate = false;
-    let mut has_systems = false;
-    let mut active_multiline_tag: Option<String> = None;
-    let mut adoc_raw_attrs: BTreeMap<String, String> = BTreeMap::new();
-    let mut saw_adoc_title = false;
-    let mut idx = 0usize;
-
-    while idx < block1_lines.len() {
-        let raw_line = block1_lines[idx];
-        let line_no = idx + 1;
-        let trimmed_raw = raw_line.trim();
-        let inner = strip_metadata_line_decor(raw_line, rules.vault_cols);
-        if raw_line.contains("SKELETON") || raw_line.contains("MINIMAL SKELETON") {
-            meta.has_skeleton_marker = true;
-        }
-
-        expand_module_range_tokens(&inner, &rules.meta_standard_modules, &mut meta.modules_found);
-        for m in &rules.meta_standard_modules {
-            if contains_module_token(&inner, m) && !meta.modules_found.contains(m) {
-                meta.modules_found.push(m.clone());
-            }
-        }
-        if contains_module_token(&inner, "M.0") {
-            meta.has_m0_index = true;
-        }
-        if contains_module_token(&inner, "M.9") {
-            meta.has_m9_contract = true;
-        }
-        if raw_line.contains("METADATA --> OPENING") || inner.contains("METADATA --> OPENING") {
-            meta.has_flow_arrow = true;
-        }
-        if let Some(ext_m) = extract_exploratory_module(&inner)
-            && !meta.exploratory_modules.contains(&ext_m)
-        {
-            meta.exploratory_modules.push(ext_m);
-        }
-        for z in &rules.meta_z_markers {
-            if (raw_line.contains(z.as_str()) || contains_z_compact(raw_line, z))
-                && !meta.z_markers_found.contains(z)
-            {
-                meta.z_markers_found.push(z.clone());
-            }
-        }
-
-        if inner.contains("PURPOSE & ARCHITECTURAL ROLE")
-            || inner.contains("DUAL-AUDIENCE PURPOSE")
-            || inner.contains("TRI-AUDIENCE")
-        {
-            has_purpose = true;
-        }
-        if inner.contains("For Everyday") || inner.contains("Everyday:") {
-            has_everyday = true;
-        }
-        if inner.contains("For Intermediate") || inner.contains("Intermediate:") {
-            has_intermediate = true;
-        }
-        if inner.contains("For Systems")
-            || inner.contains("For Senior")
-            || inner.contains("CPI-SI")
-            || inner.contains("Architect")
-            || inner.contains("Systems:")
-            || inner.contains("Systems :")
-        {
-            has_systems = true;
-        }
-
-        if kind == MetadataFileKind::Adoc {
-            if trimmed_raw.starts_with("= ") && !saw_adoc_title {
-                saw_adoc_title = true;
-                if idx + 1 < block1_lines.len() {
-                    let next_t = block1_lines[idx + 1].trim();
-                    if !next_t.is_empty()
-                        && !next_t.starts_with("//")
-                        && !next_t.starts_with(':')
-                    {
-                        meta.tags
-                            .entry("author".to_string())
-                            .or_insert_with(|| next_t.to_string());
-                    }
-                }
-            } else if let Some(after_colon) = trimmed_raw.strip_prefix(':')
-                && let Some((attr_raw, val_first)) = after_colon.split_once(':')
-            {
-                let attr_name = attr_raw.trim().to_ascii_lowercase();
-                if !attr_name.is_empty()
-                    && attr_name
-                        .bytes()
-                        .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
-                {
-                    let mut val_joined = val_first.trim().to_string();
-                    while val_joined.ends_with(" \\") && idx + 1 < block1_lines.len() {
-                        val_joined.truncate(val_joined.len() - 2);
-                        idx += 1;
-                        let cont = block1_lines[idx].trim();
-                        if !val_joined.is_empty() && !cont.is_empty() {
-                            val_joined.push(' ');
-                        }
-                        val_joined.push_str(cont);
-                    }
-                    let expanded = resolve_adoc_attr_refs(&val_joined, &adoc_raw_attrs);
-                    adoc_raw_attrs.insert(attr_name.clone(), expanded.clone());
-                    record_doc_attr_tag(
-                        &attr_name,
-                        &expanded,
-                        &mut meta,
-                        &mut has_purpose,
-                        &mut has_everyday,
-                        &mut has_intermediate,
-                        &mut has_systems,
-                    );
-                    active_multiline_tag = None;
-                    idx += 1;
-                    continue;
-                }
-            }
-        }
-
-        if let Some(after_at) = inner.strip_prefix('@') {
-            let parsed_key = parse_at_tag_line(after_at, line_no, kind, &mut meta);
-            if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
-                if meta.tags.contains_key("purpose_layman") {
-                    has_purpose = true;
-                    has_everyday = true;
-                }
-                if meta.tags.contains_key("purpose_intermediate") {
-                    has_purpose = true;
-                    has_intermediate = true;
-                }
-                if meta.tags.contains_key("purpose_expert") {
-                    has_purpose = true;
-                    has_systems = true;
-                }
-            }
-            active_multiline_tag = parsed_key.filter(|k| is_multiline_metadata_key(k));
-        } else if is_multiline_break_line(&inner) {
-            active_multiline_tag = None;
-        } else if let Some(ref key) = active_multiline_tag
-            && let Some(existing) = meta.tags.get_mut(key)
-        {
-            if !existing.is_empty() {
-                existing.push(' ');
-            }
-            existing.push_str(&inner);
-        }
-        idx += 1;
-    }
-
-    for tag_key in ["archetype", "maturity"] {
-        if let Some(val) = meta.tags.get(tag_key) {
-            let low = val.to_ascii_lowercase();
-            if low.contains("skeleton") || low.contains("minimal") || low.contains("wireframe") {
-                meta.has_skeleton_marker = true;
-            }
-        }
-    }
-
-    if kind == MetadataFileKind::Tablet {
-        extract_tablet_fallback_tags(block1_lines, &mut meta);
-    }
-    if let Some(contract_raw) = meta.tags.get("metadata_contract") {
-        let trimmed = contract_raw.trim().to_string();
-        meta.has_metadata_contract_no_leak = parse_contract_kv_tokens(&trimmed)
-            .is_some_and(|pairs| pairs.iter().any(|(k, v)| *k == "no_leak" && *v == "true"));
-        meta.metadata_contract_line = Some(trimmed);
-    }
-    let std_tags = rules.all_standard_metadata_tags();
-    meta.custom_tags = meta
-        .tags
-        .keys()
-        .filter(|k| k.as_str() != "metadata_contract" && !std_tags.contains(&k.as_str()))
-        .cloned()
-        .collect();
-    meta.has_purpose_dual_audience = has_purpose && has_everyday && has_systems;
-    meta.has_tri_audience = has_purpose && has_everyday && has_intermediate && has_systems;
-
-    for raw_line in &lines[block5_idx..] {
-        let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
-        if clean.starts_with("@scripture_third_key")
-            || clean.starts_with("@scripture-third-key")
-            || clean.contains("[SCRIPTURE:THIRD:KEY]")
-            || clean.starts_with("scripture_third_key")
-            || clean.starts_with("scripture-third-key")
-        {
-            meta.has_block5_third_key = true;
-            if meta.block5_third_key_line.is_empty() {
-                meta.block5_third_key_line = clean;
-            }
-        } else if clean.starts_with("@scripture_web_echo")
-            || clean.contains("[SCRIPTURE:WEB:ECHO]")
-            || clean.starts_with("scripture_web_echo")
-        {
-            meta.has_block5_web_echo = true;
-            if meta.block5_echo_line.is_empty() {
-                meta.block5_echo_line = clean;
-            }
-        }
-    }
-
-    meta
-}
-
-/// Checks whether `line` contains module token like `M.1:` or `[M.1]`.
-fn contains_module_token(line: &str, module_id: &str) -> bool {
-    let colon = format!("{module_id}:");
-    let bracket = format!("[{module_id}]");
-    let space = format!("{module_id} ");
-    line.contains(&colon) || line.contains(&bracket) || line.contains(&space)
-}
-
-/// Detects optional exploratory Block 1 chambers (`M.10`..`M.99` or `M.X`).
-fn extract_exploratory_module(line: &str) -> Option<String> {
-    let bytes = line.as_bytes();
-    let mut i = 0usize;
-    while i + 2 < bytes.len() {
-        if bytes[i] == b'M' && bytes[i + 1] == b'.' {
-            let prev_ok = i == 0 || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_');
-            let mut j = i + 2;
-            if bytes[j] == b'X'
-                && (j + 1 >= bytes.len() || matches!(bytes[j + 1], b':' | b']' | b' '))
-            {
-                if prev_ok {
-                    return Some("M.X".to_string());
-                }
-            } else {
-                while j < bytes.len() && bytes[j].is_ascii_digit() {
-                    j += 1;
-                }
-                if prev_ok
-                    && j > i + 2
-                    && j < bytes.len()
-                    && matches!(bytes[j], b':' | b']' | b' ')
-                    && let Ok(n) = line[i + 2..j].parse::<usize>()
-                    && n >= 10
-                {
-                    return Some(format!("M.{n}"));
-                }
-            }
-        }
-        i += 1;
-    }
-    None
-}
-
-fn is_multiline_metadata_key(key: &str) -> bool {
-    !matches!(
-        key,
-        "id" | "group"
-            | "file"
-            | "project"
-            | "layer"
-            | "archetype"
-            | "ontology"
-            | "version"
-            | "coordinate"
-            | "interface_rev"
-            | "created"
-            | "updated"
-            | "repository"
-            | "date"
-            | "scripture_kjv"
-            | "scripture_web"
-            | "scripture_seal"
-            | "wx_safe"
-            | "stratum"
-            | "schema_kind"
-            | "generator"
-            | "format"
-            | "width_ladder"
-            | "envelope"
-            | "metadata_contract"
-    )
-}
-
-fn is_multiline_break_line(inner: &str) -> bool {
-    inner.is_empty()
-        || inner.starts_with('+')
-        || inner.starts_with("- -")
-        || inner.starts_with("---")
-        || inner.starts_with("===")
-        || inner.starts_with('"')
-        || inner.starts_with("Coordinates:")
-        || inner.starts_with("PURPOSE")
-        || inner.starts_with("For Everyday")
-        || inner.starts_with("For Intermediate")
-        || inner.starts_with("For Senior")
-        || inner.starts_with("For Systems")
-        || inner.starts_with("For Verifiers")
-        || inner.starts_with("ROOM ")
-        || inner.starts_with("BLOCK ")
-        || inner.starts_with("FILE:")
-        || inner.starts_with("M.")
-}
-
-fn expand_module_range_tokens(line: &str, std_mods: &[String], out: &mut Vec<String>) {
-    let bytes = line.as_bytes();
-    let mut i = 0usize;
-    while i + 5 < bytes.len() {
-        if bytes[i] == b'M' && bytes[i + 1] == b'.' && bytes[i + 2].is_ascii_digit() {
-            let start = (bytes[i + 2] - b'0') as usize;
-            if bytes[i + 3] == b'.'
-                && bytes[i + 4] == b'.'
-                && i + 7 < bytes.len()
-                && bytes[i + 5] == b'M'
-                && bytes[i + 6] == b'.'
-                && bytes[i + 7].is_ascii_digit()
-            {
-                let end = (bytes[i + 7] - b'0') as usize;
-                if end >= start {
-                    for n in start..=end {
-                        let tok = format!("M.{n}");
-                        if std_mods.contains(&tok) && !out.contains(&tok) {
-                            out.push(tok);
-                        }
-                    }
-                }
-            }
-        }
-        i += 1;
-    }
-}
-
-pub use crate::core::is_md_v2_seal_exempt_line;
-
-fn normalize_doc_meta_key(raw_key: &str, kind: MetadataFileKind) -> String {
-    let norm = raw_key.trim_end_matches(':').replace('-', "_");
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
-        let mapped = norm.strip_prefix("doc_").unwrap_or(&norm);
-        match mapped {
-            "meta_contract" => "metadata_contract".to_string(),
-            "scripture_principle" => "principle".to_string(),
-            other => other.to_string(),
-        }
-    } else {
-        norm
-    }
-}
-
-fn resolve_adoc_attr_refs(val: &str, attrs: &BTreeMap<String, String>) -> String {
-    let mut out = String::with_capacity(val.len());
-    let mut rest = val;
-    while let Some(open) = rest.find('{') {
-        out.push_str(&rest[..open]);
-        let after = &rest[open + 1..];
-        if let Some(close) = after.find('}') {
-            let name = after[..close].trim().to_ascii_lowercase();
-            if let Some(rep) = attrs.get(&name) {
-                out.push_str(rep);
-            } else {
-                out.push('{');
-                out.push_str(&after[..close]);
-                out.push('}');
-            }
-            rest = &after[close + 1..];
-        } else {
-            out.push_str(&rest[open..]);
-            return out;
-        }
-    }
-    out.push_str(rest);
-    out
-}
-
-fn record_doc_attr_tag(
-    attr_name: &str,
-    val: &str,
-    meta: &mut ExtractedMetadata,
-    has_purpose: &mut bool,
-    has_everyday: &mut bool,
-    has_intermediate: &mut bool,
-    has_systems: &mut bool,
-) {
-    let key = normalize_doc_meta_key(attr_name, MetadataFileKind::Adoc);
-    if key == "purpose_layman" && !val.is_empty() {
-        *has_purpose = true;
-        *has_everyday = true;
-    } else if key == "purpose_intermediate" && !val.is_empty() {
-        *has_purpose = true;
-        *has_intermediate = true;
-    } else if key == "purpose_expert" && !val.is_empty() {
-        *has_purpose = true;
-        *has_systems = true;
-    }
-    if key == "group" && !val.is_empty() {
-        meta.group = Some(val.to_string());
-    }
-    if !val.is_empty() {
-        meta.tags.entry(key).or_insert_with(|| val.to_string());
-    }
-}
-
-fn parse_at_tag_line(
-    after_at: &str,
-    line_no: usize,
-    kind: MetadataFileKind,
-    meta: &mut ExtractedMetadata,
-) -> Option<String> {
-    if let Some(cont) = after_at.strip_prefix("metadata_contract+") {
-        let rest = cont.trim();
-        if !rest.is_empty() {
-            let entry = meta
-                .tags
-                .entry("metadata_contract".to_string())
-                .or_default();
-            if !entry.is_empty() {
-                entry.push_str(" | ");
-            }
-            entry.push_str(rest);
-        }
-        return None;
-    }
-    let mut split_at = after_at.len();
-    for (idx, b) in after_at.bytes().enumerate() {
-        if !(b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {
-            split_at = idx;
-            break;
-        }
-    }
-    let raw_key = after_at[..split_at].to_ascii_lowercase();
-    let key = normalize_doc_meta_key(&raw_key, kind);
-    if key.is_empty() {
-        return None;
-    }
-    let mut val = after_at[split_at..].trim();
-    for op in [":=", "=>", ":", "="] {
-        if let Some(rest) = val.strip_prefix(op) {
-            val = rest.trim();
-            break;
-        }
-    }
-    if val.len() >= 2 && val.starts_with('"') && val.ends_with('"') {
-        val = val[1..val.len() - 1].trim();
-    }
-    if key == "date" {
-        meta.bare_date_line = Some(line_no);
-    }
-    if val.is_empty() {
-        if key != "invariants" {
-            meta.empty_tags.push((line_no, key));
-        }
-        return None;
-    }
-    if key == "group" {
-        meta.group = Some(val.to_string());
-    }
-    meta.tags.entry(key.clone()).or_insert_with(|| val.to_string());
-    Some(key)
-}
-
-fn extract_tablet_fallback_tags(block1_lines: &[&str], meta: &mut ExtractedMetadata) {
-    for line in block1_lines {
-        if line.len() != 100 || !line.starts_with("| | ") {
-            continue;
-        }
-        let inner = line[4..74].trim();
-        if let Some((k, v)) = inner.split_once(':') {
-            let key = k.trim().to_ascii_lowercase();
-            let val = v.trim();
-            if !key.is_empty() && !val.is_empty() {
-                meta.tags
-                    .entry(key)
-                    .or_insert_with(|| val.to_string());
-            }
-        }
-    }
-}
-
-fn inspect_block1_vault_geometry(
-    block1_lines: &[&str],
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    meta: &mut ExtractedMetadata,
-) {
-    let is_wide_cap = |l: &&str| -> bool {
-        let b = strip_vault_comment_prefix(l);
-        l.len() > rules.max_line_cols
-            && b.starts_with("+===")
-            && b.ends_with('+')
-            && b.len() > rules.max_line_cols
-    };
-
-    let Some(open_idx) = block1_lines.iter().position(is_wide_cap) else {
-        if kind == MetadataFileKind::Adoc {
-            let b1_ln = block1_lines
-                .iter()
-                .position(|l| is_block_banner_line(l, "BLOCK 1:"))
-                .map_or(usize::MAX, |i| i + 1);
-            if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
-                block1_lines,
-                b1_ln,
-                block1_lines.len() + 1,
-                rules.adoc_ceiling_cols,
-            ) {
-                meta.has_140_vault_hull = true;
-                meta.detected_vault_cols = block1_lines[start_ln - 1].len();
-                meta.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
-                    block1_lines[start_ln - 1],
-                    rules.adoc_ceiling_cols,
-                );
-                let span_limit = if meta.is_open_border_doc {
-                    rules.adoc_max_line_cols
-                } else {
-                    crate::core::effective_adoc_max_line_cols(
-                        &block1_lines.join("\n"),
-                        rules,
-                    )
-                };
-                meta.vault_geometry_errors.extend(inspect_open_border_adoc_span(
-                    &block1_lines[start_ln - 1..end_ln],
-                    start_ln,
-                    "Vault",
-                    rules.adoc_ceiling_cols,
-                    span_limit,
-                ));
-            } else if let Some((idx, _)) = block1_lines
-                .iter()
-                .enumerate()
-                .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
-            {
-                meta.has_140_vault_hull = true;
-                meta.vault_geometry_errors.push((
-                    idx + 1,
-                    "Block 1 Open-Border Vault opens without closing `===...===` floor".into(),
-                ));
-            }
-        } else if kind == MetadataFileKind::Md {
-            let b1_ln = block1_lines
-                .iter()
-                .position(|l| is_block_banner_line(l, "BLOCK 1:"))
-                .map_or(usize::MAX, |i| i + 1);
-            if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
-                block1_lines,
-                b1_ln,
-                block1_lines.len() + 1,
-                rules.md_ceiling_cols,
-            ) {
-                meta.has_140_vault_hull = true;
-                meta.is_open_border_doc = true;
-                meta.detected_vault_cols = block1_lines[start_ln - 1].len();
-                for (rel_idx, &raw_line) in block1_lines[start_ln - 1..end_ln].iter().enumerate() {
-                    let ln = start_ln + rel_idx;
-                    if raw_line.len() > rules.md_max_line_cols
-                        && !is_md_v2_seal_exempt_line(raw_line)
-                    {
-                        meta.vault_geometry_errors.push((
-                            ln,
-                            format!(
-                                "Vault open-border line {} cols exceeds {} cols",
-                                raw_line.len(),
-                                rules.md_max_line_cols
-                            ),
-                        ));
-                    }
-                    let tr = raw_line.trim();
-                    if tr.starts_with("||") || tr.ends_with("||") {
-                        meta.vault_geometry_errors.push((
-                            ln,
-                            "Vault open-border frame forbids vertical '||' side walls".into(),
-                        ));
-                    }
-                }
-            }
-        }
-        return;
-    };
-    meta.has_140_vault_hull = true;
-    let span_cols = if is_supported_vault_width(block1_lines[open_idx].len(), rules.vault_cols) {
-        block1_lines[open_idx].len()
-    } else {
-        rules.vault_cols
-    };
-    meta.detected_vault_cols = span_cols;
-
-    let mut close_idx = open_idx;
-    for (idx, raw_line) in block1_lines.iter().enumerate().skip(open_idx + 1) {
-        let b = strip_vault_comment_prefix(raw_line);
-        if b.starts_with("+==[") {
-            break;
-        }
-        if is_wide_cap(raw_line) {
-            close_idx = idx;
-        } else if !(b.starts_with("||") || b.starts_with('|') || b.starts_with('+')) {
-            break;
-        }
-    }
-    if close_idx <= open_idx {
-        meta.vault_geometry_errors.push((
-            open_idx + 1,
-            "Block 1 Sovereign Vault opens without closing `+===...===+` cap".into(),
-        ));
-        return;
-    }
-
-    meta.vault_geometry_errors.extend(inspect_sovereign_140_span(
-        &block1_lines[open_idx..=close_idx],
-        open_idx + 1,
-        "Vault",
-        span_cols,
-    ));
-}
-
-/// Validates exact `vault_cols` width (`143` or transitional `140`), `||` pillar
-/// continuity, right `||` walls, and Multi-Line Docstring Windows across a Sovereign span.
-pub(crate) fn inspect_sovereign_140_span(
-    span: &[&str],
-    start_line_no: usize,
-    label: &str,
-    vault_cols: usize,
-) -> Vec<(usize, String)> {
-    let mut errs = Vec::new();
-    let p = vault_pillar_idx_for_width(vault_cols);
-    let pillar_col_1b = p + 1;
-    let mut in_multiline_doc = false;
-    for (rel_idx, raw_line) in span.iter().enumerate() {
-        let line_no = start_line_no + rel_idx;
-        if !in_multiline_doc && is_multiline_doc_window_open(raw_line) {
-            if raw_line.len() > crate::core::MAX_LINE_COLS {
-                errs.push((
-                    line_no,
-                    format!(
-                        "{label} multi-line docstring open line {} cols exceeds {} cols",
-                        raw_line.len(),
-                        crate::core::MAX_LINE_COLS
-                    ),
-                ));
-            } else if raw_line.len() != raw_line.trim_end().len() {
-                errs.push((
-                    line_no,
-                    format!("{label} multi-line docstring line carries trailing whitespace"),
-                ));
-            }
-            in_multiline_doc = true;
-            continue;
-        }
-        if in_multiline_doc {
-            if raw_line.contains("*/") {
-                in_multiline_doc = false;
-                // Closing `*/ ... // | || [TAG] ||` falls through to normal 143-col rail check.
-            } else if raw_line.contains("||") || raw_line.trim_start().starts_with("//") {
-                errs.push((
-                    line_no,
-                    format!(
-                        "{label} unclosed multi-line docstring window collided with frame border"
-                    ),
-                ));
-                in_multiline_doc = false;
-                continue;
-            } else {
-                if raw_line.len() > crate::core::MAX_LINE_COLS {
-                    errs.push((
-                        line_no,
-                        format!(
-                            "{label} multi-line docstring line {} cols exceeds {} cols",
-                            raw_line.len(),
-                            crate::core::MAX_LINE_COLS
-                        ),
-                    ));
-                } else if !raw_line.trim_start().starts_with('*') {
-                    errs.push((
-                        line_no,
-                        format!("{label} multi-line docstring interior line must begin with '*'"),
-                    ));
-                } else if raw_line.len() != raw_line.trim_end().len() {
-                    errs.push((
-                        line_no,
-                        format!("{label} multi-line docstring line carries trailing whitespace"),
-                    ));
-                }
-                continue;
-            }
-        }
-        if raw_line.len() != vault_cols {
-            errs.push((
-                line_no,
-                format!(
-                    "Sovereign {label} line width {} != canonical {vault_cols} cols",
-                    raw_line.len()
-                ),
-            ));
-            continue;
-        }
-        let b = raw_line.as_bytes();
-        let trimmed = strip_vault_comment_prefix(raw_line);
-        if trimmed.starts_with("+==") {
-            let col_p = b[p];
-            if !(col_p == b'=' || col_p == b'+') {
-                errs.push((
-                    line_no,
-                    format!(
-                        "{label} horizontal hull malformed across col {pillar_col_1b} pillar joint"
-                    ),
-                ));
-            }
-            if !trimmed.ends_with('+') {
-                errs.push((
-                    line_no,
-                    format!("{label} horizontal hull missing closing '+' at col {vault_cols}"),
-                ));
-            }
-        } else {
-            let pillar = &raw_line[p..p + 2];
-            if pillar != "||" {
-                let msg = format!(
-                    "{label} missing col {pillar_col_1b}..{} gutter pillar `||` ('{pillar}')",
-                    pillar_col_1b + 1
-                );
-                errs.push((line_no, msg));
-            }
-            if !trimmed.ends_with("||") {
-                errs.push((
-                    line_no,
-                    format!("{label} row missing right Outer Gutter wall `||` at col {vault_cols}"),
-                ));
-            }
-        }
-    }
-    if in_multiline_doc {
-        errs.push((
-            start_line_no + span.len().saturating_sub(1),
-            format!("{label} unclosed multi-line docstring window at end of Sovereign frame"),
-        ));
-    }
-    errs
-}
-
-/// Validates open-border `.adoc` documentation frame: horizontal `=` ceiling & floor
-/// beams ONLY, forbidding vertical `||` side walls and keeping lines `<= max_adoc_cols`.
-pub(crate) fn inspect_open_border_adoc_span(
-    span: &[&str],
-    start_ln: usize,
-    label: &str,
-    ceiling_cols: usize,
-    max_adoc_cols: usize,
-) -> Vec<(usize, String)> {
-    let mut errs = Vec::new();
-    if span.len() < 2 {
-        errs.push((
-            start_ln,
-            format!("{label} open-border frame missing closing floor beam"),
-        ));
-        return errs;
-    }
-    for (rel_idx, &raw_line) in span.iter().enumerate() {
-        let line_no = start_ln + rel_idx;
-        if rel_idx == 0 || rel_idx + 1 == span.len() {
-            if !is_open_border_beam(raw_line, ceiling_cols) {
-                errs.push((
-                    line_no,
-                    format!(
-                        "{label} open-border ceiling/floor beam must be {ceiling_cols} '=' chars"
-                    ),
-                ));
-            }
-            continue;
-        }
-        if raw_line.len() > max_adoc_cols {
-            errs.push((
-                line_no,
-                format!(
-                    "{label} open-border line {} cols exceeds {max_adoc_cols} cols",
-                    raw_line.len()
-                ),
-            ));
-        }
-        let trimmed = raw_line.trim();
-        if trimmed.starts_with("||") || trimmed.ends_with("||") {
-            errs.push((
-                line_no,
-                format!("{label} open-border frame forbids vertical '||' side walls"),
-            ));
-        }
-    }
-    errs
-}
-
-/// Validates open-border `.md` documentation frame: tagged HTML-comment ceiling & floor
-/// beams ONLY, forbidding vertical `||` side walls and keeping lines `<= max_md_cols`.
-pub(crate) fn inspect_open_border_md_span(
-    span: &[&str],
-    start_ln: usize,
-    label: &str,
-    ceiling_cols: usize,
-    max_md_cols: usize,
-) -> Vec<(usize, String)> {
-    let mut errs = Vec::new();
-    if span.len() < 2 {
-        errs.push((
-            start_ln,
-            format!("{label} open-border frame missing closing floor beam"),
-        ));
-        return errs;
-    }
-    for (rel_idx, &raw_line) in span.iter().enumerate() {
-        let line_no = start_ln + rel_idx;
-        if rel_idx == 0 {
-            if !crate::core::is_tagged_open_border_md_open(raw_line, ceiling_cols) {
-                errs.push((
-                    line_no,
-                    format!("{label} Markdown ceiling beam must be exact {ceiling_cols} cols"),
-                ));
-            }
-            continue;
-        }
-        if rel_idx + 1 == span.len() {
-            if !crate::core::is_tagged_open_border_md_close(raw_line, ceiling_cols) {
-                errs.push((
-                    line_no,
-                    format!("{label} Markdown floor beam must be exact {ceiling_cols} cols"),
-                ));
-            }
-            continue;
-        }
-        if raw_line.len() > max_md_cols {
-            errs.push((
-                line_no,
-                format!(
-                    "{label} open-border line {} cols exceeds {max_md_cols} cols",
-                    raw_line.len()
-                ),
-            ));
-        }
-        let trimmed = raw_line.trim();
-        if trimmed.starts_with("||") || trimmed.ends_with("||") {
-            errs.push((
-                line_no,
-                format!("{label} open-border frame forbids vertical '||' side walls"),
-            ));
-        }
-    }
-    errs
-}
-
-/// Validates any full Option A (`143`-col) or transitional (`140`-col) Sovereign
-/// Terminal-Image span (`Block 2..5`): hull geometry, `<= max_line_cols` active
-/// code lanes, and balanced closed `Z=0` / `Z=-1` inner boxes.
-pub(crate) fn inspect_framed_image_span(
-    span: &[&str],
-    start_ln: usize,
-    label: &str,
-    is_frame: bool,
-    rules: &RuleSet,
-) -> Vec<(usize, String)> {
-    let span_cols = span
-        .first()
-        .copied()
-        .filter(|l| is_supported_vault_width(l.len(), rules.vault_cols))
-        .map_or(rules.vault_cols, str::len);
-    let p = vault_pillar_idx_for_width(span_cols);
-    let room_right_1b = vault_room_right_idx_for_width(span_cols) + 1;
-    let mut errs = inspect_sovereign_140_span(span, start_ln, label, span_cols);
-    let mut z0_open = 0usize;
-    let mut z0_sub_open = 0usize;
-    let mut zm1_open = 0usize;
-
-    for (rel_idx, &raw_line) in span.iter().enumerate() {
-        let line_no = start_ln + rel_idx;
-        if raw_line.len() != span_cols || raw_line.get(p..p + 2) != Some("||") {
-            continue;
-        }
-        let body = strip_vault_comment_prefix(raw_line);
-        let is_hull_row = body.starts_with("+==") || body.starts_with("||");
-
-        if !is_hull_row {
-            let mut framed_handled = false;
-            if let Some((zone, marker, active_len, max_code)) =
-                inspect_framed_code_line(raw_line, span_cols)
-            {
-                framed_handled = true;
-                match zone {
-                    ColumnZone::Golden
-                    | ColumnZone::RiskyValid
-                    | ColumnZone::RefactorOptimize => {}
-                    ColumnZone::GutterCut | ColumnZone::HullOverflow => errs.push((
-                        line_no,
-                        format!(
-                            "{label} Zone4:GutterCut: active code ({active_len} cols) cuts into \
-                             OmniCode hotlink gutter (max {max_code} before '{}')",
-                            marker.as_str()
-                        ),
-                    )),
-                }
-            }
-            if !framed_handled {
-                let kind_note = if is_frame {
-                    format!(
-                        "frame interior row (<= {} payload closed by col-{room_right_1b} `|`)",
-                        rules.max_line_cols
-                    )
-                } else {
-                    format!(
-                        "active code lane (<= {} code closed by col-{room_right_1b} `# |`)",
-                        rules.max_line_cols
-                    )
-                };
-                errs.push((line_no, format!("{label} violates {kind_note}")));
-            }
-            if !is_frame
-                && let Some((code_lane, _)) = raw_line
-                    .split_once("// | ||")
-                    .or_else(|| raw_line.split_once("// ==| ||"))
-                    .or_else(|| raw_line.split_once("// =| ||"))
-                && code_lane.trim_end().ends_with('\\')
-            {
-                errs.push((
-                    line_no,
-                    format!(
-                        "{label} uses trailing `\\` line continuation inside framed C code lane"
-                    ),
-                ));
-            }
-            continue;
-        }
-
-        let court = strip_vault_comment_prefix(&raw_line[..p]).trim();
-        let inner = court.trim_start_matches("||").trim();
-        let is_solid_box_floor = inner.starts_with("+---")
-            && !inner.contains('[')
-            && inner.ends_with('+')
-            && inner.len() >= 6
-            && inner[1..inner.len() - 1].bytes().all(|b| b == b'-');
-        let is_subbox_floor = inner.starts_with("+---")
-            && !inner.contains('[')
-            && inner.ends_with("====+")
-            && inner.len() >= 9
-            && inner[1..inner.len() - 5].bytes().all(|b| b == b'-');
-        if inner.starts_with("+---[") && inner.ends_with('+') {
-            z0_open += 1;
-        } else if inner.starts_with("+--[") && inner.ends_with('+') {
-            z0_sub_open += 1;
-        } else if is_solid_box_floor {
-            if z0_open == 0 {
-                errs.push((
-                    line_no,
-                    format!("{label} closes Z=0 chamber box without matching `+---[ ... ]---+`"),
-                ));
-            } else {
-                z0_open -= 1;
-            }
-        } else if is_subbox_floor {
-            if z0_sub_open == 0 {
-                errs.push((
-                    line_no,
-                    format!("{label} closes notched sub-box without matching `+--[ ... ]`"),
-                ));
-            } else {
-                z0_sub_open -= 1;
-            }
-        } else if inner.starts_with("+ - [") && inner.ends_with('+') {
-            zm1_open += 1;
-        } else if inner.starts_with("+ - -") && !inner.contains('[') && inner.ends_with('+') {
-            if zm1_open == 0 {
-                errs.push((
-                    line_no,
-                    format!("{label} closes Z=-1 sanctuary box without matching `+ - [ ... ]`"),
-                ));
-            } else {
-                zm1_open -= 1;
-            }
-        }
-    }
-
-    let end_ln = start_ln + span.len().saturating_sub(1);
-    if z0_open > 0 {
-        errs.push((
-            end_ln,
-            format!("{label} leaves {z0_open} unclosed Z=0 chamber box(es)"),
-        ));
-    }
-    if z0_sub_open > 0 {
-        errs.push((
-            end_ln,
-            format!("{label} leaves {z0_sub_open} unclosed notched sub-box(es)"),
-        ));
-    }
-    if zm1_open > 0 {
-        errs.push((
-            end_ln,
-            format!("{label} leaves {zm1_open} unclosed Z=-1 sanctuary box(es)"),
-        ));
-    }
-    errs
-}
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 3.2: Three-Tier Classifier & Cryptographic Unseal Gate
-// -----------------------------------------------------------------------------
-
-/// Audits Block 1 & Block 5 metadata for one file, pushing hard errors on
-/// `FAILED` violations and recording telemetry counters cleanly on `report`.
-pub fn audit_metadata_with_rules(
-    path: &Path,
-    text: &str,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    report: &mut CheckReport,
-) -> MetadataAssessment {
-    audit_metadata_scoped(path, text, kind, rules, AuditScope::WholeFile, report)
-}
-
-/// Audits Block 1 metadata with explicit whole-file vs block-unit [`AuditScope`].
-pub fn audit_metadata_scoped(
-    path: &Path,
-    text: &str,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    scope: AuditScope,
-    report: &mut CheckReport,
-) -> MetadataAssessment {
-    let meta = extract_metadata_with_rules(text, kind, rules);
-    let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
-    let mut gaps: Vec<String> = Vec::new();
-    let is_tpl = scope.is_template_schema();
-
-    if rules.require_5block && rules.meta_require_block1_5 {
-        if !meta.has_block1_banner {
-            hard_errors.push((None, "Missing BLOCK 1: METADATA envelope banner".into()));
-        }
-        if scope.has_block(5) && !meta.has_block5_banner {
-            hard_errors.push((None, "Missing BLOCK 5: CLOSING envelope banner".into()));
-        }
-    }
-
-    for (line_no, key) in &meta.empty_tags {
-        hard_errors.push((
-            Some(*line_no),
-            format!("Declared metadata tag '@{key}' has empty value"),
-        ));
-    }
-
-    if let Some(created) = meta.tags.get("created") {
-        let trimmed = created.trim();
-        let tpl_placeholder = is_tpl
-            && (trimmed.starts_with("YYYY-MM-DD") || trimmed.starts_with("<YYYY-MM-DD"));
-        if !tpl_placeholder && !is_valid_iso_date_prefix(created) {
-            hard_errors.push((
-                None,
-                format!("Invalid @created ISO date '{created}' (YYYY-MM-DD required)"),
-            ));
-        }
-    }
-    if let Some(updated) = meta.tags.get("updated") {
-        let trimmed = updated.trim();
-        let tpl_placeholder = is_tpl
-            && (trimmed.starts_with("YYYY-MM-DD") || trimmed.starts_with("<YYYY-MM-DD"));
-        if !tpl_placeholder && !is_valid_iso_date_prefix(updated) {
-            hard_errors.push((
-                None,
-                format!("Invalid @updated ISO date '{updated}' (YYYY-MM-DD required)"),
-            ));
-        } else if !tpl_placeholder
-            && let Some(created) = meta.tags.get("created")
-            && is_valid_iso_date_prefix(created)
-            && updated[..10] < created[..10]
-        {
-            hard_errors.push((
-                None,
-                format!(
-                    "@updated date '{}' precedes @created date '{}'",
-                    &updated[..10],
-                    &created[..10]
-                ),
-            ));
-        }
-    }
-
-    let kjv_tag = meta.tags.get("scripture_kjv").map(String::as_str);
-    let web_tag = meta.tags.get("scripture_web").map(String::as_str);
-    let seal_tag = meta.tags.get("scripture_seal").map(String::as_str);
-
-    if kjv_tag.is_some() != web_tag.is_some() {
-        hard_errors.push((
-            None,
-            concat!(
-                "Asymmetric dual-witness pair incomplete: ",
-                "both @scripture_kjv and @scripture_web required"
-            )
-            .into(),
-        ));
-    }
-    if (kjv_tag.is_some() || web_tag.is_some()) && seal_tag.is_none() {
-        hard_errors.push((
-            None,
-            "Scripture witness citations declared without @scripture_seal cryptographic binding"
-                .into(),
-        ));
-    }
-
-    let mut seal_verified_crypto = false;
-    let mut legacy_gaps: Vec<String> = Vec::new();
-    let open_ceiling_cols = if kind == MetadataFileKind::Md {
-        rules.md_ceiling_cols
-    } else {
-        rules.adoc_ceiling_cols
-    };
-    let template_placeholder_seal = is_tpl
-        && seal_tag.is_some_and(|s| {
-            s.starts_with("OMNI-SEAL-V2:") && (s.contains('<') || s.contains("HEX"))
-        });
-    let pending_md_seal = kind == MetadataFileKind::Md
-        && seal_tag.is_some_and(|s| s.starts_with("PENDING_"));
-    if template_placeholder_seal {
-        seal_verified_crypto = false;
-    } else if pending_md_seal {
-        gaps.push("seal:pending-mint (run seal --mint once md ledger row activates)".into());
-    } else if let Some(seal_val) = seal_tag {
-        match detect_seal_version(seal_val) {
-            None => {
-                hard_errors.push((
-                    None,
-                    format!(
-                        "Malformed @scripture_seal '{seal_val}' \
-                         (expected {}:<O|C|X>:<24hex>:<48hex>)",
-                        rules.meta_seal_prefix
-                    ),
-                ));
-            }
-            Some(SealVersion::V2Triadic) if !is_valid_seal_v2_syntax(seal_val) => {
-                hard_errors.push((
-                    None,
-                    format!(
-                        "Malformed @scripture_seal '{seal_val}' \
-                         (expected {}:<O|C|X>:<24hex>:<48hex>)",
-                        rules.meta_seal_prefix
-                    ),
-                ));
-            }
-            Some(SealVersion::V1Legacy) if !is_valid_seal_v1_syntax(seal_val) => {
-                hard_errors.push((
-                    None,
-                    format!(
-                        "Malformed @scripture_seal '{seal_val}' (expected {}:<16hex>:<48hex>)",
-                        rules.meta_legacy_seal_prefix
-                    ),
-                ));
-            }
-            Some(seal_ver) => {
-                let Some(kjv_ref) = kjv_tag else {
-                    hard_errors.push((None, "@scripture_seal missing @scripture_kjv".into()));
-                    return finalize_assessment(
-                        path,
-                        meta,
-                        hard_errors,
-                        gaps,
-                        false,
-                        rules,
-                        report,
-                        open_ceiling_cols,
-                    );
-                };
-                let Some(web_ref) = web_tag else {
-                    hard_errors.push((None, "@scripture_seal missing @scripture_web".into()));
-                    return finalize_assessment(
-                        path,
-                        meta,
-                        hard_errors,
-                        gaps,
-                        false,
-                        rules,
-                        report,
-                        open_ceiling_cols,
-                    );
-                };
-                let Some(file_id) = meta.tags.get("id").map(String::as_str) else {
-                    hard_errors.push((None, "@scripture_seal missing @id".into()));
-                    return finalize_assessment(
-                        path,
-                        meta,
-                        hard_errors,
-                        gaps,
-                        false,
-                        rules,
-                        report,
-                        open_ceiling_cols,
-                    );
-                };
-                let Some(principle) = meta.tags.get("principle").map(String::as_str) else {
-                    hard_errors.push((None, "@scripture_seal missing @principle".into()));
-                    return finalize_assessment(
-                        path,
-                        meta,
-                        hard_errors,
-                        gaps,
-                        false,
-                        rules,
-                        report,
-                        open_ceiling_cols,
-                    );
-                };
-
-                if let Err(e) = validate_distinct_witness_refs(kjv_ref, web_ref) {
-                    hard_errors.push((None, e));
-                }
-
-                match seal_ver {
-                    SealVersion::V2Triadic => {
-                        if crate::scripture::is_local_cipher_available()
-                            && let Some(sc_root) = discover_scripture_root()
-                        {
-                            let resolved_group = resolve_group_tag(&meta, file_id);
-                            let Some(group_tag) = resolved_group else {
-                                hard_errors.push((
-                                    None,
-                                    "@scripture_seal missing @group tag or ledger group entry"
-                                        .into(),
-                                ));
-                                return finalize_assessment(
-                                    path,
-                                    meta,
-                                    hard_errors,
-                                    gaps,
-                                    false,
-                                    rules,
-                                    report,
-                                    open_ceiling_cols,
-                                );
-                            };
-                            let shape_digest =
-                                compute_file_shape_digest(kind.shape_tag(), Some(text));
-                            match (
-                                load_witness_from_store(&sc_root, "KJV", kjv_ref),
-                                load_witness_from_store(&sc_root, "WEB", web_ref),
-                            ) {
-                                (Ok(kjv_w), Ok(web_w)) => {
-                                    let declared_third = meta
-                                        .has_block5_third_key
-                                        .then_some(meta.block5_third_key_line.as_str());
-                                    match unseal_metadata_payload_v2_with_declared_third(
-                                        seal_val,
-                                        &sc_root,
-                                        &kjv_w,
-                                        &web_w,
-                                        file_id,
-                                        &group_tag,
-                                        principle,
-                                        &shape_digest,
-                                        declared_third,
-                                    ) {
-                                        Ok((_plain, derived_third, _third_text)) => {
-                                            seal_verified_crypto = true;
-                                            if !meta.has_block5_third_key {
-                                                let r = &derived_third.reference;
-                                                hard_errors.push((
-                                                    None,
-                                                    format!(
-                                                        "OMNI-SEAL-V2 requires Block 5 \
-                                                         @scripture_third_key matching '{r}'"
-                                                    ),
-                                                ));
-                                            } else if !echo_matches_reference(
-                                                &meta.block5_third_key_line,
-                                                &derived_third.reference,
-                                            ) {
-                                                let line = &meta.block5_third_key_line;
-                                                let r = &derived_third.reference;
-                                                hard_errors.push((
-                                                    None,
-                                                    format!(
-                                                        "Block 5 @scripture_third_key '{line}' \
-                                                         does not match derived 3rd key '{r}'"
-                                                    ),
-                                                ));
-                                            } else {
-                                                let low = meta
-                                                    .block5_third_key_line
-                                                    .to_ascii_lowercase();
-                                                let mode_ok = match derived_third.mode {
-                                                    SealMode::Open => {
-                                                        !low.contains("(close:")
-                                                            && !low.contains("(cross:")
-                                                    }
-                                                    SealMode::Close => {
-                                                        !low.contains("(open:")
-                                                            && !low.contains("(cross:")
-                                                    }
-                                                    SealMode::CrossLock => {
-                                                        low.contains("(cross:")
-                                                    }
-                                                };
-                                                if !mode_ok {
-                                                    let line = &meta.block5_third_key_line;
-                                                    let m = derived_third.mode.as_str();
-                                                    hard_errors.push((
-                                                        None,
-                                                        format!(
-                                                            "Block 5 @scripture_third_key \
-                                                             '{line}' mode mismatches V2 \
-                                                             {m} token"
-                                                        ),
-                                                    ));
-                                                }
-                                            }
-                                            let combo_gaps =
-                                                legacy_combinator_gaps_from_default_ledger(
-                                                    file_id,
-                                                    kjv_ref,
-                                                    web_ref,
-                                                    Some(derived_third.mode),
-                                                    Some(&derived_third.reference),
-                                                );
-                                            legacy_gaps.extend(combo_gaps);
-                                        }
-                                        Err(e) => hard_errors.push((None, e)),
-                                    }
-                                }
-                                (Err(e), _) | (_, Err(e)) => hard_errors.push((None, e)),
-                            }
-                        } else {
-                            seal_verified_crypto = false;
-                            if resolve_group_tag(&meta, file_id).is_none() {
-                                hard_errors.push((
-                                    None,
-                                    "@scripture_seal missing @group tag or ledger group entry"
-                                        .into(),
-                                ));
-                            }
-                        }
-                    }
-                    SealVersion::V1Legacy => {
-                        legacy_gaps.push(format!(
-                            "legacy:{} (upgrade to {} + @scripture_third_key)",
-                            rules.meta_legacy_seal_prefix, rules.meta_seal_prefix
-                        ));
-                        if meta.has_block5_web_echo
-                            && !echo_matches_reference(&meta.block5_echo_line, web_ref)
-                        {
-                            let echo = &meta.block5_echo_line;
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "Block 5 WEB echo '{echo}' does not match \
-                                     @scripture_web '{web_ref}'"
-                                ),
-                            ));
-                        }
-                        if crate::scripture::is_local_cipher_available()
-                            && let Some(sc_root) = discover_scripture_root()
-                        {
-                            let resolved_group = resolve_group_tag(&meta, file_id);
-                            let Some(group_tag) = resolved_group else {
-                                hard_errors.push((
-                                    None,
-                                    "@scripture_seal missing @group tag or ledger group entry"
-                                        .into(),
-                                ));
-                                return finalize_assessment(
-                                    path,
-                                    meta,
-                                    hard_errors,
-                                    gaps,
-                                    false,
-                                    rules,
-                                    report,
-                                    open_ceiling_cols,
-                                );
-                            };
-                            match (
-                                load_witness_v1_compat(&sc_root, "KJV", kjv_ref),
-                                load_witness_v1_compat(&sc_root, "WEB", web_ref),
-                            ) {
-                                (Ok(kjv_w), Ok(web_w)) => {
-                                    match unseal_metadata_payload_v1(
-                                        seal_val,
-                                        &kjv_w,
-                                        &web_w,
-                                        file_id,
-                                        &group_tag,
-                                        principle,
-                                    ) {
-                                        Ok(_) => seal_verified_crypto = true,
-                                        Err(e) => hard_errors.push((None, e)),
-                                    }
-                                }
-                                (Err(e), _) | (_, Err(e)) => hard_errors.push((None, e)),
-                            }
-                        } else if meta.group.is_some() {
-                            seal_verified_crypto = false;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    for (line_no, msg) in &meta.vault_geometry_errors {
-        hard_errors.push((Some(*line_no), msg.clone()));
-    }
-
-    if kind.supports_vault_140() && rules.meta_require_vault_140 && !meta.has_140_vault_hull {
-        gaps.push(format!("vault-{} (missing 140-col Block 1 hull)", rules.vault_cols));
-    }
-    if rules.meta_reject_bare_date && meta.bare_date_line.is_some() {
-        gaps.push("legacy:@date (split into @created + @updated)".into());
-    }
-    if let Some(contract_raw) = meta.metadata_contract_line.as_deref() {
-        match parse_contract_kv_tokens(contract_raw) {
-            None => hard_errors.push((
-                None,
-                "Malformed @metadata_contract payload (expected key=value pairs)".into(),
-            )),
-            Some(_) if !meta.has_metadata_contract_no_leak => hard_errors.push((
-                None,
-                "@metadata_contract missing mandatory no_leak=true lock".into(),
-            )),
-            Some(pairs) => {
-                let mut schema_tier_val: Option<String> = None;
-                let mut contract_arch: Option<String> = None;
-                for (k, v) in pairs {
-                    let kl = k.to_ascii_lowercase();
-                    let vl = v.to_ascii_lowercase();
-                    if kl == "archetype" {
-                        contract_arch = Some(vl);
-                    } else if kl == "audience" {
-                        if vl == "tri" && !meta.has_tri_audience {
-                            hard_errors.push((
-                                None,
-                                "@metadata_contract claims audience=tri without \
-                                 Everyday + Intermediate + Senior/Systems prose in M.8"
-                                    .into(),
-                            ));
-                        } else if !matches!(vl.as_str(), "dual" | "tri") {
-                            hard_errors.push((
-                                None,
-                                format!("@metadata_contract unknown audience='{v}' (dual|tri)"),
-                            ));
-                        }
-                    } else if kl == "schema_tier" {
-                        if !crate::core::is_valid_schema_tier(&vl) {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@metadata_contract unknown schema_tier='{v}' \
-                                     (minimum|standard|extended|template_schema)"
-                                ),
-                            ));
-                        } else {
-                            schema_tier_val = Some(vl);
-                        }
-                    } else if kl == "subsections" {
-                        match vl.parse::<usize>() {
-                            Ok(expected) if expected != meta.subsections_found.len() => {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@metadata_contract claims subsections={expected} while \
-                                         Block 1 declares {}",
-                                        meta.subsections_found.len()
-                                    ),
-                                ));
-                            }
-                            Err(_) => hard_errors.push((
-                                None,
-                                format!(
-                                    "@metadata_contract subsections='{v}' must be an integer"
-                                ),
-                            )),
-                            _ => {}
-                        }
-                    } else if kl == "groups" {
-                        match vl.parse::<usize>() {
-                            Ok(expected) if expected != meta.groups_found.len() => {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "@metadata_contract claims groups={expected} while \
-                                         Block 1 declares {}",
-                                        meta.groups_found.len()
-                                    ),
-                                ));
-                            }
-                            Err(_) => hard_errors.push((
-                                None,
-                                format!("@metadata_contract groups='{v}' must be an integer"),
-                            )),
-                            _ => {}
-                        }
-                    }
-                }
-                if kind == MetadataFileKind::C
-                    && let Some(ref tier_v) = schema_tier_val
-                {
-                    let ext_low = path
-                        .extension()
-                        .and_then(|e| e.to_str())
-                        .unwrap_or("")
-                        .to_ascii_lowercase();
-                    if let Some(ref arch_v) = contract_arch {
-                        let valid_meta_arch =
-                            if rules.meta_c_archetypes.iter().any(|a| a == arch_v) {
-                                true
-                            } else if let Ok((root, Some(sub))) =
-                                crate::core::split_class_and_subclass(arch_v)
-                            {
-                                let root_ok = match ext_low.as_str() {
-                                    "h" | "c" => root == "c_metadata",
-                                    "hpp" | "hh" | "hxx" | "cpp" | "cc" | "cxx" => {
-                                        root == "cpp_metadata"
-                                    }
-                                    _ => root == "c_metadata" || root == "cpp_metadata",
-                                };
-                                root_ok && rules.c_subclasses.iter().any(|c| c == sub)
-                            } else {
-                                false
-                            };
-                        if !valid_meta_arch {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@metadata_contract declares unknown C/C++ archetype \
-                                     '{arch_v}' (expected c_metadata[.<subclass>], \
-                                     cpp_metadata[.<subclass>], or meta_c_archetypes)"
-                                ),
-                            ));
-                        }
-                    }
-                    if let Some(m2_raw) = meta.tags.get("archetype") {
-                        let is_tmpl = tier_v == "template_schema";
-                        for seg in m2_raw.split(['|', '<', '>']) {
-                            let tok = seg.trim();
-                            if tok.is_empty() {
-                                continue;
-                            }
-                            if !is_tmpl && tok.contains(' ') {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Block 1 M.2 @archetype token '{tok}' is not a bounded \
-                                         v0.2.0 C/C++ category identifier"
-                                    ),
-                                ));
-                                continue;
-                            }
-                            let root = tok.split('.').next().unwrap_or(tok);
-                            let allowed = rules.meta_c_archetypes.iter().any(|a| a == tok)
-                                || rules.body_archetypes.iter().any(|a| a == root)
-                                || rules.meta_c_qualifiers.iter().any(|q| q == tok);
-                            if !allowed {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Block 1 M.2 @archetype declares unbounded C/C++ token \
-                                         '{tok}' (use bounded meta_c_archetypes, \
-                                         body_archetypes, or meta_c_qualifiers)"
-                                    ),
-                                ));
-                            }
-                        }
-                    }
-                } else if kind == MetadataFileKind::Rust
-                    && let Some(ref tier_v) = schema_tier_val
-                {
-                    if let Some(ref arch_v) = contract_arch {
-                        let valid_meta_arch =
-                            if rules.meta_rust_archetypes.iter().any(|a| a == arch_v) {
-                                true
-                            } else if let Ok((root, Some(sub))) =
-                                crate::core::split_class_and_subclass(arch_v)
-                            {
-                                root == "rust_metadata"
-                                    && rules.rust_subclasses.iter().any(|c| c == sub)
-                            } else {
-                                false
-                            };
-                        if !valid_meta_arch {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@metadata_contract declares unknown Rust archetype \
-                                     '{arch_v}' (expected rust_metadata[.<subclass>] or \
-                                     meta_rust_archetypes)"
-                                ),
-                            ));
-                        }
-                    }
-                    if let Some(m2_raw) = meta.tags.get("archetype") {
-                        let is_tmpl = tier_v == "template_schema";
-                        for seg in m2_raw.split(['|', '<', '>']) {
-                            let tok = seg.trim();
-                            if tok.is_empty() {
-                                continue;
-                            }
-                            if !is_tmpl && tok.contains(' ') {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Block 1 M.2 @archetype token '{tok}' is not a bounded \
-                                         v0.2.0 Rust category identifier"
-                                    ),
-                                ));
-                                continue;
-                            }
-                            let root = tok.split('.').next().unwrap_or(tok);
-                            let allowed = rules.meta_rust_archetypes.iter().any(|a| a == tok)
-                                || rules.body_archetypes.iter().any(|a| a == root)
-                                || rules.meta_rust_qualifiers.iter().any(|q| q == tok);
-                            if !allowed {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Block 1 M.2 @archetype declares unbounded Rust token \
-                                         '{tok}' (use bounded meta_rust_archetypes, \
-                                         body_archetypes, or meta_rust_qualifiers)"
-                                    ),
-                                ));
-                            }
-                        }
-                    }
-                } else if kind == MetadataFileKind::Go
-                    && let Some(ref tier_v) = schema_tier_val
-                {
-                    if let Some(ref arch_v) = contract_arch {
-                        let valid_meta_arch =
-                            if rules.meta_go_archetypes.iter().any(|a| a == arch_v) {
-                                true
-                            } else if let Ok((root, Some(sub))) =
-                                crate::core::split_class_and_subclass(arch_v)
-                            {
-                                root == "go_metadata"
-                                    && rules.go_subclasses.iter().any(|c| c == sub)
-                            } else {
-                                false
-                            };
-                        if !valid_meta_arch {
-                            hard_errors.push((
-                                None,
-                                format!(
-                                    "@metadata_contract declares unknown Go archetype \
-                                     '{arch_v}' (expected go_metadata[.<subclass>] or \
-                                     meta_go_archetypes)"
-                                ),
-                            ));
-                        }
-                    }
-                    if let Some(m2_raw) = meta.tags.get("archetype") {
-                        let is_tmpl = tier_v == "template_schema";
-                        for seg in m2_raw.split(['|', '<', '>']) {
-                            let tok = seg.trim();
-                            if tok.is_empty() {
-                                continue;
-                            }
-                            if !is_tmpl && tok.contains(' ') {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Block 1 M.2 @archetype token '{tok}' is not a bounded \
-                                         v0.2.0 Go category identifier"
-                                    ),
-                                ));
-                                continue;
-                            }
-                            let root = tok.split('.').next().unwrap_or(tok);
-                            let allowed = rules.meta_go_archetypes.iter().any(|a| a == tok)
-                                || rules.body_archetypes.iter().any(|a| a == root)
-                                || rules.meta_go_qualifiers.iter().any(|q| q == tok);
-                            if !allowed {
-                                hard_errors.push((
-                                    None,
-                                    format!(
-                                        "Block 1 M.2 @archetype declares unbounded Go token \
-                                         '{tok}' (use bounded meta_go_archetypes, \
-                                         body_archetypes, or meta_go_qualifiers)"
-                                    ),
-                                ));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    if kind.supports_vault_140() {
-        for m in &rules.meta_standard_modules {
-            if !meta.modules_found.contains(m) {
-                gaps.push(format!("module:{m}"));
-            }
-        }
-        if !meta.is_open_border_doc {
-            for z in &rules.meta_z_markers {
-                if !meta.z_markers_found.contains(z) {
-                    gaps.push(format!("z-relief:{z}"));
-                }
-            }
-        }
-        for tag in rules.all_standard_metadata_tags() {
-            if meta.is_open_border_doc
-                && (matches!(tag, "system" | "chassis" | "scale")
-                    || (kind == MetadataFileKind::Md && tag == "author"))
-            {
-                continue;
-            }
-            if !meta.tags.contains_key(tag) {
-                gaps.push(format!("tag:@{tag}"));
-            }
-        }
-        if !meta.has_purpose_dual_audience {
-            gaps.push("purpose-dual-audience (Everyday + Systems/Architects)".into());
-        }
-        if scope.has_block(5) && !meta.has_block5_third_key {
-            if meta.has_block5_web_echo {
-                legacy_gaps.push(
-                    "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)"
-                        .into(),
-                );
-            } else if rules.meta_require_block5_web_echo && !pending_md_seal {
-                gaps.push("block5-third-key".into());
-            }
-        }
-        let requires_m0_m9_vault = matches!(
-            kind,
-            MetadataFileKind::Toml
-                | MetadataFileKind::Slate
-                | MetadataFileKind::Frame
-                | MetadataFileKind::Tablet
-                | MetadataFileKind::Cmake
-                | MetadataFileKind::Makefile
-                | MetadataFileKind::C
-                | MetadataFileKind::Rust
-                | MetadataFileKind::Go
-        );
-        if requires_m0_m9_vault || meta.is_open_border_doc {
-            let (target, prefix) = if requires_m0_m9_vault && meta.has_140_vault_hull {
-                (&mut legacy_gaps, "legacy:")
-            } else {
-                (&mut gaps, "")
-            };
-            if rules.meta_require_index_m0 && !meta.has_m0_index {
-                target.push(format!("{prefix}m0-index"));
-            }
-            if !meta.is_open_border_doc && rules.meta_require_flow_arrow && !meta.has_flow_arrow {
-                target.push(format!("{prefix}flow-arrow"));
-            }
-            if rules.meta_require_metadata_contract
-                && (!meta.has_m9_contract || meta.metadata_contract_line.is_none())
-            {
-                target.push(format!("{prefix}m9-contract"));
-            }
-        }
-    } else if !meta.has_block5_third_key {
-        if meta.has_block5_web_echo {
-            legacy_gaps.push(
-                "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)"
-                    .into(),
-            );
-        } else {
-            gaps.push("block5-third-key".into());
-        }
-    }
-
-    if meta.has_140_vault_hull && !gaps.is_empty() && !pending_md_seal {
-        hard_errors.push((
-            None,
-            format!(
-                "Incomplete {}-col Sovereign Vault missing: {}",
-                meta.detected_vault_cols,
-                gaps.join(", ")
-            ),
-        ));
-    }
-
-    if matches!(
-        kind,
-        MetadataFileKind::Toml
-            | MetadataFileKind::Slate
-            | MetadataFileKind::Frame
-            | MetadataFileKind::Tablet
-            | MetadataFileKind::Cmake
-            | MetadataFileKind::Makefile
-            | MetadataFileKind::C
-            | MetadataFileKind::Rust
-            | MetadataFileKind::Go
-    ) && meta.has_140_vault_hull
-        && hard_errors.is_empty()
-    {
-        let pairs = meta
-            .metadata_contract_line
-            .as_deref()
-            .and_then(parse_contract_kv_tokens)
-            .unwrap_or_default();
-        let schema_tier = pairs
-            .iter()
-            .find(|(k, _)| k.eq_ignore_ascii_case("schema_tier"))
-            .map(|(_, v)| v.to_ascii_lowercase());
-        let audience = pairs
-            .iter()
-            .find(|(k, _)| k.eq_ignore_ascii_case("audience"))
-            .map(|(_, v)| v.to_ascii_lowercase());
-        match schema_tier.as_deref() {
-            None => legacy_gaps.push(
-                "legacy:v0.2-schema-tier (declare schema_tier=minimum|standard|extended \
-                 in @metadata_contract)"
-                    .into(),
-            ),
-            Some("minimum") => {
-                gaps.push("minimal:schema-tier-minimum (explicit v0.2.0 minimum tier)".into());
-            }
-            Some(_) => {}
-        }
-        if schema_tier.as_deref() != Some("minimum")
-            && (audience.as_deref() != Some("tri") || !meta.has_tri_audience)
-        {
-            legacy_gaps.push(
-                "legacy:v0.2-tri-audience (upgrade M.8 & @metadata_contract to audience=tri)"
-                    .into(),
-            );
-        }
-    }
-
-    gaps.extend(legacy_gaps);
-
-    let is_matched_open_border =
-        meta.is_open_border_doc && meta.detected_vault_cols == open_ceiling_cols;
-    if kind.supports_vault_140()
-        && meta.has_140_vault_hull
-        && !is_matched_open_border
-        && meta.detected_vault_cols != 0
-        && meta.detected_vault_cols != rules.vault_cols
-        && hard_errors.is_empty()
-    {
-        gaps.push(format!(
-            "vault-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
-            rules.vault_cols,
-            meta.detected_vault_cols,
-            rules.vault_cols,
-            rules.vault_cols + 1
-        ));
-    }
-
-    finalize_assessment(
-        path,
-        meta,
-        hard_errors,
-        gaps,
-        seal_verified_crypto,
-        rules,
-        report,
-        open_ceiling_cols,
-    )
-}
-
-#[allow(clippy::too_many_arguments)]
-fn finalize_assessment(
-    path: &Path,
-    extracted: ExtractedMetadata,
-    hard_errors: Vec<(Option<usize>, String)>,
-    gaps: Vec<String>,
-    seal_verified_crypto: bool,
-    rules: &RuleSet,
-    report: &mut CheckReport,
-    open_ceiling_cols: usize,
-) -> MetadataAssessment {
-    let is_matched_open_border =
-        extracted.is_open_border_doc && extracted.detected_vault_cols == open_ceiling_cols;
-    let is_transitional_140 = extracted.has_140_vault_hull
-        && !is_matched_open_border
-        && extracted.detected_vault_cols != 0
-        && extracted.detected_vault_cols != rules.vault_cols;
-    let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));
-    let only_minimal_gaps = !gaps.is_empty() && gaps.iter().all(|g| g.starts_with("minimal:"));
-    let is_legacy_rev5 = !extracted.has_skeleton_marker
-        && (extracted.bare_date_line.is_some()
-            || extracted.has_purpose_dual_audience
-            || extracted.tags.len() > rules.meta_minimal_max_tags);
-
-    let tier = if !hard_errors.is_empty() {
-        for (line_no, msg) in hard_errors {
-            report.push_error(path, line_no, msg);
-        }
-        MetadataTier::Misaligned
-    } else if gaps.is_empty() {
-        MetadataTier::Standard
-    } else if only_minimal_gaps
-        && rules.meta_allow_minimal_skeleton
-        && !is_transitional_140
-        && extracted.bare_date_line.is_none()
-    {
-        MetadataTier::Minimal
-    } else if !rules.meta_allow_minimal_skeleton
-        || is_transitional_140
-        || is_legacy_rev5
-        || has_legacy_gap
-    {
-        MetadataTier::AlignedOutdated
-    } else {
-        MetadataTier::Minimal
-    };
-    report.record_metadata_tier(tier);
-    MetadataAssessment {
-        tier,
-        extracted,
-        gaps,
-        seal_verified_crypto,
-    }
-}
-
-fn is_valid_iso_date_prefix(val: &str) -> bool {
-    let t = val.trim();
-    if t.len() < 10 || !t.is_ascii() {
-        return false;
-    }
-    let b = t.as_bytes();
-    if !(b[0..4].iter().all(u8::is_ascii_digit)
-        && b[4] == b'-'
-        && b[5..7].iter().all(u8::is_ascii_digit)
-        && b[7] == b'-'
-        && b[8..10].iter().all(u8::is_ascii_digit))
-    {
-        return false;
-    }
-    let mon: u8 = t[5..7].parse().unwrap_or(0);
-    let day: u8 = t[8..10].parse().unwrap_or(0);
-    (1..=12).contains(&mon) && (1..=31).contains(&day)
-}
-
-fn echo_matches_reference(echo_line: &str, kjv_or_web_ref: &str) -> bool {
-    let first_part = kjv_or_web_ref
-        .split('+')
-        .next()
-        .unwrap_or(kjv_or_web_ref)
-        .trim();
-    echo_line.contains(first_part)
-}
-
-fn resolve_group_tag(meta: &ExtractedMetadata, file_id: &str) -> Option<String> {
-    if let Some(ref g) = meta.group {
-        return Some(g.clone());
-    }
-    group_for_file_id_from_default_ledger(file_id)
-}
-
-// -----------------------------------------------------------------------------
-// Sub-Assembly 3.3: Track Root CMakeLists.txt Auditor Re-Export
-// -----------------------------------------------------------------------------
-
-pub use crate::auditors::cmake::audit_cmake_content_with_rules;
-
-// =============================================================================
-// BLOCK 4: AUDIT PROCEDURES BLOCK
-// ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
-// =============================================================================
-
-/// Verifies O(1) Quad-State Metadata classification (`+1:STANDARD`, `0:MINIMAL`,
-/// `-1:OUTDATED`, `NULL:ERROR`) purely in memory without touching disk.
-pub fn metadata_self_audit() -> Result<(), &'static str> {
-    let rules = RuleSet::builtin_rev5();
-    let skeleton = "// BLOCK 1:\n// @id omnicode.skeleton\n// BLOCK 2:\n// BLOCK 3:\n\
-                    // BLOCK 4:\n// BLOCK 5:\n";
-    let mut r_skel = CheckReport::default();
-    let a_skel = audit_metadata_with_rules(
-        Path::new("skeleton.rs"),
-        skeleton,
-        MetadataFileKind::Rust,
-        &rules,
-        &mut r_skel,
-    );
-    if a_skel.tier != MetadataTier::Minimal || r_skel.error_count() != 0 {
-        return Err("metadata self-audit failed: clean skeleton did not yield 0:MINIMAL");
-    }
-
-    let legacy = "// BLOCK 1:\n// @version 0.1.3-dev\n// @date 2026-11-21\n// BLOCK 2:\n\
-                  // BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n";
-    let mut r_legacy = CheckReport::default();
-    let a_legacy = audit_metadata_with_rules(
-        Path::new("legacy.rs"),
-        legacy,
-        MetadataFileKind::Rust,
-        &rules,
-        &mut r_legacy,
-    );
-    if a_legacy.tier != MetadataTier::AlignedOutdated || r_legacy.error_count() != 0 {
-        return Err("metadata self-audit failed: clean legacy did not yield -1:OUTDATED");
-    }
-
-    let broken = "// BLOCK 1:\n// @created bad-date\n// @scripture_kjv Gen 1:1\n\
-                  // BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n";
-    let mut r_bad = CheckReport::default();
-    let a_bad = audit_metadata_with_rules(
-        Path::new("bad.rs"),
-        broken,
-        MetadataFileKind::Rust,
-        &rules,
-        &mut r_bad,
-    );
-    if a_bad.tier != MetadataTier::Misaligned || r_bad.error_count() == 0 {
-        return Err("metadata self-audit failed: broken metadata did not yield NULL:ERROR");
-    }
-
-    Ok(())
-}
-
-#[cfg(test)]
-#[allow(clippy::items_after_test_module)]
-mod tests {
-    use super::*;
-    use crate::core::T4Verdict;
-    use crate::scripture::{
-        LoadedWitness, SealMode, coord_from_ordinal, derive_third_key_offline,
-        derive_third_key_witness, load_third_key_text, seal_metadata_payload,
-        seal_metadata_payload_v2,
-    };
-
-    fn sample_witnesses() -> (LoadedWitness, LoadedWitness) {
-        if let Some(root) = discover_scripture_root() {
-            (
-                load_witness_from_store(&root, "KJV", "Proverbs 22:28").unwrap(),
-                load_witness_from_store(&root, "WEB", "Proverbs 24:3").unwrap(),
-            )
-        } else {
-            (
-                LoadedWitness {
-                    reference: "Proverbs 22:28".into(),
-                    text: "Remove not the ancient landmark, which thy fathers have set.".into(),
-                    coord: coord_from_ordinal(17034),
-                },
-                LoadedWitness {
-                    reference: "Proverbs 24:3".into(),
-                    text: "Through wisdom a house is built; by understanding it is established;"
-                        .into(),
-                    coord: coord_from_ordinal(17080),
-                },
-            )
-        }
-    }
-
-    fn sample_third_for(
-        kjv: &LoadedWitness,
-        web: &LoadedWitness,
-        file_id: &str,
-        group_tag: &str,
-        principle: &str,
-    ) -> (crate::scripture::ThirdKeyWitness, String) {
-        if !crate::scripture::is_local_cipher_available() {
-            return (
-                crate::scripture::ThirdKeyWitness {
-                    mode: SealMode::Open,
-                    plane: "WEB".into(),
-                    ordinal: 15994,
-                    reference: "Psalm 119:105".into(),
-                    coord: coord_from_ordinal(15994),
-                    variant_sentinel: None,
-                    prelock_signal: None,
-                    txt_path: None,
-                },
-                "Your word is a lamp to my feet, and a light for my path.".into(),
-            );
-        }
-        if let Some(root) = discover_scripture_root() {
-            let tw = derive_third_key_witness(
-                &root,
-                kjv,
-                web,
-                file_id,
-                group_tag,
-                principle,
-                SealMode::Open,
-            )
-            .unwrap();
-            let tt = load_third_key_text(&root, &tw).unwrap();
-            (tw, tt)
-        } else {
-            derive_third_key_offline(kjv, web, file_id, group_tag, principle, SealMode::Open)
-                .unwrap()
-        }
-    }
-
-    fn sample_140_standard_toml() -> String {
-        let (kjv, web) = sample_witnesses();
-        let principle = "Truthful geometry holds";
-        let (third, third_text) =
-            sample_third_for(&kjv, &web, "omnicode.test.standard", "test.group", principle);
-        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
-                           000000000000000000000000000000000000000000000000";
-
-        let top = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
-        let row = |left: &str, right: &str| {
-            let lpad = format!("{left:<117}");
-            let rpad = format!("{right:<16}");
-            format!("# || {lpad}|| {rpad}||")
-        };
-        let m0_hdr = "+---[ M.0: METADATA INDEX (M.0 -> M.1..M.9 | METADATA --> OPENING) ]---+";
-        let m1_hdr = "+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY | M.3: LIFECYCLE ]---+";
-        let m4_hdr = "+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS | M.6: SEAMS ]---+";
-        let mut out = vec![
-            top.clone(),
-            row(
-                "BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | M.0..M.9",
-                "[Z:+1] METADATA",
-            ),
-            row(m0_hdr, "[M.0] INDEX"),
-            row(m1_hdr, "[M.1..M.3] Z=0"),
-            row("| @project       OmniCode", "[Z:0] SURFACE"),
-            row("| @file          sample.toml", "[M.1] ID"),
-            row("| @id            omnicode.test.standard", "[M.2] GROUP"),
-            row("| @group         test.group", "[M.2] CLUSTER"),
-            row("| @layer         Track 7 Test", "[M.2] LAYER"),
-            row("| @archetype     contract", "[M.2] KIND"),
-            row("| @version       0.1.3-dev", "[M.3] VER"),
-            row("| @coordinate    13%", "[M.3] COORD"),
-            row("| @interface_rev Rev 5", "[M.3] REV5"),
-            row("| @created       2026-11-22", "[M.3] BIRTH"),
-            row("| @updated       2026-11-22", "[M.3] EDIT"),
-            row("| @author        CreativeWorkzStudio LLC", "[M.3] OWNER"),
-            row("| @repository    https://example.invalid/repo", "[M.3] REPO"),
-            row(m4_hdr, "[M.4..M.6] Z=0"),
-            row("| @system        Validator", "[M.4] SYS"),
-            row("| @role          Test Standard Vault", "[M.4] ROLE"),
-            row("| @maturity      Rev 5", "[M.4] STAGE"),
-            row("| @chassis       zero-deps", "[M.5] FLOOR"),
-            row("| @scale         O(1)", "[M.5] BIG-O"),
-            row("| @seams         in: rules | out: cli", "[M.6] SEAMS"),
-            row("| @invariants    1. Pure ASCII 140 cols.", "[M.6] RULES"),
-            row("+ - [ M.7: DUAL-WITNESS SEAL (Z=-1 RECESS) ] - +", "[M.7] Z=-1"),
-            row(": @scripture_kjv Proverbs 22:28", "[Z:-1] ANCHOR"),
-            row(": @scripture_web Proverbs 24:3", "[Z:-1] LIGHT"),
-            row(": @principle     Truthful geometry holds", "[M.7] BRIDGE"),
-            row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER"),
-            row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
-            row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
-            row(": For Everyday Builders: Clear 140-col Vault.", "[M.8] HUMAN"),
-            row(": For Intermediate Developers: Mapped Z-relief.", "[M.8] MID"),
-            row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
-            row("+ - [ M.9: METADATA CONTRACT & HANDOFF GATE (Z=-1) ] - +", "[M.9] Z=-1"),
-            row(
-                concat!(
-                    ": @metadata_contract archetype=toml_metadata | ",
-                    "modules=10 | tags=24 | seal=V2 | no_leak=true"
-                ),
-                "[M.9] CONTRACT",
-            ),
-            row(
-                ": @metadata_contract+ audience=tri | schema_tier=standard",
-                "[M.9] CONTRACT+",
-            ),
-            top,
-        ];
-        out.extend([
-            "# BLOCK 2: OPENING".to_string(),
-            "# BLOCK 3: BODY".to_string(),
-            "# BLOCK 4: AUDIT".to_string(),
-            "# BLOCK 5: CLOSING".to_string(),
-            format!(
-                "# @scripture_third_key {} (open:WEB) [{}]",
-                third.reference, third.coord.label
-            ),
-            format!("#   \"{third_text}\""),
-        ]);
-        let draft = out.join("\n");
-        if !crate::scripture::is_local_cipher_available() {
-            return draft;
-        }
-        let shape = compute_file_shape_digest("toml", Some(&draft));
-        let tok = seal_metadata_payload_v2(
-            &kjv,
-            &web,
-            &third,
-            &third_text,
-            "omnicode.test.standard",
-            "test.group",
-            principle,
-            &shape,
-        )
-        .unwrap();
-        draft.replacen(placeholder, &tok.token, 1)
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 1: Always Pass (Full 140-Col STANDARD Vault Recognition)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_metadata_sec1_always_pass_140_col_standard_vault() {
-        let rules = RuleSet::builtin_rev5();
-        let src = sample_140_standard_toml();
-        let mut r = CheckReport::default();
-        let a = audit_metadata_with_rules(
-            Path::new("standard.toml"),
-            &src,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(r.verdict(), T4Verdict::Proceed, "{:?}", r.issues);
-        assert_eq!(a.tier, MetadataTier::Standard, "gaps: {:?}", a.gaps);
-        assert_eq!(r.metadata_standard, 1);
-
-        let row = |left: &str, right: &str| -> String {
-            format!("# || {left:<117}|| {right:<16}||")
-        };
-        let ext_block = [
-            row("| @width_ladder  16b..64b <=> 8t..32t", "[EXT] LADDER"),
-            row("| @envelope      NULL..MIN..IDEAL..MAX", "[EXT] ENVELOPE"),
-            row("| @format        multi_target | polyglot", "[EXT] FORMAT"),
-            row("+---[ M.10: EXPLORATORY DOMAIN PROFILE ]---+", "[M.10] EXPLORE"),
-            row("| @tags          tier_elastic,dar_sensor", "[M.10] TAGS"),
-        ]
-        .join("\n");
-        let with_ext = src.replacen(
-            &row("| @scale         O(1)", "[M.5] BIG-O"),
-            &format!("{}\n{ext_block}", row("| @scale         O(1)", "[M.5] BIG-O")),
-            1,
-        );
-        let mut r_ext = CheckReport::default();
-        let a_ext = audit_metadata_with_rules(
-            Path::new("ext_meta.toml"),
-            &with_ext,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_ext,
-        );
-        assert_eq!(r_ext.verdict(), T4Verdict::Proceed, "{:?}", r_ext.issues);
-        assert_eq!(a_ext.tier, MetadataTier::Standard, "gaps: {:?}", a_ext.gaps);
-        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "width_ladder"));
-        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "envelope"));
-        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "format"));
-        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "tags"));
-        assert_eq!(a_ext.extracted.exploratory_modules, vec!["M.10"]);
-
-        let empty_ext = with_ext.replacen(
-            &row("| @envelope      NULL..MIN..IDEAL..MAX", "[EXT] ENVELOPE"),
-            &row("| @envelope", "[EXT] EMPTY"),
-            1,
-        );
-        let mut r_empty = CheckReport::default();
-        let a_empty = audit_metadata_with_rules(
-            Path::new("empty_ext.toml"),
-            &empty_ext,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_empty,
-        );
-        assert_eq!(a_empty.tier, MetadataTier::Misaligned);
-
-        // v0.1.3 framed TOML (no schema_tier/audience=tri) -> -1:OUTDATED, 0 errors, PROCEED.
-        let (kjv, web) = sample_witnesses();
-        let principle = "Truthful geometry holds";
-        let (third, third_text) =
-            sample_third_for(&kjv, &web, "omnicode.test.standard", "test.group", principle);
-        let seal_line = src
-            .lines()
-            .find(|l| l.contains("@scripture_seal OMNI-SEAL-V2:"))
-            .unwrap()
-            .to_string();
-        let reseal = |draft: String| -> String {
-            if !crate::scripture::is_local_cipher_available() {
-                return draft;
-            }
-            let shape = compute_file_shape_digest("toml", Some(&draft));
-            let tok = seal_metadata_payload_v2(
-                &kjv,
-                &web,
-                &third,
-                &third_text,
-                "omnicode.test.standard",
-                "test.group",
-                principle,
-                &shape,
-            )
-            .unwrap();
-            let new_seal = row(&format!(": @scripture_seal {}", tok.token), "[M.7] CIPHER");
-            draft.replacen(&seal_line, &new_seal, 1)
-        };
-        let old_c_plus =
-            row(": @metadata_contract+ audience=tri | schema_tier=standard", "[M.9] CONTRACT+");
-        let v013_legacy = reseal(
-            src.replace(
-                &row(": For Intermediate Developers: Mapped Z-relief.", "[M.8] MID"),
-                &row(": Context note inside M.8 vault.", "[M.8] NOTE"),
-            )
-            .replace(&old_c_plus, &row(": Handing Static Hemisphere X to Block 2.", "[M.9] GATE")),
-        );
-        let mut r_leg = CheckReport::default();
-        let a_leg = audit_metadata_with_rules(
-            Path::new("v013_legacy.toml"),
-            &v013_legacy,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_leg,
-        );
-        assert_eq!(r_leg.verdict(), T4Verdict::Proceed, "{:?}", r_leg.issues);
-        assert_eq!(r_leg.error_count(), 0);
-        assert_eq!(a_leg.tier, MetadataTier::AlignedOutdated, "gaps: {:?}", a_leg.gaps);
-        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-schema-tier")));
-        assert!(a_leg.gaps.iter().any(|g| g.starts_with("legacy:v0.2-tri-audience")));
-
-        // v0.2.0 explicit schema_tier=minimum (dual audience ok) -> 0:MINIMAL, 0 errors.
-        let v020_min = reseal(
-            src.replace(
-                &row(": For Intermediate Developers: Mapped Z-relief.", "[M.8] MID"),
-                &row(": Compact v0.2.0 minimum M.8 note.", "[M.8] NOTE"),
-            )
-            .replace(&old_c_plus, &row(": @metadata_contract+ schema_tier=minimum", "[M.9] TIER")),
-        );
-        let mut r_min = CheckReport::default();
-        let a_min = audit_metadata_with_rules(
-            Path::new("v020_min.toml"),
-            &v020_min,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_min,
-        );
-        assert_eq!(r_min.verdict(), T4Verdict::Proceed, "{:?}", r_min.issues);
-        assert_eq!(r_min.error_count(), 0);
-        assert_eq!(a_min.tier, MetadataTier::Minimal, "gaps: {:?}", a_min.gaps);
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 2: Never Fail (Broken Seals, Dates & Fractured Width Rejected)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_metadata_sec2_never_fail_rejects_broken_vault_and_dates() {
-        let rules = RuleSet::builtin_rev5();
-        let mut r1 = CheckReport::default();
-        let fractured = sample_140_standard_toml().replacen("|| [Z:+1]", "| [Z:+1]", 1);
-        let a1 = audit_metadata_with_rules(
-            Path::new("fractured.toml"),
-            &fractured,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r1,
-        );
-        assert_eq!(a1.tier, MetadataTier::Misaligned);
-        assert_eq!(r1.verdict(), T4Verdict::Rollback);
-
-        let mut r2 = CheckReport::default();
-        let regressed = sample_140_standard_toml()
-            .replacen("@updated       2026-11-22", "@updated       2026-01-01", 1);
-        let a2 = audit_metadata_with_rules(
-            Path::new("regress.toml"),
-            &regressed,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r2,
-        );
-        assert_eq!(a2.tier, MetadataTier::Misaligned);
-        assert_eq!(r2.verdict(), T4Verdict::Rollback);
-
-        let mut r_same = CheckReport::default();
-        let same_witness = sample_140_standard_toml()
-            .replace("Proverbs 24:3", "Proverbs 22:28");
-        let a_same = audit_metadata_with_rules(
-            Path::new("same_witness.toml"),
-            &same_witness,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_same,
-        );
-        assert_eq!(a_same.tier, MetadataTier::Misaligned);
-        assert_eq!(r_same.verdict(), T4Verdict::Rollback);
-        assert!(
-            r_same
-                .issues
-                .iter()
-                .any(|i| i.message.contains("TWO DISTINCT") && i.message.contains("19:15")),
-            "expected distinct-witness rejection, got {:?}",
-            r_same.issues
-        );
-    }
-
-    #[test]
-    fn test_metadata_sec2_never_fail_rejects_trailing_backslash_in_framed_c() {
-        let rules = RuleSet::builtin_rev5();
-        let ok_code = "#define OMNI_GOOD_OK 1U";
-        let ok_line = format!("{ok_code:<117}// | || [O.1] GOOD_DEF  ||");
-        let bad_code = "#define OMNI_BAD(x) \\";
-        let bad_line = format!("{bad_code:<117}// | || [O.1] BAD_DEF   ||");
-        assert_eq!(ok_line.len(), 143);
-        assert_eq!(bad_line.len(), 143);
-
-        let ok_errs = inspect_framed_image_span(&[ok_line.as_str()], 1, "C Frame", false, &rules);
-        assert!(ok_errs.is_empty(), "unexpected errors: {ok_errs:?}");
-
-        let bad_errs = inspect_framed_image_span(&[bad_line.as_str()], 1, "C Frame", false, &rules);
-        assert!(
-            bad_errs.iter().any(|(_, m)| m.contains("line continuation")),
-            "expected trailing backslash error, got {bad_errs:?}"
-        );
-
-        let key_code = "#define OMNI_KEY_OK 1U";
-        let key_line = format!("{key_code:<115}// ==| || [O.1] KEY_DEF   ||");
-        let dox_line = format!(
-            concat!(
-                "/// ||   + - [ O.2: Recessed Doxygen ] - - - - - - - - - - - - ",
-                "- - - - {}+ || [O.2] DOX       ||"
-            ),
-            "- ".repeat(26)
-        );
-        assert_eq!(key_line.len(), 143);
-        let key_errs = inspect_framed_image_span(&[key_line.as_str()], 1, "C Key", false, &rules);
-        assert!(key_errs.is_empty(), "key border failed: {key_errs:?}");
-        assert_eq!(strip_vault_comment_prefix(&dox_line).get(0..2), Some("||"));
-
-        let cap_row = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
-        let room_open = format!(
-            "// || +---[ O.1: Room ]{}+ ||                 ||",
-            "-".repeat(97)
-        );
-        let sub_open = format!(
-            "// || +--[ KEY ]{}====+ || >> KEY          ||",
-            "-".repeat(100)
-        );
-        let sub_close = format!(
-            "// || +{}====+ ||                 ||",
-            "-".repeat(109)
-        );
-        let room_close = format!("// || +{}+ ||                 ||", "-".repeat(113));
-        let nest_errs = inspect_framed_image_span(
-            &[&cap_row, &room_open, &sub_open, &key_line, &sub_close, &room_close, &cap_row],
-            1,
-            "Nested C",
-            false,
-            &rules,
-        );
-        assert!(nest_errs.is_empty(), "nested subbox failed: {nest_errs:?}");
-    }
-
-    #[test]
-    fn test_metadata_sec2_offwidth_seal_avoids_malformed_seal_cascade() {
-        let rules = RuleSet::builtin_rev5();
-        let src = sample_140_standard_toml();
-        let offwidth: String = src
-            .lines()
-            .map(|l| {
-                if l.contains("@scripture_seal") {
-                    l.replacen(" || [M.7]", "|| [M.7]", 1)
-                } else {
-                    l.to_string()
-                }
-            })
-            .collect::<Vec<_>>()
-            .join("\n");
-        let mut r = CheckReport::default();
-        let a = audit_metadata_with_rules(
-            Path::new("offwidth.toml"),
-            &offwidth,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(a.tier, MetadataTier::Misaligned);
-        assert!(
-            r.issues
-                .iter()
-                .any(|i| i.message.contains("line width 142 != canonical 143 cols")),
-            "expected width error, got: {:?}",
-            r.issues
-        );
-        assert!(
-            !r.issues
-                .iter()
-                .any(|i| i.message.contains("Malformed @scripture_seal")),
-            "unexpected cascade: {:?}",
-            r.issues
-        );
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 3: Invariants (Minimal Skeleton & Legacy Outdated Zero Errors)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_metadata_sec3_invariants_minimal_skeleton_and_legacy_outdated() {
-        let rules = RuleSet::builtin_rev5();
-        let skeleton = "# BLOCK 1:\n# @id omnicode.skel\n# BLOCK 2:\n# BLOCK 3:\n\
-                        # BLOCK 4:\n# BLOCK 5:\n";
-        let mut r_skel = CheckReport::default();
-        let a_skel = audit_metadata_with_rules(
-            Path::new("skel.toml"),
-            skeleton,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_skel,
-        );
-        assert_eq!(a_skel.tier, MetadataTier::Minimal);
-        assert_eq!(r_skel.verdict(), T4Verdict::Proceed);
-        assert_eq!(r_skel.metadata_minimal, 1);
-
-        let outdated = "# BLOCK 1:\n# @project OmniCode\n# @date 2026-11-21\n\
-                        # BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
-        let mut r = CheckReport::default();
-        let a = audit_metadata_with_rules(
-            Path::new("old.toml"),
-            outdated,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(a.tier, MetadataTier::AlignedOutdated);
-        assert_eq!(r.verdict(), T4Verdict::Proceed);
-        assert_eq!(r.metadata_outdated, 1);
-        assert!(a.gaps.iter().any(|g| g.contains("vault-143")));
-        assert!(a.gaps.iter().any(|g| g.contains("legacy:@date")));
-    }
-
-    #[test]
-    fn test_metadata_sec3_invariants_multiline_principle_unseals() {
-        let rules = RuleSet::builtin_rev5();
-        let (kjv, web) = sample_witnesses();
-        let multi = "Truthful geometry holds cleanly across lines one and two.";
-        let (third, third_text) =
-            sample_third_for(&kjv, &web, "omnicode.test.standard", "test.group", multi);
-        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
-                           000000000000000000000000000000000000000000000000";
-
-        let src = sample_140_standard_toml();
-        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
-        let old_seal_line = src
-            .lines()
-            .find(|l| l.contains(": @scripture_seal "))
-            .unwrap()
-            .to_string();
-        let new_seal_placeholder = row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER");
-        let l1 = row(
-            ": @principle     Truthful geometry holds cleanly across lines",
-            "[M.7] BRIDGE",
-        );
-        let l2 = row(":                one and two.", "[M.7] BRIDGE2");
-        let old_p = row(": @principle     Truthful geometry holds", "[M.7] BRIDGE");
-        let old_third_line = src
-            .lines()
-            .find(|l| l.starts_with("# @scripture_third_key"))
-            .unwrap()
-            .to_string();
-        let new_third_line = format!(
-            "# @scripture_third_key {} (open:WEB) [{}]",
-            third.reference, third.coord.label
-        );
-        let draft = src
-            .replace(&old_p, &format!("{l1}\n{l2}"))
-            .replace(&old_seal_line, &new_seal_placeholder)
-            .replace(&old_third_line, &new_third_line);
-        let patched = if crate::scripture::is_local_cipher_available() {
-            let shape = compute_file_shape_digest("toml", Some(&draft));
-            let tok = seal_metadata_payload_v2(
-                &kjv,
-                &web,
-                &third,
-                &third_text,
-                "omnicode.test.standard",
-                "test.group",
-                multi,
-                &shape,
-            )
-            .unwrap();
-            draft.replacen(placeholder, &tok.token, 1)
-        } else {
-            draft
-        };
-
-        let mut r = CheckReport::default();
-        let a = audit_metadata_with_rules(
-            Path::new("multi.toml"),
-            &patched,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(a.tier, MetadataTier::Standard, "issues: {:?} gaps: {:?}", r.issues, a.gaps);
-        assert_eq!(r.verdict(), T4Verdict::Proceed);
-        assert_eq!(a.extracted.tags.get("principle").map(String::as_str), Some(multi));
-    }
-
-    #[test]
-    fn test_metadata_sec3_t4_legacy_v1_outdated_and_tampered_v1_rejected() {
-        if !crate::scripture::is_local_cipher_available() {
-            return;
-        }
-        let rules = RuleSet::builtin_rev5();
-        let (kjv_v1, web_v1) = if let Some(root) = discover_scripture_root() {
-            (
-                load_witness_v1_compat(&root, "KJV", "Proverbs 22:28").unwrap(),
-                load_witness_v1_compat(&root, "WEB", "Proverbs 24:3").unwrap(),
-            )
-        } else {
-            sample_witnesses()
-        };
-        let principle = "Truthful geometry holds";
-        let v1_tok = seal_metadata_payload(
-            &kjv_v1,
-            &web_v1,
-            "omnicode.test.standard",
-            "test.group",
-            principle,
-        );
-        let src = sample_140_standard_toml();
-        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
-        let old_seal_line = src
-            .lines()
-            .find(|l| l.contains(": @scripture_seal "))
-            .unwrap()
-            .to_string();
-        let v1_seal_line = row(&format!(": @scripture_seal {}", v1_tok.token), "[M.7] CIPHER");
-        let old_third_line = src
-            .lines()
-            .find(|l| l.starts_with("# @scripture_third_key"))
-            .unwrap()
-            .to_string();
-        let legacy_src = src.replace(&old_seal_line, &v1_seal_line).replace(
-            &old_third_line,
-            "# @scripture_web_echo Proverbs 24:3 :: \"Through wisdom...\"",
-        );
-
-        let mut r_v1 = CheckReport::default();
-        let a_v1 = audit_metadata_with_rules(
-            Path::new("legacy_v1.toml"),
-            &legacy_src,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_v1,
-        );
-        assert_eq!(
-            a_v1.tier,
-            MetadataTier::AlignedOutdated,
-            "issues: {:?} gaps: {:?}",
-            r_v1.issues,
-            a_v1.gaps
-        );
-        assert_eq!(r_v1.error_count(), 0);
-        assert_eq!(r_v1.verdict(), T4Verdict::Proceed);
-        if discover_scripture_root().is_some() {
-            assert!(a_v1.seal_verified_crypto);
-        }
-        assert!(a_v1.gaps.iter().any(|g| g.starts_with("legacy:OMNI-SEAL-V1")));
-
-        let mut bytes = v1_tok.token.as_bytes().to_vec();
-        let last = bytes.len() - 1;
-        bytes[last] = if bytes[last] == b'0' { b'1' } else { b'0' };
-        let bad_v1_tok = String::from_utf8(bytes).unwrap();
-        let bad_v1_line = row(&format!(": @scripture_seal {bad_v1_tok}"), "[M.7] CIPHER");
-        let tampered_src = legacy_src.replace(&v1_seal_line, &bad_v1_line);
-        let mut r_bad = CheckReport::default();
-        let a_bad = audit_metadata_with_rules(
-            Path::new("tampered_v1.toml"),
-            &tampered_src,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_bad,
-        );
-        assert_eq!(a_bad.tier, MetadataTier::Misaligned);
-        assert_eq!(r_bad.verdict(), T4Verdict::Rollback);
-        if discover_scripture_root().is_some() {
-            assert!(!a_bad.seal_verified_crypto);
-            assert!(r_bad.error_count() >= 1);
-        }
-    }
-
-    #[test]
-    fn test_metadata_sec2_never_fail_rejects_malformed_or_leaky_metadata_contract() {
-        let rules = RuleSet::builtin_rev5();
-        let src = sample_140_standard_toml();
-        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
-        let old_contract = row(
-            concat!(
-                ": @metadata_contract archetype=toml_metadata | ",
-                "modules=10 | tags=24 | seal=V2 | no_leak=true"
-            ),
-            "[M.9] CONTRACT",
-        );
-
-        let leaky = src.replacen(
-            &old_contract,
-            &row(
-                ": @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2",
-                "[M.9] CONTRACT",
-            ),
-            1,
-        );
-        let mut r_leaky = CheckReport::default();
-        let a_leaky = audit_metadata_with_rules(
-            Path::new("leaky_contract.toml"),
-            &leaky,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_leaky,
-        );
-        assert_eq!(a_leaky.tier, MetadataTier::Misaligned);
-        assert_eq!(r_leaky.verdict(), T4Verdict::Rollback);
-        assert!(
-            r_leaky
-                .issues
-                .iter()
-                .any(|i| i.message.contains("no_leak=true")),
-            "expected no_leak=true error, got {:?}",
-            r_leaky.issues
-        );
-
-        let malformed = src.replacen(
-            &old_contract,
-            &row(
-                ": @metadata_contract broken_unkeyed_prose_without_equals",
-                "[M.9] CONTRACT",
-            ),
-            1,
-        );
-        let mut r_bad = CheckReport::default();
-        let a_bad = audit_metadata_with_rules(
-            Path::new("bad_contract.toml"),
-            &malformed,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r_bad,
-        );
-        assert_eq!(a_bad.tier, MetadataTier::Misaligned);
-        assert_eq!(r_bad.verdict(), T4Verdict::Rollback);
-        assert!(
-            r_bad
-                .issues
-                .iter()
-                .any(|i| i.message.contains("Malformed @metadata_contract")),
-            "expected malformed contract error, got {:?}",
-            r_bad.issues
-        );
-    }
-
-    #[test]
-    fn test_metadata_sec3_toml_legacy_vault_without_m0_m9_is_outdated_zero_errors() {
-        let rules = RuleSet::builtin_rev5();
-        let (kjv, web) = sample_witnesses();
-        let principle = "Truthful geometry holds";
-        let (third, third_text) =
-            sample_third_for(&kjv, &web, "omnicode.test.legacy", "test.group", principle);
-        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
-                           000000000000000000000000000000000000000000000000";
-        let top = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
-        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
-        let m1_hdr = "+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY | M.3: LIFECYCLE ]---+";
-        let m4_hdr = "+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS | M.6: SEAMS ]---+";
-        let draft = [
-            top.clone(),
-            row("BLOCK 1: METADATA VAULT | Z=+1 HULL | M.1..M.8", "[Z:+1] HULL"),
-            row(m1_hdr, "[M.1..M.3] Z=0"),
-            row("| @project       OmniCode", "[Z:0] SURFACE"),
-            row("| @file          legacy_143.toml", "[M.1] ID"),
-            row("| @id            omnicode.test.legacy", "[M.2] GROUP"),
-            row("| @group         test.group", "[M.2] CLUSTER"),
-            row("| @layer         Track 7 Test", "[M.2] LAYER"),
-            row("| @archetype     contract", "[M.2] KIND"),
-            row("| @version       0.1.3-dev", "[M.3] VER"),
-            row("| @coordinate    13%", "[M.3] COORD"),
-            row("| @interface_rev Rev 5", "[M.3] REV5"),
-            row("| @created       2026-11-22", "[M.3] BIRTH"),
-            row("| @updated       2026-11-22", "[M.3] EDIT"),
-            row("| @author        CreativeWorkzStudio LLC", "[M.3] OWNER"),
-            row("| @repository    https://example.invalid/repo", "[M.3] REPO"),
-            row(m4_hdr, "[M.4..M.6] Z=0"),
-            row("| @system        Validator", "[M.4] SYS"),
-            row("| @role          Legacy 143 Vault", "[M.4] ROLE"),
-            row("| @maturity      Rev 5", "[M.4] STAGE"),
-            row("| @chassis       zero-deps", "[M.5] FLOOR"),
-            row("| @scale         O(1)", "[M.5] BIG-O"),
-            row("| @seams         in: rules | out: cli", "[M.6] SEAMS"),
-            row("| @invariants    1. Pure ASCII 143 cols.", "[M.6] RULES"),
-            row("+ - [ M.7: DUAL-WITNESS SEAL (Z=-1 RECESS) ] - +", "[M.7] Z=-1"),
-            row(": @scripture_kjv Proverbs 22:28", "[Z:-1] ANCHOR"),
-            row(": @scripture_web Proverbs 24:3", "[Z:-1] LIGHT"),
-            row(": @principle     Truthful geometry holds", "[M.7] BRIDGE"),
-            row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER"),
-            row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
-            row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
-            row(": For Everyday Builders: Clear 143-col Vault.", "[M.8] HUMAN"),
-            row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
-            top,
-            "# BLOCK 2: OPENING".to_string(),
-            "# BLOCK 3: BODY".to_string(),
-            "# BLOCK 4: AUDIT".to_string(),
-            "# BLOCK 5: CLOSING".to_string(),
-            format!(
-                "# @scripture_third_key {} (open:WEB) [{}]",
-                third.reference, third.coord.label
-            ),
-            format!("#   \"{third_text}\""),
-        ]
-        .join("\n");
-        let src = if crate::scripture::is_local_cipher_available() {
-            let shape = compute_file_shape_digest("toml", Some(&draft));
-            let tok = seal_metadata_payload_v2(
-                &kjv,
-                &web,
-                &third,
-                &third_text,
-                "omnicode.test.legacy",
-                "test.group",
-                principle,
-                &shape,
-            )
-            .unwrap();
-            draft.replacen(placeholder, &tok.token, 1)
-        } else {
-            draft
-        };
-
-        let mut r = CheckReport::default();
-        let a = audit_metadata_with_rules(
-            Path::new("legacy_143.toml"),
-            &src,
-            MetadataFileKind::Toml,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(
-            a.tier,
-            MetadataTier::AlignedOutdated,
-            "issues: {:?} gaps: {:?}",
-            r.issues,
-            a.gaps
-        );
-        assert_eq!(r.error_count(), 0);
-        assert_eq!(r.verdict(), T4Verdict::Proceed);
-        assert!(a.gaps.iter().any(|g| g == "legacy:m0-index"));
-        assert!(a.gaps.iter().any(|g| g == "legacy:flow-arrow"));
-        assert!(a.gaps.iter().any(|g| g == "legacy:m9-contract"));
-    }
-
-    #[test]
-    fn test_metadata_sec3_upgraded_toml_cmake_c_templates_and_legacy_c_vault() {
-        let rules = RuleSet::builtin_rev5();
-        let templates = [
-            (
-                include_str!("../../../../../templates/toml/metadata_block.toml"),
-                MetadataFileKind::Toml,
-                "toml/metadata_block.toml",
-            ),
-            (
-                include_str!("../../../../../templates/tablet/metadata_block.tablet"),
-                MetadataFileKind::Tablet,
-                "tablet/metadata_block.tablet",
-            ),
-            (
-                include_str!("../../../../../templates/cmake/metadata_block.cmake"),
-                MetadataFileKind::Cmake,
-                "cmake/metadata_block.cmake",
-            ),
-            (
-                include_str!("../../../../../templates/c/metadata_block.h"),
-                MetadataFileKind::C,
-                "c/metadata_block.h",
-            ),
-            (
-                include_str!("../../../../../templates/c/metadata_block.c"),
-                MetadataFileKind::C,
-                "c/metadata_block.c",
-            ),
-            (
-                include_str!("../../../../../templates/c/metadata_block.hpp"),
-                MetadataFileKind::C,
-                "c/metadata_block.hpp",
-            ),
-            (
-                include_str!("../../../../../templates/c/metadata_block.cpp"),
-                MetadataFileKind::C,
-                "c/metadata_block.cpp",
-            ),
-        ];
-        for (txt, kind, label) in templates {
-            let meta = extract_metadata_with_rules(txt, kind, &rules);
-            assert!(
-                meta.vault_geometry_errors.is_empty(),
-                "{label} geometry errors: {:?}",
-                meta.vault_geometry_errors
-            );
-            assert!(meta.has_m0_index, "{label} missing M.0");
-            assert!(meta.has_flow_arrow, "{label} missing METADATA --> OPENING");
-            assert!(meta.has_m9_contract, "{label} missing M.9");
-            assert!(meta.has_metadata_contract_no_leak, "{label} missing no_leak=true");
-            let raw_c = meta
-                .metadata_contract_line
-                .as_deref()
-                .expect("metadata_contract line");
-            assert!(
-                parse_contract_kv_tokens(raw_c).is_some(),
-                "{label} malformed @metadata_contract: {raw_c}"
-            );
-            for tag in rules.all_standard_metadata_tags() {
-                assert!(meta.tags.contains_key(tag), "{label} missing @{tag}");
-            }
-            for m in &rules.meta_standard_modules {
-                assert!(meta.modules_found.contains(m), "{label} missing {m}");
-            }
-        }
-
-        let (kjv, web) = sample_witnesses();
-        let principle = "Truthful geometry holds";
-        let (third, third_text) =
-            sample_third_for(&kjv, &web, "omnicode.test.legacy_c", "test.group", principle);
-        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
-                           000000000000000000000000000000000000000000000000";
-        let top = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
-        let row = |left: &str, right: &str| format!("// || {left:<116}|| {right:<16}||");
-        let m1_hdr = "+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY | M.3: LIFECYCLE ]---+";
-        let m4_hdr = "+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS | M.6: SEAMS ]---+";
-        let draft = [
-            top.clone(),
-            row("BLOCK 1: METADATA VAULT | Z=+1 HULL | M.1..M.8", "[Z:+1] HULL"),
-            row(m1_hdr, "[M.1..M.3] Z=0"),
-            row("| @project       OmniCode", "[Z:0] SURFACE"),
-            row("| @file          legacy_143.h", "[M.1] ID"),
-            row("| @id            omnicode.test.legacy_c", "[M.2] GROUP"),
-            row("| @group         test.group", "[M.2] CLUSTER"),
-            row("| @layer         Track 0 Test", "[M.2] LAYER"),
-            row("| @archetype     bedrock_header", "[M.2] KIND"),
-            row("| @version       0.1.3-dev", "[M.3] VER"),
-            row("| @coordinate    13%", "[M.3] COORD"),
-            row("| @interface_rev Rev 5", "[M.3] REV5"),
-            row("| @created       2026-11-26", "[M.3] BIRTH"),
-            row("| @updated       2026-11-26", "[M.3] EDIT"),
-            row("| @author        CreativeWorkzStudio LLC", "[M.3] OWNER"),
-            row("| @repository    https://example.invalid/repo", "[M.3] REPO"),
-            row(m4_hdr, "[M.4..M.6] Z=0"),
-            row("| @system        Bedrock", "[M.4] SYS"),
-            row("| @role          Legacy 143 C Header", "[M.4] ROLE"),
-            row("| @maturity      Rev 5", "[M.4] STAGE"),
-            row("| @chassis       freestanding", "[M.5] FLOOR"),
-            row("| @scale         O(1)", "[M.5] BIG-O"),
-            row("| @seams         in: prelude.h | out: cli", "[M.6] SEAMS"),
-            row("| @invariants    1. Pure ASCII 143 cols.", "[M.6] RULES"),
-            row("+ - [ M.7: DUAL-WITNESS SEAL (Z=-1 RECESS) ] - +", "[M.7] Z=-1"),
-            row(": @scripture_kjv Proverbs 22:28", "[Z:-1] ANCHOR"),
-            row(": @scripture_web Proverbs 24:3", "[Z:-1] LIGHT"),
-            row(": @principle     Truthful geometry holds", "[M.7] BRIDGE"),
-            row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER"),
-            row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
-            row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
-            row(": For Everyday Builders: Clear 143-col C Vault.", "[M.8] HUMAN"),
-            row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
-            top,
-            "// BLOCK 2: OPENING".to_string(),
-            "// BLOCK 3: BODY".to_string(),
-            "// BLOCK 4: AUDIT".to_string(),
-            "// BLOCK 5: CLOSING".to_string(),
-            format!(
-                "// @scripture_third_key {} (open:WEB) [{}]",
-                third.reference, third.coord.label
-            ),
-            format!("//   \"{third_text}\""),
-        ]
-        .join("\n");
-        let src = if crate::scripture::is_local_cipher_available() {
-            let shape = compute_file_shape_digest("c", Some(&draft));
-            let tok = seal_metadata_payload_v2(
-                &kjv,
-                &web,
-                &third,
-                &third_text,
-                "omnicode.test.legacy_c",
-                "test.group",
-                principle,
-                &shape,
-            )
-            .unwrap();
-            draft.replacen(placeholder, &tok.token, 1)
-        } else {
-            draft
-        };
-
-        let mut r = CheckReport::default();
-        let a = audit_metadata_with_rules(
-            Path::new("legacy_143.h"),
-            &src,
-            MetadataFileKind::C,
-            &rules,
-            &mut r,
-        );
-        assert_eq!(a.tier, MetadataTier::AlignedOutdated, "issues: {:?}", r.issues);
-        assert_eq!(r.error_count(), 0);
-        assert_eq!(r.verdict(), T4Verdict::Proceed);
-        assert!(a.gaps.iter().any(|g| g == "legacy:m0-index"));
-        assert!(a.gaps.iter().any(|g| g == "legacy:flow-arrow"));
-        assert!(a.gaps.iter().any(|g| g == "legacy:m9-contract"));
-    }
-
-    #[test]
-    fn test_metadata_sec2_cmake_module_requires_guard_and_forbids_project() {
-        let rules = RuleSet::builtin_rev5();
-        let bad_mod = concat!(
-            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
-            "project(ForbiddenModule)\n",
-        );
-        let mut r_bad = CheckReport::default();
-        audit_cmake_content_with_rules(
-            Path::new("cmake/probe_factory.cmake"),
-            bad_mod.as_bytes(),
-            &rules,
-            &mut r_bad,
-        );
-        assert!(
-            r_bad.issues.iter().any(|i| i.message.contains("include_guard(GLOBAL)")),
-            "{:?}",
-            r_bad.issues
-        );
-        assert!(
-            r_bad.issues.iter().any(|i| i.message.contains("must not declare `project(...)`")),
-            "{:?}",
-            r_bad.issues
-        );
-
-        let ok_mod = concat!(
-            "# BLOCK 1:\n# BLOCK 2:\ninclude_guard(GLOBAL)\n",
-            "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
-        );
-        let mut r_ok = CheckReport::default();
-        audit_cmake_content_with_rules(
-            Path::new("cmake/probe_factory.cmake"),
-            ok_mod.as_bytes(),
-            &rules,
-            &mut r_ok,
-        );
-        assert_eq!(r_ok.error_count(), 0, "{:?}", r_ok.issues);
-
-        let mut r_root = CheckReport::default();
-        audit_cmake_content_with_rules(
-            Path::new("CMakeLists.txt"),
-            b"# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
-            &rules,
-            &mut r_root,
-        );
-        assert!(
-            r_root.issues.iter().any(|i| i.message.contains("cmake_minimum_required")),
-            "{:?}",
-            r_root.issues
-        );
-    }
-
-    // -------------------------------------------------------------------------
-    // Section 4: Emergence (Self-Audit Readiness Synthesis)
-    // -------------------------------------------------------------------------
-
-    #[test]
-    fn test_metadata_sec4_emergence_readiness() {
-        assert!(metadata_self_audit().is_ok());
-        assert!(is_metadata_auditor_ready());
-    }
-}
-
-// =============================================================================
-// BLOCK 5: CLOSING BLOCK
-// ( Epilogue Readiness Probe )
-// =============================================================================
-
-/// Returns `true` when [`metadata_self_audit`] succeeds cleanly.
-pub fn is_metadata_auditor_ready() -> bool {
-    metadata_self_audit().is_ok()
-}
+// +======================================================================================================================+===================+
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 7 Rung-6A Block 1 Metadata Hub    | [Z:+1] META    || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// ||                                                                                                                     || [M.0] OPEN      ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [REQ] M.0 INDEX ||
+// || | - [M.1..M.3] [MIN/REQ] Identity & Lifecycle : Project, file, @id, @group, @layer, bounded @archetype & dates.   | || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] [MIN/REQ] Role, Chassis & Seams: System, role, maturity, zero-heap hub chassis, seams & laws.      | || [M.0] ITEM_2    ||
+// || | - [M.7]      [MIN/REQ] Triadic V2 Seal      : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96.      | || [M.0] ITEM_3    ||
+// || | - [M.8]      [STD]     Tri-Audience Purpose : Everyday Builders + Intermediate Devs + Senior/CPI-SI Agents.     | || [M.0] ITEM_4    ||
+// || | - [M.9]      [STD]     @metadata_contract   : Block 1 handoff lock (`METADATA --> OPENING`) & schema tier.      | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// ||                                                                                                                     || [M.1] OPEN      ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ([MIN/REQ]) ]-------------------------------------- | || [M.1.1] ID_LIFE ||
+// || | - - [ Group M.1.1.a: Header Lineage & Bounded Rust Mod-Hub Ontology ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.a   ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          validator/omnicheck/src/auditors/framework/metadata/mod.rs                                       | || [M.1] FILE      ||
+// || | @id            omnicode.track7.validator.omnicheck.auditors.metadata                                            | || [M.2] ID        ||
+// || | @group         track7.validator.omnicheck                                                                       | || [M.2] GROUP     ||
+// || | @layer         Track 7 Rung-6A - Block 1 Metadata Capsule Hub (3 Leaves `0x07` -> Capsule Baton `0x01`)         | || [M.2] LAYER     ||
+// || | @archetype     rust_mod_hub | split_orchestrator | operational | zero_deps | zero_unsafe | tier_1_working       | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> [ rust_vault_mod_hub ] | Option A 143+1 LF = 144 B | Rust 2024                          | || [M.2] ONTOLOGY  ||
+// || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-11-22                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-26                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+// ||                                                                                                                     || [M.4] OPEN      ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | ---[ M.4.1: Architectural Role, Chassis Envelope & Hub Seams ([MIN/REQ]) ]------------------------------------- | || [M.4.1] ROLE_SM ||
+// || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
+// || | @system        OmniCode Clean-Room Track 7 Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
+// || | @role          Orchestrate Block 1 `types`, `scan` & `verify` (`0x07`) Into Capsule Baton `0x01`                | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Rung-6A Block 1 Metadata Capsule Hub)             | || [M.4] MATURITY  ||
+// || | @chassis       zero-deps | zero-heap | Rust 2024 | zero_unsafe | repr_c                                         | || [M.5] PROFILE   ||
+// || | @scale         O(1) 3-leaf baton rollup (`0x01|0x02|0x04 == 0x07`) -> Framework Capsule Bit `0x01`              | || [M.5] SCALE     ||
+// || | @format        rust_vault_mod_hub                                                                               | || [EXT] FORMAT    ||
+// || | @width_ladder  16-bit..64-bit <=> 8-trit..32-bit <=> Option A 143+1 LF = 144 B                                  | || [EXT] LADDER    ||
+// || | @envelope      NULL:HALT (-2) | MIN=0x01 (types) | IDEAL=0x07 (3 leaves) | MAX=0x01 Framework Bit 0             | || [EXT] ENVELOPE  ||
+// || | @tags          domain:toolchain class:rust_metadata.mod_hub schema_tier:standard                                | || [EXT] CUSTOM    ||
+// || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
+// || | @seams         below: Rungs 1..5 (`0x003F`) | children: types, scan, verify | out: opening..closing, framework  | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
+// || |                2. Zero upward cycles (`auditors::cmake` severed); strictly downward over Rungs `1..5` (`0x3F`). | || [M.6] INVAR 2   ||
+// || |                3. Capsule baton `0x01` commits strictly when all 3 leaves (`0x01|0x02|0x04 == 0x07`) clear.     | || [M.6] INVAR 3   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+// ||                                                                                                                     || [M.7] OPEN      ||
+// ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
+// ||   : @scripture_kjv Nehemiah 2:8                                                                                   : || [Z:-1] KJV (0)  ||
+// ||   :   "And a letter unto Asaph the keeper of the king's forest, that he may give me timber to make beams for the  : || [Z:-1] KJV_TXT  ||
+// ||   :    gates of the palace which appertained to the house..."                                                     : || [Z:-1] KJV_TXT+ ||
+// ||   : @scripture_web Exodus 35:17                                                                                   : || [Z:-1] WEB (+1) ||
+// ||   :   "the hangings of the court, its pillars, their sockets, and the screen for the gate of the court;"          : || [Z:-1] WEB_TXT  ||
+// ||   :   Coordinates: [C50.165[+--0-]] (Nehemiah 2:8) | [C10.118[000-0]] (Exodus 35:17) dual-witness coordinates     : || [Z:-1] ANCHOR   ||
+// ||   : @principle     A faithful doorway names every beam, pillar, and socket before granting entry to the house     : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:6e8bb961152846b146fc0353:2ef6789716022241476b09e8e6e0fb7f11ca6a02bbb0f1d1      : || [Z:-1] CIPHER   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.8] OPEN      ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+// ||   :   For Everyday Builders: Provides one clear entry point for checking Block 1 headers across code, scripts,    : || [M.8] HUMAN     ||
+// ||   :     pure JSON, JSONC, docs, and non-templated text files without false format mismatches.                     : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Mounts `types`, `scan`, and `verify`, re-exports every canonical Block 1       : || [M.8] INTERMED  ||
+// ||   :     API cleanly, and rolls leaf proofs (`0x01|0x02|0x04 == 0x07`) into Capsule Baton `0x01`.                  : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Zero-heap `rust_mod_hub` strictly downward over Rungs `1..5`          : || [M.8] ENGINE    ||
+// ||   :     (`0x003F`), severing the legacy `auditors::cmake` upward cycle and powering Blocks `2..5` & `cli`.        : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.9] OPEN      ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=rust_metadata.mod_hub | modules=10 | tags=24 | seal=V2 | no_leak=true            : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                            : || [M.9] CONTR_2   ||
+// ||   : Identity, bounded mod-hub ontology, and ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.   : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Block 1 Metadata Capsule Hub      | [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Hub Doc | O.2 Child Mods | O.3 Bitmasks | O.4 Hub Card | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ O.0: Opening Index & Metadata Hub Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  rust_opening.mod_hub : Zero-heap Rung-6A capsule hub uniting `types`, `scan` & `verify` (`0x07`).    | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] Hub Rustdoc          : Closed `/*! ... */` docs mapping `DIAG_META_0101..0108`.            | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Downward Child Mods  : Interlocks Rungs `1..5` (`0x003F`) & mounts `types`, `scan`, `vfy`. | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Baton Bitmask Pins   : Rev 5, leaf mask `0x07` -> Capsule Baton `0x01` & 3-leaf roster.    | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Hub Status & Rollup  : `MetadataHubStatus`, 12B FlightCard & 16B ProofSheet PODs.          | || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Audience & Gate  : Everyday/Intermediate/Systems model + verified `@intake_posture`.   | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Module-Hub Multi-Line Rustdoc Header | Z=0 THRESHOLD ]-------------------------------------------------+ || [O.1] HUB_DOC   ||
+// || | DOC: WHAT - Documents Rung-6A Block 1 metadata capsule hub, 3 leaves, 4 grains & `DIAG_META_0101..0108`.        | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps folder hubs thin, acyclic (`auditors::cmake` severed), zero-heap & clear in `cargo doc`.      | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Uses Option A multi-line `/*! ... */` docstring window (`<= 96` cols, zero rail pollution).         | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Closed Multi-Line Hub Documentation ([MIN/REQ]) ]-------------------------------------------------- | || [O.1.1] DOC_STD ||
+// || | - - [ Group O.1.1.a: Tri-Audience Hub Header & Rung-6A Diagnostic Codes ] - - - - - - - - - - - - - - - - - - - | || [GRP] O.1.1.a   ||
+/*!
+ * Rung-6A (`0x01`) Block 1 Metadata Sovereign Vault, 4-grain extractor & verifier hub.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0101 | Tryte5 244/0xF4 Rollback]`: Missing Block 1/5 banner or JSON key.
+ * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]`: Vault `143`-col or `100`-col border drift.
+ * - `[E-META-0103 | Tryte5 244/0xF4 Rollback]`: Empty `@tag` or required JSON field.
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt]`: Passive `wx_safe=true` file carries `#!` shebang.
+ * - `[E-META-0105 | Tryte5 244/0xF4 Rollback]`: Invalid date, contract, archetype, or seal.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt]`: Self-audit or hub registry invariant failure.
+ *
+ * # For Everyday Builders & Non-Programmers
+ * Checks Block 1 headers fairly across code, Shell scripts, pure JSON, JSONC, docs, and
+ * non-templated text files (such as `.gitignore`) without false format errors.
+ *
+ * # For Systems Programmers & Crate Architects
+ * Enforces strict downward DAG order (`Rungs 1..5 0x003F -> types 0x01 -> scan 0x02 ->
+ * verify 0x04 -> metadata/mod.rs 0x01`) with zero upward cycles (`auditors::cmake` severed).
+ */                                                                                                                  // | || [O.1] DOC_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+// || +---[ O.2: Downward-DAG Import & Child Module Firewall | Z=0 FIREWALL ]-------------------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Admits Rung-3/4/5 proof seals (`0x003F`) and mounts ordered leaves `types`, `scan`, `verify`.       | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Prevents upward cycles (`auditors::cmake` removed) and locks strict downward capsule layering.      | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Explicit named downward imports + 3 `pub mod` leaves (`0x01`, `0x02`, `0x04`).                      | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Sealed Downward Imports & Three Mounted Child Leaves ([MIN/REQ]) ]--------------------------------- | || [O.2.1] MOD_LIST||
+// || | - - [ Group O.2.1.a: Rung 3..5 Interlock Seals & Ordered Rung-6A Submodules ] - - - - - - - - - - - - - - - - - | || [GRP] O.2.1.a   ||
+use crate::core::CORE_SEALED;                                                                                        // | || [O.2] USE_CORE  ||
+use crate::rules::RULES_SEALED;                                                                                      // | || [O.2] USE_RUL   ||
+use crate::scripture::SCRIPTURE_SEALED;                                                                              // | || [O.2] USE_SCR   ||
+/** Rung-6A (`0x01`) 16 file kinds, 4 structural grains, `DIAG_META_0101..0108` & structs. */                        // | || [O.2] DOC_TY    ||
+pub mod types;                                                                                                       // | || [O.2] MOD_TY    ||
+/** Rung-6A (`0x02`) multi-grain Block 1 scanner, pure JSON/JSONC & Option A geometry. */                            // | || [O.2] DOC_SC    ||
+pub mod scan;                                                                                                        // | || [O.2] MOD_SC    ||
+/** Rung-6A (`0x04`) Block 1 policy verifier, ALGO-02 unseal & coded DAR emission. */                                // | || [O.2] DOC_VF    ||
+pub mod verify;                                                                                                    // ==| || [O.2] MOD_VF    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// || +---[ O.3: Immutable Hub Revision, Baton Bitmasks & Roster | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Locks Rev 5, 3 leaf bits (`0x01|0x02|0x04 == 0x07`), capsule bit `0x01` & 3-leaf roster.            | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - O(1) bitmask batons let `framework/mod.rs` trust Block 1 without cascading re-climbs.               | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Pinned statically in Block 4 `A.1` const assertions (`0x01|0x02|0x04 == 0x07`).                     | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: Hub ABI, Leaf Baton Masks & Submodule Roster ([MIN/REQ]) ]----------------------------------------- | || [O.3.1] MASKS   ||
+// || | - - [ Group O.3.1.a: Three Leaf Bits, 0x07 Mask, Capsule Bit 0x01 & Roster ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+/**
+ * Hub interface ABI revision pin (`Rev 5`).
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
+pub const METADATA_INTERFACE_REV: u32 = 5;                                                                         // ==| || [PIN] REV=5     ||
+/**
+ * Earned intra-capsule baton bit assigned to `metadata::types` (`0x01`).
+ */                                                                                                                  // | || [O.3] DOC_B1    ||
+pub const METADATA_BIT_TYPES: u32 = types::METADATA_TYPES_BATON_BIT;                                                 // | || [PIN] BIT_01    ||
+/**
+ * Earned intra-capsule baton bit assigned to `metadata::scan` (`0x02`).
+ */                                                                                                                  // | || [O.3] DOC_B2    ||
+pub const METADATA_BIT_SCAN: u32 = scan::METADATA_SCAN_BATON_BIT;                                                    // | || [PIN] BIT_02    ||
+/**
+ * Earned intra-capsule baton bit assigned to `metadata::verify` (`0x04`).
+ */                                                                                                                  // | || [O.3] DOC_B3    ||
+pub const METADATA_BIT_VERIFY: u32 = verify::METADATA_VERIFY_BATON_BIT;                                              // | || [PIN] BIT_04    ||
+/**
+ * Complete cumulative intra-capsule baton mask certifying all 3 Block 1 leaves (`0x07`).
+ */                                                                                                                  // | || [O.3] DOC_FULL  ||
+pub const METADATA_FULL_MASK: u32 = METADATA_BIT_TYPES | METADATA_BIT_SCAN | METADATA_BIT_VERIFY;                  // ==| || [PIN] MASK=0x07 ||
+/**
+ * Framework-level Block 1 capsule baton bit released to `framework/mod.rs` (`0x01`).
+ */                                                                                                                  // | || [O.3] DOC_CAP   ||
+pub const METADATA_BATON_BIT: u32 = 0x01;                                                                          // ==| || [PIN] CAP=0x01  ||
+/**
+ * Ordered list of active Rung-6A `metadata/` leaf identifiers (`types..verify`).
+ */                                                                                                                  // | || [O.3] DOC_SUB   ||
+pub const METADATA_PUBLIC_SUBMODULES: [&str; 3] = [                                                                  // | || [O.3] SUB_DEF   ||
+    types::METADATA_TYPES_MODULE_ID,                                                                                 // | || [O.3] SUB_0     ||
+    scan::METADATA_SCAN_MODULE_ID,                                                                                   // | || [O.3] SUB_1     ||
+    verify::METADATA_VERIFY_MODULE_ID,                                                                               // | || [O.3] SUB_2     ||
+];                                                                                                                 // ==| || [O.3] SUB_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]-----------------------+ || [O.4] ONTOLOGY  ||
+// || | DOC: WHAT - Defines `MetadataHubStatus` (`+1/0/-1/-2`), 12B FlightCard & 16B `MetadataHubProofSheet`.           | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Exposes exact missing leaf bits to `framework/mod.rs` with zero heap cost.                          | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - `#[repr(C)]` layouts pinned strictly to `12` and `16` bytes in Block 4 `A.1` static calipers.       | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: Hub T4 Enum, 12B Flight Card & 16B Proof Sheet Records ([STD]) ]----------------------------------- | || [O.4.1] PODS    ||
+// || | - - [ Group O.4.1.a: MetadataHubStatus, MetadataHubFlightCard (12B) & ProofSheet (16B) ] - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+/**
+ * Quad-state T4 outcome for `auditors::framework::metadata` capsule rollup (`+1/0/-1/-2`).
+ *
+ * # Diagnostic & DAR Mapping
+ * - `Proceed (+1)`: all 3 leaves passed and earned full `METADATA_FULL_MASK` (`0x07`).
+ * - `Await (0)`: partial leaf rollup resting cleanly at standby.
+ * - `Rollback (-1)`: zero active metadata leaves ready (`E-META-0105`).
+ * - `Halt (-2)`: zero expected mask or hub self-audit tripwire (`E-META-0108`).
+ */                                                                                                                  // | || [O.4] DOC_ST    ||
+#[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
+pub enum MetadataHubStatus {                                                                                         // | || [O.4] ST_DEF    ||
+    /** All 3 Block 1 leaves passed and earned full `METADATA_FULL_MASK` (`0x07`). */                                // | || [O.4] ST_D1     ||
+    Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
+    /** Partial leaf readiness holding calmly at `0:AWAIT`. */                                                       // | || [O.4] ST_D2     ||
+    Await = 0,                                                                                                       // | || [0] AWAIT       ||
+    /** Zero active metadata leaves passed readiness checks. */                                                      // | || [O.4] ST_D3     ||
+    Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
+    /** Expected mask zero or hub self-audit invariant tripped fail-closed (`E-META-0108`). */                       // | || [O.4] ST_D4     ||
+    Halt = -2,                                                                                                       // | || [NULL] HALT     ||
+}                                                                                                                    // | || [O.4] ST_END    ||
+/**
+ * Fixed 12-byte `#[repr(C)]` zero-padding Block 1 Metadata Hub Flight Card POD.
+ *
+ * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
+ * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + child_count (1B) +`
+ * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ */                                                                                                                  // | || [O.4] DOC_FC    ||
+#[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
+pub struct MetadataHubFlightCard {                                                                                   // | || [O.4] FC_DEF    ||
+    /** Observed bitmask of ready child leaves (`0x00..=0x07`). */                                                   // | || [O.4] FC_F1     ||
+    pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
+    /** Expected full bitmask required for `+1:PROCEED` (`METADATA_FULL_MASK = 0x07`). */                            // | || [O.4] FC_F2     ||
+    pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
+    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F3     ||
+    pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
+    /** Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`MetadataHubStatus`]). */                                 // | || [O.4] FC_F4     ||
+    pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
+    /** Count of mounted child leaves audited by this capsule (`3`). */                                              // | || [O.4] FC_F5     ||
+    pub child_count: u8,                                                                                             // | || [POD] CHILDREN  ||
+    /** Explicit zero alignment pad byte locking exact 12-byte ABI size. */                                          // | || [O.4] FC_F6     ||
+    pub reserved: u8,                                                                                                // | || [POD] PAD       ||
+}                                                                                                                  // ==| || [POD] END_FC    ||
+/**
+ * Fixed 16-byte `#[repr(C)]` zero-padding Block 1 Metadata Hub Proof Sheet POD.
+ *
+ * Aggregates `types`, `scan`, and `verify` Proof Sheets once (`1x`) and locks `earned_baton`
+ * non-zero (upper 16 bits carrying `METADATA_BATON_BIT = 0x01`) strictly when valid and `>= 0`.
+ */                                                                                                                  // | || [O.4] DOC_PS    ||
+#[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
+pub struct MetadataHubProofSheet {                                                                                   // | || [O.4] PS_DEF    ||
+    /** Earned capsule baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
+    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
+    /** Zero when clean, else DAR subcode (`108` on halt, `105` on rollback). */                                     // | || [O.4] PS_F3     ||
+    pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
+    /** Section 1 static child seals and registry verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
+    /** Section 2 Rungs `1..5` + 3-leaf Proof Sheet rollup verdict (`+1` or `-2`). */                                // | || [O.4] PS_F5     ||
+    pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
+    /** Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
+    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
+    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
+    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
+    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
+    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
+}                                                                                                                  // ==| || [POD] END_PS    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
+// ||   : For Everyday Builders: Organizes Block 1 file classification, scanning, and verification behind one door.     : || [O.5] HUMAN     ||
+// ||   : For Intermediate Developers: Mounts `types`, `scan` & `verify` (`0x07 -> 0x01`), preserving 100% of existing  : || [O.5] INTERMED  ||
+// ||   :   public APIs while severing the old `auditors::cmake` upward cycle cleanly.                                  : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap `rust_opening.mod_hub` strictly downward over Rungs `1..5`    : || [O.5] ENGINE    ||
+// ||   :   (`0x003F`) synthesizing `MetadataHubFlightCard` (12B) & `MetadataHubProofSheet` (16B) for `framework/`.     : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+// ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
+// ||   : @intake_posture class=rust_opening.mod_hub | zero_deps=true | zero_heap=true | repr_c=true                    : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ zero_unsafe=true | no_leak=true | audience=tri | schema_tier=standard                        : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ subsections=4 | groups=4                                                                     : || [O.6] POSTURE++ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Curated Re-Exports & 3-Leaf Rollup        | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Org Chart | [B.1] Re-Exports | [B.2] Active Mask | [B.3] Hub Status | [B.4] WHY & Contract      || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ B.0: Internal Org Chart (class=rust_body.mod_hub | B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION ]-----+ || [B.0] ORG CHART ||
+// || | - [B.1] [Square]   [MIN/REQ] Curated Facade      : Explicit named `pub use` exports from `types`, `scan`, `vfy`.| || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> [MIN/REQ] metadata_active_mask: Composes 3-leaf readiness once into `0x00..=0x07`.           | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   [STD]     metadata_eval_status: Translates active vs expected mask to `MetadataHubStatus`.   | || [B.0] ITEM_3    ||
+// || | - [B.4] {Circle}   [STD]     Tri-Aud WHY/Gate    : Zero-heap split-orchestrator boundary + `@body_contract`.    | || [B.0] ITEM_4    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+// || +---[ B.1: [Square] Curated Public Child Re-Exports | Z=0 FACADE ]------------------------------------------------+ || [B.1] REEXPORTS ||
+// || | DOC: WHAT - Publishes explicit named symbols from `types`, `scan`, `verify` & shared `common`/`core` helpers.   | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Preserves 100% of existing Block 1 caller imports while severing the old `auditors::cmake` cycle.   | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Explicit named `pub use` & `pub(crate) use` lines with zero glob imports and zero heap allocation.  | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Named Public & Crate Re-Export Surface ([MIN/REQ]) ]----------------------------------------------- | || [B.1.1] PUB_USE ||
+// || | - - [ Group B.1.1.a: Curated Rung-6A Block 1 Metadata Exports ] - - - - - - - - - - - - - - - - - - - - - - - - | || [GRP] B.1.1.a   ||
+pub use crate::core::is_md_v2_seal_exempt_line;                                                                      // | || [B.1] EXP_MDX   ||
+pub use self::types::{                                                                                               // | || [B.1] EXP_T0    ||
+    DIAG_META_BANNER_MISSING, DIAG_META_EMPTY_TAG, DIAG_META_GEOMETRY_DRIFT,                                         // | || [B.1] EXP_T1    ||
+    DIAG_META_MINIMAL_NOTICE, DIAG_META_MISALIGNED, DIAG_META_OUTDATED_NOTICE,                                       // | || [B.1] EXP_T2    ||
+    DIAG_META_SELF_AUDIT_HALT, DIAG_META_WX_VIOLATION, ExtractedMetadata,                                            // | || [B.1] EXP_T2B   ||
+    FRAMEWORK_GRAIN_COUNT, FrameworkGrain, METADATA_AUDITOR_ID, METADATA_FILE_KIND_COUNT,                            // | || [B.1] EXP_T3    ||
+    METADATA_TYPES_BATON_BIT, METADATA_TYPES_MODULE_ID, METADATA_TYPES_REV, METADATA_TYPES_SEALED,                   // | || [B.1] EXP_T4    ||
+    MetadataAssessment, MetadataFileKind, MetadataTypesFlightCard, MetadataTypesProofSheet,                          // | || [B.1] EXP_T5    ||
+    MetadataTypesStatus, can_commit_metadata_types, commit_metadata_types_baton,                                     // | || [B.1] EXP_T6    ||
+    eval_metadata_types_status, is_metadata_types_ready, metadata_types_flight_card,                                 // | || [B.1] EXP_T7    ||
+    metadata_types_proof_sheet, metadata_types_self_audit, metadata_types_static_proof,                              // | || [B.1] EXP_T7B   ||
+    metadata_types_triad_gate, project_metadata_types_rail, project_metadata_types_tryte5,                           // | || [B.1] EXP_T8    ||
+};                                                                                                                   // | || [B.1] EXP_TE    ||
+pub use self::scan::{                                                                                                // | || [B.1] EXP_S0    ||
+    JSON_OPEN_CEILING_COLS, METADATA_SCAN_BATON_BIT, METADATA_SCAN_MODULE_ID, METADATA_SCAN_REV,                     // | || [B.1] EXP_S1    ||
+    METADATA_SCAN_SEALED, MetadataScanFlightCard, MetadataScanProofSheet, MetadataScanStatus,                        // | || [B.1] EXP_S2    ||
+    can_commit_metadata_scan, commit_metadata_scan_baton, eval_metadata_scan_status,                                 // | || [B.1] EXP_S3    ||
+    extract_metadata_with_rules, is_metadata_scan_ready, metadata_scan_flight_card,                                  // | || [B.1] EXP_S4    ||
+    metadata_scan_proof_sheet, metadata_scan_self_audit, metadata_scan_static_proof,                                 // | || [B.1] EXP_S5    ||
+    metadata_scan_triad_gate, project_metadata_scan_rail, project_metadata_scan_tryte5,                              // | || [B.1] EXP_S5B   ||
+};                                                                                                                   // | || [B.1] EXP_SE    ||
+pub(crate) use self::scan::{                                                                                         // | || [B.1] EXP_G0    ||
+    inspect_framed_image_span, inspect_open_border_adoc_span, inspect_open_border_jsonc_span,                        // | || [B.1] EXP_G1    ||
+    inspect_open_border_md_span,                                                                                     // | || [B.1] EXP_G2    ||
+};                                                                                                                   // | || [B.1] EXP_GE    ||
+pub use self::verify::{                                                                                              // | || [B.1] EXP_V0    ||
+    METADATA_VERIFY_BATON_BIT, METADATA_VERIFY_MODULE_ID, METADATA_VERIFY_REV,                                       // | || [B.1] EXP_V1    ||
+    METADATA_VERIFY_SEALED,                                                                                          // | || [B.1] EXP_V1B   ||
+    MetadataVerifyFlightCard, MetadataVerifyProofSheet, MetadataVerifyStatus, audit_metadata_scoped,                 // | || [B.1] EXP_V2    ||
+    audit_metadata_with_rules, can_commit_metadata_verify, commit_metadata_verify_baton,                             // | || [B.1] EXP_V3    ||
+    eval_metadata_verify_status, is_metadata_verify_ready, metadata_verify_flight_card,                              // | || [B.1] EXP_V4    ||
+    metadata_verify_proof_sheet, metadata_verify_self_audit, metadata_verify_static_proof,                           // | || [B.1] EXP_V5    ||
+    metadata_verify_triad_gate, project_metadata_verify_rail, project_metadata_verify_tryte5,                        // | || [B.1] EXP_V6    ||
+};                                                                                                                 // ==| || [B.1] EXP_VE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// || +---[ B.2: <Triangle> Single-Pass 3-Leaf Readiness Mask Rollup | Z=0 BATON_ROLLUP ]-------------------------------+ || [B.2] MASK_ROLL ||
+// || | DOC: WHAT - Evaluates all 3 Block 1 leaves once (`1x`) and packs earned bits into `0x00..=0x07`.                | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Exposes exact missing leaf bits in O(1) without cascading re-climbs across child modules.           | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Zero-heap aggregator OR-ing `METADATA_BIT_*` whenever each mounted child reports ready.             | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Cumulative Three-Leaf Baton Aggregator ([MIN/REQ]) ]----------------------------------------------- | || [B.2.1] AGG_FN  ||
+// || | - - [ Group B.2.1.a: Single-Pass Bitmask Rollup ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Aggregates all three Block 1 metadata leaves into one `u32` bitmask (`0x00..=0x07`).
+ *
+ * # Bit Positions
+ * - `0x01`: `types::is_metadata_types_ready()`
+ * - `0x02`: `scan::is_metadata_scan_ready()`
+ * - `0x04`: `verify::is_metadata_verify_ready()`
+ */                                                                                                                  // | || [B.2] DOC_MSK   ||
+#[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
+pub fn metadata_active_mask() -> u32 {                                                                               // | || [B.2] FN_MSK    ||
+    let mut mask: u32 = 0;                                                                                           // | || [B.2] MSK_INIT  ||
+    if types::is_metadata_types_ready() { mask |= METADATA_BIT_TYPES; }                                              // | || [B.2] SET_TY    ||
+    if scan::is_metadata_scan_ready() { mask |= METADATA_BIT_SCAN; }                                                 // | || [B.2] SET_SC    ||
+    if verify::is_metadata_verify_ready() { mask |= METADATA_BIT_VERIFY; }                                           // | || [B.2] SET_VF    ||
+    mask                                                                                                           // ==| || [B.2] RET_MSK   ||
+}                                                                                                                    // | || [B.2] FN_MSKE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+// || +---[ B.3: {Circle} Pure Hub Readiness Verdict Selector | Z=0 SELECTOR ]------------------------------------------+ || [B.3] SELECTOR  ||
+// || | DOC: WHAT - Maps observed child bitmask against `expected_mask` cleanly into `MetadataHubStatus`.               | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Separates pure zero-heap mask classification in Block 3 from Block 4 proofs and Block 5 cards.      | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - `expected == 0` halts; full mask proceeds; `active == 0` rolls back; partial awaits.                | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Mask-to-T4 Verdict Translator ([STD]) ]------------------------------------------------------------ | || [B.3.1] EVAL_FN ||
+// || | - - [ Group B.3.1.a: Pure Bitmask Classification ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+/**
+ * Classifies an observed child baton mask against `expected` into [`MetadataHubStatus`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `expected == 0` -> `MetadataHubStatus::Halt` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
+ * - `(active & expected) == expected` -> `MetadataHubStatus::Proceed`
+ * - `active == 0` -> `MetadataHubStatus::Rollback` (`E-META-0105`); else `Await`
+ */                                                                                                                  // | || [B.3] DOC_EV    ||
+#[must_use]                                                                                                          // | || [B.3] EV_MU     ||
+pub const fn metadata_eval_status(active: u32, expected: u32) -> MetadataHubStatus {                                 // | || [B.3] FN_EV     ||
+    if expected == 0 { return MetadataHubStatus::Halt; }                                                             // | || [B.3] EXP_ZERO  ||
+    if (active & expected) == expected { MetadataHubStatus::Proceed }                                              // ==| || [B.3] RET_PRO   ||
+    else if active == 0 { MetadataHubStatus::Rollback }                                                              // | || [B.3] RET_RB    ||
+    else { MetadataHubStatus::Await }                                                                              // ==| || [B.3] RET_AW    ||
+}                                                                                                                    // | || [B.3] FN_EVE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] B.4 WHY  ||
+// ||   : For Everyday Builders: Keeps the Block 1 metadata doorway thin and honest across every file format.           : || [B.4] HUMAN     ||
+// ||   : For Intermediate Developers: Publishes curated named `pub use` exports and single-pass `0x07` baton rollup    : || [B.4] INTERMED  ||
+// ||   :   under `class=rust_body.mod_hub` (`archetype=split_orchestrator`) with zero upward `cmake` dependency.       : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap downward-DAG hub strictly above Rungs `1..5` (`0x003F`)       : || [B.4] ENGINE    ||
+// ||   :   bridging `types`, `scan` & `verify` (`0x07`) into Block 1 capsule baton `0x01` cleanly.                     : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=rust_body.mod_hub | archetype=split_orchestrator | subsystems=3 | zero_deps=true         : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ zero_heap=true | zero_unsafe=true | no_leak=true | audience=tri                               : || [B.4] CONTRACT+ ||
+// ||   : @body_contract+ schema_tier=standard | subsections=3 | groups=3                                               : || [B.4] CONTR_3   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Metadata Hub 4x4 Bench  | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]   || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ A.0: QA INDEX & Metadata Hub 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]----------------+ || [A.0] QA_INDEX  ||
+// || | - [class] rust_audit.mod_hub : Zero-heap Rung-6A Block 1 hub 4x4 proof bench, 3-leaf baton pins & DAR map.      | || [A.0] HOST_CLS  ||
+// || | - [A.1]   [VERIFY]   Always Pass : 6 compile-time calipers locking Rungs `1..5`, `0x07`, `0x01`, 3 mods & PODs. | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `metadata_self_audit` cascading `types`, `scan` & `verify` self-audits.      | || [A.0] ITEM_2    ||
+// || | - [A.3]   [TRIAD]    Assertions  : `metadata_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP`.              | || [A.0] ITEM_3    ||
+// || | - [A.4]   [EMERGE]   Unit Suite  : 4-section zero-heap `#[cfg(test)]` suite verifying `0x07 -> 0x01`.           | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `metadata_proof_sheet` (16B POD, 1x 3-leaf Proof Sheet relay).    | || [A.0] ITEM_5    ||
+// || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`zero_heap=true`, `AUDIT --> CLOSING`).| || [A.0] ITEM_6    ||
+// || | T4 Tripwires: +1:PROCEED (0x07) | 0:AWAIT (Partial) | -1:ROLLBACK (0 active) | NULL:HALT (E-META-0108).         | || [A.0] T4_GATE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (6 Compile-Time Hub & Baton Calipers) | Z=0 CALIBERS ]----------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Locks Rungs `1..5`, 3 disjoint leaf bits (`0x07`), capsule bit `0x01`, 3 leaves & 12B/16B PODs.     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Zero-cost compile-time calipers stop bitmask collisions or hub ABI drift before runtime.            | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Six `const _: () = assert!(...)` assertions spanning Rungs `1..5` -> 3 leaves -> Block 1 Hub.       | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Static Hub Mask, Disjoint Leaf Bit & Layout Assertions ([MIN/REQ]) ]------------------------------- | || [A.1.1] ASSERTS ||
+// || | - - [ Group A.1.1.a: Six Zero-Cost Compile-Time Rung-6A Hub Calipers ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+const _: () = assert!(CORE_SEALED == 1 && RULES_SEALED == 1 && SCRIPTURE_SEALED == 1);                             // ==| || [A.1] R15_PIN   ||
+const _: () = assert!(                                                                                               // | || [A.1] MSK_PIN0  ||
+    METADATA_INTERFACE_REV == 5 && METADATA_FULL_MASK == 0x07 && METADATA_BATON_BIT == 0x01                          // | || [A.1] MSK_PIN1  ||
+);                                                                                                                 // ==| || [A.1] MSK_PIN   ||
+const _: () = assert!(                                                                                               // | || [A.1] DISJ_0    ||
+    (METADATA_BIT_TYPES & METADATA_BIT_SCAN) == 0                                                                    // | || [A.1] DISJ_1    ||
+        && (METADATA_BIT_SCAN & METADATA_BIT_VERIFY) == 0                                                            // | || [A.1] DISJ_2    ||
+        && (METADATA_BIT_TYPES & METADATA_BIT_VERIFY) == 0                                                           // | || [A.1] DISJ_3    ||
+        && METADATA_PUBLIC_SUBMODULES.len() == 3,                                                                    // | || [A.1] DISJ_4    ||
+);                                                                                                                 // ==| || [A.1] DISJ_E    ||
+const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
+    types::METADATA_TYPES_SEALED == 1                                                                                // | || [A.1] SLD_1     ||
+        && scan::METADATA_SCAN_SEALED == 1                                                                           // | || [A.1] SLD_2     ||
+        && verify::METADATA_VERIFY_SEALED == 1,                                                                      // | || [A.1] SLD_3     ||
+);                                                                                                                 // ==| || [A.1] SLD_E     ||
+const _: () = assert!(core::mem::size_of::<MetadataHubFlightCard>() == 12);                                        // ==| || [A.1] FC_SIZE   ||
+const _: () = assert!(core::mem::size_of::<MetadataHubProofSheet>() == 16);                                        // ==| || [A.1] PS_SIZE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Cascading 3-Leaf Hub Self-Audit) | Z=0 RUNTIME PROBE ]--------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Cascades non-destructive self-audits across `types`, `scan`, `verify` plus hub mask checks.         | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Guarantees every Block 1 leaf holds invariant truth before releasing capsule baton `0x01`.          | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Short-circuits on first child error inside `metadata_self_audit()`.                                 | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Cascading Three-Leaf Capsule Self-Audit ([MIN/REQ]) ]---------------------------------------------- | || [A.2.1] PROBES  ||
+// || | - - [ Group A.2.1.a: `metadata_self_audit` Cascading `types -> scan -> verify` ] - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+/**
+ * Cascades non-destructive Rung-6A Block 1 self-audits across `types`, `scan`, and `verify`.
+ *
+ * # Errors
+ * Returns the first invariant violation tagged `E-META-0108` from the hub or any child leaf.
+ */                                                                                                                  // | || [A.2] DOC_SA    ||
+pub fn metadata_self_audit() -> Result<(), &'static str> {                                                           // | || [A.2] SELF      ||
+    if CORE_SEALED != 1 || RULES_SEALED != 1 || SCRIPTURE_SEALED != 1                                                // | || [A.2] SA_REG0   ||
+        || METADATA_PUBLIC_SUBMODULES.len() != 3                                                                     // | || [A.2] SA_REG0B  ||
+    {                                                                                                                // | || [A.2] SA_REG0C  ||
+        return Err(concat!(                                                                                          // | || [A.2] SA_E1     ||
+            "[E-META-0108] metadata hub self-audit failed: ",                                                        // | || [A.2] SA_E1B    ||
+            "lower rung or submodule registry drifted"                                                               // | || [A.2] SA_E1C    ||
+        ));                                                                                                          // | || [A.2] SA_E1D    ||
+    }                                                                                                                // | || [A.2] SA_REGE   ||
+    types::metadata_types_self_audit()?;                                                                             // | || [A.2] SA_TY     ||
+    scan::metadata_scan_self_audit()?;                                                                               // | || [A.2] SA_SC     ||
+    verify::metadata_verify_self_audit()?;                                                                           // | || [A.2] SA_VF     ||
+    if !matches!(                                                                                                    // | || [A.2] SA_M1     ||
+        metadata_eval_status(METADATA_FULL_MASK, METADATA_FULL_MASK),                                                // | || [A.2] SA_M1B    ||
+        MetadataHubStatus::Proceed                                                                                   // | || [A.2] SA_M1C    ||
+    ) || !matches!(                                                                                                  // | || [A.2] SA_M2     ||
+        metadata_eval_status(METADATA_BIT_TYPES, METADATA_FULL_MASK),                                                // | || [A.2] SA_M2B    ||
+        MetadataHubStatus::Await                                                                                     // | || [A.2] SA_M2C    ||
+    )                                                                                                                // | || [A.2] SA_M2D    ||
+        || !matches!(metadata_eval_status(0, METADATA_FULL_MASK), MetadataHubStatus::Rollback)                       // | || [A.2] SA_M3     ||
+        || !matches!(metadata_eval_status(METADATA_FULL_MASK, 0), MetadataHubStatus::Halt)                           // | || [A.2] SA_M4     ||
+    {                                                                                                                // | || [A.2] SA_MB     ||
+        return Err("[E-META-0108] metadata hub self-audit failed: baton mask mapping drifted");                      // | || [A.2] SA_E2     ||
+    }                                                                                                                // | || [A.2] SA_ME     ||
+    Ok(())                                                                                                         // ==| || [A.2] VERDICT   ||
+}                                                                                                                    // | || [A.2] SELF_E    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [TRIAD] Section 3 - Live Signal Triad Gate & DAR Map | AUDIT --> CLOSING ]-----------------------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Runs `metadata_triad_gate` over `expected_mask` and pins 4-Signal Quad + O(1) `DAR_MAP`.            | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Fails closed (`Halt`) when hub self-audit breaks before releasing capsule baton `0x01`.             | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Calls `metadata_self_audit()` then evaluates `metadata_active_mask()` against `expected_mask`.      | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Hub Signal Triad Gate & DAR Coordinates ([STD]) ]-------------------------------------------------- | || [A.3.1] TRIAD_FN||
+// || | - - [ Group A.3.1.a: `metadata_triad_gate` & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+/**
+ * Runs the Block 1 `metadata/` Signal Triad gate against `expected_mask`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Hub or child self-audit failure -> `MetadataHubStatus::Halt` (`[E-META-0108]`)
+ * - Otherwise classifies [`metadata_active_mask`] against `expected_mask` cleanly
+ */                                                                                                                  // | || [A.3] DOC_TG    ||
+#[must_use]                                                                                                          // | || [A.3] TG_MU     ||
+pub fn metadata_triad_gate(expected_mask: u32) -> MetadataHubStatus {                                                // | || [A.3] TRIAD_FN  ||
+    if metadata_self_audit().is_err() { return MetadataHubStatus::Halt; }                                            // | || [A.3] GATE_WIRE ||
+    metadata_eval_status(metadata_active_mask(), expected_mask)                                                    // ==| || [A.3] EVAL_RET  ||
+}                                                                                                                    // | || [A.3] TRIAD_END ||
+// || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Metadata Hub Signal Semantics                       | || [A.3] SIG_QUAD  ||
+// || | DAR_MAP  : A.1=O.3_masks_12B@R20 | A.2=leaf_self_audits@R10 | A.3=triad_gate@R15 | A.4=hub_unit_suite@R5        | || [A.3] DAR_MAP   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - Four-Section Zero-Heap Metadata Hub Unit Suite | Z=0 UNIT_TESTS ]-----------------+ || [A.4] TESTS     ||
+// || | DOC: WHAT - Runs 4 zero-heap inline tests verifying re-exports, fault masks, C.2 projectors & `0x01`.           | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms capsule orchestration stays sound whenever `types`, `scan` or `verify` changes underneath. | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Compiled strictly under `#[cfg(test)]`; zero heap calls and zero test leakage outside Block 4.      | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Four-Section Hub Unit Tests ([STD]) ]-------------------------------------------------------------- | || [A.4.1] UNIT_MOD||
+// || | - - [ Group A.4.1.a: Always Pass / Never Fail / Invariants / Emergence ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+#[cfg(test)]                                                                                                         // | || [A.4] CFG_TEST  ||
+#[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
+mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
+    use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
+    fn test_metadata_hub_sec1_always_pass_reexports_and_baton() {                                                    // | || [A.4] SEC1_PASS ||
+        let card = metadata_flight_card();                                                                           // | || [A.4] T1_CARD   ||
+        assert_eq!(METADATA_PUBLIC_SUBMODULES.len(), 3);                                                             // | || [A.4] T1_LEN    ||
+        assert_eq!(metadata_active_mask(), METADATA_FULL_MASK);                                                      // | || [A.4] T1_MASK   ||
+        assert_eq!(project_metadata_hub_rail(&card), "CLEAR:PROCEED");                                               // | || [A.4] T1_RAIL   ||
+        assert_eq!(project_metadata_missing_mask(&card), 0);                                                         // | || [A.4] T1_MISS   ||
+        assert!(can_commit_metadata_hub(&card));                                                                     // | || [A.4] T1_CAN    ||
+        assert_eq!(commit_metadata_capsule_baton(&card), Ok(METADATA_BATON_BIT));                                    // | || [A.4] T1_CMT    ||
+    }                                                                                                                // | || [A.4] T1_END    ||
+    #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
+    fn test_metadata_hub_sec2_never_fail_guards_and_fault_cards() {                                                  // | || [A.4] SEC2_FAIL ||
+        assert_eq!(metadata_eval_status(0, METADATA_FULL_MASK), MetadataHubStatus::Rollback);                        // | || [A.4] T2_RB     ||
+        assert_eq!(metadata_triad_gate(0), MetadataHubStatus::Halt);                                                 // | || [A.4] T2_HALT   ||
+        let bad = MetadataHubFlightCard {                                                                            // | || [A.4] T2_BAD0   ||
+            active_mask: METADATA_BIT_TYPES, expected_mask: METADATA_FULL_MASK,                                      // | || [A.4] T2_BAD1   ||
+            macro_cpi: 1, micro_si: MetadataHubStatus::Await as i8, child_count: 3, reserved: 0,                     // | || [A.4] T2_BAD2   ||
+        };                                                                                                           // | || [A.4] T2_BADE   ||
+        assert_eq!(project_metadata_missing_mask(&bad), 0x06);                                                       // | || [A.4] T2_MSE    ||
+        assert_eq!(commit_metadata_capsule_baton(&bad), Err("E-META-0108"));                                         // | || [A.4] T2_NCMT   ||
+    }                                                                                                                // | || [A.4] T2_END    ||
+    #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
+    fn test_metadata_hub_sec3_invariants_unique_submodule_ids() {                                                    // | || [A.4] SEC3_INV  ||
+        assert_ne!(METADATA_PUBLIC_SUBMODULES[0], METADATA_PUBLIC_SUBMODULES[1]);                                    // | || [A.4] T3_1      ||
+        assert_ne!(METADATA_PUBLIC_SUBMODULES[1], METADATA_PUBLIC_SUBMODULES[2]);                                    // | || [A.4] T3_2      ||
+        assert_ne!(METADATA_PUBLIC_SUBMODULES[0], METADATA_PUBLIC_SUBMODULES[2]);                                    // | || [A.4] T3_3      ||
+        assert!(                                                                                                     // | || [A.4] T3_RDY0   ||
+            is_metadata_types_ready() && is_metadata_scan_ready() && is_metadata_verify_ready()                      // | || [A.4] T3_RDY    ||
+        );                                                                                                           // | || [A.4] T3_RDY1   ||
+    }                                                                                                                // | || [A.4] T3_END    ||
+    #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
+    fn test_metadata_hub_sec4_emergence_readiness_and_proof_sheet() {                                                // | || [A.4] SEC4_EMER ||
+        let ps_ok = metadata_proof_sheet(METADATA_FULL_MASK);                                                        // | || [A.4] T4_PSOK   ||
+        let ps_zero = metadata_proof_sheet(0);                                                                       // | || [A.4] T4_PSZ    ||
+        assert!(metadata_self_audit().is_ok());                                                                      // | || [A.4] T4_SELF   ||
+        assert!(is_metadata_auditor_ready());                                                                        // | || [A.4] T4_READY  ||
+        assert_eq!(ps_ok.validity, 1);                                                                               // | || [A.4] T4_PSV    ||
+        assert_eq!(ps_ok.soundness, 1);                                                                              // | || [A.4] T4_PSS    ||
+        assert_eq!(ps_ok.criteria_mask, 0x000F);                                                                     // | || [A.4] T4_PSM    ||
+        assert_eq!(ps_ok.earned_baton >> 16, METADATA_BATON_BIT);                                                    // | || [A.4] T4_PSB    ||
+        assert_eq!(ps_zero.earned_baton, 0);                                                                         // | || [A.4] T4_PZB    ||
+        assert_eq!(METADATA_AUDITOR_ID, "omnicode.track7.validator.omnicheck.auditors.metadata");                    // | || [A.4] T4_ID     ||
+    }                                                                                                                // | || [A.4] T4_END    ||
+}                                                                                                                    // | || [A.4] MOD_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Executable Hub Proof Sheet Synthesizer (1x Child Baton Relay) | Z=0 PROOF SYNTHESIS ]----------+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes 16B `MetadataHubProofSheet` from 3 child Proof Sheets once (`1x`) -> `0x01`.            | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Demonstrates O(1) upward earned-baton relay across `types`, `scan` & `verify` into `framework/`.    | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - Consumed 1x by Block 5 `C.1` (`metadata_flight_card`) and `C.4` (`can_commit_metadata_hub`).        | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Valid & Sound Hub Proof Sheet Synthesizer ([STD]) ]------------------------------------------------ | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: Section Verdicts, Executable `metadata_proof_sheet` & Capsule Baton Relay ] - - - - - - -  | || [GRP] A.5.1.a   ||
+// || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
+// || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
+/**
+ * Evaluates all 3 Block 1 child Proof Sheets once (`1x`) and synthesizes a 16B
+ * [`MetadataHubProofSheet`] releasing Capsule Baton `0x01`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Packs `METADATA_BATON_BIT` (`0x01`) in high 16 bits strictly when all 4 sections hold.
+ * - Sets `escalation_code = 108` (`E-META-0108`) on halt or `105` (`E-META-0105`) on rollback.
+ */                                                                                                                  // | || [A.5] DOC_PS    ||
+#[must_use]                                                                                                          // | || [A.5] MU_PS     ||
+pub fn metadata_proof_sheet(expected_mask: u32) -> MetadataHubProofSheet {                                           // | || [A.5] FN_PS     ||
+    let sec1: i8 = if CORE_SEALED == 1 && RULES_SEALED == 1 && SCRIPTURE_SEALED == 1                                 // | || [A.5] PS_S1A    ||
+        && types::METADATA_TYPES_SEALED == 1 && scan::METADATA_SCAN_SEALED == 1                                      // | || [A.5] PS_S1B    ||
+        && verify::METADATA_VERIFY_SEALED == 1                                                                       // | || [A.5] PS_S1C    ||
+    { 1 } else { -2 };                                                                                               // | || [A.5] PS_S1E    ||
+    let t_ps = types::metadata_types_proof_sheet(None);                                                              // | || [A.5] PS_TY     ||
+    let s_ps = scan::metadata_scan_proof_sheet(None);                                                                // | || [A.5] PS_SC     ||
+    let v_ps = verify::metadata_verify_proof_sheet(None);                                                            // | || [A.5] PS_VF     ||
+    let mut active: u32 = 0;                                                                                         // | || [A.5] PS_ACT0   ||
+    if t_ps.earned_baton != 0 { active |= METADATA_BIT_TYPES; }                                                      // | || [A.5] PS_ACT1   ||
+    if s_ps.earned_baton != 0 { active |= METADATA_BIT_SCAN; }                                                       // | || [A.5] PS_ACT2   ||
+    if v_ps.earned_baton != 0 { active |= METADATA_BIT_VERIFY; }                                                     // | || [A.5] PS_ACT3   ||
+    let sec2: i8 = if active == METADATA_FULL_MASK { 1 } else { -2 };                                                // | || [A.5] PS_S2     ||
+    let sec3: i8 = if sec1 > 0 && sec2 > 0 {                                                                         // | || [A.5] PS_S3     ||
+        metadata_eval_status(active, expected_mask) as i8                                                            // | || [A.5] PS_S3B    ||
+    } else { -2 };                                                                                                   // | || [A.5] PS_S3C    ||
+    let sec4: i8 = if sec1 > 0 && sec2 > 0 && sec3 >= 0 { 1 } else { sec3 };                                         // | || [A.5] PS_S4     ||
+    let mut mask: u16 = 0;                                                                                           // | || [A.5] PS_M0     ||
+    if sec1 >= 0 { mask |= 0x0001; }                                                                                 // | || [A.5] PS_M1     ||
+    if sec2 >= 0 { mask |= 0x0002; }                                                                                 // | || [A.5] PS_M2     ||
+    if sec3 >= 0 { mask |= 0x0004; }                                                                                 // | || [A.5] PS_M3     ||
+    if sec4 >= 0 { mask |= 0x0008; }                                                                                 // | || [A.5] PS_M4     ||
+    let t4 = sec1.min(sec2).min(sec3).min(sec4);                                                                     // | || [A.5] PS_T4     ||
+    let validity: i8 = if mask == 0x000F && t4 >= 0 { 1 } else if mask == 0x000F { -2 } else { -1 };                 // | || [A.5] PS_VAL    ||
+    let soundness: i8 = if validity == 1 && t4 == 1 { 1 }                                                            // | || [A.5] PS_SND    ||
+        else if validity == 1 && t4 == 0 { 0 } else { -1 };                                                          // | || [A.5] PS_SNDB   ||
+    let esc: u16 = if validity > 0 && t4 == 1 { 0 } else if t4 == -1 { 105 } else { 108 };                           // | || [A.5] PS_ESC    ||
+    let earned: u32 = if validity > 0 && t4 >= 0 {                                                                   // | || [A.5] PS_B0     ||
+        (METADATA_BATON_BIT << 16) | (u32::from(t4 == 1) << 8) | u32::from(mask)                                     // | || [A.5] PS_B1     ||
+    } else { 0 };                                                                                                    // | || [A.5] PS_BE     ||
+    MetadataHubProofSheet {                                                                                          // | || [A.5] PS_LIT    ||
+        earned_baton: earned, criteria_mask: mask, escalation_code: esc,                                             // | || [A.5] PS_L1     ||
+        sec1_verify: sec1, sec2_validate: sec2,                                                                      // | || [A.5] PS_L1B    ||
+        sec3_triad: sec3, sec4_emerge: sec4, validity, soundness, t4_verdict: t4, reserved: 0,                       // | || [A.5] PS_L2     ||
+    }                                                                                                              // ==| || [A.5] PS_RET    ||
+}                                                                                                                    // | || [A.5] FN_PSE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Confirms Block 1 kinds, scanning & verification work cleanly before Closing opens.     : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Cascades self-audits and 1x Proof Sheets across `types`, `scan` & `verify` into  : || [A.6] INTERMED  ||
+// ||   :   capsule baton `0x01` with zero heap allocation inside the hub and zero upward `auditors::cmake` edges.      : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap `rust_audit.mod_hub` 4x4 DAR bench interlocking downward on   : || [A.6] ENGINE    ||
+// ||   :   Rungs `1..5` (`0x003F`) and certifying full `0x07 -> 0x01` closure for `auditors::framework`.               : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=rust_audit.mod_hub | archetype=rust_mod_hub_qa | domain=toolchain | verify=true         : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ validate=true | t4_tripwires=true | four_sections=true | live_assertions=true                : || [A.6] CONTR_2   ||
+// ||   : @audit_contract+ proof_sheet=true | dar_table=true | non_destructive=true | zero_heap=true | no_leak=true     : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=5 | groups=5                               : || [A.6] CONTR_4   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
+// +======================================================================================================================+===================+
+
+// +======================================================================================================================+===================+
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING         | [Z:+1] CLOSE   || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS               || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// || +---[ C.0: CLOSING INDEX (class=rust_closing.mod_hub | role=mod_orchestrator | AUDIT --> CLOSING) | Z=0 INDEX ]---+ || [C.0] INDEX     ||
+// || | - [class] rust_closing.mod_hub : Zero-heap Rung-6A Block 1 capsule closing port (PLAY..WITNESS).                | || [C.0] CLASS     ||
+// || | - [C.1] [PLAY]    [MIN/REQ] Hub Flight & Ready : `metadata_flight_card`, `is_metadata_auditor_ready` & status.  | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT] [STD]     Missing & Rail Proj: Rail label, missing bitmask, diag tag & Tryte5 projectors.     | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]  [MIN/REQ] Hub ID & Seal      : `METADATA_MODULE_ID` & compile-time `METADATA_SEALED = 1`.     | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]  [STD]     Atomic Capsule Gate: `can_commit_metadata_hub` & `commit_metadata_capsule_baton`.   | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS] [MIN/REQ] 4 Voices & 3rd Key : Tri-Audience WHY, 4 witness lines & `@scripture_third_key`.    | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] [EXEC] Zero-Heap Hub Flight Card & Readiness Probes | Z=0 EXEC ]--------------------------------+ || [C.1] EXEC      ||
+// || | DOC: WHAT - Synthesizes 12B `MetadataHubFlightCard` from `metadata_proof_sheet` once (`1x`) & reports status.   | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Feeds `framework/mod.rs` a single zero-heap readiness summary for Rung-6A Block 1 (`0x01`).         | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - Calls `metadata_proof_sheet(METADATA_FULL_MASK)` once and maps its T4 verdict into 12B POD.         | || [C.1] DOC_HOW   ||
+// || | ---[ C.1.1: Live Hub Flight Card & Readiness Probes ([MIN/REQ]) ]---------------------------------------------- | || [C.1.1] PLAY_FN ||
+// || | - - [ Group C.1.1.a: `metadata_flight_card`, `is_metadata_auditor_ready` & `metadata_hub_status` ] - - - - - -  | || [GRP] C.1.1.a   ||
+/**
+ * Synthesizes a 12-byte [`MetadataHubFlightCard`] from [`metadata_proof_sheet`] in one pass.
+ *
+ * # Diagnostic & DAR Codes
+ * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
+ * - Partial leaf rollup -> `micro_si = 0` (`CLEAR:AWAIT`)
+ * - Zero leaves ready -> `micro_si = -1` (`THROW:ROLLBACK`)
+ * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2` (`E-META-0108`)
+ */                                                                                                                  // | || [C.1] DOC_FC    ||
+#[must_use]                                                                                                          // | || [C.1] MU_FC     ||
+pub fn metadata_flight_card() -> MetadataHubFlightCard {                                                             // | || [C.1] FN_FC     ||
+    let ps = metadata_proof_sheet(METADATA_FULL_MASK);                                                               // | || [C.1] FC_PS     ||
+    let active_mask = if ps.sec2_validate > 0 {                                                                      // | || [C.1] FC_ACT    ||
+        METADATA_FULL_MASK                                                                                           // | || [C.1] FC_ACT1   ||
+    } else {                                                                                                         // | || [C.1] FC_ACT2   ||
+        metadata_active_mask()                                                                                       // | || [C.1] FC_ACT3   ||
+    };                                                                                                               // | || [C.1] FC_ACTE   ||
+    MetadataHubFlightCard {                                                                                          // | || [C.1] FC_LIT    ||
+        active_mask,                                                                                                 // | || [C.1] FC_L1     ||
+        expected_mask: METADATA_FULL_MASK,                                                                           // | || [C.1] FC_L2     ||
+        macro_cpi: if ps.sec1_verify > 0 && ps.sec2_validate > 0 { 1 } else { -2 },                                  // | || [C.1] FC_L3     ||
+        micro_si: ps.t4_verdict,                                                                                     // | || [C.1] FC_L4     ||
+        child_count: METADATA_PUBLIC_SUBMODULES.len() as u8,                                                         // | || [C.1] FC_L5     ||
+        reserved: 0,                                                                                                 // | || [C.1] FC_L6     ||
+    }                                                                                                              // ==| || [C.1] FC_RET    ||
+}                                                                                                                    // | || [C.1] FN_FCE    ||
+/**
+ * Returns `true` when all 3 Block 1 `metadata/` submodules pass self-audit cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever any Block 1 leaf trips `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
+#[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
+pub fn is_metadata_auditor_ready() -> bool { metadata_self_audit().is_ok() }                                       // ==| || [C.1] FN_RDY    ||
+/**
+ * Returns concise hub readiness label (`"READY"` or `"UNAVAILABLE"`) for Block 1 telemetry.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
+#[must_use]                                                                                                          // | || [C.1] MU_STS    ||
+pub fn metadata_hub_status() -> &'static str {                                                                       // | || [C.1] FN_STS    ||
+    if is_metadata_auditor_ready() { "READY" } else { "UNAVAILABLE" }                                              // ==| || [C.1] STS_RET   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Zero-Heap Rail, Missing-Mask, Diag Tag & Tryte5 Projectors | Z=0 PROJECT ]-------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Projects `MetadataHubFlightCard` onto Double-Rail label, missing bitmask, DAR tag & Tryte5 byte.    | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Pinpoints any missing Block 1 leaf bit (`0x01..0x04`) in O(1) without heap allocation.              | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Const projectors walk `Closing <-- Audit <-- Body` onto rails, missing bits & Tryte5 bytes.         | || [C.2] DOC_HOW   ||
+// || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Live Hub Projectors ([MIN/REQ]) ]------------------------------- | || [C.2.1] POS_HDR ||
+// || | - - [ Group C.2.1.a: Quad-State Exits, Reverse-Walk Rails & Zero-Heap Projectors ] - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+// || | - proceed  : +1:PROCEED   ( All 3 Block 1 metadata leaves earn 0x07; capsule baton 0x01 released )              | || [C.2] POS_1     ||
+// || | - await    : 0:AWAIT      ( Partial leaf rollup holds calmly at Tryte5 245 )                                    | || [C.2] POS_2     ||
+// || | - rollback : -1:ROLLBACK  ( Zero active leaves isolated E-META-0105 -> Closing <-- Audit )                      | || [C.2] POS_3     ||
+// || | - halt     : NULL:HALT    ( Broken mask/registry E-META-0108 locks Block 1 hub closed )                         | || [C.2] POS_4     ||
+// || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
+/**
+ * Projects [`MetadataHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
+#[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
+pub const fn project_metadata_hub_rail(card: &MetadataHubFlightCard) -> &'static str {                               // | || [C.2] FN_PRL    ||
+    if card.macro_cpi <= 0 || card.micro_si <= -2 { "TRIP:HALT" }                                                    // | || [C.2] PRL_H     ||
+    else if card.micro_si == -1 { "THROW:ROLLBACK" }                                                                 // | || [C.2] PRL_R     ||
+    else if card.micro_si == 0 { "CLEAR:AWAIT" }                                                                     // | || [C.2] PRL_A     ||
+    else { "CLEAR:PROCEED" }                                                                                       // ==| || [C.2] PRL_P     ||
+}                                                                                                                    // | || [C.2] FN_PRLE   ||
+/**
+ * Computes the exact missing Block 1 leaf bitmask (`expected_mask & !active_mask`).
+ */                                                                                                                  // | || [C.2] DOC_MIS   ||
+#[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
+pub const fn project_metadata_missing_mask(card: &MetadataHubFlightCard) -> u32 {                                    // | || [C.2] FN_MIS    ||
+    card.expected_mask & !card.active_mask                                                                         // ==| || [C.2] MIS_RET   ||
+}                                                                                                                    // | || [C.2] FN_MISE   ||
+/**
+ * Maps [`MetadataHubFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-META-0108"`: hub halt, zero expected mask, or partial missing leaf bits
+ * - `"E-META-0105"`: zero active Block 1 leaves (`Rollback`)
+ * - `"CLEAR"`: full `0x07` leaf closure verified cleanly
+ */                                                                                                                  // | || [C.2] DOC_TAG   ||
+#[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
+pub const fn project_metadata_diag_tag(card: &MetadataHubFlightCard) -> &'static str {                               // | || [C.2] FN_TAG    ||
+    if card.macro_cpi <= 0 || card.expected_mask == 0 || card.micro_si <= -2 { "E-META-0108" }                       // | || [C.2] TAG_1     ||
+    else if card.micro_si == -1 { "E-META-0105" }                                                                    // | || [C.2] TAG_2     ||
+    else if card.micro_si == 0 || project_metadata_missing_mask(card) != 0 { "E-META-0108" }                         // | || [C.2] TAG_3     ||
+    else { "CLEAR" }                                                                                               // ==| || [C.2] TAG_OK    ||
+}                                                                                                                    // | || [C.2] FN_TAGE   ||
+/**
+ * Projects [`MetadataHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
+#[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
+pub const fn project_metadata_hub_tryte5(card: &MetadataHubFlightCard) -> u8 {                                       // | || [C.2] FN_PT5    ||
+    if card.macro_cpi <= 0 || card.micro_si <= -2 { crate::error::Tryte5Trunk::Halt.as_u8() }                        // | || [C.2] PT5_H     ||
+    else if card.micro_si == -1 { crate::error::Tryte5Trunk::Rollback.as_u8() }                                      // | || [C.2] PT5_R     ||
+    else if card.micro_si == 0 { crate::error::Tryte5Trunk::Await.as_u8() }                                          // | || [C.2] PT5_A     ||
+    else { crate::error::Tryte5Trunk::Proceed.as_u8() }                                                            // ==| || [C.2] PT5_P     ||
+}                                                                                                                    // | || [C.2] FN_PT5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Authoritative Hub Identity & Compile-Time Joint Baton | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Seals canonical dot-separated hub ID and `METADATA_SEALED = 1` joint baton pin.                     | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives `framework/mod.rs` and `opening..closing` O(1) compile-time proof of Block 1 closure.         | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - Exports `METADATA_MODULE_ID` matching Block 1 `@id` alongside `METADATA_SEALED = 1`.                | || [C.3] DOC_HOW   ||
+// || | ---[ C.3.1: Hub Identity Constant & Joint Seal ([MIN/REQ]) ]--------------------------------------------------- | || [C.3.1] REC_PIN ||
+// || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+/**
+ * Canonical dot-separated Block 1 metadata hub identity constant matching Block 1 `@id`.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
+pub const METADATA_MODULE_ID: &str = METADATA_AUDITOR_ID;                                                          // ==| || [C.3] SEAL_ID   ||
+/**
+ * Earned compile-time joint baton certifying Rung-6A Block 1 capsule closure cleanly (`1`).
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
+pub const METADATA_SEALED: u32 = 1;                                                                                // ==| || [C.3] SEALED    ||
+// || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Atomic Capsule Baton Commit Gate & @closing_contract | Z=0 COMMIT ]---------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law in `const fn` (`can_commit_metadata_hub` & `commit_metadata_capsule_baton`).    | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Releases Block 1 capsule baton `0x01` ONLY when all 3 leaves earn `METADATA_FULL_MASK` (`0x07`).    | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `can_commit_metadata_hub` checks POD pins in `const fn`; commit function returns typed `Result`.    | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Commit Law Predicate & Atomic Capsule Baton Releaser ([STD]) ]------------------------------------- | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Capsule Baton Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Block 1 baton `0x01`.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
+#[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
+pub const fn can_commit_metadata_hub(card: &MetadataHubFlightCard) -> bool {                                         // | || [C.4] FN_CAN    ||
+    METADATA_SEALED == 1                                                                                             // | || [C.4] CAN_SLD   ||
+        && !METADATA_MODULE_ID.is_empty()                                                                            // | || [C.4] CAN_ID    ||
+        && card.expected_mask == METADATA_FULL_MASK                                                                  // | || [C.4] CAN_EXP   ||
+        && project_metadata_missing_mask(card) == 0                                                                  // | || [C.4] CAN_MISS  ||
+        && card.macro_cpi > 0                                                                                        // | || [C.4] CAN_MC    ||
+        && card.micro_si == (MetadataHubStatus::Proceed as i8)                                                       // | || [C.4] CAN_MS    ||
+        && card.reserved == 0                                                                                      // ==| || [C.4] CAN_PAD   ||
+}                                                                                                                    // | || [C.4] FN_CANE   ||
+/**
+ * Atomically verifies [`can_commit_metadata_hub`] before releasing Block 1 baton `0x01`.
+ *
+ * # Errors
+ * Returns diagnostic tag `"E-META-0108"` or `"E-META-0105"` when Commit Law refuses release.
+ */                                                                                                                  // | || [C.4] DOC_CMT   ||
+pub const fn commit_metadata_capsule_baton(                                                                          // | || [C.4] FN_CMT0   ||
+    card: &MetadataHubFlightCard,                                                                                    // | || [C.4] FN_CMT1   ||
+) -> Result<u32, &'static str> {                                                                                     // | || [C.4] FN_CMT2   ||
+    if !can_commit_metadata_hub(card) { return Err(project_metadata_diag_tag(card)); }                               // | || [C.4] CMT_CHK   ||
+    Ok(METADATA_BATON_BIT)                                                                                         // ==| || [C.4] CMT_OK    ||
+}                                                                                                                    // | || [C.4] FN_CMTE   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=rust_closing.mod_hub | archetype=split_orchestrator | role=mod_orchestrator             | || [C.4] CONTRACT  ||
+// || | @closing_contract+ lifecycle=fn_exec | flight_card=true | readiness_probe=true | module_id=true                 | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                   | || [C.4] CONTR_3   ||
+// || | @closing_contract+ proof_bound=true | commit_mode=pass_on | witness_states=4 | third_key=true                   | || [C.4] CONTR_4   ||
+// || | @closing_contract+ zero_heap=true | no_leak=true | audience=tri | schema_tier=standard                          | || [C.4] CONTR_5   ||
+// || | @closing_contract+ subsections=4 | groups=4                                                                     | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+// ||   : For Everyday Builders: Confirms Block 1 checking works fairly across code, scripts, JSON, JSONC & plain text. : || [C.5] HUMAN     ||
+// ||   : For Intermediate Developers: Publishes `metadata_flight_card`, `is_metadata_auditor_ready`, `METADATA_SEALED` : || [C.5] INTERMED  ||
+// ||   :   & `0x01` commit gate under `class=rust_closing.mod_hub` with zero upward `auditors::cmake` cycles.          : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-heap downward-DAG Rung-6A closing port bridging `0x07` leaf        : || [C.5] ENGINE    ||
+// ||   :   batons into Block 1 capsule bit `0x01` with O(1) `METADATA_SEALED == 1` & ALGO-02 V2 3rd key witness.       : || [C.5] ENGINE+   ||
+// ||   : - witness_proceed  (+1:PROCEED)  : All 3 Block 1 leaves pass; 0x07 -> 12B card commits capsule bit 0x01.      : || [C.5] WIT_P1    ||
+// ||   : - witness_await    (0:AWAIT)     : Partial Block 1 leaf rollout rests calmly at 0:AWAIT cleanly.              : || [C.5] WIT_0     ||
+// ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk Closing <-- Audit isolates missing child bit (E-META-0105).   : || [C.5] WIT_N1    ||
+// ||   : - witness_halt     (NULL:HALT)   : Broken mask, registry, or self-audit E-META-0108 locks hub closed.         : || [C.5] WIT_NULL  ||
+// ||   : @scripture_third_key Ezra 5:7 (open:WEB) [C49.236[+++-+]]                                                     : || [C.5] 3RD_KEY   ||
+// ||   :   "they sent a letter to him, in which was written thus: To Darius the king, all peace."                      : || [C.5] 3RD_TXT   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
+// +======================================================================================================================+===================+

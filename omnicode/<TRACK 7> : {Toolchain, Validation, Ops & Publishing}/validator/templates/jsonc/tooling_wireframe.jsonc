@@ -1,0 +1,167 @@
+{
+  // ===[ BLOCK 1: METADATA ]=========================================== tag::block-1-metadata[]
+  // ---[ M.0: METADATA INDEX & JSONC TOOLING OPEN-BORDER LAW ]--------------- tag::meta-index[]
+  //   Grain       : OpenTaggedBorder (100-col single-line `//` beams INSIDE root `{ ... }`).
+  //   Target Class: IDE workspace settings, compiler `tsconfig.json`, and task/launch JSONC files.
+  //   Mitigations : Inside root `{ ... }`, zero `/* */` glob clashes, zero right `||` walls.
+  //   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags/@env.
+  // ------------------------------------------------------------------------- end::meta-index[]
+  // ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]----------------------- tag::meta-identity[]
+  // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+  // @file          validator/templates/jsonc/tooling_wireframe.jsonc
+  // @id            omnicode.track7.validator.templates.jsonc.tooling_wireframe
+  // @group         track7.validator.templates
+  // @layer         Track 7 Living Schema - 100-Col Open-Border JSONC Tooling & IDE Wireframe
+  // @archetype     jsonc_tooling | wx_safe | open_border_100 | ide_settings_compat
+  // @ontology      <ACTIVE> <passive> [ jsonc_tooling ] | 100-col inside-root `//` beams | LF
+  // @version       0.2.0-dev
+  // @coordinate    20% of Cycle 0 toward 1.0.0
+  // @interface_rev Rev 5
+  // @created       2026-12-26
+  // @updated       2026-12-26
+  // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+  // @repository    https://github.com/Novaking34/OmniCode_Framework
+  // ---------------------------------------------------------------------- end::meta-identity[]
+  // ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+  // @system        OmniCode Track 7 Living Schema Catalog (`validator/templates/jsonc/`)
+  // @role          Reference 5-Block Inside-Root `//` JSONC Wireframe For IDE & Compiler Settings
+  // @maturity      Open-Border 100-Col Active (Inside-Root `//` Beams; +1:STANDARD Wireframe)
+  // @chassis       jsonc | 100-col open-border `//` | 7-bit ASCII | LF | wx_safe=true
+  // @scale         O(K) workspace settings, glob exclusions & compiler options with zero errors
+  // @wx_safe       true
+  // @envelope      NULL:HALT (-2) | MIN=5-Block `//` banners | IDEAL=+1:STANDARD | MAX=Tool Keys
+  // @tags          domain:jsonc class:jsonc_tooling open_border:100 inside_root:true wx_safe:true
+  // @seams         in: validator/templates/jsonc/config_wireframe.jsonc | out: .vscode/settings
+  // @invariants    1. Line 1 opens `{` and final line closes `}` (zero outside-root comments).
+  //                2. Strictly single-line `//` beams <= 100 cols; zero block comments for globs.
+  //                3. Stripping `^\s*//` lines yields valid RFC-8259 JSON (`jq empty` exits `0`).
+  //                4. Zero synthetic keys injected; IDE & compiler JSON schemas validate cleanly.
+  // --------------------------------------------------------------------- end::meta-placement[]
+  // ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]------------------------- tag::meta-grounding[]
+  // @scripture_kjv Ezekiel 41:3
+  //   "Then went he inward, and measured the post of the door, two cubits; and the door, six
+  //    cubits; and the breadth of the door, seven cubits." [C88.145[0+0-0]]
+  // @scripture_web 1 Kings 6:31
+  //   "For the entrance of the oracle he made doors of olive wood: the lintel [and] door posts
+  //    were a fifth part [of the wall]." [C36.179[+-0++]]
+  // @principle     Inside-root open comment beams guard tooling settings and globs without fracture
+  // @scripture_seal OMNI-SEAL-V2:O:d21f4851021c7575c721c115:b29b9c123795acaebd9f49cee8f2a1df1f0de563e3b71daa
+  // --------------------------------------------------------------------- end::meta-grounding[]
+  // ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[]
+  // For Everyday Builders: Groups editor settings, exclude globs, and lint switches cleanly so you
+  //   can adjust workspace tools without breaking JSON syntax.
+  // For Intermediate Developers: Demonstrates why single-line `//` beams avoid `/* */` collisions
+  //   with file globs (`**/target/**`, `**/*.rs`) while staying immune to 2-space reformatting.
+  // For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Jsonc` (`jsonc_tooling`) under
+  //   `OpenTaggedBorder` with full 5-Block contracts and V2 ALGO-02 witness sealing.
+  // ----------------------------------------------------------------------- end::meta-purpose[]
+  // ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+  // @metadata_contract archetype=jsonc_metadata.tooling | ceiling_cols=100 | open_sides=true
+  // @metadata_contract+ inside_root=true | single_line_comments_only=true | wx_safe=true
+  // @metadata_contract+ seal=V2 | no_leak=true | audience=tri | schema_tier=standard
+  // ---------------------------------------------------------------------- end::meta-contract[]
+  // =================================================================== end::block-1-metadata[]
+
+  // ===[ BLOCK 2: OPENING - TOOLING PROFILE & AIRLOCK ]================== tag::block-2-opening[]
+  // ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+  //   O.1 Editor Baseline | O.2 Airlock | O.3 Rulers & Encoding | O.4 Intake Posture
+  // ----------------------------------------------------------------------- end::opening-index[]
+  // ---[ O.1..O.3: ENCODING, LINE ENDINGS & OPTION A COLUMN RULERS ]------ tag::opening-bounds[]
+  //   DOC: WHAT - Pins UTF-8/ASCII-safe LF line endings and 100/143 column rulers for editors.
+  //   DOC: WHY  - Prevents CRLF drift, tab injection, or auto-format distortion on Option A walls.
+  //   DOC: HOW  - Uses standard editor setting keys cleanly inside root `{ ... }` with `//` beams.
+  // ---------------------------------------------------------------------- end::opening-bounds[]
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.rulers": [100, 143],
+  // ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+  // For Everyday Builders: Configures your editor to match OmniCode line endings automatically.
+  // For Intermediate Developers: Shows 100-col and 143-col rulers without adding bogus keys.
+  // For Senior Engineers & CPI-SI Agents: Confines tooling hygiene pins under `jsonc_tooling`.
+  // @intake_posture class=jsonc_opening.tooling | ceiling_cols=100 | open_sides=true
+  // @intake_posture+ inside_root=true | wx_safe=true | no_leak=true | audience=tri
+  // @intake_posture+ schema_tier=standard
+  // ---------------------------------------------------------------------- end::intake-posture[]
+  // ===================================================================== end::block-2-opening[]
+
+  // ===[ BLOCK 3: BODY - GLOB EXCLUSIONS & LANGUAGE SETTINGS ]============== tag::block-3-body[]
+  // ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+  //   B.1 Glob Exclusions (Zero `/* */` Clash) | B.2 Formatter Guards | B.3 Body Contract
+  // ------------------------------------------------------------------------ end::body-order[]
+  // ---[ B.1: GLOB EXCLUSIONS & SAFE FORMATTING RULES ]------------------ tag::body-features[]
+  //   DOC: WHAT - Excludes build artifacts (`**/target/**`) and guards manual Option A walls.
+  //   DOC: WHY  - Demonstrates why single-line `//` beams never collide with `**/*` glob strings.
+  //   DOC: HOW  - Standard `files.exclude` and `search.exclude` objects inside root `{ ... }`.
+  // --------------------------------------------------------------------- end::body-features[]
+  "files.exclude": {
+    "**/target/**": true,
+    "**/.git/**": true
+  },
+  "search.exclude": {
+    "**/target/**": true,
+    "**/*.pdf": true
+  },
+  // ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+  // For Everyday Builders: Hides compiled build folders from search so real source files shine.
+  // For Intermediate Developers: Uses `//` comments exclusively so `**/*.pdf` globs stay safe.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_body.tooling` (`OpenTaggedBorder`).
+  // @body_contract class=jsonc_body.tooling | archetype=data_contract | ceiling_cols=100
+  // @body_contract+ open_sides=true | inside_root=true | wx_safe=true | no_leak=true
+  // @body_contract+ audience=tri | schema_tier=standard
+  // --------------------------------------------------------------------- end::body-contract[]
+  // ======================================================================== end::block-3-body[]
+
+  // ===[ BLOCK 4: AUDIT - DIAGNOSTIC LINT & VERIFICATION ]================= tag::block-4-audit[]
+  // ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+  //   A.1 Verify Syntax | A.2 Never-Fail Globs | A.3 Live Lints | A.4 Emerge | A.5 Proof
+  // ------------------------------------------------------------------------ end::audit-index[]
+  // ---[ A.1..A.4: ANALYZER VERIFICATION SETTINGS & FOUR-SECTION CHECKS ]- tag::audit-checks[]
+  //   VERIFY_1   : Stripping `^\s*//` yields valid RFC-8259 JSON (`jq empty` exits `0`).
+  //   VALIDATE_1 : Zero `/* */` comments guarantees `**/target/**` & `**/*.pdf` globs stay intact.
+  //   ASSERT_1   : `rust-analyzer.check.command` locks `clippy` on save for instant DAR feedback.
+  //   EMERGE_1   : `auditors::framework` evaluates `MetadataFileKind::Jsonc` at `+1:STANDARD`.
+  //   DAR_MAP    : A.1=jq_strip@R20 | A.2=glob_safe_//@R10 | A.3=clippy_pin@R15 | A.4=fw_check@R5
+  // ---------------------------------------------------------------------- end::audit-checks[]
+  "rust-analyzer.check.command": "clippy",
+  "editor.formatOnSave": false,
+  // ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]-------------------------- tag::audit-contract[]
+  //   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+  //   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+  // For Everyday Builders: Turns on instant Rust lint checks while protecting manual box walls.
+  // For Intermediate Developers: Disables destructive format-on-save over Option A frames cleanly.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_audit.tooling` (`OpenTaggedBorder`).
+  // @audit_contract class=jsonc_audit.tooling | verify=true | validate=true | four_sections=true
+  // @audit_contract+ proof_sheet=true | dar_table=true | ceiling_cols=100 | inside_root=true
+  // @audit_contract+ no_leak=true | audience=tri | schema_tier=standard
+  // ---------------------------------------------------------------------- end::audit-contract[]
+  // ======================================================================= end::block-4-audit[]
+
+  // ===[ BLOCK 5: CLOSING - TERMINAL HYGIENE, WITNESS & CONTRACT ]======= tag::block-5-closing[]
+  // ---[ C.0..C.4: TERMINAL PROFILE & READINESS GATE ]------------------- tag::closing-ready[]
+  //   DOC: WHAT - Pins default Bash terminal behavior, quad-state exits, and closing contract.
+  //   DOC: WHY  - Final root key carries no trailing comma so comment-stripped JSON stays valid.
+  //   DOC: HOW  - Keep every `//` witness & contract line strictly INSIDE closing `}` on last L.
+  //   proof_sheet_ref: Block 4 A.5 (VALID+SOUND)
+  // --------------------------------------------------------------------- end::closing-ready[]
+  "terminal.integrated.defaultProfile.linux": "bash"
+  // ---[ C.5: TRI-AUDIENCE WHY, 4 WITNESS STATES, CONTRACT & 3RD KEY ]- tag::closing-witness[]
+  // For Everyday Builders: Opens workspace terminals directly in Bash matching our shell scripts.
+  // For Intermediate Developers: Demonstrates clean comma-free termination ahead of Block 5
+  //   witnesses so strict JSONC and stripped `jq` parsers both pass without warnings.
+  // For Senior Engineers & CPI-SI Agents: Completes `jsonc_closing.tooling` (`OpenTaggedBorder`,
+  //   `inside_root=true`, `ceiling_cols=100`) ready for ALGO-02 V2 `--open` witness sealing.
+  // - witness_proceed  (+1:PROCEED)  : Comment-stripped `jq empty` exits `0` & 5 blocks clear.
+  // - witness_await    (0:AWAIT)     : Minimal 5-Block JSONC rests calmly awaiting STD upgrade.
+  // - witness_rollback (-1:ROLLBACK) : Missing block beam, `/* */` comment, or col > 100 caught.
+  // - witness_halt     (NULL:HALT)   : Pre-root comment, invalid JSON AST, or secret leak trips.
+  // @closing_contract class=jsonc_closing.tooling | archetype=data_contract | t4_state=+1:PROCEED
+  // @closing_contract+ t4_positions=4 | proof_bound=true | witness_states=4 | inside_root=true
+  // @closing_contract+ ceiling_cols=100 | open_sides=true | no_leak=true | audience=tri
+  // @closing_contract+ schema_tier=standard | third_key=true
+  // @scripture_third_key 1 Kings 10:20 (open:WEB) [C37.109[00--0]]
+  //   "Twelve lions stood there on the one side and on the other on the six steps: there was
+  //    nothing like it made in any kingdom."
+  // ------------------------------------------------------------------- end::closing-witness[]
+  // ===================================================================== end::block-5-closing[]
+}

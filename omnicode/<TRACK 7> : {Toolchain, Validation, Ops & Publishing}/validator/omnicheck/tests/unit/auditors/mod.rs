@@ -45,30 +45,21 @@
 
 #[path = "adoc/adoc_unit.rs"]
 mod adoc_unit;
-#[path = "audit/audit_unit.rs"]
-mod audit_unit;
-#[path = "body/body_unit.rs"]
-mod body_unit;
 #[path = "c_src/c_src_unit.rs"]
 mod c_src_unit;
-#[path = "closing/closing_unit.rs"]
-mod closing_unit;
 #[path = "cmake/cmake_unit.rs"]
 mod cmake_unit;
 #[path = "frame/frame_unit.rs"]
 mod frame_unit;
+pub mod framework;
 #[path = "go_src/go_src_unit.rs"]
 mod go_src_unit;
 #[path = "makefile/makefile_unit.rs"]
 mod makefile_unit;
 #[path = "md/md_unit.rs"]
 mod md_unit;
-#[path = "metadata/metadata_unit.rs"]
-mod metadata_unit;
 #[path = "omni_tape/omni_tape_unit.rs"]
 mod omni_tape_unit;
-#[path = "opening/opening_unit.rs"]
-mod opening_unit;
 #[path = "rust_src/rust_src_unit.rs"]
 mod rust_src_unit;
 #[path = "slate/slate_unit.rs"]

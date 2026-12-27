@@ -256,11 +256,12 @@ pub use self::fixtures::{                                                       
     is_fixtures_ready, sample_clean_rust, sample_crlf_bytes, sample_minimal_rulers_tablet,                           // | || [B.1] EXP_F4    ||
     sample_minimal_rulers_toml, sample_non_ascii_bytes, sample_out_of_order_blocks,                                  // | || [B.1] EXP_F5    ||
     screen_stage1_common_baseline, screen_stage1_core_baseline, screen_stage1_error_baseline,                        // | || [B.1] EXP_F6    ||
-    screen_stage1_rules_baseline, screen_stage1_scripture_baseline, screen_stage2_common_baseline,                   // | || [B.1] EXP_F7    ||
-    screen_stage2_core_baseline, screen_stage2_error_baseline, screen_stage2_rules_baseline,                         // | || [B.1] EXP_F8    ||
-    screen_stage2_scripture_baseline, screen_stage3_common_baseline, screen_stage3_core_baseline,                    // | || [B.1] EXP_F9    ||
-    screen_stage3_error_baseline, screen_stage3_rules_baseline, screen_stage3_scripture_baseline,                    // | || [B.1] EXP_F10   ||
-    write_minimal_rule_pair,                                                                                         // | || [B.1] EXP_F11   ||
+    screen_stage1_framework_baseline, screen_stage1_rules_baseline,                                                  // | || [B.1] EXP_F7    ||
+    screen_stage1_scripture_baseline, screen_stage2_common_baseline, screen_stage2_core_baseline,                    // | || [B.1] EXP_F8    ||
+    screen_stage2_error_baseline, screen_stage2_framework_baseline, screen_stage2_rules_baseline,                    // | || [B.1] EXP_F9    ||
+    screen_stage2_scripture_baseline, screen_stage3_common_baseline, screen_stage3_core_baseline,                    // | || [B.1] EXP_F10   ||
+    screen_stage3_error_baseline, screen_stage3_framework_baseline, screen_stage3_rules_baseline,                    // | || [B.1] EXP_F11   ||
+    screen_stage3_scripture_baseline, write_minimal_rule_pair,                                                       // | || [B.1] EXP_F12   ||
 };                                                                                                                 // ==| || [B.1] EXP_FE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Single-Pass Child Workbench Baton Mask Rollup | Z=0 BATON_ROLLUP ]--------------------------+ || [B.2] MASK_ROLL ||

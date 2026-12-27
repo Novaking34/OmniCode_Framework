@@ -128,9 +128,10 @@ use omnicheck::core::{                                                          
     audit_common_hygiene_scoped, core_proof_sheet,                                                                   // | || [O.2] USE_K3    ||
 };                                                                                                                   // | || [O.2] USE_KE    ||
 use omnicheck::error::{                                                                                              // | || [O.2] USE_E0    ||
-    DIAG_BUILD_MODA_PROCEED, DIAG_DAR_EMPTY_HINT, DarRepairTicket, DarRepairTier, DiagCoord,                         // | || [O.2] USE_E1    ||
-    DiagDomain, DiagLevel, ERROR_CRATE_BATON_RUNG1, ERROR_FULL_MASK, OmniDiagCode, Tryte5Trunk,                      // | || [O.2] USE_E2    ||
-    codes_proof_sheet, error_proof_sheet,                                                                            // | || [O.2] USE_E3    ||
+    DIAG_BUILD_MODA_PROCEED, DIAG_DAR_EMPTY_HINT, DIAG_FRWK_HUB_EMPTY, DIAG_META_EMPTY_TAG,                          // | || [O.2] USE_E1    ||
+    DarRepairTicket, DarRepairTier, DiagCoord, DiagDomain, DiagLevel, ERROR_CRATE_BATON_RUNG1,                       // | || [O.2] USE_E2    ||
+    ERROR_FULL_MASK, OmniDiagCode, StructuredLogRecord, Tryte5Trunk, codes_proof_sheet,                              // | || [O.2] USE_E3    ||
+    error_proof_sheet,                                                                                               // | || [O.2] USE_E4    ||
 };                                                                                                                   // | || [O.2] USE_EE    ||
 use omnicheck::rules::{                                                                                              // | || [O.2] USE_R0    ||
     DIAG_RULE_PARITY_IO_MISSING, RULES_CRATE_BATON_RUNG4, RULES_FULL_MASK, RuleSet,                                  // | || [O.2] USE_R1    ||
@@ -143,11 +144,16 @@ use omnicheck::scripture::{                                                     
     crypto::is_valid_v2_seal_syntax, cube::coord_from_ordinal,                                                       // | || [O.2] USE_S3    ||
     ledger_toml::parse_ledger_toml_entries, scripture_proof_sheet,                                                   // | || [O.2] USE_S4    ||
     store::prelock_sentinel_for_trite,                                                                               // | || [O.2] USE_S5    ||
-};                                                                                                                 // ==| || [O.2] USE_SE    ||
+};                                                                                                                   // | || [O.2] USE_SE    ||
+use omnicheck::auditors::framework::metadata::MetadataFileKind;                                                      // | || [O.2] USE_FK    ||
+use omnicheck::auditors::framework::{                                                                                // | || [O.2] USE_F0    ||
+    FRAMEWORK_BATON_BIT, FRAMEWORK_FULL_MASK, detect_framework_file_kind,                                            // | || [O.2] USE_F1    ||
+    evaluate_framework_content_with_rules, framework_proof_sheet,                                                    // | || [O.2] USE_F2    ||
+};                                                                                                                 // ==| || [O.2] USE_FE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Fixture Pins, Screen Count & Codes | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Locks Rev 5, baton `0x04`, 5 active Stage-1 screen domains & `DIAG_TEST_FIXTURE_*` codes.           | || [O.3] DOC_WHAT  ||
-// || | DOC: WHY  - Keeps Stage-1 baseline screen expectations synchronized with Rungs `1..5` (`error..scripture`).     | || [O.3] DOC_WHY   ||
+// || | DOC: WHAT - Locks Rev 5, baton `0x04`, 6 active Stage-1 screen domains & `DIAG_TEST_FIXTURE_*` codes.           | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps Stage-1 baseline screen expectations synchronized with Rungs `1..6` (`error..framework`).     | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Verified statically by Block 4 `A.1` const calipers before Block 5 readiness checks execute.        | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Revision, Baton Bit, Domain Count & Diagnostic Codes ([MIN/REQ]) ]--------------------------------- | || [O.3.1] VECTORS ||
 // || | - - [ Group O.3.1.a: Fixture Pins & E-AUDT-0031..0033 Codes ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
@@ -155,8 +161,8 @@ use omnicheck::scripture::{                                                     
 pub const FIXTURES_REV: u32 = 5;                                                                                   // ==| || [PIN] REV=5     ||
 /** Earned child baton bit for `tests::common::fixtures` (`0x04`). */                                                // | || [O.3] DOC_BTN   ||
 pub const FIXTURES_BATON_BIT: u32 = 0x04;                                                                          // ==| || [PIN] BATON=04  ||
-/** Count of Rung `1..5` Stage-1 baseline screens provided (`5`: error..scripture). */                               // | || [O.3] DOC_CNT   ||
-pub const STAGE1_SCREEN_DOMAINS: u32 = 5;                                                                          // ==| || [PIN] SCR=5     ||
+/** Count of Rung `1..6` Stage-1 baseline screens provided (`6`: error..framework). */                               // | || [O.3] DOC_CNT   ||
+pub const STAGE1_SCREEN_DOMAINS: u32 = 6;                                                                          // ==| || [PIN] SCR=6     ||
 /** Diagnostic code `[E-AUDT-0031 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]` for write fault. */                      // | || [O.3] DOC_D1    ||
 pub const DIAG_TEST_FIXTURE_WRITE: OmniDiagCode =                                                                    // | || [O.3] D1_DEF    ||
     OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Audit, 31, Tryte5Trunk::TrapBus);                         // | || [PIN] E_0031    ||
@@ -526,6 +532,33 @@ pub fn screen_stage1_scripture_baseline() -> CleanWaterFilterReceipt {          
     )                                                                                                                // | || [B.2] SS_RE     ||
 }                                                                                                                    // | || [B.2] FN_SSE    ||
 /**
+ * Runs the Stage-1 Clean Water Filter baseline screen for Rung 6 (`src/auditors/framework/`).
+ *
+ * Verifies `framework_proof_sheet(FRAMEWORK_FULL_MASK)`, `Shell`/`Json`/`Jsonc` kind routing,
+ * and canonical framework error presets (`DIAG_META_EMPTY_TAG` & `DIAG_FRWK_HUB_EMPTY`).
+ */                                                                                                                  // | || [B.2] DOC_SF    ||
+#[must_use]                                                                                                          // | || [B.2] MU_SF     ||
+pub fn screen_stage1_framework_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_SF     ||
+    let ps = framework_proof_sheet(FRAMEWORK_FULL_MASK);                                                             // | || [B.2] SF_PS     ||
+    let kinds_ok = detect_framework_file_kind(Path::new("run.sh")) == MetadataFileKind::Shell                        // | || [B.2] SF_K0     ||
+        && detect_framework_file_kind(Path::new("cfg.json")) == MetadataFileKind::Json                               // | || [B.2] SF_K1     ||
+        && detect_framework_file_kind(Path::new("cfg.jsonc")) == MetadataFileKind::Jsonc;                            // | || [B.2] SF_K2     ||
+    let s1 = if kinds_ok { 1 } else { -1 };                                                                          // | || [B.2] SF_S1     ||
+    let s2 = if DIAG_META_EMPTY_TAG.is_valid() && DIAG_FRWK_HUB_EMPTY.is_valid() { 1 } else { -1 };                  // | || [B.2] SF_S2     ||
+    let s3 = if ps.validity == 1 && ps.criteria_mask == 0x000F { 1 } else { -1 };                                    // | || [B.2] SF_S3     ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] SF_S4     ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] SF_R0     ||
+        FILTER_TIER_FUNCTIONAL,                                                                                      // | || [B.2] SF_R1     ||
+        FRAMEWORK_FULL_MASK as u16,                                                                                  // | || [B.2] SF_R2     ||
+        30,                                                                                                          // | || [B.2] SF_R3     ||
+        FRAMEWORK_BATON_BIT,                                                                                         // | || [B.2] SF_R4     ||
+        s1,                                                                                                          // | || [B.2] SF_R5     ||
+        s2,                                                                                                          // | || [B.2] SF_R6     ||
+        s3,                                                                                                          // | || [B.2] SF_R7     ||
+        s4,                                                                                                          // | || [B.2] SF_R8     ||
+    )                                                                                                                // | || [B.2] SF_RE     ||
+}                                                                                                                    // | || [B.2] FN_SFE    ||
+/**
  * Runs the Stage-2 Clean Water Filter baseline screen for Rung 1 (`src/error/`).
  *
  * Gates on `screen_stage1_error_baseline()` and proves corrupted Tryte5 `242` withholds baton.
@@ -679,6 +712,40 @@ pub fn screen_stage2_scripture_baseline() -> CleanWaterFilterReceipt {          
     )                                                                                                                // | || [B.2] S2S_RE    ||
 }                                                                                                                    // | || [B.2] FN_S2SE   ||
 /**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 6 (`src/auditors/framework/`).
+ *
+ * Gates on `screen_stage1_framework_baseline()` and verifies clean unframed `Generic` `.gitignore`
+ * passes with `0` errors alongside `framework_proof_sheet(FRAMEWORK_FULL_MASK)`.
+ */                                                                                                                  // | || [B.2] DOC_S2F   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2F    ||
+pub fn screen_stage2_framework_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S2F    ||
+    let prev = screen_stage1_framework_baseline();                                                                   // | || [B.2] S2F_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2F_S1    ||
+    let rules = RuleSet::builtin_rev5();                                                                             // | || [B.2] S2F_RL    ||
+    let mut rep = CheckReport::default();                                                                            // | || [B.2] S2F_RP    ||
+    let ev = evaluate_framework_content_with_rules(                                                                  // | || [B.2] S2F_E0    ||
+        Path::new(".gitignore"),                                                                                     // | || [B.2] S2F_E1    ||
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\ntarget/\n# BLOCK 4:\n# BLOCK 5:\n",                                     // | || [B.2] S2F_E2    ||
+        MetadataFileKind::Generic,                                                                                   // | || [B.2] S2F_E2K   ||
+        &rules,                                                                                                      // | || [B.2] S2F_E3    ||
+        &mut rep,                                                                                                    // | || [B.2] S2F_E4    ||
+    );                                                                                                               // | || [B.2] S2F_EE    ||
+    let s2 = if ev.is_passing() && rep.verdict() == T4Verdict::Proceed { 1 } else { -1 };                            // | || [B.2] S2F_S2    ||
+    let ps = framework_proof_sheet(FRAMEWORK_FULL_MASK);                                                             // | || [B.2] S2F_PS    ||
+    let s3 = if ps.validity == 1 && ps.criteria_mask == 0x000F { 1 } else { -1 };                                    // | || [B.2] S2F_S3    ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] S2F_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2F_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2F_R1    ||
+        FRAMEWORK_FULL_MASK as u16,                                                                                  // | || [B.2] S2F_R2    ||
+        6,                                                                                                           // | || [B.2] S2F_R3    ||
+        FRAMEWORK_BATON_BIT,                                                                                         // | || [B.2] S2F_R4    ||
+        s1,                                                                                                          // | || [B.2] S2F_R5    ||
+        s2,                                                                                                          // | || [B.2] S2F_R6    ||
+        s3,                                                                                                          // | || [B.2] S2F_R7    ||
+        s4,                                                                                                          // | || [B.2] S2F_R8    ||
+    )                                                                                                                // | || [B.2] S2F_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2FE   ||
+/**
  * Runs the Stage-3 Clean Water Filter baseline screen for Rung 1 (`error <-> core`).
  *
  * Gates on `screen_stage2_error_baseline()` and verifies `DarRepairTicket -> CheckReport`.
@@ -830,23 +897,61 @@ pub fn screen_stage3_scripture_baseline() -> CleanWaterFilterReceipt {          
         s4,                                                                                                          // | || [B.2] S3S_R8    ||
     )                                                                                                                // | || [B.2] S3S_RE    ||
 }                                                                                                                    // | || [B.2] FN_S3SE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 6 (`framework -> DAR log`).
+ *
+ * Gates on `screen_stage2_framework_baseline()` and chains illegal JSON comment rejection into
+ * `StructuredLogRecord::from_dar_ticket` + `format_ascii_with_hint()`.
+ */                                                                                                                  // | || [B.2] DOC_S3F   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3F    ||
+pub fn screen_stage3_framework_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S3F    ||
+    let prev = screen_stage2_framework_baseline();                                                                   // | || [B.2] S3F_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3F_S1    ||
+    let rules = RuleSet::builtin_rev5();                                                                             // | || [B.2] S3F_RL    ||
+    let mut rep = CheckReport::default();                                                                            // | || [B.2] S3F_RP    ||
+    let bad = "{\n  // illegal comment in pure json\n  \"a\": 1\n}\n";                                               // | || [B.2] S3F_BD    ||
+    let _ = evaluate_framework_content_with_rules(                                                                   // | || [B.2] S3F_EV0   ||
+        Path::new("bad.json"), bad, MetadataFileKind::Json, &rules, &mut rep,                                        // | || [B.2] S3F_EV1   ||
+    );                                                                                                               // | || [B.2] S3F_EV    ||
+    let has_dar = rep                                                                                                // | || [B.2] S3F_D0    ||
+        .issues                                                                                                      // | || [B.2] S3F_D1    ||
+        .iter()                                                                                                      // | || [B.2] S3F_D2    ||
+        .filter_map(|i| i.dar_ticket.clone())                                                                        // | || [B.2] S3F_D3    ||
+        .any(|t| {                                                                                                   // | || [B.2] S3F_D4    ||
+            let rec = StructuredLogRecord::from_dar_ticket(DiagLevel::Error, "bad.json", "json", t);                 // | || [B.2] S3F_D5    ||
+            rec.format_ascii_with_hint().contains("[DAR ")                                                           // | || [B.2] S3F_D6    ||
+        });                                                                                                          // | || [B.2] S3F_DE    ||
+    let s2 = if rep.verdict() == T4Verdict::Rollback && has_dar { 1 } else { -1 };                                   // | || [B.2] S3F_S2    ||
+    let s3 = if prev.domain_mask == FRAMEWORK_FULL_MASK as u16 { 1 } else { -1 };                                    // | || [B.2] S3F_S3    ||
+    let s4 = if prev.earned_baton != 0 { 1 } else { -1 };                                                            // | || [B.2] S3F_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3F_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3F_R1    ||
+        FRAMEWORK_FULL_MASK as u16,                                                                                  // | || [B.2] S3F_R2    ||
+        10,                                                                                                          // | || [B.2] S3F_R3    ||
+        FRAMEWORK_BATON_BIT,                                                                                         // | || [B.2] S3F_R4    ||
+        s1,                                                                                                          // | || [B.2] S3F_R5    ||
+        s2,                                                                                                          // | || [B.2] S3F_R6    ||
+        s3,                                                                                                          // | || [B.2] S3F_R7    ||
+        s4,                                                                                                          // | || [B.2] S3F_R8    ||
+    )                                                                                                                // | || [B.2] S3F_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3FE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Deterministic Fixtures Status Evaluator | Z=0 ORACLE ]----------------------------------------+ || [B.3] ORACLE    ||
-// || | DOC: WHAT - Runs all 15 Stage-1..3 screens into `FixturesStatus` and maps faults onto `E-AUDT-0031..0033`.      | || [B.3] DOC_WHAT  ||
+// || | DOC: WHAT - Runs all 18 Stage-1..3 screens into `FixturesStatus` and maps faults onto `E-AUDT-0031..0033`.      | || [B.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Block 4 self-audit and Block 5 closing probes a non-panicking quad-state readiness verdict.   | || [B.3] DOC_WHY   ||
-// || | DOC: HOW  - Verifies 5/5 Stage-1, Stage-2, and Stage-3 receipts advance cleanly toward `FILTER_TIER_SYSTEM`.    | || [B.3] DOC_HOW   ||
+// || | DOC: HOW  - Verifies 6/6 Stage-1, Stage-2, and Stage-3 receipts advance cleanly toward `FILTER_TIER_SYSTEM`.    | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Stage-1..3 Screen Rollup & DAR Code Mapper ([MIN/REQ]) ]------------------------------------------- | || [B.3.1] ORACLE_F||
 // || | - - [ Group B.3.1.a: Quad-State Screen Evaluation & Diagnostic Selector ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 /**
- * Evaluates all fifteen Rung `1..5` Stage-1..3 baseline screens into [`FixturesStatus`].
+ * Evaluates all eighteen Rung `1..6` Stage-1..3 baseline screens into [`FixturesStatus`].
  *
  * # Diagnostic & DAR Codes
  * - Pin drift -> `Halt` (`[E-AUDT-0033 | Tryte5 243/0xF3 Halt]`)
- * - All 5 Stage-3 chains failed -> `Rollback` (`[E-AUDT-0032 | Tryte5 251/0xFB TrapParityCrc]`)
+ * - All 6 Stage-3 chains failed -> `Rollback` (`[E-AUDT-0032 | Tryte5 251/0xFB TrapParityCrc]`)
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_fixtures_status() -> FixturesStatus {                                                                    // | || [B.3] FN_EV     ||
-    if FIXTURES_REV != 5 || FIXTURES_BATON_BIT != 0x04 || STAGE1_SCREEN_DOMAINS != 5 {                               // | || [B.3] EV_REV    ||
+    if FIXTURES_REV != 5 || FIXTURES_BATON_BIT != 0x04 || STAGE1_SCREEN_DOMAINS != 6 {                               // | || [B.3] EV_REV    ||
         return FixturesStatus::Halt;                                                                                 // | || [B.3] EV_HALT   ||
     }                                                                                                                // | || [B.3] EV_REVE   ||
     let stage3_screens = [                                                                                           // | || [B.3] EV_S0     ||
@@ -855,6 +960,7 @@ pub fn eval_fixtures_status() -> FixturesStatus {                               
         screen_stage3_core_baseline(),                                                                               // | || [B.3] EV_S3     ||
         screen_stage3_rules_baseline(),                                                                              // | || [B.3] EV_S4     ||
         screen_stage3_scripture_baseline(),                                                                          // | || [B.3] EV_S5     ||
+        screen_stage3_framework_baseline(),                                                                          // | || [B.3] EV_S6     ||
     ];                                                                                                               // | || [B.3] EV_SE     ||
     let mut ok_count: u32 = 0;                                                                                       // | || [B.3] EV_C0     ||
     for sc in stage3_screens {                                                                                       // | || [B.3] EV_LP     ||
@@ -918,7 +1024,7 @@ pub const fn fixtures_diag_for_status(status: FixturesStatus) -> Option<OmniDiag
 // || | ---[ A.1.1: Static Revision, Screen Count, Code & POD Calipers ([MIN/REQ]) ]----------------------------------- | || [A.1.1] ASSERTS ||
 // || | - - [ Group A.1.1.a: Five Compile-Time Fixtures Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
-    FIXTURES_REV == 5 && FIXTURES_BATON_BIT == 0x04 && STAGE1_SCREEN_DOMAINS == 5                                    // | || [A.1] REV_1     ||
+    FIXTURES_REV == 5 && FIXTURES_BATON_BIT == 0x04 && STAGE1_SCREEN_DOMAINS == 6                                    // | || [A.1] REV_1     ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] COD_0     ||
     DIAG_TEST_FIXTURE_WRITE.is_valid()                                                                               // | || [A.1] COD_1     ||
@@ -991,7 +1097,7 @@ pub fn fixtures_triad_gate() -> FixturesStatus {                                
 // || | ---[ A.4.1: Non-Duplicating Stage-1 Baton Convergence Probe ([STD]) ]------------------------------------------ | || [A.4.1] EMER_FN ||
 // || | - - [ Group A.4.1.a: Rung 1..5 Stage-1 Earned Baton Union Check ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 /**
- * Verifies Rung `1..5` Stage-1 baseline screens converge to cumulative baton `0x003E`.
+ * Verifies Rung `1..6` Stage-1..3 baseline screens converge to cumulative baton `0x007E`.
  */                                                                                                                  // | || [A.4] DOC_EM    ||
 #[must_use]                                                                                                          // | || [A.4] MU_EM     ||
 pub fn fixtures_emerge_check() -> bool {                                                                             // | || [A.4] FN_EM     ||
@@ -999,20 +1105,23 @@ pub fn fixtures_emerge_check() -> bool {                                        
         | screen_stage1_common_baseline().earned_baton                                                               // | || [A.4] EM_U1     ||
         | screen_stage1_core_baseline().earned_baton                                                                 // | || [A.4] EM_U2     ||
         | screen_stage1_rules_baseline().earned_baton                                                                // | || [A.4] EM_U3     ||
-        | screen_stage1_scripture_baseline().earned_baton;                                                           // | || [A.4] EM_U4     ||
+        | screen_stage1_scripture_baseline().earned_baton                                                            // | || [A.4] EM_U4     ||
+        | screen_stage1_framework_baseline().earned_baton;                                                           // | || [A.4] EM_U5     ||
     let u2 = screen_stage2_error_baseline().earned_baton                                                             // | || [A.4] EM_V0     ||
         | screen_stage2_common_baseline().earned_baton                                                               // | || [A.4] EM_V1     ||
         | screen_stage2_core_baseline().earned_baton                                                                 // | || [A.4] EM_V2     ||
         | screen_stage2_rules_baseline().earned_baton                                                                // | || [A.4] EM_V3     ||
-        | screen_stage2_scripture_baseline().earned_baton;                                                           // | || [A.4] EM_V4     ||
+        | screen_stage2_scripture_baseline().earned_baton                                                            // | || [A.4] EM_V4     ||
+        | screen_stage2_framework_baseline().earned_baton;                                                           // | || [A.4] EM_V5     ||
     let u3 = screen_stage3_error_baseline().earned_baton                                                             // | || [A.4] EM_W0     ||
         | screen_stage3_common_baseline().earned_baton                                                               // | || [A.4] EM_W1     ||
         | screen_stage3_core_baseline().earned_baton                                                                 // | || [A.4] EM_W2     ||
         | screen_stage3_rules_baseline().earned_baton                                                                // | || [A.4] EM_W3     ||
-        | screen_stage3_scripture_baseline().earned_baton;                                                           // | || [A.4] EM_W4     ||
+        | screen_stage3_scripture_baseline().earned_baton                                                            // | || [A.4] EM_W4     ||
+        | screen_stage3_framework_baseline().earned_baton;                                                           // | || [A.4] EM_W5     ||
     FIXTURES_SEALED == 1                                                                                             // | || [A.4] EM_R0     ||
         && !FIXTURES_MODULE_ID.is_empty()                                                                            // | || [A.4] EM_R1     ||
-        && u1 == 0x003E && u2 == 0x003E && u3 == 0x003E                                                            // ==| || [A.4] EM_RET    ||
+        && u1 == 0x007E && u2 == 0x007E && u3 == 0x007E                                                            // ==| || [A.4] EM_RET    ||
 }                                                                                                                    // | || [A.4] FN_EME    ||
 // || | NOTE (Shared Workbench): `#[test]` is intentionally [OMITTED] in `tests/common/` (`unit_tests=0`).              | || [A.4] OMIT_NOTE ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||

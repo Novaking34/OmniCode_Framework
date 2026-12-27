@@ -41,8 +41,11 @@
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Auditor Pipeline Imports )
+// ( Auditor Pipeline Imports & Rung-6 Framework Mount )
 // =============================================================================
+
+#[path = "framework/mod.rs"]
+pub mod framework;
 
 use crate::common::{self, TempDirGuard};
 use omnicheck::auditors::track::{audit_track_dir_with_options, track_self_audit};

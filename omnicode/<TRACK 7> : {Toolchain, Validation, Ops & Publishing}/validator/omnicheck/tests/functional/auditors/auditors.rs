@@ -40,8 +40,11 @@
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Auditor Imports & Registry Constants )
+// ( Auditor Imports, Rung-6 Framework Hub & Registry Constants )
 // =============================================================================
+
+#[path = "framework/mod.rs"]
+pub mod framework;
 
 use std::path::Path;
 

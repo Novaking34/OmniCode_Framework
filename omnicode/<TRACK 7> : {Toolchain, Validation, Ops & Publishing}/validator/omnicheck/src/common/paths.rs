@@ -143,6 +143,34 @@ pub const PATHS_BATON_BIT: u32 = 0x02;                                          
  * Maximum permitted path component count before tripping `[E-CORE-0603 | Tryte5 249 TrapBounds]`.
  */                                                                                                                  // | || [O.3] DOC_DEP   ||
 pub const PATHS_MAX_REL_DEPTH: usize = 64;                                                                         // ==| || [PIN] DEP=64    ||
+/**
+ * Bitflag (`0x01`) set on [`PathsFlightCard::kind_flags`] for Cargo-strict TOML manifests.
+ */                                                                                                                  // | || [O.3] DOC_F01   ||
+pub const PATHS_FLAG_CARGO: u8 = 0x01;                                                                               // | || [PIN] FLG_01    ||
+/**
+ * Bitflag (`0x02`) set on [`PathsFlightCard::kind_flags`] for reusable `*.cmake` modules.
+ */                                                                                                                  // | || [O.3] DOC_F02   ||
+pub const PATHS_FLAG_CMAKE: u8 = 0x02;                                                                               // | || [PIN] FLG_02    ||
+/**
+ * Bitflag (`0x04`) set on [`PathsFlightCard::kind_flags`] for `validator/templates/` paths.
+ */                                                                                                                  // | || [O.3] DOC_F04   ||
+pub const PATHS_FLAG_TEMPLATES: u8 = 0x04;                                                                           // | || [PIN] FLG_04    ||
+/**
+ * Bitflag (`0x08`) set on [`PathsFlightCard::kind_flags`] for C/C++ sub-orchestrator headers.
+ */                                                                                                                  // | || [O.3] DOC_F08   ||
+pub const PATHS_FLAG_C_SUB_ORCH: u8 = 0x08;                                                                          // | || [PIN] FLG_08    ||
+/**
+ * Bitflag (`0x10`) set on [`PathsFlightCard::kind_flags`] for POSIX/Bash `.sh`/`.bash` scripts.
+ */                                                                                                                  // | || [O.3] DOC_F10   ||
+pub const PATHS_FLAG_SHELL: u8 = 0x10;                                                                               // | || [PIN] FLG_10    ||
+/**
+ * Bitflag (`0x20`) set on [`PathsFlightCard::kind_flags`] for strict RFC-8259 `.json` files.
+ */                                                                                                                  // | || [O.3] DOC_F20   ||
+pub const PATHS_FLAG_JSON: u8 = 0x20;                                                                                // | || [PIN] FLG_20    ||
+/**
+ * Bitflag (`0x40`) set on [`PathsFlightCard::kind_flags`] for JSONC configuration targets.
+ */                                                                                                                  // | || [O.3] DOC_F40   ||
+pub const PATHS_FLAG_JSONC: u8 = 0x40;                                                                             // ==| || [PIN] FLG_40    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card, 16B Proof Sheet & Diagnostic Presets | Z=0 ONTOLOGY ]--------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `PathsStatus`, 20B `PathsFlightCard`, 16B `PathsProofSheet` & `DIAG_PATHS_*` presets.       | || [O.4] DOC_WHAT  ||
@@ -189,7 +217,10 @@ pub struct PathsFlightCard {                                                    
     pub comp_count: u32,                                                                                             // | || [POD] COMPS     ||
     /** Module DAR subcode (`0` clean, or `601..=604` matching `E-CORE-0601..0604`). */                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Bitmask of matched path classes (`0x01` Cargo, `0x02` CMake, `0x04` Tpl, `0x08` SubOrch). */                 // | || [O.4] FC_F5     ||
+    /**
+     * Bitmask of matched path classes (`0x01` Cargo, `0x02` CMake, `0x04` Templates,
+     * `0x08` CSubOrch, `0x10` Shell, `0x20` Json, `0x40` Jsonc).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub kind_flags: u8,                                                                                              // | || [POD] FLAGS     ||
     /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
@@ -448,6 +479,65 @@ pub fn is_c_sub_orchestrator_path(path: &Path, text: &str) -> bool {            
         || text.contains("class=c_sub_orchestrator")                                                                 // | || [B.2] CSO_10    ||
         || text.contains("class=cpp_sub_orchestrator")                                                             // ==| || [B.2] CSO_RET   ||
 }                                                                                                                    // | || [B.2] FN_CSOE   ||
+/**
+ * Returns `true` when `path` uses a POSIX/Bash shell script extension (`.sh` or `.bash`).
+ *
+ * # Grain & Subclass Routing
+ * Routes executable shell scripts to `MetadataFileKind::Shell` (`ClosedOptionAVault` with bare
+ * Line-1 `#!/usr/bin/env bash` shebang support) and sets [`PATHS_FLAG_SHELL`] (`0x10`) inside
+ * [`eval_path_target_status`].
+ *
+ * # Diagnostic & DAR Codes
+ * - Parent `..` traversal in shell paths still trips `[E-CORE-0601 | Tryte5 255/0xFF]`
+ * - Shell files bypass passive W^X `#!` lockout (`[E-META-0104 | Tryte5 243/0xF3 Halt]`)
+ */                                                                                                                  // | || [B.2] DOC_SH    ||
+#[must_use]                                                                                                          // | || [B.2] MU_SH     ||
+pub fn is_shell_script_path(path: &Path) -> bool {                                                                   // | || [B.2] FN_SH     ||
+    matches!(lower_extension(path).as_str(), "sh" | "bash")                                                        // ==| || [B.2] SH_RET    ||
+}                                                                                                                    // | || [B.2] FN_SHE    ||
+/**
+ * Returns `true` when `path` targets a JSONC configuration file (`.jsonc`, `devcontainer.json`,
+ * `tsconfig.json`, `jsconfig.json`, or `.vscode/<file>.json`).
+ *
+ * # Grain & Subclass Routing
+ * Routes comment-bearing JSON configurations to `MetadataFileKind::Jsonc` (`OpenTaggedBorder`
+ * using inside-root `100`-col `//` beams with zero C-style block comments) and sets
+ * [`PATHS_FLAG_JSONC`] (`0x40`) inside [`eval_path_target_status`].
+ *
+ * # Diagnostic & DAR Codes
+ * - Pre-root or C-style block comments in JSONC trip `[E-META-0102 | Tryte5 249/0xF9]`
+ */                                                                                                                  // | || [B.2] DOC_JC    ||
+#[must_use]                                                                                                          // | || [B.2] MU_JC     ||
+pub fn is_jsonc_path(path: &Path) -> bool {                                                                          // | || [B.2] FN_JC     ||
+    if lower_extension(path) == "jsonc" {                                                                            // | || [B.2] JC_EXT    ||
+        return true;                                                                                                 // | || [B.2] JC_T1     ||
+    }                                                                                                                // | || [B.2] JC_E1     ||
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");                                              // | || [B.2] JC_NM     ||
+    let low = name.to_ascii_lowercase();                                                                             // | || [B.2] JC_LO     ||
+    if matches!(low.as_str(), "devcontainer.json" | "tsconfig.json" | "jsconfig.json") {                             // | || [B.2] JC_KN     ||
+        return true;                                                                                                 // | || [B.2] JC_T2     ||
+    }                                                                                                                // | || [B.2] JC_E2     ||
+    let has_vscode = path.components().any(|c| {                                                                     // | || [B.2] JC_VS0    ||
+        c.as_os_str().to_str().is_some_and(|s| s.eq_ignore_ascii_case(".vscode"))                                    // | || [B.2] JC_VS1    ||
+    });                                                                                                              // | || [B.2] JC_VS2    ||
+    has_vscode && lower_extension(path) == "json"                                                                  // ==| || [B.2] JC_RET    ||
+}                                                                                                                    // | || [B.2] FN_JCE    ||
+/**
+ * Returns `true` when `path` targets a strict RFC-8259 `.json` file (excluding JSONC targets).
+ *
+ * # Grain & Subclass Routing
+ * Routes pure commentless JSON contracts and SSOT registries to `MetadataFileKind::Json`
+ * (`StructuredJsonObject` using `"block_1_metadata".."block_5_closing"` keys) and sets
+ * [`PATHS_FLAG_JSON`] (`0x20`) inside [`eval_path_target_status`].
+ *
+ * # Diagnostic & DAR Codes
+ * - Any `//`, C-style block, or `#` comment in pure JSON trips `[E-META-0102 | Tryte5 249/0xF9]`
+ * - Executable `#!` on Line 1 of pure JSON trips `[E-META-0104 | Tryte5 243/0xF3 Halt]`
+ */                                                                                                                  // | || [B.2] DOC_JS    ||
+#[must_use]                                                                                                          // | || [B.2] MU_JS     ||
+pub fn is_json_path(path: &Path) -> bool {                                                                           // | || [B.2] FN_JS     ||
+    lower_extension(path) == "json" && !is_jsonc_path(path)                                                        // ==| || [B.2] JS_RET    ||
+}                                                                                                                    // | || [B.2] FN_JSE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Quad-State Path Target Evaluator | Z=0 PROTOCOL SURFACE ]--------------------------------+ || [B.3] DISPATCH  ||
 // || | DOC: WHAT - Classifies `Option<&Path>` into `(PathsStatus, comp_count, kind_flags, dar_code)` without disk I/O. | || [B.3] DOC_WHAT  ||
@@ -482,10 +572,13 @@ pub fn eval_path_target_status(path: Option<&Path>) -> (PathsStatus, u32, u8, u1
         return (PathsStatus::Rollback, count_u32, 0, 603);                                                           // | || [B.3] EV_603    ||
     }                                                                                                                // | || [B.3] EV_DE     ||
     let mut flags: u8 = 0;                                                                                           // | || [B.3] EV_FL0    ||
-    if is_cargo_strict_toml_path(p) { flags |= 0x01; }                                                               // | || [B.3] EV_FL1    ||
-    if is_cmake_module_path(p) { flags |= 0x02; }                                                                    // | || [B.3] EV_FL2    ||
-    if is_templates_dir_path(p) { flags |= 0x04; }                                                                   // | || [B.3] EV_FL3    ||
-    if is_c_sub_orchestrator_path(p, "") { flags |= 0x08; }                                                          // | || [B.3] EV_FL4    ||
+    if is_cargo_strict_toml_path(p) { flags |= PATHS_FLAG_CARGO; }                                                   // | || [B.3] EV_FL1    ||
+    if is_cmake_module_path(p) { flags |= PATHS_FLAG_CMAKE; }                                                        // | || [B.3] EV_FL2    ||
+    if is_templates_dir_path(p) { flags |= PATHS_FLAG_TEMPLATES; }                                                   // | || [B.3] EV_FL3    ||
+    if is_c_sub_orchestrator_path(p, "") { flags |= PATHS_FLAG_C_SUB_ORCH; }                                         // | || [B.3] EV_FL4    ||
+    if is_shell_script_path(p) { flags |= PATHS_FLAG_SHELL; }                                                        // | || [B.3] EV_FL5    ||
+    if is_json_path(p) { flags |= PATHS_FLAG_JSON; }                                                                 // | || [B.3] EV_FL6    ||
+    if is_jsonc_path(p) { flags |= PATHS_FLAG_JSONC; }                                                               // | || [B.3] EV_FL7    ||
     (PathsStatus::Proceed, count_u32, flags, 0)                                                                    // ==| || [B.3] EV_OK     ||
 }                                                                                                                    // | || [B.3] FN_EVE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -555,6 +648,13 @@ pub fn paths_self_audit() -> Result<(), &'static str> {                         
         || !is_makefile_forwarder_path(Path::new("Makefile"), "makefile_body.forwarder")                             // | || [A.2] SA_MK     ||
         || !is_c_sub_orchestrator_path(Path::new("scan_sub_orchestrator.h"), "")                                     // | || [A.2] SA_CSO    ||
         || !is_templates_dir_path(Path::new("validator/templates/rust/body_block.rs"))                               // | || [A.2] SA_TPL    ||
+        || !is_shell_script_path(Path::new("scripts/agy_cloud_setup.sh"))                                            // | || [A.2] SA_SH     ||
+        || !is_json_path(Path::new(".agents/environment.json"))                                                      // | || [A.2] SA_JS     ||
+        || !is_jsonc_path(Path::new(".devcontainer/devcontainer.json"))                                              // | || [A.2] SA_JC1    ||
+        || !is_jsonc_path(Path::new("validator/templates/jsonc/config_wireframe.jsonc"))                             // | || [A.2] SA_JC2    ||
+        || (eval_path_target_status(Some(Path::new("run.sh"))).2 & PATHS_FLAG_SHELL) == 0                            // | || [A.2] SA_FLG1   ||
+        || (eval_path_target_status(Some(Path::new("env.json"))).2 & PATHS_FLAG_JSON) == 0                           // | || [A.2] SA_FLG2   ||
+        || (eval_path_target_status(Some(Path::new("cfg.jsonc"))).2 & PATHS_FLAG_JSONC) == 0                         // | || [A.2] SA_FLG3   ||
         || !has_parent_traversal(Path::new("../escape.rs"))                                                          // | || [A.2] SA_TRV    ||
         || eval_path_target_status(Some(Path::new(""))).0 != PathsStatus::Rollback                                   // | || [A.2] SA_EMP    ||
         || eval_path_target_status(Some(Path::new("../x"))).0 != PathsStatus::Halt                                   // | || [A.2] SA_HLT    ||
