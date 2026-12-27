@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/project_dive_note.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_harvest_registry.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/lineage_quarry_guide.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/methodology/06_paired_coding_vs_vibe_coding_and_surprises.md
@@ -42,4 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/report-templates/llm_behavioral_observation_report.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/report-templates/milestone_exit_monograph.template.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/reports_charter.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/reports_registry.json
