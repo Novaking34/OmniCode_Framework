@@ -736,7 +736,8 @@ func auditLanguageSubstrate(absRoot string, failures *[]string) int {           
                     *failures = append(*failures, msg)                                                               // | || [B.2] ALS_NXF   ||
                 }                                                                                                    // | || [B.2] ALS_NXE   ||
                 docRel := strings.TrimSpace(reg.Block3.Tier2.SpatialShapesDoc)                                       // | || [B.2] ALS_DR    ||
-                if docRel != "" && DirExists(filepath.Join(absRoot, "..", "docs")) {                                 // | || [B.2] ALS_DCK   ||
+                inOmni := filepath.Base(filepath.Dir(absRoot)) == "omnicode"                                         // | || [B.2] ALS_HBS   ||
+                if docRel != "" && inOmni && DirExists(filepath.Join(absRoot, "..", "docs")) {                       // | || [B.2] ALS_DCK   ||
                     resolvedDoc := filepath.Join(absRoot, "..", filepath.FromSlash(docRel))                          // | || [B.2] ALS_DPTH  ||
                     if !FileExists(resolvedDoc) {                                                                    // | || [B.2] ALS_DEX   ||
                         msg := fmt.Sprintf("%s: spatial_shapes_and_styles_doc missing on disk: %s",                  // | || [B.2] ALS_DM1   ||
