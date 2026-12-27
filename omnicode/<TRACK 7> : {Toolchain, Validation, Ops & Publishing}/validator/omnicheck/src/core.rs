@@ -1549,7 +1549,7 @@ pub fn audit_common_hygiene_scoped<R: HygieneRulers + ?Sized>(                  
             }                                                                                                        // | || [B.3] AHS_VOK2  ||
             if has_vault_hull                                                                                        // | || [B.3] AHS_Z1    ||
                 && in_vault_zone                                                                                     // | || [B.3] AHS_Z2    ||
-                && in_framed_block                                                                                   // | || [B.3] AHS_Z3    ||
+                && (in_framed_block || line_no < block2_line)                                                        // | || [B.3] AHS_Z3    ||
                 && let Some((zone, marker, active_len, max_code)) =                                                  // | || [B.3] AHS_Z4A   ||
                     inspect_framed_code_line(line, vault_cols)                                                       // | || [B.3] AHS_Z4    ||
             {                                                                                                        // | || [B.3] AHS_Z5    ||

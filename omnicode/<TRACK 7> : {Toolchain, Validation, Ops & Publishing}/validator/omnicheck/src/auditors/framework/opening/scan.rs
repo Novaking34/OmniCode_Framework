@@ -474,8 +474,10 @@ fn inspect_opening_vestibule_geometry(                                          
 fn count_orphan_preamble_lines(                                                                                      // | || [B.1] FN_COP    ||
     preamble: &[&str], kind: MetadataFileKind, rules: &RuleSet,                                                      // | || [B.1] FN_COP1   ||
 ) -> usize {                                                                                                         // | || [B.1] FN_COP2   ||
-    if matches!(kind, MetadataFileKind::Tablet | MetadataFileKind::Adoc | MetadataFileKind::Md                       // | || [B.1] COP_SK0   ||
-        | MetadataFileKind::Json | MetadataFileKind::Jsonc | MetadataFileKind::Generic)                              // | || [B.1] COP_SK1   ||
+    if matches!(kind,                                                                                                // | || [B.1] COP_SK0   ||
+        MetadataFileKind::Tablet | MetadataFileKind::OmniTape | MetadataFileKind::Adoc                               // | || [B.1] COP_SK1A  ||
+        | MetadataFileKind::Md | MetadataFileKind::Json | MetadataFileKind::Jsonc                                    // | || [B.1] COP_SK1B  ||
+        | MetadataFileKind::Generic)                                                                                 // | || [B.1] COP_SK1   ||
     { return 0; }                                                                                                    // | || [B.1] COP_SK2   ||
     let is_wide_cap = |l: &str| -> bool {                                                                            // | || [B.1] COP_WC0   ||
         let b = strip_vault_comment_prefix(l);                                                                       // | || [B.1] COP_WC1   ||

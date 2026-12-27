@@ -6,7 +6,7 @@ flowchart LR
     OMNI --> TL["Tenebris-and-Lux (Track 6 Gear)<br/>Cornerstone C23/C11 Zero-Heap Engine"]
 ```
 
-## `Novaking34/FaithNet` (branch `master`, pinned commit `de3ab08d2e4e`)
+## `Novaking34/FaithNet` (branch `master`, pinned commit `de59075ad9b5`)
 
 | File | Size / Status | Static Links |
 | :--- | :--- | :--- |
@@ -147,7 +147,7 @@ flowchart LR
 | `transport/rung4_global/tcp.go` | 565 L / 21.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/FaithNet/master/transport/rung4_global/tcp.go) · [Web](https://github.com/Novaking34/FaithNet/blob/master/transport/rung4_global/tcp.go) |
 | `transport/transceiver.go` | 198 L / 9.6 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/FaithNet/master/transport/transceiver.go) · [Web](https://github.com/Novaking34/FaithNet/blob/master/transport/transceiver.go) |
 
-## `Novaking34/Tenebris-and-Lux` (branch `main`, pinned commit `2b4442aa3e13`)
+## `Novaking34/Tenebris-and-Lux` (branch `main`, pinned commit `a080a2f63cb3`)
 
 | File | Size / Status | Static Links |
 | :--- | :--- | :--- |

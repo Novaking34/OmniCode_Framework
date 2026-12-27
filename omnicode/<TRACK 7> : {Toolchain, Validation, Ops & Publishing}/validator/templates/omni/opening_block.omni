@@ -1,0 +1,65 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | [ .omni ] Registers & Guards     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Registers | O.2 Boundary Molds | O.3 Causal Guards | O.4 T4 Pins | O.5..6 Gate   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Omni Assembly Subclass Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [MIN/REQ] O.0   ||
+# || | - [class]  omni_opening.<assembly|manifest|kernel_cell> (Level-1 symbolic register, mold & guard intake).        | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [MIN/REQ] Signed-Tribble Regs   : `@-13..@+13` pins & `@0 := { [ anchor : IS ] <=> [ exec : AWAIT ] }`| || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     Boundary Molds        : Quarantine `<concept>` to `[ Proper_Record ]` intake casts.         | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] Causal Intake Guards  : `<--!` (`PROVIDED_FIRST`) & `!-->` (`GUARD_TO`) prerequisites.      | || [O.0] ITEM_3    ||
+# || | - [O.4]    [OPT/EXT] T4 & Envelope Pins    : Quad-state polarities (`+1`, `0`, `-1`, `NULL`) & `143+1` bounds.   | || [O.0] ITEM_4    ||
+# || | - [O.5..6] [STD]     Tri-Aud & Intake Gate : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.  | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: [MIN/REQ] Signed-Tribble Register Pins (@-13..@0..@+13) | Z=0 SURFACE ]---------------------------------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Binds equilibrium register `@0` and module-scoped alias slots before any Block 3 transition fires.   | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Grounding `@0` (`IS <=> AWAIT`) prevents uninitialized state drift across balanced-ternary registers.| || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Uses Tier-0/1 `@` site bindings paired with `:=` (`TO_BECOME`) and `<=>` (`BALANCES`) inside 143 col.| || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Equilibrium Center & Module Register Slots ]-------------------------------------------------------- | || [O.1.1] REG_PIN ||
+# || | - - [ Group O.1.1.a: Signed-Tribble `@0` Center & Named I/O Aliases ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
+@0  := { [ anchor : IS ] <=> [ exec : AWAIT ] }                                                                       # | || [O.1] REG_ZERO  ||
+@+1 := { [ lane : in_signal ] =: [ verified_input ] }                                                                 # | || [O.1] REG_POS1  ||
+@-1 := { [ lane : out_fault ] =: [ rollback_sink ] }                                                                  # | || [O.1] REG_NEG1  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: [STD] Boundary Casting Molds & Concept Quarantine Intake | Z=0 FIREWALL ]-------------------------------+ || [STD] O.2 MOLDS ||
+# || | DOC: WHAT - Declares strict promotion molds keeping `<concept>` quarantine forms separate from `[ Proper_Noun ]`.| || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Enforces Concept Quarantine so experimental verbs never collide with Tier-0/1 ALL_CAPS keywords.     | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Pairs `{ context }` scopes with `[ Proper_Record ]` & `<concept>` casts using `:=` and `-->`.        | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Quarantine-to-Record Casting Molds ]---------------------------------------------------------------- | || [O.2.1] MOLDS   ||
+# || | - - [ Group O.2.1.a: Explicit Type Promotion & Domain Casts ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+[ boundary : mold ] := { <concept> --> [ Proper_Record ] : { domain_scope } }                                         # | || [O.2] MOLD_CAST ||
+[ zero_deps : wall ] := { [ external_crates : 0 ] &! [ foreign_exec : true ] }                                        # | || [O.2] ZERO_WALL ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: [MIN/REQ] Causal Prerequisite Guards (<--! & !-->) | Z=0 BOUNDS ]---------------------------------------+ || [MIN/REQ] O.3   ||
+# || | DOC: WHAT - Locks forward (`!-->`) and reverse (`<--!`) causal gates required before Block 3 body logic executes.| || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents premature execution when an upstream rung or proof sheet has not yet reached `+1:CLEAR`.    | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Expresses order-sensitive prerequisite pairs directly in Tier-1 causal guard notation.               | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Forward & Reverse Causal Intake Locks ]------------------------------------------------------------- | || [O.3.1] GUARDS  ||
+# || | - - [ Group O.3.1.a: Prerequisite Gates & Option A Geometry Bounds ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+{ [ body : entry ] <--! [ prior : rung_sealed ] }                                                                     # | || [O.3] REV_GUARD ||
+{ [ intake : equilibrium ] !--> [ body : transition_mesh ] }                                                          # | || [O.3] FWD_GUARD ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: [OPT/EXT] Quad-State T4 Lattice & Provenance Pins | Z=0 SWITCHES ]--------------------------------------+ || [OPT/EXT] O.4   ||
+# || | DOC: WHAT - Pins the 4 balanced-ternary T4 states (`+1`, `0`, `-1`, `NULL`) and 2-bit provenance mask (`0..3`).  | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors monotone lattice meet (`NULL < -1 < 0 < +1`) explicitly inside Static Hemisphere X.          | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Pure symbolic table cells using `[ state : polarity ]` & `<` ordering inside 143-col right walls.    | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Balanced-Ternary T4 Lattice Ordering ]-------------------------------------------------------------- | || [O.4.1] LATTICE ||
+# || | - - [ Group O.4.1.a: Monotone T4 Meet & Provenance Mask ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+[ t4 : lattice ] := { [ NULL : HALT ] < [ -1 : ROLLBACK ] < [ 0 : AWAIT ] < [ +1 : PROCEED ] }                        # | || [O.4] T4_ORDER  ||
+[ provenance : bits ] := { [ 0 : FALLBACK ] | [ 1 : CONFIG ] | [ 2 : DATA ] | [ 3 : MERGED ] }                        # | || [O.4] PROV_2B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Opening == Equilibrium) | Z=-1 RECESSED SANCTUARY ] - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Sets every starting dial to calm zero (`@0 = AWAIT`), separates test concepts from      : || [O.5] HUMAN     ||
+# ||   :   settled names, and lists what must be ready before the main work in Block 3 begins.                          : || [O.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Binds signed-tribble `@-13..@+13` aliases, `<concept> --> [ Proper_Record ]`      : || [O.5] INTERMED  ||
+# ||   :   molds, and `<--!` / `!-->` causal intake guards with zero bare executable scripts.                           : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Closes Static Hemisphere X (`O.0..O.4`) for `omni_opening.assembly` with : || [O.5] ENGINE    ||
+# ||   :   exact T4 meet ordering (`NULL < -1 < 0 < +1`) and 2-bit provenance masks ahead of Block 3 transitions.       : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=omni_opening.assembly | wx_safe=true | zero_deps=true | zero_heap=true                   : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                            : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=template_schema | subsections=4 | groups=4                         : || [O.6] PROMISE++ ||
+# ||   : Equilibrium Confirmed: Signed-tribble `@0`, quarantine molds & causal guards locked cleanly for Block 3 entry. : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+

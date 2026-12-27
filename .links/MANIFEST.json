@@ -4,14 +4,14 @@
   "repository": "https://github.com/Novaking34/OmniCode_Framework",
   "branch": "master",
   "submodules": {
-    "FaithNet": "https://github.com/Novaking34/FaithNet@de3ab08d2e4e",
-    "Tenebris-and-Lux": "https://github.com/Novaking34/Tenebris-and-Lux@2b4442aa3e13"
+    "FaithNet": "https://github.com/Novaking34/FaithNet@de59075ad9b5",
+    "Tenebris-and-Lux": "https://github.com/Novaking34/Tenebris-and-Lux@a080a2f63cb3"
   },
-  "total_tracked_files": 2022,
-  "non_empty_utf8_files": 1916,
-  "empty_stub_files": 48,
+  "total_tracked_files": 2100,
+  "non_empty_utf8_files": 1929,
+  "empty_stub_files": 113,
   "binary_files": 58,
-  "clean_room_utf8_files": 1032,
+  "clean_room_utf8_files": 1045,
   "batch_count": 25,
   "batches": [
     {
@@ -90,19 +90,19 @@
       "filename": "batch_05_build_house_vscode_and_track7_p4.txt",
       "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 4)",
       "url_count": 45,
-      "sha256": "c901e93c4ee248472f4f84694450bac4205007aebb5625ba119cee23e2855fd8"
+      "sha256": "aab4d0844c91f6083c1658faf0b8a92670ecdcd53dccc7a1d7de1fcac0814215"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p5.txt",
       "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 5)",
       "url_count": 45,
-      "sha256": "1e640b59618206956b70f9cccc04b2106bb8750f050529ee35fc3c6aa43861ee"
+      "sha256": "051a292e24d829d8b695273f175293fc19e64066acc05017815b8fd86f9e2de6"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p6.txt",
       "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 6)",
-      "url_count": 30,
-      "sha256": "510959e8e30530cca9d098063effdb579c2e26e9a3dcad10122b96cad0df247d"
+      "url_count": 33,
+      "sha256": "d958c1438661c26ea2e6ff37dd6aabc1921b163446ac3854419ed5834cfb0ca1"
     },
     {
       "filename": "batch_06_omnicode_library_docs.txt",
@@ -173,13 +173,13 @@
     },
     {
       "path": ".links/02_clean_room_track7_and_build_house.md",
-      "bytes": 233681,
-      "sha256": "8a4f898e69f63ec0e6b6d49a009bfe50d5879147ac373bf3678b5d927b7f6903"
+      "bytes": 265041,
+      "sha256": "db9bb8dc867f63e7bfedc0e178c33943007a30371649b56bbee80a10e331e5a2"
     },
     {
       "path": ".links/03_portable_bios_and_living_language.md",
       "bytes": 124361,
-      "sha256": "619a78c09597a7068d54de40228ed567da062f12d74cc938f8f8f38f7934d339"
+      "sha256": "45b7c707e7762d084d47e41a6a530b227d51652049b69e92582723cbdb2a4e4d"
     },
     {
       "path": ".links/04_legacy_root_tracks_and_manuals.md",
@@ -189,22 +189,22 @@
     {
       "path": ".links/05_sovereign_submodules_faithnet_and_tenebris.md",
       "bytes": 286885,
-      "sha256": "a2d1eb17951a94d185d4620ca58a7976028ec89404ca623cb7c35b00ac689c9c"
+      "sha256": "81332b48133951ba4d1238c06183581ffbee8d97ed37a7f370da8f26d2b5cbf7"
     },
     {
       "path": ".links/ALL_CLEANROOM_RAW_URLS.txt",
-      "bytes": 187687,
-      "sha256": "eb0de7dbfa52ff5ff398721706a2ef558678bae10aef31c49eec4639d8af8db3"
+      "bytes": 190590,
+      "sha256": "7aae380e7586d776673a03cf92bd9ec1790f4065b8786fe81cec9af081b13f2a"
     },
     {
       "path": ".links/ALL_TRACKED_RAW_URLS.txt",
-      "bytes": 343159,
-      "sha256": "81b262527d89270c722cfdbca614a1a12fd777e57cb43e57c8dead85bceefd74"
+      "bytes": 346062,
+      "sha256": "5466d820ae699eeb4a51f5c4d2a776689e17ad955fb10e8d2f75d516aaa5efdf"
     },
     {
       "path": ".links/README.md",
-      "bytes": 27927,
-      "sha256": "2de2ccbf74fe4ccbe313150b39734b0dd3f1fc764580c730e7d35540dc5ec24c"
+      "bytes": 27928,
+      "sha256": "99d1e55eb2212d0ece47c6537d02447f461a721628334034b83f68010a541bbb"
     },
     {
       "path": ".links/batches/batch_00_golden_core_40.txt",
@@ -268,18 +268,18 @@
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p4.txt",
-      "bytes": 9769,
-      "sha256": "c901e93c4ee248472f4f84694450bac4205007aebb5625ba119cee23e2855fd8"
+      "bytes": 9784,
+      "sha256": "aab4d0844c91f6083c1658faf0b8a92670ecdcd53dccc7a1d7de1fcac0814215"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p5.txt",
-      "bytes": 9857,
-      "sha256": "1e640b59618206956b70f9cccc04b2106bb8750f050529ee35fc3c6aa43861ee"
+      "bytes": 10051,
+      "sha256": "051a292e24d829d8b695273f175293fc19e64066acc05017815b8fd86f9e2de6"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p6.txt",
-      "bytes": 4416,
-      "sha256": "510959e8e30530cca9d098063effdb579c2e26e9a3dcad10122b96cad0df247d"
+      "bytes": 5038,
+      "sha256": "d958c1438661c26ea2e6ff37dd6aabc1921b163446ac3854419ed5834cfb0ca1"
     },
     {
       "path": ".links/batches/batch_06_omnicode_library_docs.txt",

@@ -1,0 +1,65 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | [ .omni ] Directional Transitions & Lanes | [Z:+1] BODY     || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] Flow Mesh | [B.2] Lane Ops | [B.3] Modal Guards | [B.4] Ontology | [B.5] WHY     || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & Symbolic Transition Map (class=omni_body.assembly | B.1..B.4 -> B.5) | Z=0 ]-----------+ || [MIN/REQ] B.0   ||
+# || | - [class]  omni_body.<assembly|manifest|kernel_cell> : Open-ended B.1..B.K-1 symbolic assembly transition cogs.  | || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   Directional Flow   : Cardinal (`-->`, `<--`, `--^`, `--v`) & `<=>` transitions.  | || [B.0] ITEM_1    ||
+# || | - [B.2]    [STD]     <Triangle> Border-Cast Lanes  : Bounded lane operators (`[&]`, `[&!]`, `[|!]`, `[-->]`).    | || [B.0] ITEM_2    ||
+# || | - [B.3]    [STD]     {Circle}   Modal Bang Guards  : 4-tier `[!guard]`, `[alarm!]`, `![shield]`, `[breakout]!`.  | || [B.0] ITEM_3    ||
+# || | - [B.4]    [OPT/EXT] <Triangle> Ontology Lift      : Bidirectional `{ instance } --^ < ROOT > --> [ Record ]`.   | || [B.0] ITEM_4    ||
+# || | - [B.5]    [MIN/REQ] {Circle}   Tri-Aud WHY & Gate : Everyday + Intermediate + Senior/CPI-SI WHY + @body_cntrct. | || [B.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Square] Directional Flow & State Transition Mesh | Z=0 FLOW_MESH ]---------------------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Encodes deterministic forward/reverse/vertical state transitions (`-->`, `<--`, `--^`, `--v`, `<=>`).| || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Order-distinct operators preserve exact causal direction without hiding side effects in prose.       | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Pairs `[ Source ]` cells with Tier-0/1 directionals & `:=` bindings strictly inside `<= 100` cols.   | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Cardinal Transitions & Equilibrium Exchange ]------------------------------------------------------- | || [B.1.1] FLOW    ||
+# || | - - [ Group B.1.1.a: Forward Relay, Vertical Escalation & Balance ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+[ input : cell ] --> [ transform : cell ] --> [ output : cell ]                                                       # | || [B.1.1] FWD_FLW ||
+[ output : cell ] <-- [ verify : feedback ]                                                                           # | || [B.1.1] REV_FBK ||
+[ leaf : state ] --^ [ parent : hub ] --v [ child : mirror ]                                                          # | || [B.1.1] VRT_LNK ||
+[ left : rail ] <=> [ right : rail ]                                                                                  # | || [B.1.1] BAL_EQ  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [STD] <Triangle> Border-Cast Lane Operators ([&], [&!], [|!], [-->]) | Z=0 LANES ]----------------------+ || [STD] B.2 LANES ||
+# || | DOC: WHAT - Applies explicit border-cast lane operators across paired containers without operator ambiguity.     | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps dependent coupling (`&`), exclusion (`&!`), XOR (`|!`), and lane relay (`[-->]`) visible.      | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Uses Tier-1 12-operator lane set (`language_registry.json`) with distinct flipped-order semantics.   | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Bound Pair, Exclusion & Mutually Exclusive Lanes ]-------------------------------------------------- | || [B.2.1] OP_LANE ||
+# || | - - [ Group B.2.1.a: Coupled Pair, ANDN Exclusion & XOR Branch ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+{ [ premise_a ] [&] [ premise_b ] } [-->] [ bound_result ]                                                            # | || [B.2.1] AND_LN  ||
+{ [ active_path ] [&!] [ stale_legacy ] } [-->] [ clean_forward ]                                                     # | || [B.2.1] ANDN_LN ||
+{ [ mode_hosted ] [|!] [ mode_bare_metal ] } := [ active_chassis ]                                                    # | || [B.2.1] XOR_LN  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [STD] {Circle} Four-Level Modal Bang Guards ([!X], [X!], ![X], [X]!) | Z=0 GUARDS ]---------------------+ || [STD] B.3 GUARD ||
+# || | DOC: WHAT - Demonstrates all four graduated modal-bang safety gates from advisory warning up to live breakout.   | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Graduated modal shields prevent silent fault escalation while reserving hard breaks for true trips.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Level 1 `[!X]` -> Level 2 `[X!]` -> Level 3 `![X]` -> Level 4 `[X]!` cleanly routed into T4 states.  | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Graduated Modal Bang Escalation Ladder ]------------------------------------------------------------ | || [B.3.1] MODAL4  ||
+# || | - - [ Group B.3.1.a: Advisory, Alarm, Outer Shield & Live Breakout ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+[!advisory_drift] --> [ 0 : AWAIT ]                                                                                   # | || [B.3.1] LVL1_GD ||
+[boundary_alarm!] --> [ -1 : ROLLBACK ]                                                                               # | || [B.3.1] LVL2_AL ||
+![interrupt_shield] <=> [ protected : vault ]                                                                         # | || [B.3.1] LVL3_SH ||
+[integrity_fracture]! --> [ NULL : HALT ]                                                                             # | || [B.3.1] LVL4_BK ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: [OPT/EXT] <Triangle> Bidirectional Ontology Discovery & Zoom Span | Z=0 ONTOLOGY ]----------------------+ || [OPT/EXT] B.4   ||
+# || | DOC: WHAT - Lifts concrete instances upward to invariant `< ROOT >` and zooms bounded `[ A . [ mid ] . B ]`.     | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents premature naming by anchoring concrete instances to verified ontological roots first.       | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Combines `--^` upward discovery with `.` point / `. .` span / `. . .` deliberation operators.        | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Upward Discovery & Bounded Zoom Span ]-------------------------------------------------------------- | || [B.4.1] ONTO    ||
+# || | - - [ Group B.4.1.a: Instance-to-Root Lift & Span Focus ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.4.1.a   ||
+{ type_token } --^ { <concept> := < ROOT > --> [ Instance_Record ] : { type_token } }                                 # | || [B.4.1] UP_DISC ||
+[ span_start . [ focused_core ] . span_end ] --> [ verified_span ]                                                    # | || [B.4.1] ZOOM_SP ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.5   ||
+# ||   : For Everyday Builders: Maps every step of the assembly flow clearly with arrows showing which way signals      : || [B.5] HUMAN     ||
+# ||   :   travel, which paths are exclusive, and four clearly marked safety gates if anything goes off-track.          : || [B.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Exercises Tier-0/1 directionals, border-cast lanes (`[&]`, `[&!]`, `[|!]`),       : || [B.5] INTERMED  ||
+# ||   :   graduated modal bangs, and upward ontology discovery inside closed Option A `143`-col `# | ||` framing.      : || [B.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Implements `omni_body.assembly` `[PROTO] SYNTYNE` (`subsystems=4`)       : || [B.5] ENGINE    ||
+# ||   :   preserving lossless `Assembly <-> Structured Prose <-> Prompt` semantics with zero Block 2/4/5 leaks.        : || [B.5] ENGINE+   ||
+# ||   : @body_contract class=omni_body.assembly | archetype=operational | subsystems=4 | wx_safe=true | no_leak=true   : || [B.5] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=template_schema | subsections=4 | groups=4                          : || [B.5] CONTRACT+ ||
+# ||   : Symbolic transitions, lane operators & modal guards sealed inside 143+1 cols; yielding cleanly to Block 4 QA.  : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+

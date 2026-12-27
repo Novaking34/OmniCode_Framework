@@ -902,7 +902,12 @@ fn inspect_block1_vault_geometry(                                               
         let b = strip_vault_comment_prefix(raw_line);                                                                // | || [B.3] IB1_CL1   ||
         if b.starts_with("+==[") { break; }                                                                          // | || [B.3] IB1_CL2   ||
         if is_wide_cap(raw_line) { close_idx = idx; }                                                                // | || [B.3] IB1_CL3   ||
-        else if !(b.starts_with("||") || b.starts_with('|') || b.starts_with('+')) { break; }                        // | || [B.3] IB1_CL4   ||
+        else {                                                                                                       // | || [B.3] IB1_CL4A  ||
+            let ok_wall = b.starts_with("||") || b.starts_with('|') || b.starts_with('+');                           // | || [B.3] IB1_CL4B  ||
+            let ok_omni = kind == MetadataFileKind::OmniTape                                                         // | || [B.3] IB1_CL4C  ||
+                && inspect_framed_code_line(raw_line, span_cols).is_some();                                          // | || [B.3] IB1_CL4D  ||
+            if !(ok_wall || ok_omni) { break; }                                                                      // | || [B.3] IB1_CL4   ||
+        }                                                                                                            // | || [B.3] IB1_CL4E  ||
     }                                                                                                                // | || [B.3] IB1_CLE   ||
     if close_idx <= open_idx {                                                                                       // | || [B.3] IB1_NC0   ||
         meta.vault_geometry_errors.push((                                                                            // | || [B.3] IB1_NC1   ||

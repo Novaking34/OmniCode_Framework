@@ -122,7 +122,6 @@ mod rules;                                                                      
 mod scripture;                                                                                                       // | || [O.2] M_SCR     ||
 #[path = "cli/cli.rs"]                                                                                               // | || [O.2] P_CLI     ||
 mod cli;                                                                                                             // | || [O.2] M_CLI     ||
-#[path = "auditors/auditors.rs"]                                                                                     // | || [O.2] P_AUD     ||
 mod auditors;                                                                                                        // | || [O.2] M_AUD     ||
 use common::{                                                                                                        // | || [O.2] USE_W0    ||
     CleanWaterFilterReceipt, FILTER_TIER_SYSTEM, assert_proof_released, make_filter_receipt,                         // | || [O.2] USE_W1    ||

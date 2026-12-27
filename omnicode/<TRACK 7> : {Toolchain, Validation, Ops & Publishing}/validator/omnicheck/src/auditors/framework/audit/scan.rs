@@ -1390,6 +1390,23 @@ fn validate_audit_class_value(                                                  
         MetadataFileKind::Slate => validate_slate_audit_class(v, root, sub, fname, rules, prof),                     // | || [B.3] VAC_SL    ||
         MetadataFileKind::Frame => validate_frame_audit_class(v, root, sub, fname, prof),                            // | || [B.3] VAC_FR    ||
         MetadataFileKind::Tablet => validate_tablet_audit_class(v, root, sub, rules, prof),                          // | || [B.3] VAC_TB    ||
+        MetadataFileKind::OmniTape => {                                                                              // | || [B.3] VAC_OT0   ||
+            let is_tape = ext == "tape" || (ext != "omni" && root == "tape_audit");                                  // | || [B.3] VAC_OT1   ||
+            let (er, subs, lbl) = if is_tape {                                                                       // | || [B.3] VAC_OT2   ||
+                ("tape_audit", &["ribbon", "scene_reel", "manifest"][..], "Tape")                                    // | || [B.3] VAC_OT3   ||
+            } else {                                                                                                 // | || [B.3] VAC_OT4   ||
+                ("omni_audit", &["assembly", "manifest", "kernel_cell"][..], "Omni")                                 // | || [B.3] VAC_OT5   ||
+            };                                                                                                       // | || [B.3] VAC_OT6   ||
+            if root != er {                                                                                          // | || [B.3] VAC_OT7   ||
+                let m = format!(                                                                                     // | || [B.3] VAC_OT8A  ||
+                    "@audit_contract declares unknown {lbl} class '{v}' (expected {er}.*)");                         // | || [B.3] VAC_OT8   ||
+                prof.contradictions.push(m);                                                                         // | || [B.3] VAC_OT9   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VAC_OTA   ||
+                let m = format!(                                                                                     // | || [B.3] VAC_OTBA  ||
+                    "@audit_contract declares unknown {lbl} subclass '{s}' ({subs:?})");                             // | || [B.3] VAC_OTB   ||
+                prof.contradictions.push(m);                                                                         // | || [B.3] VAC_OTC   ||
+            }                                                                                                        // | || [B.3] VAC_OTD   ||
+        }                                                                                                            // | || [B.3] VAC_OTE   ||
         _ => validate_toml_audit_class(v, root, sub, path, kind, cargo_strict, fname, rules, prof),                  // | || [B.3] VAC_TM    ||
     }                                                                                                                // | || [B.3] VAC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_VACE   ||

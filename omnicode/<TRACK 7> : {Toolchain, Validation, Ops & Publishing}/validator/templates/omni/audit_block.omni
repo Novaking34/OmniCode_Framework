@@ -1,0 +1,86 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | [ .omni ] 4x4 DAR & Proof | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Quad+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Symbolic Assembly Audit Bench (class=omni_audit.assembly | A.0 -> A.1..A.6) | Z=0 ATRIUM ]---+ || [MIN/REQ] A.0   ||
+# || | - [class]   omni_audit.<assembly|manifest|kernel_cell> : Non-destructive 4-section symbolic QA & Proof Sheet.    | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass   : W^X passivity (`0` `#!`), 7-bit ASCII & `143+1` ruler bounds.   | || [A.0] STEP_1    ||
+# || | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail    : Adversarial fault-injection pinch (shebang, bad border, leak).  | || [A.0] STEP_2    ||
+# || | - [A.3]     [STD]     [ASSERT]   Live Relations: Companion `.tape` parity & `omnicheck omni`/`fmt`/`seal` cmds.  | || [A.0] STEP_3    ||
+# || | - [A.4]     [STD]     [EMERGE]   1-Layer Up    : Forward-only DAG rung, 4-Signal Quad & O(1) DAR coordinates.    | || [A.0] STEP_4    ||
+# || | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet   : Valid-vs-Sound Proof Sheet cell gating entry into Block 5.      | || [A.0] STEP_5    ||
+# || | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal  : Everyday + Intermediate + Senior/CPI-SI WHY + `@audit_contract`.| || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (W^X, ASCII & Structural Bounds) | Z=0 ALWAYS_PASS ]---------+ || [MIN/REQ] A.1   ||
+# || | DOC: WHAT - Locks zero `#!` shebangs, 7-bit ASCII, `<= 100` active cols, `143`-col walls & 5-Block order.        | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on executable injection or broken framing.    | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Audited by `omnicheck omni -v` & `framework::audit` non-destructively without mutating disk files.   | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Structural Rulers & W^X Passivity Cells ]----------------------------------------------------------- | || [A.1.1] BOUNDS  ||
+# || | - - [ Group A.1.1.a: Non-Executable Passivity & Geometry Locks ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+[ verify : rulers ] := { [ require_5block : true ] & [ ascii_only : true ] & [ vault_cols : 143 ] }                   # | || [A.1.1] RULERS  ||
+[ verify : wx_safe ] := { [ forbid_shebang : true ] & [ max_active : 100 ] & [ safe : true ] }                        # | || [A.1.1] WX_LOCK ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (Fault Injection Pinch) | Z=0 NEVER_FAIL ]------------------+ || [MIN/REQ] A.2   ||
+# || | DOC: WHAT - Declares fail-closed `-1:ROLLBACK` and `NULL:HALT` stops on `#!`, borderless code, or bad V2 seals.  | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `omni_tape` auditor catches malformed `.omni` buffers cleanly before downstream transpilation.| || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Encodes expected adversarial fault routes as pure symbolic `[ fault ] --> [ exit ]` declarations.    | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault-Injection Matrix ]---------------------------------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Negative Exit Routes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+[ fault : borderless_or_no_flow ] --> [ -1 : ROLLBACK ]                                                               # | || [A.2.1] FL_RB   ||
+[ fault : shebang_or_bad_v2_seal ] --> [ NULL : HALT ]                                                                # | || [A.2.1] FL_HLT  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [STD] [ASSERT] Section 3 - Live Assertions (Companion .tape & CLI Parity) | Z=0 ASSERTIONS ]------------+ || [STD] A.3 LIVE  ||
+# || | DOC: WHAT - Asserts live 1:1 pairing with sibling `.tape` ribbons plus `omnicheck omni`, `fmt` & `seal` parity.  | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Level-1 `.omni` symbolic assembly synced with Level-2 `.tape` ribbons and Track 7 rulers.      | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `omnicheck omni -v`, `fmt --check`, and `seal --verify` non-destructively.                      | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Verification Commands & Companion Pairing ]---------------------------------------------------- | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Validator Commands & Round-Trip Relation ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+[ assert : verify_cmd ] := { "./target/release/omnicheck omni -v <MODULE>.omni" }                                     # | || [A.3.1] VFY_CMD ||
+[ assert : fmt_seal ]   := { "omnicheck fmt --check <M>.omni" & "omnicheck seal --verify <M>.omni" }                  # | || [A.3.1] FMT_CMD ||
+[ assert : round_trip ] := { [ <MODULE>.omni ] <=> [ <MODULE>.tape ] }                                                # | || [A.3.1] REL_INV ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [STD] [EMERGE] Section 4 - 1-Layer-Up Emergence, 4-Signal Quad & DAR | Z=0 EMERGENCE ]------------------+ || [STD] A.4 EMRG  ||
+# || | DOC: WHAT - Places this `.omni` on the forward-only ladder, pins the 4-Signal Quad & binds O(1) DAR targets.     | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Forward-only ladder checks and Halting Gates stop recursion while DAR directs rapid local repair.    | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Unites emergence rung, 4-pole signal quad (`CLEAR/CATCH/THROW/TRIPWIRE`) & DAR resolution cells.     | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Halting Gate ]----------------------------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung & Forward-Only DAG ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+[ emerge : rung ] := { [ <MODULE>.omni ] --> [ omnicheck_omni_gate ] --> [ track_gate ] }                             # | || [A.4.1] RUNG    ||
+[ emerge : halt ] := { [ NULL : TRIPWIRE ] <--! [ shebang | non_ascii | corrupt_v2_seal ] }                           # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Pole T4 Audit Signal Quad ]-------------------------------------------------------------------- | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: CLEAR / CATCH / THROW / TRIPWIRE Outcomes ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+[ quad : +1 ]   := { +1:CLEAR      --> [ 5_block_standard & borders & flow & v2_sealed ] }                            # | || [A.4.2] SIG_P1  ||
+[ quad : 0 ]    := { 0:CATCH       --> [ valid_syntax_awaiting_downstream_binding ] }                                 # | || [A.4.2] SIG_0   ||
+[ quad : -1 ]   := { -1:THROW      --> [ missing_flow_or_width_drift_routed_via_dar ] }                               # | || [A.4.2] SIG_N1  ||
+[ quad : NULL ] := { NULL:TRIPWIRE --> [ wx_shebang_or_seal_fracture_escalated_to_operator ] }                        # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Coordinates ]---------------------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Assembly Repair Pointers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
+[ dar : A.1 ] := { [ target : rulers_wx ] & [ res : R20 ] & [ restore : strip_shebang_pad_143 ] }                     # | || [A.4.3] DAR_VFY ||
+[ dar : A.2 ] := { [ target : omni_tape ] & [ res : R10 ] & [ restore : add_borders_and_flow ] }                      # | || [A.4.3] DAR_VAL ||
+[ dar : A.3 ] := { [ target : pair_tape ] & [ res : R15 ] & [ restore : align_omni_tape_pair ] }                      # | || [A.4.3] DAR_ASR ||
+[ dar : A.4 ] := { [ target : v2_seal ]   & [ res : R5 ]  & [ restore : remint_v2_or_halt ] }                         # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]--------------------------------+ || [MIN/REQ] A.5   ||
+# || | DOC: WHAT - Summarizes A.1..A.4 verdicts into one Proof Sheet cell gating entry into Block 5 Closing.            | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Distinguishes Valid-but-Unsound `0:AWAIT` assemblies from Sound `+1:PROCEED` module handoffs.        | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Binds all 4 section signals, `validity`, `soundness`, `escalations`, and `t4_verdict` explicitly.    | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Assembly Proof Sheet Cell ]----------------------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+[ proof_sheet : s12 ]  := { [ sec1_always_pass := "+1:CLEAR" ] & [ sec2_never_fail := "+1:CLEAR" ] }                  # | || [A.5] SEC1_2    ||
+[ proof_sheet : s34 ]  := { [ sec3_assertions := "+1:CLEAR" ]  & [ sec4_emergence := "+1:CLEAR" ] }                   # | || [A.5] SEC3_4    ||
+[ proof_sheet : stat ] := { [ validity := "VALID" ] & [ soundness := "SOUND" ] }                                      # | || [A.5] VALID_S   ||
+[ proof_sheet : out ]  := { [ escalations := "NONE" ] & [ t4_verdict := "+1:PROCEED" ] }                              # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - -+ || [MIN/REQ] A.6   ||
+# ||   : For Everyday Builders: Runs every `.omni` assembly file through four clear checks -- safety, bad-input guards, : || [A.6] HUMAN     ||
+# ||   :   companion pairing, and ladder fit -- before stamping its Proof Sheet ready for Block 5.                      : || [A.6] HUMAN+    ||
+# ||   : For Intermediate Developers: Combines W^X non-executable locks, 4-Signal Quad (`CLEAR/CATCH/THROW/TRIPWIRE`),  : || [A.6] INTERMED  ||
+# ||   :   and O(1) DAR pointers so `.omni` vs `.tape` drift points straight to the exact repair seam.                  : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `omni_audit.assembly` certifying 4x4 proofs, DAR map,    : || [A.6] ENGINE    ||
+# ||   :   and Valid+Sound Proof Sheet ahead of Block 5 closing handoff under `MetadataFileKind::OmniTape`.             : || [A.6] ENGINE+   ||
+# ||   : @audit_contract class=omni_audit.assembly | archetype=omni_assembly_qa | verify=true | validate=true           : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=template_schema | subsections=7 | groups=7                         : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+

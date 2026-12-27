@@ -1,0 +1,68 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING         | [Z:+1] CLOSE    || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=omni_closing.assembly | AUDIT --> CLOSING) | Z=0 T4 OUTPUT PORT ]------------------+ || [MIN/REQ] C.0   ||
+# || | - [class]   omni_closing.<assembly|manifest|kernel_cell> : Symbolic assembly closing port (`PLAY..WITNESS`).     | || [C.0] CLASS     ||
+# || | - [C.1]     [MIN/REQ] [PLAY]    : Execution reel cell chaining `[ PLAY ] --> [ PROJECT ] --> [ RECORD ]`.        | || [C.0] ITEM_1    ||
+# || | - [C.2]     [STD]     [PROJECT] : Safe-stop 4 exit positions & Double-Rail (`Audit --> Closing` / reverse walk). | || [C.0] ITEM_2    ||
+# || | - [C.3]     [MIN/REQ] [RECORD]  : Proof Card binding Block 4 A.5, `coordinate`, `t4_state` & `baton_consumers`.  | || [C.0] ITEM_3    ||
+# || | - [C.4]     [MIN/REQ] [COMMIT]  : Commit Law gate (`pass_on` | `rest` only) & verified `@closing_contract`.      | || [C.0] ITEM_4    ||
+# || | - [C.5]     [MIN/REQ] [WITNESS] : Tri-Audience `WHY`, 4 witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [MIN/REQ] [PLAY] Symbolic Execution Handoff Port | Z=0 PLAY ]-------------------------------------------+ || [MIN/REQ] C.1   ||
+# || | DOC: WHAT - Binds verified Block 3 transitions & Block 4 Proof Sheet onto the outgoing symbolic handoff lane.    | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees downstream `.tape` or Track 1/2 consumers receive only verified, non-leaking `.omni` IR.  | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Expresses the ordered closing sequence in active Tier-0/1 `[ PLAY ] --> ...` cells inside 143 cols.  | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Ordered Symbolic Closing Relay ]-------------------------------------------------------------------- | || [C.1.1] PLAY    ||
+# || | - - [ Group C.1.1.a: PLAY -> PROJECT -> RECORD -> COMMIT Pipeline ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+[ PLAY ] --> [ PROJECT ] --> [ RECORD ] --> [ COMMIT ] --> [ WITNESS ]                                                # | || [C.1.1] RELAY   ||
+[ handoff : port ] := { [ mode : pass_on ] & [ wx_safe : true ] & [ status : READY ] }                                # | || [C.1.1] PORT    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [STD] [PROJECT] Safe-Stop 4 Exits & Double-Rail Recovery Walk | Z=0 PROJECT ]---------------------------+ || [STD] C.2 PROJ  ||
+# || | DOC: WHAT - Projects Block 4 Proof Sheet onto 4 safe-stop exit states and Double-Rail top-down/bottom-up walks.  | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Safe stopping prevents cascading errors; Single HALT yields `0:AWAIT`, Double HALT locks cleanly.    | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ]------------------------------------------------------------------ | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exit Cells ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+[ exit : +1:PROCEED ]   := { [ all_5_blocks_standard ] & [ proof_sound ] --> [ release_baton ] }                      # | || [C.2.1] POS_1   ||
+[ exit : 0:AWAIT ]      := { [ healthy_standby ] --> [ hold_calm_for_next_wave ] }                                    # | || [C.2.1] POS_2   ||
+[ exit : -1:ROLLBACK ]  := { [ Closing <-- Audit ] --> [ localize_via_dar_target ] }                                  # | || [C.2.1] POS_3   ||
+[ exit : NULL:HALT ]    := { [ single_halt -> 0:AWAIT ] | [ double_halt -> operator_lock ] }                          # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ]------------------------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Intent & Reverse-Walk Bounds ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
+[ rail : double_rail ]  := { [ forward : Audit --> Closing ] <=> [ reverse : Closing <-- Audit ] }                    # | || [C.2.2] R_PAIR  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [MIN/REQ] [RECORD] Proof Card & Authoritative Assembly Seal | Z=0 RECORD ]------------------------------+ || [MIN/REQ] C.3   ||
+# || | DOC: WHAT - Binds Block 3 Body + Block 4 A.5 Proof Sheet into one Closing Proof Card with `baton_consumers`.     | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` refuses split status and blocks promotion over any non-`+1:PROCEED` Proof Sheet.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Anchors `proof_sheet_ref`, `coordinate`, `t4_state`, `baton_consumers` & 5-Block reconciliation.     | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card & Downstream Batons ]------------------------------------------------------------ | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof Binding, Coordinate & Consumer Relay ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+[ record : proof_card ] := { [ proof_sheet_ref := "Block 4 A.5" ] & [ coordinate := "v0.2.0-dev" ] }                  # | || [C.3.1] PROOF   ||
+[ record : t4_seal ]    := { [ t4_state := "+1:PROCEED" ] & [ status := "TEMPLATE_OMNI_SEALED" ] }                    # | || [C.3.1] SEAL_RW ||
+[ record : consumers ]  := { [ baton_consumers => [ "track_1", "track_2", "track_7" ] ] }                             # | || [C.3.1] BATONS  ||
+[ record : reconcile ]  := { METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING }                                    # | || [C.3.1] RECON   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [MIN/REQ] [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [MIN/REQ] C.4   ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=omni_closing.assembly | archetype=omni_assembly_closing | baton_consumers=3            : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ commit_mode=pass_on | witness_states=4 | third_key=true | no_leak=true                      : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ audience=tri | schema_tier=template_schema | subsections=4 | groups=4                       : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [MIN/REQ] [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] C.5   ||
+# ||   : For Everyday Builders: Closes the `.omni` assembly cleanly with four safe stops, a stamped Proof Card naming   : || [C.5] HUMAN     ||
+# ||   :   who receives the handoff next, and a Scripture witness sealing the whole module shut.                        : || [C.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Chains `[ PLAY ] --> [ PROJECT ] --> [ RECORD ] --> [ COMMIT ] --> [ WITNESS ]`   : || [C.5] INTERMED  ||
+# ||   :   directly to Block 4 A.5 (`proof_bound=true`) with bounded Double-Rail recovery walks.                        : || [C.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Exports 3 downstream batons (`track_1`, `track_2`, `track_7`) under      : || [C.5] ENGINE    ||
+# ||   :   `omni_closing.assembly`, `t4_state=+1:PROCEED`, and ALGO-02 V2 triadic witness sealing.                      : || [C.5] ENGINE+   ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; committing `.omni` baton forward cleanly.        : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Assembly rests calmly at equilibrium until next compiler/track wave opens.  : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk `Closing <-- Audit` localizes broken flow or companion drift.  : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, `#!` injection, or Double HALT locks promotion closed. : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
+# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

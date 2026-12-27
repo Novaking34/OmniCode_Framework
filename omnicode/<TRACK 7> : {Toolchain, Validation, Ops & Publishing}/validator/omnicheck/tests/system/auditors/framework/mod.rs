@@ -134,12 +134,13 @@ use omnicheck::auditors::framework::{                                           
     FRAMEWORK_BATON_BIT, FRAMEWORK_FULL_MASK, FRAMEWORK_SEALED,                                                      // | || [O.2] USE_F1    ||
     audit_framework_file_with_rules, framework_self_audit,                                                           // | || [O.2] USE_F2    ||
 };                                                                                                                   // | || [O.2] USE_FE    ||
+use omnicheck::auditors::omni_tape::audit_omni_tape_content_with_rules;                                              // | || [O.2] USE_OT    ||
 use omnicheck::common::COMMON_SEALED;                                                                                // | || [O.2] USE_CM    ||
 use omnicheck::core::{AuditScope, CORE_SEALED};                                                                      // | || [O.2] USE_CR    ||
 use omnicheck::error::{ERROR_SEALED, Tryte5Trunk};                                                                   // | || [O.2] USE_ER    ||
 use omnicheck::rules::RULES_SEALED;                                                                                  // | || [O.2] USE_RL    ||
 use omnicheck::scripture::SCRIPTURE_SEALED;                                                                          // | || [O.2] USE_SC    ||
-use omnicheck::{CheckReport, RuleSet};                                                                             // ==| || [O.2] USE_TOP   ||
+use omnicheck::{CheckReport, RuleSet, T4Verdict};                                                                  // ==| || [O.2] USE_TOP   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Suite Revision, Baton & Quota Pins | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, Stage-4 framework baton `0x0040`, 10 links, 4 sections, 4 tests & 6 static asserts.    | || [O.3] DOC_WHAT  ||
@@ -342,6 +343,73 @@ pub fn eval_all_13_new_templates() -> (usize, usize) {                          
     }                                                                                                                // | || [B.1] T13_FLE   ||
     (files_read, std_ok)                                                                                           // ==| || [B.1] T13_RET   ||
 }                                                                                                                    // | || [B.1] FN_T13E   ||
+/**
+ * Evaluates all 10 `.omni` & `.tape` disk templates (`validator/templates/{omni,tape}/`) at
+ * `5/5 +1:STANDARD` plus concrete Option A `143`-col `.omni`/`.tape` probes through
+ * [`audit_omni_tape_content_with_rules`] (`T4Verdict::Proceed`, `0` errors, `0` warnings).
+ *
+ * Returns `(template_files_read, standard_evals_passed, concrete_probes_clean)`.
+ */                                                                                                                  // | || [B.1] DOC_OT    ||
+#[must_use]                                                                                                          // | || [B.1] MU_OT     ||
+pub fn eval_omni_and_tape_templates() -> (usize, usize, bool) {                                                      // | || [B.1] FN_OT     ||
+    let root = track7_dir().join("validator/templates");                                                             // | || [B.1] OT_RT     ||
+    let rules = RuleSet::builtin_rev5();                                                                             // | || [B.1] OT_RL     ||
+    let families = [                                                                                                 // | || [B.1] OT_F0     ||
+        ("omni", "module.omni", [                                                                                    // | || [B.1] OT_F1     ||
+            "omni/metadata_block.omni", "omni/opening_block.omni", "omni/body_block.omni",                           // | || [B.1] OT_F2     ||
+            "omni/audit_block.omni", "omni/closing_block.omni",                                                      // | || [B.1] OT_F3     ||
+        ]),                                                                                                          // | || [B.1] OT_F4     ||
+        ("tape", "module.tape", [                                                                                    // | || [B.1] OT_F5     ||
+            "tape/metadata_block.tape", "tape/opening_block.tape", "tape/body_block.tape",                           // | || [B.1] OT_F6     ||
+            "tape/audit_block.tape", "tape/closing_block.tape",                                                      // | || [B.1] OT_F7     ||
+        ]),                                                                                                          // | || [B.1] OT_F8     ||
+    ];                                                                                                               // | || [B.1] OT_FE     ||
+    let mut files_read = 0usize;                                                                                     // | || [B.1] OT_FR     ||
+    let mut std_ok = 0usize;                                                                                         // | || [B.1] OT_OK     ||
+    let mut spine_ok = true;                                                                                         // | || [B.1] OT_SPK    ||
+    for (_fam, virt, parts) in families {                                                                            // | || [B.1] OT_LP     ||
+        let mut bufs = Vec::with_capacity(5);                                                                        // | || [B.1] OT_BF     ||
+        for rel in parts {                                                                                           // | || [B.1] OT_PL     ||
+            if let Ok(s) = fs::read_to_string(root.join(rel)) {                                                      // | || [B.1] OT_RD     ||
+                files_read += 1;                                                                                     // | || [B.1] OT_RI     ||
+                bufs.push(s);                                                                                        // | || [B.1] OT_PS     ||
+            }                                                                                                        // | || [B.1] OT_RDE    ||
+        }                                                                                                            // | || [B.1] OT_PLE    ||
+        if bufs.len() == 5 {                                                                                         // | || [B.1] OT_C5     ||
+            let full = bufs.join("\n");                                                                              // | || [B.1] OT_JN     ||
+            if eval_template_5block(Path::new(virt), &full, MetadataFileKind::OmniTape, &rules) {                    // | || [B.1] OT_EV     ||
+                std_ok += 1;                                                                                         // | || [B.1] OT_INC    ||
+            }                                                                                                        // | || [B.1] OT_EVE    ||
+            let mut tr = CheckReport::default();                                                                     // | || [B.1] OT_TR     ||
+            audit_omni_tape_content_with_rules(Path::new(virt), full.as_bytes(), &rules, &mut tr);                   // | || [B.1] OT_TA0    ||
+            let non_tpl_errs = tr.issues.iter().filter(|i| {                                                         // | || [B.1] OT_TF0    ||
+                !i.message.contains("<YYYY-MM-DD>") && !i.message.contains("OMNI-SEAL-V2:<O|C>")                     // | || [B.1] OT_TF1    ||
+            }).count();                                                                                              // | || [B.1] OT_TF2    ||
+            if tr.warning_count() != 0 || non_tpl_errs != 0 { spine_ok = false; }                                    // | || [B.1] OT_TSK    ||
+        }                                                                                                            // | || [B.1] OT_C5E    ||
+    }                                                                                                                // | || [B.1] OT_LPE    ||
+    let omni_probe = concat!(                                                                                        // | || [B.1] OT_O0     ||
+        "# BLOCK 1: METADATA\nORIGIN :: { =<God>= --> [ Steward ] }\n",                                              // | || [B.1] OT_O1     ||
+        "# BLOCK 2: OPENING\n@0 := { [ anchor : IS ] <=> [ exec : AWAIT ] }\n",                                      // | || [B.1] OT_O2     ||
+        "# BLOCK 3: BODY\n[ in ] --> [ out ]\n",                                                                     // | || [B.1] OT_O3     ||
+        "# BLOCK 4: AUDIT\n[ proof ] := { [ valid : true ] }\n",                                                     // | || [B.1] OT_O4     ||
+        "# BLOCK 5: CLOSING\n[ PLAY ] --> [ WITNESS ]\n",                                                            // | || [B.1] OT_O5     ||
+    );                                                                                                               // | || [B.1] OT_OE     ||
+    let tape_probe = concat!(                                                                                        // | || [B.1] OT_T0     ||
+        "# BLOCK 1: METADATA\nMETADATA [ DEMO ] { [ ORIGIN ] :: { =<God>= --> [ Ribbon ] } }\n",                     // | || [B.1] OT_T1     ||
+        "# BLOCK 2: OPENING\nHEAD [ IN ] { [ STATE_0 ] := { [ IS ] <=> [ AWAIT ] } }\n",                             // | || [B.1] OT_T2     ||
+        "# BLOCK 3: BODY\nBODY [ RUN ] { [ A ] --> [ B ] }\n",                                                       // | || [B.1] OT_T3     ||
+        "# BLOCK 4: AUDIT\nAUDIT [ QA ] { [ CLEAR : +1 ] }\n",                                                       // | || [B.1] OT_T4     ||
+        "# BLOCK 5: CLOSING\nREEL [ OUT ] { [ PLAY ] --> [ WITNESS ] }\n",                                           // | || [B.1] OT_T5     ||
+    );                                                                                                               // | || [B.1] OT_TE     ||
+    let mut rep = CheckReport::default();                                                                            // | || [B.1] OT_RP     ||
+    let (po, pt) = (Path::new("demo.omni"), Path::new("demo.tape"));                                                 // | || [B.1] OT_PS2    ||
+    audit_omni_tape_content_with_rules(po, omni_probe.as_bytes(), &rules, &mut rep);                                 // | || [B.1] OT_A1     ||
+    audit_omni_tape_content_with_rules(pt, tape_probe.as_bytes(), &rules, &mut rep);                                 // | || [B.1] OT_A2     ||
+    let clean = rep.error_count() == 0 && rep.warning_count() == 0;                                                  // | || [B.1] OT_CLN    ||
+    let probes_ok = spine_ok && rep.verdict() == T4Verdict::Proceed && clean;                                        // | || [B.1] OT_PO     ||
+    (files_read, std_ok, probes_ok)                                                                                // ==| || [B.1] OT_RET    ||
+}                                                                                                                    // | || [B.1] FN_OTE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Live Workspace Four-Grain Evaluation (`.sh`, `.json`, `.jsonc`, `.gitignore`) | Z=0 LIVE ]--+ || [B.2] LIVE_REPO ||
 // || | DOC: WHAT - Evaluates live workspace Shell scripts, JSON configs, devcontainer JSONC & `.gitignore` read-only.  | || [B.2] DOC_WHAT  ||
@@ -421,7 +489,9 @@ pub fn verify_stage3_framework_filter_gate() -> bool {                          
 pub fn sys_framework_filter_receipt() -> CleanWaterFilterReceipt {                                                   // | || [B.3] FN_FR     ||
     let s1 = if verify_stage3_framework_filter_gate() { 1 } else { -1 };                                             // | || [B.3] FR_S1     ||
     let (t_files, t_std) = eval_all_13_new_templates();                                                              // | || [B.3] FR_T13    ||
-    let s2 = if t_files == 13 && t_std == 6 { 1 } else { -1 };                                                       // | || [B.3] FR_S2     ||
+    let (ot_files, ot_std, ot_aud) = eval_omni_and_tape_templates();                                                 // | || [B.3] FR_OT     ||
+    let ot_ok = ot_files == 10 && ot_std == 2 && ot_aud;                                                             // | || [B.3] FR_OTK    ||
+    let s2 = if t_files == 13 && t_std == 6 && ot_ok { 1 } else { -1 };                                              // | || [B.3] FR_S2     ||
     let (live_n, live_ok, dc_ok, gi_ok) = eval_live_workspace_four_grains();                                         // | || [B.3] FR_LV     ||
     let s3 = if live_n == 7 && live_ok == 7 && dc_ok && gi_ok { 1 } else { -1 };                                     // | || [B.3] FR_S3     ||
     let s4 = if FRAMEWORK_SEALED == 1 && framework_self_audit().is_ok() { 1 } else { -1 };                           // | || [B.3] FR_S4     ||

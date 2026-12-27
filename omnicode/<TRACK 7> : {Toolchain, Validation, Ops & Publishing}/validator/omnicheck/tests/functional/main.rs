@@ -124,7 +124,6 @@ mod rules;                                                                      
 mod scripture;                                                                                                       // | || [O.2] M_SCR     ||
 #[path = "cli/cli.rs"]                                                                                               // | || [O.2] P_CLI     ||
 mod cli;                                                                                                             // | || [O.2] M_CLI     ||
-#[path = "auditors/auditors.rs"]                                                                                     // | || [O.2] P_AUD     ||
 mod auditors;                                                                                                        // | || [O.2] M_AUD     ||
 use crate::common::{                                                                                                 // | || [O.2] USE_C0    ||
     CleanWaterFilterReceipt, FILTER_TIER_FUNCTIONAL, FILTER_TIER_UNIT, assert_proof_released,                        // | || [O.2] USE_C1    ||

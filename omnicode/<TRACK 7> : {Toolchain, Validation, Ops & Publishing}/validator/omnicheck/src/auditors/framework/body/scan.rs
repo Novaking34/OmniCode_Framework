@@ -1441,6 +1441,18 @@ fn verify_body_class_claim(                                                     
         MetadataFileKind::Slate => check_slate_body_class(cls, path, rules, out),                                    // | || [B.3] VCC_SL    ||
         MetadataFileKind::Frame => check_frame_body_class(cls, path, out),                                           // | || [B.3] VCC_FR    ||
         MetadataFileKind::Tablet => check_tablet_body_class(cls, rules, out),                                        // | || [B.3] VCC_TB    ||
+        MetadataFileKind::OmniTape => {                                                                              // | || [B.3] VCC_OT0   ||
+            let ext = path.and_then(|p| p.extension()).and_then(|s| s.to_str()).unwrap_or("");                       // | || [B.3] VCC_OT1   ||
+            let is_tape = ext.eq_ignore_ascii_case("tape")                                                           // | || [B.3] VCC_OT2   ||
+                || (!ext.eq_ignore_ascii_case("omni") && cls.starts_with("tape_body"));                              // | || [B.3] VCC_OT3   ||
+            if is_tape {                                                                                             // | || [B.3] VCC_OT4   ||
+                check_static_body_class(                                                                             // | || [B.3] VCC_OT5   ||
+                    cls, "tape_body", &["ribbon", "scene_reel", "manifest"], "Tape", out);                           // | || [B.3] VCC_OT6   ||
+            } else {                                                                                                 // | || [B.3] VCC_OT7   ||
+                check_static_body_class(                                                                             // | || [B.3] VCC_OT8   ||
+                    cls, "omni_body", &["assembly", "manifest", "kernel_cell"], "Omni", out);                        // | || [B.3] VCC_OT9   ||
+            }                                                                                                        // | || [B.3] VCC_OTA   ||
+        }                                                                                                            // | || [B.3] VCC_OTE   ||
         _ => check_toml_body_class(cls, path, kind, cargo_strict, rules, out),                                       // | || [B.3] VCC_TM    ||
     }                                                                                                                // | || [B.3] VCC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_VCCE   ||

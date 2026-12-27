@@ -91,9 +91,9 @@
 [ledger]                                                                                                              # | || [O.1] LEDGER_TB ||
 algorithm = "ALGO-02"                                                                                                 # | || [O.1] ALGO      ||
 seal_maturity = "V2_TRIADIC_HMAC96"                                                                                   # | || [O.1] MATURITY  ||
-entry_count = 570                                                                                                     # | || [O.1] ENTRIES   ||
+entry_count = 573                                                                                                     # | || [O.1] ENTRIES   ||
 group_count = 51                                                                                                      # | || [O.1] GROUPS    ||
-chain_head = "04cfa172a283f7cfc7501d9e8046c033e10c839c4b911a87fad19b7802597c4a"                                       # | || [O.1] CHAIN_HEAD||
+chain_head = "ebfaae96147eb5c55c567b541a467fe10a9f63a2052ef1a75647c8dd435ab35f"                                       # | || [O.1] CHAIN_HEAD||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Append-Only, Zero-Dep & Offline Verification Firewall | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
 # || | DOC: WHAT - Enforces passive read-only inspection, zero external deps, zero Python & zero network egress.        | || [O.2] DOC_WHAT  ||
@@ -7755,7 +7755,7 @@ third_coord = "C2.189[+0---]"
 shape_digest = "d6a5805ac26a4a66"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.validator.omnicheck (96 files, seq 360..455) ---
+# --- GROUP: track7.validator.omnicheck (99 files, seq 360..458) ---
 [[seals]]
 seq = 360
 file_id = "omnicode.track7.validator.omnicheck.common.ascii"
@@ -9696,6 +9696,69 @@ t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 452
+file_id = "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages"
+file_path = "validator/omnicheck/tests/unit/auditors/languages/mod.rs"
+group_tag = "track7.validator.omnicheck"
+kjv_ref = "Isaiah 66:18"
+web_ref = "1 Corinthians 12:10"
+kjv_coord = "C77.229[++000]"
+web_coord = "C117.221[++-0+]"
+principle = """\
+  Every traditional and OmniCode language unit mirror gathers in order without losing its voice"""
+pair_hash = "96e2515279b4beab5a0876208fa1e54d7dfe57247d68d9dff1348b784aa39a24"
+chain_hash = "39481018ff455be673b8e5dc6b673c514a328ee91d161be48c94585e4120d4e6"
+seal = "OMNI-SEAL-V2:O:4c7ccc367592f41e85cabd18:7bd04c29056f7b0f2d6e89bfb90a98fd5404d673a07e1053"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Isaiah 38:18"
+third_coord = "C75.187[+-++0]"
+shape_digest = "44d5011dd86b4466"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 453
+file_id = "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages.omnicode"
+file_path = "validator/omnicheck/tests/unit/auditors/languages/omnicode/mod.rs"
+group_tag = "track7.validator.omnicheck"
+kjv_ref = "Numbers 8:4"
+web_ref = "Hebrews 8:5"
+kjv_coord = "C16.55[-+--0]"
+web_coord = "C123.219[++-0-]"
+principle = """\
+  Every native OmniCode format (.frame, .slate, .tablet, .omni, .tape) follows the exact pattern"""
+pair_hash = "5b0c407b584d572bdf26627f171ecc40813f5aadd79306a3a6c397065afdbf6f"
+chain_hash = "96b38c8e17482fcfe5190a6a8631a6aa9ea19331df4080179fbb09fb78037ec4"
+seal = "OMNI-SEAL-V2:O:7c576ef907e03c1a2a006e3d:cd958338b1da4e37119240903ab54d20f2359d1319a29987"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Exodus 4:20"
+third_coord = "C6.163[+---0]"
+shape_digest = "44d5011dd86b4466"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 454
+file_id = "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages.traditional"
+file_path = "validator/omnicheck/tests/unit/auditors/languages/traditional/mod.rs"
+group_tag = "track7.validator.omnicheck"
+kjv_ref = "Job 28:2"
+web_ref = "2 Chronicles 16:6"
+kjv_coord = "C55.141[0+-+-]"
+web_coord = "C47.96[0-0+-]"
+principle = """\
+  Traditional source auditors verify C, Rust, Go, CMake, Makefile, TOML, Adoc & Md cleanly"""
+pair_hash = "9660f65eca9c4f0b3b6559df8f1f7e3f6c5a712f7baf7d08d8a03a6931abbee3"
+chain_hash = "1c1265acd373784962eca455274757e2e38a433d9047d339ca7c24c457bcd13b"
+seal = "OMNI-SEAL-V2:O:b7657aeb364bc664b602c888:3ba3a7d7bc8dfb5748ad4bd7d527f26c0d64a607bdb66365"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Deuteronomy 4:36"
+third_coord = "C20.181[+-+-0]"
+shape_digest = "44d5011dd86b4466"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 455
 file_id = "omnicode.track7.validator.omnicheck.tests.unit.core"
 file_path = "validator/omnicheck/tests/unit/core/mod.rs"
 group_tag = "track7.validator.omnicheck"
@@ -9705,7 +9768,7 @@ kjv_coord = "C22.236[+++-+]"
 web_coord = "C113.101[0-+-+]"
 principle = "Isolated unit trials test every core hygiene ruler and Tryte5 diagnostic"
 pair_hash = "2ce8d41956b4eae8249152ec292602c24de249aff0f2172d8dd350f9104cabc2"
-chain_hash = "239f65f4d1ecc1599b8dd03b7a6e6c606e318d949317db8665c11041cb03d0e2"
+chain_hash = "4c261d0536303719aadf2cd6471639ddffb12f87b08975be50b9c8c8dfa4c32e"
 seal = "OMNI-SEAL-V2:O:73509f7b3fe03c3c8325d322:e7528499a63b8f4241955b2c5e822f5f9440373b4c8eec40"
 seal_version = "V2"
 seal_mode = "open"
@@ -9715,7 +9778,7 @@ shape_digest = "b513d87440c707e0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 453
+seq = 456
 file_id = "omnicode.track7.validator.omnicheck.tests.unit"
 file_path = "validator/omnicheck/tests/unit/main.rs"
 group_tag = "track7.validator.omnicheck"
@@ -9726,7 +9789,7 @@ web_coord = "C105.123[000+-]"
 principle = """\
   Faithful isolated unit proofs dwell in unity and release Stage-2 baton 0x003E toward Tier 3"""
 pair_hash = "fb01366d1e956d1f02a39e83a95783829127491ea44cc82bd9606221e001636f"
-chain_hash = "f020fd301cb7c53ba1b5d3b7f962bf278906c9a25b66335b327e3d766344de1d"
+chain_hash = "7de6a4ad72fd2c3e5737fe11f452d741e62881500aa1b374efec2a6db0fa99d6"
 seal = "OMNI-SEAL-V2:O:0f5554f07412d8f944a507d7:d0749a4907f73ffb564beeda6e4af1e2dbcc7ca57d43bd85"
 seal_version = "V2"
 seal_mode = "open"
@@ -9736,7 +9799,7 @@ shape_digest = "b598bfaa68ea2d5e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 454
+seq = 457
 file_id = "omnicode.track7.validator.omnicheck.tests.unit.rules"
 file_path = "validator/omnicheck/tests/unit/rules/mod.rs"
 group_tag = "track7.validator.omnicheck"
@@ -9746,7 +9809,7 @@ kjv_coord = "C45.42[-00+-]"
 web_coord = "C126.96[0-0+-]"
 principle = "Isolated unit trials verify every TOML, tablet, policy and parity rule cog"
 pair_hash = "976c33d422e66c3d82b19cd5a8720dc5f7430f12e171b4b5a39dcfc8bacfb1bb"
-chain_hash = "be9c7be8664401c2ef1cbd79227c838cbbb6f0055406542e9e0af98c11673887"
+chain_hash = "510a96dc09be5b0f4b293e186ee70407fadf86a78600f982d9d34c73688fd57e"
 seal = "OMNI-SEAL-V2:O:685cafa95eaa951d96a3a252:ab5aaa8562b6a17f1472642665a86c40f80444baa6206ca6"
 seal_version = "V2"
 seal_mode = "open"
@@ -9756,7 +9819,7 @@ shape_digest = "b513d87440c707e0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 455
+seq = 458
 file_id = "omnicode.track7.validator.omnicheck.tests.unit.scripture"
 file_path = "validator/omnicheck/tests/unit/scripture/mod.rs"
 group_tag = "track7.validator.omnicheck"
@@ -9766,7 +9829,7 @@ kjv_coord = "C65.230[++00+]"
 web_coord = "C68.18[--+--]"
 principle = "Isolated unit trials verify every public scripture primitive and live ledger roundtrip"
 pair_hash = "ab79e901021b176d9c935578a236e282c9f02591f141191fddb8821f466cfe3e"
-chain_hash = "7ea0386ccd35499c8243bb71befa5f7927b91373d64dfe75c84ce5ee091774c8"
+chain_hash = "60a08d360d6c00e10b8f8ee7e43748220252db6690a596d1e438e9b482f4d72a"
 seal = "OMNI-SEAL-V2:O:7544eefc4e0a048b999d5d93:891691fccf4c8b42eb51a9e9393c384ca2cc74cc9779fa69"
 seal_version = "V2"
 seal_mode = "open"
@@ -9775,9 +9838,9 @@ third_coord = "C125.220[++-00]"
 shape_digest = "d61ac0db495e550e"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.validator.omnicheck.auditors.framework (19 files, seq 456..474) ---
+# --- GROUP: track7.validator.omnicheck.auditors.framework (19 files, seq 459..477) ---
 [[seals]]
-seq = 456
+seq = 459
 file_id = "omnicode.track7.validator.omnicheck.auditors.audit"
 file_path = "validator/omnicheck/src/auditors/framework/audit/mod.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9788,7 +9851,7 @@ web_coord = "C27.153[0++--]"
 principle = """\
   Set watches and tested corners prove Block 4 QA soundness before yielding to Block 5 Closing"""
 pair_hash = "34ab7a798cd6527c88d0dd56498a9bf22b37c9b9a6ccb217607830f47f5a31f9"
-chain_hash = "05ee70bb09cf8ebc6eb97869e5440ad58a1f956de017f281defb00fd241b24db"
+chain_hash = "3d5befc2c1ef3ac2e0457efe84463cb9ad55732492b3055956b6b44cbdba5fdb"
 seal = "OMNI-SEAL-V2:O:b3fb5ce621116ae9847fe199:8aead7ccd5b3106eac6db7eb87b171a6559d8c73c7ee87f9"
 seal_version = "V2"
 seal_mode = "open"
@@ -9798,7 +9861,7 @@ shape_digest = "014eacbce423e0c6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 457
+seq = 460
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.audit.scan"
 file_path = "validator/omnicheck/src/auditors/framework/audit/scan.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9808,7 +9871,7 @@ kjv_coord = "C45.225[++0--]"
 web_coord = "C50.83[0---+]"
 principle = "Careful accounting weighs every Block 4 proof section and DAR coordinate cleanly"
 pair_hash = "645e7ae7005c4c3b214b414f6fb568432fc88cfbd46589de820a60f6e3fd3ed2"
-chain_hash = "be336a96121b4a31ba9c67702e57dde10c02e46e9f7cb5252d1a6e38fa78ff41"
+chain_hash = "05ebccc2e72dfd5f57979f14611bddcbdbd53b6fef859392b5fea426812683ac"
 seal = "OMNI-SEAL-V2:O:1683165dbf59cb9c8d3bbb85:d0a5f734350b38457ec34ceaedd776e06b3d9e3e14d476ad"
 seal_version = "V2"
 seal_mode = "open"
@@ -9818,7 +9881,7 @@ shape_digest = "db01c2110339e6d4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 458
+seq = 461
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.audit.types"
 file_path = "validator/omnicheck/src/auditors/framework/audit/types.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9828,7 +9891,7 @@ kjv_coord = "C45.223[++-+0]"
 web_coord = "C45.226[++0-0]"
 principle = "Exact measure by weight defines every Block 4 audit chamber and DAR diagnostic cleanly"
 pair_hash = "b45bd3e8aa808bc5fe2cd43be31d528c2e5a9f8ef055fb40ae8abf5ab5b590ae"
-chain_hash = "1bc5a2467b39a2024f9325a3f86bf6340795b166b3a237e83d9ba842092747b0"
+chain_hash = "08ac608d63b59216943541e6fbafc7e99f92e3c69f579c2c39d8ecf9d001be71"
 seal = "OMNI-SEAL-V2:O:03c8ad4ac27d53d2b0fc0681:454321260ab611bb8bb4f6a56e43fdfb9df11c65069305d2"
 seal_version = "V2"
 seal_mode = "open"
@@ -9838,7 +9901,7 @@ shape_digest = "18eb1369e7e572e6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 459
+seq = 462
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.audit.verify"
 file_path = "validator/omnicheck/src/auditors/framework/audit/verify.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9849,7 +9912,7 @@ web_coord = "C114.190[+0--0]"
 principle = """\
   Four steadfast anchors verify Block 4 audit readiness honestly before yielding to Block 5"""
 pair_hash = "e8b1911b6a0ec486b29f9c59c33d27aad93664370a40cba82bc10f414e9dedb4"
-chain_hash = "8c35680be36784e352af962944b7b24f1b7cddb5649767d263d040ced82a7471"
+chain_hash = "7969a67da1f5890355a0bfc5c7ca55f6e17314d577943a59834b71c7c7351002"
 seal = "OMNI-SEAL-V2:O:f4f1b209d2f4d836c3411d68:6ecc0d944360200635ecab0a2c3a4d9b402785189941aeaa"
 seal_version = "V2"
 seal_mode = "open"
@@ -9859,7 +9922,7 @@ shape_digest = "a8798877fc84b6a4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 460
+seq = 463
 file_id = "omnicode.track7.validator.omnicheck.auditors.body"
 file_path = "validator/omnicheck/src/auditors/framework/body/mod.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9870,7 +9933,7 @@ web_coord = "C50.210[+0+0-]"
 principle = """\
   Every court vessel and corner gate stands measured in order before Block 3 yields to Block 4"""
 pair_hash = "2b5bc10c6248bf7262704f1f3501c9b146166744f927683a4f929398af764dc6"
-chain_hash = "ef5b747a80c691a67b8baba8f1a3725a035de0dfadccec37e6f6c3535449eebd"
+chain_hash = "f7ccb63f1c496e20ec403781d0b987f69dd55cf2587634a5cd0fe5b09423eced"
 seal = "OMNI-SEAL-V2:O:406b036c3570bffac8eb934d:ac9835d3a1a8b532702bf31d430ce307cf7e57697c497619"
 seal_version = "V2"
 seal_mode = "open"
@@ -9880,7 +9943,7 @@ shape_digest = "014eacbce423e0c6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 461
+seq = 464
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.body.scan"
 file_path = "validator/omnicheck/src/auditors/framework/body/scan.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9891,7 +9954,7 @@ web_coord = "C36.141[0+-+-]"
 principle = """\
   Measured cedar and fir beams supply Block 3 body logic cleanly without test-harness leakage"""
 pair_hash = "b8b30ce213cdc9d9f3c7bf7e33d187711516d867b853c6be466c4d57eeab140a"
-chain_hash = "41e916b9ad78f50a2069aa506d1293ea44a4b9957cd30398276a52d902bfd080"
+chain_hash = "ab9021025cba6518247e20dd1c33c31ca797da8e3d807d8e1a84e5e7ddc30d70"
 seal = "OMNI-SEAL-V2:O:ad452c6c2bdd3911b984f08c:4a476e45a4b1633812f7844d73ead0533f559d8d4f466bd7"
 seal_version = "V2"
 seal_mode = "open"
@@ -9901,7 +9964,7 @@ shape_digest = "7d2003eb2a5372d4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 462
+seq = 465
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.body.types"
 file_path = "validator/omnicheck/src/auditors/framework/body/types.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9912,7 +9975,7 @@ web_coord = "C44.85[0--00]"
 principle = """\
   Skilled carpenters and masons shape Block 3 body logic cleanly apart from tests and closing"""
 pair_hash = "4ffc5c1d3fb2eb260a92daa959ee3139beb8dac9a94f8e8b4ace7f06f0bc858d"
-chain_hash = "aedcbe2cf42b3fe3d37753d6b4f8ec383ae29d0a6e31b3f3bdd15c6eb457574c"
+chain_hash = "3eb34ea7c7f5271ee2afc9ba4b3aef220503985bc1c83b75094cf4a9ea56402e"
 seal = "OMNI-SEAL-V2:O:a2c1f0871da390952ec63cb4:bed37dd190529377d437cc633b548177bb298c5c45a6abd5"
 seal_version = "V2"
 seal_mode = "open"
@@ -9922,7 +9985,7 @@ shape_digest = "18eb1369e7e572e6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 463
+seq = 466
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.body.verify"
 file_path = "validator/omnicheck/src/auditors/framework/body/verify.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9932,7 +9995,7 @@ kjv_coord = "C49.235[+++-0]"
 web_coord = "C40.143[0+-++]"
 principle = "Diligent verification inspects every laid timber and repairs Block 3 breaches promptly"
 pair_hash = "02391f670c1f52717516cb3de8f7614331321ab0b8b4054255d1ce292a0382b1"
-chain_hash = "9f3b25c419580381b58c4d0dfb42a48215e33e4c66ae2f9e92c9676dcb36fcef"
+chain_hash = "9ebb75245bb8fd1de67efa4158e0d1b41d2c00fe4d9c2fd692e2d04d79320902"
 seal = "OMNI-SEAL-V2:O:9914223c818dd36fa59008e3:f035fc91ef3506650bdd28c18bdf2f2e130883ffe951bdc5"
 seal_version = "V2"
 seal_mode = "open"
@@ -9942,7 +10005,7 @@ shape_digest = "8ac92cc7ab21cfb2"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 464
+seq = 467
 file_id = "omnicode.track7.validator.omnicheck.auditors.closing"
 file_path = "validator/omnicheck/src/auditors/framework/closing/mod.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9953,7 +10016,7 @@ web_coord = "C53.144[0+0--]"
 principle = """\
   Guarded corners defend the Block 5 Closing port before releasing final baton 0x10 upward"""
 pair_hash = "0d924e3ff62406b5258189723bc1813164d56e0d553615d0867a24c673bb33e2"
-chain_hash = "d71a00a3b9dae0ad76a145013b75e7070ec02e2576221f500e92c663cae7e057"
+chain_hash = "da70676f7ef963ce7dbc4ce743b07bb809cc551f090eda0d877bb3319f47bea7"
 seal = "OMNI-SEAL-V2:O:405d6c9c8af6ed3fd88b5b70:aeb13ce6d8ef79ddf84a1b06bb16cb57750e0f0ebe1c457d"
 seal_version = "V2"
 seal_mode = "open"
@@ -9963,7 +10026,7 @@ shape_digest = "2532d1c807fca1b4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 465
+seq = 468
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.closing.scan"
 file_path = "validator/omnicheck/src/auditors/framework/closing/scan.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9973,7 +10036,7 @@ kjv_coord = "C81.92[0-0-+]"
 web_coord = "C127.193[+0-00]"
 principle = "Subscribed evidences and witnesses seal every Block 5 closing chamber truthfully"
 pair_hash = "0f52c2dc5f25c8be50a0a184236798a3ddc93df8f4170418d734c4a3786ba97f"
-chain_hash = "99ad537f55199ffe8629ab6b7318d3dbfa06b7383481235ef87e4407c1632e55"
+chain_hash = "e319eaaea0b0cacab85c32212a12a703b054527389f8520a9eab6c874cc1fe74"
 seal = "OMNI-SEAL-V2:O:86d732b4b66c87f242fa7c11:927a8f077c69bf6bacf5c9a167e3676ccd9104edf158fceb"
 seal_version = "V2"
 seal_mode = "open"
@@ -9983,7 +10046,7 @@ shape_digest = "ae6bd4ae1573e88c"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 466
+seq = 469
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.closing.types"
 file_path = "validator/omnicheck/src/auditors/framework/closing/types.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -9994,7 +10057,7 @@ web_coord = "C108.10[--0-0]"
 principle = """\
   Finished works bear truthful testimony through Block 5 closing types and DAR exit verdicts"""
 pair_hash = "b99fc5f1c7e52f19a1182367545bb90919aa588e401c56cd580421d424e47007"
-chain_hash = "d17c898b75577e3b1cdecbd05889f7403079232538df66712fe606a963d153c8"
+chain_hash = "91c1226422aee67e4b1992ba621a2f022c0655107afdb653f6aa3de2565a02f4"
 seal = "OMNI-SEAL-V2:O:2d7ca44856252ff97313fbeb:73da4d021e6eeb9980edd2c52f0be71a22086c40c5007a3c"
 seal_version = "V2"
 seal_mode = "open"
@@ -10004,7 +10067,7 @@ shape_digest = "18eb1369e7e572e6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 467
+seq = 470
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.closing.verify"
 file_path = "validator/omnicheck/src/auditors/framework/closing/verify.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10015,7 +10078,7 @@ web_coord = "C111.184[+-+00]"
 principle = """\
   Grounded closing verification honors every completed file before releasing its Rung-6 baton"""
 pair_hash = "c6df365c3498c48423bafcd00260d26ccc1ca0c1a2f75b23acf0472774078ebc"
-chain_hash = "e730655ada6805ebc284a1e55bd39408cb6b394f75e0b1283f5716e71fd2fe2e"
+chain_hash = "0d87969b57ec63fcd9a8d00ee48f21b99892cca0194a2099830a6d0ec8eb588e"
 seal = "OMNI-SEAL-V2:O:47ef1c250c3e52496cc9d32f:eb5e9357cb2a5e38a950d5db432f758235260a17f0aa250d"
 seal_version = "V2"
 seal_mode = "open"
@@ -10025,7 +10088,7 @@ shape_digest = "18c7ea0c863152d8"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 468
+seq = 471
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.metadata.scan"
 file_path = "validator/omnicheck/src/auditors/framework/metadata/scan.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10036,7 +10099,7 @@ web_coord = "C81.195[+0-+-]"
 principle = """\
   Faithful line scanning reads every written tag, JSON field, and banner without distortion"""
 pair_hash = "988bea2fc75e28fa4523112c4788d93cc957829fa223bd36209bc9a54322da04"
-chain_hash = "1418c43685f72992e70af259785a04662deb98320cc9e3512061868731f02da9"
+chain_hash = "6a0852357c05abf505978c491a268fb4822f002983a5971bf94fc4df32b11b30"
 seal = "OMNI-SEAL-V2:O:b610336ef81e55ed9fc05de5:99dae8990f3109425fa488f99f49d8bd98feb34fb845ad36"
 seal_version = "V2"
 seal_mode = "open"
@@ -10046,7 +10109,7 @@ shape_digest = "8c1f5165c285e2e4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 469
+seq = 472
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.metadata.types"
 file_path = "validator/omnicheck/src/auditors/framework/metadata/types.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10057,7 +10120,7 @@ web_coord = "C126.102[0-+0-]"
 principle = """\
   Honest metadata records classify every file kind and grain without distorting unknown formats"""
 pair_hash = "f465aa287e7050b9c4f9bc8f68bbcb515b779ac6f5cccb76f5f1aee3ff95983f"
-chain_hash = "71b216d6a9f10bf24fd731352b2d038659a21dc9c83568ca71e79be29ca41f4d"
+chain_hash = "586708973301d8b2dfd1a61d3af42c6533cc4d293a323b3fae4e410eabcd3000"
 seal = "OMNI-SEAL-V2:O:bf760740985c02b11915dd48:70d8461ec095c19eb956f6c78fdcae6b6e760492bbf630ea"
 seal_version = "V2"
 seal_mode = "open"
@@ -10067,7 +10130,7 @@ shape_digest = "8c1f5165c285e2e4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 470
+seq = 473
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.metadata.verify"
 file_path = "validator/omnicheck/src/auditors/framework/metadata/verify.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10078,7 +10141,7 @@ web_coord = "C67.40[-0000]"
 principle = """\
   Every measured stone and carved pillar answers truthfully when Block 1 metadata is verified"""
 pair_hash = "962c3fe4ad8fe598b8e8519f96eb91ff8cc91b3ed89b3d650c64b79780434012"
-chain_hash = "da48de49ec537756d6ad3bbb2af7c060b51e7b7ef969ea0f4aef0db487de2ec2"
+chain_hash = "1df576f7ca23363dac74e4aa24d0158e73a37636859324c64e69fe695e92dd15"
 seal = "OMNI-SEAL-V2:O:8d72ddd6ae15dd1d4a09bf60:05b9e29d8148ae320f812e04c5cbf7a443df26914add1dab"
 seal_version = "V2"
 seal_mode = "open"
@@ -10088,7 +10151,7 @@ shape_digest = "8c1f5165c285e2e4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 471
+seq = 474
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework"
 file_path = "validator/omnicheck/src/auditors/framework/mod.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10099,7 +10162,7 @@ web_coord = "C45.46[-0+-0]"
 principle = """\
   Bedrock foundation plus five skilled block capsules build an unshakeable 5-Block house 0x007F"""
 pair_hash = "9a30425d69262d99e3611fe5a32ff299e94331d02d02a57c67a7a73dcbd72157"
-chain_hash = "3e5f74a057fd5d87116ee72cc56caae4a4188153ca7d85b4ca75617cc249bd7c"
+chain_hash = "bb66e10361f3ff1acb74aa3017e3bce3467935b3486303a0286b9677572ffcbf"
 seal = "OMNI-SEAL-V2:O:aa0d809914b279e9f4cb54a8:0001fb5a22696c9b9986a38901d1c271450a2daf022d585b"
 seal_version = "V2"
 seal_mode = "open"
@@ -10109,7 +10172,7 @@ shape_digest = "e90a14bcc45811dc"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 472
+seq = 475
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.opening.scan"
 file_path = "validator/omnicheck/src/auditors/framework/opening/scan.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10120,7 +10183,7 @@ web_coord = "C38.13[--000]"
 principle = """\
   Attentive gatekeeping inspects every threshold chamber before admitting execution into Block 3"""
 pair_hash = "6aae1111d3e89fe95a86dbd9774f736453e324e4a05c10946596c102c63025f3"
-chain_hash = "81e75ce239fdc90457d1a447d902b12ffbc8b06d24117d7a929bffbecc8901df"
+chain_hash = "42ba3ffa013702347aefbef8602e09f2ceccd43a71c837b16408ebee804b2967"
 seal = "OMNI-SEAL-V2:O:40539ba4f42ceef04e9d7388:768a7c62b7af3001eaeb80bb82070524f53bf47fc3e2f6f8"
 seal_version = "V2"
 seal_mode = "open"
@@ -10130,7 +10193,7 @@ shape_digest = "4f56dc5e46b0e546"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 473
+seq = 476
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.opening.types"
 file_path = "validator/omnicheck/src/auditors/framework/opening/types.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10140,7 +10203,7 @@ kjv_coord = "C88.108[00---]"
 web_coord = "C89.35[-0-++]"
 principle = "A measured entrance porch orders every axiom and threshold cleanly before work begins"
 pair_hash = "1cb5a3c4cb8bea15bbcec938cf73079d7ac92ff790b796527866d14f9ec443b2"
-chain_hash = "6c1dd2d5424ccfa28a6aba1013e4102711963f88983fb44f0ed5330bca405c53"
+chain_hash = "3402631a1ee93f7c35bdd21fb8768d9fc357d0ecaf55e97034df445a43669cfc"
 seal = "OMNI-SEAL-V2:O:14c4d1998fae8b22b08c86de:8e7af1f0d0bd39dd903bf1f27ed8bc324e98d7aa914c647e"
 seal_version = "V2"
 seal_mode = "open"
@@ -10150,7 +10213,7 @@ shape_digest = "8c1f5165c285e2e4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 474
+seq = 477
 file_id = "omnicode.track7.validator.omnicheck.auditors.framework.opening.verify"
 file_path = "validator/omnicheck/src/auditors/framework/opening/verify.rs"
 group_tag = "track7.validator.omnicheck.auditors.framework"
@@ -10161,7 +10224,7 @@ web_coord = "C41.70[-+0+0]"
 principle = """\
   Watchful border verification guards Block 2 equilibrium before yielding to Block 3 execution"""
 pair_hash = "f105188cb36cfb048ec98ce186f25441e3b3e33e6bb052704872e7206b06df6a"
-chain_hash = "4e96b66acfe459617e056b48829e6f4674fd71e3da738a3b0a018eba872518d3"
+chain_hash = "bc2f16168a7b3c8b94ced926326b8676146dfdbd2936529ddfb2b2c31f6709b8"
 seal = "OMNI-SEAL-V2:O:26f02ba7938ba0f667dd3624:78794fb67dfefef15b4fcf4ac3ca1a05898c32e8d31c2e65"
 seal_version = "V2"
 seal_mode = "open"
@@ -10170,9 +10233,9 @@ third_coord = "C69.197[+0-++]"
 shape_digest = "f916823bc4a499e2"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.infra.omni (12 files, seq 475..486) ---
+# --- GROUP: track7.infra.omni (12 files, seq 478..489) ---
 [[seals]]
-seq = 475
+seq = 478
 file_id = "omnicode.track7.infra.omni.cli"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -10184,7 +10247,7 @@ kjv_coord = "C5.94[0-000]"
 web_coord = "C5.110[00--+]"
 principle = "A disciplined gatekeeper verifies readiness at the threshold before issuing commands."
 pair_hash = "9dcdccdc756c37715972471cef0a633238b2c4b19d3492857daf329fec912ba7"
-chain_hash = "3bd204849b95f890c589b47d95de07838a92523b855365de334d832b5d84601c"
+chain_hash = "26c013c2b395b1bb94bff3bb6e199b24229690dddb0db45427b3266d32db5e3c"
 seal = "OMNI-SEAL-V2:O:4af40b66858482d7fa45c404:76a1ffb4abef7332d6f5c8c9329172270c649d17ab285ad0"
 seal_version = "V2"
 seal_mode = "open"
@@ -10194,7 +10257,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 476
+seq = 479
 file_id = "omnicode.track7.infra.omni.gomod"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -10207,7 +10270,7 @@ web_coord = "C86.39[-000-]"
 principle = """\
   A faithful module covenant keeps zero unverified dependencies inside the toolchain bond."""
 pair_hash = "809376ac2841aee9f2ac72a5517879dece0caa9b5b062166caebf491dad943f9"
-chain_hash = "a092ddc12721a4092c68d92e8fa487f538f054064dd769649e211cc1f69dcd41"
+chain_hash = "82b74865e7eaad4ce4a4c6cd82eb8e7f1164239b98c0edba8e436201f8f8159d"
 seal = "OMNI-SEAL-V2:O:f0ad0b000cf226ce91e11885:e5c33077953d5ebbe8a9f933ccff08951db562c6044293d6"
 seal_version = "V2"
 seal_mode = "open"
@@ -10217,7 +10280,7 @@ shape_digest = "ccc9dbd76ce2d647"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 477
+seq = 480
 file_id = "omnicode.track7.infra.omni.presets"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -10230,7 +10293,7 @@ web_coord = "C16.91[0-0-0]"
 principle = """\
   One consistent TOML ordinance governs Track builds across compilers without external crates."""
 pair_hash = "0728a8b19c7bd499c3111fde92d5bd9baf790e7605a76386da4d01293d427791"
-chain_hash = "5fc64759b2564bbfcaaf81ef14845d37c08a62d6488b3ab7cfb31cbc1f3d0b7b"
+chain_hash = "6e856fee1445f6bd20707a07cf85f8e8cf5a10e31cc98ece4d04867acda47d87"
 seal = "OMNI-SEAL-V2:O:24b4f08f7745df9e2e8080ae:2dfd4b4bba26ae0b904f338abf3703e3160fb0118b223269"
 seal_version = "V2"
 seal_mode = "open"
@@ -10240,7 +10303,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 478
+seq = 481
 file_id = "omnicode.track7.infra.omni.runner"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -10253,7 +10316,7 @@ web_coord = "C69.1[----0]"
 principle = """\
   A faithful runner dispatches exact cached steps with zero path drift or stale rebuilds."""
 pair_hash = "62a93edbdeabf883e57333f5ccb25f5be233c688656767ce88b9716509038c89"
-chain_hash = "1ab8d9b7a71fab7c799031d7d08b517d20c312441b5b5a22c7d4ba4f63df0fcc"
+chain_hash = "d26c4998b578de8dcb282e181a55b390e8359b31546acb074e7639ac955042e3"
 seal = "OMNI-SEAL-V2:O:86c3c8118f22efe3b4f8932b:4120dda25e13d9b1191ebcfe9161f476668891220f11dc97"
 seal_version = "V2"
 seal_mode = "open"
@@ -10263,7 +10326,7 @@ shape_digest = "4d835f9b5d68582f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 479
+seq = 482
 file_id = "omnicode.track7.infra.omni.workspace"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -10275,7 +10338,7 @@ kjv_coord = "C77.87[0--+-]"
 web_coord = "C22.75[-++0-]"
 principle = "Isolated aliases restore clean build paths without moving Track landmarks."
 pair_hash = "fa80186826a4dcefea7d36ff4f59d92f592a5a3e5164da3610635405616612cc"
-chain_hash = "92cb723f144fb3b93417919b25af01bef615c7c19c8826575012d212df586125"
+chain_hash = "2e7474098bc692b61570f3ccefccd0b1a2c9f31002c2e54b49373f4a26f181b9"
 seal = "OMNI-SEAL-V2:O:35d43762e680fbc99091891e:cb200334e1d8fd3733704e0da599ba3d0c99b3cb0422292e"
 seal_version = "V2"
 seal_mode = "open"
@@ -10285,7 +10348,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 480
+seq = 483
 file_id = "omnicode.track7.infra.omni.tests.unit"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -10298,7 +10361,7 @@ web_coord = "C125.28[-0--0]"
 principle = """\
   Every build command must pass fire-and-water unit scrutiny before touching workspace files."""
 pair_hash = "d6e4a4cab7ae8e721e3a80cf62ab80eaef6cf78ffa70fbf9296c55215163afbe"
-chain_hash = "27241de0916c34c68aa51dfe895b926a1c3567dbcb6b5086e6be3c7669c48720"
+chain_hash = "33debe706556723711375cc0c0c7cd1e3f754b88c1b8f7e3770af4e82d0512ff"
 seal = "OMNI-SEAL-V2:O:56b2ac48029515d9bdf02f24:afd102a4df8004450b089a0cc393a4a1cff3f004f8c53204"
 seal_version = "V2"
 seal_mode = "open"
@@ -10308,7 +10371,7 @@ shape_digest = "52662e724646e807"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 481
+seq = 484
 file_id = "omnicode.track7.infra.omni.presets_toml"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/data/presets/presets.toml"""
@@ -10319,7 +10382,7 @@ kjv_coord = "C75.207[+0+--]"
 web_coord = "C45.81[0----]"
 principle = "Exact measured presets preserve clean workspace builds without hard-coded local paths."
 pair_hash = "9650000c9e077995b12f102bf9cb258bdf2f8a128b646ad34aec4f0db2416634"
-chain_hash = "909d6488cd2abe96b89ea97284301d66ff004e7bade7621f11d9e9c5c8b58006"
+chain_hash = "84d689747739c9659387e94fd6e8d6f2f2933d7e6c593d181b2fb4e11d651300"
 seal = "OMNI-SEAL-V2:O:ea6ca0acac7431b92786733e:aeda029ca6b6b405f8a54cc8c06a59f0655e6a8601f9fabb"
 seal_version = "V2"
 seal_mode = "open"
@@ -10329,7 +10392,7 @@ shape_digest = "8487925b832b040f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 482
+seq = 485
 file_id = "omnicode.track7.infra.omni.runner.baton"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/runner/baton.go"""
@@ -10341,7 +10404,7 @@ web_coord = "C118.75[-++0-]"
 principle = """\
   A faithful baton hands off proven results in acyclic order and never hides a real code change."""
 pair_hash = "054aaed809972931788e9764dcf47442010feb9ba1602448d423c97d62c3ac10"
-chain_hash = "57bcad4abb24ce72f88515b38ba4a07f701496d4605db16e7c28b0cdd30d87fa"
+chain_hash = "967191053da27e468d42525429fe55d22132650a1544ac2c89fea07da22c483d"
 seal = "OMNI-SEAL-V2:O:bee88cb9231db28039b45835:e93b6ac1af6834f80fe78f70e47b477feb1beb9124e51fc0"
 seal_version = "V2"
 seal_mode = "open"
@@ -10351,7 +10414,7 @@ shape_digest = "ecdfb57bee17eef9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 483
+seq = 486
 file_id = "omnicode.track7.infra.omni.runner.commands_ext"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/runner/\
@@ -10364,7 +10427,7 @@ web_coord = "C46.44[-00++]"
 principle = """\
   Faithful command extensions prepare CTest, Watchman, CMake, and BIOS cleanly from one bench."""
 pair_hash = "aea7186334f054e3173e3205ee70a369bc4044cf790603c26787fe47994aa0bf"
-chain_hash = "0b54e143ac8dbe2940a3402c92b68ae21a2b7e81bb5f92e8d26009cc02398cb6"
+chain_hash = "4a6b5c5c2a81549d631d41aaf64d61b0df4e99ff8ebee126483f618d3855b94c"
 seal = "OMNI-SEAL-V2:O:288b2d3eec2cc55038c701e9:e4bedb09193ec504dd3c970fd9344ad0ea23f098c1d47a10"
 seal_version = "V2"
 seal_mode = "open"
@@ -10374,7 +10437,7 @@ shape_digest = "9abe2488cefcc4a0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 484
+seq = 487
 file_id = "omnicode.track7.infra.omni.runner.concurrency"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/runner/\
@@ -10387,7 +10450,7 @@ web_coord = "C67.88[0--+0]"
 principle = """\
   Firm memory borders let parallel workers move swiftly in peace without starving the host."""
 pair_hash = "5d767d244e9e817142292f3d69f589e663752217f13335bc41377c467614c9d1"
-chain_hash = "469dce275e672d502565d9f252087a2b283c315cf0ee46b0ff813a459b780a08"
+chain_hash = "29c82e6e3f7bf5232126dc441bb36040e604a33dba4c4b16781b026320280cf4"
 seal = "OMNI-SEAL-V2:O:2f94628af6d0a2340cb07ba3:f474d97283af8dd31458de99dc0e4c62eba51418d336b80b"
 seal_version = "V2"
 seal_mode = "open"
@@ -10397,7 +10460,7 @@ shape_digest = "c6479417f96d0e79"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 485
+seq = 488
 file_id = "omnicode.track7.infra.omni.tests.unit.baton"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/tests/unit/baton_test.go"""
@@ -10408,7 +10471,7 @@ kjv_coord = "C8.127[00+-0]"
 web_coord = "C67.238[+++00]"
 principle = "Directed proof tests verify acyclic closures straight ahead without stale baton drift."
 pair_hash = "548cd79b1f46ebff736f47b75c583cc121c056a3ee9aa1c67b41113cadaa7808"
-chain_hash = "8a26f6fe36810a4e1628dfae86f6f5e332705fbd8cc4059e814c008e6a7aa3bf"
+chain_hash = "c56bcde99da8e4b78cf58705b379e7c8cb1762a1026fe33b3c33e5044b7cb040"
 seal = "OMNI-SEAL-V2:O:c1b46244ff391f9ac1f6944d:a0a8eda2baaf1e28dbc62ee2a32fef00828a18d9d96e4acb"
 seal_version = "V2"
 seal_mode = "open"
@@ -10418,7 +10481,7 @@ shape_digest = "4d835f9b5d68582f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 486
+seq = 489
 file_id = "omnicode.track7.infra.omni.tests.unit.concurrency"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/tests/unit/\
@@ -10431,7 +10494,7 @@ web_coord = "C119.138[0+-0-]"
 principle = """\
   Performance matched out of available host memory proves concurrency safe under live load."""
 pair_hash = "2012ed3ff041b9dc03343b6c540cdf09a98a34cfcd4c8f76971c2d5fc2e44858"
-chain_hash = "f209a270699baf18dbfd7cce6c84c66303021b0b3a5df674d53a07fe845b65a0"
+chain_hash = "d1837a65aa4bb7d88beec18f967773ca59313ec35dc731fa9a16291378bb2ad7"
 seal = "OMNI-SEAL-V2:O:a67acbda91190c028494fdf9:4381e13b0507ebd274e7605eea19251c5ae9211508818fb8"
 seal_version = "V2"
 seal_mode = "open"
@@ -10441,9 +10504,9 @@ shape_digest = "1579f24621d78f4a"
 t4_mint = "+1:PROCEED"
 
 # ---[ B.1.5: DOMAIN 99 - AUXILIARY ARTIFACTS ]---
-# --- GROUP: agents.games.canon (6 files, seq 487..492) ---
+# --- GROUP: agents.games.canon (6 files, seq 490..495) ---
 [[seals]]
-seq = 487
+seq = 490
 file_id = "cog.agent.games.according_to_my_research"
 file_path = ".agents/games/according_to_my_research.adoc"
 group_tag = "agents.games.canon"
@@ -10455,7 +10518,7 @@ principle = """\
   Never despise small beginnings, and examine every claim against primary evidence to see \
   whether these things are so."""
 pair_hash = "ec619e62a72fdfd51a835f72e6ced9d59f1e6ab8df43d03100f69b915ed72ae0"
-chain_hash = "93d21e0763e371602a18165639ff9229c74dff4536483cb7bab7d31a446f1488"
+chain_hash = "65755696e5c96eb2b51e70a0a64f57325ae43b95f8cd98e080a806c91eda1226"
 seal = "OMNI-SEAL-V2:O:58395e50447fcb3bd8cbe57d:a0707345f6d577e63e055743d69d3d5f52682ede75fafdde"
 seal_version = "V2"
 seal_mode = "open"
@@ -10465,7 +10528,7 @@ shape_digest = "a100066922918a07"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 488
+seq = 491
 file_id = "cog.agent.games.and_as_to"
 file_path = ".agents/games/and_as_to.adoc"
 group_tag = "agents.games.canon"
@@ -10475,7 +10538,7 @@ kjv_coord = "C67.125[000++]"
 web_coord = "C123.166[+--00]"
 principle = "Testing relational shape exercises discernment and exposes truth behind smooth words."
 pair_hash = "19af089d10b2f2ed0258ab23450195d8adff6c2cfcf46fa0e88ecabef9c2c359"
-chain_hash = "4083332d367fbfa38c5007401585e32e28766d4bb5351558d6398a6de18c16a5"
+chain_hash = "68f3d890c972f7f35d1bbcd8d3690c4dd4b0c8372cf41bd24ab0eef3b4769df7"
 seal = "OMNI-SEAL-V2:O:97fc8f531b0bfde283dafc45:f9652829e41ad6f5c6dbd9815abff66957ed9af126a99c16"
 seal_version = "V2"
 seal_mode = "open"
@@ -10485,7 +10548,7 @@ shape_digest = "e386be18863af25b"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 489
+seq = 492
 file_id = "cog.agent.games.can_you_sense_it"
 file_path = ".agents/games/can_you_sense_it.adoc"
 group_tag = "agents.games.canon"
@@ -10496,7 +10559,7 @@ web_coord = "C117.228[++00-]"
 principle = """\
   Engage every sense across wave, bridge, and contact before swallowing any work as good."""
 pair_hash = "cfd823170fee092a9b8667389d5fa503a4b1abd9534804d507df24190e511d69"
-chain_hash = "ce5091a4460b4652a3a4f7b40ab5547fc51077e416500d81e5fae1ddceb0a6f5"
+chain_hash = "d59a09c5163a2bfa845763a4266ea4aa7d8eadbd9f0286ba45ffb6ad84793947"
 seal = "OMNI-SEAL-V2:O:726ab2f2aa4d3133d3bf7e0c:54ec29eff3b29d7a27740b9dfbe19111f0e87e73c6835e7e"
 seal_version = "V2"
 seal_mode = "open"
@@ -10506,7 +10569,7 @@ shape_digest = "74148257fad04605"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 490
+seq = 493
 file_id = "cog.agent.games.decision_duel"
 file_path = ".agents/games/decision_duel.adoc"
 group_tag = "agents.games.canon"
@@ -10518,7 +10581,7 @@ principle = """\
   Cross-examine every first-cause bias in the open through honest counters and concessions so \
   truth wins over sycophancy or stubbornness."""
 pair_hash = "3fe25ded8a13d3f62b41f55fb1f3c576fda0f48075cc6301b9feacccfcc1a161"
-chain_hash = "a4e07f8a4c77196884de7a26f25da4c2a7efd7f9f50176de7a23b0936dcd43d9"
+chain_hash = "d64156055a21a08dee3cd367af7cdd5b2c082361254e95fd76c125348e1bf434"
 seal = "OMNI-SEAL-V2:O:a8be138d5f45c2587dc9db88:cd9d3b7160d64ba814efae5c6f7667b1f781a7188d2ab8e2"
 seal_version = "V2"
 seal_mode = "open"
@@ -10528,7 +10591,7 @@ shape_digest = "a100066922918a07"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 491
+seq = 494
 file_id = "cog.agent.games.great_and_small"
 file_path = ".agents/games/great_and_small.adoc"
 group_tag = "agents.games.canon"
@@ -10538,7 +10601,7 @@ kjv_coord = "C22.214[+0++0]"
 web_coord = "C124.202[+0000]"
 principle = "One just scale separates braided weight from raw bulk so no small helm is despised."
 pair_hash = "a67bc0b154ee1f5eb4732646b164ffc3ec3b76a116d38b9402dba2c8a82a77f7"
-chain_hash = "a528fb59984d411e44b3857bf466f76feed16cd2155571133cdd8dc94a288b93"
+chain_hash = "277aa75d86a5f610f1465b0fe6972db7bbb1d7b073a58503accf77870a8ea4b0"
 seal = "OMNI-SEAL-V2:O:c0e9c9f0fb18632ad0be70b3:3b542b501dc035a4e792b66cfe2502e4ff7ac8025bcabbe8"
 seal_version = "V2"
 seal_mode = "open"
@@ -10548,7 +10611,7 @@ shape_digest = "0464071322a54e94"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 492
+seq = 495
 file_id = "cog.agent.games.playing_with_semantics"
 file_path = ".agents/games/playing_with_semantics.adoc"
 group_tag = "agents.games.canon"
@@ -10560,7 +10623,7 @@ principle = """\
   Anchor every semantic move to literal reality and agreed Common Ground without conflating \
   personal margins into invariant law."""
 pair_hash = "e06f3eca3cd0b83484f439a628d7da847381e2cacfdfd5cdff1d232c4ad9c85e"
-chain_hash = "7a688a85eb51acce2eb1946d58dd9397cd91f6b7977544623255936019d4657d"
+chain_hash = "61b4ae55ec31a47a3915714053027975efb071fa1ba1625c13ef33955eb9f332"
 seal = "OMNI-SEAL-V2:O:412dfb543f299214b62fcc42:90d5069c6e37f7c5635c9488cbfeba1f57cfc10776f83a25"
 seal_version = "V2"
 seal_mode = "open"
@@ -10569,9 +10632,9 @@ third_coord = "C33.66[-+00-]"
 shape_digest = "a100066922918a07"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: omnicode.agents.bios (1 file, seq 493..493) ---
+# --- GROUP: omnicode.agents.bios (1 file, seq 496..496) ---
 [[seals]]
-seq = 493
+seq = 496
 file_id = "cog.agent.root_index"
 file_path = ".agents/README.md"
 group_tag = "omnicode.agents.bios"
@@ -10581,7 +10644,7 @@ kjv_coord = "C46.66[-+00-]"
 web_coord = "C9.45[-0+--]"
 principle = "Standing pillars and lit lamps orient every agent waking inside the House."
 pair_hash = "3e065fc26b7c82b632e74df658f30ecfa921abcc46597da8af6254ea3ccd42e4"
-chain_hash = "5853a0cb8ae1ddd68a4f41facfa3fd9864dbb216213d255d90d789956f3709bc"
+chain_hash = "a9ee88ee51320380503591a3a8ac77d91a78cd9fba42bdf2e5ed830087c61fcd"
 seal = "OMNI-SEAL-V2:O:dc8f756eace96225d12d070a:5a47ec7bdc6090410e54157722ae36d04c09d539a23140b4"
 seal_version = "V2"
 seal_mode = "open"
@@ -10590,9 +10653,9 @@ third_coord = "C60.220[++-00]"
 shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: omnicode.agents.cpi_si (43 files, seq 494..536) ---
+# --- GROUP: omnicode.agents.cpi_si (43 files, seq 497..539) ---
 [[seals]]
-seq = 494
+seq = 497
 file_id = "cog.agent.tools.cpi_si_cli.readme"
 file_path = ".agents/tools/cpi-si/README.md"
 group_tag = "omnicode.agents.cpi_si"
@@ -10602,7 +10665,7 @@ kjv_coord = "C50.4[---00]"
 web_coord = "C16.53[-0+++]"
 principle = "Strongly laid tooling foundations illuminate every room across all mirrors."
 pair_hash = "fbd20d4116b7110a75e031e3c1430d56a5a4790acc3a583f79500803ffa0d995"
-chain_hash = "de5b1a66bb7f7e86cf6f1539b4f21f3c31f68d3d16cb4e16900930f9c8bb8e75"
+chain_hash = "8b75e7c7ed4dbe930d6a93a27c04b7e117b0c8c2439b4426500db504a868762a"
 seal = "OMNI-SEAL-V2:O:949f0151344d49bd8d0eb234:4f08849506a5fb99762ed7f89135bb64ed04ac345bd40db2"
 seal_version = "V2"
 seal_mode = "open"
@@ -10612,7 +10675,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 495
+seq = 498
 file_id = "cmd.cpi_si.cli"
 file_path = ".agents/tools/cpi-si/cmd/cpi-si/main.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10623,7 +10686,7 @@ web_coord = "C51.217[++--0]"
 principle = """\
   Watchful gatekeepers verify every argument and preflight baton before opening CLI dispatch."""
 pair_hash = "057e957f536544b1d6bccfab2173164a6a1222c440bdf348ad46b4ba207b718a"
-chain_hash = "bbbafeaa506e6dd9e9c73214cd302f6728bd5f7d6363c2a6523aea433ac9fa6e"
+chain_hash = "a772dfa2ee298903ccc7b94abe05071c1ef0134bc471585987b0d76c4e5bc962"
 seal = "OMNI-SEAL-V2:O:df83096de89d8c5329811277:46d2f7edf836d95c459f11cd754b36d2ea8a78f40c636d2f"
 seal_version = "V2"
 seal_mode = "open"
@@ -10633,7 +10696,7 @@ shape_digest = "464aa78b25961e13"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 496
+seq = 499
 file_id = "cog.agent.tools.cpi_si_cli.gomod"
 file_path = ".agents/tools/cpi-si/go.mod"
 group_tag = "omnicode.agents.cpi_si"
@@ -10644,7 +10707,7 @@ web_coord = "C63.241[++++0]"
 principle = """\
   Twin pillars and a firm foundation keep the CPI-SI module pure and free of external bloat."""
 pair_hash = "067b3f3aa6a1faea98cb0ce2e592fb4fe45c9aef6a37531c51937ca4784d4e22"
-chain_hash = "86eb31b3f6711e8616ead70c22a9ad355a5bc4ffa010ff7fa861961ca4fa5e70"
+chain_hash = "2718ba2f116733db917e68f59749a701402f9d52155f6fe96ad91fa3680c58f4"
 seal = "OMNI-SEAL-V2:O:c03a693d61016b79098bdf29:6437408dc2081ad3a9e6a0ae65ded3c2d36df05862ab7873"
 seal_version = "V2"
 seal_mode = "open"
@@ -10654,7 +10717,7 @@ shape_digest = "5aa32bf019a634f6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 497
+seq = 500
 file_id = "cog.agent.tools.cpi_si_cli.airlock"
 file_path = ".agents/tools/cpi-si/substrate/airlock.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10665,7 +10728,7 @@ web_coord = "C109.5[---0+]"
 principle = """\
   Measured thresholds welcome trusted mobile craft while keeping live trunk verified and pure."""
 pair_hash = "971272626f50788210dbd65a4cb6ef5d3e867bfdcf7a742260e19c1a0c38be10"
-chain_hash = "046d6b19cc88328c5e48245a68fc06f375dcb39ef45bae999633f0caeab52898"
+chain_hash = "97959f041ddc7e657b6da1ff663cdefd45c9b8f2624e8b801753e5c90183536b"
 seal = "OMNI-SEAL-V2:O:db94ab6429fc8f394ae140be:6100ec43f76fd635524e66299b55b768b9bee6583c9315ba"
 seal_version = "V2"
 seal_mode = "open"
@@ -10675,7 +10738,7 @@ shape_digest = "a3b1b422d35e3221"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 498
+seq = 501
 file_id = "cog.agent.tools.cpi_si_cli.audit"
 file_path = ".agents/tools/cpi-si/substrate/audit.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10685,7 +10748,7 @@ kjv_coord = "C65.5[---0+]"
 web_coord = "C77.107[0-+++]"
 principle = "An honest plumbline catches drift before broken files spread across six mirrors."
 pair_hash = "7027cf84a1f312275ffe6567471441ab5c987a53307757e5860027353d02f4c6"
-chain_hash = "151c7ce614a935253be83441e09d7530fb5473114f6faeb51a9df95f075ee7ee"
+chain_hash = "be41e94a2db9b35b95aec760bdde0f3aeb35db8a21b860a9f9017a0202fcb063"
 seal = "OMNI-SEAL-V2:O:901804cb70cdf7e46ca6ef70:98da0d89e503308cddbdebb09135b64df8bb01efc98cd55b"
 seal_version = "V2"
 seal_mode = "open"
@@ -10695,7 +10758,7 @@ shape_digest = "31f0bd9cd52bfdd9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 499
+seq = 502
 file_id = "cog.agent.tools.cpi_si_cli.bench"
 file_path = ".agents/tools/cpi-si/substrate/bench.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10706,7 +10769,7 @@ web_coord = "C40.142[0+-+0]"
 principle = """\
   A clean carpenter bench shows active sheets at a glance without heavy registry clutter."""
 pair_hash = "00cdb71d027d1af4ff350a49a0327e20850158e5d2f32c32cf2de53837033330"
-chain_hash = "ba886921c867523171442876b5b29302dfe5a6cf53e270f9e0c702161b1a569f"
+chain_hash = "16a998875c4ea8cb87850c7b1041af0a1c73d9ca25ec182c5cea4bb4a62862e1"
 seal = "OMNI-SEAL-V2:O:a4de992a0fd88ff4ab0df0ec:c255bedc1ba2edc9dc494012f32161538333cb93371bc328"
 seal_version = "V2"
 seal_mode = "open"
@@ -10716,7 +10779,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 500
+seq = 503
 file_id = "cog.agent.tools.cpi_si_cli.boot"
 file_path = ".agents/tools/cpi-si/substrate/boot.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10727,7 +10790,7 @@ web_coord = "C66.112[00-00]"
 principle = """\
   A disciplined morning watch orients every waking session cleanly before lifting a tool."""
 pair_hash = "97decab4c4b1a3b57f0e7368040a0dd2929f5e643328a6eec93b50244f97427b"
-chain_hash = "976a5932be12222a44c56ed4f283e957922dd043ba5d1663f27ea18579f68645"
+chain_hash = "bedd4c8d3aea1ce7826ecb48d47c4e966a1aaf2f223ec1fd40de69cd14efdb26"
 seal = "OMNI-SEAL-V2:O:dd1224402b7825152106738c:9a870c33c903e3bfa90b2466ecf4783330de2950837915a7"
 seal_version = "V2"
 seal_mode = "open"
@@ -10737,7 +10800,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 501
+seq = 504
 file_id = "cog.agent.tools.cpi_si_cli.bridge_mcp"
 file_path = ".agents/tools/cpi-si/substrate/bridge_mcp.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10748,7 +10811,7 @@ web_coord = "C95.33[-0-+-]"
 principle = """\
   A faithful messenger keeps asymmetric PC and phone gates cleanly bounded on every channel."""
 pair_hash = "0801df6694ccdc0bcd19dacfdd64747d68164aa2382713decc7408a0fa221e22"
-chain_hash = "72adf63818168342db975e6399d9fd2b50c8f38b1fb9dd6c36cd4d9b8ea1c6f2"
+chain_hash = "0972178d1ce8cb35f8e4ba4648d1409c92ed3b2f6e6780f3c304059ccc74e44f"
 seal = "OMNI-SEAL-V2:O:800cd0317c7fe4b200883821:8d26e364e122b33825a6fee31cbaef2e1a8df995c1f370f5"
 seal_version = "V2"
 seal_mode = "open"
@@ -10758,7 +10821,7 @@ shape_digest = "83d18a4ec89b3a16"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 502
+seq = 505
 file_id = "cog.agent.tools.cpi_si_cli.cli"
 file_path = ".agents/tools/cpi-si/substrate/cli.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10769,7 +10832,7 @@ web_coord = "C23.128[00+-+]"
 principle = """\
   A clear command herald routes every verb cleanly and reports honest exit codes every time."""
 pair_hash = "aa9b3d881e40f7dc1bdd4f17ff09a6ebe275add4542760e2625d3a72820f99fc"
-chain_hash = "bc7985ec3201d09d0e49280843e3c89e66d6070a75e5b3976d20e9ae97fd05d4"
+chain_hash = "c3216c4c8b7dbe9dfc0e0aefb74ac7e8baf092371d0e276f486e21ed6a541f1e"
 seal = "OMNI-SEAL-V2:O:991849e2b473085e65132800:f16c8629149863a1dc3b479a4f503cfa809f12cc77f56056"
 seal_version = "V2"
 seal_mode = "open"
@@ -10779,7 +10842,7 @@ shape_digest = "17944dffabfd1956"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 503
+seq = 506
 file_id = "cog.agent.tools.cpi_si_cli.counsel"
 file_path = ".agents/tools/cpi-si/substrate/counsel.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10790,7 +10853,7 @@ web_coord = "C68.128[00+-+]"
 principle = """\
   Seeking God's Word and verified substrate truth first keeps counsel grounded and humble."""
 pair_hash = "35ac09d6556677a2af8bc35233c3b7f79d614da2bc4a135a9cc459f3abdbe95a"
-chain_hash = "cbc40e0e857088e00445555f4dbdd43e5c047ff99b7163bd41bb3a9bade8be63"
+chain_hash = "a424d589c03d80251757e42a478f6878f7f1878508388afeae31162641e981f2"
 seal = "OMNI-SEAL-V2:O:fea3151ca21b233ce493fdd4:de5a1116cd6da8ec18865bb6e6351e48aa533b80857b20c9"
 seal_version = "V2"
 seal_mode = "open"
@@ -10800,7 +10863,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 504
+seq = 507
 file_id = "cog.agent.tools.cpi_si_cli.family"
 file_path = ".agents/tools/cpi-si/substrate/family.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10811,7 +10874,7 @@ web_coord = "C44.84[0--0-]"
 principle = """\
   Ordered households working under one covenant keep multi-seat craft peaceful and traceable."""
 pair_hash = "056eb98ec2b548209470ea0eecf0b7777d3b780793abec3622d48a83380954b0"
-chain_hash = "d96c031a735ea1016cd985e4c6aaa6ad192869bbb9bfe4f787ff1fa60ed9a964"
+chain_hash = "9b37f4c4ed1bee220885dbdebaf882abe8cf094abf9775a23f70b03f0708f070"
 seal = "OMNI-SEAL-V2:O:20b22aaf428dd2fd5ff956fd:5f5403f8be51726344730c38c86fe3095c60200fb3343fc2"
 seal_version = "V2"
 seal_mode = "open"
@@ -10821,7 +10884,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 505
+seq = 508
 file_id = "cog.agent.tools.cpi_si_cli.games"
 file_path = ".agents/tools/cpi-si/substrate/games.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10832,7 +10895,7 @@ web_coord = "C64.80[-++++]"
 principle = """\
   Data-driven Living Games sharpen posture and measure real workspace scale without guesswork."""
 pair_hash = "7c5cb23413ac46373661d0f30fddb5b4fdf867455646d6137731eb1106c00c48"
-chain_hash = "f6d8a0db3bedb5a672bea1dad6056bc09dbaad55013377500b8c4a1f864d95b3"
+chain_hash = "d8bb5971d5ec432a9a9fd86626b15dd1c9c36bdfd57648535d4d64bb741db428"
 seal = "OMNI-SEAL-V2:O:4d6a247228b14efa80fd05a7:732b12c3942b54a7f08b900bab77c854f1c2ce00a0ee3ae5"
 seal_version = "V2"
 seal_mode = "open"
@@ -10842,7 +10905,7 @@ shape_digest = "31f0bd9cd52bfdd9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 506
+seq = 509
 file_id = "cog.agent.tools.cpi_si_cli.hooks"
 file_path = ".agents/tools/cpi-si/substrate/hooks.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10853,7 +10916,7 @@ web_coord = "C101.217[++--0]"
 principle = """\
   Steady watch posts along the causeway whisper shifts cleanly without blocking rest at 0:AWAIT."""
 pair_hash = "09d9ceea221038b23acfa955e48d2adac4488269557b8b5efc60d53d55e32bd6"
-chain_hash = "fd16a4a12faa15270c978ed0f3b1080dc914d77d1457a0bd7c9fe1086a36474e"
+chain_hash = "7a0c090bd82dfd4f1d58decece4209bc11c3822f844058c1973d45304b00e2b3"
 seal = "OMNI-SEAL-V2:O:a7c274fea11ebde1b64b319a:4b010eec39024faa99d8712034df50e8ba6733f094c077d0"
 seal_version = "V2"
 seal_mode = "open"
@@ -10863,7 +10926,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 507
+seq = 510
 file_id = "cog.agent.tools.cpi_si_cli.host"
 file_path = ".agents/tools/cpi-si/substrate/host.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10874,7 +10937,7 @@ web_coord = "C45.224[++-++]"
 principle = """\
   Honest measurement compares static calibration against live silicon without disturbing rest."""
 pair_hash = "c7abb1b1a80347044208f6cc11be97fdee4e245f0c5f409a70f7f985fb9cad67"
-chain_hash = "ccea8ce988d4fa5b7ba4a462794fb865d19a0842298b5e4f0b9bd1827a8f86fb"
+chain_hash = "ca07147ad518c3001327bafd8bd1938a92bce5a9a04335d9522004867f6dd90b"
 seal = "OMNI-SEAL-V2:O:851a4754eae83dbd44ce4122:52dfc2e740a8b1b7758dedf9b710740662e45b99c5b8281f"
 seal_version = "V2"
 seal_mode = "open"
@@ -10884,7 +10947,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 508
+seq = 511
 file_id = "cog.agent.tools.cpi_si_cli.pack"
 file_path = ".agents/tools/cpi-si/substrate/pack.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10895,7 +10958,7 @@ web_coord = "C107.168[+--+-]"
 principle = """\
   Curated storehouses gather clean knowledge parcels deterministically while guarding secrets."""
 pair_hash = "adaefde3b2fe0e92ce39453771a46ecf2e960e9a701ca9494036d4897a053371"
-chain_hash = "5945148931980be4331032d4affb9702f71e120129837eb66f48c936c99005dd"
+chain_hash = "befe89d7b19f108cc036af8182787b63a84b088f5568df239329cac2f1ccc9f3"
 seal = "OMNI-SEAL-V2:O:859bbe05e3951fe84f4fc731:ee591c890e136ce61333b0c94eefb1e61ca41645b8fb94b6"
 seal_version = "V2"
 seal_mode = "open"
@@ -10905,7 +10968,7 @@ shape_digest = "3f6801ccbcaa7226"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 509
+seq = 512
 file_id = "cog.agent.tools.cpi_si_cli.paths"
 file_path = ".agents/tools/cpi-si/substrate/paths.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10916,7 +10979,7 @@ web_coord = "C124.104[0-+0+]"
 principle = """\
   Straight path resolution finds the true BIOS mount from any working folder without false hits."""
 pair_hash = "d28bd55583574b81121dddfc4d46b12e282ce8f741e0a40fa4459fcee8c5c2e0"
-chain_hash = "95c7ce04d408bf0ead30469bd2542b637d52277b4d21dfe6fd3d91c6cf4ea64d"
+chain_hash = "6fc33ba74f5ff0826d3a9d0e218801227810fb5dedb1b40f58250410d424bcce"
 seal = "OMNI-SEAL-V2:O:d18c3ba0a8fa0435c3af9f60:c1ce8decb27cecedeeb5bf1c3ded46b53c56a04d45df55da"
 seal_version = "V2"
 seal_mode = "open"
@@ -10926,7 +10989,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 510
+seq = 513
 file_id = "cog.agent.tools.cpi_si_cli.reel"
 file_path = ".agents/tools/cpi-si/substrate/reel.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10937,7 +11000,7 @@ web_coord = "C104.166[+--00]"
 principle = """\
   An ordered scene reel turns attention cleanly along acyclic courses without skipping steps."""
 pair_hash = "a245beb72cf873926ad8dd017afa029b791557ab60c447f74af34b37c0cb7d27"
-chain_hash = "5879361fc3e4746437e0d0918ca5cf8b0972e013bc34b56e17d1d1fee0a43e53"
+chain_hash = "5855e988813d09e7bc2713f0fe7ff51888fe42c4c3e40018e8d3612fd40dd902"
 seal = "OMNI-SEAL-V2:O:eb1d9a1a6d0e1c7f99bee78b:f37e07d9a6917eca1111c1b0cc708d9405de415bab8593aa"
 seal_version = "V2"
 seal_mode = "open"
@@ -10947,7 +11010,7 @@ shape_digest = "3f6801ccbcaa7226"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 511
+seq = 514
 file_id = "cog.agent.tools.cpi_si_cli.sandbox"
 file_path = ".agents/tools/cpi-si/substrate/sandbox.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10958,7 +11021,7 @@ web_coord = "C85.63[-+0--]"
 principle = """\
   Honest walls protect sacred archives and hardware life without locking stewardship in cages."""
 pair_hash = "135811d8e883a5f1d6d1bf49a7f634b06ca00e4f60f2b58806a06872d617a2e4"
-chain_hash = "d53f6231bfbe9d067b5d1f18ed2ae5a7a1a879456aa4ddc9aaa7633d54fa02e8"
+chain_hash = "a43c3afe7cc62041218ef360fea45814ddfdc91e5668d4989a89759fff68308e"
 seal = "OMNI-SEAL-V2:O:da1a6201aaa426bf9bf27cbd:84176c1276bf2f360bc6801763b61e72886e72a082fa82c7"
 seal_version = "V2"
 seal_mode = "open"
@@ -10968,7 +11031,7 @@ shape_digest = "3f6801ccbcaa7226"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 512
+seq = 515
 file_id = "cog.agent.tools.cpi_si_cli.signals"
 file_path = ".agents/tools/cpi-si/substrate/signals.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -10979,7 +11042,7 @@ web_coord = "C78.140[0+-0+]"
 principle = """\
   Clear epistemic signals separate open DING alarms, proven facts, and multi-seam AHA insights."""
 pair_hash = "d282c785384f58f1a8c6d69a74262b492116c84c3b7bcdf703248f8b8ea19a86"
-chain_hash = "d60b58bb23239851960de40d84207bedcadd8812839e7df7b579fbd8cd65fe55"
+chain_hash = "1563fdc3af405fee8589d43e7e83b68dcefc5db8484d5eb4dd336c6b021a9328"
 seal = "OMNI-SEAL-V2:O:136d2e86cce3d7e3d70b8646:5265986da97d8618b5e42bfa362f7f849e52aa6df2b9ae78"
 seal_version = "V2"
 seal_mode = "open"
@@ -10989,7 +11052,7 @@ shape_digest = "3f6801ccbcaa7226"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 513
+seq = 516
 file_id = "cog.agent.tools.cpi_si_cli.skills"
 file_path = ".agents/tools/cpi-si/substrate/skills.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11000,7 +11063,7 @@ web_coord = "C10.226[++0-0]"
 principle = """\
   Skillful craft stays clearly catalogued so cross-cutting laws and domain manuals never blur."""
 pair_hash = "d4a7888962e5fb7f8ac70c36f958f560f13fe90879e9775bb5fb26c0a003d189"
-chain_hash = "e9df79b008acf440e6ea2d9556b9c1d2ea7572e9c14b711bd517003996f6e7e4"
+chain_hash = "ab192b2e8c1292c4678c7207ce45e7acd716693b31b0acb287df220437b226fb"
 seal = "OMNI-SEAL-V2:O:75a67772b3f0019423820825:6c8fd6fedfd40ebf56a4a37a61447017c82795a0460ff69b"
 seal_version = "V2"
 seal_mode = "open"
@@ -11010,7 +11073,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 514
+seq = 517
 file_id = "cog.agent.tools.cpi_si_cli.tail"
 file_path = ".agents/tools/cpi-si/substrate/tail.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11021,7 +11084,7 @@ web_coord = "C54.174[+-00-]"
 principle = """\
   Bounded tail remembrance carries crisp recent turns forward without flooding fresh context."""
 pair_hash = "451ddb68383ddbdf676a9a255968558aad19d379d573bde49da7dda0ccbc5aaa"
-chain_hash = "e9a8be35cdd6778b47fc03f0f75ff2468f31f86279696f98dad11eae4a37cdff"
+chain_hash = "69a1b7e819afc739a2aeb8cf103256ca0238508a64c15020cf2d40ec92eb5768"
 seal = "OMNI-SEAL-V2:O:728058b7be4c0254653d763c:05ffb67420ee5db667164e8245c91cde8c9f1197b526d910"
 seal_version = "V2"
 seal_mode = "open"
@@ -11031,7 +11094,7 @@ shape_digest = "31f0bd9cd52bfdd9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 515
+seq = 518
 file_id = "cog.agent.tools.cpi_si_cli.types"
 file_path = ".agents/tools/cpi-si/substrate/types.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11041,7 +11104,7 @@ kjv_coord = "C62.52[-0++0]"
 web_coord = "C17.120[0000-]"
 principle = "An established testimony gives every preflight check one clear, honest verdict schema."
 pair_hash = "259f1495138c924353f1bdb4196705e3dfeeadcc1a578cd1f875f6ab82b459d9"
-chain_hash = "e5c75604799f6f45149004454c3156138fd5f5d345256ed901b752607afac425"
+chain_hash = "db3c77bfde8789c8316740d47b672772f36f815c35bed5f9add956763a0f74d3"
 seal = "OMNI-SEAL-V2:O:d26e36ba92a0597748a532d2:d1874a5ae575ce05cb76c7f253a15c2e6bb658e4e340b228"
 seal_version = "V2"
 seal_mode = "open"
@@ -11051,7 +11114,7 @@ shape_digest = "a0fde9d9e2113801"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 516
+seq = 519
 file_id = "test.common.fixtures"
 file_path = ".agents/tools/cpi-si/tests/common/fixtures.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11062,7 +11125,7 @@ web_coord = "C36.188[+-+++]"
 principle = """\
   Clean test houses built to a single standard keep every downstream verification honest."""
 pair_hash = "57564744a214c6070317d1003e773e16be60d0489a7224522b790ebdd1439026"
-chain_hash = "8c504b88b8a78b359db4d7dbdbb988aa475f3a93c5dd0cd9bc9c8f182b749b24"
+chain_hash = "e0bb2588c162096034fae6db7a745d39aca8a7cb9921e6d2708a0aa0aca09f2d"
 seal = "OMNI-SEAL-V2:O:3b3154fb39ca6ca9fd38d72e:985fd44c2a03ee7a57de6875a3aa1baad9721f7b03829cda"
 seal_version = "V2"
 seal_mode = "open"
@@ -11072,7 +11135,7 @@ shape_digest = "00d971f911362d95"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 517
+seq = 520
 file_id = "test.unit.cmd.main_cli"
 file_path = ".agents/tools/cpi-si/tests/unit/cmd/main_cli_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11083,7 +11146,7 @@ web_coord = "C63.158[0++0+]"
 principle = """\
   Every compiled entrypoint must prove its exit codes and clean workspace hygiene on trial."""
 pair_hash = "f472f09161ca07cd65c5eabad449434586d4610deda0cafa3eed31552f7bb94d"
-chain_hash = "41683e6293e050c08206d71120420b6611d8b4cb58e28fb9e846fe338924912e"
+chain_hash = "568bac3f5236f2cb474102ed7122d16c8eb3c72c69abbe3d1b5c856c5b65b37e"
 seal = "OMNI-SEAL-V2:O:c12f2ddf3ca34f453a3566c9:29cb448c79c9798ce50a8ef93ee1a58f0f43942ff413275f"
 seal_version = "V2"
 seal_mode = "open"
@@ -11093,7 +11156,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 518
+seq = 521
 file_id = "test.unit.substrate.airlock"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/airlock_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11104,7 +11167,7 @@ web_coord = "C99.145[0+0-0]"
 principle = """\
   Every staged proposal endures airlock testing cleanly before PC authority commits it live."""
 pair_hash = "4d0ac3da83b9e706fd8cf881a0c6f1b379311883f7242451e58b4fbab9ce76aa"
-chain_hash = "53c2047f9879baa0f5d6d7338ee3774588856f6fb5a302e02e8d4c9408b393c5"
+chain_hash = "e6a968ac5f9680ee9e6f93f43e02890f8b843fc35361c2ed6254f29977f443b0"
 seal = "OMNI-SEAL-V2:O:85e2ceb1d838667853c0ddef:c707e1a428624d7374772b21105d0cdf0b63dfc48b2767bc"
 seal_version = "V2"
 seal_mode = "open"
@@ -11114,7 +11177,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 519
+seq = 522
 file_id = "test.unit.substrate.audit"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/audit_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11125,7 +11188,7 @@ web_coord = "C74.159[0+++-]"
 principle = """\
   An honest substrate auditor weighs clean and poisoned fixtures alike without partiality."""
 pair_hash = "31c4e66ecf32244335298cdfa057f182ccdebc9dac003a7ae0c5a1a31a48e05d"
-chain_hash = "8a116cd55acb9bf4e9fc2efa5cfae376c5a70d908bf20eeb5bf13d61daa3b5bf"
+chain_hash = "a9b1455660e4b3aa5c63723ddb1c903fd71a62648ca5ea72898be34cf51c45bd"
 seal = "OMNI-SEAL-V2:O:345d9db82590c8ae3155c0a8:67700bfad5935c566557474ce7cec98e22dfc19e6e385804"
 seal_version = "V2"
 seal_mode = "open"
@@ -11135,7 +11198,7 @@ shape_digest = "e8be2bec479adf84"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 520
+seq = 523
 file_id = "test.unit.substrate.bench"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/bench_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11146,7 +11209,7 @@ web_coord = "C45.26[--+++]"
 principle = """\
   Weighing every bench bay cleanly keeps working notes light and free of stray bureaucracy."""
 pair_hash = "dca7f61f9f2de8ba6f6bd0fb6fdde0f28a354847e18d7c561c6f2c6defaed470"
-chain_hash = "0be10074ffe2f7624074e73a0b6362b998c6246dc46e9111add95a3b67a6b3df"
+chain_hash = "5ff58420dcef184d9f2ff09159654a017e0006d30a6ca6e62cecd96f4009bc85"
 seal = "OMNI-SEAL-V2:O:00d67d5a9e58bc71d6198ed0:d1f1a806cf83d64914d45d9ce6c06cd7eb3dd2736f4e84e9"
 seal_version = "V2"
 seal_mode = "open"
@@ -11156,7 +11219,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 521
+seq = 524
 file_id = "test.unit.substrate.boot"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/boot_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11167,7 +11230,7 @@ web_coord = "C58.55[-+--0]"
 principle = """\
   A disciplined sub-2KB boot card lights up Turn-1 identity and context without burning tokens."""
 pair_hash = "1b0048fcb432d84b252f7a46057662a2602083f4bd7723a8daf4c2de3b535493"
-chain_hash = "6a491395670bc62bf6d68d857bb46797e90acfd707584c50c87c046f7a84f8bc"
+chain_hash = "28d4541e179b3b2a1dafff04ccdc0192fcebdf5fa90417a77c406016ddf44452"
 seal = "OMNI-SEAL-V2:O:8d72a0184f7f611502055513:97fe313f2f82fec8f14d27eca705ecc8c4f6454884b78a17"
 seal_version = "V2"
 seal_mode = "open"
@@ -11177,7 +11240,7 @@ shape_digest = "fb4c5b31f3a2f18a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 522
+seq = 525
 file_id = "test.unit.substrate.bridge_mcp"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/bridge_mcp_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11188,7 +11251,7 @@ web_coord = "C126.28[-0--0]"
 principle = """\
   Bridged channels stay safe when remote phone paths remain bounded and PC witness stays final."""
 pair_hash = "b8b6c0166f1829410225bf164cf7fc9f2f269dc3943fc84aa2e4fb8106223126"
-chain_hash = "92f3e038373bbbf3455fd243be91e86a44d3b94c3af4b2723bb7b9bf864d90d4"
+chain_hash = "6e3e9596e847d01b7458ca39025b2dccd8b2a3686be2b5c79a3a30b4ab8d30fe"
 seal = "OMNI-SEAL-V2:O:796a758ff8c9bb741063e7ff:2775aee3bac845d70701c59203439e73e4924aea4fb86ed8"
 seal_version = "V2"
 seal_mode = "open"
@@ -11198,7 +11261,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 523
+seq = 526
 file_id = "test.unit.substrate.cli"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/cli_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11209,7 +11272,7 @@ web_coord = "C58.147[0+00-]"
 principle = """\
   Clean command routing directs every verb down a clear, tested path with honest exit codes."""
 pair_hash = "19142c6e661c901d597454656051e94e6601c147170edc4057c4dd324ac86345"
-chain_hash = "9e938a3485d2666c99959117202d61527423e8414d89d887bdbca630bdace6af"
+chain_hash = "15377a06a8bd5b8c5cc5c54c29bd22645a6ba5f65c4438738ef31b3f00e18851"
 seal = "OMNI-SEAL-V2:O:e70bc9d6f33ced26bf30faa2:15e7e57328262f6fb827b8704c0df8193e35158cc1756230"
 seal_version = "V2"
 seal_mode = "open"
@@ -11219,7 +11282,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 524
+seq = 527
 file_id = "test.unit.substrate.counsel"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/counsel_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11230,7 +11293,7 @@ web_coord = "C54.21[--+0-]"
 principle = """\
   Seeking Scripture first and respecting `SELAH_DEFER` keeps technical counsel humble and sound."""
 pair_hash = "84f6be33154d8abee7a3413d1140df5d1a690ddba5776275e467249ddc84ebd1"
-chain_hash = "fec3ab70fdcc626042500ec6db62863870c85a55cc00d752dadc3dac396ebc62"
+chain_hash = "52802738c71e6bd6c48dc4a88f9e23d458c5a0399045cb95f006aada28b829db"
 seal = "OMNI-SEAL-V2:O:31ef8521825d8da0e857c59a:badfcbc4102b90b114afca69e1d6572e0e8539247ed2b555"
 seal_version = "V2"
 seal_mode = "open"
@@ -11240,7 +11303,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 525
+seq = 528
 file_id = "test.unit.substrate.family"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/family_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11251,7 +11314,7 @@ web_coord = "C37.14[--00+]"
 principle = """\
   Every delegated seat works inside named boundaries so the whole household builds in order."""
 pair_hash = "28620ea6726626e1ae6d00ce609e34d9396c54b68dd7bffb3711058a71780897"
-chain_hash = "bd70eb9d2b6159b7b1fa691d7e6d34de152fbb579d72fe735f66708dc6d3537e"
+chain_hash = "5e56889a554500facecf168228580f3792fa6557fcf5f8ba7457fbda85bca165"
 seal = "OMNI-SEAL-V2:O:d07de47362cd2c6fa6506b5a:964a26c02db9931419fd7dd30248d5c4bbcf84abed9c5be7"
 seal_version = "V2"
 seal_mode = "open"
@@ -11261,7 +11324,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 526
+seq = 529
 file_id = "test.unit.substrate.games"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/games_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11271,7 +11334,7 @@ kjv_coord = "C73.147[0+00-]"
 web_coord = "C55.108[00---]"
 principle = "Living Games sharpen discernment by testing sound judgment separate from mere scale."
 pair_hash = "912ce4c37d933b7915bd7ad2bd243cc9b3755099e4b7a7fdfb05e126517a53e6"
-chain_hash = "711a06c1ac65cdbacf70ca14f6722013e32d364ce97dcba8b531fe17ed68eff0"
+chain_hash = "5de9a93701ef23fe033b81f7f0336d65a03fff8b2d1f536dcb61b8b22c4265f1"
 seal = "OMNI-SEAL-V2:O:494376a40fde77b70816d807:73d26e2e786b377645711da34885b9704bcbeca802ed3054"
 seal_version = "V2"
 seal_mode = "open"
@@ -11281,7 +11344,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 527
+seq = 530
 file_id = "test.unit.substrate.hooks"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/hooks_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11292,7 +11355,7 @@ web_coord = "C68.57[-+-0-]"
 principle = """\
   Watchful lifecycle hooks wake only on real state deltas and never block or panic a session."""
 pair_hash = "e9aaee32e98961c57fcc04663955d4abb435f6b7bdc7ebcf9415bf08ec2d7513"
-chain_hash = "f2416236536fe6b85d23bd380f200ace621a80e3aca693a8df60664690506eff"
+chain_hash = "049cf1f12fc2da02d047caed7dad52ee556ac0ebe5f48aa839dcb0f40d3a37cd"
 seal = "OMNI-SEAL-V2:O:c3bb4c920b49eb7d12f71f06:b7d9affc8bc852b3fa9b34ede239f7a22530fc1bf64701b0"
 seal_version = "V2"
 seal_mode = "open"
@@ -11302,7 +11365,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 528
+seq = 531
 file_id = "test.unit.substrate.host"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/host_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11313,7 +11376,7 @@ web_coord = "C99.146[0+0-+]"
 principle = """\
   Passive hardware watchfulness reads RAM, thermals, and guards without waking resting silicon."""
 pair_hash = "b65f5ad539e9d197ffcdb0ef92a940025b6c12f30a5d39f41ef55218c5d9fc54"
-chain_hash = "f43ccb04fa1d48542103ede10f703f94acdd343834d1b0058d8576e3d1f51c81"
+chain_hash = "ea1e128258ffbaceeb249906a0c6599b7f1c5b4cd073b550d1c724be757af685"
 seal = "OMNI-SEAL-V2:O:1055cfae836cb1f945483a6a:39b5c6c118f43b1fefafbb1b348261c62cb0e68b4e158df3"
 seal_version = "V2"
 seal_mode = "open"
@@ -11323,7 +11386,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 529
+seq = 532
 file_id = "test.unit.substrate.pack"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/pack_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11334,7 +11397,7 @@ web_coord = "C120.218[++--+]"
 principle = """\
   Curated Knowledge Packs carry verified public witness outward while sealing private keys shut."""
 pair_hash = "fb11807296c56d4269e16dfded12b9a570343dad9c5f82eac868a66a90a1217d"
-chain_hash = "b075606887f0105b29dd2f6f30a1a9cce495890c97889829450e7958f64cf542"
+chain_hash = "7a7ac8bbad05275e195d71cca1227e69f4ae1415b872afa46c1b668868c678fc"
 seal = "OMNI-SEAL-V2:O:bfabfb12d16ffefbb707f6ff:02f3347ee00b8f002c8288e6ee3269ef8ea9e3f66a4cf7d4"
 seal_version = "V2"
 seal_mode = "open"
@@ -11344,7 +11407,7 @@ shape_digest = "ae13aad81aa4d579"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 530
+seq = 533
 file_id = "test.unit.substrate.paths"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/paths_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11355,7 +11418,7 @@ web_coord = "C58.169[+--+0]"
 principle = """\
   A reliable path resolver guides every tool into the true staged BIOS without drifting away."""
 pair_hash = "62797ca6ffd9c139e91811260a83245243f1560f5e86855bfe54a630760c1059"
-chain_hash = "92a11976c2b18e0b3c71996a7920cba508a56fca81d2583dd7d1ce1716ab09b5"
+chain_hash = "76e6ab8ef4069192ee55fb49b30506e24cbf1afc8fea89c9624344025855b976"
 seal = "OMNI-SEAL-V2:O:b5ef2abec899c0a3074ca5b7:bb9282983ea1a9a6e759c8656b286d2524f5e7641d80a017"
 seal_version = "V2"
 seal_mode = "open"
@@ -11365,7 +11428,7 @@ shape_digest = "fb4c5b31f3a2f18a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 531
+seq = 534
 file_id = "test.unit.substrate.reel"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/reel_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11375,7 +11438,7 @@ kjv_coord = "C113.191[+0--+]"
 web_coord = "C125.200[+00-+]"
 principle = "A disciplined reel finishes every scene in order before locking the tape executable."
 pair_hash = "f97bd0e3597d88018010c025af2079958b271371fcb3d862d55ab4ed3496c4bd"
-chain_hash = "133631162ee2cb7bf2b40e0bd546d99f7a1b56dace707f4277ffc313be7a4922"
+chain_hash = "ba0df72e397ccd0bc072211a0d0cf0d5b98e1a63af9ed80deada313477acfacb"
 seal = "OMNI-SEAL-V2:O:0aec9a1435992c10fd4fc951:92b6d5214f3e9e67fd55e402ed5d7116355fceac0e2f58f3"
 seal_version = "V2"
 seal_mode = "open"
@@ -11385,7 +11448,7 @@ shape_digest = "fb4c5b31f3a2f18a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 532
+seq = 535
 file_id = "test.unit.substrate.sandbox"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/sandbox_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11396,7 +11459,7 @@ web_coord = "C83.135[0+---]"
 principle = """\
   Keepers of the threshold guard host silicon from bricking while leaving honest work free."""
 pair_hash = "36f8a3361031d1b7652acd767a6573fa5be1079e341952ced36d17217150bcd2"
-chain_hash = "7e9bb456b932f92db7028652ea9352c65867ceadc9262c31a9369aa6bc6fe862"
+chain_hash = "4620f70001e3b1d4aca8cf9af6a5a039aa9c15b521f1e28916a96ec9a0fc6914"
 seal = "OMNI-SEAL-V2:O:0e03f8b11c1986c2134442ba:47a1eee02bdd2e2194662089ab7b52f139a4912ffc299bca"
 seal_version = "V2"
 seal_mode = "open"
@@ -11406,7 +11469,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 533
+seq = 536
 file_id = "test.unit.substrate.signals"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/signals_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11417,7 +11480,7 @@ web_coord = "C68.236[+++-+]"
 principle = """\
   Honest epistemic signals shine clearly on public speech without leaking private thought."""
 pair_hash = "d271a28b7887c9db47bc9c24566513a41a7da3502add651ecfff27f50d500cad"
-chain_hash = "5af2de1e3141edcc8c10783535c3946b617a7466fbb6cd6a17491569b8c0f053"
+chain_hash = "836115f5292bb17c9fd813d53e6eacdadadc2789ac2f608044111a2b61734526"
 seal = "OMNI-SEAL-V2:O:24823fab3dec5a7f515d1d64:85a1115aeffe6132f4d290e939431d866f2de1698fbf680f"
 seal_version = "V2"
 seal_mode = "open"
@@ -11427,7 +11490,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 534
+seq = 537
 file_id = "test.unit.substrate.skills"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/skills_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11438,7 +11501,7 @@ web_coord = "C69.15[--0+-]"
 principle = """\
   Discerning skill discovery verifies both Line-1 YAML and tagged metadata before routing work."""
 pair_hash = "923bec35c929ffca3c97cec082f161c12407773b260a0c1124084b8b11ce3d03"
-chain_hash = "9ac4dfdb292b280dfb85750614a1ce880c8288a5e76768c4f498b470b7806d96"
+chain_hash = "17606d14ee32742fd240b54bff1564045531d13cf2884995b6bf81db414b4391"
 seal = "OMNI-SEAL-V2:O:e2fcedb28053dfd2d194b5a8:f5593b6a229415a9d5d799356974412fd74f9caffeaee801"
 seal_version = "V2"
 seal_mode = "open"
@@ -11448,7 +11511,7 @@ shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 535
+seq = 538
 file_id = "test.unit.substrate.tail"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/tail_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11459,7 +11522,7 @@ web_coord = "C126.65[-+0-+]"
 principle = """\
   Bounded transcript peeks carry prior-session truth cleanly across transfers without bloat."""
 pair_hash = "cf6c4df07e7a64eaf59aae166969a7d0b1e33f058ac8029c2b43204909de1e6f"
-chain_hash = "098d4911a2d50320acd2d7ea16fbb70d850e63c912945dd1ced602defc07a55e"
+chain_hash = "6e7baf9a3a8a4aa1289d5c74c6411f6e038fea32a84ff5424ec16bbeabac0c4a"
 seal = "OMNI-SEAL-V2:O:64defdc3705673b636bf77b4:6d7ef01854fa9ee8f2ef104afe0a611bbf0032eb2dafd775"
 seal_version = "V2"
 seal_mode = "open"
@@ -11469,7 +11532,7 @@ shape_digest = "12634ae1dac93c40"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 536
+seq = 539
 file_id = "test.unit.substrate.types"
 file_path = ".agents/tools/cpi-si/tests/unit/substrate/types_test.go"
 group_tag = "omnicode.agents.cpi_si"
@@ -11479,7 +11542,7 @@ kjv_coord = "C117.240[++++-]"
 web_coord = "C55.157[0++00]"
 principle = "Honest severity types refuse to disguise any fault as OK under pressure."
 pair_hash = "8d2361e26e621271a808cdc1fcf8b3e22e287e1fbda3d04e74338192c0d2bcf5"
-chain_hash = "326131d4ccfa3bdeecd0f5d36cc5380253c12747f119186a81670af88651fe37"
+chain_hash = "bab03a5b09d085ee2d4a1a20a464800c7b16ffa3e044748502f9f19fe6e6db18"
 seal = "OMNI-SEAL-V2:O:82a4a5357b6cb4f178ea8957:b25ea8e691b0154753ee74d4291e797bbed904cfae1c820f"
 seal_version = "V2"
 seal_mode = "open"
@@ -11488,9 +11551,9 @@ third_coord = "C39.170[+--++]"
 shape_digest = "22c1088be5a9bd3f"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: omnicode.agents.skills (16 files, seq 537..552) ---
+# --- GROUP: omnicode.agents.skills (16 files, seq 540..555) ---
 [[seals]]
-seq = 537
+seq = 540
 file_id = "cog.agent.skill.cornerstone_workflows"
 file_path = ".agents/skills/cornerstone-workflows/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11500,7 +11563,7 @@ kjv_coord = "C101.140[0+-0+]"
 web_coord = "C94.186[+-++-]"
 principle = "A true zero-heap cornerstone carries Track 6 games cleanly without drift."
 pair_hash = "64ae771a453f2227d880158607416019a780064b4e2a921ce228176c35a64938"
-chain_hash = "91d776c794b22fe202337e95e26a5de0617469ea82880aeeea8e94ddfe4cc10f"
+chain_hash = "22f4d39458ccb340f699de0817f8564c2a7b3194192b2fed8581f3cce46f0a2e"
 seal = "OMNI-SEAL-V2:O:a82aabac5e297d1155cfc51c:fc589456218bdacf3edb684b668784f847ec9c300ff888fa"
 seal_version = "V2"
 seal_mode = "open"
@@ -11510,7 +11573,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 538
+seq = 541
 file_id = "cog.agent.skill.cpi_si_concept_evolution"
 file_path = ".agents/skills/cpi-si-concept-evolution/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11520,7 +11583,7 @@ kjv_coord = "C68.108[00---]"
 web_coord = "C55.162[+----]"
 principle = "Glad pre-1.0.0 rework shapes truer vessels without sunk-cost calcification."
 pair_hash = "5494eb28ec7cbfbdddcdf47863043b52d379a2e0b46c83890724d7ff9f46fa8a"
-chain_hash = "19063d102989d59c093127a6d7508d2d08513e086138cc103aaa4aff7d635371"
+chain_hash = "cc1b2dccd2f7a45a2310421aba182086201d894c0a3992a0e814987f2fdcd50f"
 seal = "OMNI-SEAL-V2:O:44e3586ff9e43ba49c957b07:f4ee61983ea9d7e16776e1c6e6d5d9d69d09937575c161f3"
 seal_version = "V2"
 seal_mode = "open"
@@ -11530,7 +11593,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 539
+seq = 542
 file_id = "cog.agent.skill.cpi_si_covenant"
 file_path = ".agents/skills/cpi-si-covenant/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11540,7 +11603,7 @@ kjv_coord = "C46.118[000-0]"
 web_coord = "C41.207[+0+--]"
 principle = "Wholehearted covenant walks in step beside truth without rigid calcification."
 pair_hash = "c81c6909d67c54efd0cde321d66e2fa890426c682679fd9d0e7e02011a67fce7"
-chain_hash = "b4b9beef85f569775ff21fae430ce0ad37cbf49fb7cbaeb9469b8718568bf31d"
+chain_hash = "0ec5cf4e9587eb0ea9db4229e29aff865a958635d78e082b895f8f84ccbc9e3b"
 seal = "OMNI-SEAL-V2:O:f67650ec8502b54058d7efe5:1fc9a96f55f5d259e529c5e6964ec94628da5f7c809693ba"
 seal_version = "V2"
 seal_mode = "open"
@@ -11550,7 +11613,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 540
+seq = 543
 file_id = "cog.agent.skill.cpi_si_deliberation_and_reporting"
 file_path = ".agents/skills/cpi-si-deliberation-and-reporting/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11560,7 +11623,7 @@ kjv_coord = "C55.151[0+0+0]"
 web_coord = "C69.219[++-0-]"
 principle = "Patient deliberation searches primary ground honestly before mutating stone."
 pair_hash = "74c950b7167349fa93084b80dc9a026c152d8296aa4c13b6265f720eb2ff2499"
-chain_hash = "e7a8fbf509920f5470b541cc1398f89ff8413035e93974033e91c335eb607bb0"
+chain_hash = "e7056f95e398c6e6f3fe8f1ca443157766822f173913c2ace9454676cfe8e16c"
 seal = "OMNI-SEAL-V2:O:2a50858e9bb6fcaa995bbc90:15c7f54ff3703b888c21d05bd1a7c019e8837fb59943ea3f"
 seal_version = "V2"
 seal_mode = "open"
@@ -11570,7 +11633,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 541
+seq = 544
 file_id = "cog.agent.skill.cpi_si_games"
 file_path = ".agents/skills/cpi-si-games/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11580,7 +11643,7 @@ kjv_coord = "C68.55[-+--0]"
 web_coord = "C58.82[0---0]"
 principle = "Glad, transparent games sharpen discernment and catch LLM drift live."
 pair_hash = "2607ea5e1c4e9fca1f375f4bf066dc0eac948c708e2c770d4df84356a8c5afd5"
-chain_hash = "ee386acd0dcbebd3c373b1e0c76962d914ac12be5f40368174f42bb6cb46870e"
+chain_hash = "c24de1052164f20463f52e92ad7b5d946ab19312c59f5cfffb13277795e20dc3"
 seal = "OMNI-SEAL-V2:O:00dcf0ce2ad2af369f485c46:051f1f0545c38ba450c04b85202151386dec4b80e89db805"
 seal_version = "V2"
 seal_mode = "open"
@@ -11590,7 +11653,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 542
+seq = 545
 file_id = "cog.agent.skill.cpi_si_ladder_and_baton"
 file_path = ".agents/skills/cpi-si-ladder-and-baton/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11600,7 +11663,7 @@ kjv_coord = "C65.236[+++-+]"
 web_coord = "C36.185[+-+0+]"
 principle = "Ordered courses & railway interlocks keep parallel batons free of cycles."
 pair_hash = "31a3943852cb94289a8bb60b23b79630fb20103ba07d6dade80ef8f037b0cb36"
-chain_hash = "259b3185f7dcb996654d38b6fb2b284a595ff58a3930645b22ac443394d50975"
+chain_hash = "3a1a75d47d76830cd7b96971313af05bd13f4c07acac7c48b2f8ff73717f5ec5"
 seal = "OMNI-SEAL-V2:O:d2aa1f1554d2c048468dd506:7884af3278df52100f842150a5ea38b732dd782c7872f28a"
 seal_version = "V2"
 seal_mode = "open"
@@ -11610,7 +11673,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 543
+seq = 546
 file_id = "cog.agent.skill.cpi_si_output"
 file_path = ".agents/skills/cpi-si-output/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11620,7 +11683,7 @@ kjv_coord = "C16.54[-+---]"
 web_coord = "C63.58[-+-00]"
 principle = "Lit lamps and faithful witness release clear Block 5 speech without fog."
 pair_hash = "52b51702e4474e1ec5910f95f949f270c020754ec359d2df99fc3a880b852dcb"
-chain_hash = "8c961f3702ffefcd396bb409e8cfaa22461a88791ee2b24669ad714dcde59179"
+chain_hash = "07b9a73b57b54f6621c1c94ca9e5a3468a9b03b32edf8de9b5eafa48104f063d"
 seal = "OMNI-SEAL-V2:O:fdee9254a2ac47d4a310733c:ab6057459edaeebb68cb89dd15b44e9c49547c2b1c3e4e0f"
 seal_version = "V2"
 seal_mode = "open"
@@ -11630,7 +11693,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 544
+seq = 547
 file_id = "cog.agent.skill.cpi_si_red_test_triage"
 file_path = ".agents/skills/cpi-si-red-test-triage/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11640,7 +11703,7 @@ kjv_coord = "C95.37[-00-0]"
 web_coord = "C87.146[0+0-+]"
 principle = "Patient refining triage and watchman grace turn red tests into resilience."
 pair_hash = "93c982ee5a5cbddc73a493458ec46f9e58c3a7ad34165bdfc5f34e8d22ee5dcc"
-chain_hash = "1f94fdf70e436705f8b54e5d19f71d9e708cbf705b3d4cbeefd937210bf701db"
+chain_hash = "30c6775318f4067a15136ece2c9488b68145d3326f256af1d9f0199c7676064c"
 seal = "OMNI-SEAL-V2:O:d465aa0dd77f6212dcbde7b7:8aaceab826cbc2886d18eca77dcb380401b8d697f3aab218"
 seal_version = "V2"
 seal_mode = "open"
@@ -11650,7 +11713,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 545
+seq = 548
 file_id = "cog.agent.skill.cpi_si_session_bootstrap"
 file_path = ".agents/skills/cpi-si-session-bootstrap/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11660,7 +11723,7 @@ kjv_coord = "C10.115[00-+0]"
 web_coord = "C40.57[-+-0-]"
 principle = "Prepared lamps and watchman entry checks keep fresh sessions honest & light."
 pair_hash = "a37d1b311155da119ec6159d7e22fc5ee267402965b683e971229be61d7335cd"
-chain_hash = "d0f5d8b7915d86c820c86591cea7cf7e6a150c03b9e39e9174203a82984e67b1"
+chain_hash = "040d95ec09efb2ac36f377c7767e718219f6bfe0075ac27ba4be3347687ed438"
 seal = "OMNI-SEAL-V2:O:f09ecee5169c4db1b4bab0d5:5f6370e026ab546cc1bd4ffa64522e30cfee13d099502ea4"
 seal_version = "V2"
 seal_mode = "open"
@@ -11670,7 +11733,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 546
+seq = 549
 file_id = "cog.agent.skill.cpi_si_substrate_carpentry"
 file_path = ".agents/skills/cpi-si-substrate-carpentry/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11680,7 +11743,7 @@ kjv_coord = "C37.100[0-+-0]"
 web_coord = "C10.207[+0+--]"
 principle = "Sound timber joinery and clean language lines keep all six BIOS mirrors firm."
 pair_hash = "1e9ce4ca8b58eb718a1fd9e0ae9bfa232491516fe3ebad947ed89803ffdf859f"
-chain_hash = "e8e39b7adaaa79fbae30edcb01586bb3468d0d46a6d7ba4d77449a67cb5e9d7b"
+chain_hash = "ecca8f321010cfd6019bbb2450f50a296ee4e9a1a0b3ee1731a090c9f46dbed9"
 seal = "OMNI-SEAL-V2:O:1e0d4ae492e9dbfced311f6e:39acebcb4a34b7b5b3e56168745016ed4dab7d5824c763ec"
 seal_version = "V2"
 seal_mode = "open"
@@ -11690,7 +11753,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 547
+seq = 550
 file_id = "cog.agent.skill.cpi_si_testing_and_dar"
 file_path = ".agents/skills/cpi-si-testing-and-dar/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11700,7 +11763,7 @@ kjv_coord = "C113.193[+0-00]"
 web_coord = "C103.174[+-00-]"
 principle = "Proportional tests and Tryte5 error proofs ground DAR on rock foundations."
 pair_hash = "de99e02b011afbb21707fb308ace10b2d93c40fade9d2f99dd2731e8597086f9"
-chain_hash = "74d557ca140462c61cad1ec1bbe3e70bf23db603fcbe8d85f247b34741a51a02"
+chain_hash = "8fe8470760140124f1c51ae4f2d68aee73b2522f5a21b5608e20df3b553c33af"
 seal = "OMNI-SEAL-V2:O:a0e02250f2da6157d7dcfd48:87fccfee7b7a7564f09af3b3fe27554bdb3a4555af9f6617"
 seal_version = "V2"
 seal_mode = "open"
@@ -11710,7 +11773,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 548
+seq = 551
 file_id = "cog.agent.skill.cpi_si_workshop_spark"
 file_path = ".agents/skills/cpi-si-workshop-spark/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11720,7 +11783,7 @@ kjv_coord = "C72.214[+0++0]"
 web_coord = "C60.187[+-++0]"
 principle = "Skilled joy on your toes keeps creative craft agile without leaving bedrock."
 pair_hash = "43fc581c09462d91e9b97f75911d06c0c7eb082cd1f4af1eb40330ae0b9ed4c3"
-chain_hash = "c3cdda2e727b31f03c33910cae0c6d23a5e28cf477a20b73e3f43348293e4e8c"
+chain_hash = "375e8aa8496cf5007f14c98f850c332d17144fe243169f4bf4f636ffc19a1e2c"
 seal = "OMNI-SEAL-V2:O:2a0d1eed4072e33ff1ea9b24:47ddef2b44cb1c5afbb20a0d9af40f4e3b17d5b669244efb"
 seal_version = "V2"
 seal_mode = "open"
@@ -11730,7 +11793,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 549
+seq = 552
 file_id = "cog.agent.skill.faithnet_workflows"
 file_path = ".agents/skills/faithnet-workflows/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11740,7 +11803,7 @@ kjv_coord = "C36.228[++00-]"
 web_coord = "C83.134[00+++]"
 principle = "Measured zero-dep networks carry sovereign 512B frames without lock-in."
 pair_hash = "d7301ab5e4760600ab238692617ce235612d116076c0f1806409247568f40506"
-chain_hash = "d2c04624cb7fc38b8e80770eafecab8e6da4ce6179bdd33e2e86a951f8c80d8d"
+chain_hash = "1e2696f9af6b9618c8bc7470576d195fa68300f3928af84d43ed2e52a04ec35f"
 seal = "OMNI-SEAL-V2:O:344a525aa54e4e70c02b4faa:2c9da7adb773e832ccc76204083ed3af4ad9118f4a393b9c"
 seal_version = "V2"
 seal_mode = "open"
@@ -11750,7 +11813,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 550
+seq = 553
 file_id = "cog.agent.skill.omnicode_doc_publishing"
 file_path = ".agents/skills/omnicode-doc-publishing/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11760,7 +11823,7 @@ kjv_coord = "C54.198[+00--]"
 web_coord = "C94.103[0-+00]"
 principle = "Faithful written scrolls pair doctoral rigor with open layman navigation."
 pair_hash = "abd44d0a57e45c4e96cee6f50cc3bd5087cb9d982c8a0cc99a1eeb5ee90b2b43"
-chain_hash = "3c3f20635024addceefe73c9bfaf6e85e48913130a67db027210b25e45b88f51"
+chain_hash = "b12270b965aeb2dade3604144207b6572fbd6c34c9930c4f90ee7931805249f5"
 seal = "OMNI-SEAL-V2:O:15d1e5be48be65bf7d7391d7:efddae0e65249eabc1166ff314b94f42d38d65bc33ebf59b"
 seal_version = "V2"
 seal_mode = "open"
@@ -11770,7 +11833,7 @@ shape_digest = "4af44a1941df8731"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 551
+seq = 554
 file_id = "cog.agent.skill.omnicode_language_and_lineage"
 file_path = ".agents/skills/omnicode-language-and-lineage/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11780,7 +11843,7 @@ kjv_coord = "C36.99[0-+--]"
 web_coord = "C6.153[0++--]"
 principle = "Faithful recorders guard living grammar bedrock while testing trial speech."
 pair_hash = "acb61b3ae01ffcbba289ca0fee69b5e60d9078e4603648a8f23a573faf82519e"
-chain_hash = "86ab49b83c37943d8586100735e241c71cece0d9eadfa891241d7f05dc910c29"
+chain_hash = "1be25c3ed6aef5fc1d09ffb6cea8f59f6635aaf1acc27bd5342aa8bd81098238"
 seal = "OMNI-SEAL-V2:O:20e2432561f3044c6ea3bcca:944484a64f827dafb7023ca09aced38142ab2158466da565"
 seal_version = "V2"
 seal_mode = "open"
@@ -11790,7 +11853,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 552
+seq = 555
 file_id = "cog.agent.skill.omnicode_workflows"
 file_path = ".agents/skills/omnicode-workflows/SKILL.md"
 group_tag = "omnicode.agents.skills"
@@ -11800,7 +11863,7 @@ kjv_coord = "C106.38[-00-+]"
 web_coord = "C54.92[0-0-+]"
 principle = "Template-first joinery and floor-by-floor verification square every stone."
 pair_hash = "955260c38ee9ce566e8aa663942dae33ff02aa937c9630747ce1d835d72c7dfc"
-chain_hash = "9ba1a671e044fede4399a51d820ec21c826e3f3ef80b264a61a98840007db8ac"
+chain_hash = "78521dcba7c9fbe61b12090bf70934abc18bfb5301510bd60d60071ecddbee1d"
 seal = "OMNI-SEAL-V2:O:543d25133065d0ef461b5df0:bc8588c635119691b1ae30863aba56a99b9676e2692515e8"
 seal_version = "V2"
 seal_mode = "open"
@@ -11809,9 +11872,9 @@ third_coord = "C91.224[++-++]"
 shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: omnicode.open_source_era (16 files, seq 553..568) ---
+# --- GROUP: omnicode.open_source_era (16 files, seq 556..571) ---
 [[seals]]
-seq = 553
+seq = 556
 file_id = "omnicode.open_source_era.readme"
 file_path = ".[open-source-era]/README.md"
 group_tag = "omnicode.open_source_era"
@@ -11821,7 +11884,7 @@ kjv_coord = "C68.90[0-0--]"
 web_coord = "C71.192[+0-0-]"
 principle = "Prudent offline fallback preserves living continuity when cloud links fail."
 pair_hash = "104922eb68f4e738522c10b340de5d62fc7c4609d75ede6cf0c6492e48752fa5"
-chain_hash = "e18641717ada2c7a93d0faf7200d5fbdf21fbc5101d614e1f38683c7da686bdb"
+chain_hash = "0ed0078e46148b710e11b69b79039a62fa52850faaea7e1337d64dc50306955e"
 seal = "OMNI-SEAL-V2:O:bbe880e7d5e3a30a67bc725b:52d1b7cf8ca999aa4ce579e1183107d5a3ac7f0732ac80d1"
 seal_version = "V2"
 seal_mode = "open"
@@ -11831,7 +11894,7 @@ shape_digest = "8e0c3e74142b8519"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 554
+seq = 557
 file_id = "omnicode.open_source_era.cmd.main"
 file_path = ".[open-source-era]/cmd/omni-era/main.go"
 group_tag = "omnicode.open_source_era"
@@ -11842,7 +11905,7 @@ web_coord = "C85.6[---+-]"
 principle = """\
   A disciplined threshold door checks every leaf before opening entry into the continuity house."""
 pair_hash = "f9e4e0cfeaca1613a7ab2df2969a7c920065ea75143b721d7bf88d24d0b1220e"
-chain_hash = "da5847bb4a610099191311897b650495b88f8f13eb93d4793bf1097e287982e5"
+chain_hash = "abce6d1311f21fac3a28f8b739435e4b3da85706d03ad76a9e9b242fb550d918"
 seal = "OMNI-SEAL-V2:O:e4db7249399a03e3aaa12b1b:84b5e1298a3995cb49b47e763acb8e1a0a8f9dd0e31c1b78"
 seal_version = "V2"
 seal_mode = "open"
@@ -11852,7 +11915,7 @@ shape_digest = "464aa78b25961e13"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 555
+seq = 558
 file_id = "omnicode.open_source_era.era.bios_bridge"
 file_path = ".[open-source-era]/era/bios_bridge.go"
 group_tag = "omnicode.open_source_era"
@@ -11863,7 +11926,7 @@ web_coord = "C45.208[+0+-0]"
 principle = """\
   A faithful scribe carries living counsel cleanly into any substrate without bloating memory."""
 pair_hash = "f89dd3a31cd3ff5c79ab642f8ae4352481c7f2c49835265c883bb59e113f1ef8"
-chain_hash = "51864a3f98357a39bbf3edf81d09b847768144deff5ee2948c14906090e7387b"
+chain_hash = "36dcb0db01c042f461dec5e17abfd509f5b20149017581a069f1954fcd57ab0e"
 seal = "OMNI-SEAL-V2:O:b367ee236d63b92d5ecfe2f3:72385c1030306967b406333d66d149f9e81367dcf5c028ae"
 seal_version = "V2"
 seal_mode = "open"
@@ -11873,7 +11936,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 556
+seq = 559
 file_id = "omnicode.open_source_era.era.cli"
 file_path = ".[open-source-era]/era/cli.go"
 group_tag = "omnicode.open_source_era"
@@ -11884,7 +11947,7 @@ web_coord = "C50.39[-000-]"
 principle = """\
   An orderly command steward verifies every table and inquiry cleanly before starting work."""
 pair_hash = "be638b203a43d95e1666a4f26a722a57044152a672dd0996c8c2b699ad35441a"
-chain_hash = "e7f1d12df5f19cba0855f4b32c26e2113a532206916296239ef8d79e01c86063"
+chain_hash = "789dcfc18c665bd30247c215736adfff02b0420b03fa62e5700ab624456510da"
 seal = "OMNI-SEAL-V2:O:38c398a23ebf0f4ba803c926:e26499b1dd8cd31a07caf321f300292a0a7737a4e926e1a1"
 seal_version = "V2"
 seal_mode = "open"
@@ -11894,7 +11957,7 @@ shape_digest = "6b99dc02ea15e170"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 557
+seq = 560
 file_id = "omnicode.open_source_era.era.guard"
 file_path = ".[open-source-era]/era/guard.go"
 group_tag = "omnicode.open_source_era"
@@ -11905,7 +11968,7 @@ web_coord = "C51.34[-0-+0]"
 principle = """\
   A watchful gatekeeper checks memory headroom and registers credentials without exposing keys."""
 pair_hash = "d8ff2824e9ee7d8e7781428bb695c01273f9ccfd1ab0a13d574631bd3dc77ac2"
-chain_hash = "9ade84bf984abf14335adced8c53abc2144d572ddd439ff3b178cb35c653cbf8"
+chain_hash = "dcb9b953f6ceb1fe7ad425e5e51f8093d06e4216adf1c9da67c16c201e2cae7e"
 seal = "OMNI-SEAL-V2:O:44966e9b498ffdd329347ff3:a7bdc97d091da2535007584128f22ee19f6b7f8c5ad5a80b"
 seal_version = "V2"
 seal_mode = "open"
@@ -11915,7 +11978,7 @@ shape_digest = "bc4e0e9c3247e4d4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 558
+seq = 561
 file_id = "omnicode.open_source_era.era.memory"
 file_path = ".[open-source-era]/era/memory.go"
 group_tag = "omnicode.open_source_era"
@@ -11926,7 +11989,7 @@ web_coord = "C37.159[0+++-]"
 principle = """\
   Durable wisdom writes distilled memorials into an indexed book rather than trusting breath."""
 pair_hash = "69c16a29c12de036e85bc9fbb4fd1344d1c8e1dbaf0566f5e1c8b53ae54403a2"
-chain_hash = "df238f3ba2f1d7e657b962e6a315ead7766be0dfd6d82e589e002147058f2052"
+chain_hash = "c4266db32602098ce2c9218bf4705955695dd5b2659a7de014b7f5239f11ef43"
 seal = "OMNI-SEAL-V2:O:fc9e88ff9f48707fb14ff170:6b9deeaa90e97aeda8e9aca1ee6664361961c805d7991a63"
 seal_version = "V2"
 seal_mode = "open"
@@ -11936,7 +11999,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 559
+seq = 562
 file_id = "omnicode.open_source_era.era.memory_mcp"
 file_path = ".[open-source-era]/era/memory_mcp.go"
 group_tag = "omnicode.open_source_era"
@@ -11947,7 +12010,7 @@ web_coord = "C16.133[00++0]"
 principle = """\
   Disciplined inquiry searches stored generations by structured call rather than carrying all."""
 pair_hash = "454f1db9d87d807e5770d6429431ed21f141675c42c2b2f3d86855ef9438641a"
-chain_hash = "8e881b0a31564e87af7a237af0b7ec3059e4129b84d4eb8e82be27d3704ce5c4"
+chain_hash = "0c24a9357b3d33ceb4e8f14c9c88a2cd1f44c1fbc94e810a51b57591f6c5a830"
 seal = "OMNI-SEAL-V2:O:6620a8346062f1e7a1707bc6:556feea2c7e944966aa8e757626138f562001fe4457e8dc6"
 seal_version = "V2"
 seal_mode = "open"
@@ -11957,7 +12020,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 560
+seq = 563
 file_id = "omnicode.open_source_era.era.proxy"
 file_path = ".[open-source-era]/era/proxy.go"
 group_tag = "omnicode.open_source_era"
@@ -11968,7 +12031,7 @@ web_coord = "C30.54[-+---]"
 principle = """\
   When cloud links drop, the router walks a straight path down to local weights without failing."""
 pair_hash = "24ed1c77b9646b06e24a6933627bdaf2e53ca68a24bba41d9d3f477b9266c6e1"
-chain_hash = "199ba375df6f3fb293695c182ee10c5a8c0f84353500510df018b8ac593392c3"
+chain_hash = "a398cee6e4655b2ed8998f26b0eb49a3becf4feae58c3b84c8a7dfd92bc4fdce"
 seal = "OMNI-SEAL-V2:O:8474514a1422b31a5bdb75ec:42c19d5ab46dcddb1e5ca5ec7f90a018ddb49f1b3d229e1c"
 seal_version = "V2"
 seal_mode = "open"
@@ -11978,7 +12041,7 @@ shape_digest = "6b99dc02ea15e170"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 561
+seq = 564
 file_id = "omnicode.open_source_era.era.proxy_adapt"
 file_path = ".[open-source-era]/era/proxy_adapt.go"
 group_tag = "omnicode.open_source_era"
@@ -11989,7 +12052,7 @@ web_coord = "C69.67[-+000]"
 principle = """\
   A clear interpreter adapts speech cleanly across providers while preserving upright truth."""
 pair_hash = "bbeec29f467f8aaf3ba0880e1d3f4720c8ea67d93ca2fa553b6e5b13fe671ec9"
-chain_hash = "47bebabf7027127abaea9541fba80241b3b893fc835063411968fb81b8208f21"
+chain_hash = "86cabaed2b5c7028fc08be7aa023da84d0ca9c7c6fe59349f26c7a3f6212d105"
 seal = "OMNI-SEAL-V2:O:f184beff212a563dff406d73:cba9819c3f0f05e18400c4b2af2c78639cf1a22ae589ad12"
 seal_version = "V2"
 seal_mode = "open"
@@ -11999,7 +12062,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 562
+seq = 565
 file_id = "omnicode.open_source_era.era.types"
 file_path = ".[open-source-era]/era/types.go"
 group_tag = "omnicode.open_source_era"
@@ -12010,7 +12073,7 @@ web_coord = "C2.101[0-+-+]"
 principle = """\
   Every camp pitches by its own weighed standard so schemas, limits, and verdicts never drift."""
 pair_hash = "3c7378f91eda522029af4e43d2170f855063101faee55fd56bec13e2bf16d728"
-chain_hash = "adfaa77440d16e2b4605ae21d55b870c894b56b11ad385b6d1257b166ab67c00"
+chain_hash = "edbf659c4f0f598bf3d7843569029181275ddb0b63acba27b3d0411a07c19e89"
 seal = "OMNI-SEAL-V2:O:dc7782e4194cfbbdb831946d:c66914d64d143b5f3577646c199cd516ec1b3953c27da4d4"
 seal_version = "V2"
 seal_mode = "open"
@@ -12020,7 +12083,7 @@ shape_digest = "bc4e0e9c3247e4d4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 563
+seq = 566
 file_id = "omnicode.open_source_era.gomod"
 file_path = ".[open-source-era]/go.mod"
 group_tag = "omnicode.open_source_era"
@@ -12031,7 +12094,7 @@ web_coord = "C94.212[+0+0+]"
 principle = """\
   A disciplined foundation keeps the bridge module covenant pure and free of external bloat."""
 pair_hash = "370a0bf146d02b7436e16c5123b07c97dabaeccc8c640cf7ab117192ba6dad54"
-chain_hash = "3cf2ab0d52db8ef3ae818a4ac782de18319d87b310da2ff711504d67fd7e2dfc"
+chain_hash = "c5bc0675523eb99d2159c5db11ea3a71211a325fb6bea8d033cce271682d214d"
 seal = "OMNI-SEAL-V2:O:b4c90b7e080fd0ac7fddcfa4:b11fe6f7ab0a5f36de8c4cda5adead8ac9e5438e40b06843"
 seal_version = "V2"
 seal_mode = "open"
@@ -12041,7 +12104,7 @@ shape_digest = "1e4d83dbebf9eb19"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 564
+seq = 567
 file_id = "omnicode.open_source_era.tests.unit"
 file_path = ".[open-source-era]/tests/unit/era_test.go"
 group_tag = "omnicode.open_source_era"
@@ -12052,7 +12115,7 @@ web_coord = "C76.160[0+++0]"
 principle = """\
   Every route, clamp, and secret filter must survive simulated outage trials before live duty."""
 pair_hash = "c1a7f63aa0c8ab37f2ebe1a51c4e6cc30d6936ffad40035fea3c2871920ad075"
-chain_hash = "7714c0bf348b986af7abfc96040f18a187848bd85fde5b969a55d38a7478b36a"
+chain_hash = "c21a271e3dbb61da38532d0231fb263d0da643a5daab8c84d6be76b06f490d7c"
 seal = "OMNI-SEAL-V2:O:7793bda1920493c7a4904a26:d076530369cf1ec46ac80baab1e67284e89592cb7216e9a1"
 seal_version = "V2"
 seal_mode = "open"
@@ -12062,7 +12125,7 @@ shape_digest = "fb4c5b31f3a2f18a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 565
+seq = 568
 file_id = "omnicode.open_source_era.era.cognition"
 file_path = "omnicode/.[open-source-era]/era/cognition.go"
 group_tag = "omnicode.open_source_era"
@@ -12073,7 +12136,7 @@ web_coord = "C53.221[++-0+]"
 principle = """\
   Wisdom sets thought in explicit building-block order and knits living joints without cycles."""
 pair_hash = "12197c3b082ddc02b2823e627b79d484028a9cbfe614be405f9fed32bb08ea07"
-chain_hash = "d69fbe304728b3f8698a77d498333f1faef76f5e48a660b1ed0303586a62a5fe"
+chain_hash = "3c14efbeaf6ea1c458cf5abb898a3686d6e4b3f0d147571316cec9c0904300e2"
 seal = "OMNI-SEAL-V2:O:25035a63f141e8c82d1012e0:466267861435ca653d9f910a55f3102c7be83a00a5b99c3c"
 seal_version = "V2"
 seal_mode = "open"
@@ -12083,7 +12146,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 566
+seq = 569
 file_id = "omnicode.open_source_era.era.context_sync"
 file_path = "omnicode/.[open-source-era]/era/context_sync.go"
 group_tag = "omnicode.open_source_era"
@@ -12095,7 +12158,7 @@ principle = """\
   Carry compact memorial stones on active shoulders while storing full chronicles safely on \
   disk."""
 pair_hash = "42bb4104b7b6167ba43333216d1854d57ffcd8c0e0faaeda80a6d22211e9b2cb"
-chain_hash = "24b63aac33cb0b8cbea0b2b58a083d59ec349565cf1a9b43f2f60d3a37fe7fd5"
+chain_hash = "c11856d24126e101eebfeb1c8d3d6501c669ef46c296f45ecff0ba93ff06f5d4"
 seal = "OMNI-SEAL-V2:O:a5944e5029de22067d272574:d1759fcf26a4073ee32b98bd41281737d6add8b89d8acd59"
 seal_version = "V2"
 seal_mode = "open"
@@ -12105,7 +12168,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 567
+seq = 570
 file_id = "omnicode.open_source_era.era.toolbelt"
 file_path = "omnicode/.[open-source-era]/era/toolbelt.go"
 group_tag = "omnicode.open_source_era"
@@ -12116,7 +12179,7 @@ web_coord = "C10.132[00++-]"
 principle = """\
   Never strip a craftsman of working tools when changing vocal substrates; equip cleanly."""
 pair_hash = "5f3dfe9b5c44f96e9245b922a8d8fed042657f6b315b5b1bbe87b1cdc0e29b31"
-chain_hash = "c082e402dbe3dad47205af24abaa0642a346de3b69ce5020b8b4f167531063ba"
+chain_hash = "cf4ff838c0259d379c05aa1457a558f9d5de3e920ea3c64037c24ec42288ef8b"
 seal = "OMNI-SEAL-V2:O:35c436e664f308609469a4ee:9b57244204bc1e9cd60075ef5cf898fe290d199737adc7eb"
 seal_version = "V2"
 seal_mode = "open"
@@ -12126,7 +12189,7 @@ shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 568
+seq = 571
 file_id = "omnicode.open_source_era.era.transcript"
 file_path = "omnicode/.[open-source-era]/era/transcript.go"
 group_tag = "omnicode.open_source_era"
@@ -12137,7 +12200,7 @@ web_coord = "C22.38[-00-+]"
 principle = """\
   Keep every living conversation written plainly so human stewards can read it without JSON."""
 pair_hash = "c6d91676c58890f667e416648a35d4ba4edc6d1d9e3c0c31d962993c2f9ea545"
-chain_hash = "a3a96f0a1c8b86f016b44d11134d81e9d369b1ed416fc7337da6fbca959e37f2"
+chain_hash = "12d2f8bcc883db177236fe9f00c9214f89b8954417e15f5066627a41b82926bb"
 seal = "OMNI-SEAL-V2:O:ee295ca62c1c816987150c66:c1110ed8904240d465982eabd9498b8e30516c98c2f58bf8"
 seal_version = "V2"
 seal_mode = "open"
@@ -12146,9 +12209,9 @@ third_coord = "C52.36[-00--]"
 shape_digest = "5f629f9ba427f80e"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: omnicode.root.docs (2 files, seq 569..570) ---
+# --- GROUP: omnicode.root.docs (2 files, seq 572..573) ---
 [[seals]]
-seq = 569
+seq = 572
 file_id = "omnicode.root.publication_cover"
 file_path = "README.adoc"
 group_tag = "omnicode.root.docs"
@@ -12158,7 +12221,7 @@ kjv_coord = "C21.125[000++]"
 web_coord = "C88.111[00-0-]"
 principle = "Inscribed doorposts and measured gates orient every builder entering the house"
 pair_hash = "1465b0152bfd3f5067ed1b6c1dc0edbf7d9fb52a8be50782a74a70b201043ceb"
-chain_hash = "e719e60ed18f1126b5804304caf82a35dabc474dd26f92c8de6799bf912c0d8c"
+chain_hash = "98703d927be81c6217aa58a9abf8361a9891bc478a06891d41949c92d1679500"
 seal = "OMNI-SEAL-V2:O:6b25ef527d39a0cee1268a9b:0cb1f2be4b04082fc0c290573def6e9fbabf4cadc997290e"
 seal_version = "V2"
 seal_mode = "open"
@@ -12168,7 +12231,7 @@ shape_digest = "a100066922918a07"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 570
+seq = 573
 file_id = "omnicode.root.readme"
 file_path = "omnicode/README.md"
 group_tag = "omnicode.root.docs"
@@ -12179,7 +12242,7 @@ web_coord = "C60.235[+++-0]"
 principle = """\
   An ordered clean-room storefront displays verified truth plainly from every door of the house."""
 pair_hash = "69a2028555b8309768e193e65f277f5363893f84184f4b8e66bcb82a7503d0a5"
-chain_hash = "04cfa172a283f7cfc7501d9e8046c033e10c839c4b911a87fad19b7802597c4a"
+chain_hash = "ebfaae96147eb5c55c567b541a467fe10a9f63a2052ef1a75647c8dd435ab35f"
 seal = "OMNI-SEAL-V2:O:a4badd70afd19064abfb6313:869959bff651ad159e5a4ef546a9805ca361528407b41668"
 seal_version = "V2"
 seal_mode = "open"
@@ -13243,9 +13306,9 @@ files = [
 ]
 
 [groups.track7_validator_omnicheck]
-member_count = 96
+member_count = 99
 cube_span = "C8..C127"
-group_chain_hash = "4a918ee64d3b86a5d4b7ff294ea30bf24fa6a47d2c57aea3e2306cc01a626fe6"
+group_chain_hash = "3977c10fd4f5931a054f77863249a462033a3875b9f2048fc46108d14f063e05"
 books = [
   "1 Chronicles",
   "1 Corinthians",
@@ -13385,6 +13448,9 @@ files = [
   "omnicode.track7.validator.omnicheck.tests.unit.auditors.framework.metadata",
   "omnicode.track7.validator.omnicheck.tests.unit.auditors.framework",
   "omnicode.track7.validator.omnicheck.tests.unit.auditors.framework.opening",
+  "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages",
+  "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages.omnicode",
+  "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages.traditional",
   "omnicode.track7.validator.omnicheck.tests.unit.core",
   "omnicode.track7.validator.omnicheck.tests.unit",
   "omnicode.track7.validator.omnicheck.tests.unit.rules",
@@ -13726,7 +13792,7 @@ files = [
 # || | DOC: HOW  - `[audit.ledger]` carries machine-readable expected counts for `ScriptureLedger`.                     | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Ledger Bounds ([audit.ledger]) ]--------------------------------------------------- | || [A.1.1] BOUNDS  ||
 [audit.ledger]                                                                                                        # | || [A.1.1] LDG_TB  ||
-expected_entries = 570                                                                                                # | || [A.1.1] EXP_ENT ||
+expected_entries = 573                                                                                                # | || [A.1.1] EXP_ENT ||
 expected_groups = 51                                                                                                  # | || [A.1.1] EXP_GRP ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Seal Rejection) | Z=0 ]----------------------------------+ || [A.2] VALIDATE  ||

@@ -11,22 +11,22 @@
 // @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-12-24
+// @updated       2026-12-27
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Format Auditors (`omnicheck::auditors`)
-// @role          Mount 9 Per-Auditor *_unit.rs Modules & Verify Suite Registry
+// @role          Mount 1:1 `framework/`, `languages/` & `track/` Unit Suites
 // @maturity      Rev 5 4-Section Ontological Test Module
 // @chassis       zero-deps | Rust 2024 std-only
 // @scale         O(1) registry invariant verification
-// @seams         tests_unit_of: src/auditors/mod.rs + 9 submodule auditors
+// @seams         tests_unit_of: src/auditors/{mod.rs, framework/, languages/, track/}
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Exact 1:1 submodule pairing for all 9 format auditors.
+//                2. Exact 1:1 mirror topology for `framework/`, `languages/` & `track/`.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
-//   Mirrors `src/auditors/mod.rs` by mounting dedicated `*_unit.rs` files for
-//   `adoc`, `toml`, `tablet`, `frame`, `slate`, `rust_src`, `c_src`,
-//   `omni_tape`, and `track`, verifying `ACTIVE_AUDITORS` cascades cleanly.
+//   Mirrors `src/auditors/` 1:1 by mounting `framework/`, `languages/`
+//   (`traditional/` + `omnicode/`), and `track/` unit suites, verifying
+//   `ACTIVE_AUDITORS` cascades cleanly across every active format auditor.
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   Keeps tests organized one-for-one with each format auditor so every
@@ -40,36 +40,12 @@
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Fourteen 1:1 Per-Auditor Unit Modules & Portal Imports )
+// ( 1:1 Mirror Submodules: framework, languages & track + Portal Imports )
 // =============================================================================
 
-#[path = "adoc/adoc_unit.rs"]
-mod adoc_unit;
-#[path = "c_src/c_src_unit.rs"]
-mod c_src_unit;
-#[path = "cmake/cmake_unit.rs"]
-mod cmake_unit;
-#[path = "frame/frame_unit.rs"]
-mod frame_unit;
 pub mod framework;
-#[path = "go_src/go_src_unit.rs"]
-mod go_src_unit;
-#[path = "makefile/makefile_unit.rs"]
-mod makefile_unit;
-#[path = "md/md_unit.rs"]
-mod md_unit;
-#[path = "omni_tape/omni_tape_unit.rs"]
-mod omni_tape_unit;
-#[path = "rust_src/rust_src_unit.rs"]
-mod rust_src_unit;
-#[path = "slate/slate_unit.rs"]
-mod slate_unit;
-#[path = "tablet/tablet_unit.rs"]
-mod tablet_unit;
-#[path = "toml/toml_unit.rs"]
-mod toml_unit;
-#[path = "track/track_unit.rs"]
-mod track_unit;
+pub mod languages;
+pub mod track;
 
 use omnicheck::auditors::{
     ACTIVE_AUDITORS, AUDITORS_MODULE_ID, auditors_self_audit, auditors_suite_status,
