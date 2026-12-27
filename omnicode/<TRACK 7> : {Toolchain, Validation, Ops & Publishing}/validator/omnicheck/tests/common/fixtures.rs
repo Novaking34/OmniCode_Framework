@@ -113,27 +113,36 @@
 // || | ---[ O.2.1: Peer Helpers & Rung 1..5 Public Crate Bindings ([MIN/REQ]) ]--------------------------------------- | || [O.2.1] TARGET  ||
 // || | - - [ Group O.2.1.a: Peer Receipts/Guards & `omnicheck::{error,common,core,rules,scripture}` ] - - - - - - - -  | || [GRP] O.2.1.a   ||
 use std::path::Path;                                                                                                 // | || [O.2] USE_PATH  ||
-use super::assertions::{CleanWaterFilterReceipt, FILTER_TIER_FUNCTIONAL};                                            // | || [O.2] USE_ASR   ||
+use super::assertions::{                                                                                             // | || [O.2] USE_A0    ||
+    CleanWaterFilterReceipt, FILTER_TIER_FUNCTIONAL, FILTER_TIER_INTEGRATED, FILTER_TIER_SYSTEM,                     // | || [O.2] USE_A1    ||
+    FILTER_TIER_UNIT, can_advance_filter_stage,                                                                      // | || [O.2] USE_A2    ||
+};                                                                                                                   // | || [O.2] USE_AE    ||
 use super::workspace::TempDirGuard;                                                                                  // | || [O.2] USE_WSP   ||
 use omnicheck::common::{                                                                                             // | || [O.2] USE_C0    ||
-    COMMON_CRATE_BATON_RUNG2, COMMON_FULL_MASK, common_proof_sheet, find_non_ascii,                                  // | || [O.2] USE_C1    ||
+    COMMON_CRATE_BATON_RUNG2, COMMON_FULL_MASK, SOVEREIGN_VAULT_COLS, common_proof_sheet,                            // | || [O.2] USE_C1    ||
+    find_non_ascii, parse_contract_kv_tokens, vault_proof_sheet,                                                     // | || [O.2] USE_C2    ||
 };                                                                                                                   // | || [O.2] USE_CE    ||
 use omnicheck::core::{                                                                                               // | || [O.2] USE_K0    ||
-    CORE_BATON_RUNG3, CheckReport, DIAG_CORE_NON_ASCII, T4Verdict, audit_common_hygiene,                             // | || [O.2] USE_K1    ||
-    core_proof_sheet,                                                                                                // | || [O.2] USE_K2    ||
+    AuditScope, CORE_BATON_RUNG3, CheckReport, DIAG_CORE_CRLF_LINE_ENDING, DIAG_CORE_NON_ASCII,                      // | || [O.2] USE_K1    ||
+    DefaultHygieneRulers, ScopeMode, Severity, T4Verdict, audit_common_hygiene,                                      // | || [O.2] USE_K2    ||
+    audit_common_hygiene_scoped, core_proof_sheet,                                                                   // | || [O.2] USE_K3    ||
 };                                                                                                                   // | || [O.2] USE_KE    ||
 use omnicheck::error::{                                                                                              // | || [O.2] USE_E0    ||
-    DIAG_BUILD_MODA_PROCEED, DIAG_DAR_EMPTY_HINT, DiagDomain, DiagLevel, ERROR_CRATE_BATON_RUNG1,                    // | || [O.2] USE_E1    ||
-    ERROR_FULL_MASK, OmniDiagCode, Tryte5Trunk, error_proof_sheet,                                                   // | || [O.2] USE_E2    ||
+    DIAG_BUILD_MODA_PROCEED, DIAG_DAR_EMPTY_HINT, DarRepairTicket, DarRepairTier, DiagCoord,                         // | || [O.2] USE_E1    ||
+    DiagDomain, DiagLevel, ERROR_CRATE_BATON_RUNG1, ERROR_FULL_MASK, OmniDiagCode, Tryte5Trunk,                      // | || [O.2] USE_E2    ||
+    codes_proof_sheet, error_proof_sheet,                                                                            // | || [O.2] USE_E3    ||
 };                                                                                                                   // | || [O.2] USE_EE    ||
 use omnicheck::rules::{                                                                                              // | || [O.2] USE_R0    ||
     DIAG_RULE_PARITY_IO_MISSING, RULES_CRATE_BATON_RUNG4, RULES_FULL_MASK, RuleSet,                                  // | || [O.2] USE_R1    ||
-    load_ruleset_from_dir, rules_proof_sheet,                                                                        // | || [O.2] USE_R2    ||
+    load_ruleset_from_dir, parse_structural_rulers_tablet, parse_structural_rulers_toml,                             // | || [O.2] USE_R2    ||
+    rules_proof_sheet,                                                                                               // | || [O.2] USE_R3    ||
 };                                                                                                                   // | || [O.2] USE_RE    ||
 use omnicheck::scripture::{                                                                                          // | || [O.2] USE_S0    ||
     SCRIPTURE_CRATE_BATON_RUNG5, SCRIPTURE_FULL_MASK, canon::CANON_TOTAL_BOOKS,                                      // | || [O.2] USE_S1    ||
     cipher_seam::{CipherAvailability, CipherSeamStatus, eval_cipher_seam_status},                                    // | || [O.2] USE_S2    ||
-    cube::coord_from_ordinal, scripture_proof_sheet, store::prelock_sentinel_for_trite,                              // | || [O.2] USE_S3    ||
+    crypto::is_valid_v2_seal_syntax, cube::coord_from_ordinal,                                                       // | || [O.2] USE_S3    ||
+    ledger_toml::parse_ledger_toml_entries, scripture_proof_sheet,                                                   // | || [O.2] USE_S4    ||
+    store::prelock_sentinel_for_trite,                                                                               // | || [O.2] USE_S5    ||
 };                                                                                                                 // ==| || [O.2] USE_SE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Fixture Pins, Screen Count & Codes | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
@@ -516,35 +525,343 @@ pub fn screen_stage1_scripture_baseline() -> CleanWaterFilterReceipt {          
         s4,                                                                                                          // | || [B.2] SS_R8     ||
     )                                                                                                                // | || [B.2] SS_RE     ||
 }                                                                                                                    // | || [B.2] FN_SSE    ||
+/**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 1 (`src/error/`).
+ *
+ * Gates on `screen_stage1_error_baseline()` and proves corrupted Tryte5 `242` withholds baton.
+ */                                                                                                                  // | || [B.2] DOC_S2E   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2E    ||
+pub fn screen_stage2_error_baseline() -> CleanWaterFilterReceipt {                                                   // | || [B.2] FN_S2E    ||
+    let prev = screen_stage1_error_baseline();                                                                       // | || [B.2] S2E_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2E_S1    ||
+    let bad = OmniDiagCode {                                                                                         // | || [B.2] S2E_B0    ||
+        level: DiagLevel::Error,                                                                                     // | || [B.2] S2E_B1    ||
+        domain: DiagDomain::Core,                                                                                    // | || [B.2] S2E_B2    ||
+        subcode: 101,                                                                                                // | || [B.2] S2E_B3    ||
+        tryte5_trunk: 242,                                                                                           // | || [B.2] S2E_B4    ||
+    };                                                                                                               // | || [B.2] S2E_BE    ||
+    let bps = codes_proof_sheet(Some(&bad));                                                                         // | || [B.2] S2E_BP    ||
+    let s2 = if bps.earned_baton == 0 && bps.escalation_code == 101 { 1 } else { -1 };                               // | || [B.2] S2E_S2    ||
+    let ps = error_proof_sheet(ERROR_FULL_MASK);                                                                     // | || [B.2] S2E_PS    ||
+    let s3 = if ps.validity == 1 && ps.criteria_mask == 0x000F { 1 } else { -1 };                                    // | || [B.2] S2E_S3    ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] S2E_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2E_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2E_R1    ||
+        ERROR_FULL_MASK as u16,                                                                                      // | || [B.2] S2E_R2    ||
+        4,                                                                                                           // | || [B.2] S2E_R3    ||
+        ERROR_CRATE_BATON_RUNG1,                                                                                     // | || [B.2] S2E_R4    ||
+        s1,                                                                                                          // | || [B.2] S2E_R5    ||
+        s2,                                                                                                          // | || [B.2] S2E_R6    ||
+        s3,                                                                                                          // | || [B.2] S2E_R7    ||
+        s4,                                                                                                          // | || [B.2] S2E_R8    ||
+    )                                                                                                                // | || [B.2] S2E_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2EE   ||
+/**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 2 (`src/common/`).
+ *
+ * Gates on `screen_stage1_common_baseline()` and verifies Option A vault + contract tokens.
+ */                                                                                                                  // | || [B.2] DOC_S2C   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2C    ||
+pub fn screen_stage2_common_baseline() -> CleanWaterFilterReceipt {                                                  // | || [B.2] FN_S2C    ||
+    let prev = screen_stage1_common_baseline();                                                                      // | || [B.2] S2C_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2C_S1    ||
+    let vps = vault_proof_sheet(None, SOVEREIGN_VAULT_COLS);                                                         // | || [B.2] S2C_VP    ||
+    let s2 = if vps.earned_baton != 0 && vps.validity == 1 { 1 } else { -1 };                                        // | || [B.2] S2C_S2    ||
+    let kvs = parse_contract_kv_tokens("class=rust_body.unit_test | no_leak=true");                                  // | || [B.2] S2C_KV    ||
+    let s3 = if kvs.as_ref().is_some_and(|p| p.len() == 2) { 1 } else { -1 };                                        // | || [B.2] S2C_S3    ||
+    let ps = common_proof_sheet(COMMON_FULL_MASK);                                                                   // | || [B.2] S2C_PS    ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] S2C_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2C_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2C_R1    ||
+        COMMON_FULL_MASK as u16,                                                                                     // | || [B.2] S2C_R2    ||
+        4,                                                                                                           // | || [B.2] S2C_R3    ||
+        COMMON_CRATE_BATON_RUNG2,                                                                                    // | || [B.2] S2C_R4    ||
+        s1,                                                                                                          // | || [B.2] S2C_R5    ||
+        s2,                                                                                                          // | || [B.2] S2C_R6    ||
+        s3,                                                                                                          // | || [B.2] S2C_R7    ||
+        s4,                                                                                                          // | || [B.2] S2C_R8    ||
+    )                                                                                                                // | || [B.2] S2C_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2CE   ||
+/**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 3 (`src/core.rs`).
+ *
+ * Gates on `screen_stage1_core_baseline()` and verifies `BlockUnit` vs `WholeFile` CRLF trap.
+ */                                                                                                                  // | || [B.2] DOC_S2K   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2K    ||
+pub fn screen_stage2_core_baseline() -> CleanWaterFilterReceipt {                                                    // | || [B.2] FN_S2K    ||
+    let prev = screen_stage1_core_baseline();                                                                        // | || [B.2] S2K_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2K_S1    ||
+    let mut rep = CheckReport::default();                                                                            // | || [B.2] S2K_RP    ||
+    let rulers = DefaultHygieneRulers;                                                                               // | || [B.2] S2K_RL    ||
+    let _ = audit_common_hygiene_scoped(                                                                             // | || [B.2] S2K_A0    ||
+        Path::new("stage2_crlf.rs"),                                                                                 // | || [B.2] S2K_A1    ||
+        sample_crlf_bytes(),                                                                                         // | || [B.2] S2K_A2    ||
+        true,                                                                                                        // | || [B.2] S2K_A3    ||
+        &rulers,                                                                                                     // | || [B.2] S2K_A4    ||
+        AuditScope::WholeFile,                                                                                       // | || [B.2] S2K_A5    ||
+        &mut rep,                                                                                                    // | || [B.2] S2K_A6    ||
+    );                                                                                                               // | || [B.2] S2K_AE    ||
+    let s2 = if rep.has_diag_code(DIAG_CORE_CRLF_LINE_ENDING) { 1 } else { -1 };                                     // | || [B.2] S2K_S2    ||
+    let s3 = if ScopeMode::parse("block") == Ok(ScopeMode::Block) { 1 } else { -1 };                                 // | || [B.2] S2K_S3    ||
+    let ps = core_proof_sheet(true);                                                                                 // | || [B.2] S2K_PS    ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] S2K_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2K_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2K_R1    ||
+        0x0001,                                                                                                      // | || [B.2] S2K_R2    ||
+        4,                                                                                                           // | || [B.2] S2K_R3    ||
+        CORE_BATON_RUNG3,                                                                                            // | || [B.2] S2K_R4    ||
+        s1,                                                                                                          // | || [B.2] S2K_R5    ||
+        s2,                                                                                                          // | || [B.2] S2K_R6    ||
+        s3,                                                                                                          // | || [B.2] S2K_R7    ||
+        s4,                                                                                                          // | || [B.2] S2K_R8    ||
+    )                                                                                                                // | || [B.2] S2K_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2KE   ||
+/**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 4 (`src/rules/`).
+ *
+ * Gates on `screen_stage1_rules_baseline()` and verifies `.toml`/`.tablet` ruler skew polarity.
+ */                                                                                                                  // | || [B.2] DOC_S2R   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2R    ||
+pub fn screen_stage2_rules_baseline() -> CleanWaterFilterReceipt {                                                   // | || [B.2] FN_S2R    ||
+    let prev = screen_stage1_rules_baseline();                                                                       // | || [B.2] S2R_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2R_S1    ||
+    let mut r_tm = RuleSet::builtin_rev5();                                                                          // | || [B.2] S2R_TM    ||
+    let mut r_tb = RuleSet::builtin_rev5();                                                                          // | || [B.2] S2R_TB    ||
+    let ok_tm = parse_structural_rulers_toml(sample_minimal_rulers_toml().as_bytes(), &mut r_tm);                    // | || [B.2] S2R_PT    ||
+    let ok_tb =                                                                                                      // | || [B.2] S2R_PB0   ||
+        parse_structural_rulers_tablet(sample_minimal_rulers_tablet(true).as_bytes(), &mut r_tb);                    // | || [B.2] S2R_PB1   ||
+    let s2 = if ok_tm.is_ok() && ok_tb.is_ok() && r_tm.max_line_cols != r_tb.max_line_cols {                         // | || [B.2] S2R_S2A   ||
+        1                                                                                                            // | || [B.2] S2R_S2B   ||
+    } else {                                                                                                         // | || [B.2] S2R_S2C   ||
+        -1                                                                                                           // | || [B.2] S2R_S2D   ||
+    };                                                                                                               // | || [B.2] S2R_S2E   ||
+    let ps = rules_proof_sheet(RULES_FULL_MASK);                                                                     // | || [B.2] S2R_PS    ||
+    let s3 = if ps.validity == 1 && ps.criteria_mask == 0x000F { 1 } else { -1 };                                    // | || [B.2] S2R_S3    ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] S2R_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2R_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2R_R1    ||
+        RULES_FULL_MASK as u16,                                                                                      // | || [B.2] S2R_R2    ||
+        4,                                                                                                           // | || [B.2] S2R_R3    ||
+        RULES_CRATE_BATON_RUNG4,                                                                                     // | || [B.2] S2R_R4    ||
+        s1,                                                                                                          // | || [B.2] S2R_R5    ||
+        s2,                                                                                                          // | || [B.2] S2R_R6    ||
+        s3,                                                                                                          // | || [B.2] S2R_R7    ||
+        s4,                                                                                                          // | || [B.2] S2R_R8    ||
+    )                                                                                                                // | || [B.2] S2R_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2RE   ||
+/**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 5 (`src/scripture/`).
+ *
+ * Gates on `screen_stage1_scripture_baseline()` and verifies V2 seal syntax polarity + seam.
+ */                                                                                                                  // | || [B.2] DOC_S2S   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2S    ||
+pub fn screen_stage2_scripture_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S2S    ||
+    let prev = screen_stage1_scripture_baseline();                                                                   // | || [B.2] S2S_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2S_S1    ||
+    let good_v2 = format!("OMNI-SEAL-V2:O:{}:{}", "a".repeat(24), "b".repeat(48));                                   // | || [B.2] S2S_V2    ||
+    let s2 = if is_valid_v2_seal_syntax(&good_v2) && !is_valid_v2_seal_syntax("BAD-TOKEN") {                         // | || [B.2] S2S_S2A   ||
+        1                                                                                                            // | || [B.2] S2S_S2B   ||
+    } else {                                                                                                         // | || [B.2] S2S_S2C   ||
+        -1                                                                                                           // | || [B.2] S2S_S2D   ||
+    };                                                                                                               // | || [B.2] S2S_S2E   ||
+    let ps = scripture_proof_sheet(SCRIPTURE_FULL_MASK);                                                             // | || [B.2] S2S_PS    ||
+    let s3 = if ps.validity == 1 && ps.criteria_mask == 0x000F { 1 } else { -1 };                                    // | || [B.2] S2S_S3    ||
+    let s4 = if ps.earned_baton != 0 && ps.t4_verdict >= 0 { 1 } else { -1 };                                        // | || [B.2] S2S_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2S_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2S_R1    ||
+        SCRIPTURE_FULL_MASK as u16,                                                                                  // | || [B.2] S2S_R2    ||
+        8,                                                                                                           // | || [B.2] S2S_R3    ||
+        SCRIPTURE_CRATE_BATON_RUNG5,                                                                                 // | || [B.2] S2S_R4    ||
+        s1,                                                                                                          // | || [B.2] S2S_R5    ||
+        s2,                                                                                                          // | || [B.2] S2S_R6    ||
+        s3,                                                                                                          // | || [B.2] S2S_R7    ||
+        s4,                                                                                                          // | || [B.2] S2S_R8    ||
+    )                                                                                                                // | || [B.2] S2S_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2SE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 1 (`error <-> core`).
+ *
+ * Gates on `screen_stage2_error_baseline()` and verifies `DarRepairTicket -> CheckReport`.
+ */                                                                                                                  // | || [B.2] DOC_S3E   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3E    ||
+pub fn screen_stage3_error_baseline() -> CleanWaterFilterReceipt {                                                   // | || [B.2] FN_S3E    ||
+    let prev = screen_stage2_error_baseline();                                                                       // | || [B.2] S3E_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3E_S1    ||
+    let mut rep = CheckReport::default();                                                                            // | || [B.2] S3E_RP    ||
+    let tkt = DarRepairTicket::new(                                                                                  // | || [B.2] S3E_T0    ||
+        DIAG_CORE_NON_ASCII,                                                                                         // | || [B.2] S3E_T1    ||
+        DiagCoord::at_line(3),                                                                                       // | || [B.2] S3E_T2    ||
+        DarRepairTier::Tier1Mechanical,                                                                              // | || [B.2] S3E_T3    ||
+        "Strip non-ASCII byte",                                                                                      // | || [B.2] S3E_T4    ||
+        None,                                                                                                        // | || [B.2] S3E_T5    ||
+    );                                                                                                               // | || [B.2] S3E_TE    ||
+    rep.push_dar_issue(Path::new("s3.rs"), Some(3), Severity::Error, tkt, "non-ascii");                              // | || [B.2] S3E_PD    ||
+    let s2 = if rep.has_diag_code(DIAG_CORE_NON_ASCII)                                                               // | || [B.2] S3E_S2A   ||
+        && rep.first_dar_ticket(DIAG_CORE_NON_ASCII).is_some()                                                       // | || [B.2] S3E_S2B   ||
+    {                                                                                                                // | || [B.2] S3E_S2C   ||
+        1                                                                                                            // | || [B.2] S3E_S2D   ||
+    } else {                                                                                                         // | || [B.2] S3E_S2E   ||
+        -1                                                                                                           // | || [B.2] S3E_S2F   ||
+    };                                                                                                               // | || [B.2] S3E_S2    ||
+    let s3 = if rep.verdict() == T4Verdict::Rollback { 1 } else { -1 };                                              // | || [B.2] S3E_S3    ||
+    let s4 = if prev.earned_baton != 0 { 1 } else { -1 };                                                            // | || [B.2] S3E_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3E_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3E_R1    ||
+        ERROR_FULL_MASK as u16,                                                                                      // | || [B.2] S3E_R2    ||
+        4,                                                                                                           // | || [B.2] S3E_R3    ||
+        ERROR_CRATE_BATON_RUNG1,                                                                                     // | || [B.2] S3E_R4    ||
+        s1,                                                                                                          // | || [B.2] S3E_R5    ||
+        s2,                                                                                                          // | || [B.2] S3E_R6    ||
+        s3,                                                                                                          // | || [B.2] S3E_R7    ||
+        s4,                                                                                                          // | || [B.2] S3E_R8    ||
+    )                                                                                                                // | || [B.2] S3E_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3EE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 2 (`common/` pipeline).
+ *
+ * Gates on `screen_stage2_common_baseline()` and chains `ascii + vault + contracts`.
+ */                                                                                                                  // | || [B.2] DOC_S3C   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3C    ||
+pub fn screen_stage3_common_baseline() -> CleanWaterFilterReceipt {                                                  // | || [B.2] FN_S3C    ||
+    let prev = screen_stage2_common_baseline();                                                                      // | || [B.2] S3C_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3C_S1    ||
+    let s2 = if find_non_ascii(sample_clean_rust().as_bytes()).is_none() { 1 } else { -1 };                          // | || [B.2] S3C_S2    ||
+    let kvs = parse_contract_kv_tokens("archetype=rust_metadata.unit_test | seal=V2");                               // | || [B.2] S3C_KV    ||
+    let s3 = if kvs.as_ref().is_some_and(|p| p.len() == 2) { 1 } else { -1 };                                        // | || [B.2] S3C_S3    ||
+    let s4 = if prev.earned_baton != 0 { 1 } else { -1 };                                                            // | || [B.2] S3C_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3C_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3C_R1    ||
+        COMMON_FULL_MASK as u16,                                                                                     // | || [B.2] S3C_R2    ||
+        4,                                                                                                           // | || [B.2] S3C_R3    ||
+        COMMON_CRATE_BATON_RUNG2,                                                                                    // | || [B.2] S3C_R4    ||
+        s1,                                                                                                          // | || [B.2] S3C_R5    ||
+        s2,                                                                                                          // | || [B.2] S3C_R6    ||
+        s3,                                                                                                          // | || [B.2] S3C_R7    ||
+        s4,                                                                                                          // | || [B.2] S3C_R8    ||
+    )                                                                                                                // | || [B.2] S3C_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3CE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 3 (`rules -> core`).
+ *
+ * Gates on `screen_stage2_core_baseline()` and runs `RuleSet::builtin_rev5()` into `core`.
+ */                                                                                                                  // | || [B.2] DOC_S3K   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3K    ||
+pub fn screen_stage3_core_baseline() -> CleanWaterFilterReceipt {                                                    // | || [B.2] FN_S3K    ||
+    let prev = screen_stage2_core_baseline();                                                                        // | || [B.2] S3K_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3K_S1    ||
+    let rs = RuleSet::builtin_rev5();                                                                                // | || [B.2] S3K_RS    ||
+    let mut rep = CheckReport::default();                                                                            // | || [B.2] S3K_RP    ||
+    let _ = audit_common_hygiene_scoped(                                                                             // | || [B.2] S3K_A0    ||
+        Path::new("s3_clean.rs"),                                                                                    // | || [B.2] S3K_A1    ||
+        sample_clean_rust().as_bytes(),                                                                              // | || [B.2] S3K_A2    ||
+        true,                                                                                                        // | || [B.2] S3K_A3    ||
+        &rs,                                                                                                         // | || [B.2] S3K_A4    ||
+        AuditScope::WholeFile,                                                                                       // | || [B.2] S3K_A5    ||
+        &mut rep,                                                                                                    // | || [B.2] S3K_A6    ||
+    );                                                                                                               // | || [B.2] S3K_AE    ||
+    let s2 = if rep.verdict() == T4Verdict::Proceed { 1 } else { -1 };                                               // | || [B.2] S3K_S2    ||
+    let s3 = if rs.max_line_cols == 100 && rs.banner_cols == 80 { 1 } else { -1 };                                   // | || [B.2] S3K_S3    ||
+    let s4 = if prev.earned_baton != 0 { 1 } else { -1 };                                                            // | || [B.2] S3K_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3K_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3K_R1    ||
+        0x0001,                                                                                                      // | || [B.2] S3K_R2    ||
+        4,                                                                                                           // | || [B.2] S3K_R3    ||
+        CORE_BATON_RUNG3,                                                                                            // | || [B.2] S3K_R4    ||
+        s1,                                                                                                          // | || [B.2] S3K_R5    ||
+        s2,                                                                                                          // | || [B.2] S3K_R6    ||
+        s3,                                                                                                          // | || [B.2] S3K_R7    ||
+        s4,                                                                                                          // | || [B.2] S3K_R8    ||
+    )                                                                                                                // | || [B.2] S3K_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3KE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 4 (`toml <-> tablet` parity).
+ *
+ * Gates on `screen_stage2_rules_baseline()` and confirms matching `.toml`/`.tablet` parse equal.
+ */                                                                                                                  // | || [B.2] DOC_S3R   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3R    ||
+pub fn screen_stage3_rules_baseline() -> CleanWaterFilterReceipt {                                                   // | || [B.2] FN_S3R    ||
+    let prev = screen_stage2_rules_baseline();                                                                       // | || [B.2] S3R_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3R_S1    ||
+    let mut r_tm = RuleSet::builtin_rev5();                                                                          // | || [B.2] S3R_TM    ||
+    let mut r_tb = RuleSet::builtin_rev5();                                                                          // | || [B.2] S3R_TB    ||
+    let ok_tm = parse_structural_rulers_toml(sample_minimal_rulers_toml().as_bytes(), &mut r_tm);                    // | || [B.2] S3R_PT    ||
+    let ok_tb =                                                                                                      // | || [B.2] S3R_PB0   ||
+        parse_structural_rulers_tablet(sample_minimal_rulers_tablet(false).as_bytes(), &mut r_tb);                   // | || [B.2] S3R_PB1   ||
+    let s2 = if ok_tm.is_ok() && ok_tb.is_ok() && r_tm.max_line_cols == r_tb.max_line_cols {                         // | || [B.2] S3R_S2A   ||
+        1                                                                                                            // | || [B.2] S3R_S2B   ||
+    } else {                                                                                                         // | || [B.2] S3R_S2C   ||
+        -1                                                                                                           // | || [B.2] S3R_S2D   ||
+    };                                                                                                               // | || [B.2] S3R_S2E   ||
+    let s3 = if r_tm.banner_cols == 80 && r_tb.banner_cols == 80 { 1 } else { -1 };                                  // | || [B.2] S3R_S3    ||
+    let s4 = if prev.earned_baton != 0 { 1 } else { -1 };                                                            // | || [B.2] S3R_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3R_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3R_R1    ||
+        RULES_FULL_MASK as u16,                                                                                      // | || [B.2] S3R_R2    ||
+        4,                                                                                                           // | || [B.2] S3R_R3    ||
+        RULES_CRATE_BATON_RUNG4,                                                                                     // | || [B.2] S3R_R4    ||
+        s1,                                                                                                          // | || [B.2] S3R_R5    ||
+        s2,                                                                                                          // | || [B.2] S3R_R6    ||
+        s3,                                                                                                          // | || [B.2] S3R_R7    ||
+        s4,                                                                                                          // | || [B.2] S3R_R8    ||
+    )                                                                                                                // | || [B.2] S3R_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3RE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 5 (`canon -> cube -> ledger`).
+ *
+ * Gates on `screen_stage2_scripture_baseline()` and parses an empty ledger TOML cleanly.
+ */                                                                                                                  // | || [B.2] DOC_S3S   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3S    ||
+pub fn screen_stage3_scripture_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S3S    ||
+    let prev = screen_stage2_scripture_baseline();                                                                   // | || [B.2] S3S_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3S_S1    ||
+    let entries = parse_ledger_toml_entries(b"# empty ledger\n");                                                    // | || [B.2] S3S_LD    ||
+    let s2 = if entries.as_ref().is_ok_and(Vec::is_empty) { 1 } else { -1 };                                         // | || [B.2] S3S_S2    ||
+    let c1 = coord_from_ordinal(1);                                                                                  // | || [B.2] S3S_C1    ||
+    let s3 = if CANON_TOTAL_BOOKS == 66 && c1.high == 0 && c1.low == 0 { 1 } else { -1 };                            // | || [B.2] S3S_S3    ||
+    let s4 = if prev.earned_baton != 0 { 1 } else { -1 };                                                            // | || [B.2] S3S_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3S_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3S_R1    ||
+        SCRIPTURE_FULL_MASK as u16,                                                                                  // | || [B.2] S3S_R2    ||
+        8,                                                                                                           // | || [B.2] S3S_R3    ||
+        SCRIPTURE_CRATE_BATON_RUNG5,                                                                                 // | || [B.2] S3S_R4    ||
+        s1,                                                                                                          // | || [B.2] S3S_R5    ||
+        s2,                                                                                                          // | || [B.2] S3S_R6    ||
+        s3,                                                                                                          // | || [B.2] S3S_R7    ||
+        s4,                                                                                                          // | || [B.2] S3S_R8    ||
+    )                                                                                                                // | || [B.2] S3S_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3SE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Deterministic Fixtures Status Evaluator | Z=0 ORACLE ]----------------------------------------+ || [B.3] ORACLE    ||
-// || | DOC: WHAT - Runs all 5 Stage-1 screens into `FixturesStatus` and maps faults onto `E-AUDT-0031..0033`.          | || [B.3] DOC_WHAT  ||
+// || | DOC: WHAT - Runs all 15 Stage-1..3 screens into `FixturesStatus` and maps faults onto `E-AUDT-0031..0033`.      | || [B.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Block 4 self-audit and Block 5 closing probes a non-panicking quad-state readiness verdict.   | || [B.3] DOC_WHY   ||
-// || | DOC: HOW  - Counts clear Stage-1 receipts (`5/5 -> Proceed`, `1..=4 -> Await`, `0 -> Rollback`).                | || [B.3] DOC_HOW   ||
-// || | ---[ B.3.1: Stage-1 Screen Rollup & DAR Code Mapper ([MIN/REQ]) ]---------------------------------------------- | || [B.3.1] ORACLE_F||
+// || | DOC: HOW  - Verifies 5/5 Stage-1, Stage-2, and Stage-3 receipts advance cleanly toward `FILTER_TIER_SYSTEM`.    | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Stage-1..3 Screen Rollup & DAR Code Mapper ([MIN/REQ]) ]------------------------------------------- | || [B.3.1] ORACLE_F||
 // || | - - [ Group B.3.1.a: Quad-State Screen Evaluation & Diagnostic Selector ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 /**
- * Evaluates all five Rung `1..5` Stage-1 baseline screens into [`FixturesStatus`].
+ * Evaluates all fifteen Rung `1..5` Stage-1..3 baseline screens into [`FixturesStatus`].
  *
  * # Diagnostic & DAR Codes
  * - Pin drift -> `Halt` (`[E-AUDT-0033 | Tryte5 243/0xF3 Halt]`)
- * - All 5 Stage-1 screens failed -> `Rollback` (`[E-AUDT-0032 | Tryte5 251/0xFB TrapParityCrc]`)
+ * - All 5 Stage-3 chains failed -> `Rollback` (`[E-AUDT-0032 | Tryte5 251/0xFB TrapParityCrc]`)
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_fixtures_status() -> FixturesStatus {                                                                    // | || [B.3] FN_EV     ||
     if FIXTURES_REV != 5 || FIXTURES_BATON_BIT != 0x04 || STAGE1_SCREEN_DOMAINS != 5 {                               // | || [B.3] EV_REV    ||
         return FixturesStatus::Halt;                                                                                 // | || [B.3] EV_HALT   ||
     }                                                                                                                // | || [B.3] EV_REVE   ||
-    let screens = [                                                                                                  // | || [B.3] EV_S0     ||
-        screen_stage1_error_baseline(),                                                                              // | || [B.3] EV_S1     ||
-        screen_stage1_common_baseline(),                                                                             // | || [B.3] EV_S2     ||
-        screen_stage1_core_baseline(),                                                                               // | || [B.3] EV_S3     ||
-        screen_stage1_rules_baseline(),                                                                              // | || [B.3] EV_S4     ||
-        screen_stage1_scripture_baseline(),                                                                          // | || [B.3] EV_S5     ||
+    let stage3_screens = [                                                                                           // | || [B.3] EV_S0     ||
+        screen_stage3_error_baseline(),                                                                              // | || [B.3] EV_S1     ||
+        screen_stage3_common_baseline(),                                                                             // | || [B.3] EV_S2     ||
+        screen_stage3_core_baseline(),                                                                               // | || [B.3] EV_S3     ||
+        screen_stage3_rules_baseline(),                                                                              // | || [B.3] EV_S4     ||
+        screen_stage3_scripture_baseline(),                                                                          // | || [B.3] EV_S5     ||
     ];                                                                                                               // | || [B.3] EV_SE     ||
     let mut ok_count: u32 = 0;                                                                                       // | || [B.3] EV_C0     ||
-    for sc in screens {                                                                                              // | || [B.3] EV_LP     ||
-        if sc.earned_baton != 0 && sc.t4_verdict == 1 {                                                              // | || [B.3] EV_IF     ||
+    for sc in stage3_screens {                                                                                       // | || [B.3] EV_LP     ||
+        if sc.earned_baton != 0                                                                                      // | || [B.3] EV_IF0    ||
+            && sc.t4_verdict == 1                                                                                    // | || [B.3] EV_IF1    ||
+            && can_advance_filter_stage(&sc, FILTER_TIER_SYSTEM)                                                     // | || [B.3] EV_IF2    ||
+        {                                                                                                            // | || [B.3] EV_IF     ||
             ok_count += 1;                                                                                           // | || [B.3] EV_INC    ||
         }                                                                                                            // | || [B.3] EV_IFE    ||
     }                                                                                                                // | || [B.3] EV_LPE    ||
@@ -579,8 +896,6 @@ pub const fn fixtures_diag_for_status(status: FixturesStatus) -> Option<OmniDiag
 // ||   : @body_contract+ schema_tier=standard | subsections=3 | groups=3                                               : || [B.4] CONTRACT++||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+
-
-
 
 // +======================================================================================================================+===================+
 // || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Fixtures Leaf QA Bench  | [Z:+1] QA      || [Z:+1] AUDIT    ||
@@ -680,12 +995,24 @@ pub fn fixtures_triad_gate() -> FixturesStatus {                                
  */                                                                                                                  // | || [A.4] DOC_EM    ||
 #[must_use]                                                                                                          // | || [A.4] MU_EM     ||
 pub fn fixtures_emerge_check() -> bool {                                                                             // | || [A.4] FN_EM     ||
-    let union = screen_stage1_error_baseline().earned_baton                                                          // | || [A.4] EM_U0     ||
+    let u1 = screen_stage1_error_baseline().earned_baton                                                             // | || [A.4] EM_U0     ||
         | screen_stage1_common_baseline().earned_baton                                                               // | || [A.4] EM_U1     ||
         | screen_stage1_core_baseline().earned_baton                                                                 // | || [A.4] EM_U2     ||
         | screen_stage1_rules_baseline().earned_baton                                                                // | || [A.4] EM_U3     ||
         | screen_stage1_scripture_baseline().earned_baton;                                                           // | || [A.4] EM_U4     ||
-    FIXTURES_SEALED == 1 && !FIXTURES_MODULE_ID.is_empty() && union == 0x003E                                      // ==| || [A.4] EM_RET    ||
+    let u2 = screen_stage2_error_baseline().earned_baton                                                             // | || [A.4] EM_V0     ||
+        | screen_stage2_common_baseline().earned_baton                                                               // | || [A.4] EM_V1     ||
+        | screen_stage2_core_baseline().earned_baton                                                                 // | || [A.4] EM_V2     ||
+        | screen_stage2_rules_baseline().earned_baton                                                                // | || [A.4] EM_V3     ||
+        | screen_stage2_scripture_baseline().earned_baton;                                                           // | || [A.4] EM_V4     ||
+    let u3 = screen_stage3_error_baseline().earned_baton                                                             // | || [A.4] EM_W0     ||
+        | screen_stage3_common_baseline().earned_baton                                                               // | || [A.4] EM_W1     ||
+        | screen_stage3_core_baseline().earned_baton                                                                 // | || [A.4] EM_W2     ||
+        | screen_stage3_rules_baseline().earned_baton                                                                // | || [A.4] EM_W3     ||
+        | screen_stage3_scripture_baseline().earned_baton;                                                           // | || [A.4] EM_W4     ||
+    FIXTURES_SEALED == 1                                                                                             // | || [A.4] EM_R0     ||
+        && !FIXTURES_MODULE_ID.is_empty()                                                                            // | || [A.4] EM_R1     ||
+        && u1 == 0x003E && u2 == 0x003E && u3 == 0x003E                                                            // ==| || [A.4] EM_RET    ||
 }                                                                                                                    // | || [A.4] FN_EME    ||
 // || | NOTE (Shared Workbench): `#[test]` is intentionally [OMITTED] in `tests/common/` (`unit_tests=0`).              | || [A.4] OMIT_NOTE ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||

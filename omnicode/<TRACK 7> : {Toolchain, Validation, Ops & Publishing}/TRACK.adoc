@@ -29,7 +29,7 @@ v0.2.0-dev, 2026-12-25
 :doc-chapter: root
 :doc-role: Canonical Specification of Track 7 Policies, 18 Auditors, Templates & Go CLI
 :doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
-:doc-maturity: 18 Auditors, 7 Rule Twins, 108/108 v0.2.0 Templates, 20 Fmt Profiles, 534+13 Tests
+:doc-maturity: 18 Auditors, 7 Rule Twins, 108/108 v0.2.0 Templates, 20 Fmt Profiles, 566+13 Tests
 :doc-seams: in: track.toml, track.frame, validator/rules/* | out: Track 0..6 + publishing
 :doc-invariants: 100-col open ADOC/MD; 143+1 LF Option A code rules; 0 crates; 0 Python; tier1 open
 // --------------------------------------------------------------------------- end::meta-placement[]
@@ -188,9 +188,10 @@ Option A `143+1` `+1:STANDARD` with live DAR codes; Rungs `6..12` follow.
 
 | `2`
 | `validator_tests` (`validator/omnicheck/tests/`)
-| *Active* (`534` Mode A / `528` Mode B Rust tests)
-| Stratified 4-tier Clean Water Filter suites (`0x003E`, `110` Stage-1 diag links, `18/18` auditor
-unit parity) over `standards`, `validator_rules`, `validator`.
+| *Active* (`566` Mode A / `560` Mode B Rust tests)
+| Stratified 4-tier Clean Water Filter suites (`0x003E` across `functional -> unit -> integrated ->
+system`, `110` Stage-1 diag links, `18/18` auditor unit parity) over `standards`,
+`validator_rules`, `validator`.
 
 | `2`
 | `publishing` (`publishing/`)
@@ -314,7 +315,7 @@ and never modify Block 1 `@scripture_*` / Block 5 third-key fields manually -- u
 
 | *Proceed*
 | `+1:PROCEED`
-| `RuleSet` parity exact, `534` Mode A / `528` Mode B Rust + `13` Go tests green, zero clippy/doc
+| `RuleSet` parity exact, `566` Mode A / `560` Mode B Rust + `13` Go tests green, zero clippy/doc
 warnings, Mode A/B scripture split verified, and doc/seal checks pass.
 
 | *Awaiting*
@@ -352,9 +353,9 @@ unpopulated `infra/` bays) explicitly marked at **`0:AWAIT`**:
 
 * **`+1:PROCEED` (Active Validator Spine):** Minimal-root `omnicheck` (`18` Rust auditors, Pass-2
   Rungs `0..5` `0x003F` at Option A `+1:STANDARD` incl. local `--close` V2-sealed `cipher.rs`,
-  `534` Mode A / `528` Mode B tests, Clean Water Filter `0x003E`), `7` `.toml`/`.tablet` rule twins
-  (`14` files), `108/108` `v0.2.0-dev` living templates (`20` `fmt` profiles / `89` embedded), and
-  `Go 1.26.8` `omni` CLI (`13` tests, `baton.go`) pass cleanly on disk.
+  `566` Mode A / `560` Mode B tests, 4-stage Clean Water Filter `0x003E`), `7` `.toml`/`.tablet`
+  rule twins (`14` files), `108/108` `v0.2.0-dev` living templates (`20` `fmt` profiles / `89`
+  embedded), and `Go 1.26.8` `omni` CLI (`13` tests, `baton.go`) pass cleanly on disk.
 * **`0:AWAIT` (Rungs `6..12` & Staged Surfaces):** Remaining `omnicheck` uplift (`Rung 6`
   `src/auditors/framework/` -> `Rung 12`), staged `validator/omniscaffold/`, `infra/omni/`
   planning, and `publishing/` pipelines remain staged.

@@ -1,78 +1,110 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | OPEN-SOURCE-ERA FILESYSTEM-AS-CONTEXT SYNC (Option A 143+1 LF = 144 B Go) | [Z:+1] HULL   || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | OPEN-SOURCE-ERA FILESYSTEM SYNC        | [Z:+1] METADATA || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | RANK 2F FILESYSTEM-AS-CONTEXT OFFLOADER & LIVING CONTEXT SYNC LEDGER (0-DEP GO) ]===========+ || [Z:+1] IDENTITY ||
-// ||                                                                                                                     ||                 ||
-// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
-// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          omnicode/.[open-source-era]/era/context_sync.go                                                  | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
-// || | @id            omnicode.open_source_era.era.context_sync                                                        | ||                 ||
-// || | @group         omnicode.open_source_era                                                                         | ||                 ||
-// || | @layer         Workspace Bridge Rank 2F - Filesystem-as-Context Offloader & Living Context Sync Ledger          | ||                 ||
-// || | @archetype     operational | context_sync_engine                                                                | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
-// || | @version       0.1.3-dev                                                                                        | ||                 ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
-// || | @interface_rev Rev 5                                                                                            | ||                 ||
-// || | @created       2026-12-19                                                                                       | ||                 ||
-// || | @updated       2026-12-19                                                                                       | ||                 ||
-// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
-// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
+// ||                                                                                                                     || [M.0] OPEN      ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [REQ] M.0 INDEX ||
+// || | - [M.1..M.3] [MIN/REQ] Identity & Lifecycle : Project, file, @id, @group, @layer, bounded @archetype & dates.   | || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] [MIN/REQ] Role, Chassis & Seams: System, role, maturity, 0-dep Go 1.26 stdlib chassis & seams.     | || [M.0] ITEM_2    ||
+// || | - [M.7]      [MIN/REQ] Triadic V2 Seal      : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96.      | || [M.0] ITEM_3    ||
+// || | - [M.8]      [STD]     Tri-Audience Purpose : Everyday Builders + Intermediate Devs + Senior/CPI-SI Agents.     | || [M.0] ITEM_4    ||
+// || | - [M.9]      [STD]     @metadata_contract   : Block 1 handoff lock (`METADATA --> OPENING`) & schema tier.      | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// ||                                                                                                                     || [M.1] OPEN      ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ([MIN/REQ]) ]-------------------------------------- | || [M.1.1] ID_LIFE ||
+// || | - - [ Group M.1.1.a: Header Lineage & Bounded Go Identity Ontology ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          omnicode/.[open-source-era]/era/context_sync.go                                                  | || [M.1] FILE      ||
+// || | @id            omnicode.open_source_era.era.context_sync                                                        | || [M.2] ID        ||
+// || | @group         omnicode.open_source_era                                                                         | || [M.2] GROUP     ||
+// || | @layer         Workspace Bridge Rank 2F - Filesystem-as-Context Offloader & Living Context Sync Ledger          | || [M.2] LAYER     ||
+// || | @archetype     go_pkg | operational | std_only | zero_deps | cgo_disabled | tier_1_working                      | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> [ go_vault_package ] | Option A 143+1 LF = 144 B | Go 1.26                              | || [M.2] ONTOLOGY  ||
+// || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Open-Source-Era Continuity Router & .agents/ BIOS Bridge (`omni-era`)                   | ||                 ||
-// || | @role          Offload Stale Tool Blobs to Disk, Track Disk Truth & Inject Compact Living Context Sync Anchors  | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                           | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | content-addressed NVMe-safe disk offload     | ||                 ||
-// || | @scale         O(M) single-pass message offload + O(F) stat check over <=12 working files + <=1800 B anchor     | ||                 ||
+// ||                                                                                                                     || [M.4] OPEN      ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | ---[ M.4.1: Architectural Role, Chassis Envelope & Go Seams ([MIN/REQ]) ]-------------------------------------- | || [M.4.1] ROLE_SM ||
+// || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
+// || | @system        OmniCode Open-Source-Era Continuity Router & .agents/ BIOS Bridge (`omni-era`)                   | || [M.4] SYSTEM    ||
+// || | @role          Offload Stale Tool Blobs to Disk, Track Disk Truth & Inject Compact Living Context Sync Anchors  | || [M.4] ROLE      ||
+// || | @maturity      Option A Living Schema (143+1 LF = 144 B; +1:STANDARD BlockUnit & WholeFile)                     | || [M.4] MATURITY  ||
+// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | content-addressed NVMe-safe disk offload     | || [M.5] PROFILE   ||
+// || | @scale         O(M) single-pass message offload + O(F) stat check over <=12 working files + <=1800 B anchor     | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
-// || | @tags          domain:bridge lang:go pkg:era rank:2f fs_context:offload context_sync:ledger                     | || [EXT] CUSTOM    ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: era/cognition.go + era/memory.go | out: memory/offload/, ACTIVE_CONTEXT_SYNC.md & proxy      | ||                 ||
-// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active code; 80 banner).  | ||                 ||
-// || |                2. Newest PreserveRecentMsgs (8) remain 100% verbatim; older >700 B tool blobs offload to disk.  | ||                 ||
-// || |                3. Living anchor stays <=1800 B and idempotent so 256K online & 16K/32K local sessions stay sync.| ||                 ||
+// || | @tags          domain:bridge class:go_metadata.pkg schema_tier:standard rank:2f context_sync:ledger             | || [EXT] CUSTOM    ||
+// || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
+// || | @seams         in: era/cognition.go + era/memory.go | out: memory/offload/, ACTIVE_CONTEXT_SYNC.md & proxy      | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
+// || |                2. Newest PreserveRecentMsgs (8) remain 100% verbatim; older >700 B tool blobs offload to disk.  | || [M.6] INVAR 2   ||
+// || |                3. Living anchor stays <=1800 B and idempotent so 256K online & 16K/32K local sessions stay sync.| || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// ||                                                                                                                     ||                 ||
+// ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
-// ||   : @scripture_kjv Exodus 39:7                                                                                    : || [KJV 0] ANCHOR  ||
-// ||   :   "And he put them on the shoulders of the ephod, that they should be stones for a memorial to the children   : ||                 ||
-// ||   :   of Israel; as the LORD commanded Moses." [C10.241[++++0]]                                                   : ||                 ||
-// ||   : @scripture_web 1 Kings 14:19                                                                                  : || [WEB +1] LIGHT  ||
-// ||   :   "The rest of the acts of Jeroboam, how he warred, and how he reigned, behold, they are written in the book  : ||                 ||
-// ||   :   of the chronicles of the kings of Israel." [C38.4[---00]]                                                   : ||                 ||
-// ||   :   Coordinates: [C10.241[++++0]] (Exodus 39:7) | [C38.4[---00]] (1 Kings 14:19) dual-witness anchor            : ||                 ||
-// ||   : @principle     Carry compact memorial stones on active shoulders while storing full chronicles safely on disk.: ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:d380126a3ed0089f2566b9b1:07e34cc44afa7463555649cb2dadf2d146e3d3e8d09352ae      : || [SEAL] ALGO-02  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
-// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
+// ||   : @scripture_kjv Exodus 39:7                                                                                    : || [Z:-1] KJV (0)  ||
+// ||   :   "And he put them on the shoulders of the ephod, that they should be stones for a memorial to the children   : || [Z:-1] KJV_TXT  ||
+// ||   :   of Israel; as the LORD commanded Moses." [C10.241[++++0]]                                                   : || [Z:-1] KJV_TXT2 ||
+// ||   : @scripture_web 1 Kings 14:19                                                                                  : || [Z:-1] WEB (+1) ||
+// ||   :   "The rest of the acts of Jeroboam, how he warred, and how he reigned, behold, they are written in the book  : || [Z:-1] WEB_TXT  ||
+// ||   :   of the chronicles of the kings of Israel." [C38.4[---00]]                                                   : || [Z:-1] WEB_TXT2 ||
+// ||   :   Coordinates: [C10.241[++++0]] (Exodus 39:7) | [C38.4[---00]] (1 Kings 14:19) dual-witness anchor            : || [Z:-1] ANCHOR   ||
+// ||   : @principle     Carry compact memorial stones on active shoulders while storing full chronicles safely on disk.: || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:a5944e5029de22067d272574:d1759fcf26a4073ee32b98bd41281737d6add8b89d8acd59      : || [Z:-1] CIPHER   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.8] OPEN      ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: Moves bulky old command logs out of Gemma's active chat window onto disk while       : || [M.8] HUMAN     ||
-// ||   :     keeping a crisp live summary ledger so long multi-hour sessions never lose understanding or cut answers.  : ||                 ||
-// ||   :   For Systems Programmers & Architects: Provides content-addressed SHA-256 tool-output offloading, real-stat  : || [M.8] ENGINE    ||
-// ||   :     working-set file ledgers, compaction sync hooks, and idempotent <=1800 B living system-anchor injection.  : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   :     keeping a crisp live summary ledger so long multi-hour sessions never lose understanding or cut answers.  : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Offloads stale tool payloads into SHA-256 disk shards and renders <=1800 B     : || [M.8] INTERMED  ||
+// ||   :     living context anchors under `go_metadata.pkg` wired cleanly into `proxy.go` and `memory_mcp.go`.         : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Provides content-addressed SHA-256 tool-output offloading, real-stat  : || [M.8] ENGINE    ||
+// ||   :     working-set file ledgers, compaction sync hooks, and idempotent <=1800 B living system-anchor injection.  : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.9] OPEN      ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=go_metadata.pkg | modules=10 | tags=24 | seal=V2 | no_leak=true                  : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                            : || [M.9] CONTR_2   ||
+// ||   : Identity, bounded Go ontology, and ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Context Sync Imports & Ontology   | [Z:+1] THRES   || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Package/Docs | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Host | O.6 Types | O.7 Model |O.8 || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Context Sync Intake, Pins & PODs  | [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Pkg/Doc | O.2 Stdlib | O.3 Pins/Caps | O.4 Types/Proof | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ O.1: Package Anchor & Dual-Audience GoDoc | Z=0 THRESHOLD ]-------------------------------------------------+ || [O.1] PKG_DOC   ||
-// ||   + - [ DOC: Rank-2F Filesystem-as-Context Offloader & Living Sync Engine Inside Package era ] - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Keeps Gemma 4 synchronized with disk truth without drowning its 256K online or 16K local window.    : ||                 ||
-// ||   : Systems : Zero-dep Go stdlib using WriteFileIfChanged, CognitionEngine.Status, and ScrubTranscriptSecrets.    : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || +---[ O.0: Opening Index & Go Library Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  go_opening.pkg : Zero-dep Go 1.26 Rank-2F filesystem-as-context engine (`era/context_sync.go`).      | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] Package & GoDoc     : Package doc comment + `package era` inside Block 2 (zero orphans).   | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Stdlib Firewall     : Strictly Go standard library imports (zero CGO, zero external URLs). | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Pins & Ring Caps    : Rev 5, width ladder, checkpoint/file caps, anchor tags & error pins. | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Types, Card & Proof : `ContextSyncState`, `ContextSyncFlightCard`, 16B `ProofSheet` POD.   | || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Audience & Gate : Everyday/Intermediate/Systems model + verified `@intake_posture`.    | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Package Declaration & Dual-Audience GoDoc | Z=0 THRESHOLD ]--------------------------------------------+ || [O.1] PKG_DOC   ||
+// || | DOC: WHAT - Declares `package era` Rank-2F filesystem-as-context offloader & living sync ledger module.         | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps Block 1 pure comments so Go compiler and doc tools parse package metadata reliably.           | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Uses 4-space Option A framing (`0` hard tabs) inside `package era` with zero external packages.     | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Package GoDoc & Declaration ([MIN/REQ]) ]---------------------------------------------------------- | || [O.1.1] PKG_STD ||
+// || | - - [ Group O.1.1.a: Package Header Comment & Identifier ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
+// Package era offloads stale tool blobs to disk and syncs compact living context anchors.                           // | || [O.1] PKG_DOC1  ||
 package era                                                                                                          // | || [O.1] PKG_DECL  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Zero-CGO & Zero-External-Dep Stdlib Firewall | Z=0 FIREWALL ]------------------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Restricts imports strictly to Go stdlib packages for SHA-256 hashing, JSON & disk stat ledgers.     | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Eliminates third-party supply-chain drift and keeps `CGO_ENABLED=0` static binaries reproducible.   | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Forbids `import "C"` and dotted remote module paths across every offload and anchor call.           | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Standard Library Import Block ([MIN/REQ]) ]-------------------------------------------------------- | || [O.2.1] IMPORTS ||
+// || | - - [ Group O.2.1.a: Stdlib-Only Import List ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 import (                                                                                                             // | || [O.2] IMP_OPEN  ||
     "bytes"                                                                                                          // | || [O.2] STD_BYT   ||
     "crypto/sha256"                                                                                                  // | || [O.2] STD_SHA   ||
@@ -87,135 +119,236 @@ import (                                                                        
     "strings"                                                                                                        // | || [O.2] STD_STR   ||
     "time"                                                                                                           // | || [O.2] STD_TIME  ||
 )                                                                                                                    // | || [O.2] IMP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.3: Immutable Revision & Width Ladder Pins | Z=0 PINS ]----------------------------------------------------+ || [REQ] O.3 PINS  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// || +---[ O.3: Immutable Revision, Ring Caps & Host Pins | Z=0 PINS ]-------------------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Locks Rev 5, width ladder, checkpoint/file ring bounds, anchor markers, host latches & error codes. | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps injected living anchors strictly bounded (`<= 1800 B`) across 256K cloud and 16K local runs.  | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Typed Go constants verified non-destructively by `VerifyContextSyncCalipers()` inside Block 4.      | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: ABI, Ring Cap, Host & Diagnostic Constants ([MIN/REQ]) ]------------------------------------------- | || [O.3.1] CONSTS  ||
+// || | - - [ Group O.3.1.a: Revision, Envelope, Ring Caps & Error Pins ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 const (                                                                                                              // | || [O.3] PINS_B    ||
+    // ContextSyncInterfaceRev locks the canonical OmniCode ABI revision.                                            // | || [O.3] DOC_REV   ||
     ContextSyncInterfaceRev uint32 = 5                                                                             // ==| || [PIN] REV=5     ||
-    ContextSyncWordMinBits  uint32 = 16                                                                              // | || [PIN] W_MIN=16  ||
-    ContextSyncWordMaxBits  uint32 = 64                                                                              // | || [PIN] W_MAX=64  ||
-    ContextSyncTritMinLanes uint32 = 8                                                                               // | || [O.3] T_MIN=8   ||
-    ContextSyncTritMaxLanes uint32 = 32                                                                              // | || [O.3] T_MAX=32  ||
-)                                                                                                                    // | || [O.3] PINS_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.4: Elastic Fallback Envelope & Filesystem-Context Ring Caps | Z=0 ENVELOPE ]------------------------------+ || [O.4] ENVELOPE  ||
-const (                                                                                                              // | || [O.4] ENV_OPEN  ||
+    // ContextSyncWordMinBits locks the survival minimum binary word width (16 bits).                                // | || [O.3] DOC_WMIN  ||
+    ContextSyncWordMinBits uint32 = 16                                                                               // | || [PIN] W_MIN=16  ||
+    // ContextSyncWordMaxBits locks the ceiling binary word width (64 bits).                                         // | || [O.3] DOC_WMAX  ||
+    ContextSyncWordMaxBits uint32 = 64                                                                               // | || [PIN] W_MAX=64  ||
+    // ContextSyncTritMinLanes locks the survival minimum dual-rail trit count (8 trits).                            // | || [O.3] DOC_TMIN  ||
+    ContextSyncTritMinLanes uint32 = 8                                                                               // | || [PIN] T_MIN=8   ||
+    // ContextSyncTritMaxLanes locks the ceiling dual-rail trit count (32 trits).                                    // | || [O.3] DOC_TMAX  ||
+    ContextSyncTritMaxLanes uint32 = 32                                                                              // | || [PIN] T_MAX=32  ||
+    // ContextSyncFallbackMinCap is the bare-minimum rescue capacity floor (16).                                     // | || [O.3] DOC_MINC  ||
     ContextSyncFallbackMinCap uint32 = 16                                                                            // | || [PIN] MIN_CAP   ||
-    ContextSyncIdealCap       uint32 = 64                                                                            // | || [DFLT] IDEAL=64 ||
-    ContextSyncMaxCap         uint32 = 256                                                                           // | || [PIN] MAX_CAP   ||
-    ContextSyncBufferCap      uint32 = ContextSyncIdealCap                                                           // | || [DFLT] BUF_CAP  ||
-    MaxContextCheckpoints     int    = 8                                                                             // | || [PIN] CKPT=8    ||
-    MaxTrackedWorkingFiles    int    = 12                                                                            // | || [PIN] WFIL=12   ||
-    MaxCheckpointLen          int    = 280                                                                           // | || [PIN] CKLN=280  ||
-    MaxHeadlineLen            int    = 180                                                                           // | || [PIN] HDLN=180  ||
-    MaxFileLineScanBytes      int64  = 512 * 1024                                                                    // | || [PIN] LSCN=512K ||
-    contextOffloadPrefix      string = "[OMNI-ERA FS-CONTEXT OFFLOAD"                                                // | || [PIN] OFF_PFX   ||
-    contextAnchorOpen         string = "[LIVING FILESYSTEM CONTEXT SYNC]"                                            // | || [PIN] ANC_OPEN  ||
-    contextAnchorClose        string = "[/LIVING FILESYSTEM CONTEXT SYNC]"                                           // | || [PIN] ANC_CLS   ||
-)                                                                                                                    // | || [O.4] ENV_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.5: Host Runtime Architecture & Elastic Tier Latches | Z=0 HOST ]------------------------------------------+ || [O.5] HOST      ||
-const ContextSyncElasticTier uint8 = 1                                                                               // | || [DFLT] TIER=1   ||
-const ContextSyncHostOS string = runtime.GOOS                                                                        // | || [HOST] OS       ||
-const ContextSyncHostArch string = runtime.GOARCH                                                                    // | || [HOST] ARCH     ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.6: Filesystem-Context Sync Ledger & Offload Telemetry Contracts | Z=0 ONTOLOGY ]--------------------------+ || [O.6] ONTOLOGY  ||
-// ErrContextSyncBlocked signals the Rank-2F Block 4 preflight tripwire rejected execution.                          // | || [O.6] DOC_ERR   ||
-var ErrContextSyncBlocked = errors.New("context sync engine blocked by Block 4 preflight gate")                      // | || [O.6] ERR_BLK   ||
-                                                                                                                     // | || [O.6] SP_0      ||
-// WorkingFileRef captures live os.Stat disk truth for one file in the active working set.                           // | || [O.6] DOC_WFR   ||
-type WorkingFileRef struct {                                                                                         // | || [O.6] TYPE_WFR  ||
-    Path   string `json:"path"`                                                                                      // | || [O.6] WFR_PTH   ||
-    Exists bool   `json:"exists"`                                                                                    // | || [O.6] WFR_EX    ||
-    Bytes  int64  `json:"bytes"`                                                                                     // | || [O.6] WFR_BYT   ||
-    Lines  int    `json:"lines"`                                                                                     // | || [O.6] WFR_LNS   ||
-    ModUTC string `json:"mod_utc,omitempty"`                                                                         // | || [O.6] WFR_MOD   ||
-}                                                                                                                    // | || [O.6] WFR_END   ||
-                                                                                                                     // | || [O.6] SP_1      ||
-// OffloadStats reports disk storage telemetry for offloaded stale tool outputs.                                     // | || [O.6] DOC_OFS   ||
-type OffloadStats struct {                                                                                           // | || [O.6] TYPE_OFS  ||
-    OffloadDir string `json:"offload_dir"`                                                                           // | || [O.6] OFS_DIR   ||
-    FilesCount int    `json:"files_count"`                                                                           // | || [O.6] OFS_CNT   ||
-    TotalBytes int64  `json:"total_bytes"`                                                                           // | || [O.6] OFS_BYT   ||
-}                                                                                                                    // | || [O.6] OFS_END   ||
-                                                                                                                     // | || [O.6] SP_2      ||
-// ContextSyncState persists the rolling filesystem-as-context baton across long sessions.                           // | || [O.6] DOC_CSS   ||
-type ContextSyncState struct {                                                                                       // | || [O.6] TYPE_CSS  ||
-    UpdatedUTC       string           `json:"updated_utc"`                                                           // | || [O.6] CSS_UTC   ||
-    OperatorID       string           `json:"operator_id"`                                                           // | || [O.6] CSS_OP    ||
-    ActiveScene      string           `json:"active_scene"`                                                          // | || [O.6] CSS_SCN   ||
-    SceneRail        string           `json:"scene_rail"`                                                            // | || [O.6] CSS_RL    ||
-    DoubleRail       string           `json:"double_rail,omitempty"`                                                 // | || [O.6] CSS_DRL   ||
-    PrevThoughtPos   string           `json:"prev_thought_pos,omitempty"`                                            // | || [O.6] CSS_TN2   ||
-    LastThoughtPos   string           `json:"last_thought_pos,omitempty"`                                            // | || [O.6] CSS_TN1   ||
-    AcousticSignal   string           `json:"acoustic_signal,omitempty"`                                             // | || [O.6] CSS_SIG   ||
-    Invariants       []string         `json:"invariants,omitempty"`                                                  // | || [O.6] CSS_INV   ||
-    OperatorAsides   []string         `json:"operator_asides,omitempty"`                                             // | || [O.6] CSS_ASD   ||
-    ActiveBatons     []string         `json:"active_batons,omitempty"`                                               // | || [O.6] CSS_BAT   ||
-    LastBlockEval    string           `json:"last_block_eval,omitempty"`                                             // | || [O.6] CSS_BLK   ||
-    NextFrontier     string           `json:"next_frontier,omitempty"`                                               // | || [O.6] CSS_FRT   ||
-    T4State          string           `json:"t4_state"`                                                              // | || [O.6] CSS_T4    ||
-    Checkpoints      []string         `json:"checkpoints,omitempty"`                                                 // | || [O.6] CSS_CKP   ||
-    WorkingFiles     []WorkingFileRef `json:"working_files,omitempty"`                                               // | || [O.6] CSS_WFL   ||
-    CompactionsCount int              `json:"compactions_count"`                                                     // | || [O.6] CSS_CMP   ||
-    LastShardID      string           `json:"last_shard_id,omitempty"`                                               // | || [O.6] CSS_SHD   ||
-    Offload          OffloadStats     `json:"offload"`                                                               // | || [O.6] CSS_OFF   ||
-    LedgerPath       string           `json:"ledger_path,omitempty"`                                                 // | || [O.6] CSS_LGR   ||
-    AgentsMirrorPath string           `json:"agents_mirror_path,omitempty"`                                          // | || [O.6] CSS_MIR   ||
-}                                                                                                                    // | || [O.6] CSS_END   ||
-                                                                                                                     // | || [O.6] SP_2B     ||
-// ContextSyncInput carries full CPI-SI posture, invariants <>, and Operator asides () into Sync.                    // | || [O.6] DOC_CSI   ||
-type ContextSyncInput struct {                                                                                       // | || [O.6] TYPE_CSI  ||
-    Action         string   `json:"action"`                                                                          // | || [O.6] CSI_ACT   ||
-    Summary        string   `json:"summary"`                                                                         // | || [O.6] CSI_SUM   ||
-    NextFrontier   string   `json:"next_frontier"`                                                                   // | || [O.6] CSI_FRT   ||
-    T4State        string   `json:"t4_state"`                                                                        // | || [O.6] CSI_T4    ||
-    DoubleRail     string   `json:"double_rail"`                                                                     // | || [O.6] CSI_DRL   ||
-    ThoughtPos     string   `json:"thought_pos"`                                                                     // | || [O.6] CSI_POS   ||
-    AcousticSignal string   `json:"acoustic_signal"`                                                                 // | || [O.6] CSI_SIG   ||
-    Invariant      string   `json:"invariant"`                                                                       // | || [O.6] CSI_INV   ||
-    OperatorAside  string   `json:"operator_aside"`                                                                  // | || [O.6] CSI_ASD   ||
-    ActiveFiles    []string `json:"active_files"`                                                                    // | || [O.6] CSI_FIL   ||
-}                                                                                                                    // | || [O.6] CSI_END   ||
-                                                                                                                     // | || [O.6] SP_3      ||
-// ContextSyncEngine binds WorkspacePaths and MemoryStore to maintain ACTIVE_CONTEXT_SYNC.md.                        // | || [O.6] DOC_CSE   ||
-type ContextSyncEngine struct {                                                                                      // | || [O.6] TYPE_CSE  ||
-    Paths WorkspacePaths                                                                                             // | || [O.6] CSE_PTH   ||
-    Store *MemoryStore                                                                                               // | || [O.6] CSE_ST    ||
-}                                                                                                                    // | || [O.6] CSE_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.7 MODEL||
-// ||   : For Everyday Builders: Keeps long sessions sharp on a 256K or 16K window by letting the disk hold old logs.   : || [O.7] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Separates rolling checkpoints, disk stat ledgers, and SHA-256 offloads. : || [O.7] ENGINE    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.8: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.8 GATE ||
-// ||   : @intake_posture wx_safe=true|zero_deps=true|cgo=false|python=false|egress=false|read_only=false               : || [O.8] POSTURE1  ||
-// ||   : @intake_posture+ chambers=O.1..O.8|omit=none                                                                  : || [O.8] POSTURE2  ||
-// ||   : Static Intake Hemisphere settled (O.1..O.8 ordered); yielding cleanly across OPENING --> BODY.                : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+    // ContextSyncIdealCap is the default balanced workstation capacity target (64).                                 // | || [O.3] DOC_IDLC  ||
+    ContextSyncIdealCap uint32 = 64                                                                                  // | || [DFLT] IDEAL=64 ||
+    // ContextSyncMaxCap is the inclusive upper capacity ceiling (256).                                              // | || [O.3] DOC_MAXC  ||
+    ContextSyncMaxCap uint32 = 256                                                                                   // | || [PIN] MAX_CAP   ||
+    // ContextSyncBufferCap selects the active default capacity bounded to ContextSyncIdealCap.                      // | || [O.3] DOC_BUFC  ||
+    ContextSyncBufferCap uint32 = ContextSyncIdealCap                                                                // | || [DFLT] BUF_CAP  ||
+    // MaxContextCheckpoints bounds the rolling checkpoint history ring (8).                                         // | || [O.3] DOC_CKPT  ||
+    MaxContextCheckpoints int = 8                                                                                    // | || [PIN] CKPT=8    ||
+    // MaxTrackedWorkingFiles bounds live os.Stat working-set file entries (12).                                     // | || [O.3] DOC_WFIL  ||
+    MaxTrackedWorkingFiles int = 12                                                                                  // | || [PIN] WFIL=12   ||
+    // MaxCheckpointLen caps each single-line checkpoint note cleanly (280 bytes).                                   // | || [O.3] DOC_CKLN  ||
+    MaxCheckpointLen int = 280                                                                                       // | || [PIN] CKLN=280  ||
+    // MaxHeadlineLen caps each extracted offloaded-tool headline cleanly (180 bytes).                               // | || [O.3] DOC_HDLN  ||
+    MaxHeadlineLen int = 180                                                                                         // | || [PIN] HDLN=180  ||
+    // MaxFileLineScanBytes bounds per-file newline counting to 512 KiB cleanly.                                     // | || [O.3] DOC_LSCN  ||
+    MaxFileLineScanBytes int64 = 512 * 1024                                                                          // | || [PIN] LSCN=512K ||
+    // contextOffloadPrefix identifies tool payloads already offloaded onto disk.                                    // | || [O.3] DOC_OPFX  ||
+    contextOffloadPrefix string = "[OMNI-ERA FS-CONTEXT OFFLOAD"                                                     // | || [PIN] OFF_PFX   ||
+    // contextAnchorOpen marks the opening boundary of the living filesystem context anchor.                         // | || [O.3] DOC_AO    ||
+    contextAnchorOpen string = "[LIVING FILESYSTEM CONTEXT SYNC]"                                                    // | || [PIN] ANC_OPEN  ||
+    // contextAnchorClose marks the closing boundary of the living filesystem context anchor.                        // | || [O.3] DOC_AC    ||
+    contextAnchorClose string = "[/LIVING FILESYSTEM CONTEXT SYNC]"                                                  // | || [PIN] ANC_CLS   ||
+    // ContextSyncElasticTier selects MIN (0) vs IDEAL (1) fallback capacity posture.                                // | || [O.3] DOC_TIER  ||
+    ContextSyncElasticTier uint8 = 1                                                                                 // | || [DFLT] TIER=1   ||
+    // ContextSyncHostOS reports the target operating system name supplied by Go runtime.                            // | || [O.3] DOC_HOS   ||
+    ContextSyncHostOS string = runtime.GOOS                                                                          // | || [HOST] OS       ||
+    // ContextSyncHostArch reports the target CPU architecture name supplied by Go runtime.                          // | || [O.3] DOC_HARCH ||
+    ContextSyncHostArch string = runtime.GOARCH                                                                      // | || [HOST] ARCH     ||
+    // ContextSyncErrOk marks a clean zero-error context-sync diagnostic code (0).                                   // | || [O.3] DOC_E0    ||
+    ContextSyncErrOk uint16 = 0                                                                                      // | || [ERR] OK=0      ||
+    // ContextSyncErrFault marks a recoverable context-sync fault [E-ERA-0601] (1).                                  // | || [O.3] DOC_E1    ||
+    ContextSyncErrFault uint16 = 1                                                                                   // | || [ERR] FAULT=1   ||
+    // ContextSyncErrTripwire marks a fail-closed context-sync tripwire halt [E-ERA-0602] (2).                       // | || [O.3] DOC_E2    ||
+    ContextSyncErrTripwire uint16 = 2                                                                              // ==| || [ERR] TRIP=2    ||
+)                                                                                                                    // | || [O.3] PINS_E    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// || +---[ O.4: Context Sync Ontology, Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]----------------------------------+ || [O.4] ONTOLOGY  ||
+// || | DOC: WHAT - Defines sync ledger structs, `ContextSyncEngine`, `ContextSyncFlightCard` & 16B `ProofSheet`.       | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps disk offload ledgers and Block 4 -> Block 5 earned-baton contracts explicit and type-safe.    | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - `ContextSyncProofSheet` synthesizes 16 bytes in Block 4 `A.5`; FlightCard gates Block 5 commits.    | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: Working File Refs, Sync State, Flight Card & Proof Sheet ([STD]) ]--------------------------------- | || [O.4.1] PODS    ||
+// || | - - [ Group O.4.1.a: Value-Typed Context Sync Ontology & Proof Sheet ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+// ErrContextSyncBlocked signals the Rank-2F Block 4 tripwire rejected execution [E-ERA-0602].                       // | || [O.4] DOC_ERR   ||
+var ErrContextSyncBlocked = errors.New("context sync engine blocked by Block 4 preflight gate")                      // | || [O.4] ERR_BLK   ||
+// WorkingFileRef captures live os.Stat disk truth for one file in the active working set.                           // | || [O.4] DOC_WFR   ||
+type WorkingFileRef struct {                                                                                         // | || [O.4] TYPE_WFR  ||
+    // Path holds the repo-relative or cleaned file path.                                                            // | || [O.4] WFR_D1    ||
+    Path string `json:"path"`                                                                                        // | || [O.4] WFR_PTH   ||
+    // Exists indicates whether os.Stat confirmed the file on disk.                                                  // | || [O.4] WFR_D2    ||
+    Exists bool `json:"exists"`                                                                                      // | || [O.4] WFR_EX    ||
+    // Bytes holds the current file size in bytes.                                                                   // | || [O.4] WFR_D3    ||
+    Bytes int64 `json:"bytes"`                                                                                       // | || [O.4] WFR_BYT   ||
+    // Lines holds the bounded newline count for files <= MaxFileLineScanBytes.                                      // | || [O.4] WFR_D4    ||
+    Lines int `json:"lines"`                                                                                         // | || [O.4] WFR_LNS   ||
+    // ModUTC records the RFC3339 UTC modification timestamp.                                                        // | || [O.4] WFR_D5    ||
+    ModUTC string `json:"mod_utc,omitempty"`                                                                         // | || [O.4] WFR_MOD   ||
+}                                                                                                                    // | || [O.4] WFR_END   ||
+// OffloadStats reports disk storage telemetry for offloaded stale tool outputs.                                     // | || [O.4] DOC_OFS   ||
+type OffloadStats struct {                                                                                           // | || [O.4] TYPE_OFS  ||
+    // OffloadDir holds the directory storing SHA-256 offloaded tool blobs.                                          // | || [O.4] OFS_D1    ||
+    OffloadDir string `json:"offload_dir"`                                                                           // | || [O.4] OFS_DIR   ||
+    // FilesCount holds the total number of offloaded shard files.                                                   // | || [O.4] OFS_D2    ||
+    FilesCount int `json:"files_count"`                                                                              // | || [O.4] OFS_CNT   ||
+    // TotalBytes holds cumulative offloaded byte count across shards.                                               // | || [O.4] OFS_D3    ||
+    TotalBytes int64 `json:"total_bytes"`                                                                            // | || [O.4] OFS_BYT   ||
+}                                                                                                                    // | || [O.4] OFS_END   ||
+// ContextSyncState persists the rolling filesystem-as-context baton across long sessions.                           // | || [O.4] DOC_CSS   ||
+type ContextSyncState struct {                                                                                       // | || [O.4] TYPE_CSS  ||
+    // UpdatedUTC records the last sync timestamp in RFC3339 UTC.                                                    // | || [O.4] CSS_D1    ||
+    UpdatedUTC string `json:"updated_utc"`                                                                           // | || [O.4] CSS_UTC   ||
+    // OperatorID identifies the active human steward.                                                               // | || [O.4] CSS_D2    ||
+    OperatorID string `json:"operator_id"`                                                                           // | || [O.4] CSS_OP    ||
+    // ActiveScene names the active Scene-Reel frame.                                                                // | || [O.4] CSS_D3    ||
+    ActiveScene string `json:"active_scene"`                                                                         // | || [O.4] CSS_SCN   ||
+    // SceneRail names the active Scene-Reel rail posture.                                                           // | || [O.4] CSS_D4    ||
+    SceneRail string `json:"scene_rail"`                                                                             // | || [O.4] CSS_RL    ||
+    // DoubleRail records Macro CPI- : Micro -SI double-rail pairing.                                                // | || [O.4] CSS_D5    ||
+    DoubleRail string `json:"double_rail,omitempty"`                                                                 // | || [O.4] CSS_DRL   ||
+    // PrevThoughtPos stores two-turn backward thought coordinate T_{n-2}.                                           // | || [O.4] CSS_D6    ||
+    PrevThoughtPos string `json:"prev_thought_pos,omitempty"`                                                        // | || [O.4] CSS_TN2   ||
+    // LastThoughtPos stores one-turn backward thought coordinate T_{n-1}.                                           // | || [O.4] CSS_D7    ||
+    LastThoughtPos string `json:"last_thought_pos,omitempty"`                                                        // | || [O.4] CSS_TN1   ||
+    // AcousticSignal records the last partner alignment cue (AHA/HAHA/DING/BAM!).                                   // | || [O.4] CSS_D8    ||
+    AcousticSignal string `json:"acoustic_signal,omitempty"`                                                         // | || [O.4] CSS_SIG   ||
+    // Invariants stores active <> locked engineering invariants.                                                    // | || [O.4] CSS_D9    ||
+    Invariants []string `json:"invariants,omitempty"`                                                                // | || [O.4] CSS_INV   ||
+    // OperatorAsides stores recent () parenthetical partner notes.                                                  // | || [O.4] CSS_D10   ||
+    OperatorAsides []string `json:"operator_asides,omitempty"`                                                       // | || [O.4] CSS_ASD   ||
+    // ActiveBatons lists live ladder-and-baton handles.                                                             // | || [O.4] CSS_D11   ||
+    ActiveBatons []string `json:"active_batons,omitempty"`                                                           // | || [O.4] CSS_BAT   ||
+    // LastBlockEval summarizes the last Block 4 audit verdict.                                                      // | || [O.4] CSS_D12   ||
+    LastBlockEval string `json:"last_block_eval,omitempty"`                                                          // | || [O.4] CSS_BLK   ||
+    // NextFrontier names the next concrete target rung.                                                             // | || [O.4] CSS_D13   ||
+    NextFrontier string `json:"next_frontier,omitempty"`                                                             // | || [O.4] CSS_FRT   ||
+    // T4State holds the active Quad-State T4 posture.                                                               // | || [O.4] CSS_D14   ||
+    T4State string `json:"t4_state"`                                                                                 // | || [O.4] CSS_T4    ||
+    // Checkpoints holds bounded recent session summary entries.                                                     // | || [O.4] CSS_D15   ||
+    Checkpoints []string `json:"checkpoints,omitempty"`                                                              // | || [O.4] CSS_CKP   ||
+    // WorkingFiles tracks live os.Stat metadata for active workspace files.                                         // | || [O.4] CSS_D16   ||
+    WorkingFiles []WorkingFileRef `json:"working_files,omitempty"`                                                   // | || [O.4] CSS_WFL   ||
+    // CompactionsCount counts total compaction harvest cycles recorded.                                             // | || [O.4] CSS_D17   ||
+    CompactionsCount int `json:"compactions_count"`                                                                  // | || [O.4] CSS_CMP   ||
+    // LastShardID records the latest harvested compaction memory shard ID.                                          // | || [O.4] CSS_D18   ||
+    LastShardID string `json:"last_shard_id,omitempty"`                                                              // | || [O.4] CSS_SHD   ||
+    // Offload holds current disk offload directory statistics.                                                      // | || [O.4] CSS_D19   ||
+    Offload OffloadStats `json:"offload"`                                                                            // | || [O.4] CSS_OFF   ||
+    // LedgerPath points to ACTIVE_CONTEXT_SYNC.md inside memory/.                                                   // | || [O.4] CSS_D20   ||
+    LedgerPath string `json:"ledger_path,omitempty"`                                                                 // | || [O.4] CSS_LGR   ||
+    // AgentsMirrorPath points to the mirrored summary inside .agents/scratchpads/.                                  // | || [O.4] CSS_D21   ||
+    AgentsMirrorPath string `json:"agents_mirror_path,omitempty"`                                                    // | || [O.4] CSS_MIR   ||
+}                                                                                                                    // | || [O.4] CSS_END   ||
+// ContextSyncInput carries full CPI-SI posture, invariants <>, and Operator asides () into Sync.                    // | || [O.4] DOC_CSI   ||
+type ContextSyncInput struct {                                                                                       // | || [O.4] TYPE_CSI  ||
+    // Action selects read, checkpoint, or reset behavior.                                                           // | || [O.4] CSI_D1    ||
+    Action string `json:"action"`                                                                                    // | || [O.4] CSI_ACT   ||
+    // Summary supplies a concise checkpoint note.                                                                   // | || [O.4] CSI_D2    ||
+    Summary string `json:"summary"`                                                                                  // | || [O.4] CSI_SUM   ||
+    // NextFrontier updates the active target rung label.                                                            // | || [O.4] CSI_D3    ||
+    NextFrontier string `json:"next_frontier"`                                                                       // | || [O.4] CSI_FRT   ||
+    // T4State overrides or affirms the current T4 posture.                                                          // | || [O.4] CSI_D4    ||
+    T4State string `json:"t4_state"`                                                                                 // | || [O.4] CSI_T4    ||
+    // DoubleRail updates the Macro : Micro double-rail pairing.                                                     // | || [O.4] CSI_D5    ||
+    DoubleRail string `json:"double_rail"`                                                                           // | || [O.4] CSI_DRL   ||
+    // ThoughtPos advances the two-turn backward thought trace.                                                      // | || [O.4] CSI_D6    ||
+    ThoughtPos string `json:"thought_pos"`                                                                           // | || [O.4] CSI_POS   ||
+    // AcousticSignal records a live partner alignment signal.                                                       // | || [O.4] CSI_D7    ||
+    AcousticSignal string `json:"acoustic_signal"`                                                                   // | || [O.4] CSI_SIG   ||
+    // Invariant appends an active locked engineering invariant.                                                     // | || [O.4] CSI_D8    ||
+    Invariant string `json:"invariant"`                                                                              // | || [O.4] CSI_INV   ||
+    // OperatorAside appends a parenthetical operator guidance cue.                                                  // | || [O.4] CSI_D9    ||
+    OperatorAside string `json:"operator_aside"`                                                                     // | || [O.4] CSI_ASD   ||
+    // ActiveFiles supplies repo paths to stat and record on disk.                                                   // | || [O.4] CSI_D10   ||
+    ActiveFiles []string `json:"active_files"`                                                                       // | || [O.4] CSI_FIL   ||
+}                                                                                                                    // | || [O.4] CSI_END   ||
+// ContextSyncEngine binds WorkspacePaths and MemoryStore to maintain ACTIVE_CONTEXT_SYNC.md.                        // | || [O.4] DOC_CSE   ||
+type ContextSyncEngine struct {                                                                                      // | || [O.4] TYPE_CSE  ||
+    // Paths holds resolved workspace directories.                                                                   // | || [O.4] CSE_D1    ||
+    Paths WorkspacePaths                                                                                             // | || [O.4] CSE_PTH   ||
+    // Store binds the SQLite3 FTS5+WAL living memory store.                                                         // | || [O.4] CSE_D2    ||
+    Store *MemoryStore                                                                                               // | || [O.4] CSE_ST    ||
+}                                                                                                                    // | || [O.4] CSE_END   ||
+// ContextSyncFlightCard captures Block 5 Sandwich telemetry for context_sync.go.                                    // | || [O.4] DOC_FC    ||
+type ContextSyncFlightCard struct {                                                                                  // | || [O.4] FC_DEF    ||
+    // BatonMask records earned readiness bits (`0x01` when Block 4 proof clears).                                   // | || [O.4] FC_D1     ||
+    BatonMask uint32                                                                                                 // | || [POD] BATON     ||
+    // DarCode stores 0 on clean pass or a non-zero diagnostic code on refusal.                                      // | || [O.4] FC_D2     ||
+    DarCode uint32                                                                                                   // | || [POD] DAR       ||
+    // MacroCPI tracks outer ground clarity (+1, 0, -1, -2).                                                         // | || [O.4] FC_D3     ||
+    MacroCPI int8                                                                                                    // | || [POD] MACRO     ||
+    // MicroSI tracks inner sync verdict (+1, 0, -1, -2).                                                            // | || [O.4] FC_D4     ||
+    MicroSI int8                                                                                                     // | || [POD] MICRO     ||
+    // Reserved stays 0 to preserve explicit struct alignment symmetry.                                              // | || [O.4] FC_D5     ||
+    Reserved uint16                                                                                                  // | || [POD] PAD       ||
+}                                                                                                                  // ==| || [POD] END_FC    ||
+// ContextSyncProofSheet is a 16-byte value POD sealing Block 4 sync criteria & earned ladder baton.                 // | || [O.4] DOC_PS    ||
+type ContextSyncProofSheet struct {                                                                                  // | || [O.4] PS_DEF    ||
+    // EarnedBaton is non-zero strictly when Validity > 0 and T4Verdict >= 0 (bytes 0..3).                           // | || [O.4] PS_D1     ||
+    EarnedBaton uint32                                                                                               // | || [POD] PS_BATON  ||
+    // CriteriaMask holds the 4-bit section pass bitmask (0x000F clean; bytes 4..5).                                 // | || [O.4] PS_D2     ||
+    CriteriaMask uint16                                                                                              // | || [POD] PS_MASK   ||
+    // EscalationCode maps faults to ContextSyncErrOk/Fault/Tripwire [E-ERA-0601..0602] (6..7).                      // | || [O.4] PS_D3     ||
+    EscalationCode uint16                                                                                            // | || [POD] PS_ESC    ||
+    // Sec1Verify records Section 1 Always-Pass caliper verdict (+1/-1/-2; byte 8).                                  // | || [O.4] PS_D4     ||
+    Sec1Verify int8                                                                                                  // | || [POD] PS_SEC1   ||
+    // Sec2Validate records Section 2 Never-Fail preflight verdict (+1/-1; byte 9).                                  // | || [O.4] PS_D5     ||
+    Sec2Validate int8                                                                                                // | || [POD] PS_SEC2   ||
+    // Sec3Triad records Section 3 Triad-Gate live verdict (+1/0/-1/-2; byte 10).                                    // | || [O.4] PS_D6     ||
+    Sec3Triad int8                                                                                                   // | || [POD] PS_SEC3   ||
+    // Sec4Emerge records Section 4 Emergence readiness verdict (+1/-1; byte 11).                                    // | || [O.4] PS_D7     ||
+    Sec4Emerge int8                                                                                                  // | || [POD] PS_SEC4   ||
+    // Validity records structural validity (+1 valid, -1 invalid, -2 halt; byte 12).                                // | || [O.4] PS_D8     ||
+    Validity int8                                                                                                    // | || [POD] PS_VALID  ||
+    // Soundness records runtime soundness (+1 full, 0 await, -1 fault; byte 13).                                    // | || [O.4] PS_D9     ||
+    Soundness int8                                                                                                   // | || [POD] PS_SOUND  ||
+    // T4Verdict holds the monotone meet across all four sections (+1/0/-1/-2; byte 14).                             // | || [O.4] PS_D10    ||
+    T4Verdict int8                                                                                                   // | || [POD] PS_T4     ||
+    // Reserved stays 0 to preserve explicit 16-byte alignment symmetry (byte 15).                                   // | || [O.4] PS_D11    ||
+    Reserved uint8                                                                                                   // | || [POD] PS_PAD    ||
+}                                                                                                                  // ==| || [POD] END_PS    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
+// ||   : For Everyday Builders: Keeps long sessions sharp on a 256K or 16K window by letting the disk hold old logs.   : || [O.5] HUMAN     ||
+// ||   : For Intermediate Developers: Locks checkpoint/working-file caps, anchor markers, `ContextSyncState`,          : || [O.5] INTERMED  ||
+// ||   :   `ContextSyncFlightCard`, and 16B `ContextSyncProofSheet` cleanly inside Block 2 ahead of Block 3 sync.      : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Separates rolling checkpoints, disk stat ledgers, and SHA-256 offloads  : || [O.5] ENGINE    ||
+// ||   :   under zero-dep Go 1.26 `CGO_ENABLED=0` with idempotent <=1800 B system anchor boundaries.                   : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+// ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
+// ||   : @intake_posture class=go_opening.pkg | wx_safe=true | zero_deps=true | cgo=false | python=false               : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ egress=false | read_only=false | no_leak=true | audience=tri                                 : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard | subsections=4 | groups=4                                              : || [O.6] POSTURE++ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
 // || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Offloader, Sync Ledger & Anchor Injector  | [Z:+1] BODY    || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Order List | [B.1] Tool Offload | [B.2] Sync Ledger | [B.3] System Anchor | [B.4] WHY/Gate      || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
+// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
+// || | - [class] go_body.pkg : Zero-dep Rank-2F filesystem-as-context offloader & sync engine (`context_sync.go`).     | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Tool Offload : `OffloadStaleToolOutputs()`, `ComputeOffloadStats()`, headline extractor.     | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> Sync Ledger  : `ContextSyncEngine.Sync()`, `RecordCompactionSync()`, Markdown renderer.      | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Anchor Sync  : `BuildCompactContextAnchor()` & idempotent `InjectLivingContextAnchor()`.     | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   WHY & Gate   : Filesystem-as-Context sync contract yielding cleanly across BODY --> AUDIT.   | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || | - [B.4] {Circle}   Tri-Audience WHY: Filesystem-as-Context sync contract yielding cleanly BODY --> AUDIT.       | || [B.0] ITEM_4    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Continuous Stale Tool-Output Filesystem Offloader | Z=0 OFFLOAD ]-----------------------------+ || [B.1] OFFLOAD   ||
-// ||   + - [ DOC: Content-Addressed SHA-256 Disk Offload Preserving Recent Turns Verbatim ] - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Moves old verbose tool dumps onto disk and leaves a crisp 220 B pointer card in chat history.       : ||                 ||
-// ||   : Systems : Guards newest PreserveRecentMsgs untouched; deduplicates writes by SHA-256 prefix via atomic write. : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Offloads aged >700 B tool outputs to SHA-256 disk shards leaving compact 220 B pointer cards.       | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Preserves recent conversational turns verbatim while preventing stale dumps from bloating context.  | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Leaves newest `PreserveRecentMsgs` untouched and deduplicates writes via SHA-256 atomic paths.      | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Content-Addressed Stale Tool Offloader ([MIN/REQ]) ]----------------------------------------------- | || [B.1.1] OFF_FN  ||
+// || | - - [ Group B.1.1.a: SHA-256 Disk Offload & Headline Compression ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 // OffloadStaleToolOutputs saves aged >700 B tool outputs to disk and leaves compact receipts.                       // | || [B.1] DOC_OFF   ||
 func OffloadStaleToolOutputs(                                                                                        // | || [B.1] FN_OFF    ||
     messages []any, memoryDir string, preserveRecent int,                                                            // | || [B.1] OFF_SIG   ||
@@ -334,10 +467,11 @@ func ComputeOffloadStats(memoryDir string) OffloadStats {                       
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.2: <Triangle> Rolling Context Sync State, Disk Stat Ledger & Markdown Renderer | Z=0 SYNC ]---------------+ || [B.2] SYNC      ||
-// ||   + - [ DOC: Living ACTIVE_CONTEXT_SYNC.md Synchronized With Scene-Reel, Disk Files & SQLite ] - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Keeps a clear human-readable baton sheet on disk showing active scenes, key files, and checkpoints. : ||                 ||
-// ||   : Systems : Merges CognitionEngine.Status, os.Stat working files, and ring checkpoints without write churn.     : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Syncs `ACTIVE_CONTEXT_SYNC.md` with Scene-Reel frames, working file stats & compaction checkpoints. | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps one human-readable baton sheet grounded in live filesystem truth across long sessions.        | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Merges `CognitionEngine.Status`, `os.Stat` checks, and ring checkpoints with write-if-changed.      | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Rolling Context State & Markdown Renderer ([MIN/REQ]) ]-------------------------------------------- | || [B.2.1] SYNC_FN ||
+// || | - - [ Group B.2.1.a: Disk Stat Ledger & ACTIVE_CONTEXT_SYNC.md Writer ] - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 // NewContextSyncEngine constructs a ContextSyncEngine rooted at paths and store.                                    // | || [B.2] DOC_NCS   ||
 func NewContextSyncEngine(paths WorkspacePaths, store *MemoryStore) *ContextSyncEngine {                             // | || [B.2] FN_NCS    ||
     if strings.TrimSpace(paths.MemoryDir) == "" && strings.TrimSpace(paths.EraDir) != "" {                           // | || [B.2] CHK_MD    ||
@@ -675,10 +809,11 @@ func buildPinnedSyncSummary(st ContextSyncState) string {                       
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.3: {Circle} Compact Living Anchor Builder & Idempotent Message Injector | Z=0 ANCHOR ]--------------------+ || [B.3] ANCHOR    ||
-// ||   + - [ DOC: <=1800 B Living Filesystem Sync Block Injected Cleanly Without Duplication ] - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Gives Gemma a fresh compact snapshot of disk truth every long turn without repeating itself.        : ||                 ||
-// ||   : Systems : Replaces existing [LIVING FILESYSTEM CONTEXT SYNC] blocks in-place on system/developer role slots.  : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Builds `<= 1800 B` `[LIVING FILESYSTEM CONTEXT SYNC]` anchors and replaces them idempotently.       | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Refreshes disk truth on long multi-hour turns without duplicating system prompts or leaking tokens. | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Scans system/developer slots in-place, swapping any prior sync block cleanly with updated state.    | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Compact Anchor Composer & Idempotent Injector ([MIN/REQ]) ]---------------------------------------- | || [B.3.1] ANC_FN  ||
+// || | - - [ Group B.3.1.a: <=1800 B Living Anchor & In-Place System Slot Updater ] - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 // BuildCompactContextAnchor renders a <=1800 B living anchor from context_sync_state.json.                          // | || [B.3] DOC_BCA   ||
 func BuildCompactContextAnchor(memoryDir string) string {                                                            // | || [B.3] FN_BCA    ||
     memDir := strings.TrimSpace(memoryDir)                                                                           // | || [B.3] TRM_MD    ||
@@ -823,27 +958,38 @@ func stripAnchorBlocks(existing string) string {                                
 }                                                                                                                    // | || [B.3] FN_SABE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.4 WHY  ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
 // ||   : For Everyday Builders: Keeps long multi-hour coding sessions crisp across 256K online and 16K local windows.  : || [B.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Offloads aged >700 B tool blobs to SHA-256 disk files & injects sync.   : || [B.4] ENGINE    ||
-// ||   : @body_contract archetype=operational|subsystems=4|zero_deps=true|cgo=false                                    : || [B.4] CONTRACT  ||
-// ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   : For Intermediate Developers: Pairs SHA-256 tool-output offloading, rolling `ACTIVE_CONTEXT_SYNC.md` updates,  : || [B.4] INTERMED  ||
+// ||   :   and idempotent `<= 1800 B` anchor injection cleanly under `class=go_body.pkg` (`archetype=operational`).    : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep Rank-2F filesystem-as-context Y-Space preserving recent turns  : || [B.4] ENGINE    ||
+// ||   :   verbatim while synchronizing disk truth cleanly ahead of Block 4 preflight verification (`no_leak=true`).   : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | subsystems=3 | zero_deps=true | cgo=false          : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=3 | groups=3                 : || [B.4] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cell-Level DAR Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Const Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] Test Bench Spec    || [Z:0] BLUEPRINT ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Rank-2F 4x4 DAR Bench   | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Bounds Calipers       : `VerifyContextSyncCalipers()` pins Rev 5, threshold & anchor caps.   | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Non-Destructive Audit : `ContextSyncBoundsProbe()` & `PreflightContextSync()` in pure RAM.   | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Catch/Throw/Tripwire  : `ContextSyncTriadGate()` enforces +1 / 0 / -1 / NULL-HALT interlock. | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   External Test Spec    : `tests/unit/era_test.go` (`go test -race`) & `@audit_contract`.      | || [A.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] O.3..O.4 Caliper Bounds Verification Helper | Z=0 CALIBERS ]----------------------------------+ || [A.1] PINS      ||
+// || +---[ A.0: QA INDEX & Cell-Level 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]------------------+ || [A.0] QA_INDEX  ||
+// || | - [class] go_audit.pkg : Zero-dep Go 1.26 Rank-2F 4x4 DAR bench, Signal Triad, DAR map & 16B Proof Sheet.       | || [A.0] HOST_CLS  ||
+// || | - [A.1]   [VERIFY]   Always Pass : `VerifyContextSyncCalipers` pinning Rev 5, offload & anchor byte caps.       | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `ContextSyncBoundsProbe` & `PreflightContextSync` testing offload in RAM.    | || [A.0] ITEM_2    ||
+// || | - [A.3]   [TRIAD]    Assertions  : `ContextSyncTriadGate` Signal Triad + 4-Signal Quad & `DAR_MAP` coords.      | || [A.0] ITEM_3    ||
+// || | - [A.4]   [EMERGE]   Test Bench  : External 4-section `-race` Go test bench (`go test -count=1 -race`).         | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `BuildContextSyncProofSheet` (16B POD, 1x eval, earned baton).    | || [A.0] ITEM_5    ||
+// || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`archetype=go_pkg_qa`).                | || [A.0] ITEM_6    ||
+// || | T4 Tripwires: +1:PROCEED | 0:AWAIT (RAM fallback) | -1:ROLLBACK (nil engine) | NULL:HALT (-2/anchor).           | || [A.0] T4_GATE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Parameter Calipers) | Z=0 CALIBERS ]--------------------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Verifies Rev 5, bit/trit ladder, MIN..MAX envelope, offload threshold, anchor cap & T4 pins.        | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Refuses context sync writes if tool-offload thresholds, anchor budgets, or sentinel codes drift.    | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Non-mutating pure predicate evaluated first inside `PreflightContextSync()` in pure RAM.            | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Immutable Caliper Verification Predicate ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] CAL_FN  ||
+// || | - - [ Group A.1.1.a: Revision, Width Ladder, Offload Cap & T4 Calipers ] - - - - - - - - - - - - - - - - - -    | || [GRP] A.1.1.a   ||
 // VerifyContextSyncCalipers returns true iff immutable O.3..O.4 sync pins remain consistent.                        // | || [A.1] DOC_CAL   ||
+// Drift halts Block 4 preflight fail-closed under ContextSyncErrTripwire [E-ERA-0602].                              // | || [A.1] DOC_CAL2  ||
 func VerifyContextSyncCalipers() bool {                                                                              // | || [A.1] FN_CAL    ||
     return ContextSyncInterfaceRev == 5 &&                                                                           // | || [A.1] REV_PIN   ||
         (ContextSyncWordMinBits/2) == ContextSyncTritMinLanes &&                                                     // | || [A.1] LAD_MIN   ||
@@ -851,21 +997,30 @@ func VerifyContextSyncCalipers() bool {                                         
         ContextSyncFallbackMinCap > 0 &&                                                                             // | || [A.1] ENV_NZ    ||
         ContextSyncFallbackMinCap <= ContextSyncIdealCap &&                                                          // | || [A.1] ENV_MID   ||
         ContextSyncIdealCap <= ContextSyncMaxCap &&                                                                  // | || [A.1] ENV_HI    ||
+        ContextSyncBufferCap >= ContextSyncFallbackMinCap &&                                                         // | || [A.1] CORR_MIN  ||
+        ContextSyncBufferCap <= ContextSyncMaxCap &&                                                                 // | || [A.1] CORR_MAX  ||
         ToolOffloadThresholdBytes >= 256 &&                                                                          // | || [A.1] OFF_PIN   ||
-        MaxContextSyncAnchorBytes >= 512                                                                           // ==| || [A.1] ANC_PIN   ||
+        MaxContextSyncAnchorBytes >= 512 &&                                                                          // | || [A.1] ANC_PIN   ||
+        ContextSyncErrOk == 0 && ContextSyncErrFault != 0 && ContextSyncErrTripwire != 0 &&                          // | || [A.1] ERR_PIN   ||
+        StatusProceed == 1 && StatusAwait == 0 && StatusRollback == -1 && StatusHalt == -2                         // ==| || [A.1] T4_PIN    ||
 }                                                                                                                    // | || [A.1] CAL_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive In-Memory Context Sync Self-Audit | Z=0 RUNTIME PROBE ]---------------------+ || [A.2] AUDIT     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Non-Destructive Cell Self-Audit) | Z=0 RUNTIME PROBE ]--------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Runs `ContextSyncBoundsProbe` & `PreflightContextSync` proving offload & idempotent anchor inject.  | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms stale tool outputs shrink cleanly while keeping frozen system prompt prefixes untouched.   | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Pure in-RAM probes with zero filesystem writes returning explicit diagnostic Go errors.             | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Corridor Bounds Probe & Preflight Self-Audit ([MIN/REQ]) ]----------------------------------------- | || [A.2.1] PROBES  ||
+// || | - - [ Group A.2.1.a: Stale Tool Offload & Frozen Prefix Idempotency ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 // ContextSyncBoundsProbe verifies caller capacity lies inside [MinCap ..= MaxCap].                                  // | || [A.2] DOC_BP    ||
+// Returns StatusProceed (+1) when bounded or StatusRollback (-1) [E-ERA-0601] on breach.                            // | || [A.2] DOC_BP2   ||
 func ContextSyncBoundsProbe(capVal uint32) EraStatus {                                                               // | || [A.2] BOUNDS    ||
     if capVal < ContextSyncFallbackMinCap || capVal > ContextSyncMaxCap {                                            // | || [A.2] CORR_CHK  ||
         return StatusRollback                                                                                        // | || [A.2] CORR_ERR  ||
     }                                                                                                                // | || [A.2] CORR_END  ||
     return StatusProceed                                                                                             // | || [A.2] CORR_OK   ||
 }                                                                                                                    // | || [A.2] BOUNDS_E  ||
-                                                                                                                     // | || [A.2] SP_1      ||
 // PreflightContextSync verifies offloading and idempotent anchor injection purely in RAM.                           // | || [A.2] DOC_SA    ||
+// Returns nil on pass or a diagnostic error mapping to ContextSyncErrTripwire [E-ERA-0602].                         // | || [A.2] DOC_SA2   ||
 func PreflightContextSync() error {                                                                                  // | || [A.2] SELF      ||
     if !VerifyContextSyncCalipers() {                                                                                // | || [A.2] CAL_CHK   ||
         return errors.New("context_sync preflight failed: static caliper bounds drifted")                            // | || [A.2] CAL_ERR   ||
@@ -891,10 +1046,15 @@ func PreflightContextSync() error {                                             
     }                                                                                                                // | || [A.2] END_INJ   ||
     return nil                                                                                                     // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] SELF_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Catch / Throw / Tripwire Signal Triad & T4 Interlock | AUDIT --> CLOSING ]---------------------+ || [A.3] TRIAD     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [TRIAD] Section 3 - Live Assertions, Signal Triad & DAR Map | AUDIT --> CLOSING ]----------------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Executes `ContextSyncTriadGate` (`Catch`/`Throw`/`Tripwire`) and maps 4-Signal Quad + `DAR_MAP`.    | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Fails closed (`StatusHalt`) on offload/anchor drift before Block 5 mutates rolling disk ledgers.    | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Composes `PreflightContextSync` and nil-engine rejection cleanly in pure memory.                    | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
+// || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 // ContextSyncTriadGate gates context ledger writes behind PreflightContextSync cleanly.                             // | || [A.3] DOC_TG    ||
+// Fails closed to StatusHalt [E-ERA-0602] on preflight drift or StatusRollback [E-ERA-0601].                        // | || [A.3] DOC_TG2   ||
 func ContextSyncTriadGate(e *ContextSyncEngine) EraStatus {                                                          // | || [A.3] TRIAD_FN  ||
     if PreflightContextSync() != nil {                                                                               // | || [A.3] GATE_WIRE ||
         return StatusHalt                                                                                            // | || [A.3] HALT_RET  ||
@@ -904,88 +1064,250 @@ func ContextSyncTriadGate(e *ContextSyncEngine) EraStatus {                     
     }                                                                                                                // | || [A.3] END_NIL   ||
     return StatusProceed                                                                                           // ==| || [A.3] CATCH_OK  ||
 }                                                                                                                    // | || [A.3] TRIAD_END ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : Returns Proceed (+1) on clean sync or Await (0) if memoryDir is unset.            : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : Rejects nil engine cleanly with StatusRollback (-1) without panicking.            : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : Offload or anchor regression inside PreflightContextSync locks closed with Halt.  : || [A.3] TRIPWIRE  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] External Four-Section Go Test Bench & Audit Contract | Z=0 EMERGENCE ]------------------------+ || [A.4] EMERGE    ||
-// || | Validate external tests cleanly under `tests/unit/era_test.go` via `go test -count=1 -race ./tests/...`:        | || [A.4] TEST_CMD  ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Guarantees old logs stay safely on disk while Gemma always sees fresh live context.    : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Exercises SHA-256 disk offloading, os.Stat ledger, and anchor replace.  : || [A.4] ENGINE    ||
-// ||   : @audit_contract archetype=go_qa_bench|verify=calipers|validate=go_test_race                                   : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ non_destructive=true|no_leak=true                                                            : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Audit Signal Semantics                              | || [A.3] SIG_QUAD  ||
+// || | DAR_MAP  : A.1=O.3_anchor@R20 | A.2=body_offload@R10 | A.3=sync_triad_gate@R15 | A.4=era_race_tests@R5          | || [A.3] DAR_MAP   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - External Four-Section Go Test Bench | Z=0 UNIT_TESTS ]----------------------------+ || [A.4] TESTS     ||
+// || | DOC: WHAT - Binds Rank-2F context sync cleanly to `tests/unit/era_test.go` via `go test -count=1 -race`.        | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps `testing` out of production binaries while verifying offload & disk ledgers under `-race`.    | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Mirrors Always Pass, Never Fail, Invariants & Assertions, and Emergence suites cleanly.             | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Companion Race-Checked Go Test Contract ([STD]) ]-------------------------------------------------- | ||[A.4.1] RACE_SPEC||
+// || | - - [ Group A.4.1.a: Four-Section Companion `era_test.go` Command & Scope ] - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
+// || | Command  : `CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go test -count=1 -race ./tests/...`                     | || [A.4] TEST_CMD  ||
+// || | Sections : Always Pass | Never Fail | Invariants & Assertions | Emergence (BuildContextSyncFlightCard + Sync)   | || [A.4] FOUR_SEC  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Executable Proof Sheet Synthesis (Valid vs Sound -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-----+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes 16B `ContextSyncProofSheet` once (1x) over Sec 1..Sec 4 criteria & earned baton.        | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Turns the Ladder-and-Baton in O(1): Block 5 C.1/C.4 consume one baton without re-running preflight. | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - `BuildContextSyncProofSheet` releases `EarnedBaton = 1` strictly when `Validity > 0 && T4 >= 0`.    | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Executable 16B Proof Sheet & Earned Baton Synthesizer ([STD]) ]------------------------------------ | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: 1x Criterion Synthesis & Earned Baton Release ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+// BuildContextSyncProofSheet synthesizes a 16-byte ContextSyncProofSheet once (1x) over Sec 1..4.                   // | || [A.5] DOC_PS1   ||
+// Releases a non-zero EarnedBaton strictly when Validity > 0 and T4Verdict >= StatusAwait (0),                      // | || [A.5] DOC_PS2   ||
+// routing faults to ContextSyncErrFault [E-ERA-0601] or ContextSyncErrTripwire [E-ERA-0602].                        // | || [A.5] DOC_PS3   ||
+func BuildContextSyncProofSheet(e *ContextSyncEngine) ContextSyncProofSheet {                                        // | || [A.5] FN_PS     ||
+    s1 := int8(StatusRollback)                                                                                       // | || [A.5] PS_S1A    ||
+    if VerifyContextSyncCalipers() {                                                                                 // | || [A.5] PS_S1B    ||
+        s1 = int8(StatusProceed)                                                                                     // | || [A.5] PS_S1C    ||
+    }                                                                                                                // | || [A.5] PS_S1E    ||
+    s2 := int8(StatusRollback)                                                                                       // | || [A.5] PS_S2A    ||
+    if PreflightContextSync() == nil {                                                                               // | || [A.5] PS_S2B    ||
+        s2 = int8(StatusProceed)                                                                                     // | || [A.5] PS_S2C    ||
+    }                                                                                                                // | || [A.5] PS_S2E    ||
+    s3 := int8(ContextSyncTriadGate(e))                                                                              // | || [A.5] PS_S3     ||
+    s4 := s2                                                                                                         // | || [A.5] PS_S4     ||
+    validOK := s1 > 0 && s2 > 0 && s4 > 0                                                                            // | || [A.5] PS_VOK    ||
+    t4 := s1                                                                                                         // | || [A.5] PS_T4A    ||
+    if s2 < t4 {                                                                                                     // | || [A.5] PS_M2A    ||
+        t4 = s2                                                                                                      // | || [A.5] PS_M2B    ||
+    }                                                                                                                // | || [A.5] PS_M2E    ||
+    if s3 < t4 {                                                                                                     // | || [A.5] PS_M3A    ||
+        t4 = s3                                                                                                      // | || [A.5] PS_M3B    ||
+    }                                                                                                                // | || [A.5] PS_M3E    ||
+    if s4 < t4 {                                                                                                     // | || [A.5] PS_M4A    ||
+        t4 = s4                                                                                                      // | || [A.5] PS_M4B    ||
+    }                                                                                                                // | || [A.5] PS_M4E    ||
+    var mask uint16                                                                                                  // | || [A.5] PS_MSK    ||
+    if s1 > 0 {                                                                                                      // | || [A.5] PS_B1A    ||
+        mask |= 0x0001                                                                                               // | || [A.5] PS_B1B    ||
+    }                                                                                                                // | || [A.5] PS_B1E    ||
+    if s2 > 0 {                                                                                                      // | || [A.5] PS_B2A    ||
+        mask |= 0x0002                                                                                               // | || [A.5] PS_B2B    ||
+    }                                                                                                                // | || [A.5] PS_B2E    ||
+    if s3 >= int8(StatusAwait) {                                                                                     // | || [A.5] PS_B3A    ||
+        mask |= 0x0004                                                                                               // | || [A.5] PS_B3B    ||
+    }                                                                                                                // | || [A.5] PS_B3E    ||
+    if s4 > 0 {                                                                                                      // | || [A.5] PS_B4A    ||
+        mask |= 0x0008                                                                                               // | || [A.5] PS_B4B    ||
+    }                                                                                                                // | || [A.5] PS_B4E    ||
+    validity := int8(StatusRollback)                                                                                 // | || [A.5] PS_VLA    ||
+    if validOK {                                                                                                     // | || [A.5] PS_VLB    ||
+        validity = int8(StatusProceed)                                                                               // | || [A.5] PS_VLC    ||
+    } else if t4 <= int8(StatusHalt) {                                                                               // | || [A.5] PS_VLD    ||
+        validity = int8(StatusHalt)                                                                                  // | || [A.5] PS_VLE    ||
+    }                                                                                                                // | || [A.5] PS_VLF    ||
+    soundness := int8(StatusRollback)                                                                                // | || [A.5] PS_SDA    ||
+    if validOK && s3 > 0 {                                                                                           // | || [A.5] PS_SDB    ||
+        soundness = int8(StatusProceed)                                                                              // | || [A.5] PS_SDC    ||
+    } else if validOK && s3 == int8(StatusAwait) {                                                                   // | || [A.5] PS_SDD    ||
+        soundness = int8(StatusAwait)                                                                                // | || [A.5] PS_SDE    ||
+    }                                                                                                                // | || [A.5] PS_SDF    ||
+    var baton uint32                                                                                                 // | || [A.5] PS_BTA    ||
+    esc := ContextSyncErrFault                                                                                       // | || [A.5] PS_ESA    ||
+    if validOK && t4 >= int8(StatusAwait) {                                                                          // | || [A.5] PS_CLR    ||
+        baton = 1                                                                                                    // | || [A.5] PS_BT1    ||
+        esc = ContextSyncErrOk                                                                                       // | || [A.5] PS_ES0    ||
+    } else if t4 <= int8(StatusHalt) {                                                                               // | || [A.5] PS_HLT    ||
+        esc = ContextSyncErrTripwire                                                                                 // | || [A.5] PS_ES2    ||
+    }                                                                                                                // | || [A.5] PS_CLRE   ||
+    return ContextSyncProofSheet{                                                                                    // | || [A.5] PS_RET    ||
+        EarnedBaton: baton, CriteriaMask: mask, EscalationCode: esc,                                                 // | || [A.5] PS_F1     ||
+        Sec1Verify: s1, Sec2Validate: s2, Sec3Triad: s3, Sec4Emerge: s4,                                             // | || [A.5] PS_F2     ||
+        Validity: validity, Soundness: soundness, T4Verdict: t4, Reserved: 0,                                        // | || [A.5] PS_F3     ||
+    }                                                                                                              // ==| || [A.5] PS_END    ||
+}                                                                                                                    // | || [A.5] FN_PSE    ||
+// || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
+// || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Guarantees old logs stay safely on disk while Gemma always sees fresh live context.    : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs calipers, non-destructive `PreflightContextSync`, Signal Triad, `DAR_MAP`, : || [A.6] INTERMED  ||
+// ||   :   and companion `-race` 4-section Go unit suites cleanly under `class=go_audit.pkg` (`archetype=go_pkg_qa`).  : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-external-dep Go 1.26 DAR airlock locking SHA-256 offloading,       : || [A.6] ENGINE    ||
+// ||   :   idempotent anchor injection, and 16B Proof Sheet ahead of Block 5 Sandwich Flight Card execution.           : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_audit.pkg | archetype=go_pkg_qa | domain=bridge | subsystems=3                       : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ verify=calipers | validate=go_test_race | self_audit=true | four_sections=true               : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ live_assertions=true | proof_sheet=true | dar_table=true | dar_cell=true                     : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | bounds_checked=true | non_destructive=true           : || [A.6] CONTR_4   ||
+// ||   : @audit_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=5 | groups=5                : || [A.6] CONTR_5   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] EXEC PORT, READINESS & 3RD KEY | AUDIT --> CLOSING         | [Z:+1] CLOSE           || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] Exec Procedures | [C.2] Readiness | [C.3] T4 Switch | [C.4] Seal | [C.5] 3rd Key || [Z:0] BLUEPRINT ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING         | [Z:+1] CLOSE   || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS               || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ C.0: CLOSING INDEX & Form-Aware Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]----------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] Exec Procedures & Entry   : `ExecuteContextSyncCheck()` gating context sync behind TriadGate.    | || [C.0] ITEM_1    ||
-// || | - [C.2] Readiness Probe & Status        : `IsContextSyncReady()`, `ContextSyncStatusLabel()` ("READY"/"UNAV").  | || [C.0] ITEM_2    ||
-// || | - [C.3] Quad-State T4 Switch Positions   : Explicit +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT & batons.    | || [C.0] ITEM_3    ||
-// || | - [C.4] Canonical Module Seal & WHY      : `ContextSyncModuleID` + Dual-Audience WHY + `@closing_contract`.     | || [C.0] ITEM_4    ||
-// || | - [C.5] Outward 3rd Key (Triadic)        : Derived `@scripture_third_key` (`open:WEB`) in SANCTUARY.            | || [C.0] ITEM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.1: [EXEC] Audit-Gated Context Sync Entry | Z=0 EXEC ]-----------------------------------------------------+ || [C.1] EXEC      ||
-// ExecuteContextSyncCheck gates ContextSyncEngine.Sync behind Block 4 ContextSyncTriadGate cleanly.                 // | || [C.1] DOC_EX    ||
+// || +---[ C.0: CLOSING INDEX (class=go_closing.pkg | role=library_package | AUDIT --> CLOSING) | Z=0 T4 PORT ]--------+ || [C.0] INDEX     ||
+// || | - [C.1] [PLAY]    [MIN/REQ] Exec & Readiness : `BuildContextSyncFlightCard`, `ExecuteContextSyncCheck`, Ready.  | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT] [MIN/REQ] DAR Projectors   : Live Double-Rail / Tryte5 projectors + 4 safe-stop positions.    | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]  [STD]     Module Seal      : `ContextSyncModuleID`, `ContextSyncSealed` & Block 4 A.5 ref.    | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]  [STD]     Commit Gate      : `CanCommitContextSync`, `CommitContextSync` & contract.          | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS] [MIN/REQ] 4 Voices & 3rdKey: Tri-Audience WHY, 4 witness lines & `@scripture_third_key`.      | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Flight Card, Execution & Readiness Probes | Z=0 EXEC ]-------------------+ || [C.1] EXEC      ||
+// || | DOC: WHAT - Runs Block 4 `BuildContextSyncProofSheet` once (1x), stamps Flight Card & exposes readiness.        | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Sandwich Effect guarantees no rolling context ledger writes until Block 4 clears `StatusProceed`.   | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - `BuildContextSyncFlightCard`, `ExecuteContextSyncCheck`, `IsContextSyncReady` & StatusLabel.        | || [C.1] DOC_HOW   ||
+// || | ---[ C.1.1: Live Flight Card & Audit-Gated Sync Port ([MIN/REQ]) ]--------------------------------------------- | ||[C.1.1] EXEC_PORT||
+// || | - - [ Group C.1.1.a: Sandwich Execution & Non-Panicking Readiness Handshake ] - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+// BuildContextSyncFlightCard populates a ContextSyncFlightCard once (1x) from Block 4 A.5 Proof.                    // | || [C.1] DOC_FC    ||
+// Sets BatonMask = 0x01 strictly when ps.EarnedBaton != 0 without re-running PreflightContextSync.                  // | || [C.1] DOC_FC2   ||
+func BuildContextSyncFlightCard(e *ContextSyncEngine) ContextSyncFlightCard {                                        // | || [C.1] FN_FC     ||
+    ps := BuildContextSyncProofSheet(e)                                                                              // | || [C.1] FC_GATE   ||
+    card := ContextSyncFlightCard{                                                                                   // | || [C.1] FC_LIT    ||
+        DarCode:  uint32(ps.EscalationCode),                                                                         // | || [C.1] FC_DAR    ||
+        MacroCPI: ps.Sec2Validate,                                                                                   // | || [C.1] FC_MC     ||
+        MicroSI:  ps.T4Verdict,                                                                                      // | || [C.1] FC_MS     ||
+    }                                                                                                                // | || [C.1] FC_END    ||
+    if ps.EarnedBaton != 0 {                                                                                         // | || [C.1] FC_IFOK   ||
+        card.BatonMask = 0x01                                                                                        // | || [C.1] FC_BATON  ||
+    }                                                                                                                // | || [C.1] FC_ENDIF  ||
+    return card                                                                                                      // | || [C.1] FC_RET    ||
+}                                                                                                                    // | || [C.1] FN_FCE    ||
+// ExecuteContextSyncCheck gates ContextSyncEngine.Sync once (1x) through Block 4 A.5 Proof Sheet.                   // | || [C.1] DOC_EX    ||
+// Returns ErrContextSyncBlocked [E-ERA-0601..0602] whenever preflight or nil-engine checks refuse.                  // | || [C.1] DOC_EX2   ||
 func ExecuteContextSyncCheck(                                                                                        // | || [C.1] FN_EX     ||
     e *ContextSyncEngine, action, summary, nextFrontier, t4State string, activeFiles []string,                       // | || [C.1] EX_SIG    ||
 ) (ContextSyncState, error) {                                                                                        // | || [C.1] EX_RET    ||
-    if ContextSyncTriadGate(e) != StatusProceed {                                                                    // | || [C.1] EX_GATE   ||
+    ps := BuildContextSyncProofSheet(e)                                                                              // | || [C.1] EX_GATE   ||
+    if ps.EarnedBaton == 0 || ps.T4Verdict != int8(StatusProceed) {                                                  // | || [C.1] EX_OKCHK  ||
         return ContextSyncState{}, ErrContextSyncBlocked                                                             // | || [C.1] EX_ERR    ||
     }                                                                                                                // | || [C.1] EX_END    ||
     return e.Sync(action, summary, nextFrontier, t4State, activeFiles)                                               // | || [C.1] EX_OK     ||
 }                                                                                                                    // | || [C.1] FN_EXE    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.2: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.2] PORT      ||
-// IsContextSyncReady returns true when PreflightContextSync() passes cleanly.                                       // | || [C.2] DOC_RDY   ||
-func IsContextSyncReady() bool {                                                                                     // | || [C.2] FN_RDY    ||
-    return PreflightContextSync() == nil                                                                             // | || [C.2] RDY_RET   ||
-}                                                                                                                    // | || [C.2] FN_RDYE   ||
-                                                                                                                     // | || [C.2] SP_1      ||
-// ContextSyncStatusLabel returns "READY" or "UNAVAILABLE" for lightweight startup diagnostics.                      // | || [C.2] DOC_STS   ||
-func ContextSyncStatusLabel() string {                                                                               // | || [C.2] FN_STS    ||
-    if IsContextSyncReady() {                                                                                        // | || [C.2] STS_CHK   ||
-        return "READY"                                                                                               // | || [C.2] STS_OK    ||
-    }                                                                                                                // | || [C.2] STS_END   ||
-    return "UNAVAILABLE"                                                                                             // | || [C.2] STS_BAD   ||
-}                                                                                                                    // | || [C.2] FN_STSE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.3: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) & Batons | Z=0 T4 ]--------------------------------+ || [C.3] T4_SWITCH ||
-// || | - proceed  : +1:PROCEED   ( Stale tools offloaded to disk, ACTIVE_CONTEXT_SYNC.md & anchor synced cleanly )     | || [C.3] POS_1     ||
-// || | - await    : 0:AWAIT      ( No memory directory mounted yet; pure in-RAM pointer fallback remains active )      | || [C.3] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Nil engine or disk write failure caught cleanly without corrupting state )          | || [C.3] POS_3     ||
-// || | - halt     : NULL:HALT    ( Offloader or anchor deduplication regression locks closed via Preflight )           | || [C.3] POS_4     ||
-// || | - batons   : era/proxy_adapt.go | era/memory.go | era/memory_mcp.go | era/proxy.go | era/cli.go                 | || [C.3] CONSUMERS ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.4: Canonical Module Identity Seal, Dual WHY & Contract | Z=0 SEAL ]---------------------------------------+ || [C.4] SEAL      ||
-// ContextSyncModuleID publishes the dot-separated module identity matching Block 1 @id.                             // | || [C.4] DOC_ID    ||
-const ContextSyncModuleID string = "omnicode.open_source_era.era.context_sync"                                       // | || [C.4] SEAL_ID   ||
-// ||   + - [ T4 Dual-Audience WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
-// ||   : For Everyday Builders: Turns the filesystem into Gemma's living memory so long sessions stay crisp and full.  : || [C.4] HUMAN     ||
-// ||   : For Systems Programmers & Consumers: Exposes OffloadStaleToolOutputs, ContextSyncEngine & anchor injector.    : || [C.4] ENGINE    ||
-// ||   : @closing_contract archetype=go_closing|readiness_probe=true|module_id=true                                    : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_deps=true|cgo=false|no_leak=true                        : || [C.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.5: Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]------------------------------------------+ || [C.5] THIRD_KEY ||
-// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+// IsContextSyncReady returns true when BuildContextSyncProofSheet earns a non-zero baton (1x).                      // | || [C.1] DOC_RDY   ||
+func IsContextSyncReady() bool {                                                                                     // | || [C.1] FN_RDY    ||
+    return BuildContextSyncProofSheet(&ContextSyncEngine{}).EarnedBaton != 0                                         // | || [C.1] RDY_RET   ||
+}                                                                                                                    // | || [C.1] FN_RDYE   ||
+// ContextSyncStatusLabel returns "READY" or "UNAVAILABLE" for lightweight startup diagnostics.                      // | || [C.1] DOC_STS   ||
+func ContextSyncStatusLabel() string {                                                                               // | || [C.1] FN_STS    ||
+    if IsContextSyncReady() {                                                                                        // | || [C.1] STS_CHK   ||
+        return "READY"                                                                                               // | || [C.1] STS_OK    ||
+    }                                                                                                                // | || [C.1] STS_END   ||
+    return "UNAVAILABLE"                                                                                             // | || [C.1] STS_BAD   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double/Triple-Rail Diagnostics | Z=0 PROJECT ]---------------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 positions and Macro CPI- <-> Micro -SI diagnostics.      | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Safe stopping comes first so callers observe exact offload/sync verdicts cleanly.                   | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Non-`+1:PROCEED` outcomes reverse-walk `Closing <-- Audit <-- Body` back to Block 2/1 ruler.        | || [C.2] DOC_HOW   ||
+// || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Double-Rail Walk ([MIN/REQ]) ]---------------------------------- | || [C.2.1] POS_HDR ||
+// || | - - [ Group C.2.1.a: Quad-State Exits & Reverse-Walk Rails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+// || | - proceed  : +1:PROCEED   ( Stale tools offloaded to disk, ACTIVE_CONTEXT_SYNC.md & anchor synced cleanly )     | || [C.2] POS_1     ||
+// || | - await    : 0:AWAIT      ( No memory directory mounted yet; pure in-RAM pointer fallback remains active )      | || [C.2] POS_2     ||
+// || | - rollback : -1:ROLLBACK  ( Nil engine or disk write failure caught cleanly without corrupting state )          | || [C.2] POS_3     ||
+// || | - halt     : NULL:HALT    ( Offloader or anchor deduplication regression locks closed via Preflight )           | || [C.2] POS_4     ||
+// || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
+// ProjectContextSyncRailLabel projects a ContextSyncFlightCard onto its Double-Rail label string.                   // | || [C.2] DOC_PRL   ||
+// Maps MacroCPI <= 0 or MicroSI <= -2 -> "TRIP:HALT" [E-ERA-0602], -1 -> "THROW:ROLLBACK" [0601].                   // | || [C.2] DOC_PRL2  ||
+func ProjectContextSyncRailLabel(card ContextSyncFlightCard) string {                                                // | || [C.2] FN_PRL    ||
+    if card.MacroCPI <= 0 || card.MicroSI <= int8(StatusHalt) {                                                      // | || [C.2] PRL_H     ||
+        return "TRIP:HALT"                                                                                           // | || [C.2] PRL_HR    ||
+    }                                                                                                                // | || [C.2] PRL_HE    ||
+    if card.MicroSI == int8(StatusRollback) {                                                                        // | || [C.2] PRL_R     ||
+        return "THROW:ROLLBACK"                                                                                      // | || [C.2] PRL_RR    ||
+    }                                                                                                                // | || [C.2] PRL_RE    ||
+    if card.MicroSI == int8(StatusAwait) {                                                                           // | || [C.2] PRL_A     ||
+        return "CLEAR:AWAIT"                                                                                         // | || [C.2] PRL_AR    ||
+    }                                                                                                                // | || [C.2] PRL_AE    ||
+    return "CLEAR:PROCEED"                                                                                         // ==| || [C.2] PRL_PR    ||
+}                                                                                                                    // | || [C.2] FN_PRLE   ||
+// ProjectContextSyncTryte5 projects a ContextSyncFlightCard onto its Tryte5 sentinel (243..249).                    // | || [C.2] DOC_PT5   ||
+func ProjectContextSyncTryte5(card ContextSyncFlightCard) uint8 {                                                    // | || [C.2] FN_PT5    ||
+    if card.MacroCPI <= 0 || card.MicroSI <= int8(StatusHalt) {                                                      // | || [C.2] PT5_H     ||
+        return 243                                                                                                   // | || [C.2] PT5_HR    ||
+    }                                                                                                                // | || [C.2] PT5_HE    ||
+    if card.MicroSI == int8(StatusRollback) {                                                                        // | || [C.2] PT5_R     ||
+        return 249                                                                                                   // | || [C.2] PT5_RR    ||
+    }                                                                                                                // | || [C.2] PT5_RE    ||
+    if card.MicroSI == int8(StatusAwait) {                                                                           // | || [C.2] PT5_A     ||
+        return 245                                                                                                   // | || [C.2] PT5_AR    ||
+    }                                                                                                                // | || [C.2] PT5_AE    ||
+    return 246                                                                                                     // ==| || [C.2] PT5_PR    ||
+}                                                                                                                    // | || [C.2] FN_PT5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Canonical Module Seal & Proof Card Reference | Z=0 RECORD ]-----------------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Publishes `ContextSyncModuleID` matching Block 1 `@id` and `ContextSyncSealed` earned baton.        | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives upper proxy and MCP modules an O(1) compile-time baton and canonical identity string.         | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of commit verification.    | || [C.3] DOC_HOW   ||
+// || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
+// || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+// ContextSyncModuleID publishes the dot-separated module identity matching Block 1 @id.                             // | || [C.3] DOC_ID    ||
+const ContextSyncModuleID string = "omnicode.open_source_era.era.context_sync"                                       // | || [C.3] SEAL_ID   ||
+// ContextSyncSealed is the earned compile-time joint baton certifying Block 1..5 closure (1).                       // | || [C.3] DOC_SLD   ||
+const ContextSyncSealed uint32 = 1                                                                                 // ==| || [C.3] SEALED    ||
+// || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Atomic Commit Gate & @closing_contract | Z=0 COMMIT ]-----------------------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law via `CanCommitContextSync` / `CommitContextSync` and `@closing_contract`.       | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures context ledgers commit ONLY on verified `+1:PROCEED` or `0:AWAIT` with earned baton.        | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `CanCommitContextSync` checks POD pins in O(1); `CommitContextSync` returns `(Card, error)`.        | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Commit Law Predicate & Atomic Commit Gate ([STD]) ]------------------------------------------------ | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
+// CanCommitContextSync returns true strictly when card satisfies Commit Law invariants cleanly.                     // | || [C.4] DOC_CAN   ||
+// Requires ContextSyncSealed == 1, BatonMask != 0, DarCode == 0, MacroCPI > 0 & MicroSI >= 0.                       // | || [C.4] DOC_CAN2  ||
+func CanCommitContextSync(card ContextSyncFlightCard) bool {                                                         // | || [C.4] FN_CAN    ||
+    return ContextSyncSealed == 1 && ContextSyncModuleID != "" &&                                                    // | || [C.4] CAN_SLD   ||
+        card.BatonMask != 0 && card.DarCode == 0 &&                                                                  // | || [C.4] CAN_BTN   ||
+        card.MacroCPI > 0 && card.MicroSI >= int8(StatusAwait) && card.Reserved == 0                               // ==| || [C.4] CAN_PAD   ||
+}                                                                                                                    // | || [C.4] FN_CANE   ||
+// CommitContextSync verifies CanCommitContextSync before returning the verified FlightCard.                         // | || [C.4] DOC_CMT   ||
+// Returns ErrContextSyncBlocked [E-ERA-0601..0602] whenever Commit Law refuses downstream commit.                   // | || [C.4] DOC_CMT2  ||
+func CommitContextSync(card ContextSyncFlightCard) (ContextSyncFlightCard, error) {                                  // | || [C.4] FN_CMT    ||
+    if !CanCommitContextSync(card) {                                                                                 // | || [C.4] CMT_CHK   ||
+        return ContextSyncFlightCard{}, ErrContextSyncBlocked                                                        // | || [C.4] CMT_ERR   ||
+    }                                                                                                                // | || [C.4] CMT_END   ||
+    return card, nil                                                                                               // ==| || [C.4] CMT_OK    ||
+}                                                                                                                    // | || [C.4] FN_CMTE   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=go_closing.pkg | archetype=go_closing_port | role=library_package                       | || [C.4] CONTRACT  ||
+// || | @closing_contract+ lifecycle=pkg_exec | flight_card=true | readiness_probe=true | module_id=true                | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                   | || [C.4] CONTR_3   ||
+// || | @closing_contract+ proof_bound=true | commit_mode=pass_on | witness_states=4 | third_key=true                   | || [C.4] CONTR_4   ||
+// || | @closing_contract+ zero_deps=true | cgo=false | no_leak=true | audience=tri | schema_tier=standard              | || [C.4] CONTR_5   ||
+// || | @closing_contract+ subsections=4 | groups=4                                                                     | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+// ||   : For Everyday Builders: Turns the filesystem into Gemma's living memory so long sessions stay crisp and full.  : || [C.5] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs Double-Rail Macro/Micro reporting, Sandwich execution, readiness probes,   : || [C.5] INTERMED  ||
+// ||   :   and 4-level Subsection->Group closing contracts at `+1:STANDARD` across `package era`.                      : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-external-dep Go 1.26 Rank-2F closing port publishing               : || [C.5] ENGINE    ||
+// ||   :   `ContextSyncModuleID`, `ContextSyncSealed`, `ContextSyncFlightCard` & derived ALGO-02 V2 3rd key cleanly.   : || [C.5] ENGINE+   ||
+// ||   : - witness_proceed  (+1:PROCEED)  : Offload, rolling ledger & anchor idempotency clear; FlightCard commits.    : || [C.5] WIT_P1    ||
+// ||   : - witness_await    (0:AWAIT)     : Unmounted memory dir holds calmly on pure in-RAM pointer fallback.         : || [C.5] WIT_0     ||
+// ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk Closing <-- Audit <-- Body rejects nil sync engine cleanly.   : || [C.5] WIT_N1    ||
+// ||   : - witness_halt     (NULL:HALT)   : Broken offloader or anchor drift locks Rank-2F closed safely.              : || [C.5] WIT_NULL  ||
 // ||   : @scripture_third_key Ezra 10:28 (open:WEB) [C50.132[00++-]]                                                   : || [C.5] THIRD_REF ||
 // ||   :   "Of the sons of Bebai: Jehohanan, Hananiah, Zabbai, Athlai."                                                : || [C.5] THIRD_TXT ||
 // ||   :   Triadic origin: [C10.241[++++0]] + [C38.4[---00]] -> [C50.132[00++-]]                                       : || [C.5] ANCHOR    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

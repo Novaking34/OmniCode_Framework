@@ -152,8 +152,8 @@ green stages in `O(1)` while re-running any modified seam.(((Build, Earned Baton
   verified green on disk.
 * [*] Workspace `.cargo/`, `8-Floor CMake House` (`cmake/`), V2-sealed `Makefile` pair, and Track
   7 `14` rule files (`7` pairs) + `108/108` upgraded `v0.2.0-dev` living templates (`20` `fmt`
-  profiles, minimal-root `omnicheck` Rungs `0..5` `0x003F`, `534` Mode A / `528` Mode B tests)
-  verified at `0` errors.
+  profiles, minimal-root `omnicheck` Rungs `0..5` `0x003F`, 4-stage Clean Water Filter `0x003E`,
+  `566` Mode A / `560` Mode B tests) verified at `0` errors.
 * [ ] Post-Wave-D slow block-by-block C header polish and Track `1..6` runtime graduation stay
   honestly parked at `0:AWAIT`.
 
@@ -228,11 +228,11 @@ drivers -> security -> services -> bridges`).
 | *Active*
 | xref:{t7-spec}[Track 7: Toolchain, Validation, Ops & Publishing]
 | Minimal-root Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Mode A/B
-`scripture/`, `18` auditors, Rungs `0..5` `0x003F` at Option A `+1:STANDARD`, `534` Mode A / `528`
-Mode B tests) + `omnitool`, staged `validator/omniscaffold/`, `7` rule pairs (`14` files),
-`108/108` `v0.2.0-dev` living templates (`20` `fmt` profiles), Go `1.26.8` `omni` conductor
-(`baton.go`, `13` tests) & publishing (`standards -> validator -> publishing -> infra ->
-archives`). Rungs `6..12` uplift remaining auditors & CLI to `+1:STANDARD`.
+`scripture/`, `18` auditors, Rungs `0..5` `0x003F` at Option A `+1:STANDARD`, 4-stage Clean Water
+Filter `0x003E`, `566` Mode A / `560` Mode B tests) + `omnitool`, staged `omniscaffold/`, `7` rule
+pairs (`14` files), `108/108` `v0.2.0-dev` living templates (`20` `fmt` profiles), Go `1.26.8`
+`omni` conductor (`baton.go`, `13` tests) & publishing (`standards -> validator -> publishing ->
+infra -> archives`). Rungs `6..12` uplift remaining auditors & CLI to `+1:STANDARD`.
 |===
 // ------------------------------------------------------------------------- end::omnicode-volumes[]
 // ---[ T.2: WORKSPACE BUILD SPINE ]------------------------------------------ tag::omnicode-spine[]
@@ -381,9 +381,9 @@ This cover contract is falsified (`-1:ROLLBACK` or `NULL:HALT`) if any of the fo
 
 * **`+1:PROCEED`:** Track `0` Wave D bedrock (`103/103` headers, `117` CTest probes), Track `3`
   Scripture store, Track `7` minimal-root `omnicheck` Rungs `0..5` (`0x003F` Option A
-  `+1:STANDARD`, `18` auditors, `108/108` templates, `20` `fmt` profiles, `534` Mode A / `528` Mode
-  B Rust + `13` Go tests, staged `validator/omniscaffold/`), the `8-Floor CMake House`, V2-sealed
-  Makefiles & `README.{adoc,md}`, and `.agents/` BIOS stand verified green.
+  `+1:STANDARD`, `18` auditors, `108/108` templates, `20` `fmt` profiles, 4-stage Clean Water
+  Filter `0x003E`, `566` Mode A / `560` Mode B Rust + `13` Go tests, staged `omniscaffold/`), the
+  `8-Floor CMake House`, V2-sealed Makefiles & `README.{adoc,md}`, and `.agents/` BIOS are green.
 * **`0:AWAIT`:** Rungs `6..12` auditor/CLI uplift, `infra/omni/` planning, staged organic skeletons
   (`Tracks 1, 2, 4, 5, 6`), and Post-Wave-D header polish hold calmly in equilibrium.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Any broken link, stale count, operational Python script, or

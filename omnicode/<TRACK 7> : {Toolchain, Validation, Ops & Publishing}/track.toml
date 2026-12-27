@@ -367,7 +367,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Clear rules check Track 7 safely without deleting or rewriting code automatically.      : || [A.6] HUMAN     ||
-# ||   : For Intermediate Developers: Binds `omnicheck rules`, `cargo test` (`534`), `go test -race` (`13`) & DAR maps. : || [A.6] INTERMED  ||
+# ||   : For Intermediate Developers: Binds `omnicheck rules`, `cargo test` (`566`), `go test -race` (`13`) & DAR maps. : || [A.6] INTERMED  ||
 # ||   : For Senior Engineers & CPI-SI Agents: Keeps `.rs` 100-col limit intact while contracts run Option A 143+1 LF.  : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit.track | archetype=operational | verify=true | validate=true                   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||

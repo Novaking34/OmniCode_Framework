@@ -4,9 +4,9 @@
     "file": "omnicode/.[open-source-era]/config/continuity_ladder.json",
     "id": "omnicode.open_source_era.config.continuity_ladder",
     "layer": "Layer 0: Open-Source-Era Continuity Data Contract",
-    "version": "0.1.3-dev",
+    "version": "0.2.0-dev",
     "interface_rev": "Rev 5",
-    "date": "2026-12-19",
+    "date": "2026-12-25",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Hybrid Online/Offline Multimodal Continuity Ladder (Gemma 4 Primary + Qwen 3.5 Fallback)",
     "invariants": [

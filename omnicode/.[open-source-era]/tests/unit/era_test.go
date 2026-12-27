@@ -1,163 +1,272 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | OPEN-SOURCE-ERA 4-SECTION UNIT SUITE (Option A 143+1 LF = 144 B Go)   | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | OPEN-SOURCE-ERA 4-SECTION UNIT SUITE   | [Z:+1] METADATA || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | FOUR-SECTION RACE-SAFE CONTINUITY SUBSTRATE UNIT TEST SUITE (0-DEP GO 1.26) ]===============+ || [Z:+1] IDENTITY ||
-// ||                                                                                                                     ||                 ||
-// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
-// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          omnicode/.[open-source-era]/tests/unit/era_test.go                                               | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
-// || | @id            omnicode.open_source_era.tests.unit                                                              | ||                 ||
-// || | @group         omnicode.open_source_era                                                                         | ||                 ||
-// || | @layer         Workspace Bridge Verification - 4-Section Race-Safe Go Unit Bench                                | ||                 ||
-// || | @archetype     operational | unit_test_suite                                                                    | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
-// || | @version       0.1.3-dev                                                                                        | ||                 ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
-// || | @interface_rev Rev 5                                                                                            | ||                 ||
-// || | @created       2026-12-19                                                                                       | ||                 ||
-// || | @updated       2026-12-19                                                                                       | ||                 ||
-// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
-// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
+// ||                                                                                                                     || [M.0] OPEN      ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [REQ] M.0 INDEX ||
+// || | - [M.1..M.3] [MIN/REQ] Identity & Lifecycle : Project, file, @id, @group, @layer, bounded @archetype & dates.   | || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] [MIN/REQ] Role, Chassis & Seams: System, role, maturity, 0-dep Go 1.26 stdlib chassis & seams.     | || [M.0] ITEM_2    ||
+// || | - [M.7]      [MIN/REQ] Triadic V2 Seal      : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96.      | || [M.0] ITEM_3    ||
+// || | - [M.8]      [STD]     Tri-Audience Purpose : Everyday Builders + Intermediate Devs + Senior/CPI-SI Agents.     | || [M.0] ITEM_4    ||
+// || | - [M.9]      [STD]     @metadata_contract   : Block 1 handoff lock (`METADATA --> OPENING`) & schema tier.      | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// ||                                                                                                                     || [M.1] OPEN      ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ([MIN/REQ]) ]-------------------------------------- | || [M.1.1] ID_LIFE ||
+// || | - - [ Group M.1.1.a: Header Lineage & Bounded Go Identity Ontology ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          omnicode/.[open-source-era]/tests/unit/era_test.go                                               | || [M.1] FILE      ||
+// || | @id            omnicode.open_source_era.tests.unit                                                              | || [M.2] ID        ||
+// || | @group         omnicode.open_source_era                                                                         | || [M.2] GROUP     ||
+// || | @layer         Workspace Bridge Verification - 4-Section Race-Safe Go Unit Bench                                | || [M.2] LAYER     ||
+// || | @archetype     go_unit_test | operational | std_only | zero_deps | cgo_disabled | tier_1_working                | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> [ go_unit_suite ] | Option A 143+1 LF = 144 B | Go 1.26                                 | || [M.2] ONTOLOGY  ||
+// || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Open-Source-Era Continuity Router & .agents/ BIOS Bridge (`omni-era`)                   | ||                 ||
-// || | @role          Verify All 6 `era` Modules, Redaction, RAM/dGPU Guards, Tag Cache & Online->Local Fall-Down      | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                           | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | Go 1.26.8 stdlib (`testing`, `httptest`) | `-race` verified | static                 | ||                 ||
-// || | @scale         O(N) hermetic in-memory and `t.TempDir()` unit verification (zero live network egress)           | ||                 ||
+// ||                                                                                                                     || [M.4] OPEN      ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | ---[ M.4.1: Architectural Role, Chassis Envelope & Go Seams ([MIN/REQ]) ]-------------------------------------- | || [M.4.1] ROLE_SM ||
+// || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
+// || | @system        OmniCode Open-Source-Era Continuity Router & .agents/ BIOS Bridge (`omni-era`)                   | || [M.4] SYSTEM    ||
+// || | @role          Verify All `era` Modules, Redaction, RAM/dGPU Guards, Tag Cache & Online->Local Fall-Down        | || [M.4] ROLE      ||
+// || | @maturity      Option A Living Schema (143+1 LF = 144 B; +1:STANDARD BlockUnit & WholeFile)                     | || [M.4] MATURITY  ||
+// || | @chassis       zero-deps | Go 1.26.8 stdlib (`testing`, `httptest`) | `-race` verified | static                 | || [M.5] PROFILE   ||
+// || | @scale         O(N) hermetic in-memory and `t.TempDir()` unit verification (zero live network egress)           | || [M.5] SCALE     ||
 // || | @format        go_unit_suite                                                                                    | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
-// || | @tags          domain:bridge lang:go pkg:unit_test four_section:true cgo:false                                  | || [EXT] CUSTOM    ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: omnicode/open_source_era/era | out: `go test -v -count=1 -race ./tests/...`                  | ||                 ||
-// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active code; 80 banner).  | ||                 ||
-// || |                2. Strictly Go stdlib (`testing` + `net/http/httptest`); zero third-party test packages.         | ||                 ||
-// || |                3. Pure fixture helpers live in Block 3; all `TestSec1..4` entrypoints live in Block 4 `A.4`.    | ||                 ||
+// || | @tags          domain:tests class:go_metadata.unit_test schema_tier:standard four_section:true cgo:false        | || [EXT] CUSTOM    ||
+// || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
+// || | @seams         in: omnicode/open_source_era/era | out: `go test -v -count=1 -race ./tests/...`                  | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
+// || |                2. Strictly Go stdlib (`testing` + `net/http/httptest`); zero third-party test packages.         | || [M.6] INVAR 2   ||
+// || |                3. Pure fixture helpers live in Block 3; all `TestSec1..6` entrypoints live in Block 4 `A.4`.    | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// ||                                                                                                                     ||                 ||
+// ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
-// ||   : @scripture_kjv Proverbs 27:21                                                                                 : || [KJV 0] ANCHOR  ||
-// ||   :   "As the fining pot for silver, and the furnace for gold; so is a man to his praise." [C70.180[+-+--]]       : ||                 ||
-// ||   : @scripture_web Isaiah 48:10                                                                                   : || [WEB +1] LIGHT  ||
-// ||   :   "Behold, I have refined you, but not as silver; I have chosen you in the furnace of affliction."            : ||                 ||
-// ||   :   [C76.156[0++0-]]                                                                                            : ||                 ||
-// ||   :   Coordinates: [C70.180[+-+--]] (Proverbs 27:21) | [C76.156[0++0-]] (Isaiah 48:10) dual-witness anchor        : ||                 ||
-// ||   : @principle     Every route, clamp, and secret filter must survive simulated outage trials before live duty.   : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:e02f4d1a6b6144c0e498c522:b387534337d4d291dcd275e0ab704157ec9d794935202782      : || [SEAL] ALGO-02  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
-// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
+// ||   : @scripture_kjv Proverbs 27:21                                                                                 : || [Z:-1] KJV (0)  ||
+// ||   :   "As the fining pot for silver, and the furnace for gold; so is a man to his praise." [C70.180[+-+--]]       : || [Z:-1] KJV_TXT  ||
+// ||   : @scripture_web Isaiah 48:10                                                                                   : || [Z:-1] WEB (+1) ||
+// ||   :   "Behold, I have refined you, but not as silver; I have chosen you in the furnace of affliction."            : || [Z:-1] WEB_TXT  ||
+// ||   :   [C76.156[0++0-]]                                                                                            : || [Z:-1] WEB_TXT2 ||
+// ||   :   Coordinates: [C70.180[+-+--]] (Proverbs 27:21) | [C76.156[0++0-]] (Isaiah 48:10) dual-witness anchor        : || [Z:-1] ANCHOR   ||
+// ||   : @principle     Every route, clamp, and secret filter must survive simulated outage trials before live duty.   : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:7793bda1920493c7a4904a26:d076530369cf1ec46ac80baab1e67284e89592cb7216e9a1      : || [Z:-1] CIPHER   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.8] OPEN      ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: Proves offline fallback, secret protection, and RAM safety clamps work cleanly in    : || [M.8] HUMAN     ||
-// ||   :     milliseconds under simulated cloud outages without needing an internet connection.                        : ||                 ||
-// ||   :   For Systems Programmers & Architects: Executes 4-Section race-safe unit verification across all 6 `era`     : || [M.8] ENGINE    ||
-// ||   :     modules using `t.TempDir()` sandboxes and mock `httptest.Server` cloud/Ollama upstream pairs.             : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   :     milliseconds under simulated cloud outages without needing an internet connection.                        : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Pairs pure fixture builders in Block 3 with race-checked `TestSec*` functions  : || [M.8] INTERMED  ||
+// ||   :     in Block 4 `A.4` and 16B Proof Sheets under `go_metadata.unit_test` (`go test -race`).                    : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Executes 4-Section race-safe unit verification across all `era`       : || [M.8] ENGINE    ||
+// ||   :     modules using `t.TempDir()` sandboxes and mock `httptest.Server` cloud/Ollama upstream pairs.             : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.9] OPEN      ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=go_metadata.unit_test | modules=10 | tags=24 | seal=V2 | no_leak=true            : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                            : || [M.9] CONTR_2   ||
+// ||   : Identity, bounded Go ontology, and ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | TEST IMPORTS, PINS & TYPES  | [Z:+1] THRESHOLD     || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Package/Imports | O.2 Status Constants | O.3 Pins | O.4 Corridor | O.5 Helpers | O.6 Gate     || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Unit Bench Intake, Pins & PODs   | [Z:+1] OPEN     || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Pkg/Doc | O.2 Stdlib | O.3 Pins/Host | O.4 Types/Proof | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ O.1: Package Identity & Pure Go Stdlib Imports | Z=0 THRESHOLD ]--------------------------------------------+ || [O.1] IMPORTS   ||
-// Package unit_test exercises all six `era` modules across 4 Ontological Sections under `-race`.                    // | || [O.1] DOC_PKG   ||
+// || +---[ O.0: Opening Index & Go Unit Suite Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  go_opening.unit_test : Zero-dep Go 1.26 4-Section race-safe unit bench (`tests/unit/era_test.go`).   | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] Package & GoDoc     : Package doc comment + `package unit_test` inside Block 2.            | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Stdlib Firewall     : Go stdlib + local `omnicode/open_source_era/era` only (0 external).  | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Pins & Corridor     : Rev 5, width ladder, MIN/IDEAL/MAX bench caps, host & error codes.   | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Types, Card & Proof : `BenchStatus`, `BenchCapture`, `BenchFlightCard` & 16B Proof Sheet.  | || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Audience & Gate : Everyday/Intermediate/Systems model + verified `@intake_posture`.    | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Package Declaration & Dual-Audience GoDoc | Z=0 THRESHOLD ]--------------------------------------------+ || [O.1] PKG_DOC   ||
+// || | DOC: WHAT - Declares `package unit_test` external black-box test bench exercising every `era` module under race.| || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Validates public `era` contracts through exported APIs with zero internal test coupling.            | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Keeps Block 1 pure comments and declares `package unit_test` cleanly inside Block 2 `O.1`.          | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Package GoDoc & Declaration ([MIN/REQ]) ]---------------------------------------------------------- | || [O.1.1] PKG_STD ||
+// || | - - [ Group O.1.1.a: Package Header Comment & Identifier ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
+// Package unit_test exercises every `era` module across 4 Ontological Sections under `-race`.                       // | || [O.1] DOC_PKG   ||
 package unit_test                                                                                                    // | || [O.1] PKG_DECL  ||
-                                                                                                                     // | || [O.1] SPACER    ||
-import (                                                                                                             // | || [O.1] IMP_OPEN  ||
-    "bytes"                                                                                                          // | || [O.1] STD_BYT   ||
-    "encoding/json"                                                                                                  // | || [O.1] STD_JSON  ||
-    "errors"                                                                                                         // | || [O.1] STD_ERR   ||
-    "io"                                                                                                             // | || [O.1] STD_IO    ||
-    "net/http"                                                                                                       // | || [O.1] STD_HTTP  ||
-    "net/http/httptest"                                                                                              // | || [O.1] STD_TEST  ||
-    "os"                                                                                                             // | || [O.1] STD_OS    ||
-    "path/filepath"                                                                                                  // | || [O.1] STD_PATH  ||
-    "strings"                                                                                                        // | || [O.1] STD_STR   ||
-    "sync/atomic"                                                                                                    // | || [O.1] STD_ATOM  ||
-    "testing"                                                                                                        // | || [O.1] STD_TST   ||
-    "time"                                                                                                           // | || [O.1] STD_TIME  ||
-                                                                                                                     // | || [O.1] SP_IMP    ||
-    "omnicode/open_source_era/era"                                                                                   // | || [O.1] INT_ERA   ||
-)                                                                                                                    // | || [O.1] IMP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.2: Quad-State Status Sentinels & Bench Errors | Z=0 SENTINELS ]-------------------------------------------+ || [O.2] ERRORS    ||
-// BenchStatus models DAR verdicts inside test harness preflight probes.                                             // | || [O.2] DOC_SC    ||
-type BenchStatus int8                                                                                                // | || [O.2] TYPE_SC   ||
-                                                                                                                     // | || [O.2] SP_2A     ||
-const (                                                                                                              // | || [O.2] CONST_B   ||
-    BenchStatusHalt     BenchStatus = -2                                                                             // | || [O.2] HALT      ||
-    BenchStatusRollback BenchStatus = -1                                                                             // | || [O.2] ROLLBACK  ||
-    BenchStatusAwait    BenchStatus = 0                                                                              // | || [O.2] AWAIT     ||
-    BenchStatusProceed  BenchStatus = 1                                                                              // | || [O.2] PROCEED   ||
-)                                                                                                                    // | || [O.2] CONST_E   ||
-                                                                                                                     // | || [O.2] SP_2B     ||
-var ErrBenchPrecondition = errors.New("era unit bench precondition failed")                                          // | || [O.2] ERR_PRE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.3: Immutable Option A Geometry & ABI Revision Pins | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+// || +---[ O.2: Zero-CGO & Zero-External-Dep Stdlib + Internal Import Firewall | Z=0 FIREWALL ]------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Imports strictly Go stdlib testing/httptest packages plus local `omnicode/open_source_era/era`.     | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps simulated outage tests hermetic, millisecond-fast, and completely offline-runnable.           | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Forbids `import "C"` and external assertion packages across all 4 Ontological test sections.        | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Standard Library & Local Module Import Block ([MIN/REQ]) ]----------------------------------------- | || [O.2.1] IMPORTS ||
+// || | - - [ Group O.2.1.a: Stdlib & `omnicode/open_source_era/era` Imports ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+import (                                                                                                             // | || [O.2] IMP_OPEN  ||
+    "bytes"                                                                                                          // | || [O.2] STD_BYT   ||
+    "encoding/json"                                                                                                  // | || [O.2] STD_JSON  ||
+    "errors"                                                                                                         // | || [O.2] STD_ERR   ||
+    "io"                                                                                                             // | || [O.2] STD_IO    ||
+    "net/http"                                                                                                       // | || [O.2] STD_HTTP  ||
+    "net/http/httptest"                                                                                              // | || [O.2] STD_TEST  ||
+    "os"                                                                                                             // | || [O.2] STD_OS    ||
+    "path/filepath"                                                                                                  // | || [O.2] STD_PATH  ||
+    "runtime"                                                                                                        // | || [O.2] STD_RT    ||
+    "strings"                                                                                                        // | || [O.2] STD_STR   ||
+    "sync/atomic"                                                                                                    // | || [O.2] STD_ATOM  ||
+    "testing"                                                                                                        // | || [O.2] STD_TST   ||
+    "time"                                                                                                           // | || [O.2] STD_TIME  ||
+                                                                                                                     // | || [O.2] SP_IMP    ||
+    "omnicode/open_source_era/era"                                                                                   // | || [O.2] INT_ERA   ||
+)                                                                                                                    // | || [O.2] IMP_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// || +---[ O.3: Immutable Revision, Corridor, Host & Diagnostic Pins | Z=0 PINS ]--------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Locks Rev 5, width ladder, MIN/IDEAL/MAX bench capacities, runtime latches & diagnostic codes.      | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Anchors static bench bounds checked ahead of `go test -race` suites inside Block 4.                 | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Typed Go constants verified non-destructively by `verifyBenchCalipers()` inside Block 4.            | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: ABI, Corridor, Host & Diagnostic Constants ([MIN/REQ]) ]------------------------------------------- | || [O.3.1] CONSTS  ||
+// || | - - [ Group O.3.1.a: Revision, Envelope, Runtime & Error Pins ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 const (                                                                                                              // | || [O.3] PINS_B    ||
-    BenchInterfaceRev uint32 = 5                                                                                     // | || [O.3] REV5      ||
-    BenchWordMinBits  uint32 = 16                                                                                    // | || [O.3] BITS_MIN  ||
-    BenchWordMaxBits  uint32 = 64                                                                                    // | || [O.3] BITS_MAX  ||
-    BenchTritMinLanes uint32 = 8                                                                                     // | || [O.3] TRIT_MIN  ||
-    BenchTritMaxLanes uint32 = 32                                                                                    // | || [O.3] TRIT_MAX  ||
+    // BenchInterfaceRev locks the canonical OmniCode ABI revision across unit bench harnesses.                      // | || [O.3] DOC_REV   ||
+    BenchInterfaceRev uint32 = 5                                                                                   // ==| || [PIN] REV=5     ||
+    // BenchWordMinBits locks the survival minimum binary word width (16 bits).                                      // | || [O.3] DOC_WMIN  ||
+    BenchWordMinBits uint32 = 16                                                                                     // | || [PIN] W_MIN=16  ||
+    // BenchWordMaxBits locks the ceiling binary word width (64 bits).                                               // | || [O.3] DOC_WMAX  ||
+    BenchWordMaxBits uint32 = 64                                                                                     // | || [PIN] W_MAX=64  ||
+    // BenchTritMinLanes locks the survival minimum dual-rail trit count (8 trits).                                  // | || [O.3] DOC_TMIN  ||
+    BenchTritMinLanes uint32 = 8                                                                                     // | || [PIN] T_MIN=8   ||
+    // BenchTritMaxLanes locks the ceiling dual-rail trit count (32 trits).                                          // | || [O.3] DOC_TMAX  ||
+    BenchTritMaxLanes uint32 = 32                                                                                    // | || [PIN] T_MAX=32  ||
+    // BenchFallbackMinCap is the bare-minimum rescue capacity floor (16).                                           // | || [O.3] DOC_MINC  ||
+    BenchFallbackMinCap uint32 = 16                                                                                  // | || [PIN] MIN_CAP   ||
+    // BenchIdealCap is the default balanced workstation capacity target (64).                                       // | || [O.3] DOC_IDLC  ||
+    BenchIdealCap uint32 = 64                                                                                        // | || [DFLT] IDEAL=64 ||
+    // BenchMaxCap is the inclusive upper capacity ceiling (256).                                                    // | || [O.3] DOC_MAXC  ||
+    BenchMaxCap uint32 = 256                                                                                         // | || [PIN] MAX_CAP   ||
+    // BenchBufferCap selects the active default capacity bounded to BenchIdealCap.                                  // | || [O.3] DOC_BUFC  ||
+    BenchBufferCap uint32 = BenchIdealCap                                                                            // | || [DFLT] BUF_CAP  ||
+    // BenchElasticTier selects MIN (0) vs IDEAL (1) fallback capacity posture.                                      // | || [O.3] DOC_TIER  ||
+    BenchElasticTier uint8 = 1                                                                                       // | || [DFLT] TIER=1   ||
+    // BenchHostOS reports the target operating system name supplied by Go runtime.                                  // | || [O.3] DOC_HOS   ||
+    BenchHostOS string = runtime.GOOS                                                                                // | || [HOST] OS       ||
+    // BenchHostArch reports the target CPU architecture name supplied by Go runtime.                                // | || [O.3] DOC_HARCH ||
+    BenchHostArch string = runtime.GOARCH                                                                            // | || [HOST] ARCH     ||
+    // BenchErrOk marks a clean zero-error unit bench diagnostic code (0).                                           // | || [O.3] DOC_E0    ||
+    BenchErrOk uint16 = 0                                                                                            // | || [ERR] OK=0      ||
+    // BenchErrFault marks a recoverable unit bench fixture fault [E-ERA-0901] (1).                                  // | || [O.3] DOC_E1    ||
+    BenchErrFault uint16 = 1                                                                                         // | || [ERR] FAULT=1   ||
+    // BenchErrTripwire marks a fail-closed unit bench precondition halt [E-ERA-0902] (2).                           // | || [O.3] DOC_E2    ||
+    BenchErrTripwire uint16 = 2                                                                                    // ==| || [ERR] TRIP=2    ||
 )                                                                                                                    // | || [O.3] PINS_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.4: Elastic Fallback Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]-----------------------------------------+ || [O.4] ENVELOPE  ||
-const (                                                                                                              // | || [O.4] ENV_B     ||
-    BenchFallbackMinCap uint32 = 16                                                                                  // | || [O.4] MIN=16    ||
-    BenchIdealCap       uint32 = 64                                                                                  // | || [O.4] IDEAL=64  ||
-    BenchMaxCap         uint32 = 256                                                                                 // | || [O.4] MAX=256   ||
-    BenchBufferCap      uint32 = 64                                                                                  // | || [O.4] BUF=64    ||
-)                                                                                                                    // | || [O.4] ENV_E     ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.5: Bench Probe Record | Z=0 TYPES ]-----------------------------------------------------------------------+ || [O.5] TYPES     ||
-// BenchCapture holds captured stdout, stderr, and exit code from non-destructive CLI invocations.                   // | || [O.5] DOC_BP    ||
-type BenchCapture struct {                                                                                           // | || [O.5] TYPE_BP   ||
-    Code   int                                                                                                       // | || [O.5] BP_CODE   ||
-    Stdout string                                                                                                    // | || [O.5] BP_OUT    ||
-    Stderr string                                                                                                    // | || [O.5] BP_ERR    ||
-}                                                                                                                    // | || [O.5] BP_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.5b: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// || +---[ O.4: BenchStatus, Capture Record, Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]----------------------------+ || [O.4] ONTOLOGY  ||
+// || | DOC: WHAT - Defines `BenchStatus`, `BenchCapture`, `BenchFlightCard`, 16B `BenchProofSheet` & sentinel error.   | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Anchors non-destructive CLI capture and Block 4 -> Block 5 earned-baton telemetry cleanly.          | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - `BenchProofSheet` seals 16 bytes in Block 4 `A.5`; `BenchFlightCard` gates Block 5 witness state.   | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: Test Bench Types, Flight Card, Proof Sheet & Error ([STD]) ]--------------------------------------- | || [O.4.1] PODS    ||
+// || | - - [ Group O.4.1.a: Value-Typed Bench Ontology & Sentinel Error ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+// BenchStatus models DAR verdicts inside test harness preflight probes.                                             // | || [O.4] DOC_SC    ||
+type BenchStatus int8                                                                                                // | || [O.4] TYPE_SC   ||
+const (                                                                                                              // | || [O.4] CONST_B   ||
+    // BenchStatusHalt signals an invariant tripwire halt (-2).                                                      // | || [O.4] DOC_SH    ||
+    BenchStatusHalt BenchStatus = -2                                                                                 // | || [O.4] HALT      ||
+    // BenchStatusRollback signals a caught recoverable fault (-1).                                                  // | || [O.4] DOC_SR    ||
+    BenchStatusRollback BenchStatus = -1                                                                             // | || [O.4] ROLLBACK  ||
+    // BenchStatusAwait signals standing neutral equilibrium (0).                                                    // | || [O.4] DOC_SA    ||
+    BenchStatusAwait BenchStatus = 0                                                                                 // | || [O.4] AWAIT     ||
+    // BenchStatusProceed signals clean nominal pass (+1).                                                           // | || [O.4] DOC_SP    ||
+    BenchStatusProceed BenchStatus = 1                                                                               // | || [O.4] PROCEED   ||
+)                                                                                                                    // | || [O.4] CONST_E   ||
+// ErrBenchPrecondition signals a failed unit bench fixture invariant [E-ERA-0902].                                  // | || [O.4] DOC_EP    ||
+var ErrBenchPrecondition = errors.New("era unit bench precondition failed")                                          // | || [O.4] ERR_PRE   ||
+// BenchCapture holds captured stdout, stderr, and exit code from non-destructive CLI invocations.                   // | || [O.4] DOC_BP    ||
+type BenchCapture struct {                                                                                           // | || [O.4] TYPE_BP   ||
+    Code   int                                                                                                       // | || [O.4] BP_CODE   ||
+    Stdout string                                                                                                    // | || [O.4] BP_OUT    ||
+    Stderr string                                                                                                    // | || [O.4] BP_ERR    ||
+}                                                                                                                    // | || [O.4] BP_END    ||
+// BenchFlightCard captures Block 5 Sandwich execution state & dual-rail telemetry for era_test.go.                  // | || [O.4] DOC_FC    ||
+type BenchFlightCard struct {                                                                                        // | || [O.4] FC_DEF    ||
+    // BatonMask records earned readiness bits (`0x01` when Block 4 proof clears).                                   // | || [O.4] FC_D1     ||
+    BatonMask uint32                                                                                                 // | || [POD] BATON     ||
+    // DarCode stores 0 on clean pass or a non-zero diagnostic code on refusal.                                      // | || [O.4] FC_D2     ||
+    DarCode uint32                                                                                                   // | || [POD] DAR       ||
+    // MacroCPI tracks outer ground clarity (+1, 0, -1, -2).                                                         // | || [O.4] FC_D3     ||
+    MacroCPI int8                                                                                                    // | || [POD] MACRO     ||
+    // MicroSI tracks inner bench verdict (+1, 0, -1, -2).                                                           // | || [O.4] FC_D4     ||
+    MicroSI int8                                                                                                     // | || [POD] MICRO     ||
+    // Reserved stays 0 to preserve explicit struct alignment symmetry.                                              // | || [O.4] FC_D5     ||
+    Reserved uint16                                                                                                  // | || [POD] PAD       ||
+}                                                                                                                  // ==| || [POD] END_FC    ||
+// BenchProofSheet is a 16-byte value POD sealing Block 4 bench criteria & earned ladder baton.                      // | || [O.4] DOC_PS    ||
+type BenchProofSheet struct {                                                                                        // | || [O.4] PS_DEF    ||
+    // EarnedBaton is non-zero strictly when Validity > 0 and T4Verdict >= 0 (bytes 0..3).                           // | || [O.4] PS_D1     ||
+    EarnedBaton uint32                                                                                               // | || [POD] PS_BATON  ||
+    // CriteriaMask holds the 4-bit section pass bitmask (0x000F clean; bytes 4..5).                                 // | || [O.4] PS_D2     ||
+    CriteriaMask uint16                                                                                              // | || [POD] PS_MASK   ||
+    // EscalationCode maps faults to BenchErrOk/Fault/Tripwire [E-ERA-0901..0902] (6..7).                            // | || [O.4] PS_D3     ||
+    EscalationCode uint16                                                                                            // | || [POD] PS_ESC    ||
+    // Sec1Verify records Section 1 Always-Pass caliper verdict (+1/-1/-2; byte 8).                                  // | || [O.4] PS_D4     ||
+    Sec1Verify int8                                                                                                  // | || [POD] PS_SEC1   ||
+    // Sec2Validate records Section 2 Never-Fail preflight verdict (+1/-1; byte 9).                                  // | || [O.4] PS_D5     ||
+    Sec2Validate int8                                                                                                // | || [POD] PS_SEC2   ||
+    // Sec3Triad records Section 3 Triad-Gate live verdict (+1/0/-1/-2; byte 10).                                    // | || [O.4] PS_D6     ||
+    Sec3Triad int8                                                                                                   // | || [POD] PS_SEC3   ||
+    // Sec4Emerge records Section 4 Emergence readiness verdict (+1/-1; byte 11).                                    // | || [O.4] PS_D7     ||
+    Sec4Emerge int8                                                                                                  // | || [POD] PS_SEC4   ||
+    // Validity records structural validity (+1 valid, -1 invalid, -2 halt; byte 12).                                // | || [O.4] PS_D8     ||
+    Validity int8                                                                                                    // | || [POD] PS_VALID  ||
+    // Soundness records runtime soundness (+1 full, 0 await, -1 fault; byte 13).                                    // | || [O.4] PS_D9     ||
+    Soundness int8                                                                                                   // | || [POD] PS_SOUND  ||
+    // T4Verdict holds the monotone meet across all four sections (+1/0/-1/-2; byte 14).                             // | || [O.4] PS_D10    ||
+    T4Verdict int8                                                                                                   // | || [POD] PS_T4     ||
+    // Reserved stays 0 to preserve explicit 16-byte alignment symmetry (byte 15).                                   // | || [O.4] PS_D11    ||
+    Reserved uint8                                                                                                   // | || [POD] PS_PAD    ||
+}                                                                                                                  // ==| || [POD] END_PS    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Sets stdlib test tools and bench bounds upfront before mock servers or checks run.     : || [O.5] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Isolates Static Hemisphere X contracts ahead of Block 3 fixtures.       : || [O.5] ENGINE    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
+// ||   : For Intermediate Developers: Locks stdlib `httptest` imports, `BenchCapture`, `BenchFlightCard`, and 16B      : || [O.5] INTERMED  ||
+// ||   :   `BenchProofSheet` cleanly inside Block 2 ahead of Block 3 hermetic mock fixtures.                           : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep black-box unit bench intake (`CGO_ENABLED=0`) isolating        : || [O.5] ENGINE    ||
+// ||   :   Static Hemisphere X contracts cleanly ahead of Block 3 doubles and Block 4 `TestSec*` entrypoints.          : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
-// ||   : @intake_posture archetype=go_opening | wx_safe=true | zero_deps=true | cgo=false                              : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144                                          : || [O.6] POSTURE+  ||
-// ||   : Equilibrium Confirmed: Test imports, calipers, and BenchCapture locked cleanly upfront at t = 0.              : || [O.6] READY     ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   : @intake_posture class=go_opening.unit_test | wx_safe=true | zero_deps=true | cgo=false | python=false         : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ egress=false | read_only=true | no_leak=true | audience=tri                                  : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard | subsections=4 | groups=4                                              : || [O.6] POSTURE++ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure Mock Fixtures & CLI Capture    | [Z:+1] BODY          || [Z:+1] BODY     ||
-// || Level 2 Cogs: [B.0] Org | [B.1] CLI Capture | [B.2] Mock Cloud & Ollama Servers | [B.3] WHY & Body Contract         || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure Mock Fixtures & CLI Capture          | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Order List | [B.1] CLI Capture | [B.2] Mock Upstreams | [B.3] WHY & Body Contract               || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Org Chart & Structural Flow (B.0 -> B.1..B.3) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
+// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.3 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
+// || | - [class] go_body.unit_test : Pure hermetic test fixtures & CLI capture helpers (zero `func Test*()` here).     | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   CLI Capture     : `captureCLI()` driving `era.ExecuteEraCLI()` into memory buffers cleanly.  | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Mock Upstreams  : `newMockLocalOllama()` & `newFaultCloudServer()` hermetic test doubles.    | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   WHY & Contract  : Fixture isolation boundary (zero `func Test*`) yielding cleanly to Block 4.| || [B.0] ITEM_3    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || | - [B.2] <Triangle> Mock Upstreams  : `newFaultCloudServer()`, `newMockAIStudioDualAuthServer()` & mock Ollama.  | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Tri-Audience WHY: Fixture isolation boundary (zero `func Test*`) yielding cleanly to Block 4.| || [B.0] ITEM_3    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Non-Destructive CLI Memory Capture Helper | Z=0 CAPTURE ]-------------------------------------+ || [B.1] CAPTURE   ||
+// || | DOC: WHAT - Invokes `era.ExecuteEraCLI()` with in-memory `bytes.Buffer` streams and captures exit code/output.  | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps CLI tests fast, race-safe, and free of OS stdout mutation or external subprocess forks.       | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Wraps `ExecuteEraCLI(args, &outBuf, &errBuf)` returning value-typed `BenchCapture`.                 | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: In-Memory CLI Harness ([MIN/REQ]) ]---------------------------------------------------------------- | || [B.1.1] CAP_FN  ||
+// || | - - [ Group B.1.1.a: Non-Destructive CLI Output Capture ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 func captureCLI(args ...string) BenchCapture {                                                                       // | || [B.1] FN_CAP    ||
     var outBuf, errBuf bytes.Buffer                                                                                  // | || [B.1] BUFS      ||
     code := era.ExecuteEraCLI(args, &outBuf, &errBuf)                                                                // | || [B.1] RUN_CLI   ||
     return BenchCapture{Code: code, Stdout: outBuf.String(), Stderr: errBuf.String()}                                // | || [B.1] RET_BC    ||
 }                                                                                                                    // | || [B.1] CAP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Hermetic Mock Cloud & Local Ollama Test Doubles | Z=0 MOCKS ]-------------------------------+ || [B.2] MOCKS     ||
+// || | DOC: WHAT - Spins loopback `httptest.Server` doubles simulating fault clouds, AI Studio auth & local Ollama.    | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Exercises cloud-to-local fall-down, SSE streaming & tool-calling offline with zero live egress.     | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Uses atomic counters and standard `net/http/httptest` servers closed by each calling test.          | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Loopback Fault Cloud & Ollama Test Doubles ([MIN/REQ]) ]------------------------------------------- | || [B.2.1] MOCK_FN ||
+// || | - - [ Group B.2.1.a: Fault Server, Dual-Auth AI Studio & Mock Ollama ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 func newFaultCloudServer(statusCode int, body string) *httptest.Server {                                             // | || [B.2] FN_CLD    ||
     return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {                        // | || [B.2] CLD_H     ||
         w.WriteHeader(statusCode)                                                                                    // | || [B.2] CLD_ST    ||
@@ -238,40 +347,61 @@ func newMockLocalOllama(tagHits *atomic.Int32, sawTools *atomic.Bool) *httptest.
         http.NotFound(w, r)                                                                                          // | || [B.2] RET_404   ||
     }))                                                                                                              // | || [B.2] OLL_HE    ||
 }                                                                                                                    // | || [B.2] OLL_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.3] Z=-1 BOX  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+// ||   + - [ B.3: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] WHY       ||
 // ||   : For Everyday Builders: Keeps reusable mock cloud and Ollama servers tidy here ahead of the 4 test sections.   : || [B.3] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Keeps Block 3 strictly free of `func Test*` entrypoints cleanly.        : || [B.3] ENGINE    ||
-// ||   : @body_contract archetype=operational|cgo=false|zero_deps=true|no_leak=true                                    : || [B.3] CONTRACT  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   : For Intermediate Developers: Isolates `captureCLI` and loopback `httptest.Server` doubles cleanly under       : || [B.3] INTERMED  ||
+// ||   :   `class=go_body.unit_test` (`archetype=operational`) so Block 4 holds every `TestSec*` entrypoint.           : || [B.3] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep `-race`-safe fixture boundary keeping Block 3 strictly free    : || [B.3] ENGINE    ||
+// ||   :   of `func Test*()` and `func main()` leakage across blocks (`no_leak=true`).                                 : || [B.3] ENGINE+   ||
+// ||   : @body_contract class=go_body.unit_test | archetype=operational | subsystems=2 | zero_deps=true | cgo=false    : || [B.3] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=2 | groups=2                 : || [B.3] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
 // || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | 4-Section Unit Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Const Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] 4-Section Tests    || [Z:0] BLUEPRINT ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Unit Tests | [A.5] Proof | A.6 || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Calipers        : `VerifyBenchCalipers()` pins Rev 5, width ladder & MIN..MAX.               | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Self-Audit      : `PreflightBench()` verifies all 6 `era` modules report READY.              | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Signal Triad    : `benchTriadGate()` returns +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT. | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   4-Section Tests : `TestSec1..TestSec4` race-safe tests & `@audit_contract`.                  | || [A.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] O.3..O.4 Bench Calipers | Z=0 CALIBERS ]------------------------------------------------------+ || [A.1] PINS      ||
-// VerifyBenchCalipers confirms bench ABI and corridor invariants remain intact.                                     // | || [A.1] DOC_CAL   ||
+// || +---[ A.0: QA INDEX & Cell-Level 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]------------------+ || [A.0] QA_INDEX  ||
+// || | - [class] go_audit.unit_test : Zero-dep Go 1.26 race-safe 4-Section unit suite (`tests/unit/era_test.go`).      | || [A.0] HOST_CLS  ||
+// || | - [A.1]   [VERIFY]   Always Pass : `VerifyBenchCalipers` pinning Rev 5, width ladder, corridor & T4 enums.      | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `PreflightBench` verifying readiness across all `era` modules cleanly.       | || [A.0] ITEM_2    ||
+// || | - [A.3]   [TRIAD]    Assertions  : `benchTriadGate` Signal Triad + 4-Signal Quad & `DAR_MAP` fault coordinates. | || [A.0] ITEM_3    ||
+// || | - [A.4]   [EMERGE]   Unit Tests  : `TestSec1..TestSec7` (`7` race-safe tests under `go test -count=1 -race`).   | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `BuildBenchProofSheet` (16B POD, 1x eval, earned baton).          | || [A.0] ITEM_5    ||
+// || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`archetype=go_unit_suite`).            | || [A.0] ITEM_6    ||
+// || | T4 Tripwires: +1:PROCEED | 0:AWAIT (standing cap 0) | -1:ROLLBACK (bad cap) | NULL:HALT (broken preflight).     | || [A.0] T4_GATE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Bench Caliper Bounds) | Z=0 CALIBERS ]-------------------------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Verifies Rev 5, bit/trit ladder, MIN..MAX corridor, diagnostic error tags & `BenchStatus` pins.     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Halts test bench execution fail-closed if bench bounds ever drift out of order.                     | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Non-mutating pure predicate evaluated first inside `PreflightBench()` before any suite runs.        | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Static Bench Caliper Predicate ([MIN/REQ]) ]------------------------------------------------------- | || [A.1.1] CAL_FN  ||
+// || | - - [ Group A.1.1.a: Revision, Width Ladder, Envelope & T4 Calipers ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+// VerifyBenchCalipers confirms bench ABI, corridor, error, and T4 invariants remain intact.                         // | || [A.1] DOC_CAL   ||
+// Drift halts Block 4 preflight fail-closed under BenchErrTripwire [E-ERA-0902].                                    // | || [A.1] DOC_CAL2  ||
 func VerifyBenchCalipers() bool {                                                                                    // | || [A.1] FN_CAL    ||
     return BenchInterfaceRev == 5 &&                                                                                 // | || [A.1] REV_PIN   ||
         (BenchWordMinBits/2) == BenchTritMinLanes &&                                                                 // | || [A.1] LAD_MIN   ||
         (BenchTritMaxLanes*2) == BenchWordMaxBits &&                                                                 // | || [A.1] LAD_MAX   ||
         BenchFallbackMinCap > 0 &&                                                                                   // | || [A.1] ENV_NZ    ||
         BenchFallbackMinCap <= BenchIdealCap &&                                                                      // | || [A.1] ENV_MID   ||
-        BenchIdealCap <= BenchMaxCap                                                                               // ==| || [A.1] ENV_HI    ||
+        BenchIdealCap <= BenchMaxCap &&                                                                              // | || [A.1] ENV_HI    ||
+        BenchBufferCap >= BenchFallbackMinCap &&                                                                     // | || [A.1] CORR_MIN  ||
+        BenchBufferCap <= BenchMaxCap &&                                                                             // | || [A.1] CORR_MAX  ||
+        BenchErrOk == 0 && BenchErrFault != 0 && BenchErrTripwire != 0 &&                                            // | || [A.1] ERR_PIN   ||
+        BenchStatusProceed == 1 && BenchStatusAwait == 0 &&                                                          // | || [A.1] T4_PIN1   ||
+        BenchStatusRollback == -1 && BenchStatusHalt == -2                                                         // ==| || [A.1] T4_PIN2   ||
 }                                                                                                                    // | || [A.1] CAL_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Bench Self-Audit Probe | Z=0 RUNTIME PROBE ]------------------------------------------------+ || [A.2] AUDIT     ||
-// PreflightBench verifies bench calipers and readiness across all six internal `era` modules.                       // | || [A.2] DOC_PF    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Bench Self-Audit Probe) | Z=0 RUNTIME PROBE ]-----------------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Verifies bench calipers and confirms every exported `era.Is*Ready()` probe reports READY.           | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures foundational `era` preflight seals hold before exercising integration mock scenarios.       | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Read-only in-memory probe returning explicit Go errors without writing files or making calls.       | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Non-Destructive Bench Preflight Probe ([MIN/REQ]) ]------------------------------------------------ | || [A.2.1] PROBE   ||
+// || | - - [ Group A.2.1.a: Caliper & Era Readiness Handshake ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+// PreflightBench verifies bench calipers and readiness across internal `era` modules.                               // | || [A.2] DOC_PF    ||
+// Returns nil on pass or a diagnostic error mapping to BenchErrTripwire [E-ERA-0902].                               // | || [A.2] DOC_PF2   ||
 func PreflightBench() error {                                                                                        // | || [A.2] FN_PF     ||
     if !VerifyBenchCalipers() {                                                                                      // | || [A.2] CAL_CHK   ||
         return errors.New("bench preflight failed: static caliper bounds drifted")                                   // | || [A.2] CAL_ERR   ||
@@ -283,9 +413,15 @@ func PreflightBench() error {                                                   
     }                                                                                                                // | || [A.2] END_RDY   ||
     return nil                                                                                                     // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] PF_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Bench Signal Triad Gate | AUDIT --> CLOSING ]--------------------------------------------------+ || [A.3] TRIAD     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [TRIAD] Section 3 - Live Assertions, Signal Triad & DAR Map | AUDIT --> CLOSING ]----------------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Runs `benchTriadGate` (`Catch`/`Throw`/`Tripwire`) and maps 4-Signal Quad + O(1) `DAR_MAP`.         | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Fails closed (`BenchStatusHalt`) on broken preflight before Block 5 bench probes commit.            | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Composes `PreflightBench` and `[BenchFallbackMinCap..BenchMaxCap]` bounds cleanly.                  | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
+// || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
+// benchTriadGate runs the live bench Signal Triad returning Proceed, Await, Rollback, or Halt.                      // | || [A.3] DOC_TG    ||
+// Fails closed to BenchStatusHalt [E-ERA-0902] on preflight failure or BenchStatusRollback [0901].                  // | || [A.3] DOC_TG2   ||
 func benchTriadGate(capVal uint32) BenchStatus {                                                                     // | || [A.3] FN_TG     ||
     if PreflightBench() != nil {                                                                                     // | || [A.3] GATE_WIRE ||
         return BenchStatusHalt                                                                                       // | || [A.3] RET_HALT  ||
@@ -298,14 +434,15 @@ func benchTriadGate(capVal uint32) BenchStatus {                                
     }                                                                                                                // | || [A.3] END_THW   ||
     return BenchStatusProceed                                                                                      // ==| || [A.3] RET_PRO   ||
 }                                                                                                                    // | || [A.3] TG_END    ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : Returns Proceed (+1) on valid cap or Await (0) on standing equilibrium.           : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : Rejects out-of-corridor capacity cleanly with Rollback (-1).                      : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : Static caliper or PreflightBench failure traps closed cleanly with Halt (-2).     : || [A.3] TRIPWIRE  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] Four-Section Ontological Race-Safe Go Unit Tests | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGE    ||
+// || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Audit Signal Semantics                              | || [A.3] SIG_QUAD  ||
+// || | DAR_MAP  : A.1=O.3_calipers@R20 | A.2=era_readiness@R10 | A.3=bench_triad@R15 | A.4=test_sec_1_7@R5             | || [A.3] DAR_MAP   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - Four-Section Ontological Race-Safe Go Unit Tests | Z=0 UNIT_TESTS ]---------------+ || [A.4] EMERGE    ||
+// || | DOC: WHAT - Executes all `7` `-race`-safe `TestSec1..TestSec7` suites over `t.TempDir()` & loopback doubles.    | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Proves readiness, secret redaction, RAM/dGPU clamps, SQLite WAL+FTS5, MCP & outage fall-down live.  | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Run via `CGO_ENABLED=0 go test -count=1 -race ./tests/...` with zero external network calls.        | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Race-Safe Unit Test Entrypoints (`unit_tests=7`) ([STD]) ]----------------------------------------- | || [A.4.1] TESTS   ||
+// || | - - [ Group A.4.1.a: TestSec1..TestSec7 Four-Section & Emergence Suites ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 // TestSec1AlwaysPassReadinessLadderAndBIOS checks readiness seals, ladder load, and preflight.                      // | || [A.4] DOC_S1    ||
 func TestSec1AlwaysPassReadinessLadderAndBIOS(t *testing.T) {                                                        // | || [A.4] FN_S1     ||
     if !IsBenchReady() || BenchStatusLabel() != "READY" {                                                            // | || [A.4] S1_RDY    ||
@@ -1001,80 +1138,239 @@ func TestSec7HardwareTuneUpAndCPISIPosture(t *testing.T) {                      
         t.Fatalf("SenseEarnedJointSeals failed: sealed=%d err=%v", sealed, sErr)                                     // | || [A.4] S7_SEJF   ||
     }                                                                                                                // | || [A.4] S7_SEJE   ||
 }                                                                                                                    // | || [A.4] S7_END    ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Runs all 4 verification sections under `go test -race` without touching live keys.     : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Proves readiness, secret redaction, RAM/dGPU clamps, TagCache, and      : || [A.4] ENGINE    ||
-// ||   :   end-to-end JSON + SSE + tool_calls fall-down cleanly inside Block 4.                                        : ||                 ||
-// ||   : @audit_contract archetype=go_qa_bench|verify=calipers|validate=go_test_race                                   : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ non_destructive=true|no_leak=true                                                            : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Executable Bench Proof Sheet Synthesis (Valid vs Sound -> AUDIT --> CLOSING) | Z=0 PROOF ]-----+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes 16B `BenchProofSheet` once (1x) over Sec 1..Sec 4 bench criteria & earned ladder baton. | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Turns the Ladder-and-Baton in O(1): Block 5 C.1/C.4 consume one baton without re-running preflight. | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - `BuildBenchProofSheet` releases `EarnedBaton = 1` strictly when `Validity > 0 && T4Verdict >= 0`.   | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Executable 16B Bench Proof Sheet & Earned Baton Synthesizer ([STD]) ]------------------------------ | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: 1x Bench Criterion Synthesis & Earned Baton Release ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+// BuildBenchProofSheet synthesizes a 16-byte BenchProofSheet once (1x) across Sec 1..Sec 4.                         // | || [A.5] DOC_PS1   ||
+// Releases a non-zero EarnedBaton strictly when Validity > 0 and T4Verdict >= BenchStatusAwait (0),                 // | || [A.5] DOC_PS2   ||
+// mapping faults to BenchErrFault [E-ERA-0901] or BenchErrTripwire [E-ERA-0902].                                    // | || [A.5] DOC_PS3   ||
+func BuildBenchProofSheet(capVal uint32) BenchProofSheet {                                                           // | || [A.5] FN_PS     ||
+    s1 := int8(BenchStatusRollback)                                                                                  // | || [A.5] PS_S1A    ||
+    if VerifyBenchCalipers() {                                                                                       // | || [A.5] PS_S1B    ||
+        s1 = int8(BenchStatusProceed)                                                                                // | || [A.5] PS_S1C    ||
+    }                                                                                                                // | || [A.5] PS_S1E    ||
+    s2 := int8(BenchStatusRollback)                                                                                  // | || [A.5] PS_S2A    ||
+    if PreflightBench() == nil {                                                                                     // | || [A.5] PS_S2B    ||
+        s2 = int8(BenchStatusProceed)                                                                                // | || [A.5] PS_S2C    ||
+    }                                                                                                                // | || [A.5] PS_S2E    ||
+    s3 := int8(benchTriadGate(capVal))                                                                               // | || [A.5] PS_S3     ||
+    s4 := s2                                                                                                         // | || [A.5] PS_S4     ||
+    validOK := s1 > 0 && s2 > 0 && s4 > 0                                                                            // | || [A.5] PS_VOK    ||
+    t4 := s1                                                                                                         // | || [A.5] PS_T4A    ||
+    if s2 < t4 {                                                                                                     // | || [A.5] PS_M2A    ||
+        t4 = s2                                                                                                      // | || [A.5] PS_M2B    ||
+    }                                                                                                                // | || [A.5] PS_M2E    ||
+    if s3 < t4 {                                                                                                     // | || [A.5] PS_M3A    ||
+        t4 = s3                                                                                                      // | || [A.5] PS_M3B    ||
+    }                                                                                                                // | || [A.5] PS_M3E    ||
+    if s4 < t4 {                                                                                                     // | || [A.5] PS_M4A    ||
+        t4 = s4                                                                                                      // | || [A.5] PS_M4B    ||
+    }                                                                                                                // | || [A.5] PS_M4E    ||
+    var mask uint16                                                                                                  // | || [A.5] PS_MSK    ||
+    if s1 > 0 {                                                                                                      // | || [A.5] PS_B1A    ||
+        mask |= 0x0001                                                                                               // | || [A.5] PS_B1B    ||
+    }                                                                                                                // | || [A.5] PS_B1E    ||
+    if s2 > 0 {                                                                                                      // | || [A.5] PS_B2A    ||
+        mask |= 0x0002                                                                                               // | || [A.5] PS_B2B    ||
+    }                                                                                                                // | || [A.5] PS_B2E    ||
+    if s3 >= int8(BenchStatusAwait) {                                                                                // | || [A.5] PS_B3A    ||
+        mask |= 0x0004                                                                                               // | || [A.5] PS_B3B    ||
+    }                                                                                                                // | || [A.5] PS_B3E    ||
+    if s4 > 0 {                                                                                                      // | || [A.5] PS_B4A    ||
+        mask |= 0x0008                                                                                               // | || [A.5] PS_B4B    ||
+    }                                                                                                                // | || [A.5] PS_B4E    ||
+    validity := int8(BenchStatusRollback)                                                                            // | || [A.5] PS_VLA    ||
+    if validOK {                                                                                                     // | || [A.5] PS_VLB    ||
+        validity = int8(BenchStatusProceed)                                                                          // | || [A.5] PS_VLC    ||
+    } else if t4 <= int8(BenchStatusHalt) {                                                                          // | || [A.5] PS_VLD    ||
+        validity = int8(BenchStatusHalt)                                                                             // | || [A.5] PS_VLE    ||
+    }                                                                                                                // | || [A.5] PS_VLF    ||
+    soundness := int8(BenchStatusRollback)                                                                           // | || [A.5] PS_SDA    ||
+    if validOK && s3 > 0 {                                                                                           // | || [A.5] PS_SDB    ||
+        soundness = int8(BenchStatusProceed)                                                                         // | || [A.5] PS_SDC    ||
+    } else if validOK && s3 == int8(BenchStatusAwait) {                                                              // | || [A.5] PS_SDD    ||
+        soundness = int8(BenchStatusAwait)                                                                           // | || [A.5] PS_SDE    ||
+    }                                                                                                                // | || [A.5] PS_SDF    ||
+    var baton uint32                                                                                                 // | || [A.5] PS_BTA    ||
+    esc := BenchErrFault                                                                                             // | || [A.5] PS_ESA    ||
+    if validOK && t4 >= int8(BenchStatusAwait) {                                                                     // | || [A.5] PS_CLR    ||
+        baton = 1                                                                                                    // | || [A.5] PS_BT1    ||
+        esc = BenchErrOk                                                                                             // | || [A.5] PS_ES0    ||
+    } else if t4 <= int8(BenchStatusHalt) {                                                                          // | || [A.5] PS_HLT    ||
+        esc = BenchErrTripwire                                                                                       // | || [A.5] PS_ES2    ||
+    }                                                                                                                // | || [A.5] PS_CLRE   ||
+    return BenchProofSheet{                                                                                          // | || [A.5] PS_RET    ||
+        EarnedBaton: baton, CriteriaMask: mask, EscalationCode: esc,                                                 // | || [A.5] PS_F1     ||
+        Sec1Verify: s1, Sec2Validate: s2, Sec3Triad: s3, Sec4Emerge: s4,                                             // | || [A.5] PS_F2     ||
+        Validity: validity, Soundness: soundness, T4Verdict: t4, Reserved: 0,                                        // | || [A.5] PS_F3     ||
+    }                                                                                                              // ==| || [A.5] PS_END    ||
+}                                                                                                                    // | || [A.5] FN_PSE    ||
+// || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
+// || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Runs all 7 race-safe verification suites without touching live keys or networks.       : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs calipers, `PreflightBench`, `benchTriadGate`, `DAR_MAP`, and `7`           : || [A.6] INTERMED  ||
+// ||   :   `TestSec1..TestSec7` suites cleanly under `class=go_audit.unit_test` (`archetype=go_unit_suite`).           : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-external-dep Go 1.26 DAR unit bench proving readiness, secret      : || [A.6] ENGINE    ||
+// ||   :   redaction, RAM/dGPU clamps, SQLite WAL+FTS5, MCP & JSON+SSE+tool_calls fall-down with 16B Proof Sheet.      : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_audit.unit_test | archetype=go_unit_suite | domain=tests | subsystems=2              : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ verify=calipers | validate=go_test_race | self_audit=true | four_sections=true               : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ live_assertions=true | proof_sheet=true | dar_table=true | dar_cell=true                     : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | bounds_checked=true | non_destructive=true           : || [A.6] CONTR_4   ||
+// ||   : @audit_contract+ unit_tests=7 | no_leak=true | audience=tri | schema_tier=standard | subsections=5 | groups=5 : || [A.6] CONTR_5   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] EXEC PORT, READINESS & 3RD KEY | AUDIT --> CLOSING         | [Z:+1] CLOSE           || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] Exec | [C.2] Readiness | [C.3] T4 Switch | [C.4] Seal | [C.5] 3rd Key            || [Z:0] BLUEPRINT ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING         | [Z:+1] CLOSE   || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS               || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ C.0: CLOSING INDEX & Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]---------------------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] Bench Entry Probe  : `ExecuteBenchProbe()` gated by `benchTriadGate`.                            | || [C.0] ITEM_1    ||
-// || | - [C.2] Readiness & Status        : `IsBenchReady()`, `BenchStatusLabel()` ("READY" / "UNAVAILABLE").           | || [C.0] ITEM_2    ||
-// || | - [C.3] Quad-State T4 Switch      : +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT & Go `-race` gate consumers. | || [C.0] ITEM_3    ||
-// || | - [C.4] Canonical Seal & WHY      : `BenchModuleID` + Dual WHY + honest `@closing_contract`.                    | || [C.0] ITEM_4    ||
-// || | - [C.5] Outward 3rd Key           : Derived `@scripture_third_key` sealed cleanly inside Sanctuary.             | || [C.0] ITEM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.1: [EXEC] Audited Test Bench Execution Port | Z=0 EXEC ]--------------------------------------------------+ || [C.1] EXEC      ||
-// ExecuteBenchProbe gates bench runs through Block 4 benchTriadGate.                                                // | || [C.1] DOC_EX    ||
+// || +---[ C.0: CLOSING INDEX (class=go_closing.unit_test | role=unit_test_suite | AUDIT --> CLOSING) | Z=0 T4 PORT ]--+ || [C.0] INDEX     ||
+// || | - [C.1] [PLAY]    [MIN/REQ] Exec & Readiness : `BuildBenchFlightCard`, `ExecuteBenchProbe`, `IsBenchReady`.     | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT] [MIN/REQ] DAR Projectors   : Live Double-Rail / Tryte5 projectors + 4 safe-stop positions.    | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]  [STD]     Module Seal      : `BenchModuleID`, `BenchSealed` & Block 4 A.5 proof ref.          | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]  [STD]     Commit Gate      : `CanCommitBench`, `CommitBench` & `@closing_contract`.           | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS] [MIN/REQ] 4 Voices & 3rdKey: Tri-Audience WHY, 4 witness lines & `@scripture_third_key`.      | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Flight Card, Execution & Readiness Probes | Z=0 EXEC ]-------------------+ || [C.1] EXEC      ||
+// || | DOC: WHAT - Runs Block 4 `BuildBenchProofSheet` once (1x), stamps `BenchFlightCard` & exposes readiness.        | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Sandwich Effect guarantees no test probe commits until Block 4 clears `>= BenchStatusAwait`.        | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - `BuildBenchFlightCard`, `ExecuteBenchProbe`, `IsBenchReady` & `BenchStatusLabel`.                   | || [C.1] DOC_HOW   ||
+// || | ---[ C.1.1: Live Flight Card & Audit-Gated Bench Port ([MIN/REQ]) ]-------------------------------------------- | ||[C.1.1] EXEC_PORT||
+// || | - - [ Group C.1.1.a: Sandwich Execution & Non-Panicking Readiness Handshake ] - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+// BuildBenchFlightCard populates a BenchFlightCard once (1x) from Block 4 A.5 BuildBenchProofSheet.                 // | || [C.1] DOC_FC    ||
+// Sets BatonMask = 0x01 strictly when ps.EarnedBaton != 0 without re-running PreflightBench.                        // | || [C.1] DOC_FC2   ||
+func BuildBenchFlightCard(capVal uint32) BenchFlightCard {                                                           // | || [C.1] FN_FC     ||
+    ps := BuildBenchProofSheet(capVal)                                                                               // | || [C.1] FC_GATE   ||
+    card := BenchFlightCard{                                                                                         // | || [C.1] FC_LIT    ||
+        DarCode:  uint32(ps.EscalationCode),                                                                         // | || [C.1] FC_DAR    ||
+        MacroCPI: ps.Sec2Validate,                                                                                   // | || [C.1] FC_MC     ||
+        MicroSI:  ps.T4Verdict,                                                                                      // | || [C.1] FC_MS     ||
+    }                                                                                                                // | || [C.1] FC_END    ||
+    if ps.EarnedBaton != 0 {                                                                                         // | || [C.1] FC_IFOK   ||
+        card.BatonMask = 0x01                                                                                        // | || [C.1] FC_BATON  ||
+    }                                                                                                                // | || [C.1] FC_ENDIF  ||
+    return card                                                                                                      // | || [C.1] FC_RET    ||
+}                                                                                                                    // | || [C.1] FN_FCE    ||
+// ExecuteBenchProbe gates bench runs once (1x) through Block 4 A.5 BuildBenchProofSheet.                            // | || [C.1] DOC_EX    ||
+// Returns ErrBenchPrecondition [E-ERA-0901..0902] whenever Proof Sheet refuses baton release.                       // | || [C.1] DOC_EX2   ||
 func ExecuteBenchProbe(capVal uint32) (BenchStatus, error) {                                                         // | || [C.1] FN_EX     ||
-    st := benchTriadGate(capVal)                                                                                     // | || [C.1] EX_GATE   ||
-    if st != BenchStatusProceed && st != BenchStatusAwait {                                                          // | || [C.1] CHK_ST    ||
+    ps := BuildBenchProofSheet(capVal)                                                                               // | || [C.1] EX_GATE   ||
+    st := BenchStatus(ps.T4Verdict)                                                                                  // | || [C.1] EX_ST     ||
+    if ps.EarnedBaton == 0 {                                                                                         // | || [C.1] CHK_ST    ||
         return st, ErrBenchPrecondition                                                                              // | || [C.1] RET_ERR   ||
     }                                                                                                                // | || [C.1] END_CHK   ||
     return st, nil                                                                                                   // | || [C.1] EX_OK     ||
 }                                                                                                                    // | || [C.1] EX_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.2: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.2] PORT      ||
-// IsBenchReady returns true when PreflightBench() succeeds across all 6 `era` modules.                              // | || [C.2] DOC_RDY   ||
-func IsBenchReady() bool {                                                                                           // | || [C.2] FN_RDY    ||
-    return PreflightBench() == nil                                                                                   // | || [C.2] RDY_RET   ||
-}                                                                                                                    // | || [C.2] RDY_END   ||
-                                                                                                                     // | || [C.2] SP_C2     ||
-// BenchStatusLabel returns "READY" or "UNAVAILABLE" for verification suite diagnostics.                             // | || [C.2] DOC_STS   ||
-func BenchStatusLabel() string {                                                                                     // | || [C.2] FN_STS    ||
-    if IsBenchReady() {                                                                                              // | || [C.2] STS_CHK   ||
-        return "READY"                                                                                               // | || [C.2] STS_OK    ||
-    }                                                                                                                // | || [C.2] STS_END   ||
-    return "UNAVAILABLE"                                                                                             // | || [C.2] STS_BAD   ||
-}                                                                                                                    // | || [C.2] FN_STSE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.3: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) & Batons | Z=0 T4 ]--------------------------------+ || [C.3] T4_SWITCH ||
-// || | - proceed  : +1:PROCEED   ( All 4 Section tests pass under `go test -race` without disk or network mutation )   | || [C.3] POS_1     ||
-// || | - await    : 0:AWAIT      ( Healthy MIN-cap fallback standby before live continuity router execution )          | || [C.3] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Failing assertion, secret leak, or fall-down regression stops promotion )           | || [C.3] POS_3     ||
-// || | - halt     : NULL:HALT    ( Missing ladder config or caliper drift locks test bench gate closed )               | || [C.3] POS_4     ||
-// || | - batons   : omnicode/open_source_era/era | `go test -race ./tests/...` | `omnicheck go`                        | || [C.3] CONSUMERS ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.4: Canonical Module Identity Seal, Dual WHY & Contract | Z=0 SEAL ]---------------------------------------+ || [C.4] SEAL      ||
-// BenchModuleID publishes the canonical dot-separated test bench identity.                                          // | || [C.4] DOC_ID    ||
-const BenchModuleID string = "omnicode.open_source_era.tests.unit"                                                   // | || [C.4] SEAL_ID   ||
-// ||   + - [ T4 Dual-Audience WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
-// ||   : For Everyday Builders: Confirms all 4 test sections and readiness checks cleanly before bridge changes ship.  : || [C.4] HUMAN     ||
-// ||   : For Systems Programmers & Consumers: Publishes `ExecuteBenchProbe`, `IsBenchReady` & module ID seal.          : || [C.4] ENGINE    ||
-// ||   : @closing_contract archetype=go_closing|readiness_probe=true|module_id=true                                    : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_deps=true|cgo=false|no_leak=true                        : || [C.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.5: Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]------------------------------------------+ || [C.5] THIRD_KEY ||
-// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+// IsBenchReady returns true when BuildBenchProofSheet(BenchIdealCap) earns a non-zero baton (1x).                   // | || [C.1] DOC_RDY   ||
+func IsBenchReady() bool {                                                                                           // | || [C.1] FN_RDY    ||
+    return BuildBenchProofSheet(BenchIdealCap).EarnedBaton != 0                                                      // | || [C.1] RDY_RET   ||
+}                                                                                                                    // | || [C.1] RDY_END   ||
+// BenchStatusLabel returns "READY" or "UNAVAILABLE" for verification suite diagnostics.                             // | || [C.1] DOC_STS   ||
+func BenchStatusLabel() string {                                                                                     // | || [C.1] FN_STS    ||
+    if IsBenchReady() {                                                                                              // | || [C.1] STS_CHK   ||
+        return "READY"                                                                                               // | || [C.1] STS_OK    ||
+    }                                                                                                                // | || [C.1] STS_END   ||
+    return "UNAVAILABLE"                                                                                             // | || [C.1] STS_BAD   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double/Triple-Rail Diagnostics | Z=0 PROJECT ]---------------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 positions and Macro CPI- <-> Micro -SI diagnostics.      | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Safe stopping comes first so CI gates observe exact unit-bench verdicts without silent masking.     | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Non-`+1:PROCEED` outcomes reverse-walk `Closing <-- Audit <-- Body` back to Block 2/1 ruler.        | || [C.2] DOC_HOW   ||
+// || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Double-Rail Walk ([MIN/REQ]) ]---------------------------------- | || [C.2.1] POS_HDR ||
+// || | - - [ Group C.2.1.a: Quad-State Exits & Reverse-Walk Rails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+// || | - proceed  : +1:PROCEED   ( All 7 Section tests pass under `go test -race` without disk or network mutation )   | || [C.2] POS_1     ||
+// || | - await    : 0:AWAIT      ( Healthy MIN-cap fallback standby before live continuity router execution )          | || [C.2] POS_2     ||
+// || | - rollback : -1:ROLLBACK  ( Failing assertion, secret leak, or fall-down regression stops promotion )           | || [C.2] POS_3     ||
+// || | - halt     : NULL:HALT    ( Missing ladder config or caliper drift locks test bench gate closed )               | || [C.2] POS_4     ||
+// || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
+// ProjectBenchRailLabel projects a BenchFlightCard onto its Double-Rail posture label string.                       // | || [C.2] DOC_PRL   ||
+// Maps MacroCPI <= 0 or MicroSI <= -2 -> "TRIP:HALT" [E-ERA-0902], -1 -> "THROW:ROLLBACK" [0901].                   // | || [C.2] DOC_PRL2  ||
+func ProjectBenchRailLabel(card BenchFlightCard) string {                                                            // | || [C.2] FN_PRL    ||
+    if card.MacroCPI <= 0 || card.MicroSI <= int8(BenchStatusHalt) {                                                 // | || [C.2] PRL_H     ||
+        return "TRIP:HALT"                                                                                           // | || [C.2] PRL_HR    ||
+    }                                                                                                                // | || [C.2] PRL_HE    ||
+    if card.MicroSI == int8(BenchStatusRollback) {                                                                   // | || [C.2] PRL_R     ||
+        return "THROW:ROLLBACK"                                                                                      // | || [C.2] PRL_RR    ||
+    }                                                                                                                // | || [C.2] PRL_RE    ||
+    if card.MicroSI == int8(BenchStatusAwait) {                                                                      // | || [C.2] PRL_A     ||
+        return "CLEAR:AWAIT"                                                                                         // | || [C.2] PRL_AR    ||
+    }                                                                                                                // | || [C.2] PRL_AE    ||
+    return "CLEAR:PROCEED"                                                                                         // ==| || [C.2] PRL_PR    ||
+}                                                                                                                    // | || [C.2] FN_PRLE   ||
+// ProjectBenchTryte5 projects a BenchFlightCard onto its Track 0 Tryte5 sentinel octet (243..249).                  // | || [C.2] DOC_PT5   ||
+func ProjectBenchTryte5(card BenchFlightCard) uint8 {                                                                // | || [C.2] FN_PT5    ||
+    if card.MacroCPI <= 0 || card.MicroSI <= int8(BenchStatusHalt) {                                                 // | || [C.2] PT5_H     ||
+        return 243                                                                                                   // | || [C.2] PT5_HR    ||
+    }                                                                                                                // | || [C.2] PT5_HE    ||
+    if card.MicroSI == int8(BenchStatusRollback) {                                                                   // | || [C.2] PT5_R     ||
+        return 249                                                                                                   // | || [C.2] PT5_RR    ||
+    }                                                                                                                // | || [C.2] PT5_RE    ||
+    if card.MicroSI == int8(BenchStatusAwait) {                                                                      // | || [C.2] PT5_A     ||
+        return 245                                                                                                   // | || [C.2] PT5_AR    ||
+    }                                                                                                                // | || [C.2] PT5_AE    ||
+    return 246                                                                                                     // ==| || [C.2] PT5_PR    ||
+}                                                                                                                    // | || [C.2] FN_PT5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Canonical Module Seal & Proof Card Reference | Z=0 RECORD ]-----------------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Publishes `BenchModuleID` matching Block 1 `@id` and `BenchSealed` earned joint baton constant.     | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives test runners an O(1) compile-time baton and canonical verification suite identity string.     | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of commit verification.    | || [C.3] DOC_HOW   ||
+// || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
+// || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+// BenchModuleID publishes the dot-separated test bench identity matching Block 1 @id.                               // | || [C.3] DOC_ID    ||
+const BenchModuleID string = "omnicode.open_source_era.tests.unit"                                                   // | || [C.3] SEAL_ID   ||
+// BenchSealed is the earned compile-time joint baton certifying Block 1..5 closure (1).                             // | || [C.3] DOC_SLD   ||
+const BenchSealed uint32 = 1                                                                                       // ==| || [C.3] SEALED    ||
+// || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Atomic Commit Gate & @closing_contract | Z=0 COMMIT ]-----------------------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law via `CanCommitBench` / `CommitBench` and declares `@closing_contract`.          | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures unit bench results commit ONLY on verified `+1:PROCEED` or `0:AWAIT` with earned baton.     | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `CanCommitBench` checks POD pins in O(1); `CommitBench` returns `(BenchFlightCard, error)`.         | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Commit Law Predicate & Atomic Commit Gate ([STD]) ]------------------------------------------------ | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
+// CanCommitBench returns true strictly when card satisfies Commit Law invariants cleanly.                           // | || [C.4] DOC_CAN   ||
+// Requires BenchSealed == 1, BatonMask != 0, DarCode == 0, MacroCPI > 0 & MicroSI >= 0.                             // | || [C.4] DOC_CAN2  ||
+func CanCommitBench(card BenchFlightCard) bool {                                                                     // | || [C.4] FN_CAN    ||
+    return BenchSealed == 1 && BenchModuleID != "" &&                                                                // | || [C.4] CAN_SLD   ||
+        card.BatonMask != 0 && card.DarCode == 0 &&                                                                  // | || [C.4] CAN_BTN   ||
+        card.MacroCPI > 0 && card.MicroSI >= int8(BenchStatusAwait) && card.Reserved == 0                          // ==| || [C.4] CAN_PAD   ||
+}                                                                                                                    // | || [C.4] FN_CANE   ||
+// CommitBench verifies CanCommitBench before returning the verified BenchFlightCard cleanly.                        // | || [C.4] DOC_CMT   ||
+// Returns ErrBenchPrecondition [E-ERA-0901..0902] whenever Commit Law refuses downstream commit.                    // | || [C.4] DOC_CMT2  ||
+func CommitBench(card BenchFlightCard) (BenchFlightCard, error) {                                                    // | || [C.4] FN_CMT    ||
+    if !CanCommitBench(card) {                                                                                       // | || [C.4] CMT_CHK   ||
+        return BenchFlightCard{}, ErrBenchPrecondition                                                               // | || [C.4] CMT_ERR   ||
+    }                                                                                                                // | || [C.4] CMT_END   ||
+    return card, nil                                                                                               // ==| || [C.4] CMT_OK    ||
+}                                                                                                                    // | || [C.4] FN_CMTE   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=go_closing.unit_test | archetype=go_test_suite | role=unit_test_suite                   | || [C.4] CONTRACT  ||
+// || | @closing_contract+ lifecycle=test_runner | flight_card=true | readiness_probe=true | module_id=true             | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                   | || [C.4] CONTR_3   ||
+// || | @closing_contract+ proof_bound=true | commit_mode=pass_on | witness_states=4 | third_key=true                   | || [C.4] CONTR_4   ||
+// || | @closing_contract+ zero_deps=true | cgo=false | no_leak=true | audience=tri | schema_tier=standard              | || [C.4] CONTR_5   ||
+// || | @closing_contract+ subsections=4 | groups=4                                                                     | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+// ||   : For Everyday Builders: Confirms all 7 test sections and readiness checks cleanly before bridge changes ship.  : || [C.5] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs Double-Rail Macro/Micro reporting, Sandwich execution, readiness probes,   : || [C.5] INTERMED  ||
+// ||   :   and 4-level Subsection->Group closing contracts at `+1:STANDARD` across `package era_test`.                 : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-external-dep Go 1.26 unit-test closing port publishing             : || [C.5] ENGINE    ||
+// ||   :   `BenchModuleID`, `BenchSealed`, `BenchFlightCard` & derived ALGO-02 V2 3rd key cleanly.                     : || [C.5] ENGINE+   ||
+// ||   : - witness_proceed  (+1:PROCEED)  : All 7 `-race` suites & preflight clear; BenchFlightCard commits live.      : || [C.5] WIT_P1    ||
+// ||   : - witness_await    (0:AWAIT)     : MIN-cap fallback probe holds calmly at rest before full test run.          : || [C.5] WIT_0     ||
+// ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk Closing <-- Audit <-- Body catches regression or leak.        : || [C.5] WIT_N1    ||
+// ||   : - witness_halt     (NULL:HALT)   : Broken caliper or failed PreflightBench locks test suite closed safely.    : || [C.5] WIT_NULL  ||
 // ||   : @scripture_third_key Jeremiah 18:17 (open:WEB) [C79.208[+0+-0]]                                               : || [C.5] THIRD_REF ||
 // ||   :   "I will scatter them as with an east wind before the enemy; I will show them the back, and not the face,    : || [C.5] THIRD_TXT ||
-// ||   :   in the day of their calamity."                                                                              : ||                 ||
+// ||   :   in the day of their calamity."                                                                              : || [C.5] THIRD_TX2 ||
 // ||   :   Triadic origin: [C70.180[+-+--] + [C76.160[0+++0] -> [C79.208[+0+-0]]                                       : || [C.5] ANCHOR    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

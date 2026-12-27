@@ -159,8 +159,8 @@ until this clean tree passes full end-to-end verification and replaces root clea
 - [x] Track 0 Wave D closed (`103/103` headers, `0` stubs, `88` Stage-5 files, `117` CTest probes).
 - [x] Track 7 minimal-root `omnicheck` Rungs `0..5` (`0x003F`) sealed at Option A `+1:STANDARD`
   (`{core.rs, lib.rs, main.rs}` + `8` folders, Mode A/B `scripture/`, `18` auditors, `14` rule
-  files, `108/108` living templates, `20` `fmt` profiles, `534` Mode A / `528` Mode B Rust + `13`
-  Go tests, staged `validator/omniscaffold/`).
+  files, `108/108` living templates, `20` `fmt` profiles, 4-stage Clean Water Filter `0x003E`,
+  `566` Mode A / `560` Mode B Rust + `13` Go tests, staged `validator/omniscaffold/`).
 - [x] V2-sealed root & `omnicode/Makefile` plus `8-Floor CMake House` (`0..7`) verified green.
 - [ ] Rungs `6..12` auditor/CLI uplift, `infra/omni/` planning & Tracks `1, 2, 4, 5, 6` wait at
   `0:AWAIT`.
@@ -193,7 +193,7 @@ staged organic skeletons honestly:
 | Build Spine | **Active** | V2 [Makefile][mk-local], [.cargo][cg-toml], [8-Floor CMake][cm-toml] |
 | [Track 0][t0-spec] | **Active** | `103/103` C/ASM hdrs (`0` stubs), `88` schemas, `117` CTest |
 | Track 3 | **Scripture** | Dual `KJV`/`WEB` corpus & `VX02` indexes for `ALGO-02` seals |
-| [Track 7][t7-spec] | **Active** | `18` auditors, `14` rules, `108/108` tpls, `20` fmt, `534+13` |
+| [Track 7][t7-spec] | **Active** | `18` auditors, `14` rules, `108/108` tpls, `20` fmt, `566+13` |
 | Tracks `1,2,4,5,6` | **Staged** | Organic skeletons awaiting Strangler Fig graduation |
 | `docs/` | **Active** | `5` Volumes -> `13` Books -> `55` Chapters, `archive/` & media |
 | [.agents/][bios-doc] | **Active** | `16` skills, `6` Games, Go CLI (`19/19`), `59`-target bridge |
@@ -389,8 +389,8 @@ tracks honestly marked at `0:AWAIT`:
 ### 4.1 Active Quad-State T4 Closing Switch
 
 * **`+1:PROCEED`:** Track `0`/`3`/`7`, minimal-root `omnicheck` Rungs `0..5` (`0x003F`, `108/108`
-  living templates, `20` `fmt` profiles, `534` Mode A / `528` Mode B Rust + `13` Go tests, staged
-  `validator/omniscaffold/`), `8-Floor CMake House`, and V2-sealed `README.{adoc,md}` pass cleanly.
+  living templates, `20` `fmt` profiles, 4-stage Clean Water Filter `0x003E`, `566` Mode A / `560`
+  Mode B Rust + `13` Go tests, staged `omniscaffold/`), `8-Floor CMake House`, & V2 READMEs green.
 * **`0:AWAIT`:** Rungs `6..12` auditor/CLI uplift, `infra/omni/`, & Tracks `1, 2, 4, 5, 6`.
 * **`-1:ROLLBACK`:** Any dead link, count drift, or width breach stops locally for clean repair.
 * **`NULL:HALT`:** Broken `OMNI-SEAL-V2` digest or operational Python/dep leak halts promotion.

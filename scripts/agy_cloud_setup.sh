@@ -16,23 +16,23 @@
 # || | @layer         Root Cloud Sandbox, GitHub Codespaces & Workstation Chassis Calibration Layer                     | || [M.2] LAYER     ||
 # || | @archetype     operational | cloud_bootstrap | min_ideal_max_chassis_calibrator                                  | || [M.2] KIND      ||
 # || | @ontology      <ACTIVE> <executable> [ bash_script ] | Option A 143+1 LF = 144 B (shebang bare line 1)           | || [M.2] ONTOLOGY  ||
-# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
-# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-21                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-25                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
 # || | @system        Antigravity Remote Agents + GitHub Codespaces + GitHub Actions + Local Workstation Bootstrap      | || [M.4] SYSTEM    ||
-# || | @role          Probe Cgroup+Host Silicon, Classify MIN/IDEAL/MAX, Align 4-Language Toolchains & Boot CPI-SI BIOS | || [M.4] ROLE      ||
+# || | @role          Init Submodules, Calibrate MIN/IDEAL/MAX, Align 4-Lang+Asciidoctor+SQLite3/FTS5 & Build omnicheck | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; 0 Python; 0 shellcheck warnings; idempotent on host & cloud)   | || [M.4] MATURITY  ||
 # || | @chassis       bash4+ | zero-python | cgroup-v2/v1 aware | Inspiron-16-5640 IDEAL reference parity               | || [M.5] CHASSIS   ||
-# || | @scale         O(1) status/audit; idempotent apt/go/rust provisioning only when tools are missing in cloud VMs   | || [M.5] SCALE     ||
-# || | @seams         reads: .agents/environment.json | writes: omnicode/target/cloud_chassis_{env.sh,card.json}        | || [M.6] SEAMS     ||
+# || | @scale         O(1) status/audit; idempotent submodule, apt/gem/sqlite3-fts5, Go/Rust & Mode A/B omnicheck build | || [M.5] SCALE     ||
+# || | @seams         reads: .agents/environment.json,.gitmodules | writes: omnicode/target/cloud_chassis_{env,card}    | || [M.6] SEAMS     ||
 # || | @invariants    1. Line 1 stays bare #!/usr/bin/env bash for Linux execve safety; lines 2..EOF stay 143 cols.     | || [M.6] INVAR 1   ||
-# || |                2. Zero hardcoded secrets; zero apt mutations when toolchain already present on workstation.      | || [M.6] INVAR 2   ||
+# || |                2. Zero hardcoded secrets; zero host mutations when submodules, tools, and binaries are ready.    | || [M.6] INVAR 2   ||
 # || |                3. Respects effective cgroup v2/v1 CPU & RAM ceilings to stop OOM kills on MIN microVMs.          | || [M.6] INVAR 3   ||
 # || |                4. Supports --audit-only, --status, --calibrate (default), and --verify deterministically.        | || [M.6] INVAR 4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -64,7 +64,7 @@ for _d in "${_bins[@]}"; do                                                     
 done                                                                                                                  # | || [O.1] PATH_END  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Canonical Big House Repository, Environment & Target Output Paths | Z=0 PATHS ]-------------------------+ || [O.2] PATHS     ||
-# || | DOC: WHAT - Resolves REPO_ROOT, OMNICODE paths, .agents/environment.json, cipher.rs & target output cards.     | || [O.2] DOC_WHAT  ||
+# || | DOC: WHAT - Resolves REPO_ROOT, OMNICODE paths, .agents/environment.json, cipher.rs & target output cards.       | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps script relocatable across local checkouts, cloud sandboxes, Codespaces, and CI workspaces.     | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - Derives REPO_ROOT from BASH_SOURCE[0] once and binds all derived paths read-only.                    | || [O.2] DOC_HOW   ||
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                            # | || [O.2] SCR_DIR   ||
@@ -74,6 +74,7 @@ T7_DIR="$OMNI_DIR/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"        
 ENV_JSON="$REPO_ROOT/.agents/environment.json"                                                                        # | || [O.2] ENV_JS    ||
 AGENTS_MD="$REPO_ROOT/AGENTS.md"                                                                                      # | || [O.2] AGT_MD    ||
 DEVCONT_JSON="$REPO_ROOT/.devcontainer/devcontainer.json"                                                             # | || [O.2] DEVC_JS   ||
+GITMODULES_F="$REPO_ROOT/.gitmodules"                                                                                 # | || [O.2] GITM_F    ||
 SCRIPTURE_RS="$T7_DIR/validator/omnicheck/src/scripture/cipher.rs"                                                    # | || [O.2] SCR_RS    ||
 BIOS_RUNNER="$OMNI_DIR/.agents/tools/cpi-si/runners/run.sh"                                                           # | || [O.2] BIOS_RN   ||
 TARGET_DIR="$OMNI_DIR/target"                                                                                         # | || [O.2] TGT_DIR   ||
@@ -88,6 +89,9 @@ REF_HOST_LABEL="Dell Inspiron 16 5640 (10C/12T, 15672 MiB, 64B CL, 32B AVX2, IDE
 GO_TARGET_VER="1.26.8"                                                                                                # | || [O.3] GO_TGT    ||
 GO_MIN_MINOR=26                                                                                                       # | || [O.3] GO_MIN    ||
 RUSTC_MIN_MINOR=85                                                                                                    # | || [O.3] RS_MIN    ||
+ASCIIDOCTOR_MIN_VER="2.0.26"                                                                                          # | || [O.3] ADOC_MN   ||
+SQLITE_AMALG_VER="3460100"                                                                                            # | || [O.3] SQL_VER   ||
+SQLITE_AMALG_YEAR="2024"                                                                                              # | || [O.3] SQL_YR    ||
 IDEAL_MIN_CPUS=4                                                                                                      # | || [O.3] ID_CPU    ||
 IDEAL_MIN_RAM_MIB=6144                                                                                                # | || [O.3] ID_RAM    ||
 MAX_MIN_CPUS=16                                                                                                       # | || [O.3] MX_CPU    ||
@@ -205,7 +209,26 @@ probe_chassis_hardware() {                                                      
   DISK_FREE_MIB="$(df -Pm "$REPO_ROOT" 2>/dev/null | awk 'NR==2 {print $4}' || printf '0')"                           # | || [B.1.1] DSK_FR  ||
   IS_DESKTOP=0                                                                                                        # | || [B.1.1] DSK_DEF ||
   if [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then IS_DESKTOP=1; fi                                    # | || [B.1.1] DSK_CHK ||
+  probe_remote_parity_tools                                                                                           # | || [B.1.1] PRB_PRT ||
 }                                                                                                                     # | || [B.1.1] END_PRB ||
+probe_sqlite_fts5() {                                                                                                 # | || [B.1.2] FN_SQL  ||
+  SQLITE_VER="missing"; SQLITE_FTS5_OK=0                                                                              # | || [B.1.2] SQ_INIT ||
+  if ! command -v sqlite3 >/dev/null 2>&1; then return 0; fi                                                          # | || [B.1.2] SQ_CMD  ||
+  SQLITE_VER="$(sqlite3 --version 2>/dev/null | awk '{print $1}' || printf 'unknown')"                                # | || [B.1.2] SQ_VER  ||
+  local q="CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();"                                           # | || [B.1.2] SQ_QRY  ||
+  if sqlite3 :memory: "$q" >/dev/null 2>&1; then SQLITE_FTS5_OK=1; fi                                                 # | || [B.1.2] SQ_FTS  ||
+}                                                                                                                     # | || [B.1.2] END_SQL ||
+probe_remote_parity_tools() {                                                                                         # | || [B.1.3] FN_RPT  ||
+  SUBMODS_READY=0; ASCIIDOCTOR_VER="missing"; OMNICHECK_READY=0                                                       # | || [B.1.3] RP_INIT ||
+  if [ -f "$REPO_ROOT/FaithNet/README.md" ] && [ -f "$REPO_ROOT/Tenebris-and-Lux/README.md" ]; then                   # | || [B.1.3] RP_SUB  ||
+    SUBMODS_READY=1                                                                                                   # | || [B.1.3] RP_SB1  ||
+  fi                                                                                                                  # | || [B.1.3] RP_SBF  ||
+  if command -v asciidoctor >/dev/null 2>&1; then                                                                     # | || [B.1.3] RP_ADC  ||
+    ASCIIDOCTOR_VER="$(asciidoctor --version 2>/dev/null | awk 'NR==1{print $2}' || printf 'unknown')"                # | || [B.1.3] RP_ADV  ||
+  fi                                                                                                                  # | || [B.1.3] RP_ADF  ||
+  probe_sqlite_fts5                                                                                                   # | || [B.1.3] RP_SQL  ||
+  if [ -x "$TARGET_DIR/release/omnicheck" ]; then OMNICHECK_READY=1; fi                                               # | || [B.1.3] RP_OMC  ||
+}                                                                                                                     # | || [B.1.3] END_RPT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Track 0 MIN / IDEAL / MAX Tier Classifier & Runtime Card Emitter | Z=0 CALIBRATOR ]----------+ || [B.2] CALIBRATE ||
 # || | DOC: WHAT - Loads environment.json bounds, maps live silicon to MIN/IDEAL/MAX, and writes target env/card files. | || [B.2] DOC_WHAT  ||
@@ -293,8 +316,13 @@ write_runtime_chassis_cards() {                                                 
     printf '  "vault_slab_bytes": %s,\n' "$VAULT_SLAB_BYTES"                                                          # | || [B.2.3] CRD_13  ||
     printf '  "disk_free_mib": %s,\n' "$DISK_FREE_MIB"                                                                # | || [B.2.3] CRD_14  ||
     printf '  "build_jobs": %s,\n' "$BUILD_JOBS"                                                                      # | || [B.2.3] CRD_15  ||
-    printf '  "gomemlimit": "%sMiB"\n' "$GO_MEM_LIMIT_MIB"                                                            # | || [B.2.3] CRD_16  ||
-    printf '}\n'                                                                                                      # | || [B.2.3] CRD_17  ||
+    printf '  "gomemlimit": "%sMiB",\n' "$GO_MEM_LIMIT_MIB"                                                           # | || [B.2.3] CRD_16  ||
+    printf '  "submodules_ready": %s,\n' "$SUBMODS_READY"                                                             # | || [B.2.3] CRD_17  ||
+    printf '  "asciidoctor_version": "%s",\n' "$ASCIIDOCTOR_VER"                                                      # | || [B.2.3] CRD_18  ||
+    printf '  "sqlite3_version": "%s",\n' "$SQLITE_VER"                                                               # | || [B.2.3] CRD_19  ||
+    printf '  "sqlite3_fts5_ready": %s,\n' "$SQLITE_FTS5_OK"                                                          # | || [B.2.3] CRD_20  ||
+    printf '  "omnicheck_ready": %s\n' "$OMNICHECK_READY"                                                             # | || [B.2.3] CRD_21  ||
+    printf '}\n'                                                                                                      # | || [B.2.3] CRD_22  ||
   } > "$CHASSIS_CARD_OUT"                                                                                             # | || [B.2.3] CRD_WR  ||
 }                                                                                                                     # | || [B.2.3] END_WRC ||
 print_chassis_parity_card() {                                                                                         # | || [B.2.4] FN_PRT  ||
@@ -309,6 +337,8 @@ print_chassis_parity_card() {                                                   
   local tn="$CHASSIS_TIER_NAME" ti="$CHASSIS_TIER_ID"                                                                 # | || [B.2.4] TR_LOC  ||
   printf '  Tier Lock : TIER_%s (%s) | jobs=%s' "$tn" "$ti" "$BUILD_JOBS"                                             # | || [B.2.4] TR_L1   ||
   printf ' | reserve=%sMiB | gomem=%sMiB\n' "$RAM_RESERVE_MIB" "$GO_MEM_LIMIT_MIB"                                    # | || [B.2.4] TR_L2   ||
+  printf '  Parity    : submods=%s | asciidoctor=%s' "$SUBMODS_READY" "$ASCIIDOCTOR_VER"                              # | || [B.2.4] PR_L1   ||
+  printf ' | sqlite3=%s(fts5=%s) | omnicheck=%s\n' "$SQLITE_VER" "$SQLITE_FTS5_OK" "$OMNICHECK_READY"                 # | || [B.2.4] PR_L2   ||
   printf '  Seal Mode : %s\n' "$seal_mode"                                                                            # | || [B.2.4] SM_L    ||
 }                                                                                                                     # | || [B.2.4] END_PRT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
@@ -316,6 +346,19 @@ print_chassis_parity_card() {                                                   
 # || | DOC: WHAT - Checks C/C++/CMake/Ninja/jq/shellcheck/Go/Rust, installs only missing cloud tools & builds omni.     | || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps local workstation untouched while upgrading bare cloud sandboxes to exact 4-Language parity.   | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Installs missing apt packages if privileged, user-local Go 1.26.8 & rustup stable, then boots BIOS.  | || [B.3] DOC_HOW   ||
+ensure_git_submodules() {                                                                                             # | || [B.3.0] FN_SUB  ||
+  if [ ! -f "$GITMODULES_F" ] || ! command -v git >/dev/null 2>&1; then return 0; fi                                  # | || [B.3.0] SUB_CK  ||
+  if [ -f "$REPO_ROOT/FaithNet/README.md" ] && [ -f "$REPO_ROOT/Tenebris-and-Lux/README.md" ]; then                   # | || [B.3.0] SUB_OK  ||
+    printf '[agy_cloud_setup] submodules FaithNet + Tenebris-and-Lux initialized (0 git changes)\n'                   # | || [B.3.0] SUB_MSG ||
+    return 0                                                                                                          # | || [B.3.0] SUB_RET ||
+  fi                                                                                                                  # | || [B.3.0] SUB_FI  ||
+  printf '[agy_cloud_setup] initializing recursive Git submodules (FaithNet, Tenebris-and-Lux)...\n'                  # | || [B.3.0] SUB_IN  ||
+  if (cd "$REPO_ROOT" && git submodule sync --recursive && git submodule update --init --recursive); then             # | || [B.3.0] SUB_RUN ||
+    printf '[agy_cloud_setup] submodules initialized cleanly\n'                                                       # | || [B.3.0] SUB_DN  ||
+  else                                                                                                                # | || [B.3.0] SUB_EL  ||
+    printf '[agy_cloud_setup] WARN: submodule init failed (offline or missing git credentials)\n'                     # | || [B.3.0] SUB_WRN ||
+  fi                                                                                                                  # | || [B.3.0] SUB_FE  ||
+}                                                                                                                     # | || [B.3.0] END_SUB ||
 ensure_apt_toolchain() {                                                                                              # | || [B.3.1] FN_APT  ||
   local missing=() unique_pkgs=()                                                                                     # | || [B.3.1] LOC_AP  ||
   command -v gcc >/dev/null 2>&1 || missing+=(build-essential)                                                        # | || [B.3.1] CHK_GC  ||
@@ -327,9 +370,12 @@ ensure_apt_toolchain() {                                                        
   command -v jq >/dev/null 2>&1 || missing+=(jq)                                                                      # | || [B.3.1] CHK_JQ  ||
   command -v rg >/dev/null 2>&1 || missing+=(ripgrep)                                                                 # | || [B.3.1] CHK_RG  ||
   command -v shellcheck >/dev/null 2>&1 || missing+=(shellcheck)                                                      # | || [B.3.1] CHK_SC  ||
+  command -v sqlite3 >/dev/null 2>&1 || missing+=(sqlite3 libsqlite3-dev)                                             # | || [B.3.1] CHK_SQ  ||
+  command -v ruby >/dev/null 2>&1 || missing+=(ruby-full)                                                             # | || [B.3.1] CHK_RB  ||
+  command -v asciidoctor >/dev/null 2>&1 || missing+=(asciidoctor)                                                    # | || [B.3.1] CHK_AD  ||
   command -v curl >/dev/null 2>&1 || missing+=(curl ca-certificates)                                                  # | || [B.3.1] CHK_CR  ||
   if [ "${#missing[@]}" -eq 0 ]; then                                                                                 # | || [B.3.1] IF_OK   ||
-    printf '[agy_cloud_setup] C/C++/Clang/CMake/Ninja/jq/rg/shellcheck present (0 apt changes)\n'                     # | || [B.3.1] MSG_OK  ||
+    printf '[agy_cloud_setup] C/C++/Clang/CMake/Ninja/jq/rg/shellcheck/sqlite3/asciidoctor ok (0 apt)\n'              # | || [B.3.1] MSG_OK  ||
     return 0                                                                                                          # | || [B.3.1] RET_OK  ||
   fi                                                                                                                  # | || [B.3.1] FI_OK   ||
   mapfile -t unique_pkgs < <(printf '%s\n' "${missing[@]}" | sort -u)                                                 # | || [B.3.1] DEDUP   ||
@@ -407,16 +453,77 @@ ensure_rust_toolchain() {                                                       
     fi                                                                                                                # | || [B.3.3] RS_FI   ||
   fi                                                                                                                  # | || [B.3.3] END_DL  ||
 }                                                                                                                     # | || [B.3.3] END_RS  ||
-boot_bios_and_omni() {                                                                                                # | || [B.3.4] FN_BT   ||
-  if [ "$MODE" = "calibrate" ]; then                                                                                  # | || [B.3.4] IF_CAL  ||
-    if command -v go >/dev/null 2>&1; then make -C "$OMNI_DIR" omni-bin; fi                                           # | || [B.3.4] MK_OMN  ||
-    local oc="$TARGET_DIR/release/omnicheck"                                                                          # | || [B.3.4] OC_PTH  ||
-    if [ -f "$SCRIPTURE_RS" ] && [ ! -x "$oc" ] && command -v cargo >/dev/null 2>&1; then                             # | || [B.3.4] CHK_OC  ||
-      make -C "$OMNI_DIR" omnicheck-bin                                                                               # | || [B.3.4] MK_OC   ||
-    fi                                                                                                                # | || [B.3.4] FI_OC   ||
-  fi                                                                                                                  # | || [B.3.4] FI_CAL  ||
-  if [ -x "$BIOS_RUNNER" ]; then bash "$BIOS_RUNNER" boot || true; fi                                                 # | || [B.3.4] RUN_BT  ||
-}                                                                                                                     # | || [B.3.4] END_BT  ||
+ensure_asciidoctor_and_sqlite_fts5() {                                                                                # | || [B.3.4] FN_ADSQ ||
+  local av="0.0.0" min_ok=0                                                                                           # | || [B.3.4] AS_LOC  ||
+  if command -v asciidoctor >/dev/null 2>&1; then                                                                     # | || [B.3.4] AS_CHK  ||
+    av="$(asciidoctor --version 2>/dev/null | awk 'NR==1{print $2}' || printf '0.0.0')"                               # | || [B.3.4] AS_VER  ||
+    if [ "$(printf '%s\n%s\n' "$ASCIIDOCTOR_MIN_VER" "$av" | sort -V | head -n1)" = "$ASCIIDOCTOR_MIN_VER" ]; then    # | || [B.3.4] AS_CMP  ||
+      min_ok=1                                                                                                        # | || [B.3.4] AS_OK1  ||
+    fi                                                                                                                # | || [B.3.4] AS_CF   ||
+  fi                                                                                                                  # | || [B.3.4] AS_EF   ||
+  if [ "$min_ok" -eq 1 ]; then                                                                                        # | || [B.3.4] AS_PR   ||
+    printf '[agy_cloud_setup] asciidoctor=%s (meets >= %s)\n' "$av" "$ASCIIDOCTOR_MIN_VER"                            # | || [B.3.4] AS_MSG  ||
+  elif command -v gem >/dev/null 2>&1; then                                                                           # | || [B.3.4] AS_GEM  ||
+    printf '[agy_cloud_setup] upgrading asciidoctor -> >= %s via gem...\n' "$ASCIIDOCTOR_MIN_VER"                     # | || [B.3.4] AS_UPG  ||
+    if [ "$(id -u)" -eq 0 ]; then                                                                                     # | || [B.3.4] AS_RT   ||
+      gem install --no-document asciidoctor || true                                                                   # | || [B.3.4] AS_RGI  ||
+    elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then                                            # | || [B.3.4] AS_SD   ||
+      sudo gem install --no-document asciidoctor || true                                                              # | || [B.3.4] AS_SGI  ||
+    else                                                                                                              # | || [B.3.4] AS_US   ||
+      mkdir -p "$HOME/.local/bin"                                                                                     # | || [B.3.4] AS_MK   ||
+      gem install --user-install --bindir "$HOME/.local/bin" --no-document asciidoctor || true                        # | || [B.3.4] AS_UGI  ||
+      export PATH="$HOME/.local/bin:$PATH"                                                                            # | || [B.3.4] AS_PTH  ||
+    fi                                                                                                                # | || [B.3.4] AS_GE   ||
+  else                                                                                                                # | || [B.3.4] AS_EL   ||
+    printf '[agy_cloud_setup] WARN: asciidoctor >= %s missing and gem unavailable\n' "$ASCIIDOCTOR_MIN_VER"           # | || [B.3.4] AS_WRN  ||
+  fi                                                                                                                  # | || [B.3.4] AS_END  ||
+  probe_sqlite_fts5                                                                                                   # | || [B.3.4] SQ_PRB  ||
+  if [ "$SQLITE_FTS5_OK" -eq 1 ]; then                                                                                # | || [B.3.4] SQ_OK   ||
+    printf '[agy_cloud_setup] sqlite3=%s (FTS5 enabled)\n' "$SQLITE_VER"                                              # | || [B.3.4] SQ_MSG  ||
+    return 0                                                                                                          # | || [B.3.4] SQ_RET  ||
+  fi                                                                                                                  # | || [B.3.4] SQ_FI   ||
+  if command -v gcc >/dev/null 2>&1 && command -v curl >/dev/null 2>&1 && command -v unzip >/dev/null 2>&1; then      # | || [B.3.4] SQ_BLD  ||
+    local sz="/tmp/omni_sqlite.zip" sd="/tmp/omni_sqlite_src"                                                         # | || [B.3.4] SQ_LOC  ||
+    local su="https://www.sqlite.org/${SQLITE_AMALG_YEAR}/sqlite-amalgamation-${SQLITE_AMALG_VER}.zip"                # | || [B.3.4] SQ_URL  ||
+    printf '[agy_cloud_setup] building user-local sqlite3 with FTS5 enabled...\n'                                     # | || [B.3.4] SQ_BMG  ||
+    if curl -fsSL "$su" -o "$sz"; then                                                                                # | || [B.3.4] SQ_DL   ||
+      rm -rf "$sd" && mkdir -p "$sd" "$HOME/.local/bin"                                                               # | || [B.3.4] SQ_MK   ||
+      if unzip -qo "$sz" -d "$sd"; then                                                                               # | || [B.3.4] SQ_UZ   ||
+        local ss="$sd/sqlite-amalgamation-${SQLITE_AMALG_VER}"                                                        # | || [B.3.4] SQ_SD   ||
+        local sf="-DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_JSON1 -DSQLITE_THREADSAFE=1"                                   # | || [B.3.4] SQ_FLG  ||
+        # shellcheck disable=SC2086                                                                                   # | || [B.3.4] SQ_SC   ||
+        if gcc -O2 $sf "$ss/shell.c" "$ss/sqlite3.c" -lpthread -ldl -lm -o "$HOME/.local/bin/sqlite3"; then           # | || [B.3.4] SQ_GCC  ||
+          export PATH="$HOME/.local/bin:$PATH"                                                                        # | || [B.3.4] SQ_PTH  ||
+        fi                                                                                                            # | || [B.3.4] SQ_GCE  ||
+      fi                                                                                                              # | || [B.3.4] SQ_UZE  ||
+      rm -rf "$sz" "$sd"                                                                                              # | || [B.3.4] SQ_CLN  ||
+    fi                                                                                                                # | || [B.3.4] SQ_DLE  ||
+    probe_sqlite_fts5                                                                                                 # | || [B.3.4] SQ_RP   ||
+  fi                                                                                                                  # | || [B.3.4] SQ_BDE  ||
+  if [ "$SQLITE_FTS5_OK" -ne 1 ]; then                                                                                # | || [B.3.4] SQ_WR   ||
+    printf '[agy_cloud_setup] WARN: sqlite3 with FTS5 not ready (needed by .[open-source-era])\n'                     # | || [B.3.4] SQ_WMG  ||
+  fi                                                                                                                  # | || [B.3.4] SQ_WRE  ||
+}                                                                                                                     # | || [B.3.4] END_AS  ||
+boot_bios_and_omni() {                                                                                                # | || [B.3.5] FN_BT   ||
+  if [ "$MODE" = "calibrate" ]; then                                                                                  # | || [B.3.5] IF_CAL  ||
+    if command -v go >/dev/null 2>&1; then make -C "$OMNI_DIR" omni-bin; fi                                           # | || [B.3.5] MK_OMN  ||
+    local oc="$TARGET_DIR/release/omnicheck" oc_dir="$T7_DIR/validator/omnicheck" need_oc=0 newer_oc=""               # | || [B.3.5] OC_PTH  ||
+    if [ ! -x "$oc" ]; then                                                                                           # | || [B.3.5] OC_EX   ||
+      need_oc=1                                                                                                       # | || [B.3.5] OC_N1   ||
+    else                                                                                                              # | || [B.3.5] OC_EL   ||
+      newer_oc="$(find "$oc_dir/src" "$oc_dir/Cargo.toml" "$oc_dir/build.rs" -newer "$oc" 2>/dev/null || true)"       # | || [B.3.5] OC_FN   ||
+      if [ -n "$newer_oc" ]; then need_oc=1; fi                                                                       # | || [B.3.5] OC_N2   ||
+    fi                                                                                                                # | || [B.3.5] OC_FE   ||
+    if [ "$need_oc" -eq 1 ] && command -v cargo >/dev/null 2>&1; then                                                 # | || [B.3.5] CHK_OC  ||
+      if command -v go >/dev/null 2>&1; then                                                                          # | || [B.3.5] OC_GO   ||
+        make -C "$OMNI_DIR" build-t7                                                                                  # | || [B.3.5] MK_OC   ||
+      else                                                                                                            # | || [B.3.5] OC_CG   ||
+        CARGO_TARGET_DIR="$TARGET_DIR" cargo build --manifest-path "$oc_dir/Cargo.toml" --release --bins              # | || [B.3.5] CG_OC   ||
+      fi                                                                                                              # | || [B.3.5] OC_GE   ||
+    fi                                                                                                                # | || [B.3.5] FI_OC   ||
+  fi                                                                                                                  # | || [B.3.5] FI_CAL  ||
+  if [ -x "$BIOS_RUNNER" ]; then bash "$BIOS_RUNNER" boot || true; fi                                                 # | || [B.3.5] RUN_BT  ||
+}                                                                                                                     # | || [B.3.5] END_BT  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
 # ||   : For Everyday Builders: Probes your real CPU and RAM, picks MIN/IDEAL/MAX, installs missing tools, and boots.   : || [Z:-1] HUMAN    ||
@@ -448,6 +555,9 @@ audit_remote_contract() {                                                       
   if [ ! -r "$DEVCONT_JSON" ]; then                                                                                   # | || [A.3.1] CK_DVC  ||
     printf '[AUDIT-ERR] missing %s\n' "$DEVCONT_JSON" >&2; errs=$((errs + 1))                                         # | || [A.3.1] ER_DVC  ||
   fi                                                                                                                  # | || [A.3.1] FI_DVC  ||
+  if [ ! -r "$GITMODULES_F" ]; then                                                                                   # | || [A.3.1] CK_GM   ||
+    printf '[AUDIT-ERR] missing %s\n' "$GITMODULES_F" >&2; errs=$((errs + 1))                                         # | || [A.3.1] ER_GM   ||
+  fi                                                                                                                  # | || [A.3.1] FI_GM   ||
   if command -v jq >/dev/null 2>&1 && [ -r "$ENV_JSON" ]; then                                                        # | || [A.3.1] IF_JQ   ||
     q5=".install and .terminals and .block_1_metadata and .block_2_opening"                                           # | || [A.3.1] Q5_A    ||
     q5="$q5 and .block_3_body and .block_4_audit and .block_5_closing"                                                # | || [A.3.1] Q5_B    ||
@@ -455,11 +565,21 @@ audit_remote_contract() {                                                       
       printf '[AUDIT-ERR] %s missing install/terminals or 5-Block JSON keys\n' "$ENV_JSON" >&2                        # | || [A.3.1] JQ_ERR  ||
       errs=$((errs + 1))                                                                                              # | || [A.3.1] JQ_INC  ||
     fi                                                                                                                # | || [A.3.1] FI_5BK  ||
+    local qsm='.install | contains("git submodule update --init --recursive")'                                        # | || [A.3.1] QSM_E   ||
+    if ! jq -e "$qsm" "$ENV_JSON" >/dev/null 2>&1; then                                                               # | || [A.3.1] JQ_SME  ||
+      printf '[AUDIT-ERR] %s install missing recursive submodule init\n' "$ENV_JSON" >&2                              # | || [A.3.1] SME_ER  ||
+      errs=$((errs + 1))                                                                                              # | || [A.3.1] SME_IN  ||
+    fi                                                                                                                # | || [A.3.1] FI_SME  ||
     qh=".hostRequirements.cpus and .hostRequirements.memory"                                                          # | || [A.3.1] QH_SET  ||
     if [ -r "$DEVCONT_JSON" ] && ! jq -e "$qh" "$DEVCONT_JSON" >/dev/null 2>&1; then                                  # | || [A.3.1] JQ_HRQ  ||
       printf '[AUDIT-ERR] %s missing hostRequirements\n' "$DEVCONT_JSON" >&2                                          # | || [A.3.1] HRQ_ER  ||
       errs=$((errs + 1))                                                                                              # | || [A.3.1] HRQ_IN  ||
     fi                                                                                                                # | || [A.3.1] FI_HRQ  ||
+    local qsd='.onCreateCommand | contains("git submodule update --init --recursive")'                                # | || [A.3.1] QSM_D   ||
+    if [ -r "$DEVCONT_JSON" ] && ! jq -e "$qsd" "$DEVCONT_JSON" >/dev/null 2>&1; then                                 # | || [A.3.1] JQ_SMD  ||
+      printf '[AUDIT-ERR] %s onCreateCommand missing recursive submodule init\n' "$DEVCONT_JSON" >&2                  # | || [A.3.1] SMD_ER  ||
+      errs=$((errs + 1))                                                                                              # | || [A.3.1] SMD_IN  ||
+    fi                                                                                                                # | || [A.3.1] FI_SMD  ||
   fi                                                                                                                  # | || [A.3.1] FI_JQ   ||
   if [ "$errs" -ne 0 ]; then                                                                                          # | || [A.3.1] IF_ER   ||
     printf '[agy_cloud_setup] AUDIT FAILED (errors=%s) VERDICT: -1:ROLLBACK\n' "$errs" >&2                            # | || [A.3.1] AUD_FL  ||
@@ -497,15 +617,17 @@ case "$MODE" in                                                                 
     printf '[agy_cloud_setup] STATUS READY (TIER_%s | +1:PROCEED)\n' "$CHASSIS_TIER_NAME"                             # | || [C.1.1] ST_OK   ||
     exit 0 ;;                                                                                                         # | || [C.1.1] ST_EX   ||
   calibrate)                                                                                                          # | || [C.1.1] MD_CAL  ||
+    ensure_git_submodules                                                                                             # | || [C.1.1] CA_SUB  ||
     ensure_apt_toolchain                                                                                              # | || [C.1.1] CA_APT  ||
+    ensure_asciidoctor_and_sqlite_fts5                                                                                # | || [C.1.1] CA_ADSQ ||
     ensure_go_toolchain                                                                                               # | || [C.1.1] CA_GO   ||
     ensure_rust_toolchain                                                                                             # | || [C.1.1] CA_RS   ||
+    boot_bios_and_omni                                                                                                # | || [C.1.1] CA_BT   ||
     probe_chassis_hardware                                                                                            # | || [C.1.1] CA_PR2  ||
     calibrate_chassis_tier                                                                                            # | || [C.1.1] CA_CL2  ||
     write_runtime_chassis_cards                                                                                       # | || [C.1.1] CA_WR   ||
     print_chassis_parity_card                                                                                         # | || [C.1.1] CA_CRD  ||
     audit_remote_contract                                                                                             # | || [C.1.1] CA_AUD  ||
-    boot_bios_and_omni                                                                                                # | || [C.1.1] CA_BT   ||
     if [ "$RUN_VERIFY" -eq 1 ]; then                                                                                  # | || [C.1.1] IF_VER  ||
       make -C "$OMNI_DIR" ctest                                                                                       # | || [C.1.1] VR_CT   ||
       bash "$BIOS_RUNNER" audit                                                                                       # | || [C.1.1] VR_AU   ||

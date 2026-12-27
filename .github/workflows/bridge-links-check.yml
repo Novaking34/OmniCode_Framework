@@ -57,13 +57,22 @@ jobs:
       - name: Set up Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install C/C++/CMake/Ninja/jq toolchain
+      - name: Install C/C++/CMake/Ninja/jq/SQLite3/Asciidoctor toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends build-essential clang cmake ninja-build jq
+          sudo apt-get install -y --no-install-recommends build-essential clang cmake ninja-build jq ripgrep shellcheck sqlite3 libsqlite3-dev ruby-full asciidoctor
 
-      - name: Bootstrap sandbox environment (scripts/agy_cloud_setup.sh)
-        run: bash scripts/agy_cloud_setup.sh
+      - name: Bootstrap sandbox environment (scripts/agy_cloud_setup.sh --calibrate)
+        run: bash scripts/agy_cloud_setup.sh --calibrate
+
+      - name: Verify submodules, Asciidoctor >= 2.0.26, SQLite3 FTS5 & Mode-B omnicheck
+        run: |
+          test -f FaithNet/README.md
+          test -f Tenebris-and-Lux/README.md
+          asciidoctor --version
+          sqlite3 :memory: "CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();"
+          test -x omnicode/target/release/omnicheck
+          omnicode/target/release/omnicheck --help >/dev/null
 
       - name: Run Track 0 GCC CTest matrix (C99..C++23)
         run: make -C omnicode ctest
@@ -76,10 +85,16 @@ jobs:
           cd "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni"
           go test -race ./...
 
-      - name: Run .[open-source-era] 0-dep Go tests
+      - name: Run Track 7 Mode-B omnicheck Rust tests (cloud-safe)
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/omnicode/target
+        run: |
+          cargo test --manifest-path "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml"
+
+      - name: Run .[open-source-era] 0-dep Go tests (with SQLite3 FTS5 WAL)
         run: |
           cd "omnicode/.[open-source-era]"
-          go test ./...
+          go test -count=1 -race ./tests/...
 
       - name: Run Track 0 Rust library & playtest binary unit tests (cloud-safe)
         env:

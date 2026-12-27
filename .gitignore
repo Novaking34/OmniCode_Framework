@@ -5,70 +5,106 @@
 # @project       OmniCode Framework
 # @file          .gitignore
 # @id            root.vcs.gitignore
-# @layer         Root Version Control Boundary (Track 5 Operations)
+# @layer         Root Version Control & Clean-Room Aperture Boundary (Track 7 Ops)
 # @archetype     vcs_manifest | operational
-# @version       0.1.3-dev
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
-# @date          2026-11-20
-# @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
+# @created       2026-10-11
+# @updated       2026-12-26
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        OmniCode Multi-Track Framework & Mounted Submodule Ecosystem
-# @role          Repository-Wide Exclusion Boundary Between Source and Artifacts
-# @maturity      Rev 5 Baseline | v0.1.3 Mass Alignment Wave
+# @role          Repository-Wide Exclusion & Clean-Room Aperture Boundary
+# @maturity      Rev 5 Operational | v0.2.0-dev Clean-Room & Remote Parity
 # @chassis       deterministic-ignore | Zero binary bloat & zero secret leakage
-# @scale         O(1) path filtering across Tracks 0-5 & root submodules
-# @seams         in: git index | guards: target/, .env, scrolls, QEMU images
-# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
-#                2. Live secrets (`.env`, `.env.local`) are NEVER committed.
-#                3. Ephemeral binaries, QEMU ISOs, and REPL histories remain
-#                   strictly untracked.
-#                4. Canonical `.omni`, `.tape`, `.rs`, `.c`, `.go`, and docs
-#                   remain tracked.
-#                5. Mounted submodules (`FaithNet/`, `Tenebris-and-Lux/`)
-#                   manage their own internal `.gitignore` rules independently.
+# @scale         O(1) path filtering across Tracks 0..7, legacy 0..5 & submodules
+# @seams         in: git index & apertures | guards: target/, .env*, cipher.rs, era
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, 7-bit ASCII,
+#                   zero inline `#` comments on pattern lines per gitignore(5)).
+#                2. Compiler, CMake, Cargo, and Go build trees plus repo-resident
+#                   binaries (`zero_repo_bins=true`) stay strictly untracked.
+#                3. Bare-metal images, runtime scrolls/weights, SQLite DBs/WALs,
+#                   and `.[open-source-era]` runtime state (`bin/`, `state/`,
+#                   `.opencode/`, `memory/`, `transcripts/`) stay untracked.
+#                4. Clean-room Strangler-Fig quarantine (`/omnicode/*`) opens
+#                   explicit `!` apertures ONLY for graduated clean-room surfaces
+#                   (Track 0, Track 7, `cmake/`, `docs/`, `.cargo/`, `.clangd`,
+#                   `Makefile`, `README.{adoc,md}`, `.agents/`, `.[open-source-era]/`).
+#                5. Sovereign secrets (`.env*`), airlock drops (`_INCOMING/`,
+#                   `_PHONE_REVIEW/`), non-PD reference Bibles, and Mode A
+#                   `src/scripture/cipher.rs` stay local-only while Mode B
+#                   `src/scripture/**` and 4-tier `tests/*/scripture/**` stay tracked.
+#                6. Mounted submodules (`FaithNet/`, `Tenebris-and-Lux/`) govern
+#                   their own internal `.gitignore` rules independently.
 #
 # PURPOSE & ARCHITECTURAL ROLE:
-#   Establishes the hard boundary between permanent, version-controlled source
-#   assets and ephemeral compiler outputs, bare-metal disk images, episodic
-#   runtime caches, and private host secrets.
+#   Enforces the five hard architectural boundaries between version-controlled
+#   source assets and ephemeral compiler outputs, bare-metal media, local runtime
+#   SQLite/transcript state, ungraduated clean-room tracks, and sovereign secrets.
 #
-#   ### For Everyday Builders & AI Agents:
-#   Protects against accidental `git add .` mistakes—keeping private `.env`
-#   secrets, multi-gigabyte OS disk images, and local terminal histories out of
-#   public Git history while keeping all real source files clean and visible.
+#   ### For Everyday Builders:
+#   Protects against accidental `git add .` mistakes -- keeping private `.env`
+#   secrets, airlock staging folders, multi-gigabyte disk images, and live local
+#   memory/transcript databases out of Git history while real code stays visible.
 #
-#   ### For Systems Programmers & Engine Architects:
-#   Partitions ignore patterns cleanly across Rust/LLVM build targets, Track 0
-#   bare-metal media outputs, Track 4 runtime scrolls/weights, editor bundles,
-#   and OS/IDE noise without interfering with submodule gitlink entries.
+#   ### For Intermediate Developers:
+#   Partitions ignore boundaries across Cargo/CMake/Go build trees, Strangler-Fig
+#   `/omnicode/*` track apertures (`Tracks 0..7`), `.[open-source-era]` runtime
+#   isolation, and Mode B public `omnicheck` scripture code & 4-tier test suites.
+#
+#   ### For Systems Programmers & CPI-SI Agents:
+#   Enforces `zero_repo_bins=true`, Mode A Hidden-Chamber `src/scripture/cipher.rs`
+#   quarantine, machine-local BIOS/era context-sync hygiene, and zero interference
+#   with mounted submodule gitlinks (`FaithNet/`, `Tenebris-and-Lux/`).
 # ==============================================================================
 
 # ==============================================================================
 # BLOCK 2: OPENING BLOCK
-# ( Compiler Intermediates, Native Build Targets & Object Caches )
+# ( Compiler Intermediates, Out-of-Tree Build Caches & Zero-Repo-Bin Guards )
 # ==============================================================================
-# Rust/Cargo build directory (debug, release, cross-target & test binaries)
+# Rust/Cargo build trees (root target/, omnicode/target/, chassis cards & bridge WAL)
 /target/
 target/
 
-# CMake / Ninja out-of-source build directories
+# CMake / Ninja out-of-source build directories & generated build manifests
 /build/
+/omnicode/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+.ninja_deps
+.ninja_log
 
-# Compiler object files, static archives, and dynamic shared libraries
+# Compiler object files, dependency maps, static/Rust archives & shared libraries
 *.o
+*.obj
+*.d
 *.a
+*.lib
 *.rlib
+*.rmeta
 *.so
+*.so.*
 *.dylib
 *.dll
+*.pdb
+
+# Go test binaries & coverage profiles (CLI binaries compile to external OS cache)
+*.test
+*.prof
+coverage.out
+coverage.txt
 
 # Cargo incremental build caches and patch backups
 *.cargo-ok
 *.orig
+*.rej
 
 # ==============================================================================
 # BLOCK 3: BODY BLOCK
-# ( Bare-Metal Media, Runtime Memory, Apps, Secrets & Workstation Hygiene )
+# ( Bare-Metal Media, Runtime State, Clean-Room Apertures & Sovereign Quarantine )
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -98,9 +134,10 @@ NvVars
 **/NvVars
 
 # ------------------------------------------------------------------------------
-# 3.2 Track 4 Runtime State, Episodic Memory Scrolls & Model Weights
+# 3.2 Runtime Telemetry Logs, Episodic Scrolls, Neural Weights & Local SQLite
 # ------------------------------------------------------------------------------
-# Inscribed neural-symbolic execution traces and runtime telemetry logs
+# Root workspace runtime log directory, scrolls & telemetry logs
+/logs/
 *.scroll
 *.log
 !*.omni
@@ -117,12 +154,19 @@ runtime/scrolls/**
 storage/weights/
 **/storage/weights/
 
-# Root workspace runtime storage mirror (canonical assets live in Track 4)
+# Root workspace runtime storage mirror
 /storage/
 
-# Track 4: Multi-translation scripture vault (preserved locally on disk)
-scripture/
-**/scripture/
+# Live SQLite runtime databases & WAL/SHM lock journals
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+*.db-journal
 
 # Interactive REPL & debugger command histories (local developer keystrokes)
 .omnicode_history
@@ -135,7 +179,7 @@ core.[0-9]*
 vgcore.*
 
 # ------------------------------------------------------------------------------
-# 3.3 Track 3 Apps, Editor Extensions, Node & Python Caches
+# 3.3 Editor Extension Packages & Foreign-Runtime Caches (Four-Language Guard)
 # ------------------------------------------------------------------------------
 # Packaged VS Code extension archives
 apps/editors/vscode/*.vsix
@@ -156,10 +200,11 @@ venv/
 .oci-cli/
 
 # ------------------------------------------------------------------------------
-# 3.4 Private Environment Secrets & Temporary Editor Swap Files
+# 3.4 Sovereign Environment Secrets & Temporary Editor Swap Files
 # ------------------------------------------------------------------------------
 # Local environment variables and tokens (NEVER commit live secrets)
 .env
+.env.*
 .env.local
 .env.*.local
 !.env.example
@@ -172,7 +217,7 @@ venv/
 *.bak
 
 # ------------------------------------------------------------------------------
-# 3.5 Host Operating System & Local IDE Metadata
+# 3.5 Host Operating System, Local IDE & Machine-Local BIOS Scratchpads
 # ------------------------------------------------------------------------------
 # macOS Finder / Spotlight metadata
 .DS_Store
@@ -194,20 +239,23 @@ Desktop.ini
 .vscode/.browse.*
 .cache/
 
-# Machine-local host system cards & workstation update bench notes
+# Machine-local host system cards, update notes & auto-synced era context mirror
 **/.agents/host/system_card*.local.*
 **/.agents/host/local_system_card*
 **/host/system_card*.local.*
 **/host/local_system_card*
 **/.agents/scratchpads/active/*_host_system_updates*.md
 **/scratchpads/active/*_host_system_updates*.md
+**/.agents/scratchpads/active/era_active_context_sync.md
+**/scratchpads/active/era_active_context_sync.md
 
 # ------------------------------------------------------------------------------
-# 3.6 Temporary Clean-Room Staging Quarantine (1:1 Parity Aperture)
+# 3.6 Clean-Room Strangler-Fig Aperture (/omnicode/*) & Open-Source-Era State
 # ------------------------------------------------------------------------------
-# Ignore staged Track 0-7 folders under omnicode/ by default, opening explicit
-# apertures only for active clean-room folders (`.agents/`, `.cargo/`, `docs/`,
-# Track 0, and Track 7) while remaining tracks stay quarantined until graduation.
+# Quarantine ungraduated clean-room tracks (Tracks 1..6) under /omnicode/ by
+# default, opening explicit `!` apertures ONLY for active graduated clean-room
+# surfaces (Track 0, Track 7, cmake/, docs/, .cargo/, .clangd, Makefile,
+# README.{adoc,md}, .agents/, and .[open-source-era]/).
 /omnicode/*
 !/omnicode/.agents/
 !/omnicode/.cargo/
@@ -220,50 +268,96 @@ Desktop.ini
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/
 !/omnicode/.\[open-source-era\]/
+
+# Inside .[open-source-era]/ keep canonical Go source/config/modelfiles tracked
+# while isolating ephemeral machine-local binaries, daemon state, SQLite memory,
+# local OpenCode session transcripts, and generated absolute-path configs.
+/omnicode/.\[open-source-era\]/bin/
 /omnicode/.\[open-source-era\]/state/
 /omnicode/.\[open-source-era\]/.opencode/
+/omnicode/.\[open-source-era\]/memory/
+/omnicode/.\[open-source-era\]/transcripts/
 /omnicode/.\[open-source-era\]/AGENTS.md
 /omnicode/.\[open-source-era\]/opencode.json
 
 # ------------------------------------------------------------------------------
-# 3.7 Private Non-Public-Domain Corpora & Incoming Staging Drops
+# 3.7 Sovereign Airlock Overlays, Non-PD Corpora & Mode A/B Hidden-Chamber
 # ------------------------------------------------------------------------------
-# Keep local reference-only Bibles (NKJV, ESV, Ethiopian), incoming draft
-# manuscripts, and the live Track 7 ALGO-02 sealing engine (scripture.rs)
-# strictly untracked on disk so private corpora and live sealing mechanics
-# remain local outside public Git history.
+# Local multi-translation non-public-domain reference Bible vaults (NKJV, ESV,
+# Ethiopian) preserved locally on disk outside public Git history.
+/scripture/
+/<TRACK 3>*/**/scripture/
+/<TRACK 4>*/**/scripture/
+/omnicode/<TRACK 3>*/**/scripture/
+/omnicode/<TRACK 4>*/**/scripture/
+/storage/scripture/
+
+# Incoming raw manuscript drops & Phone <-> PC T4 Airlock review overlays
 /_INCOMING/
 **/_INCOMING/
 /_PHONE_REVIEW/
 **/_PHONE_REVIEW/
+
+# Track 7 omnicheck Mode A/B Hidden-Chamber Stewardship:
+# Public Mode B src/scripture/** and all 4 Clean Water Filter test tiers
+# (functional, unit, integrated, system) remain explicitly unignored (!), while
+# ONLY local Mode A ALGO-02 cipher.rs (and retired scripture.rs) is quarantined.
 omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture.rs
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/**
 /omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/cipher.rs
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/functional/scripture/
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/functional/scripture/**
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/unit/scripture/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/unit/scripture/**
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/integrated/scripture/
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/integrated/scripture/**
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/system/scripture/
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/tests/system/scripture/**
 
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
-# ( Exclusion Verification & Secret Quarantine Tripwires )
+# ( Exclusion Verification, Aperture Parity & Zero-Tracked-Ignored Tripwires )
 # ==============================================================================
-# Pre-flight verification commands:
-#   1. Confirm live secrets and build outputs are ignored:
-#        git check-ignore -v .env target/ .omnicode_history
-#   2. Confirm canonical templates and submodules are NOT ignored:
-#        git check-ignore -v .env.example .gitmodules FaithNet Tenebris-and-Lux
-#        (must return exit code 1 / empty output)
-#   3. Confirm zero accidentally tracked secrets in index:
-#        git ls-files .env '*.weights' '*.iso'
+# Pre-flight verification commands (run from repository root):
+#   1. Positive quarantine gate (every target MUST match and exit 0):
+#        T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+#        git check-ignore -v .env .env.production target/ omnicode/target/ \
+#          _INCOMING/ _PHONE_REVIEW/ \
+#          "omnicode/<TRACK 1> : {Core Runtime, VM, Cognitive Kernel & DAR}" \
+#          "omnicode/.[open-source-era]/bin/omni-era" \
+#          "omnicode/.[open-source-era]/memory/omni_memory.sqlite" \
+#          "omnicode/.[open-source-era]/transcripts/INDEX.md" \
+#          "omnicode/.agents/scratchpads/active/era_active_context_sync.md" \
+#          "$T7/validator/omnicheck/src/scripture/cipher.rs"
+#   2. Negative clean-room & submodule gate (MUST exit 1 / empty output):
+#        T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+#        git check-ignore -v .env.example .gitmodules FaithNet Tenebris-and-Lux \
+#          AGENTS.md omnicode/Makefile \
+#          "omnicode/.[open-source-era]/era/memory.go" \
+#          "$T7/validator/omnicheck/src/scripture/mod.rs" \
+#          "$T7/validator/omnicheck/tests/functional/scripture/mod.rs" \
+#          "$T7/validator/omnicheck/tests/unit/scripture/mod.rs" \
+#          "$T7/validator/omnicheck/tests/integrated/scripture/mod.rs" \
+#          "$T7/validator/omnicheck/tests/system/scripture/mod.rs"
+#   3. Zero tracked-while-ignored index invariant (MUST output 0 lines):
+#        git ls-files -i -c --exclude-standard
 
 # ==============================================================================
 # BLOCK 5: CLOSING BLOCK
 # ( Invariant Boundary Guarantees & Workspace Seal )
 # ==============================================================================
-# INVARIANT BOUNDARY GUARANTEE:
-#   - All canonical source reels (`*.omni`), process tapes (`*.tape`), Rust VM
-#     crates (`<TRACK 1>`), Track 2 stdlib/lexicon, Track 5 docs, `.agents/`,
-#     and mounted submodule gitlinks (`FaithNet`, `Tenebris-and-Lux`) remain
-#     strictly tracked, deterministic, and clean.
+# INVARIANT BOUNDARY GUARANTEE (v0.2.0-dev, Tracks 0..7):
+#   - Track 0 silicon bedrock headers, probes, and ABI twins (`omnicode/<TRACK 0>`),
+#     Track 7 `omnicheck` (including public Mode B `src/scripture/**` and all 4
+#     Clean Water Filter test tiers `tests/{functional,unit,integrated,system}/`)
+#     plus `infra/omni`, `omnicode/cmake/`, the 5-Volume `omnicode/docs/` library,
+#     `.agents/` + `![.agents]/` BIOS mirrors, `omnicode/.[open-source-era]/` Go
+#     source, `.links/`, and mounted submodule gitlinks (`FaithNet`,
+#     `Tenebris-and-Lux`) remain strictly tracked, deterministic, and clean.
+#   - Ephemeral build outputs, bare-metal media, SQLite WALs, `.[open-source-era]`
+#     runtime state (`bin/`, `state/`, `.opencode/`, `memory/`, `transcripts/`),
+#     sovereign secrets (`.env*`), airlock drops, and local Mode A `cipher.rs`
+#     remain strictly untracked outside Git history.
 # Status: GITIGNORE_SEALED (+1:PROCEED)
 # ==============================================================================

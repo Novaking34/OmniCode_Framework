@@ -1,5 +1,5 @@
 {
-  "install": "bash scripts/agy_cloud_setup.sh --calibrate",
+  "install": "git submodule update --init --recursive && bash scripts/agy_cloud_setup.sh --calibrate",
   "terminals": [
     {
       "name": "CPI-SI Session Boot & Chassis Card",
@@ -13,14 +13,14 @@
     "id": "root.agents.environment",
     "layer": "Root Cloud Sandbox & Antigravity Remote Agents Environment Contract",
     "archetype": "cloud_environment_contract | min_ideal_max_chassis_ssot",
-    "version": "0.1.3-dev",
-    "coordinate": "13% of Cycle 0 toward 1.0.0",
+    "version": "0.2.0-dev",
+    "coordinate": "20% of Cycle 0 toward 1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-25",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
-    "role": "Bootstrap Antigravity Remote Agents & Cloud Sandboxes with MIN/IDEAL/MAX Workstation Parity",
+    "role": "Init Submodules, Calibrate MIN/IDEAL/MAX, Align 4-Lang + Asciidoctor + SQLite3/FTS5 & Build Mode A/B omnicheck",
     "m0_json_grain_contract": {
       "format": "RFC_8259_NATIVE_5BLOCK_JSON",
       "antigravity_schema_compat": "Preserves exact top-level install and terminals keys (autoRestart=false for one-shot boot) while embedding strict RFC 8259 block_1_metadata..block_5_closing blocks actively read and audited by scripts/agy_cloud_setup.sh.",
@@ -30,6 +30,7 @@
       "agent_contract": "AGENTS.md",
       "bootstrap_script": "scripts/agy_cloud_setup.sh",
       "devcontainer": ".devcontainer/devcontainer.json",
+      "gitmodules": ".gitmodules",
       "ci_workflow": ".github/workflows/bridge-links-check.yml",
       "host_calibration": "omnicode/.agents/host/hardware_calibration.json",
       "track0_chassis_abi": "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.toml",
@@ -40,7 +41,8 @@
       "2. Zero secrets, API keys, or tokens stored in this file (use Antigravity Network secrets or Settings > Environment).",
       "3. Startup terminal sets autoRestart=false so one-shot CPI-SI boot exits cleanly without looping.",
       "4. Does not collide with root BIOS mirror ![.agents]/ (canonical BIOS stays in omnicode/.agents/).",
-      "5. Scales build/test concurrency strictly within container cgroup + host MIN/IDEAL/MAX bounds."
+      "5. Scales build/test concurrency strictly within container cgroup + host MIN/IDEAL/MAX bounds.",
+      "6. Initializes recursive Git submodules (FaithNet/, Tenebris-and-Lux/) on remote sandboxes & mobile sessions."
     ]
   },
   "block_2_opening": {
@@ -78,6 +80,9 @@
       "go_min_minor": 26,
       "rust_edition": "2024",
       "rustc_min_minor": 85,
+      "asciidoctor_min": "2.0.26",
+      "sqlite3_fts5_required": true,
+      "submodules_required": ["FaithNet", "Tenebris-and-Lux"],
       "c_dialects": ["c99", "c11", "c17", "c23"],
       "cxx_dialects": ["c++20", "c++23"],
       "python_in_durable_workflows": false
@@ -188,7 +193,9 @@
       "json_syntax": "jq -e . .agents/environment.json",
       "non_destructive_audit": "bash scripts/agy_cloud_setup.sh --audit-only",
       "status_card": "bash scripts/agy_cloud_setup.sh --status",
-      "cloud_safe_verify": "bash scripts/agy_cloud_setup.sh --verify"
+      "cloud_safe_verify": "bash scripts/agy_cloud_setup.sh --verify",
+      "sqlite3_fts5": "sqlite3 :memory: \"CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();\"",
+      "submodules_check": "test -f FaithNet/README.md && test -f Tenebris-and-Lux/README.md"
     },
     "security_guards": {
       "secrets_hardcoded": false,
@@ -196,12 +203,12 @@
       "secret_storage": "Antigravity Network secrets or Settings > Environment (/credentials)",
       "sovereign_pc_only_files": [
         ".env",
-        "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture.rs"
+        "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture/cipher.rs"
       ]
     },
     "signals": {
       "clear_pos1": "+1:CLEAR -> valid RFC 8259 JSON, 5 blocks present, install/terminals wired, tier calibrated",
-      "catch_0": "0:CATCH -> Mode B cloud sandbox active without scripture.rs; V2 sealing parked for PC Airlock",
+      "catch_0": "0:CATCH -> Mode B cloud sandbox active without cipher.rs; V2 sealing parked for PC Airlock",
       "throw_neg1": "-1:THROW -> missing toolchain or low cgroup RAM triggers automatic fallback to TIER_MIN",
       "tripwire_null": "NULL:TRIPWIRE -> hardcoded secret, malformed JSON, or freeze-guard breach"
     },

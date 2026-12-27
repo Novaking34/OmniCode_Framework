@@ -17,7 +17,7 @@
       "version": "latest"
     }
   },
-  "onCreateCommand": "bash scripts/agy_cloud_setup.sh --calibrate",
+  "onCreateCommand": "git submodule update --init --recursive && bash scripts/agy_cloud_setup.sh --calibrate",
   "postStartCommand": "bash scripts/agy_cloud_setup.sh --status",
   "customizations": {
     "vscode": {

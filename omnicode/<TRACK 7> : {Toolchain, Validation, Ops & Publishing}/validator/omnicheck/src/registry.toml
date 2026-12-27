@@ -158,16 +158,16 @@ next_target = "src/auditors/framework/"                                         
 frame = { cols = 143, bytes = 144, active_max = 100 }                                                                 # | || [OPT/EXT] INLN  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: [OPT/EXT] Pass-2 Module Growth Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]----------------------------+ || [OPT/EXT] O.4   ||
-# || | DOC: WHAT - Declares minimal rung count (13), Rung-4 baseline (125 files) & Pass-2 decomposed ceiling (160).     | || [O.4] DOC_WHAT  ||
+# || | DOC: WHAT - Declares minimal rung count (13), Rung-5 baseline (146 files) & Pass-2 decomposed ceiling (175).     | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: scale leaf decomposition cleanly here while Rung 0..12 DAG stays fixed. | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Governs Pass-2 monolith splitting across `[[tiers]]` & `[[rungs]]` without breaking root minimalism. | || [O.4] DOC_HOW   ||
 # || | ---[ O.4.1: Crate Decomposition Envelope ([opening.envelope]) ]------------------------------------------------- | || [O.4.1] ENVEL   ||
 # || | - - [ Group O.4.1.a: MIN / IDEAL / MAX Module Capacity Bounds ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [opening.envelope]                                                                                                    # | || [O.4] ENVELOPE  ||
 min_cap = 13                                                                                                          # | || [O.4] MIN=13    ||
-ideal_cap = 125                                                                                                       # | || [O.4] IDEAL=125 ||
-max_cap = 160                                                                                                         # | || [O.4] MAX=160   ||
-caps = { min = 13, ideal = 125, max = 160 }                                                                           # | || [OPT/EXT] CAPS  ||
+ideal_cap = 146                                                                                                       # | || [O.4] IDEAL=146 ||
+max_cap = 175                                                                                                         # | || [O.4] MAX=175   ||
+caps = { min = 13, ideal = 146, max = 175 }                                                                           # | || [OPT/EXT] CAPS  ||
 fallback_tier = "min"                                                                                                 # | || [O.4] FALLBACK  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
@@ -226,14 +226,14 @@ budget = { rungs = 13, folders = 8, baton_bits = 15 }                           
 [[tiers]]                                                                                                             # | || [B.1.1] TIER_1  ||
 name = "ideal"                                                                                                        # | || [B.1.1] T1_NAME ||
 rank = 1                                                                                                              # | || [B.1.1] T1_RANK ||
-floor_cap = 125                                                                                                       # | || [B.1.1] T1_CAP  ||
-budget = { tracked_rs = 125, active_std = 47, pass2_queued = 78 }                                                     # | || [OPT/EXT] T1_BG ||
+floor_cap = 146                                                                                                       # | || [B.1.1] T1_CAP  ||
+budget = { tracked_rs = 146, active_std = 80, pass2_queued = 66 }                                                     # | || [OPT/EXT] T1_BG ||
 # || | ---[ B.1.2: Pass-2 Decomposed Target Ceiling & Relay Scales (max, relay.scales) ]------------------------------- | || [B.1.2] MAX_CAP ||
 # || | - - [ Group B.1.2.a: Rank 2 Full Pass-2 Decomposed Ceiling (max) ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 [[tiers]]                                                                                                             # | || [B.1.2] TIER_2  ||
 name = "max"                                                                                                          # | || [B.1.2] T2_NAME ||
 rank = 2                                                                                                              # | || [B.1.2] T2_RANK ||
-floor_cap = 160                                                                                                       # | || [B.1.2] T2_CAP  ||
+floor_cap = 175                                                                                                       # | || [B.1.2] T2_CAP  ||
 budget = { auditor_capsules = 18, test_dirs = 43, mask = 0x7FFF }                                                     # | || [OPT/EXT] T2_BG ||
 # || | - - [ Group B.1.2.b: Three Anti-Avalanche Baton Relay Scales ([relay.scales]) ] - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.b   ||
 [relay.scales]                                                                                                        # | || [B.1.2] RLY_TBL ||
@@ -695,7 +695,7 @@ status = "OMNICHECK_CRATE_LADDER_RUNG5_SEALED"                                  
 # ||   : For Intermediate Developers: Links 4 Track 7 consumers & Double-Rail recovery directly to Block 4 A.5 proof.   : || [C.5] INTERMED  ||
 # ||   : For Senior Engineers & CPI-SI Agents: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.  : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Rung 0..12 ladder blueprint forward.   : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : Rungs 0..4 sealed at 0x001F; Rungs 5..12 wait calmly for Pass-2 climb.      : || [C.5] WIT_0     ||
+# ||   : - witness_await    (0:AWAIT)     : Rungs 0..5 sealed (0x003F) + 4-stage filter (0x003E); Rungs 6..12 wait.     : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints broken rung rank, baton mask, or geometry fault.     : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, cyclic edge, or Double HALT locks crate promotion.     : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Leviticus 6:9 (open:WEB) [C11.185[+-+0+]]                                                 : || [C.5] 3RD_KEY   ||

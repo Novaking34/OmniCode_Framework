@@ -154,8 +154,9 @@ Versions are **macro state coordinates**, not raw commit counters: Slot 1 (`M`) 
 * **`v0.2.0-dev` (`20%` -- Active):** Clean-room `omnicode/` Wave D (`103/103` Track 0 headers),
   `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..5` (`0x003F`
   Option A `+1:STANDARD`, `108/108` living templates, `20` `fmt` profiles, `18` auditors, Mode A/B
-  `scripture/`, `534` Mode A / `528` Mode B Rust + `13` Go tests, staged `omniscaffold/`),
-  V2-sealed Makefiles & READMEs, and `59`-target bridge.
+  `scripture/`, 4-stage Clean Water Filter `0x003E`, `566` Mode A / `560` Mode B Rust + `13` Go
+  tests, staged `omniscaffold/`), V2-sealed Makefiles & READMEs, remote sandbox parity (submodules,
+  `asciidoctor >= 2.0.26`, `sqlite3+fts5`, Mode A/B `omnicheck`), and `59`-target bridge.
 * `v1.0.0` (`100%`): First full stable revolution complete (`80` ticks ahead -- zero rush).
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
@@ -302,8 +303,8 @@ empirical floor preventing drift.
   schema files, `117` CTest probes, `8-Floor CMake House`)
 - [x] Graduate minimal-root zero-dep Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders,
   Rungs `0..5` `0x003F` at Option A `+1:STANDARD`, `error/` DAR tickets, Mode A/B `scripture/`,
-  `18` auditors, `14` rule files, `108/108` `v0.2.0-dev` living templates, `20` `fmt` profiles,
-  `534` Mode A / `528` Mode B tests) & Go `omni` (`baton.go`, `13`)
+  4-stage Clean Water Filter `0x003E`, `18` auditors, `14` rule files, `108/108` `v0.2.0-dev`
+  living templates, `20` `fmt` profiles, `566` Mode A / `560` Mode B tests) & Go `omni` (`13`)
 - [x] Seal root & `omnicode/Makefile` plus `omnicode/README.{adoc,md}` & root `README.md` (`V2`)
 - [x] Harden `59`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
   `.pack_inputs_cache.json`, read-only `.links/` default)

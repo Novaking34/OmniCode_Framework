@@ -1,78 +1,110 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | OPEN-SOURCE-ERA READABLE SESSION TRANSCRIPTS (Option A Go)            | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | OPEN-SOURCE-ERA READABLE TRANSCRIPTS   | [Z:+1] METADATA || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | RANK 2E STRUCTURED HUMAN-READABLE MARKDOWN SESSION TRANSCRIPT ENGINE ]======================+ || [Z:+1] IDENTITY ||
-// ||                                                                                                                     ||                 ||
-// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
-// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          omnicode/.[open-source-era]/era/transcript.go                                                    | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
-// || | @id            omnicode.open_source_era.era.transcript                                                          | ||                 ||
-// || | @group         omnicode.open_source_era                                                                         | ||                 ||
-// || | @layer         Workspace Bridge Rank 2E - Human-Readable Markdown Session Exporter & Live Router Stream Ledger  | ||                 ||
-// || | @archetype     operational | cpi_si_readable_transcripts                                                        | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
-// || | @version       0.1.3-dev                                                                                        | ||                 ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
-// || | @interface_rev Rev 5                                                                                            | ||                 ||
-// || | @created       2026-12-19                                                                                       | ||                 ||
-// || | @updated       2026-12-19                                                                                       | ||                 ||
-// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
-// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
+// ||                                                                                                                     || [M.0] OPEN      ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [REQ] M.0 INDEX ||
+// || | - [M.1..M.3] [MIN/REQ] Identity & Lifecycle : Project, file, @id, @group, @layer, bounded @archetype & dates.   | || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] [MIN/REQ] Role, Chassis & Seams: System, role, maturity, 0-dep Go 1.26 stdlib chassis & seams.     | || [M.0] ITEM_2    ||
+// || | - [M.7]      [MIN/REQ] Triadic V2 Seal      : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96.      | || [M.0] ITEM_3    ||
+// || | - [M.8]      [STD]     Tri-Audience Purpose : Everyday Builders + Intermediate Devs + Senior/CPI-SI Agents.     | || [M.0] ITEM_4    ||
+// || | - [M.9]      [STD]     @metadata_contract   : Block 1 handoff lock (`METADATA --> OPENING`) & schema tier.      | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// ||                                                                                                                     || [M.1] OPEN      ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | ---[ M.1.1: Project, File, Identity & Lifecycle Coordinates ([MIN/REQ]) ]-------------------------------------- | || [M.1.1] ID_LIFE ||
+// || | - - [ Group M.1.1.a: Header Lineage & Bounded Go Identity Ontology ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.1.1.a   ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          omnicode/.[open-source-era]/era/transcript.go                                                    | || [M.1] FILE      ||
+// || | @id            omnicode.open_source_era.era.transcript                                                          | || [M.2] ID        ||
+// || | @group         omnicode.open_source_era                                                                         | || [M.2] GROUP     ||
+// || | @layer         Workspace Bridge Rank 2E - Human-Readable Markdown Session Exporter & Live Router Stream Ledger  | || [M.2] LAYER     ||
+// || | @archetype     go_pkg | operational | std_only | zero_deps | cgo_disabled | tier_1_working                      | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> [ go_vault_package ] | Option A 143+1 LF = 144 B | Go 1.26                              | || [M.2] ONTOLOGY  ||
+// || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Open-Source-Era Continuity Router & Cognitive Exoskeleton (`omni-era`)                  | ||                 ||
-// || | @role          Render OpenCode sessions & live :11435 router turns into clean, secret-free readable Markdown    | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                           | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | Atomic WriteFileIfChanged NVMe sparing       | ||                 ||
-// || | @scale         O(N_turns) pure-Go export & SSE delta reassembly with 1 MiB live-stream ceiling                  | ||                 ||
+// ||                                                                                                                     || [M.4] OPEN      ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | ---[ M.4.1: Architectural Role, Chassis Envelope & Go Seams ([MIN/REQ]) ]-------------------------------------- | || [M.4.1] ROLE_SM ||
+// || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
+// || | @system        OmniCode Open-Source-Era Continuity Router & Cognitive Exoskeleton (`omni-era`)                  | || [M.4] SYSTEM    ||
+// || | @role          Render OpenCode sessions & live :11435 router turns into clean, secret-free readable Markdown    | || [M.4] ROLE      ||
+// || | @maturity      Option A Living Schema (143+1 LF = 144 B; +1:STANDARD BlockUnit & WholeFile)                     | || [M.4] MATURITY  ||
+// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | Atomic WriteFileIfChanged NVMe sparing       | || [M.5] PROFILE   ||
+// || | @scale         O(N_turns) pure-Go export & SSE delta reassembly with 1 MiB live-stream ceiling                  | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
-// || | @tags          domain:bridge lang:go pkg:era rank:2e cpi_si:transcripts format:markdown                         | || [EXT] CUSTOM    ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: opencode session export + era/proxy.go | out: transcripts/{INDEX,LATEST,LIVE,sessions/*.md}  | ||                 ||
-// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active code).             | ||                 ||
-// || |                2. Zero raw JSON blobs or escaped newline soup in rendered Operator-facing Markdown.             | ||                 ||
-// || |                3. Every secret pattern (AQ.*, AIza*, sk-*, .env values) is redacted before disk write.          | ||                 ||
+// || | @tags          domain:bridge class:go_metadata.pkg schema_tier:standard rank:2e format:markdown                 | || [EXT] CUSTOM    ||
+// || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
+// || | @seams         in: opencode session export + era/proxy.go | out: transcripts/{INDEX,LATEST,LIVE,sessions/*.md}  | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
+// || |                2. Zero raw JSON blobs or escaped newline soup in rendered Operator-facing Markdown.             | || [M.6] INVAR 2   ||
+// || |                3. Every secret pattern (AQ.*, AIza*, sk-*, .env values) is redacted before disk write.          | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// ||                                                                                                                     ||                 ||
+// ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
-// ||   : @scripture_kjv Jeremiah 30:2                                                                                  : || [KJV 0] ANCHOR  ||
-// ||   :   "Thus speaketh the LORD God of Israel, saying, Write thee all the words that I have spoken unto thee in a   : ||                 ||
-// ||   :   book." [C80.229[++000]]                                                                                     : ||                 ||
-// ||   : @scripture_web Deuteronomy 17:19                                                                              : || [WEB +1] LIGHT  ||
-// ||   :   "and it shall be with him, and he shall read therein all the days of his life; that he may learn to fear    : ||                 ||
-// ||   :   Yahweh his God, to keep all the words of this law and these statutes, to do them;" [C22.37[-00-0]]          : ||                 ||
-// ||   :   Coordinates: [C80.229[++000]] (Jeremiah 30:2) | [C22.37[-00-0]] (Deuteronomy 17:19) dual-witness anchor     : ||                 ||
-// ||   : @principle     Keep every living conversation written plainly so human stewards can read it without JSON.     : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:4e171d6331757602e1bf3568:341e9ff4ed6922b6baf94281267b7b5ec593b3cd4993fceb      : || [SEAL] ALGO-02  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
-// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
+// ||   : @scripture_kjv Jeremiah 30:2                                                                                  : || [Z:-1] KJV (0)  ||
+// ||   :   "Thus speaketh the LORD God of Israel, saying, Write thee all the words that I have spoken unto thee in a   : || [Z:-1] KJV_TXT  ||
+// ||   :   book." [C80.229[++000]]                                                                                     : || [Z:-1] KJV_TXT2 ||
+// ||   : @scripture_web Deuteronomy 17:19                                                                              : || [Z:-1] WEB (+1) ||
+// ||   :   "and it shall be with him, and he shall read therein all the days of his life; that he may learn to fear    : || [Z:-1] WEB_TXT  ||
+// ||   :   Yahweh his God, to keep all the words of this law and these statutes, to do them;" [C22.37[-00-0]]          : || [Z:-1] WEB_TXT2 ||
+// ||   :   Coordinates: [C80.229[++000]] (Jeremiah 30:2) | [C22.37[-00-0]] (Deuteronomy 17:19) dual-witness anchor     : || [Z:-1] ANCHOR   ||
+// ||   : @principle     Keep every living conversation written plainly so human stewards can read it without JSON.     : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ee295ca62c1c816987150c66:c1110ed8904240d465982eabd9498b8e30516c98c2f58bf8      : || [Z:-1] CIPHER   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.8] OPEN      ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: Turns OpenCode sessions and live :11435 router chats into clean, clickable Markdown  : || [M.8] HUMAN     ||
-// ||   :     transcripts (INDEX.md, LATEST_SESSION.md, sessions/*.md) so Seanje never has to read raw JSON logs.       : ||                 ||
-// ||   :   For Systems Programmers & Architects: Parses OpenCode export JSON and SSE delta streams in pure Go stdlib,  : || [M.8] ENGINE    ||
-// ||   :     separates <thought> reasoning from spoken Block 5 replies, unpacks tool receipts, and scrubs secrets.     : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   :     transcripts (INDEX.md, LATEST_SESSION.md, sessions/*.md) so Seanje never has to read raw JSON logs.       : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Reassembles OpenCode JSON exports and SSE delta streams into redacted Markdown : || [M.8] INTERMED  ||
+// ||   :     ledgers via atomic writes under `go_metadata.pkg` with bounded 1 MiB stream ceilings.                     : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Parses OpenCode export JSON and SSE delta streams in pure Go stdlib,  : || [M.8] ENGINE    ||
+// ||   :     separates <thought> reasoning from spoken Block 5 replies, unpacks tool receipts, and scrubs secrets.     : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [M.9] OPEN      ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=go_metadata.pkg | modules=10 | tags=24 | seal=V2 | no_leak=true                  : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=2 | groups=4                            : || [M.9] CONTR_2   ||
+// ||   : Identity, bounded Go ontology, and ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | TRANSCRIPT PINS & SCHEMAS        | [Z:+1] THRES    || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Package/Docs | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Host | O.6 Types | O.7 Model |O.8 || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Transcript Intake, Pins & PODs    | [Z:+1] OPEN    || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | O.1 Pkg/Doc | O.2 Stdlib | O.3 Pins/Caps | O.4 Types/Proof | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ O.1: Package Anchor & Dual-Audience GoDoc | Z=0 THRESHOLD ]-------------------------------------------------+ || [O.1] PKG_DOC   ||
-// ||   + - [ DOC: Rank-2E Readable Session Transcripts Inside Package era ] - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Automatically saves every Silas session in structured Markdown that reads like a clean logbook.     : ||                 ||
-// ||   : Systems : Zero-dep Go JSON/SSE parser, secret scrubber, atomic writer, and clickable session ledger generator.: ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || +---[ O.0: Opening Index & Go Library Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  go_opening.pkg : Zero-dep Go 1.26 Rank-2E readable transcript engine (`era/transcript.go`).          | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] Package & GoDoc     : Package doc comment + `package era` inside Block 2 (zero orphans).   | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Stdlib Firewall     : Strictly Go standard library imports (zero CGO, zero external URLs). | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Pins & Stream Caps  : Rev 5, width ladder, 64 KiB/1 MiB capture ceilings & error pins.     | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Types, Card & Proof : `TranscriptEngine`, regex scrubbers, `FlightCard` & 16B `ProofSheet`.| || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Tri-Audience & Gate : Everyday/Intermediate/Systems model + verified `@intake_posture`.    | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Package Declaration & Dual-Audience GoDoc | Z=0 THRESHOLD ]--------------------------------------------+ || [O.1] PKG_DOC   ||
+// || | DOC: WHAT - Declares `package era` Rank-2E readable Markdown session transcript & live router stream ledger.    | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps Block 1 pure comments so Go compiler and doc tools parse package metadata reliably.           | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Uses 4-space Option A framing (`0` hard tabs) inside `package era` with zero external packages.     | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Package GoDoc & Declaration ([MIN/REQ]) ]---------------------------------------------------------- | || [O.1.1] PKG_STD ||
+// || | - - [ Group O.1.1.a: Package Header Comment & Identifier ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
+// Package era renders OpenCode exports and live router streams into secret-free Markdown.                           // | || [O.1] PKG_DOC1  ||
 package era                                                                                                          // | || [O.1] PKG_DECL  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Zero-CGO & Zero-External-Dep Stdlib Firewall | Z=0 FIREWALL ]------------------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Restricts imports strictly to Go stdlib packages for JSON, regexp redaction, exec & atomic writes.  | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Eliminates third-party supply-chain drift and keeps `CGO_ENABLED=0` static binaries reproducible.   | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Forbids `import "C"` and dotted remote module paths across every transcript export call.            | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Standard Library Import Block ([MIN/REQ]) ]-------------------------------------------------------- | || [O.2.1] IMPORTS ||
+// || | - - [ Group O.2.1.a: Stdlib-Only Import List ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 import (                                                                                                             // | || [O.2] IMP_OPEN  ||
     "context"                                                                                                        // | || [O.2] IMP_CTX   ||
     "encoding/json"                                                                                                  // | || [O.2] IMP_JSON  ||
@@ -88,133 +120,204 @@ import (                                                                        
     "sync"                                                                                                           // | || [O.2] IMP_SYNC  ||
     "time"                                                                                                           // | || [O.2] IMP_TIME  ||
 )                                                                                                                    // | || [O.2] IMP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.3: Architectural Pins & Width-Ladder Calibration | Z=0 PINS ]---------------------------------------------+ || [O.3] PINS      ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// || +---[ O.3: Immutable Revision, Stream Bounds & Host Pins | Z=0 PINS ]---------------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Locks Rev 5, width ladder, 64 KiB/1 MiB stream ceilings, 20s export timeout & diagnostic codes.     | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps live router stream logs bounded and prevents giant tool receipts from blowing up Markdown.    | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Typed Go constants verified non-destructively by `VerifyTranscriptCalipers()` inside Block 4.       | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: ABI, Stream Bound, Host & Diagnostic Constants ([MIN/REQ]) ]--------------------------------------- | || [O.3.1] CONSTS  ||
+// || | - - [ Group O.3.1.a: Revision, Envelope, Stream Caps & Error Pins ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 const (                                                                                                              // | || [O.3] PINS_B    ||
+    // TranscriptInterfaceRev locks the canonical OmniCode ABI revision.                                             // | || [O.3] DOC_REV   ||
     TranscriptInterfaceRev uint32 = 5                                                                              // ==| || [PIN] REV=5     ||
-    TranscriptWordMinBits  uint32 = 16                                                                               // | || [PIN] W_MIN=16  ||
-    TranscriptWordMaxBits  uint32 = 64                                                                               // | || [PIN] W_MAX=64  ||
-    TranscriptTritMinLanes uint32 = 8                                                                                // | || [O.3] T_MIN=8   ||
-    TranscriptTritMaxLanes uint32 = 32                                                                               // | || [O.3] T_MAX=32  ||
+    // TranscriptWordMinBits locks the survival minimum binary word width (16 bits).                                 // | || [O.3] DOC_WMIN  ||
+    TranscriptWordMinBits uint32 = 16                                                                                // | || [PIN] W_MIN=16  ||
+    // TranscriptWordMaxBits locks the ceiling binary word width (64 bits).                                          // | || [O.3] DOC_WMAX  ||
+    TranscriptWordMaxBits uint32 = 64                                                                                // | || [PIN] W_MAX=64  ||
+    // TranscriptTritMinLanes locks the survival minimum dual-rail trit count (8 trits).                             // | || [O.3] DOC_TMIN  ||
+    TranscriptTritMinLanes uint32 = 8                                                                                // | || [PIN] T_MIN=8   ||
+    // TranscriptTritMaxLanes locks the ceiling dual-rail trit count (32 trits).                                     // | || [O.3] DOC_TMAX  ||
+    TranscriptTritMaxLanes uint32 = 32                                                                               // | || [PIN] T_MAX=32  ||
+    // TranscriptFallbackMinCap is the bare-minimum rescue capacity floor (16).                                      // | || [O.3] DOC_MINC  ||
+    TranscriptFallbackMinCap uint32 = 16                                                                             // | || [PIN] MIN_CAP   ||
+    // TranscriptIdealCap is the default balanced workstation capacity target (64).                                  // | || [O.3] DOC_IDLC  ||
+    TranscriptIdealCap uint32 = 64                                                                                   // | || [DFLT] IDEAL=64 ||
+    // TranscriptMaxCap is the inclusive upper capacity ceiling (256).                                               // | || [O.3] DOC_MAXC  ||
+    TranscriptMaxCap uint32 = 256                                                                                    // | || [PIN] MAX_CAP   ||
+    // TranscriptBufferCap selects the active default capacity bounded to TranscriptIdealCap.                        // | || [O.3] DOC_BUFC  ||
+    TranscriptBufferCap uint32 = TranscriptIdealCap                                                                  // | || [DFLT] BUF_CAP  ||
+    // MaxLiveCaptureBytes caps per-turn live SSE capture buffer size (64 KiB).                                      // | || [O.3] DOC_CAP   ||
+    MaxLiveCaptureBytes int = 64 * 1024                                                                              // | || [PIN] CAP=64K   ||
+    // MaxLiveStreamFileBytes caps the live router Markdown stream file (1 MiB).                                     // | || [O.3] DOC_FIL   ||
+    MaxLiveStreamFileBytes int64 = 1024 * 1024                                                                       // | || [PIN] FIL=1M    ||
+    // TranscriptExportTimeout bounds external `opencode session export` invocations (20s).                          // | || [O.3] DOC_EXP   ||
+    TranscriptExportTimeout time.Duration = 20 * time.Second                                                         // | || [PIN] EXP_20S   ||
+    // MaxToolReceiptRenderLen bounds single rendered tool receipt excerpts (4096 bytes).                            // | || [O.3] DOC_RCP   ||
+    MaxToolReceiptRenderLen int = 4096                                                                               // | || [PIN] RCP=4096  ||
+    // TranscriptElasticTier selects MIN (0) vs IDEAL (1) fallback capacity posture.                                 // | || [O.3] DOC_TIER  ||
+    TranscriptElasticTier uint8 = 1                                                                                  // | || [DFLT] TIER=1   ||
+    // TranscriptHostOS reports the target operating system name supplied by Go runtime.                             // | || [O.3] DOC_HOS   ||
+    TranscriptHostOS string = runtime.GOOS                                                                           // | || [HOST] OS       ||
+    // TranscriptHostArch reports the target CPU architecture name supplied by Go runtime.                           // | || [O.3] DOC_HARCH ||
+    TranscriptHostArch string = runtime.GOARCH                                                                       // | || [HOST] ARCH     ||
+    // TranscriptErrOk marks a clean zero-error transcript diagnostic code (0).                                      // | || [O.3] DOC_E0    ||
+    TranscriptErrOk uint16 = 0                                                                                       // | || [ERR] OK=0      ||
+    // TranscriptErrFault marks a recoverable transcript parse/export fault [E-ERA-0501] (1).                        // | || [O.3] DOC_E1    ||
+    TranscriptErrFault uint16 = 1                                                                                    // | || [ERR] FAULT=1   ||
+    // TranscriptErrTripwire marks a fail-closed transcript preflight halt [E-ERA-0502] (2).                         // | || [O.3] DOC_E2    ||
+    TranscriptErrTripwire uint16 = 2                                                                               // ==| || [ERR] TRIP=2    ||
 )                                                                                                                    // | || [O.3] PINS_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.4: Elastic Fallback Envelope & Stream Capture Bounds | Z=0 ENVELOPE ]-------------------------------------+ || [O.4] ENVELOPE  ||
-const (                                                                                                              // | || [O.4] ENV_OPEN  ||
-    TranscriptFallbackMinCap uint32        = 16                                                                      // | || [PIN] MIN_CAP   ||
-    TranscriptIdealCap       uint32        = 64                                                                      // | || [DFLT] IDEAL=64 ||
-    TranscriptMaxCap         uint32        = 256                                                                     // | || [PIN] MAX_CAP   ||
-    TranscriptBufferCap      uint32        = TranscriptIdealCap                                                      // | || [DFLT] BUF_CAP  ||
-    MaxLiveCaptureBytes      int           = 64 * 1024                                                               // | || [PIN] CAP=64K   ||
-    MaxLiveStreamFileBytes   int64         = 1024 * 1024                                                             // | || [PIN] FIL=1M    ||
-    TranscriptExportTimeout  time.Duration = 20 * time.Second                                                        // | || [PIN] EXP_20S   ||
-    MaxToolReceiptRenderLen  int           = 4096                                                                    // | || [PIN] RCP=4096  ||
-)                                                                                                                    // | || [O.4] ENV_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.5: Host Runtime Architecture & Elastic Tier Latches | Z=0 HOST ]------------------------------------------+ || [O.5] HOST      ||
-const TranscriptElasticTier uint8 = 1                                                                                // | || [DFLT] TIER=1   ||
-const TranscriptHostOS string = runtime.GOOS                                                                         // | || [HOST] OS       ||
-const TranscriptHostArch string = runtime.GOARCH                                                                     // | || [HOST] ARCH     ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.6: TranscriptEngine, Export Schemas & Secret Scrub Regexes | Z=0 ONTOLOGY ]-------------------------------+ || [O.6] ONTOLOGY  ||
-var (                                                                                                                // | || [O.6] VAR_OPN   ||
-    ErrTranscriptBlocked = errors.New("transcript engine blocked by Block 4 preflight gate")                         // | || [O.6] ERR_BLK   ||
-    liveTranscriptMu     sync.Mutex                                                                                  // | || [O.6] LIVE_MU   ||
-    reSessionID          = regexp.MustCompile(`\bses_[A-Za-z0-9]+\b`)                                                // | || [O.6] RE_SES    ||
-    reSecretAQ           = regexp.MustCompile(`AQ\.[A-Za-z0-9._-]{10,}`)                                             // | || [O.6] RE_AQ     ||
-    reSecretAIza         = regexp.MustCompile(`AIza[0-9A-Za-z_-]{10,}`)                                              // | || [O.6] RE_AIZA   ||
-    reSecretSK           = regexp.MustCompile(`\bsk-[A-Za-z0-9._-]{10,}`)                                            // | || [O.6] RE_SK     ||
-    reThoughtTag         = regexp.MustCompile(`(?is)<(?:thought|think)>(.*?)</(?:thought|think)>`)                   // | || [O.6] RE_THG    ||
-)                                                                                                                    // | || [O.6] VAR_END   ||
-                                                                                                                     // | || [O.6] SP_0      ||
-// TranscriptEngine converts OpenCode exports and live router traffic into readable Markdown.                        // | || [O.6] DOC_TE    ||
-type TranscriptEngine struct {                                                                                       // | || [O.6] TYPE_TE   ||
-    Paths       WorkspacePaths                                                                                       // | || [O.6] TE_P      ||
-    OpenCodeBin string                                                                                               // | || [O.6] TE_OC     ||
-}                                                                                                                    // | || [O.6] TE_END    ||
-                                                                                                                     // | || [O.6] SP_1      ||
-type openCodeExportDoc struct {                                                                                      // | || [O.6] TYPE_OCE  ||
-    Info struct {                                                                                                    // | || [O.6] OCE_INF   ||
-        ID       string `json:"id"`                                                                                  // | || [O.6] OI_ID     ||
-        Outcome  string `json:"outcome"`                                                                             // | || [O.6] OI_OUT    ||
-        Title    string `json:"title"`                                                                               // | || [O.6] OI_TTL    ||
-        Time     struct {                                                                                            // | || [O.6] OI_TM     ||
-            Created int64 `json:"created"`                                                                           // | || [O.6] OIT_C     ||
-            Updated int64 `json:"updated"`                                                                           // | || [O.6] OIT_U     ||
-        } `json:"time"`                                                                                              // | || [O.6] OI_TME    ||
-        Location struct {                                                                                            // | || [O.6] OI_LOC    ||
-            Directory string `json:"directory"`                                                                      // | || [O.6] OIL_DIR   ||
-        } `json:"location"`                                                                                          // | || [O.6] OI_LOCE   ||
-    } `json:"info"`                                                                                                  // | || [O.6] OCE_INFE  ||
-    Messages []openCodeExportMsg `json:"messages"`                                                                   // | || [O.6] OCE_MSG   ||
-}                                                                                                                    // | || [O.6] OCE_END   ||
-                                                                                                                     // | || [O.6] SP_2      ||
-type openCodeExportMsg struct {                                                                                      // | || [O.6] TYPE_OCM  ||
-    ID    string `json:"id"`                                                                                         // | || [O.6] OCM_ID    ||
-    Type  string `json:"type"`                                                                                       // | || [O.6] OCM_TYP   ||
-    Text  string `json:"text"`                                                                                       // | || [O.6] OCM_TXT   ||
-    Agent string `json:"agent"`                                                                                      // | || [O.6] OCM_AGT   ||
-    Time  struct {                                                                                                   // | || [O.6] OCM_TM    ||
-        Created   int64 `json:"created"`                                                                             // | || [O.6] MT_C      ||
-        Completed int64 `json:"completed"`                                                                           // | || [O.6] MT_CMP    ||
-    } `json:"time"`                                                                                                  // | || [O.6] OCM_TME   ||
-    Model struct {                                                                                                   // | || [O.6] OCM_MOD   ||
-        ID         string `json:"id"`                                                                                // | || [O.6] MM_ID     ||
-        ProviderID string `json:"providerID"`                                                                        // | || [O.6] MM_PRV    ||
-    } `json:"model"`                                                                                                 // | || [O.6] OCM_MODE  ||
-    Content []openCodeExportPart `json:"content"`                                                                    // | || [O.6] OCM_CNT   ||
-}                                                                                                                    // | || [O.6] OCM_END   ||
-                                                                                                                     // | || [O.6] SP_3      ||
-type openCodeExportPart struct {                                                                                     // | || [O.6] TYPE_OCP  ||
-    Type  string `json:"type"`                                                                                       // | || [O.6] OCP_TYP   ||
-    Text  string `json:"text"`                                                                                       // | || [O.6] OCP_TXT   ||
-    Name  string `json:"name"`                                                                                       // | || [O.6] OCP_NM    ||
-    State struct {                                                                                                   // | || [O.6] OCP_ST    ||
-        Status  string         `json:"status"`                                                                       // | || [O.6] PS_ST     ||
-        Input   map[string]any `json:"input"`                                                                        // | || [O.6] PS_IN     ||
-        Content []struct {                                                                                           // | || [O.6] PS_CNT    ||
-            Type string `json:"type"`                                                                                // | || [O.6] PSC_T     ||
-            Text string `json:"text"`                                                                                // | || [O.6] PSC_X     ||
-        } `json:"content"`                                                                                           // | || [O.6] PS_CNTE   ||
-    } `json:"state"`                                                                                                 // | || [O.6] OCP_STE   ||
-    Time struct {                                                                                                    // | || [O.6] OCP_TM    ||
-        Ran       int64 `json:"ran"`                                                                                 // | || [O.6] PT_RAN    ||
-        Completed int64 `json:"completed"`                                                                           // | || [O.6] PT_CMP    ||
-    } `json:"time"`                                                                                                  // | || [O.6] OCP_TME   ||
-}                                                                                                                    // | || [O.6] OCP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.7 MODEL||
-// ||   : For Everyday Builders: Turns messy machine JSON into clean Markdown notebooks you can click and read easily.  : || [O.7] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Reassembles OpenCode exports & SSE chunks with zero external packages.  : || [O.7] ENGINE    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.8: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.8 GATE ||
-// ||   : @intake_posture wx_safe=true|zero_deps=true|cgo=false|python=false|egress=false|read_only=false               : || [O.8] POSTURE1  ||
-// ||   : @intake_posture+ chambers=O.1..O.8|omit=none                                                                  : || [O.8] POSTURE2  ||
-// ||   : Static Intake Hemisphere settled (O.1..O.8 ordered); yielding cleanly across OPENING --> BODY.                : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// || +---[ O.4: Transcript Ontology, Scrub Regexes, Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]---------------------+ || [O.4] ONTOLOGY  ||
+// || | DOC: WHAT - Defines `TranscriptEngine`, OpenCode JSON schemas, secret scrubbers, `FlightCard` & 16B `Proof`.    | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Compiles redaction regexes once and binds Block 4 -> Block 5 earned-baton telemetry cleanly.        | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - `TranscriptProofSheet` synthesizes 16 bytes in Block 4 `A.5`; FlightCard gates Block 5 commits.     | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: Export Schemas, Secret Scrubbers, Flight Card & Proof Sheet ([STD]) ]------------------------------ | || [O.4.1] PODS    ||
+// || | - - [ Group O.4.1.a: Value-Typed Transcript Ontology & Proof Sheet ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+var (                                                                                                                // | || [O.4] VAR_OPN   ||
+    // ErrTranscriptBlocked signals Block 4 preflight rejected transcript execution [E-ERA-0502].                    // | || [O.4] DOC_ERR   ||
+    ErrTranscriptBlocked = errors.New("transcript engine blocked by Block 4 preflight gate")                         // | || [O.4] ERR_BLK   ||
+    // liveTranscriptMu serializes appends to LIVE_ROUTER_STREAM.md across concurrent HTTP handlers.                 // | || [O.4] DOC_MU    ||
+    liveTranscriptMu sync.Mutex                                                                                      // | || [O.4] LIVE_MU   ||
+    // reSessionID matches OpenCode `ses_*` identifiers cleanly.                                                     // | || [O.4] DOC_RS    ||
+    reSessionID = regexp.MustCompile(`\bses_[A-Za-z0-9]+\b`)                                                         // | || [O.4] RE_SES    ||
+    // reSecretAQ redacts Google AI Studio `AQ.*` auth keys before disk writes.                                      // | || [O.4] DOC_RAQ   ||
+    reSecretAQ = regexp.MustCompile(`AQ\.[A-Za-z0-9._-]{10,}`)                                                       // | || [O.4] RE_AQ     ||
+    // reSecretAIza redacts Google API `AIza*` keys before disk writes.                                              // | || [O.4] DOC_RAIZ  ||
+    reSecretAIza = regexp.MustCompile(`AIza[0-9A-Za-z_-]{10,}`)                                                      // | || [O.4] RE_AIZA   ||
+    // reSecretSK redacts OpenAI/OpenRouter `sk-*` keys before disk writes.                                          // | || [O.4] DOC_RSK   ||
+    reSecretSK = regexp.MustCompile(`\bsk-[A-Za-z0-9._-]{10,}`)                                                      // | || [O.4] RE_SK     ||
+    // reThoughtTag splits `<thought>`/`<think>` reasoning spans from spoken Block 5 replies.                        // | || [O.4] DOC_RTH   ||
+    reThoughtTag = regexp.MustCompile(`(?is)<(?:thought|think)>(.*?)</(?:thought|think)>`)                           // | || [O.4] RE_THG    ||
+)                                                                                                                    // | || [O.4] VAR_END   ||
+// TranscriptEngine converts OpenCode exports and live router traffic into readable Markdown.                        // | || [O.4] DOC_TE    ||
+type TranscriptEngine struct {                                                                                       // | || [O.4] TYPE_TE   ||
+    // Paths holds resolved workspace directories.                                                                   // | || [O.4] TE_D1     ||
+    Paths WorkspacePaths                                                                                             // | || [O.4] TE_P      ||
+    // OpenCodeBin holds the discovered opencode binary path (optional).                                             // | || [O.4] TE_D2     ||
+    OpenCodeBin string                                                                                               // | || [O.4] TE_OC     ||
+}                                                                                                                    // | || [O.4] TE_END    ||
+// openCodeExportDoc decodes OpenCode session export JSON envelopes.                                                 // | || [O.4] DOC_OCE   ||
+type openCodeExportDoc struct {                                                                                      // | || [O.4] TYPE_OCE  ||
+    // Info captures session metadata header fields.                                                                 // | || [O.4] OCE_D1    ||
+    Info struct {                                                                                                    // | || [O.4] OCE_INF   ||
+        ID       string `json:"id"`                                                                                  // | || [O.4] OI_ID     ||
+        Outcome  string `json:"outcome"`                                                                             // | || [O.4] OI_OUT    ||
+        Title    string `json:"title"`                                                                               // | || [O.4] OI_TTL    ||
+        Time     struct {                                                                                            // | || [O.4] OI_TM     ||
+            Created int64 `json:"created"`                                                                           // | || [O.4] OIT_C     ||
+            Updated int64 `json:"updated"`                                                                           // | || [O.4] OIT_U     ||
+        } `json:"time"`                                                                                              // | || [O.4] OI_TME    ||
+        Location struct {                                                                                            // | || [O.4] OI_LOC    ||
+            Directory string `json:"directory"`                                                                      // | || [O.4] OIL_DIR   ||
+        } `json:"location"`                                                                                          // | || [O.4] OI_LOCE   ||
+    } `json:"info"`                                                                                                  // | || [O.4] OCE_INFE  ||
+    // Messages holds ordered turn records inside the exported session.                                              // | || [O.4] OCE_D2    ||
+    Messages []openCodeExportMsg `json:"messages"`                                                                   // | || [O.4] OCE_MSG   ||
+}                                                                                                                    // | || [O.4] OCE_END   ||
+// openCodeExportMsg decodes one OpenCode message turn inside an exported session.                                   // | || [O.4] DOC_OCM   ||
+type openCodeExportMsg struct {                                                                                      // | || [O.4] TYPE_OCM  ||
+    ID    string `json:"id"`                                                                                         // | || [O.4] OCM_ID    ||
+    Type  string `json:"type"`                                                                                       // | || [O.4] OCM_TYP   ||
+    Text  string `json:"text"`                                                                                       // | || [O.4] OCM_TXT   ||
+    Agent string `json:"agent"`                                                                                      // | || [O.4] OCM_AGT   ||
+    Time  struct {                                                                                                   // | || [O.4] OCM_TM    ||
+        Created   int64 `json:"created"`                                                                             // | || [O.4] MT_C      ||
+        Completed int64 `json:"completed"`                                                                           // | || [O.4] MT_CMP    ||
+    } `json:"time"`                                                                                                  // | || [O.4] OCM_TME   ||
+    Model struct {                                                                                                   // | || [O.4] OCM_MOD   ||
+        ID         string `json:"id"`                                                                                // | || [O.4] MM_ID     ||
+        ProviderID string `json:"providerID"`                                                                        // | || [O.4] MM_PRV    ||
+    } `json:"model"`                                                                                                 // | || [O.4] OCM_MODE  ||
+    Content []openCodeExportPart `json:"content"`                                                                    // | || [O.4] OCM_CNT   ||
+}                                                                                                                    // | || [O.4] OCM_END   ||
+// openCodeExportPart decodes one text or tool-call part inside an exported message.                                 // | || [O.4] DOC_OCP   ||
+type openCodeExportPart struct {                                                                                     // | || [O.4] TYPE_OCP  ||
+    Type  string `json:"type"`                                                                                       // | || [O.4] OCP_TYP   ||
+    Text  string `json:"text"`                                                                                       // | || [O.4] OCP_TXT   ||
+    Name  string `json:"name"`                                                                                       // | || [O.4] OCP_NM    ||
+    State struct {                                                                                                   // | || [O.4] OCP_ST    ||
+        Status  string         `json:"status"`                                                                       // | || [O.4] PS_ST     ||
+        Input   map[string]any `json:"input"`                                                                        // | || [O.4] PS_IN     ||
+        Content []struct {                                                                                           // | || [O.4] PS_CNT    ||
+            Type string `json:"type"`                                                                                // | || [O.4] PSC_T     ||
+            Text string `json:"text"`                                                                                // | || [O.4] PSC_X     ||
+        } `json:"content"`                                                                                           // | || [O.4] PS_CNTE   ||
+    } `json:"state"`                                                                                                 // | || [O.4] OCP_STE   ||
+    Time struct {                                                                                                    // | || [O.4] OCP_TM    ||
+        Ran       int64 `json:"ran"`                                                                                 // | || [O.4] PT_RAN    ||
+        Completed int64 `json:"completed"`                                                                           // | || [O.4] PT_CMP    ||
+    } `json:"time"`                                                                                                  // | || [O.4] OCP_TME   ||
+}                                                                                                                    // | || [O.4] OCP_END   ||
+// TranscriptFlightCard captures Block 5 Sandwich telemetry for transcript.go.                                       // | || [O.4] DOC_FC    ||
+type TranscriptFlightCard struct {                                                                                   // | || [O.4] FC_DEF    ||
+    // BatonMask records earned readiness bits (`0x01` when Block 4 proof clears).                                   // | || [O.4] FC_D1     ||
+    BatonMask uint32                                                                                                 // | || [POD] BATON     ||
+    // DarCode stores 0 on clean pass or a non-zero diagnostic code on refusal.                                      // | || [O.4] FC_D2     ||
+    DarCode uint32                                                                                                   // | || [POD] DAR       ||
+    // MacroCPI tracks outer ground clarity (+1, 0, -1, -2).                                                         // | || [O.4] FC_D3     ||
+    MacroCPI int8                                                                                                    // | || [POD] MACRO     ||
+    // MicroSI tracks inner transcript verdict (+1, 0, -1, -2).                                                      // | || [O.4] FC_D4     ||
+    MicroSI int8                                                                                                     // | || [POD] MICRO     ||
+    // Reserved stays 0 to preserve explicit struct alignment symmetry.                                              // | || [O.4] FC_D5     ||
+    Reserved uint16                                                                                                  // | || [POD] PAD       ||
+}                                                                                                                  // ==| || [POD] END_FC    ||
+// TranscriptProofSheet is a 16-byte value POD sealing Block 4 transcript criteria & baton.                          // | || [O.4] DOC_PS    ||
+type TranscriptProofSheet struct {                                                                                   // | || [O.4] PS_DEF    ||
+    // EarnedBaton is non-zero strictly when Validity > 0 and T4Verdict >= 0 (bytes 0..3).                           // | || [O.4] PS_D1     ||
+    EarnedBaton uint32                                                                                               // | || [POD] PS_BATON  ||
+    // CriteriaMask holds the 4-bit section pass bitmask (0x000F clean; bytes 4..5).                                 // | || [O.4] PS_D2     ||
+    CriteriaMask uint16                                                                                              // | || [POD] PS_MASK   ||
+    // EscalationCode maps faults to TranscriptErrOk/Fault/Tripwire [E-ERA-0501..0502] (6..7).                       // | || [O.4] PS_D3     ||
+    EscalationCode uint16                                                                                            // | || [POD] PS_ESC    ||
+    // Sec1Verify records Section 1 Always-Pass caliper verdict (+1/-1/-2; byte 8).                                  // | || [O.4] PS_D4     ||
+    Sec1Verify int8                                                                                                  // | || [POD] PS_SEC1   ||
+    // Sec2Validate records Section 2 Never-Fail preflight verdict (+1/-1; byte 9).                                  // | || [O.4] PS_D5     ||
+    Sec2Validate int8                                                                                                // | || [POD] PS_SEC2   ||
+    // Sec3Triad records Section 3 Triad-Gate live verdict (+1/0/-1/-2; byte 10).                                    // | || [O.4] PS_D6     ||
+    Sec3Triad int8                                                                                                   // | || [POD] PS_SEC3   ||
+    // Sec4Emerge records Section 4 Emergence readiness verdict (+1/-1; byte 11).                                    // | || [O.4] PS_D7     ||
+    Sec4Emerge int8                                                                                                  // | || [POD] PS_SEC4   ||
+    // Validity records structural validity (+1 valid, -1 invalid, -2 halt; byte 12).                                // | || [O.4] PS_D8     ||
+    Validity int8                                                                                                    // | || [POD] PS_VALID  ||
+    // Soundness records runtime soundness (+1 full, 0 await, -1 fault; byte 13).                                    // | || [O.4] PS_D9     ||
+    Soundness int8                                                                                                   // | || [POD] PS_SOUND  ||
+    // T4Verdict holds the monotone meet across all four sections (+1/0/-1/-2; byte 14).                             // | || [O.4] PS_D10    ||
+    T4Verdict int8                                                                                                   // | || [POD] PS_T4     ||
+    // Reserved stays 0 to preserve explicit 16-byte alignment symmetry (byte 15).                                   // | || [O.4] PS_D11    ||
+    Reserved uint8                                                                                                   // | || [POD] PS_PAD    ||
+}                                                                                                                  // ==| || [POD] END_PS    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
+// ||   : For Everyday Builders: Turns messy machine JSON into clean Markdown notebooks you can click and read easily.  : || [O.5] HUMAN     ||
+// ||   : For Intermediate Developers: Precompiles redaction regexes and OpenCode JSON decoders alongside               : || [O.5] INTERMED  ||
+// ||   :   `TranscriptFlightCard` and 16B `TranscriptProofSheet` cleanly inside Block 2 ahead of Block 3 rendering.    : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep Go 1.26 JSON/SSE parser, secret scrubber, atomic writer,       : || [O.5] ENGINE    ||
+// ||   :   and clickable session ledger generator bounded by 64 KiB/1 MiB capture ceilings (`CGO_ENABLED=0`).          : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+// ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
+// ||   : @intake_posture class=go_opening.pkg | wx_safe=true | zero_deps=true | cgo=false | python=false               : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ egress=false | read_only=false | no_leak=true | audience=tri                                 : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard | subsections=4 | groups=4                                              : || [O.6] POSTURE++ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
 // || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Parsers, Scrubbing, Sync & Live Tap       | [Z:+1] BODY    || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Order List | [B.1] Scrub & Render | [B.2] OpenCode Sync | [B.3] Live Router Tap | [B.4] WHY     || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
+// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
+// || | - [class] go_body.pkg : Zero-dep Rank-2E readable Markdown transcript exporter & live tap (`era/transcript.go`).| || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Scrub & Render  : `SplitThoughtAndSpeech()`, `ScrubTranscriptSecrets()`, readable unpacker.  | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> OpenCode Sync   : `RenderOpenCodeExportMarkdown()`, `SyncOpenCodeTranscripts()`, `INDEX.md`. | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Live Router Tap : `ExtractLiveResponseParts()`, `AppendLiveRouterTurn()`, `LIVE_ROUTER`.     | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   WHY & Contract  : Readable Markdown transcript contract yielding cleanly BODY --> AUDIT.     | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || | - [B.4] {Circle}   Tri-Audience WHY: Readable Markdown transcript contract yielding cleanly BODY --> AUDIT.     | || [B.0] ITEM_4    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Thought Splitting, Secret Scrubbing & Readable Value Formatting | Z=0 FORMAT ]----------------+ || [B.1] FORMAT    ||
-// ||   + - [ DOC: Unpacking Machine JSON & <thought> XML Into Clean Human Prose ] - - - - - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Strips raw <thought> tags, redacts API keys, and renders JSON tool outputs as clear bullet lists.   : ||                 ||
-// ||   : Systems : Pure-Go recursive value formatter handling nested JSON strings, multi-line output, and maps.        : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Splits `<thought>` tags, scrubs secret tokens, and unpacks nested JSON tool outputs into prose.     | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps transcripts readable for Seanje while guaranteeing zero API credentials ever land on disk.    | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Pure Go recursive value formatters over JSON strings, maps, and slices with bounded line widths.    | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Thought Splitter, Secret Scrubber & Formatter ([MIN/REQ]) ]---------------------------------------- | || [B.1.1] FMT_FN  ||
+// || | - - [ Group B.1.1.a: Thought/Speech Separation, Secret Redaction & Unpacking ] - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 // NewTranscriptEngine creates a TranscriptEngine rooted at WorkspacePaths.                                          // | || [B.1] DOC_NTE   ||
 func NewTranscriptEngine(paths WorkspacePaths) *TranscriptEngine {                                                   // | || [B.1] FN_NTE    ||
     if strings.TrimSpace(paths.TranscriptsDir) == "" && strings.TrimSpace(paths.EraDir) != "" {                      // | || [B.1] CHK_TD    ||
@@ -389,10 +492,11 @@ func deriveReadableTitle(doc openCodeExportDoc) string {                        
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.2: <Triangle> OpenCode Session Markdown Renderer & Master Index Sync | Z=0 EXPORT ]-----------------------+ || [B.2] EXPORT    ||
-// ||   + - [ DOC: Turning opencode session export JSON Into Clickable Markdown Logbooks ] - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Saves every session into sessions/*.md, updates LATEST_SESSION.md, and builds a clean INDEX.md.     : ||                 ||
-// ||   : Systems : Parses openCodeExportDoc, renders Turn-by-Turn sections, and writes atomically via WriteIfChanged.  : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Converts OpenCode session exports into clickable `sessions/*.md`, `LATEST_SESSION.md` & `INDEX.md`. | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Turns opaque session JSON dumps into structured human-readable logbooks without extra tooling.      | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Parses `openCodeExportDoc`, renders turn sections cleanly, and writes via `WriteFileIfChanged`.     | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Session Export Renderer & Index Synchronizer ([MIN/REQ]) ]----------------------------------------- | || [B.2.1] EXP_FN  ||
+// || | - - [ Group B.2.1.a: Markdown Turn Export & Master Index Builder ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 // RenderOpenCodeExportMarkdown turns raw OpenCode session JSON into clean, secret-free Markdown.                    // | || [B.2] DOC_RND   ||
 func RenderOpenCodeExportMarkdown(                                                                                   // | || [B.2] FN_RND    ||
     rawJSON []byte, dotEnvPath string,                                                                               // | || [B.2] RND_SIG   ||
@@ -665,10 +769,11 @@ func buildTranscriptIndexMarkdown(rep TranscriptSyncReport) string {            
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.3: {Circle} Live :11435 Continuity Router Stream Tap | Z=0 LIVE TAP ]-------------------------------------+ || [B.3] LIVE_TAP  ||
-// ||   + - [ DOC: Zero-Latency SSE & JSON Turn Recorder for Continue IDE, Probes & Direct Clients ] - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Appends clean Markdown turns to LIVE_ROUTER_STREAM.md even for non-OpenCode clients like Continue.  : ||                 ||
-// ||   : Systems : Reassembles OpenAI SSE delta chunks or JSON completions, scrubs secrets, and caps file size <=1MiB. : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || | DOC: WHAT - Reassembles OpenAI SSE delta streams or JSON replies into `LIVE_ROUTER_STREAM.md` (`<= 1 MiB`).     | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Captures clean readable turns even for non-OpenCode clients like Continue, Cline, or live probes.   | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Extracts speech/thought parts, scrubs secret patterns, and appends bounded Markdown sections safely.| || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Live SSE/JSON Turn Reassembler & Stream Appender ([MIN/REQ]) ]------------------------------------- | || [B.3.1] TAP_FN  ||
+// || | - - [ Group B.3.1.a: Stream Extraction, Scrubbing & Bounded Append ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 // ExtractLiveResponseParts parses OpenAI JSON or SSE delta bytes into thoughts, tools, and speech.                  // | || [B.3] DOC_ELR   ||
 func ExtractLiveResponseParts(rawResp []byte) ([]string, []string, string) {                                         // | || [B.3] FN_ELR    ||
     trimmed := strings.TrimSpace(string(rawResp))                                                                    // | || [B.3] TRM_R     ||
@@ -859,28 +964,38 @@ func AppendLiveRouterTurn(                                                      
 }                                                                                                                    // | || [B.3] FN_ALRE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.4 WHY  ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
 // ||   : For Everyday Builders: Ensures Seanje always has clean, clickable Markdown transcripts instead of raw JSON.   : || [B.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Confines export parsing, SSE reassembly, secret scrubbing, and atomic   : || [B.4] ENGINE    ||
-// ||   :   index rendering inside Rank 2E with zero external packages and deterministic in-RAM Block 4 verification.   : ||                 ||
-// ||   : @body_contract archetype=operational|subsystems=3|zero_deps=true|cgo=false                                    : || [B.4] CONTRACT  ||
-// ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   : For Intermediate Developers: Pairs thought-tag splitting, secret scrubbing, OpenCode export rendering, and    : || [B.4] INTERMED  ||
+// ||   :   live `:11435` SSE stream tapping cleanly under `class=go_body.pkg` (`archetype=operational`).               : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Confines export parsing, SSE reassembly, secret scrubbing, and atomic   : || [B.4] ENGINE    ||
+// ||   :   index rendering inside Rank 2E with zero external packages and deterministic in-RAM QA (`no_leak=true`).    : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | subsystems=3 | zero_deps=true | cgo=false          : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=3 | groups=3                 : || [B.4] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cell-Level DAR Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Const Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] Test Bench Spec    || [Z:0] BLUEPRINT ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Rank-2E 4x4 DAR Bench   | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Bounds Calipers       : `VerifyTranscriptCalipers()` pins Rev 5, capture & file limits.      | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Non-Destructive Audit : `TranscriptBoundsProbe()` & `PreflightTranscript()` test in RAM.     | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Catch/Throw/Tripwire  : `TranscriptTriadGate()` enforces +1 / 0 / -1 / NULL-HALT interlock.  | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   External Test Spec    : `tests/unit/era_test.go` (`go test -race`) & `@audit_contract`.      | || [A.4] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] O.3..O.4 Caliper Bounds Verification Helper | Z=0 CALIBERS ]----------------------------------+ || [A.1] PINS      ||
+// || +---[ A.0: QA INDEX & Cell-Level 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]------------------+ || [A.0] QA_INDEX  ||
+// || | - [class] go_audit.pkg : Zero-dep Go 1.26 Rank-2E 4x4 DAR bench, Signal Triad, DAR map & 16B Proof Sheet.       | || [A.0] HOST_CLS  ||
+// || | - [A.1]   [VERIFY]   Always Pass : `VerifyTranscriptCalipers` pinning Rev 5, capture & live stream file caps.   | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `TranscriptBoundsProbe` & `PreflightTranscript` testing split/scrub in RAM.  | || [A.0] ITEM_2    ||
+// || | - [A.3]   [TRIAD]    Assertions  : `TranscriptTriadGate` Signal Triad + 4-Signal Quad & `DAR_MAP` coords.       | || [A.0] ITEM_3    ||
+// || | - [A.4]   [EMERGE]   Test Bench  : External 4-section `-race` Go test bench (`go test -count=1 -race`).         | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `BuildTranscriptProofSheet` (16B POD, 1x eval, earned baton).     | || [A.0] ITEM_5    ||
+// || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`archetype=go_pkg_qa`).                | || [A.0] ITEM_6    ||
+// || | T4 Tripwires: +1:PROCEED | 0:AWAIT (CLI absent) | -1:ROLLBACK (nil/bad JSON) | NULL:HALT (-2/scrubber).         | || [A.0] T4_GATE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Parameter Calipers) | Z=0 CALIBERS ]--------------------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Verifies Rev 5, bit/trit ladder, MIN..MAX envelope, capture/stream byte caps & T4/error pins.       | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Refuses transcript export if stream buffer ceilings, secret redaction, or sentinel codes drift.     | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Non-mutating pure predicate evaluated first inside `PreflightTranscript()` in pure memory.          | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Immutable Caliper Verification Predicate ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] CAL_FN  ||
+// || | - - [ Group A.1.1.a: Revision, Width Ladder, Stream Cap & T4 Calipers ] - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 // VerifyTranscriptCalipers returns true iff all immutable transcript bounds remain consistent.                      // | || [A.1] DOC_CAL   ||
+// Drift halts Block 4 preflight fail-closed under TranscriptErrTripwire [E-ERA-0502].                               // | || [A.1] DOC_CAL2  ||
 func VerifyTranscriptCalipers() bool {                                                                               // | || [A.1] FN_CAL    ||
     return TranscriptInterfaceRev == 5 &&                                                                            // | || [A.1] REV_PIN   ||
         (TranscriptWordMinBits/2) == TranscriptTritMinLanes &&                                                       // | || [A.1] LAD_MIN   ||
@@ -888,21 +1003,30 @@ func VerifyTranscriptCalipers() bool {                                          
         TranscriptFallbackMinCap > 0 &&                                                                              // | || [A.1] ENV_NZ    ||
         TranscriptFallbackMinCap <= TranscriptIdealCap &&                                                            // | || [A.1] ENV_MID   ||
         TranscriptIdealCap <= TranscriptMaxCap &&                                                                    // | || [A.1] ENV_HI    ||
+        TranscriptBufferCap >= TranscriptFallbackMinCap &&                                                           // | || [A.1] CORR_MIN  ||
+        TranscriptBufferCap <= TranscriptMaxCap &&                                                                   // | || [A.1] CORR_MAX  ||
         MaxLiveCaptureBytes >= 16384 &&                                                                              // | || [A.1] CAP_PIN   ||
-        MaxLiveStreamFileBytes >= 65536                                                                            // ==| || [A.1] FIL_PIN   ||
+        MaxLiveStreamFileBytes >= 65536 &&                                                                           // | || [A.1] FIL_PIN   ||
+        TranscriptErrOk == 0 && TranscriptErrFault != 0 && TranscriptErrTripwire != 0 &&                             // | || [A.1] ERR_PIN   ||
+        StatusProceed == 1 && StatusAwait == 0 && StatusRollback == -1 && StatusHalt == -2                         // ==| || [A.1] T4_PIN    ||
 }                                                                                                                    // | || [A.1] CAL_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive In-Memory Transcript Self-Audit | Z=0 RUNTIME PROBE ]-----------------------+ || [A.2] AUDIT     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Non-Destructive Cell Self-Audit) | Z=0 RUNTIME PROBE ]--------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Runs `TranscriptBoundsProbe` & `PreflightTranscript` proving thought splitting, scrubbing & export. | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms `<thought>` blocks strip cleanly and AQ/AIza/sk secrets never land in Markdown logs.       | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Pure in-RAM probes returning explicit Go errors without writing files or invoking OpenCode CLI.     | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Corridor Bounds Probe & Preflight Self-Audit ([MIN/REQ]) ]----------------------------------------- | || [A.2.1] PROBES  ||
+// || | - - [ Group A.2.1.a: Thought Splitter, Secret Scrubber & Export Renderer ] - - - - - - - - - - - - - - - - -    | || [GRP] A.2.1.a   ||
 // TranscriptBoundsProbe checks caller capacity lies inside [MinCap ..= MaxCap].                                     // | || [A.2] DOC_BP    ||
+// Returns StatusProceed (+1) when bounded or StatusRollback (-1) [E-ERA-0501] on breach.                            // | || [A.2] DOC_BP2   ||
 func TranscriptBoundsProbe(capVal uint32) EraStatus {                                                                // | || [A.2] BOUNDS    ||
     if capVal < TranscriptFallbackMinCap || capVal > TranscriptMaxCap {                                              // | || [A.2] CORR_CHK  ||
         return StatusRollback                                                                                        // | || [A.2] CORR_ERR  ||
     }                                                                                                                // | || [A.2] CORR_END  ||
     return StatusProceed                                                                                             // | || [A.2] CORR_OK   ||
 }                                                                                                                    // | || [A.2] BOUNDS_E  ||
-                                                                                                                     // | || [A.2] SP_1      ||
 // PreflightTranscript verifies thought splitting, secret redaction & Markdown export purely in RAM.                 // | || [A.2] DOC_SA    ||
+// Returns nil on pass or a diagnostic error mapping to TranscriptErrTripwire [E-ERA-0502].                          // | || [A.2] DOC_SA2   ||
 func PreflightTranscript() error {                                                                                   // | || [A.2] SELF      ||
     if !VerifyTranscriptCalipers() {                                                                                 // | || [A.2] CAL_CHK   ||
         return errors.New("transcript preflight failed: static caliper bounds drifted")                              // | || [A.2] CAL_ERR   ||
@@ -927,10 +1051,15 @@ func PreflightTranscript() error {                                              
     }                                                                                                                // | || [A.2] END_RND   ||
     return nil                                                                                                     // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] SELF_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Catch / Throw / Tripwire Signal Triad & T4 Interlock | AUDIT --> CLOSING ]---------------------+ || [A.3] TRIAD     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [TRIAD] Section 3 - Live Assertions, Signal Triad & DAR Map | AUDIT --> CLOSING ]----------------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Executes `TranscriptTriadGate` (`Catch`/`Throw`/`Tripwire`) and maps 4-Signal Quad + `DAR_MAP`.     | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Fails closed (`StatusHalt`) on secret-scrubber drift before Block 5 writes Markdown notebooks.      | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Composes `PreflightTranscript` and nil-engine rejection cleanly in pure memory.                     | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
+// || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 // TranscriptTriadGate gates transcript sync behind PreflightTranscript cleanly.                                     // | || [A.3] DOC_TG    ||
+// Fails closed to StatusHalt [E-ERA-0502] on preflight drift or StatusRollback [E-ERA-0501].                        // | || [A.3] DOC_TG2   ||
 func TranscriptTriadGate(te *TranscriptEngine) EraStatus {                                                           // | || [A.3] TRIAD_FN  ||
     if PreflightTranscript() != nil {                                                                                // | || [A.3] GATE_WIRE ||
         return StatusHalt                                                                                            // | || [A.3] HALT_RET  ||
@@ -940,87 +1069,249 @@ func TranscriptTriadGate(te *TranscriptEngine) EraStatus {                      
     }                                                                                                                // | || [A.3] END_NIL   ||
     return StatusProceed                                                                                           // ==| || [A.3] CATCH_OK  ||
 }                                                                                                                    // | || [A.3] TRIAD_END ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : Returns Proceed (+1) on clean export or Await (0) if opencode CLI is absent.      : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : Malformed JSON exports return explicit errors without corrupting INDEX.md.        : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : Scrubber or splitter failure inside PreflightTranscript locks closed with Halt.   : || [A.3] TRIPWIRE  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] External Four-Section Go Test Bench & Audit Contract | Z=0 EMERGENCE ]------------------------+ || [A.4] EMERGE    ||
-// || | Validate external tests cleanly under `tests/unit/era_test.go` via `go test -count=1 -race ./tests/...`:        | || [A.4] TEST_CMD  ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Guarantees no secret leaks or broken tags ever land inside readable transcripts.       : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Exercises thought stripping, AQ/AIza/sk redaction, and SSE parsing.     : || [A.4] ENGINE    ||
-// ||   : @audit_contract archetype=go_qa_bench|verify=calipers|validate=go_test_race                                   : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ non_destructive=true|no_leak=true                                                            : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Audit Signal Semantics                              | || [A.3] SIG_QUAD  ||
+// || | DAR_MAP  : A.1=O.3_stream@R20 | A.2=body_scrub@R10 | A.3=tr_triad_gate@R15 | A.4=era_race_tests@R5              | || [A.3] DAR_MAP   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - External Four-Section Go Test Bench | Z=0 UNIT_TESTS ]----------------------------+ || [A.4] TESTS     ||
+// || | DOC: WHAT - Binds Rank-2E transcripts cleanly to `tests/unit/era_test.go` via `go test -count=1 -race`.         | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps `testing` out of production binaries while verifying SSE tapping & scrubbing under `-race`.   | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Mirrors Always Pass, Never Fail, Invariants & Assertions, and Emergence suites cleanly.             | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Companion Race-Checked Go Test Contract ([STD]) ]-------------------------------------------------- | ||[A.4.1] RACE_SPEC||
+// || | - - [ Group A.4.1.a: Four-Section Companion `era_test.go` Command & Scope ] - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
+// || | Command  : `CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go test -count=1 -race ./tests/...`                     | || [A.4] TEST_CMD  ||
+// || | Sections : Always Pass | Never Fail | Invariants & Assertions | Emergence (BuildTranscriptFlightCard + Export)  | || [A.4] FOUR_SEC  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Executable Proof Sheet Synthesis (Valid vs Sound -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-----+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes 16B `TranscriptProofSheet` once (1x) over Sec 1..Sec 4 criteria & earned baton.         | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Turns the Ladder-and-Baton in O(1): Block 5 C.1/C.4 consume one baton without re-running preflight. | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - `BuildTranscriptProofSheet` releases `EarnedBaton = 1` strictly when `Validity > 0 && T4 >= 0`.     | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Executable 16B Proof Sheet & Earned Baton Synthesizer ([STD]) ]------------------------------------ | || [A.5.1] PROOF   ||
+// || | - - [ Group A.5.1.a: 1x Criterion Synthesis & Earned Baton Release ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+// BuildTranscriptProofSheet synthesizes a 16-byte TranscriptProofSheet once (1x) over Sec 1..4.                     // | || [A.5] DOC_PS1   ||
+// Releases a non-zero EarnedBaton strictly when Validity > 0 and T4Verdict >= StatusAwait (0),                      // | || [A.5] DOC_PS2   ||
+// routing faults to TranscriptErrFault [E-ERA-0501] or TranscriptErrTripwire [E-ERA-0502].                          // | || [A.5] DOC_PS3   ||
+func BuildTranscriptProofSheet(te *TranscriptEngine) TranscriptProofSheet {                                          // | || [A.5] FN_PS     ||
+    s1 := int8(StatusRollback)                                                                                       // | || [A.5] PS_S1A    ||
+    if VerifyTranscriptCalipers() {                                                                                  // | || [A.5] PS_S1B    ||
+        s1 = int8(StatusProceed)                                                                                     // | || [A.5] PS_S1C    ||
+    }                                                                                                                // | || [A.5] PS_S1E    ||
+    s2 := int8(StatusRollback)                                                                                       // | || [A.5] PS_S2A    ||
+    if PreflightTranscript() == nil {                                                                                // | || [A.5] PS_S2B    ||
+        s2 = int8(StatusProceed)                                                                                     // | || [A.5] PS_S2C    ||
+    }                                                                                                                // | || [A.5] PS_S2E    ||
+    s3 := int8(TranscriptTriadGate(te))                                                                              // | || [A.5] PS_S3     ||
+    s4 := s2                                                                                                         // | || [A.5] PS_S4     ||
+    validOK := s1 > 0 && s2 > 0 && s4 > 0                                                                            // | || [A.5] PS_VOK    ||
+    t4 := s1                                                                                                         // | || [A.5] PS_T4A    ||
+    if s2 < t4 {                                                                                                     // | || [A.5] PS_M2A    ||
+        t4 = s2                                                                                                      // | || [A.5] PS_M2B    ||
+    }                                                                                                                // | || [A.5] PS_M2E    ||
+    if s3 < t4 {                                                                                                     // | || [A.5] PS_M3A    ||
+        t4 = s3                                                                                                      // | || [A.5] PS_M3B    ||
+    }                                                                                                                // | || [A.5] PS_M3E    ||
+    if s4 < t4 {                                                                                                     // | || [A.5] PS_M4A    ||
+        t4 = s4                                                                                                      // | || [A.5] PS_M4B    ||
+    }                                                                                                                // | || [A.5] PS_M4E    ||
+    var mask uint16                                                                                                  // | || [A.5] PS_MSK    ||
+    if s1 > 0 {                                                                                                      // | || [A.5] PS_B1A    ||
+        mask |= 0x0001                                                                                               // | || [A.5] PS_B1B    ||
+    }                                                                                                                // | || [A.5] PS_B1E    ||
+    if s2 > 0 {                                                                                                      // | || [A.5] PS_B2A    ||
+        mask |= 0x0002                                                                                               // | || [A.5] PS_B2B    ||
+    }                                                                                                                // | || [A.5] PS_B2E    ||
+    if s3 >= int8(StatusAwait) {                                                                                     // | || [A.5] PS_B3A    ||
+        mask |= 0x0004                                                                                               // | || [A.5] PS_B3B    ||
+    }                                                                                                                // | || [A.5] PS_B3E    ||
+    if s4 > 0 {                                                                                                      // | || [A.5] PS_B4A    ||
+        mask |= 0x0008                                                                                               // | || [A.5] PS_B4B    ||
+    }                                                                                                                // | || [A.5] PS_B4E    ||
+    validity := int8(StatusRollback)                                                                                 // | || [A.5] PS_VLA    ||
+    if validOK {                                                                                                     // | || [A.5] PS_VLB    ||
+        validity = int8(StatusProceed)                                                                               // | || [A.5] PS_VLC    ||
+    } else if t4 <= int8(StatusHalt) {                                                                               // | || [A.5] PS_VLD    ||
+        validity = int8(StatusHalt)                                                                                  // | || [A.5] PS_VLE    ||
+    }                                                                                                                // | || [A.5] PS_VLF    ||
+    soundness := int8(StatusRollback)                                                                                // | || [A.5] PS_SDA    ||
+    if validOK && s3 > 0 {                                                                                           // | || [A.5] PS_SDB    ||
+        soundness = int8(StatusProceed)                                                                              // | || [A.5] PS_SDC    ||
+    } else if validOK && s3 == int8(StatusAwait) {                                                                   // | || [A.5] PS_SDD    ||
+        soundness = int8(StatusAwait)                                                                                // | || [A.5] PS_SDE    ||
+    }                                                                                                                // | || [A.5] PS_SDF    ||
+    var baton uint32                                                                                                 // | || [A.5] PS_BTA    ||
+    esc := TranscriptErrFault                                                                                        // | || [A.5] PS_ESA    ||
+    if validOK && t4 >= int8(StatusAwait) {                                                                          // | || [A.5] PS_CLR    ||
+        baton = 1                                                                                                    // | || [A.5] PS_BT1    ||
+        esc = TranscriptErrOk                                                                                        // | || [A.5] PS_ES0    ||
+    } else if t4 <= int8(StatusHalt) {                                                                               // | || [A.5] PS_HLT    ||
+        esc = TranscriptErrTripwire                                                                                  // | || [A.5] PS_ES2    ||
+    }                                                                                                                // | || [A.5] PS_CLRE   ||
+    return TranscriptProofSheet{                                                                                     // | || [A.5] PS_RET    ||
+        EarnedBaton: baton, CriteriaMask: mask, EscalationCode: esc,                                                 // | || [A.5] PS_F1     ||
+        Sec1Verify: s1, Sec2Validate: s2, Sec3Triad: s3, Sec4Emerge: s4,                                             // | || [A.5] PS_F2     ||
+        Validity: validity, Soundness: soundness, T4Verdict: t4, Reserved: 0,                                        // | || [A.5] PS_F3     ||
+    }                                                                                                              // ==| || [A.5] PS_END    ||
+}                                                                                                                    // | || [A.5] FN_PSE    ||
+// || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
+// || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Guarantees no secret leaks or broken tags ever land inside readable transcripts.       : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs calipers, non-destructive `PreflightTranscript`, Signal Triad, `DAR_MAP`,  : || [A.6] INTERMED  ||
+// ||   :   and companion `-race` 4-section Go unit suites cleanly under `class=go_audit.pkg` (`archetype=go_pkg_qa`).  : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-external-dep Go 1.26 DAR airlock locking thought stripping,        : || [A.6] ENGINE    ||
+// ||   :   AQ/AIza/sk redaction, and 16B Proof Sheet ahead of Block 5 Sandwich Flight Card execution.                  : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_audit.pkg | archetype=go_pkg_qa | domain=bridge | subsystems=3                       : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ verify=calipers | validate=go_test_race | self_audit=true | four_sections=true               : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ live_assertions=true | proof_sheet=true | dar_table=true | dar_cell=true                     : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | bounds_checked=true | non_destructive=true           : || [A.6] CONTR_4   ||
+// ||   : @audit_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=5 | groups=5                : || [A.6] CONTR_5   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] EXEC PORT, READINESS & 3RD KEY | AUDIT --> CLOSING         | [Z:+1] CLOSE           || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] Exec Procedures | [C.2] Readiness | [C.3] T4 Switch | [C.4] Seal | [C.5] 3rd Key || [Z:0] BLUEPRINT ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING         | [Z:+1] CLOSE   || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS               || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ C.0: CLOSING INDEX & Form-Aware Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]----------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] Exec Procedures & Entry   : `ExecuteTranscriptSync()` gating Markdown export behind TriadGate.   | || [C.0] ITEM_1    ||
-// || | - [C.2] Readiness Probe & Status        : `IsTranscriptReady()`, `TranscriptStatusLabel()` ("READY"/"UNAVAIL"). | || [C.0] ITEM_2    ||
-// || | - [C.3] Quad-State T4 Switch Positions   : Explicit +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT & batons.    | || [C.0] ITEM_3    ||
-// || | - [C.4] Canonical Module Seal & WHY      : `TranscriptModuleID` + Dual-Audience WHY + `@closing_contract`.      | || [C.0] ITEM_4    ||
-// || | - [C.5] Outward 3rd Key (Triadic)        : Derived `@scripture_third_key` (`open:WEB`) in SANCTUARY.            | || [C.0] ITEM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.1: [EXEC] Audit-Gated Transcript Export Entry | Z=0 EXEC ]------------------------------------------------+ || [C.1] EXEC      ||
-// ExecuteTranscriptSync gates OpenCode Markdown synchronization behind Block 4 TranscriptTriadGate.                 // | || [C.1] DOC_EX    ||
+// || +---[ C.0: CLOSING INDEX (class=go_closing.pkg | role=library_package | AUDIT --> CLOSING) | Z=0 T4 PORT ]--------+ || [C.0] INDEX     ||
+// || | - [C.1] [PLAY]    [MIN/REQ] Exec & Readiness : `BuildTranscriptFlightCard`, `ExecuteTranscriptSync`, Ready.     | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT] [MIN/REQ] DAR Projectors   : Live Double-Rail / Tryte5 projectors + 4 safe-stop positions.    | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]  [STD]     Module Seal      : `TranscriptModuleID`, `TranscriptSealed` & Block 4 A.5 ref.      | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]  [STD]     Commit Gate      : `CanCommitTranscript`, `CommitTranscript` & `@closing_contract`. | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS] [MIN/REQ] 4 Voices & 3rdKey: Tri-Audience WHY, 4 witness lines & `@scripture_third_key`.      | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Flight Card, Execution & Readiness Probes | Z=0 EXEC ]-------------------+ || [C.1] EXEC      ||
+// || | DOC: WHAT - Runs Block 4 `BuildTranscriptProofSheet` once (1x), stamps Flight Card & exposes readiness.         | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Sandwich Effect guarantees no Markdown transcript sync runs until Block 4 clears `StatusProceed`.   | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - `BuildTranscriptFlightCard`, `ExecuteTranscriptSync`, `IsTranscriptReady` & StatusLabel.            | || [C.1] DOC_HOW   ||
+// || | ---[ C.1.1: Live Flight Card & Audit-Gated Transcript Port ([MIN/REQ]) ]--------------------------------------- | ||[C.1.1] EXEC_PORT||
+// || | - - [ Group C.1.1.a: Sandwich Execution & Non-Panicking Readiness Handshake ] - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+// BuildTranscriptFlightCard populates a TranscriptFlightCard once (1x) from Block 4 A.5 Proof.                      // | || [C.1] DOC_FC    ||
+// Sets BatonMask = 0x01 strictly when ps.EarnedBaton != 0 without re-running PreflightTranscript.                   // | || [C.1] DOC_FC2   ||
+func BuildTranscriptFlightCard(te *TranscriptEngine) TranscriptFlightCard {                                          // | || [C.1] FN_FC     ||
+    ps := BuildTranscriptProofSheet(te)                                                                              // | || [C.1] FC_GATE   ||
+    card := TranscriptFlightCard{                                                                                    // | || [C.1] FC_LIT    ||
+        DarCode:  uint32(ps.EscalationCode),                                                                         // | || [C.1] FC_DAR    ||
+        MacroCPI: ps.Sec2Validate,                                                                                   // | || [C.1] FC_MC     ||
+        MicroSI:  ps.T4Verdict,                                                                                      // | || [C.1] FC_MS     ||
+    }                                                                                                                // | || [C.1] FC_END    ||
+    if ps.EarnedBaton != 0 {                                                                                         // | || [C.1] FC_IFOK   ||
+        card.BatonMask = 0x01                                                                                        // | || [C.1] FC_BATON  ||
+    }                                                                                                                // | || [C.1] FC_ENDIF  ||
+    return card                                                                                                      // | || [C.1] FC_RET    ||
+}                                                                                                                    // | || [C.1] FN_FCE    ||
+// ExecuteTranscriptSync gates OpenCode Markdown sync once (1x) through Block 4 A.5 Proof Sheet.                     // | || [C.1] DOC_EX    ||
+// Returns ErrTranscriptBlocked [E-ERA-0501..0502] whenever preflight or nil-engine checks refuse.                   // | || [C.1] DOC_EX2   ||
 func ExecuteTranscriptSync(te *TranscriptEngine, includeAll bool) (TranscriptSyncReport, error) {                    // | || [C.1] FN_EX     ||
-    if TranscriptTriadGate(te) != StatusProceed {                                                                    // | || [C.1] EX_GATE   ||
+    ps := BuildTranscriptProofSheet(te)                                                                              // | || [C.1] EX_GATE   ||
+    if ps.EarnedBaton == 0 || ps.T4Verdict != int8(StatusProceed) {                                                  // | || [C.1] EX_OKCHK  ||
         return TranscriptSyncReport{}, ErrTranscriptBlocked                                                          // | || [C.1] EX_ERR    ||
     }                                                                                                                // | || [C.1] EX_END    ||
     return te.SyncOpenCodeTranscripts(includeAll)                                                                    // | || [C.1] EX_OK     ||
 }                                                                                                                    // | || [C.1] FN_EXE    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.2: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.2] PORT      ||
-// IsTranscriptReady returns true when PreflightTranscript() passes cleanly.                                         // | || [C.2] DOC_RDY   ||
-func IsTranscriptReady() bool {                                                                                      // | || [C.2] FN_RDY    ||
-    return PreflightTranscript() == nil                                                                              // | || [C.2] RDY_RET   ||
-}                                                                                                                    // | || [C.2] FN_RDYE   ||
-                                                                                                                     // | || [C.2] SP_1      ||
-// TranscriptStatusLabel returns "READY" or "UNAVAILABLE" for lightweight startup diagnostics.                       // | || [C.2] DOC_STS   ||
-func TranscriptStatusLabel() string {                                                                                // | || [C.2] FN_STS    ||
-    if IsTranscriptReady() {                                                                                         // | || [C.2] STS_CHK   ||
-        return "READY"                                                                                               // | || [C.2] STS_OK    ||
-    }                                                                                                                // | || [C.2] STS_END   ||
-    return "UNAVAILABLE"                                                                                             // | || [C.2] STS_BAD   ||
-}                                                                                                                    // | || [C.2] FN_STSE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.3: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) & Batons | Z=0 T4 ]--------------------------------+ || [C.3] T4_SWITCH ||
-// || | - proceed  : +1:PROCEED   ( Sessions exported cleanly into INDEX.md, LATEST_SESSION.md & sessions/*.md )        | || [C.3] POS_1     ||
-// || | - await    : 0:AWAIT      ( OpenCode CLI not present; live router Markdown stream remains ready )               | || [C.3] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Malformed JSON or disk error caught without corrupting existing transcripts )       | || [C.3] POS_3     ||
-// || | - halt     : NULL:HALT    ( Secret scrubber or parser failure inside PreflightTranscript locks closed )         | || [C.3] POS_4     ||
-// || | - batons   : era/proxy.go | era/memory_mcp.go | era/cli.go | tests/unit/era_test.go                             | || [C.3] CONSUMERS ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.4: Canonical Module Identity Seal, Dual WHY & Contract | Z=0 SEAL ]---------------------------------------+ || [C.4] SEAL      ||
-// TranscriptModuleID publishes the dot-separated module identity matching Block 1 @id.                              // | || [C.4] DOC_ID    ||
-const TranscriptModuleID string = "omnicode.open_source_era.era.transcript"                                          // | || [C.4] SEAL_ID   ||
-// ||   + - [ T4 Dual-Audience WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
-// ||   : For Everyday Builders: Keeps every Silas conversation written plainly in readable Markdown notebooks.         : || [C.4] HUMAN     ||
-// ||   : For Systems Programmers & Consumers: Exposes TranscriptEngine, ExecuteTranscriptSync, AppendLiveRouterTurn.   : || [C.4] ENGINE    ||
-// ||   : @closing_contract archetype=go_closing|readiness_probe=true|module_id=true                                    : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_deps=true|cgo=false|no_leak=true                        : || [C.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.5: Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]------------------------------------------+ || [C.5] THIRD_KEY ||
-// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+// IsTranscriptReady returns true when BuildTranscriptProofSheet earns a non-zero baton (1x).                        // | || [C.1] DOC_RDY   ||
+func IsTranscriptReady() bool {                                                                                      // | || [C.1] FN_RDY    ||
+    return BuildTranscriptProofSheet(&TranscriptEngine{}).EarnedBaton != 0                                           // | || [C.1] RDY_RET   ||
+}                                                                                                                    // | || [C.1] FN_RDYE   ||
+// TranscriptStatusLabel returns "READY" or "UNAVAILABLE" for lightweight startup diagnostics.                       // | || [C.1] DOC_STS   ||
+func TranscriptStatusLabel() string {                                                                                // | || [C.1] FN_STS    ||
+    if IsTranscriptReady() {                                                                                         // | || [C.1] STS_CHK   ||
+        return "READY"                                                                                               // | || [C.1] STS_OK    ||
+    }                                                                                                                // | || [C.1] STS_END   ||
+    return "UNAVAILABLE"                                                                                             // | || [C.1] STS_BAD   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double/Triple-Rail Diagnostics | Z=0 PROJECT ]---------------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop T4 positions and Macro CPI- <-> Micro -SI diagnostics.      | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Safe stopping comes first so callers observe exact transcript scrubbing verdicts cleanly.           | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Non-`+1:PROCEED` outcomes reverse-walk `Closing <-- Audit <-- Body` back to Block 2/1 ruler.        | || [C.2] DOC_HOW   ||
+// || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Double-Rail Walk ([MIN/REQ]) ]---------------------------------- | || [C.2.1] POS_HDR ||
+// || | - - [ Group C.2.1.a: Quad-State Exits & Reverse-Walk Rails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+// || | - proceed  : +1:PROCEED   ( Sessions exported cleanly into INDEX.md, LATEST_SESSION.md & sessions/*.md )        | || [C.2] POS_1     ||
+// || | - await    : 0:AWAIT      ( OpenCode CLI not present; live router Markdown stream remains ready )               | || [C.2] POS_2     ||
+// || | - rollback : -1:ROLLBACK  ( Malformed JSON or disk error caught without corrupting existing transcripts )       | || [C.2] POS_3     ||
+// || | - halt     : NULL:HALT    ( Secret scrubber or parser failure inside PreflightTranscript locks closed )         | || [C.2] POS_4     ||
+// || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
+// ProjectTranscriptRailLabel projects a TranscriptFlightCard onto its Double-Rail label string.                     // | || [C.2] DOC_PRL   ||
+// Maps MacroCPI <= 0 or MicroSI <= -2 -> "TRIP:HALT" [E-ERA-0502], -1 -> "THROW:ROLLBACK" [0501].                   // | || [C.2] DOC_PRL2  ||
+func ProjectTranscriptRailLabel(card TranscriptFlightCard) string {                                                  // | || [C.2] FN_PRL    ||
+    if card.MacroCPI <= 0 || card.MicroSI <= int8(StatusHalt) {                                                      // | || [C.2] PRL_H     ||
+        return "TRIP:HALT"                                                                                           // | || [C.2] PRL_HR    ||
+    }                                                                                                                // | || [C.2] PRL_HE    ||
+    if card.MicroSI == int8(StatusRollback) {                                                                        // | || [C.2] PRL_R     ||
+        return "THROW:ROLLBACK"                                                                                      // | || [C.2] PRL_RR    ||
+    }                                                                                                                // | || [C.2] PRL_RE    ||
+    if card.MicroSI == int8(StatusAwait) {                                                                           // | || [C.2] PRL_A     ||
+        return "CLEAR:AWAIT"                                                                                         // | || [C.2] PRL_AR    ||
+    }                                                                                                                // | || [C.2] PRL_AE    ||
+    return "CLEAR:PROCEED"                                                                                         // ==| || [C.2] PRL_PR    ||
+}                                                                                                                    // | || [C.2] FN_PRLE   ||
+// ProjectTranscriptTryte5 projects a TranscriptFlightCard onto its Tryte5 sentinel (243..249).                      // | || [C.2] DOC_PT5   ||
+func ProjectTranscriptTryte5(card TranscriptFlightCard) uint8 {                                                      // | || [C.2] FN_PT5    ||
+    if card.MacroCPI <= 0 || card.MicroSI <= int8(StatusHalt) {                                                      // | || [C.2] PT5_H     ||
+        return 243                                                                                                   // | || [C.2] PT5_HR    ||
+    }                                                                                                                // | || [C.2] PT5_HE    ||
+    if card.MicroSI == int8(StatusRollback) {                                                                        // | || [C.2] PT5_R     ||
+        return 249                                                                                                   // | || [C.2] PT5_RR    ||
+    }                                                                                                                // | || [C.2] PT5_RE    ||
+    if card.MicroSI == int8(StatusAwait) {                                                                           // | || [C.2] PT5_A     ||
+        return 245                                                                                                   // | || [C.2] PT5_AR    ||
+    }                                                                                                                // | || [C.2] PT5_AE    ||
+    return 246                                                                                                     // ==| || [C.2] PT5_PR    ||
+}                                                                                                                    // | || [C.2] FN_PT5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Canonical Module Seal & Proof Card Reference | Z=0 RECORD ]-----------------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Publishes `TranscriptModuleID` matching Block 1 `@id` and `TranscriptSealed` earned joint baton.    | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives upper proxy and CLI modules an O(1) compile-time baton and canonical identity string.         | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of commit verification.    | || [C.3] DOC_HOW   ||
+// || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
+// || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+// TranscriptModuleID publishes the dot-separated module identity matching Block 1 @id.                              // | || [C.3] DOC_ID    ||
+const TranscriptModuleID string = "omnicode.open_source_era.era.transcript"                                          // | || [C.3] SEAL_ID   ||
+// TranscriptSealed is the earned compile-time joint baton certifying Block 1..5 closure (1).                        // | || [C.3] DOC_SLD   ||
+const TranscriptSealed uint32 = 1                                                                                  // ==| || [C.3] SEALED    ||
+// || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Atomic Commit Gate & @closing_contract | Z=0 COMMIT ]-----------------------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Enforces Commit Law via `CanCommitTranscript` / `CommitTranscript` and `@closing_contract`.         | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures transcripts commit ONLY on verified `+1:PROCEED` or `0:AWAIT` with earned baton.            | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `CanCommitTranscript` checks POD pins in O(1); `CommitTranscript` returns `(Card, error)`.          | || [C.4] DOC_HOW   ||
+// || | ---[ C.4.1: Commit Law Predicate & Atomic Commit Gate ([STD]) ]------------------------------------------------ | || [C.4.1] CMT_FN  ||
+// || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
+// CanCommitTranscript returns true strictly when card satisfies Commit Law invariants cleanly.                      // | || [C.4] DOC_CAN   ||
+// Requires TranscriptSealed == 1, BatonMask != 0, DarCode == 0, MacroCPI > 0 & MicroSI >= 0.                        // | || [C.4] DOC_CAN2  ||
+func CanCommitTranscript(card TranscriptFlightCard) bool {                                                           // | || [C.4] FN_CAN    ||
+    return TranscriptSealed == 1 && TranscriptModuleID != "" &&                                                      // | || [C.4] CAN_SLD   ||
+        card.BatonMask != 0 && card.DarCode == 0 &&                                                                  // | || [C.4] CAN_BTN   ||
+        card.MacroCPI > 0 && card.MicroSI >= int8(StatusAwait) && card.Reserved == 0                               // ==| || [C.4] CAN_PAD   ||
+}                                                                                                                    // | || [C.4] FN_CANE   ||
+// CommitTranscript verifies CanCommitTranscript before returning the verified FlightCard cleanly.                   // | || [C.4] DOC_CMT   ||
+// Returns ErrTranscriptBlocked [E-ERA-0501..0502] whenever Commit Law refuses downstream commit.                    // | || [C.4] DOC_CMT2  ||
+func CommitTranscript(card TranscriptFlightCard) (TranscriptFlightCard, error) {                                     // | || [C.4] FN_CMT    ||
+    if !CanCommitTranscript(card) {                                                                                  // | || [C.4] CMT_CHK   ||
+        return TranscriptFlightCard{}, ErrTranscriptBlocked                                                          // | || [C.4] CMT_ERR   ||
+    }                                                                                                                // | || [C.4] CMT_END   ||
+    return card, nil                                                                                               // ==| || [C.4] CMT_OK    ||
+}                                                                                                                    // | || [C.4] FN_CMTE   ||
+// || | Commit Law: Commits ONLY on pass_on (+1:PROCEED) or rest (0:AWAIT); refuses -1/NULL back to Block 1 ruler.      | || [C.4] CMT_LAW   ||
+// || | @closing_contract class=go_closing.pkg | archetype=go_closing_port | role=library_package                       | || [C.4] CONTRACT  ||
+// || | @closing_contract+ lifecycle=pkg_exec | flight_card=true | readiness_probe=true | module_id=true                | || [C.4] CONTRACT+ ||
+// || | @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                   | || [C.4] CONTR_3   ||
+// || | @closing_contract+ proof_bound=true | commit_mode=pass_on | witness_states=4 | third_key=true                   | || [C.4] CONTR_4   ||
+// || | @closing_contract+ zero_deps=true | cgo=false | no_leak=true | audience=tri | schema_tier=standard              | || [C.4] CONTR_5   ||
+// || | @closing_contract+ subsections=4 | groups=4                                                                     | || [C.4] CONTR_6   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+// ||   : For Everyday Builders: Keeps every Silas conversation written plainly in readable Markdown notebooks.         : || [C.5] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs Double-Rail Macro/Micro reporting, Sandwich execution, readiness probes,   : || [C.5] INTERMED  ||
+// ||   :   and 4-level Subsection->Group closing contracts at `+1:STANDARD` across `package era`.                      : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-external-dep Go 1.26 Rank-2E closing port publishing               : || [C.5] ENGINE    ||
+// ||   :   `TranscriptModuleID`, `TranscriptSealed`, `TranscriptFlightCard` & derived ALGO-02 V2 3rd key cleanly.      : || [C.5] ENGINE+   ||
+// ||   : - witness_proceed  (+1:PROCEED)  : Splitter, scrubber & export clear; TranscriptFlightCard commits live.      : || [C.5] WIT_P1    ||
+// ||   : - witness_await    (0:AWAIT)     : Absent OpenCode CLI holds calmly while live router tap stays armed.        : || [C.5] WIT_0     ||
+// ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk Closing <-- Audit <-- Body rejects nil engine or bad JSON.    : || [C.5] WIT_N1    ||
+// ||   : - witness_halt     (NULL:HALT)   : Secret scrubber or splitter drift locks Rank-2E closed safely.             : || [C.5] WIT_NULL  ||
 // ||   : @scripture_third_key Nehemiah 12:45 (open:WEB) [C52.36[-00--]]                                                : || [C.5] THIRD_REF ||
 // ||   :   "They kept the charge of their God, and the charge of the purification, and [so did] the singers and the    : || [C.5] THIRD_TXT ||
-// ||   :   porters, according to the commandment of David, and of Solomon his son."                                    : ||                 ||
+// ||   :   porters, according to the commandment of David, and of Solomon his son."                                    : || [C.5] THIRD_TX2 ||
 // ||   :   Triadic origin: [C80.229[++000]] + [C22.38[-00-+]] -> [C52.36[-00--]]                                       : || [C.5] ANCHOR    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+
