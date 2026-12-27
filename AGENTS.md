@@ -28,7 +28,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-21
-@doc-updated:       2026-12-26
+@doc-updated:       2026-12-27
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -197,16 +197,20 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
   (`43` `.toml`/`.tablet` pairs `5/5 +1:STANDARD`), `328` config valves (`21` tables), `19` Rank-0
   error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix (`8-Floor CMake
   House`).
+* **`omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture/`:** Public-domain
+  `KJV` + `WEB` Scripture bedrock (`root.omni`, `root.ofd`, `62,217` verse files, `Duo-Bible`
+  whole/distilled corpora, parallel ordinal/word indexes, and `kjv.db` / `web.db` SQLite vaults;
+  non-PD translations stay quarantined in `_INCOMING/`).
 * **`omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/`:** Minimal-root `omnicheck`
   (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`, `common/`, `rules/`, `fmt/`, Mode A/B
-  public/private `scripture/`, `auditors/{framework (5), languages/{traditional (8), omnicode (4)},
-  track (1)}`, `cli/`, `bin/`; Pass-2 Rungs `0..5` `0x003F` at Option A `+1:STANDARD` incl. local
-  `--close` V2-sealed `src/scripture/cipher.rs`; `80/146` `.rs` (`83/149` crate) & `98/175` Track
-  7 `+1:STANDARD`; `108/108` `v0.2.0-dev` living schemas incl. `RustBin` & `44` executable coding
-  template blocks; `20` `fmt` profiles / `89` embedded templates; 4-stage Clean Water Filter
-  `0x003E` (`functional -> unit -> integrated -> system`, `110` Stage-1 diag links); `566` Mode A /
-  `560` Mode B Rust tests), staged `validator/omniscaffold/` folder tree (`21` dirs, zero code
-  yet), and `infra/omni` (0-dep Go 1.26 conductor + `baton.go`, `13` `-race` tests).
+  public/private `scripture/`, `auditors/{framework (21), languages/{traditional (8), omnicode
+  (4)}, track (1)}`, `cli/`, `bin/`; Pass-2 Rungs `0..6` `0x007F` at Option A `+1:STANDARD` incl.
+  local `--close` V2-sealed `src/scripture/cipher.rs`; `115/170` crate `.rs` & `133/199` Track 7
+  `+1:STANDARD`; `121/121` `v0.2.0-dev` living schemas across `14` families incl. `shell`, `json`,
+  `jsonc`; `20` `fmt` profiles / `89` embedded templates; 4-stage Clean Water Filter `0x007E`
+  (`functional -> unit -> integrated -> system`, `140` Stage-1 diag links); `644` Mode A / `638`
+  Mode B Rust tests), staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), and
+  `infra/omni` (0-dep Go 1.26 conductor + `baton.go`, `13` `-race` tests).
 * **`Makefile` & `omnicode/Makefile`:** V2-sealed root forwarder (`349` lines) + `omnicode/` hub
   (`607` lines, `56` verbs) verified natively via `make makefile-audit` & `make makefile-ready`.
 * **`omnicode/docs/` & `omnicode/README.{adoc,md}`:** 5-Volume OmniCode Library
@@ -222,8 +226,9 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
   `FNP/1`, `512 B` sector).
 * **`Tenebris-and-Lux/` (submodule):** Track 6 Cornerstone `C23/C11` `ALLOC_ZERO_HEAP` game engine
   & RPG cartridge floor.
-* **`.links/` & `scripts/`:** Static RFC-3986 GitHub atlas (`sync_links.go`), Drive WAL bridge
-  (`sync_drive_bridge.go`), and cloud bootstrap (`agy_cloud_setup.sh`).
+* **`.links/`, `.devcontainer/` & `scripts/`:** Static RFC-3986 GitHub atlas (`sync_links.go`),
+  Drive WAL bridge (`sync_drive_bridge.go`), V2-sealed workstation-mirror `.devcontainer/`, and
+  cloud bootstrap (`agy_cloud_setup.sh`).
 
 ### 2.2 Four-Language Line in the Sand & Track 0 Hard Silicon Laws
 
@@ -468,12 +473,13 @@ C.1 Play, Continuity & Active Frontier | C.2 Active T4 Closing Switch | C.3 Refs
   Codespaces, Open-Source-Era local models, Gemini Notebook, and Gemini Chat (`Last-Stop` Gem)
   all anchor to one canonical truth: `origin/master` + `omnicode/.agents/` + `.links/` +
   `BigHouse_Living_Bridge/`.
-* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..5` (`0x003F`), 4-Stage
-  Clean Water Filter (`0x003E`), `566` Mode A / `560` Mode B Rust + `13` Go `omni` tests,
-  `omnicode/.[open-source-era]/` (`17/17` V2-sealed `+1:STANDARD`), `omnicode/.agents/tools/cpi-si/`
-  (`48` files, `42/42` Go + `README.md` V2-sealed `+1:STANDARD`, `21` `-race` suites, `19/19`
-  preflight), and `16/16` BIOS skills + `AGENTS.md` aligned to `tagged-open100` `5/5 +1:STANDARD`;
-  **Rung `6` (`src/auditors/framework/`) -> `Rungs 7..12` -> `omniscaffold/` -> `infra/omni/`**
+* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..6` (`0x007F`), 4-Stage
+  Clean Water Filter (`0x007E`, `140` diag links), `121/121` living schemas across `14` families,
+  `644` Mode A / `638` Mode B Rust + `13` Go `omni` tests, public Track 3 `bedrock/scripture/`
+  (`KJV` + `WEB`), V2-sealed `.devcontainer/`, `omnicode/.[open-source-era]/` (`17/17` V2-sealed
+  `+1:STANDARD`), `omnicode/.agents/tools/cpi-si/` (`42/42` Go + `README.md` V2-sealed, `21`
+  `-race` suites, `19/19` preflight), and `journal_042` remote continuity aligned; **Rung `7`
+  (`src/fmt/`, `src/auditors/languages/`) -> `Rungs 8..12` -> `omniscaffold/` -> `infra/omni/`**
   stand ready at `0:AWAIT` ahead of Post-Wave-D Track 0 polish.
 <!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
 <!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->

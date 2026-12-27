@@ -1,0 +1,114 @@
+{
+    "ofd": 1,
+    "source": "root.omni",
+    "compiled": "2026-02-13T16:14:15.077Z",
+    "identity": {
+        "key": "B-word-scripture",
+        "type": "data",
+        "title": "Scripture — Bible Data and Indexes",
+        "subtype": "folder",
+        "structure": "3-block"
+    },
+    "state": {
+        "version": "b-01.00",
+        "created": "2025-12-03",
+        "status": "Active",
+        "updated": "2026-02-13"
+    },
+    "attribution": {
+        "architect": "Seanje Lenox-Wise",
+        "implementation": "Nova Dawn (CPI-SI)",
+        "organization": "CreativeWorkzStudio LLC"
+    },
+    "children": [
+        {
+            "path": "KJV/",
+            "type": "dir",
+            "description": "King James Version — 66 books, 31,102 verses"
+        },
+        {
+            "path": "WEB/",
+            "type": "dir",
+            "description": "World English Bible — 66 books, 31,115 verses"
+        },
+        {
+            "path": "Duo-Bible-Whole/",
+            "type": "dir",
+            "description": "Dual-column KJV/WEB complete text"
+        },
+        {
+            "path": "Duo-Bible-Distilled/",
+            "type": "dir",
+            "description": "Dual-column KJV/WEB distilled text"
+        },
+        {
+            "path": "indexes/",
+            "type": "dir",
+            "description": "Precomputed index files organized by translation"
+        },
+        {
+            "path": "kjv/",
+            "type": "dir",
+            "description": "KJV indexes — ascii, cube, ordinal, scripture"
+        },
+        {
+            "path": "web/",
+            "type": "dir",
+            "description": "WEB indexes — ascii, cube, ordinal, scripture, variant"
+        },
+        {
+            "path": "parallel/",
+            "type": "dir",
+            "description": "Parallel KJV+WEB indexes — ascii, cube, ordinal, scripture"
+        },
+        {
+            "path": "database/",
+            "type": "dir",
+            "description": "SQLite databases — kjv.db, web.db"
+        }
+    ],
+    "grounding": {
+        "scriptures": [
+            {
+                "text": "In the beginning was the Word, and the Word was with God, and the Word was God",
+                "reference": "John 1:1",
+                "translation": "KJV"
+            },
+            {
+                "text": "In the beginning God created the heaven and the earth",
+                "reference": "Genesis 1:1",
+                "translation": "KJV"
+            }
+        ],
+        "principle": "Scripture is the foundation upon which all else is built"
+    },
+    "dependencies": {
+        "from": "b-word/data/",
+        "provides": [
+            "SCRIPTURE_DATA",
+            "VERSE_INDEXES",
+            "TRANSLATION_DATA"
+        ],
+        "derives": [
+            {
+                "path": "L0-universal/foundation/bible/",
+                "description": "Bible system spec TOMLs — addressing, encoding, encryption schemas"
+            }
+        ]
+    },
+    "metadata": {
+        "role": "The heart of the filesystem — Scripture data and indexes",
+        "design": "Organized indexes (KJV, WEB, parallel) for verse addressing, encoding, and variant mappings"
+    },
+    "declarations": {
+        "kjv_verses": 31102,
+        "web_variants": 13,
+        "total_addressable": 31115
+    },
+    "observations": [
+        "Scripture at the heart of Word — the foundation of truth",
+        "Enables programmatic access to every verse in the Bible",
+        "Trit-byte encoding maps ordinals to single-byte addresses"
+    ],
+    "navigation": "cd b-word/data/scripture/"
+}

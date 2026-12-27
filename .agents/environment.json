@@ -17,7 +17,7 @@
     "coordinate": "20% of Cycle 0 toward 1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-12-21",
-    "updated": "2026-12-25",
+    "updated": "2026-12-27",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
     "role": "Init Submodules, Calibrate MIN/IDEAL/MAX, Align 4-Lang + Asciidoctor + SQLite3/FTS5 & Build Mode A/B omnicheck",
@@ -34,6 +34,7 @@
       "ci_workflow": ".github/workflows/bridge-links-check.yml",
       "host_calibration": "omnicode/.agents/host/hardware_calibration.json",
       "track0_chassis_abi": "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.toml",
+      "track3_public_scripture": "omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture",
       "links_atlas": ".links/README.md"
     },
     "invariants": [
@@ -195,7 +196,8 @@
       "status_card": "bash scripts/agy_cloud_setup.sh --status",
       "cloud_safe_verify": "bash scripts/agy_cloud_setup.sh --verify",
       "sqlite3_fts5": "sqlite3 :memory: \"CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();\"",
-      "submodules_check": "test -f FaithNet/README.md && test -f Tenebris-and-Lux/README.md"
+      "submodules_check": "test -f FaithNet/README.md && test -f Tenebris-and-Lux/README.md",
+      "track3_scripture_study": "omnicode/target/release/omnicheck seal --study \"Proverbs 27:17\" --limit 1"
     },
     "security_guards": {
       "secrets_hardcoded": false,

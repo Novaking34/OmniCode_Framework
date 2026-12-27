@@ -7,11 +7,11 @@
 // @id            root.scripts.sync_links
 // @layer         Root Workspace Bridge Tooling (Static GitHub -> Gemini Notebook)
 // @archetype     operational | zero_dep_go_tool
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-12-14
-// @updated       2026-12-22
+// @updated       2026-12-27
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Seam-to-Web/Mobile Visual Bridge (.links/ Atlas)
@@ -23,9 +23,11 @@
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Hard-skips secrets (.env*), scripture.rs/cipher.rs,
 //                   _INCOMING/, target/, build/, .cache/, and node_modules/.
-//                3. Separates 0-byte Pass-2 0:AWAIT stubs and binary PDFs out
-//                   of NotebookLM raw-URL paste batches (zero import errors).
-//                4. Zero wall-clock timestamps inside generated files so repeat
+//                3. Damps Track 3 bedrock/scripture/ per-verse KJV/WEB/.health
+//                   leaves (62,217 verses) while indexing summary/index anchors.
+//                4. Separates 0-byte Pass-2 0:AWAIT stubs and binary PDFs/DBs
+//                   out of NotebookLM raw-URL paste batches (zero import errors).
+//                5. Zero wall-clock timestamps inside generated files so repeat
 //                   runs and `--check` stay 100% byte-identical.
 // =============================================================================
 
@@ -64,12 +66,15 @@ const (
 	tenebrisName   = "Tenebris-and-Lux"
 	tenebrisBranch = "main"
 
-	track0Prefix = "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/"
-	track7Prefix = "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/"
-	biosPrefix   = "omnicode/.agents/"
-	mirrorPrefix = "![.agents]/"
+	track0Prefix          = "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/"
+	track3Prefix          = "omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/"
+	track3ScripturePrefix = track3Prefix + "bedrock/scripture/"
+	track7Prefix          = "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/"
+	biosPrefix            = "omnicode/.agents/"
+	mirrorPrefix          = "![.agents]/"
 
-	maxBatchURLs = 45
+	maxBatchURLs           = 45
+	maxScriptureBatchBytes = 1024 * 1024
 )
 
 type fileEntry struct {
@@ -175,6 +180,18 @@ func isQuarantined(relSlash string) bool {
 	return false
 }
 
+func isDampedScriptureLeaf(relSlash string) bool {
+	if !strings.HasPrefix(relSlash, track3ScripturePrefix) {
+		return false
+	}
+	rel := strings.TrimPrefix(relSlash, track3ScripturePrefix)
+	if strings.HasPrefix(rel, "KJV/") || strings.HasPrefix(rel, "WEB/") ||
+		rel == ".health" || strings.HasSuffix(rel, "/.health") {
+		return true
+	}
+	return false
+}
+
 func isBinaryExt(relSlash string) bool {
 	ext := strings.ToLower(filepath.Ext(relSlash))
 	switch ext {
@@ -182,7 +199,7 @@ func isBinaryExt(relSlash string) bool {
 		".m4a", ".mp3", ".wav", ".ogg", ".flac", ".aac", ".opus",
 		".mp4", ".webm", ".mkv",
 		".ttf", ".otf", ".woff", ".woff2", ".wasm", ".zip", ".gz",
-		".tar", ".bin", ".iso", ".img", ".elf", ".o", ".a", ".so", ".vsix":
+		".tar", ".bin", ".db", ".iso", ".img", ".elf", ".o", ".a", ".so", ".vsix":
 		return true
 	}
 	return false
@@ -252,7 +269,7 @@ func collectRepoFiles(rootDir, owner, repo, branch string, includeOthers bool) (
 			continue
 		}
 		slash := filepath.ToSlash(p)
-		if isQuarantined(slash) || seen[slash] {
+		if isQuarantined(slash) || isDampedScriptureLeaf(slash) || seen[slash] {
 			continue
 		}
 		seen[slash] = true
@@ -482,6 +499,10 @@ func buildBatches(
 			strings.HasPrefix(p, ".vscode/") ||
 			strings.HasPrefix(p, "omnicode/cmake/") ||
 			strings.HasPrefix(p, "omnicode/.[open-source-era]/") ||
+			(strings.HasPrefix(p, track3ScripturePrefix) &&
+				e.Bytes <= maxScriptureBatchBytes &&
+				!strings.HasSuffix(p, ".adoc") &&
+				!strings.HasSuffix(p, ".trit")) ||
 			(strings.HasPrefix(p, track7Prefix) &&
 				!strings.HasSuffix(p, ".tablet") &&
 				!strings.Contains(p, "/templates/")):
@@ -761,7 +782,7 @@ func renderTrack7AndBuildAtlas(rootFiles []fileEntry) string {
 	b.WriteString("    C6 --> OMNI[\"Track 7 Go omni + Open-Source-Era + AGENTS.md + Remote Sandbox\"]\n")
 	b.WriteString("```\n\n")
 
-	var remoteCfg, makeVS, cmakeHouse, openSrcEra, docsLib, t7Manifest, t7Validator, t7Templates, t7Rules, t7Omni []fileEntry
+	var remoteCfg, makeVS, cmakeHouse, openSrcEra, t3Scripture, docsLib, t7Manifest, t7Validator, t7Templates, t7Rules, t7Omni []fileEntry
 	for _, e := range rootFiles {
 		p := e.RelPath
 		switch {
@@ -776,6 +797,8 @@ func renderTrack7AndBuildAtlas(rootFiles []fileEntry) string {
 			cmakeHouse = append(cmakeHouse, e)
 		case strings.HasPrefix(p, "omnicode/.[open-source-era]/"):
 			openSrcEra = append(openSrcEra, e)
+		case strings.HasPrefix(p, track3ScripturePrefix):
+			t3Scripture = append(t3Scripture, e)
 		case strings.HasPrefix(p, "omnicode/docs/"):
 			docsLib = append(docsLib, e)
 		case strings.HasPrefix(p, track7Prefix):
@@ -803,6 +826,9 @@ func renderTrack7AndBuildAtlas(rootFiles []fileEntry) string {
 	writeTable(&b, cmakeHouse, "")
 	b.WriteString("## Open-Source-Era Offline & Cloud Substrate (`omnicode/.[open-source-era]/`)\n\n")
 	writeTable(&b, openSrcEra, "")
+	b.WriteString("## Clean-Room Track 3 Public-Domain Scripture Bedrock (`bedrock/scripture/`)\n\n")
+	b.WriteString("> Note: Per-verse `KJV/` + `WEB/` leaves (`62,217` verse files) and `.health` markers are damped from flat URL lists to keep `.links/` compact and deterministic; manifests, indexes, whole corpora, and SQLite vaults are indexed below.\n\n")
+	writeTable(&b, t3Scripture, track3ScripturePrefix)
 	b.WriteString("## OmniCode 5-Volume Library, Side Work & Archived Plans (`omnicode/docs/`)\n\n")
 	writeTable(&b, docsLib, "")
 	b.WriteString("## Track 7 Manifests (`<TRACK 7>/`)\n\n")

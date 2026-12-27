@@ -1,3 +1,11 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/error/mod.rs
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/fmt/mod.rs
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/main.rs
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/rules/mod.rs
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/tests/unit/scripture/mod.rs
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/audit_standard/audit_standard.toml
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard/body_standard.toml
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/closing_standard/closing_standard.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/metadata_standard/metadata_standard.toml
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/opening_standard/opening_standard.toml

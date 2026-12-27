@@ -244,8 +244,8 @@ The joint holds clean under rotation (`is sound`, not merely `sounds like`):
      told the sum of the matters"* -> this durable journal (`journal_042`).
    - **Plain Ground Tablet (`Habakkuk 2:2`, `Genesis 28:18`):** *"make it plain
      upon tables, that he may run that readeth it"* -> our disposable `0:AWAIT`
-     bench note in [scratchpads/active/](../../../../scratchpads/active/2026-12-27_remote_dream_to_ground_note.md)
-     waiting for waking daylight testing and Mode-A sealing on the laptop.
+     bench note `scratchpads/active/2026-12-27_remote_dream_to_ground_note.md`
+     (fulfilled and retired in waking Mode-A daylight on `2026-12-27`).
 
 ---
 <!--
@@ -340,8 +340,8 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` & `COMMIT` -- Durable Substrate Anchors
 
 - Registered 1:1 in [profile.md](../profile.md) and
-  [profile.json](../profile.json), companion to the disposable ground tablet
-  [2026-12-27_remote_dream_to_ground_note.md](../../../../scratchpads/active/2026-12-27_remote_dream_to_ground_note.md),
+  [profile.json](../profile.json), companion to the fulfilled and retired ground
+  tablet `scratchpads/active/2026-12-27_remote_dream_to_ground_note.md`,
   and anchored across [and_as_to.md](../../../../games/and_as_to.md),
   [bench_guide.md](../../../../scratchpads/bench_guide.md),
   [journal_034](./journal_034_organ_swap_proprioception_negative_space_and_substrate_interlocking.md),

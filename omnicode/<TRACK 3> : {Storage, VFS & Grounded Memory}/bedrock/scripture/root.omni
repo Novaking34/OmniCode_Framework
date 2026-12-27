@@ -1,0 +1,80 @@
+#!omni folder
+
+// ═══════════════════════════════════════════════════════════════════════════
+// METADATA [METADATA]
+// ═══════════════════════════════════════════════════════════════════════════
+
+// M.1 IDENTITY
+@key     B-word-scripture
+@type    data :: folder
+@title   "Scripture — Bible Data and Indexes"
+@struct  3-block
+
+// M.2 STATE
+@version b-01.00
+@status  Active
+@created 2025-12-03
+@updated 2026-02-13
+
+// M.3 ATTRIBUTION
+@architect      "Seanje Lenox-Wise"
+@implementation "Nova Dawn (CPI-SI)"
+@organization   "CreativeWorkzStudio LLC"
+
+// M.4 GROUNDING
+@scripture "In the beginning was the Word, and the Word was with God, and the Word was God"
+    from John 1:1 in KJV
+@scripture "In the beginning God created the heaven and the earth"
+    from Genesis 1:1 in KJV
+@principle "Scripture is the foundation upon which all else is built"
+
+// M.5 DEPENDENCIES
+@from    b-word/data/
+<-       L0-universal/foundation/bible/ :: "Bible system spec TOMLs — addressing, encoding, encryption schemas"
+=>       [SCRIPTURE_DATA, VERSE_INDEXES, TRANSLATION_DATA]
+
+// ───────────────────────────────────────────────────────────────────────────
+
+@role    "The heart of the filesystem — Scripture data and indexes"
+@design  "Organized indexes (KJV, WEB, parallel) for verse addressing, encoding, and variant mappings"
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CONTENT [CONTENT]
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Cc — Content Configurations
+
+>> KJV/              :: "King James Version — 66 books, 31,102 verses"
+>> WEB/              :: "World English Bible — 66 books, 31,115 verses"
+>> Duo-Bible-Whole/  :: "Dual-column KJV/WEB complete text"
+>> Duo-Bible-Distilled/ :: "Dual-column KJV/WEB distilled text"
+>> indexes/          :: "Precomputed index files organized by translation"
+    >> kjv/          :: "KJV indexes — ascii, cube, ordinal, scripture"
+    >> web/          :: "WEB indexes — ascii, cube, ordinal, scripture, variant"
+    >> parallel/     :: "Parallel KJV+WEB indexes — ascii, cube, ordinal, scripture"
+>> database/         :: "SQLite databases — kjv.db, web.db"
+
+// ───────────────────────────────────────────────────────────────────────────
+
+let kjv_verses be 31102
+let web_variants be 13
+let total_addressable be 31115
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CLOSING [CLOSING]
+// ═══════════════════════════════════════════════════════════════════════════
+
+// X.1 OBSERVATIONS
+@observe "Scripture at the heart of Word — the foundation of truth"
+@observe "Enables programmatic access to every verse in the Bible"
+@observe "Trit-byte encoding maps ordinals to single-byte addresses"
+
+// X.2 QUICK REFERENCE
+@navigate      "cd b-word/data/scripture/"
+@lookup_verse  "grep ',John,3,16$' indexes/kjv/ordinal/kjv-ordinal-index.csv"
+@lookup_ordinal "sed -n '1000p' indexes/kjv/ordinal/kjv-ordinal-index.csv"
+@spec_source   "L0-universal/foundation/bible/ — addressing, encoding, encryption TOMLs"
+
+// ═══════════════════════════════════════════════════════════════════════════
+// END [END]
+// ═══════════════════════════════════════════════════════════════════════════

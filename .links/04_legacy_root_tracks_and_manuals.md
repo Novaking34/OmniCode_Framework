@@ -6,10 +6,10 @@
 | :--- | :--- | :--- |
 | `.adocweave.toml` | 96 L / 3.5 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.adocweave.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.adocweave.toml) |
 | `.env.example` | 152 L / 7.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.env.example) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.env.example) |
-| `.gitignore` | 363 L / 14.8 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitignore) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.gitignore) |
+| `.gitignore` | 387 L / 16.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitignore) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.gitignore) |
 | `.gitmodules` | 100 L / 5.0 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitmodules) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.gitmodules) |
 | `.markdownlint.json` | 9 L / 120 B | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.markdownlint.json) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/.markdownlint.json) |
-| `AGENTS.md` | 512 L / 33.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/AGENTS.md) |
+| `AGENTS.md` | 518 L / 33.8 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/AGENTS.md) |
 | `Cargo.lock` | 167 L / 4.4 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Cargo.lock) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/Cargo.lock) |
 | `Cargo.toml` | 472 L / 65.8 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Cargo.toml) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/Cargo.toml) |
 | `README.md` | 454 L / 26.2 KiB | [Raw](https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/README.md) · [Web](https://github.com/Novaking34/OmniCode_Framework/blob/master/README.md) |

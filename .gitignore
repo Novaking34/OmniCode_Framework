@@ -11,7 +11,7 @@
 # @coordinate    20% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
 # @created       2026-10-11
-# @updated       2026-12-26
+# @updated       2026-12-27
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        OmniCode Multi-Track Framework & Mounted Submodule Ecosystem
@@ -29,12 +29,16 @@
 #                   `.opencode/`, `memory/`, `transcripts/`) stay untracked.
 #                4. Clean-room Strangler-Fig quarantine (`/omnicode/*`) opens
 #                   explicit `!` apertures ONLY for graduated clean-room surfaces
-#                   (Track 0, Track 7, `cmake/`, `docs/`, `.cargo/`, `.clangd`,
-#                   `Makefile`, `README.{adoc,md}`, `.agents/`, `.[open-source-era]/`).
+#                   (Track 0, Track 3 `bedrock/scripture/` public-domain KJV/WEB,
+#                   Track 7, `cmake/`, `docs/`, `.cargo/`, `.clangd`, `Makefile`,
+#                   `README.{adoc,md}`, `.agents/`, `.[open-source-era]/`).
 #                5. Sovereign secrets (`.env*`), airlock drops (`_INCOMING/`,
-#                   `_PHONE_REVIEW/`), non-PD reference Bibles, and Mode A
-#                   `src/scripture/cipher.rs` stay local-only while Mode B
-#                   `src/scripture/**` and 4-tier `tests/*/scripture/**` stay tracked.
+#                   `_PHONE_REVIEW/`), non-PD reference Bibles (`NKJV`, `ESV`,
+#                   `Ethiopian`), legacy `<TRACK 4>*/scripture/`, and Mode A
+#                   `src/scripture/cipher.rs` stay local-only while Track 3
+#                   public-domain `bedrock/scripture/` (`KJV`, `WEB`, `indexes`,
+#                   `Duo-Bible-*`, `database`), Mode B `src/scripture/**`, and
+#                   4-tier `tests/*/scripture/**` stay tracked.
 #                6. Mounted submodules (`FaithNet/`, `Tenebris-and-Lux/`) govern
 #                   their own internal `.gitignore` rules independently.
 #
@@ -254,8 +258,9 @@ Desktop.ini
 # ------------------------------------------------------------------------------
 # Quarantine ungraduated clean-room tracks (Tracks 1..6) under /omnicode/ by
 # default, opening explicit `!` apertures ONLY for active graduated clean-room
-# surfaces (Track 0, Track 7, cmake/, docs/, .cargo/, .clangd, Makefile,
-# README.{adoc,md}, .agents/, and .[open-source-era]/).
+# surfaces (Track 0, Track 3 `bedrock/scripture/` public-domain KJV/WEB, Track 7,
+# cmake/, docs/, .cargo/, .clangd, Makefile, README.{adoc,md}, .agents/, and
+# .[open-source-era]/).
 /omnicode/*
 !/omnicode/.agents/
 !/omnicode/.cargo/
@@ -268,6 +273,17 @@ Desktop.ini
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/
 !/omnicode/.\[open-source-era\]/
+
+# Open Track 3 public-domain KJV+WEB Scripture bedrock while keeping sibling
+# Track 3 directories (rom_schemas/, episodic/, cognitive_store/, vfs/, etc.)
+# quarantined. gitignore(5) requires unignoring each parent directory in order.
+!/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/
+/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/*
+!/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/
+/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/*
+!/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture/
+!/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture/**
+!/omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture/**/*.bin
 
 # Inside .[open-source-era]/ keep canonical Go source/config/modelfiles tracked
 # while isolating ephemeral machine-local binaries, daemon state, SQLite memory,
@@ -284,11 +300,11 @@ Desktop.ini
 # 3.7 Sovereign Airlock Overlays, Non-PD Corpora & Mode A/B Hidden-Chamber
 # ------------------------------------------------------------------------------
 # Local multi-translation non-public-domain reference Bible vaults (NKJV, ESV,
-# Ethiopian) preserved locally on disk outside public Git history.
+# Ethiopian) stay outside public Git history in _INCOMING/ and legacy paths;
+# Track 3 public-domain KJV+WEB bedrock/scripture/ is intentionally tracked via 3.6.
 /scripture/
 /<TRACK 3>*/**/scripture/
 /<TRACK 4>*/**/scripture/
-/omnicode/<TRACK 3>*/**/scripture/
 /omnicode/<TRACK 4>*/**/scripture/
 /storage/scripture/
 
@@ -321,20 +337,27 @@ omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omniche
 # ==============================================================================
 # Pre-flight verification commands (run from repository root):
 #   1. Positive quarantine gate (every target MUST match and exit 0):
+#        T3="omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}"
 #        T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
 #        git check-ignore -v .env .env.production target/ omnicode/target/ \
 #          _INCOMING/ _PHONE_REVIEW/ \
 #          "omnicode/<TRACK 1> : {Core Runtime, VM, Cognitive Kernel & DAR}" \
+#          "$T3/bedrock/rom_schemas/" \
+#          "omnicode/<TRACK 4> : {Variable Storage & Episodic Memory}/scripture/" \
 #          "omnicode/.[open-source-era]/bin/omni-era" \
 #          "omnicode/.[open-source-era]/memory/omni_memory.sqlite" \
 #          "omnicode/.[open-source-era]/transcripts/INDEX.md" \
 #          "omnicode/.agents/scratchpads/active/era_active_context_sync.md" \
 #          "$T7/validator/omnicheck/src/scripture/cipher.rs"
 #   2. Negative clean-room & submodule gate (MUST exit 1 / empty output):
+#        T3="omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}"
 #        T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
-#        git check-ignore -v .env.example .gitmodules FaithNet Tenebris-and-Lux \
+#        git check-ignore .env.example .gitmodules FaithNet Tenebris-and-Lux \
 #          AGENTS.md omnicode/Makefile \
 #          "omnicode/.[open-source-era]/era/memory.go" \
+#          "$T3/bedrock/scripture/root.omni" \
+#          "$T3/bedrock/scripture/KJV/Proverbs/Chapter_27/Verse_17.txt" \
+#          "$T3/bedrock/scripture/indexes/parallel/ordinal/parallel-ordinal-index.bin" \
 #          "$T7/validator/omnicheck/src/scripture/mod.rs" \
 #          "$T7/validator/omnicheck/tests/functional/scripture/mod.rs" \
 #          "$T7/validator/omnicheck/tests/unit/scripture/mod.rs" \
@@ -349,6 +372,7 @@ omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omniche
 # ==============================================================================
 # INVARIANT BOUNDARY GUARANTEE (v0.2.0-dev, Tracks 0..7):
 #   - Track 0 silicon bedrock headers, probes, and ABI twins (`omnicode/<TRACK 0>`),
+#     Track 3 public-domain KJV+WEB Scripture bedrock (`omnicode/<TRACK 3>/bedrock/scripture/`),
 #     Track 7 `omnicheck` (including public Mode B `src/scripture/**` and all 4
 #     Clean Water Filter test tiers `tests/{functional,unit,integrated,system}/`)
 #     plus `infra/omni`, `omnicode/cmake/`, the 5-Volume `omnicode/docs/` library,

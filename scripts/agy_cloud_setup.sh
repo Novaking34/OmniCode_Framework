@@ -20,7 +20,7 @@
 # || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-25                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-27                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -70,6 +70,7 @@ done                                                                            
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                            # | || [O.2] SCR_DIR   ||
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"                                                                             # | || [O.2] REPO_RT   ||
 OMNI_DIR="$REPO_ROOT/omnicode"                                                                                        # | || [O.2] OMNI_DR   ||
+T3_SCRIPTURE_DIR="$OMNI_DIR/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture"                           # | || [O.2] T3_SCR    ||
 T7_DIR="$OMNI_DIR/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"                                              # | || [O.2] T7_DIR    ||
 ENV_JSON="$REPO_ROOT/.agents/environment.json"                                                                        # | || [O.2] ENV_JS    ||
 AGENTS_MD="$REPO_ROOT/AGENTS.md"                                                                                      # | || [O.2] AGT_MD    ||
@@ -219,7 +220,7 @@ probe_sqlite_fts5() {                                                           
   if sqlite3 :memory: "$q" >/dev/null 2>&1; then SQLITE_FTS5_OK=1; fi                                                 # | || [B.1.2] SQ_FTS  ||
 }                                                                                                                     # | || [B.1.2] END_SQL ||
 probe_remote_parity_tools() {                                                                                         # | || [B.1.3] FN_RPT  ||
-  SUBMODS_READY=0; ASCIIDOCTOR_VER="missing"; OMNICHECK_READY=0                                                       # | || [B.1.3] RP_INIT ||
+  SUBMODS_READY=0; ASCIIDOCTOR_VER="missing"; OMNICHECK_READY=0; SCRIPTURE_READY=0                                    # | || [B.1.3] RP_INIT ||
   if [ -f "$REPO_ROOT/FaithNet/README.md" ] && [ -f "$REPO_ROOT/Tenebris-and-Lux/README.md" ]; then                   # | || [B.1.3] RP_SUB  ||
     SUBMODS_READY=1                                                                                                   # | || [B.1.3] RP_SB1  ||
   fi                                                                                                                  # | || [B.1.3] RP_SBF  ||
@@ -228,6 +229,9 @@ probe_remote_parity_tools() {                                                   
   fi                                                                                                                  # | || [B.1.3] RP_ADF  ||
   probe_sqlite_fts5                                                                                                   # | || [B.1.3] RP_SQL  ||
   if [ -x "$TARGET_DIR/release/omnicheck" ]; then OMNICHECK_READY=1; fi                                               # | || [B.1.3] RP_OMC  ||
+  local s_idx="$T3_SCRIPTURE_DIR/indexes/parallel/ordinal/parallel-ordinal-index.bin"                                 # | || [B.1.3] RP_SIDX ||
+  local s_ver="$T3_SCRIPTURE_DIR/KJV/Proverbs/Chapter_27/Verse_17.txt"                                                # | || [B.1.3] RP_SVER ||
+  if [ -r "$s_idx" ] && [ -r "$s_ver" ]; then SCRIPTURE_READY=1; fi                                                   # | || [B.1.3] RP_SCR  ||
 }                                                                                                                     # | || [B.1.3] END_RPT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Track 0 MIN / IDEAL / MAX Tier Classifier & Runtime Card Emitter | Z=0 CALIBRATOR ]----------+ || [B.2] CALIBRATE ||
@@ -283,8 +287,11 @@ calibrate_chassis_tier() {                                                      
 }                                                                                                                     # | || [B.2.2] END_CAL ||
 write_runtime_chassis_cards() {                                                                                       # | || [B.2.3] FN_WRC  ||
   mkdir -p "$TARGET_DIR"                                                                                              # | || [B.2.3] MK_TGT  ||
+  local p_ex="\$HOME/.local/go/bin:\$HOME/.cargo/bin:\$HOME/.local/bin:\$PATH"                                        # | || [B.2.3] ENV_P0  ||
   {                                                                                                                   # | || [B.2.3] ENV_GRP ||
     printf '# Generated by scripts/agy_cloud_setup.sh -- source to apply MIN/IDEAL/MAX bounds\n'                      # | || [B.2.3] ENV_L1  ||
+    printf 'export PATH="%s"\n' "$p_ex"                                                                               # | || [B.2.3] ENV_P1  ||
+    printf 'export GOTOOLCHAIN="local"\n'                                                                             # | || [B.2.3] ENV_P2  ||
     printf 'export OMNI_CHASSIS_TIER="%s"\n' "$CHASSIS_TIER_NAME"                                                     # | || [B.2.3] ENV_L2  ||
     printf 'export OMNI_CHASSIS_TIER_ID="%s"\n' "$CHASSIS_TIER_ID"                                                    # | || [B.2.3] ENV_L3  ||
     printf 'export OMNI_BUILD_JOBS="%s"\n' "$BUILD_JOBS"                                                              # | || [B.2.3] ENV_L4  ||
@@ -321,8 +328,9 @@ write_runtime_chassis_cards() {                                                 
     printf '  "asciidoctor_version": "%s",\n' "$ASCIIDOCTOR_VER"                                                      # | || [B.2.3] CRD_18  ||
     printf '  "sqlite3_version": "%s",\n' "$SQLITE_VER"                                                               # | || [B.2.3] CRD_19  ||
     printf '  "sqlite3_fts5_ready": %s,\n' "$SQLITE_FTS5_OK"                                                          # | || [B.2.3] CRD_20  ||
-    printf '  "omnicheck_ready": %s\n' "$OMNICHECK_READY"                                                             # | || [B.2.3] CRD_21  ||
-    printf '}\n'                                                                                                      # | || [B.2.3] CRD_22  ||
+    printf '  "omnicheck_ready": %s,\n' "$OMNICHECK_READY"                                                            # | || [B.2.3] CRD_21  ||
+    printf '  "track3_scripture_ready": %s\n' "$SCRIPTURE_READY"                                                      # | || [B.2.3] CRD_22  ||
+    printf '}\n'                                                                                                      # | || [B.2.3] CRD_23  ||
   } > "$CHASSIS_CARD_OUT"                                                                                             # | || [B.2.3] CRD_WR  ||
 }                                                                                                                     # | || [B.2.3] END_WRC ||
 print_chassis_parity_card() {                                                                                         # | || [B.2.4] FN_PRT  ||
@@ -338,7 +346,8 @@ print_chassis_parity_card() {                                                   
   printf '  Tier Lock : TIER_%s (%s) | jobs=%s' "$tn" "$ti" "$BUILD_JOBS"                                             # | || [B.2.4] TR_L1   ||
   printf ' | reserve=%sMiB | gomem=%sMiB\n' "$RAM_RESERVE_MIB" "$GO_MEM_LIMIT_MIB"                                    # | || [B.2.4] TR_L2   ||
   printf '  Parity    : submods=%s | asciidoctor=%s' "$SUBMODS_READY" "$ASCIIDOCTOR_VER"                              # | || [B.2.4] PR_L1   ||
-  printf ' | sqlite3=%s(fts5=%s) | omnicheck=%s\n' "$SQLITE_VER" "$SQLITE_FTS5_OK" "$OMNICHECK_READY"                 # | || [B.2.4] PR_L2   ||
+  printf ' | sqlite3=%s(fts5=%s)' "$SQLITE_VER" "$SQLITE_FTS5_OK"                                                     # | || [B.2.4] PR_L2   ||
+  printf ' | omnicheck=%s | scripture=%s\n' "$OMNICHECK_READY" "$SCRIPTURE_READY"                                     # | || [B.2.4] PR_L3   ||
   printf '  Seal Mode : %s\n' "$seal_mode"                                                                            # | || [B.2.4] SM_L    ||
 }                                                                                                                     # | || [B.2.4] END_PRT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
@@ -420,6 +429,15 @@ ensure_go_toolchain() {                                                         
     rm -rf "$HOME/.local/go" && mkdir -p "$HOME/.local"                                                               # | || [B.3.2] DL_MK   ||
     tar -C "$HOME/.local" -xzf "$tgz" && rm -f "$tgz"                                                                 # | || [B.3.2] DL_UNT  ||
     export PATH="$HOME/.local/go/bin:$PATH"                                                                           # | || [B.3.2] DL_PTH  ||
+    if [ -d /usr/local/bin ]; then                                                                                    # | || [B.3.2] DL_ULB  ||
+      if [ "$(id -u)" -eq 0 ]; then                                                                                   # | || [B.3.2] DL_RT   ||
+        ln -sf "$HOME/.local/go/bin/go" /usr/local/bin/go || true                                                     # | || [B.3.2] DL_L1   ||
+        ln -sf "$HOME/.local/go/bin/gofmt" /usr/local/bin/gofmt || true                                               # | || [B.3.2] DL_L2   ||
+      elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then                                          # | || [B.3.2] DL_SD   ||
+        sudo ln -sf "$HOME/.local/go/bin/go" /usr/local/bin/go || true                                                # | || [B.3.2] DL_SL1  ||
+        sudo ln -sf "$HOME/.local/go/bin/gofmt" /usr/local/bin/gofmt || true                                          # | || [B.3.2] DL_SL2  ||
+      fi                                                                                                              # | || [B.3.2] DL_RFE  ||
+    fi                                                                                                                # | || [B.3.2] DL_UFE  ||
     printf '[agy_cloud_setup] installed go=%s\n' "$(go version)"                                                      # | || [B.3.2] DL_OK   ||
   else                                                                                                                # | || [B.3.2] DL_EL   ||
     rm -f "$tgz"                                                                                                      # | || [B.3.2] DL_CLN  ||
@@ -521,6 +539,7 @@ boot_bios_and_omni() {                                                          
         CARGO_TARGET_DIR="$TARGET_DIR" cargo build --manifest-path "$oc_dir/Cargo.toml" --release --bins              # | || [B.3.5] CG_OC   ||
       fi                                                                                                              # | || [B.3.5] OC_GE   ||
     fi                                                                                                                # | || [B.3.5] FI_OC   ||
+    make -C "$OMNI_DIR" alias >/dev/null 2>&1 || true                                                                 # | || [B.3.5] MK_ALS  ||
   fi                                                                                                                  # | || [B.3.5] FI_CAL  ||
   if [ -x "$BIOS_RUNNER" ]; then bash "$BIOS_RUNNER" boot || true; fi                                                 # | || [B.3.5] RUN_BT  ||
 }                                                                                                                     # | || [B.3.5] END_BT  ||
@@ -589,6 +608,9 @@ audit_remote_contract() {                                                       
   if [ -e "$parity_sh" ] && [ ! -x "$parity_sh" ]; then                                                               # | || [A.3.1] PAR_CK  ||
     printf '[AUDIT-ERR] %s is not executable\n' "$parity_sh" >&2; errs=$((errs + 1))                                  # | || [A.3.1] PAR_ER  ||
   fi                                                                                                                  # | || [A.3.1] PAR_FI  ||
+  if [ "$SCRIPTURE_READY" -ne 1 ]; then                                                                               # | || [A.3.1] CK_SCR  ||
+    printf '[AUDIT-ERR] missing Track 3 bedrock/scripture store\n' >&2; errs=$((errs + 1))                            # | || [A.3.1] ER_SCR  ||
+  fi                                                                                                                  # | || [A.3.1] FI_SCR  ||
   if [ "$errs" -ne 0 ]; then                                                                                          # | || [A.3.1] IF_ER   ||
     printf '[agy_cloud_setup] AUDIT FAILED (errors=%s) VERDICT: -1:ROLLBACK\n' "$errs" >&2                            # | || [A.3.1] AUD_FL  ||
     return 1                                                                                                          # | || [A.3.1] RET_FL  ||

@@ -38,7 +38,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-26
-@doc-updated:       2026-12-26
+@doc-updated:       2026-12-27
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -134,8 +134,8 @@ climbing higher.
 ### Verified Track 0..7 Bounds
 
 - [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
-- [x] `108/108` `v0.2.0-dev` living schemas across `11` families (`20` `fmt` profiles / `89` tpl).
-- [x] `8-Floor CMake House` + V2-sealed root & `omnicode/Makefile` verified via `omni` conductor.
+- [x] `121/121` `v0.2.0-dev` living schemas across `14` families (`20` `fmt` profiles / `89` tpl).
+- [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -158,11 +158,12 @@ T.3 4-Tier Testing, Open-Border AsciiDoc & ALGO-02 Sealing | T.4 Handoff & Body 
 
 ## 1. Template-Backed Block-by-Block Copy & Append Standard
 
-Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`11` families
-(`108/108` `v0.2.0-dev` living schemas)**: `toml` (`13`), `cmake` (`9`), `frame` (`5`), `slate`
+Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`14` families
+(`121/121` `v0.2.0-dev` living schemas)**: `toml` (`13`), `cmake` (`9`), `frame` (`5`), `slate`
 (`9`), `tablet` (`5`), `makefile` (`9`), `c` (`24`), `rust` (`17` incl. `RustBin`), `go` (`13`),
-`adoc` (`2`), and `md` (`2`), wired into minimal-root `omnicheck` (`{core.rs, lib.rs, main.rs}` +
-`8` folders, `18` auditors with `Whole|Block`, `20` `fmt/` profiles / `89` embedded templates):
+`adoc` (`2`), `md` (`2`), `shell` (`9`), `json` (`2`), and `jsonc` (`2`), wired into minimal-root
+`omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Rungs `0..6` `0x007F`, `20` `fmt/`
+profiles / `89` embedded templates, `644` Mode A / `638` Mode B Rust tests):
 
 1. **Copy One Block at a Time:** `metadata -> opening -> body -> audit -> closing` directly from
    `validator/templates/` at most **one block (`Block 1..5`) per file per turn**, slimming

@@ -21,6 +21,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.26'
+          cache: false
 
       - name: Verify .links/ static GitHub atlas parity (drift=0)
         run: go run scripts/sync_links.go --check
@@ -37,9 +38,6 @@ jobs:
           omnicode/.agents/tools/cpi-si/runners/run.sh preflight
           omnicode/.agents/tools/cpi-si/runners/run.sh audit
 
-      - name: Verify Option A 143-col Makefiles
-        run: make makefile-audit
-
   remote-agent-track0-and-go-gate:
     name: Cloud-Safe Track 0 C/C++/Rust & Track 7 Go Gate
     runs-on: ubuntu-latest
@@ -53,6 +51,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.26'
+          cache: false
 
       - name: Set up Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -73,6 +72,13 @@ jobs:
           sqlite3 :memory: "CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();"
           test -x omnicode/target/release/omnicheck
           omnicode/target/release/omnicheck --help >/dev/null
+
+      - name: Verify Option A 143-col Makefiles & Track 3 Public Scripture Study
+        run: |
+          make makefile-audit
+          make makefile-ready
+          omnicode/target/release/omnicheck seal --study "Proverbs 27:17" --limit 1
+          bash omnicode/.agents/tools/cpi-si/runners/run.sh counsel --topic "wisdom"
 
       - name: Run Track 0 GCC CTest matrix (C99..C++23)
         run: make -C omnicode ctest

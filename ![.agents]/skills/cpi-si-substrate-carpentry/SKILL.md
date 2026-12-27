@@ -37,7 +37,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-20
-@doc-updated:       2026-12-26
+@doc-updated:       2026-12-27
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -178,12 +178,13 @@ flowchart LR
     GO --- PY["Python Scratch Only<br/>Non-Load-Bearing Math Probes"]
 ```
 
-* **Minimal-Root `omnicheck` Rust Lane:** `{core.rs, lib.rs, main.rs}` + `8` folders, `18`
-  auditors incl. Makefile, Pass-2 Rungs `0..5` `0x003F` at Option A `+1:STANDARD` incl. `error/`
-  Tryte5 DAR tickets & Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `108/108`
-  `v0.2.0-dev` living schemas, `20` `fmt` profiles / `89` templates, 4-stage Clean Water Filter
-  `0x003E` (`functional -> unit -> integrated -> system`), and **`566` Mode A / `560` Mode B**
-  tests ([tools/cpi-si/][cli-doc] runs `0`-dep Go `1.26.8` stdlib alongside Track 7 `omni`).
+* **Minimal-Root `omnicheck` Rust Lane:** `{core.rs, lib.rs, main.rs}` + `8` folders, Pass-2 Rungs
+  `0..6` `0x007F` at Option A `+1:STANDARD` incl. `error/` Tryte5 DAR tickets, Mode A/B
+  `scripture/` + local `--close` V2-sealed `cipher.rs`, and `auditors/framework/` (`21` capsules);
+  `121/121` `v0.2.0-dev` living schemas across `14` families (`shell`, `json`, `jsonc`), `20`
+  `fmt` profiles / `89` templates, 4-stage Clean Water Filter `0x007E` (`140` diag links), and
+  **`644` Mode A / `638` Mode B** tests ([tools/cpi-si/][cli-doc] runs `0`-dep Go `1.26.8` stdlib
+  alongside Track 7 `omni` & public Track 3 `bedrock/scripture/`).
 
 ### Why Compiled Languages Anchor the Line: The Compiler as Un-Gameable Teacher
 
